@@ -41,6 +41,7 @@ describe("package exports", () => {
     expect(mod.UWindowMaximizeIcon).toBeTypeOf("function");
     expect(mod.UWindowMinimizeIcon).toBeTypeOf("function");
     expect(mod.UCheckIcon).toBeTypeOf("function");
+    expect(mod.renderIcon).toBeTypeOf("function");
 
     // motion
     expect(mod.useMotion).toBeTypeOf("function");

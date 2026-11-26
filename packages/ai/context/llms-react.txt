@@ -24,24 +24,31 @@ A clickable button control with optional icon, loading state, and severity/size/
 
 ## Checkbox
 Category: Form
-A boolean input control rendered as a native checkbox, with an optional text label.
+A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
 ### react API
 - `checked`: unknown
 - `trueValue`: unknown
 - `falseValue`: unknown
 - `disabled`: boolean
 - `readOnly`: boolean
+- `required`: boolean | undefined
 - `invalid`: boolean
+- `variant`: "outlined" | "filled" | undefined
 - `name`: string | undefined
 - `value`: unknown
 - `id`: string | undefined
 - `inputId`: string | undefined
 - `inputRef`: React.Ref<HTMLInputElement> | undefined
-- `tooltip`: string | undefined
-- `tooltipOptions`: Record<string, unknown> | undefined
+- `icon`: UIconSource | undefined
+- `tabIndex`: number | undefined
 - `autoFocus`: boolean
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
 
 ## Dialog
 Category: Overlay

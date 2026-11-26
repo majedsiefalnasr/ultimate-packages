@@ -47,6 +47,7 @@ export default defineConfig({
     "ripple/index": "src/ripple/index.ts",
     "button/index": "src/button/index.ts",
     "checkbox/index": "src/checkbox/index.ts",
+    "checkbox-group/index": "src/checkbox-group/index.ts",
     "dialog/index": "src/dialog/index.ts",
     "menu/index": "src/menu/index.ts",
     "paginator/index": "src/paginator/index.ts",

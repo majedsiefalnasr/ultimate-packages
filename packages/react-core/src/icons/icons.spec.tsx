@@ -36,6 +36,14 @@ describe.each(icons)("%s", (_name, Icon) => {
 });
 
 describe("USpinnerIcon spin behavior", () => {
+  it("forwards other svg attributes and the spin class on UCheckIcon", () => {
+    const { container } = render(<UCheckIcon spin data-pc-section="icon" aria-hidden />);
+    const svg = container.querySelector("svg");
+    expect(svg?.getAttribute("class")).toContain("u-icon-spin");
+    expect(svg?.getAttribute("data-pc-section")).toBe("icon");
+    expect(svg?.getAttribute("aria-hidden")).toBe("true");
+  });
+
   it("adds a spin class when spin is true", () => {
     const { container } = render(<USpinnerIcon spin />);
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("u-icon-spin");

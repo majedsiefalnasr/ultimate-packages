@@ -6,7 +6,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Checkbox API
 
-A boolean input control rendered as a native checkbox, with an optional text label.
+A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
 
 - Package: @ultimate/ng
 - Source: packages/ng/src/checkbox/checkbox.ts
@@ -14,9 +14,26 @@ A boolean input control rendered as a native checkbox, with an optional text lab
 
 ## Props
 
-- **binary** (type boolean, optional, default false): Allows to select a boolean value instead of multiple values.
-- **label** (type string &#124; undefined, optional): Text label rendered next to the checkbox.
+- **binary** (type boolean, optional, default false): Holds a single value (&#96;trueValue&#96;/&#96;falseValue&#96;) instead of an array of values.
+- **value** (type unknown, optional)
+- **trueValue** (type unknown, optional, default true)
+- **falseValue** (type unknown, optional, default false)
+- **indeterminate** (type boolean, optional, default false)
+- **inputId** (type string &#124; undefined, optional)
+- **name** (type string &#124; undefined, optional)
+- **required** (type boolean, optional, default false)
+- **tabindex** (type number &#124; undefined, optional)
+- **ariaLabel** (type string &#124; undefined, optional)
+- **ariaLabelledBy** (type string &#124; undefined, optional)
+- **inputClass** (type string &#124; undefined, optional)
+- **inputStyle** (type Record&#60;string, string&#62; &#124; null &#124; undefined, optional)
+- **readonly** (type boolean, optional, default false)
+- **invalid** (type boolean, optional, default false)
+- **autofocus** (type boolean, optional, default false)
+- **variant** (type "filled" &#124; "outlined" &#124; undefined, optional)
+- **size** (type "small" &#124; "large" &#124; undefined, optional)
+- **checkboxIcon** (type string &#124; undefined, optional)
 
 ## Events
 
-None.
+- **onChange** (output, semantic id change): UCheckboxChangeEvent: &#123; originalEvent: Event; checked: unknown &#125;

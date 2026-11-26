@@ -64,23 +64,14 @@ import { expect, test } from "@playwright/test";
  *    — which correctly exercises the same `onClick={() => changePage(...)}`
  *    handler a pointer click would, and correctly proves the post-hydration
  *    listener is wired (`Page 1` → `Page 2`).
- * 2. `UCheckbox`'s style module
- *    (`packages/react/src/checkbox/checkbox-style.ts`) is hand-rolled and
- *    never imports/composes the shared, real `@ultimate/uix-styles/checkbox`
- *    module that sets `.u-checkbox`/`.u-checkbox-box`'s
- *    `width`/`height: dt('checkbox.width'/'checkbox.height')` — unlike
- *    Scroller/Table/Paginator's own style modules, which do import their
- *    `uix-styles` counterparts (grepped and confirmed directly). Without
- *    those rules, `.u-checkbox` and its absolutely-positioned
- *    `.u-checkbox-input` child both measure a genuine `0x0` layout box in a
- *    real browser, so a coordinate-based `.click()` on the native input
- *    times out as "not visible" — the same class of pre-existing,
- *    design-token/CSS-composition gap as finding 1 above and as Task 5's
- *    own Angular Paginator/Tooltip findings, not introduced by this task and
- *    out of this task's 2-file scope to fix. The Checkbox test below
- *    dispatches a real native click via `locator.evaluate((el) =>
- *    el.click())` instead, exercising the same real `onChange` handler a
- *    pointer click would.
+ * 2. `UCheckbox`'s size comes from the shared
+ *    `@ultimate/uix-styles/checkbox` module (`width`/`height:
+ *    dt('checkbox.width'/'checkbox.height')`), and the finding was recorded
+ *    while this harness applied no value for those design-token custom
+ *    properties, so the native input could measure a `0x0` layout box. The
+ *    Checkbox test below dispatches a real native click via
+ *    `locator.evaluate((el) => el.click())`, exercising the same real
+ *    `onChange` handler a pointer click would.
  */
 
 /**
@@ -157,9 +148,8 @@ test.describe("React SSR/Hydration — Checkbox", () => {
 
     const checkbox = page.getByRole("checkbox");
     await expect(checkbox).not.toBeChecked();
-    // See this file's header comment (finding 2): the native input has a
-    // genuine 0x0 layout box in this harness (a pre-existing, hand-rolled
-    // style-module gap), so a coordinate-based `.click()` cannot reach it.
+    // See this file's header comment (finding 2): the native input's layout
+    // box does not rely on this harness applying the size tokens.
     // `.evaluate((el) => el.click())` dispatches a real native click on the
     // real input element, exercising the same `onChange` handler a pointer
     // click would.

@@ -6,6 +6,7 @@ import { style as avatarStyle } from "../src/avatar";
 import { style as badgeStyle } from "../src/badge";
 import { style as buttonStyle } from "../src/button";
 import { style as checkboxStyle } from "../src/checkbox";
+import { style as checkboxgroupStyle } from "../src/checkboxgroup";
 import { style as colorpickerStyle } from "../src/colorpicker";
 import { style as dialogStyle } from "../src/dialog";
 import { style as floatlabelStyle } from "../src/floatlabel";
@@ -65,6 +66,7 @@ describe("component style modules — exactly 18 exist alongside base", () => {
         "badge",
         "button",
         "checkbox",
+        "checkboxgroup",
         "chip",
         "colorpicker",
         "dialog",
@@ -101,6 +103,9 @@ describe("component style modules — exactly 18 exist alongside base", () => {
   });
   it("checkbox style uses only .u-checkbox* selectors", () => {
     expect(checkboxStyle).not.toMatch(/\.p-checkbox/);
+  });
+  it("checkboxgroup style uses only .u-checkbox-group* selectors", () => {
+    expect(checkboxgroupStyle).not.toMatch(/\.p-checkbox/);
   });
   it("dialog style uses only .u-dialog* selectors", () => {
     expect(dialogStyle).not.toMatch(/\.p-dialog/);

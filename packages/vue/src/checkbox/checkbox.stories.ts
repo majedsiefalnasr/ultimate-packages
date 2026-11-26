@@ -80,3 +80,47 @@ export const Invalid: Story = {
   },
   render: Default.render,
 };
+
+/** The filled background of the `filled` variant. */
+export const Filled: Story = {
+  args: {
+    binary: true,
+    modelValue: false,
+    variant: "filled",
+  },
+  render: Default.render,
+};
+
+/** The small and large sizes. */
+export const Sizes: Story = {
+  render: () => ({
+    components: { UCheckbox },
+    setup() {
+      return { small: ref(true), large: ref(true) };
+    },
+    template: `
+      <UCheckbox v-model="small" binary size="small" aria-label="Small" />
+      <UCheckbox v-model="large" binary size="large" aria-label="Large" />`,
+  }),
+};
+
+/** A custom icon through the `icon` slot. */
+export const IconSlot: Story = {
+  args: {
+    binary: true,
+    modelValue: true,
+  },
+  render: (args) => ({
+    components: { UCheckbox },
+    setup() {
+      const modelValue = ref(args.modelValue);
+      return { args, modelValue };
+    },
+    template: `
+      <UCheckbox v-bind="args" v-model="modelValue">
+        <template #icon="slotProps">
+          <span v-if="slotProps.checked" :class="slotProps.class">✓</span>
+        </template>
+      </UCheckbox>`,
+  }),
+};

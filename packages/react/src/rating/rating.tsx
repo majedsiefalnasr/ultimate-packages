@@ -1,10 +1,13 @@
 import * as React from "react";
 import {
   createPassThrough,
+  renderIcon,
   useComponentBase,
   useMergeProps,
   type PassThrough,
   type PassThroughOptions,
+  type UIconSlotProps,
+  type UIconSource,
 } from "@ultimate/react-core";
 import { RATING_BAN_PATH, RATING_STAR_FILL_PATH, RATING_STAR_PATH } from "./rating-icons";
 import { ratingStyleModule } from "./rating-style";
@@ -23,14 +26,13 @@ export interface URatingHandle {
 }
 
 /** Props an icon receives: the classes and pass-through attributes of its slot. */
-export type URatingIconProps = React.HTMLAttributes<HTMLElement> & Record<string, unknown>;
+export type URatingIconProps = UIconSlotProps;
 
 /**
  * An icon: a class string rendered on a `span`, an element that receives the
  * icon props, or a function of the icon props.
  */
-export type URatingIcon =
-  string | React.ReactElement | ((iconProps: URatingIconProps) => React.ReactNode);
+export type URatingIcon = UIconSource;
 
 export interface URatingProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -58,23 +60,6 @@ export interface URatingProps extends Omit<
   /** Attributes for the `root`, `item`, `onIcon`, `offIcon`, `cancelItem` and `cancelIcon` sections. */
   pt?: PassThrough;
   ptOptions?: PassThroughOptions;
-}
-
-function renderIcon(icon: URatingIcon, iconProps: URatingIconProps): React.ReactNode {
-  if (typeof icon === "function") return icon(iconProps);
-  if (typeof icon === "string") {
-    return (
-      <span
-        {...iconProps}
-        className={[iconProps.className, icon].filter(Boolean).join(" ") || undefined}
-      />
-    );
-  }
-  const own = icon.props as { className?: string };
-  return React.cloneElement(icon as React.ReactElement<Record<string, unknown>>, {
-    ...iconProps,
-    className: [iconProps.className, own.className].filter(Boolean).join(" ") || undefined,
-  });
 }
 
 function svgIcon(path: string, iconProps: URatingIconProps): React.ReactElement {

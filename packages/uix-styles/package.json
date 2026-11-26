@@ -39,6 +39,11 @@
       "import": "./dist/checkbox/index.mjs",
       "default": "./dist/checkbox/index.mjs"
     },
+    "./checkboxgroup": {
+      "types": "./dist/checkboxgroup/index.d.mts",
+      "import": "./dist/checkboxgroup/index.mjs",
+      "default": "./dist/checkboxgroup/index.mjs"
+    },
     "./chip": {
       "types": "./dist/chip/index.d.mts",
       "import": "./dist/chip/index.mjs",

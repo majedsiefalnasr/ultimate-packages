@@ -61,3 +61,21 @@ export const Invalid: Story = {
   },
   render: (args) => <CheckboxHarness {...args} />,
 };
+
+/** The filled background of the `filled` variant. */
+export const Filled: Story = {
+  args: {
+    checked: false,
+    variant: "filled",
+  },
+  render: (args) => <CheckboxHarness {...args} />,
+};
+
+/** A custom icon given as a function of the icon props. */
+export const CustomIcon: Story = {
+  args: {
+    checked: true,
+    icon: (iconProps) => <span {...iconProps}>✓</span>,
+  },
+  render: (args) => <CheckboxHarness {...args} />,
+};

@@ -22,7 +22,9 @@ import { style as checkboxCss } from "@ultimate/uix-styles/checkbox";
  * instead of upstream's `p-checkbox*` prefix (matching the same
  * `p-` -> `u-` translation already established for button/tooltip), and to
  * this project's plain-string-array `cx()` contract instead of upstream's
- * `_getOptionValue`/`{ instance, props }` params shape.
+ * `_getOptionValue`/`{ instance, props }` params shape. `u-component` and the
+ * `u-inputfield-*` size classes (upstream's `p-component` and
+ * `p-inputfield-*`) are upstream's too, and match Angular.
  */
 const css = /*css*/ `
     ${checkboxCss}
@@ -42,14 +44,14 @@ const classes = {
     const { checked, disabled, invalid, variant, size } = params;
 
     return [
-      "u-checkbox",
+      "u-checkbox u-component",
       {
         "u-checkbox-checked": Boolean(checked),
         "p-disabled": Boolean(disabled),
         "p-invalid": Boolean(invalid),
         "p-variant-filled": variant === "filled",
-        "u-checkbox-sm": size === "small",
-        "u-checkbox-lg": size === "large",
+        "u-checkbox-sm u-inputfield-sm": size === "small",
+        "u-checkbox-lg u-inputfield-lg": size === "large",
       },
     ];
   },

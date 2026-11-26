@@ -68,7 +68,8 @@ type SortOrder = 1 | 0 | -1;
 
       <section aria-labelledby="checkbox-heading">
         <h2 id="checkbox-heading">Checkbox</h2>
-        <u-checkbox #proofCheckbox binary label="Proof Checkbox" />
+        <u-checkbox #proofCheckbox binary inputId="proof-checkbox" />
+        <label for="proof-checkbox">Proof Checkbox</label>
         <p data-testid="checkbox-state">Checked: {{ proofCheckbox.checked() }}</p>
       </section>
 

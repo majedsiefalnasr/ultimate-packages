@@ -29,7 +29,7 @@ A clickable button control with optional icon, loading state, and severity/size/
 
 ## Checkbox
 Category: Form
-A boolean input control rendered as a native checkbox, with an optional text label.
+A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
 ### vue API
 - `value`: any
 - `binary`: Boolean

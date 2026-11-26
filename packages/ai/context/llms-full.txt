@@ -62,27 +62,52 @@ A clickable button control with optional icon, loading state, and severity/size/
 
 ## Checkbox
 Category: Form
-A boolean input control rendered as a native checkbox, with an optional text label.
+A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
 ### ng API
 - `binary`: boolean
-- `label`: string | undefined
+- `value`: unknown
+- `trueValue`: unknown
+- `falseValue`: unknown
+- `indeterminate`: boolean
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `required`: boolean
+- `tabindex`: number | undefined
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `inputClass`: string | undefined
+- `inputStyle`: Record<string, string> | null | undefined
+- `readonly`: boolean
+- `invalid`: boolean
+- `autofocus`: boolean
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `checkboxIcon`: string | undefined
+- event `onChange` (output)
 ### react API
 - `checked`: unknown
 - `trueValue`: unknown
 - `falseValue`: unknown
 - `disabled`: boolean
 - `readOnly`: boolean
+- `required`: boolean | undefined
 - `invalid`: boolean
+- `variant`: "outlined" | "filled" | undefined
 - `name`: string | undefined
 - `value`: unknown
 - `id`: string | undefined
 - `inputId`: string | undefined
 - `inputRef`: React.Ref<HTMLInputElement> | undefined
-- `tooltip`: string | undefined
-- `tooltipOptions`: Record<string, unknown> | undefined
+- `icon`: UIconSource | undefined
+- `tabIndex`: number | undefined
 - `autoFocus`: boolean
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
 ### vue API
 - `value`: any
 - `binary`: Boolean
