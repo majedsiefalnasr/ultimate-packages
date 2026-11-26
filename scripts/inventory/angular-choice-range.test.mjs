@@ -79,7 +79,14 @@ test("accessors, outputs, composition, accessibility and style facts are recorde
   assert.ok(by("angular.rating").exports.includes("@ultimate/ng#URatingRateEvent"));
   assert.ok(by("angular.slider").exports.includes("@ultimate/ng#USliderChangeEvent"));
   for (const [id, terms] of Object.entries({
-    "angular.checkbox": ["binary", "no read", "CHECKBOX_METADATA", "@ultimate/uix-styles/checkbox"],
+    "angular.checkbox": [
+      "binary",
+      "contains",
+      "linkedSignal",
+      "UCheckIcon",
+      "CHECKBOX_METADATA",
+      "@ultimate/uix-styles/checkbox",
+    ],
     "angular.radio-button": ["ariaLabel", "binary", "name", "p-variant-filled"],
     "angular.toggle-button": ["onLabel", "offLabel", "role", "aria-pressed", "HostListener"],
     "angular.toggle-switch": ["trueValue", "falseValue", "role=switch", "aria-checked"],

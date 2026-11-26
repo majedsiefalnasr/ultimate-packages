@@ -36,6 +36,7 @@ uixstyles.avatar
 uixstyles.badge
 uixstyles.button
 uixstyles.checkbox
+uixstyles.checkboxgroup
 uixstyles.chip
 uixstyles.dialog
 uixstyles.floatlabel

@@ -13,3 +13,5 @@ package.ultimate.ng-core.basecomponent: ticket-148: Reconciled cross-batch ident
 package.ultimate.ng-core.model-holder: ticket-148: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
 package.ultimate.themes.presets: ticket-151: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
 package.ultimate.uix-styles.checkbox: ticket-146: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.ng-core.icons: ticket-148: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.uix-utils.object: ticket-144: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.

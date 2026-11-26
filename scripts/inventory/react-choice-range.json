@@ -209,14 +209,14 @@
       "reason": "Detailed inventory remains owned by [#149](https://github.com/majedsiefalnasr/ultimate-packages/issues/149). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     },
     {
-      "id": "package.ultimate.react.tooltip",
-      "batch": "ticket-123",
-      "reason": "Detailed inventory remains owned by [#123](https://github.com/majedsiefalnasr/ultimate-packages/issues/123). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
-    },
-    {
       "id": "package.ultimate.themes.presets",
       "batch": "ticket-151",
       "reason": "Detailed inventory remains owned by [#151](https://github.com/majedsiefalnasr/ultimate-packages/issues/151). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.checkbox",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     }
   ],
   "aliases": [
@@ -271,8 +271,8 @@
       "name": "React UCheckbox",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled native checkbox with true/false value mapping, an optional tooltip and a change event object.",
-      "surface": "UCheckbox is a plain function component, not a forwardRef. UCheckboxProps requires checked:unknown and adds trueValue (default true), falseValue (default false), onChange, disabled, readOnly, invalid, name, value:unknown, id, inputId, inputRef:React.Ref<HTMLInputElement>, tooltip, tooltipOptions:Record<string, unknown>, autoFocus and className. Refs: inputRef (function or object) is merged by setInputRef, which also writes an internalInputRef that is never read; elementRef targets the root div for the tooltip. State is fully controlled: isChecked = checked === trueValue, and handleChange returns without calling onChange when disabled, readOnly or onChange is absent; otherwise it emits UCheckboxChangeEvent {originalEvent, value, checked (the other of trueValue/falseValue), target {type:\"checkbox\", name, id, value, checked}}. The value prop is only passed into the event, never to the DOM input. The component renders a fragment: a root div (id, cx root with checked, plus className) containing a native input type=checkbox (id=inputId, name, checked, disabled, readOnly, autoFocus, aria-invalid={invalid}) and a box div that holds UCheckIcon from @ultimate/react-core only when checked; there is no label, aria-label or aria-labelledby prop. When tooltip is set, UTooltip from ../tooltip is rendered with target=elementRef and tooltipOptions spread after content. checkboxStyleModule defines classes root (checked), box (checked), input and icon; there is no ClassesParams interface, and no disabled or invalid class. componentName checkbox matches the Aura components registry key checkbox. CHECKBOX_METADATA in packages/component-metadata/src/records/checkbox.ts lists packages/react/src/checkbox/checkbox.tsx as the React source; checkbox.api.mdx is a generated documentation fixture and is excluded. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Controlled native checkbox with true/false value mapping, a change event object, an invalid state, a custom icon and pass-through.",
+      "surface": "UCheckbox is a React.forwardRef component whose ref exposes UCheckboxHandle {focus(), getElement(), getInput()}. UCheckboxProps extends the div HTML attributes without onChange, onFocus, onBlur and children, requires checked:unknown and adds trueValue (default true), falseValue (default false), onChange, onFocus, onBlur, disabled, readOnly, required, invalid, variant (outlined or filled; there is no global input style), name, value:unknown, id, inputId, inputRef:React.Ref<HTMLInputElement>, icon (UIconSource), tabIndex, autoFocus, className, unstyled, pt and ptOptions. aria-* props go on the native input and every other remaining prop goes on the root div. Refs: inputRef (function or object) is merged by setInputRef with internalInputRef, which the handle and the re-focus read; rootRef is the root div. State is fully controlled: isChecked = checked === trueValue, and handleChange returns without calling onChange when disabled, readOnly or onChange is absent; otherwise it emits UCheckboxChangeEvent {originalEvent, value, checked (the other of trueValue/falseValue), stopPropagation, preventDefault, target {type:\"checkbox\", name, id, value, checked}} and then focuses the input unless the handler called preventDefault. The value prop is only passed into the event, never to the DOM input. PrimeReact has no indeterminate state, so none is provided. Markup: a root div (id, cx root with checked, disabled, invalid and filled, plus className, data-p-highlight and data-p-disabled) containing a native input type=checkbox (id=inputId, name, checked, disabled, readOnly, required, tabIndex, autoFocus, aria-invalid when invalid, onChange, onFocus, onBlur and the forwarded aria-* props) and a box div (data-p-highlight, data-p-disabled) that holds, only when checked, the custom icon through renderIcon from @ultimate/react-core or the aria-hidden UCheckIcon. Each part is merged with its pass-through section (root, input, box, icon) through createPassThrough('checkbox') with the context {checked, disabled} and useMergeProps. The tooltip and tooltipOptions props are not provided (composition through UTooltip, ADR-106). checkboxStyleModule imports the shared @ultimate/uix-styles/checkbox module and defines classes root (u-checkbox u-component with u-checkbox-checked p-highlight, p-disabled, p-invalid and p-variant-filled), box, input and icon; there is no ClassesParams interface. componentName checkbox matches the Aura components registry key checkbox. CHECKBOX_METADATA in packages/component-metadata/src/records/checkbox.ts lists packages/react/src/checkbox/checkbox.tsx as the React source; checkbox.api.mdx is a generated documentation fixture and is excluded. Public runtime and types (UCheckbox, UCheckboxProps, UCheckboxChangeEvent, UCheckboxHandle) are named exports from both @ultimate/react and @ultimate/react/checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/checkbox/index.ts",
         "packages/react/src/checkbox/checkbox.tsx",
@@ -284,7 +284,9 @@
         "@ultimate/react#UCheckboxProps",
         "@ultimate/react/checkbox#UCheckboxProps",
         "@ultimate/react#UCheckboxChangeEvent",
-        "@ultimate/react/checkbox#UCheckboxChangeEvent"
+        "@ultimate/react/checkbox#UCheckboxChangeEvent",
+        "@ultimate/react#UCheckboxHandle",
+        "@ultimate/react/checkbox#UCheckboxHandle"
       ],
       "evidence": [
         {
@@ -293,7 +295,7 @@
         },
         {
           "path": "packages/react/src/checkbox/checkbox.tsx",
-          "contains": "export function UCheckbox({"
+          "contains": "export const UCheckbox = React.forwardRef<UCheckboxHandle, UCheckboxProps>("
         },
         {
           "path": "packages/react/src/checkbox/checkbox.tsx",
@@ -305,7 +307,19 @@
         },
         {
           "path": "packages/react/src/checkbox/checkbox.tsx",
-          "contains": "{tooltip && <UTooltip target={elementRef}"
+          "contains": "export interface UCheckboxHandle {"
+        },
+        {
+          "path": "packages/react/src/checkbox/checkbox.tsx",
+          "contains": "createPassThrough(\"checkbox\", {"
+        },
+        {
+          "path": "packages/react/src/checkbox/checkbox.tsx",
+          "contains": "renderIcon(icon, iconProps)"
+        },
+        {
+          "path": "packages/react/src/checkbox/checkbox.tsx",
+          "contains": "internalInputRef.current?.focus();"
         },
         {
           "path": "packages/react/src/checkbox/checkbox.tsx",
@@ -313,11 +327,15 @@
         },
         {
           "path": "packages/react/src/checkbox/checkbox-style.ts",
+          "contains": "import { style as checkboxStyle } from \"@ultimate/uix-styles/checkbox\";"
+        },
+        {
+          "path": "packages/react/src/checkbox/checkbox-style.ts",
           "contains": "export const checkboxStyleModule"
         },
         {
           "path": "packages/react/src/checkbox/checkbox.tsx",
-          "contains": "aria-invalid={invalid}"
+          "contains": "\"aria-invalid\": invalid || undefined,"
         },
         {
           "path": "packages/component-metadata/src/records/checkbox.ts",
@@ -350,13 +368,13 @@
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
         "package.ultimate.react-core.icons",
-        "package.ultimate.react.tooltip",
+        "package.ultimate.uix-styles.checkbox",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -1007,7 +1025,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Controlled star rating row with pointer and keyboard selection, pointer clearing, an optional cancel item, an invalid state, custom icons and pass-through.",
-      "surface": "URating is a forwardRef component whose handle URatingHandle exposes getElement(). URatingProps extends the div HTML attributes without onChange and children and adds value (number|null, default null), onChange, stars (default 5), readOnly, disabled, invalid, cancel (default false), name, onIcon, offIcon and cancelIcon (URatingIcon: a class string rendered on a span, an element cloned with the icon props, or a function of the icon props), onIconProps, offIconProps, cancelIconProps, unstyled, pt and ptOptions. URatingChangeEvent is {originalEvent, value:number|null, stopPropagation, preventDefault, target:{name, id, value}}. Every other prop, including onFocus and onBlur, is merged onto the root div with role=\"group\" and the pt root section. State is controlled plus internal focusedOptionIndex and isFocusVisibleItem state and a pointerDown ref. Changes are emitted only when enabled = !disabled && !readOnly. Per star a div with role=\"radio\", aria-checked={value === starValue}, aria-label \"1 star\" or \"N stars\", aria-invalid when invalid, tabIndex 0 when enabled and none when disabled or read-only, data-p-focused, cx item (u-rating-option with u-rating-option-active and p-focus-visible) and the pt item section with the context { active }. Its icon is the custom onIcon or offIcon, or an aria-hidden 14 by 14 svg with the PrimeIcons star-fill or star path from rating-icons.ts (RATING_STAR_PATH and RATING_STAR_FILL_PATH; the cancel item uses RATING_BAN_PATH), merged with the onIcon or offIcon pt section and icon props; the icons carry p-invalid when invalid. Keyboard per star: Enter and Space select that star; ArrowLeft and ArrowUp step to (value ?? 0) - 1, wrapping to stars below 1; ArrowRight and ArrowDown step to (value ?? 0) + 1, wrapping to 1 above stars. The keyboard never clears. A pointer click on the selected star emits null; any other click selects. The focus ring shows only for keyboard focus, through the pointerDown ref set on mouse down. With cancel, a cancel item (role=\"button\", aria-label \"Clear\", cx cancelItem, pt cancelItem) renders before the stars with the cancelIcon or the PrimeIcons ban svg, and emits null on click, Enter or Space. ratingStyleModule is a StyleModule with classes root, item, onIcon, offIcon, cancelItem and cancelIcon, and its CSS is the shared @ultimate/uix-styles/rating module on the Aura rating tokens. componentName rating matches the Aura components registry key rating. createPassThrough('rating') and useMergeProps from @ultimate/react-core build the pass-through; useComponentBase resolves cx and registers the style. Public runtime and types (URating, URatingProps, URatingChangeEvent, URatingHandle, URatingIcon, URatingIconProps) are named exports from both @ultimate/react and @ultimate/react/rating; the root barrel line and manifest subpath are both present. The tooltip props are not provided (composition through UTooltip). The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "URating is a forwardRef component whose handle URatingHandle exposes getElement(). URatingProps extends the div HTML attributes without onChange and children and adds value (number|null, default null), onChange, stars (default 5), readOnly, disabled, invalid, cancel (default false), name, onIcon, offIcon and cancelIcon (URatingIcon, an alias of UIconSource from @ultimate/react-core: a class string rendered on a span, an element cloned with the icon props, or a function of the icon props; rendered through the shared renderIcon), onIconProps, offIconProps, cancelIconProps, unstyled, pt and ptOptions. URatingChangeEvent is {originalEvent, value:number|null, stopPropagation, preventDefault, target:{name, id, value}}. Every other prop, including onFocus and onBlur, is merged onto the root div with role=\"group\" and the pt root section. State is controlled plus internal focusedOptionIndex and isFocusVisibleItem state and a pointerDown ref. Changes are emitted only when enabled = !disabled && !readOnly. Per star a div with role=\"radio\", aria-checked={value === starValue}, aria-label \"1 star\" or \"N stars\", aria-invalid when invalid, tabIndex 0 when enabled and none when disabled or read-only, data-p-focused, cx item (u-rating-option with u-rating-option-active and p-focus-visible) and the pt item section with the context { active }. Its icon is the custom onIcon or offIcon, or an aria-hidden 14 by 14 svg with the PrimeIcons star-fill or star path from rating-icons.ts (RATING_STAR_PATH and RATING_STAR_FILL_PATH; the cancel item uses RATING_BAN_PATH), merged with the onIcon or offIcon pt section and icon props; the icons carry p-invalid when invalid. Keyboard per star: Enter and Space select that star; ArrowLeft and ArrowUp step to (value ?? 0) - 1, wrapping to stars below 1; ArrowRight and ArrowDown step to (value ?? 0) + 1, wrapping to 1 above stars. The keyboard never clears. A pointer click on the selected star emits null; any other click selects. The focus ring shows only for keyboard focus, through the pointerDown ref set on mouse down. With cancel, a cancel item (role=\"button\", aria-label \"Clear\", cx cancelItem, pt cancelItem) renders before the stars with the cancelIcon or the PrimeIcons ban svg, and emits null on click, Enter or Space. ratingStyleModule is a StyleModule with classes root, item, onIcon, offIcon, cancelItem and cancelIcon, and its CSS is the shared @ultimate/uix-styles/rating module on the Aura rating tokens. componentName rating matches the Aura components registry key rating. createPassThrough('rating') and useMergeProps from @ultimate/react-core build the pass-through; useComponentBase resolves cx and registers the style. Public runtime and types (URating, URatingProps, URatingChangeEvent, URatingHandle, URatingIcon, URatingIconProps) are named exports from both @ultimate/react and @ultimate/react/rating; the root barrel line and manifest subpath are both present. The tooltip props are not provided (composition through UTooltip). The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/rating/index.ts",
         "packages/react/src/rating/rating.tsx",
@@ -1094,7 +1112,8 @@
         "package.ultimate.react.rating",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.react-core.icons"
       ],
       "claims": [
         {

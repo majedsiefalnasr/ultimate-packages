@@ -32,6 +32,10 @@
       "record": "uixstyles.checkbox"
     },
     {
+      "id": "package.ultimate.uix-styles.checkboxgroup",
+      "record": "uixstyles.checkboxgroup"
+    },
+    {
       "id": "package.ultimate.uix-styles.chip",
       "record": "uixstyles.chip"
     },
@@ -140,6 +144,10 @@
         {
           "subpath": "./checkbox",
           "source": "packages/uix-styles/src/checkbox/index.ts"
+        },
+        {
+          "subpath": "./checkboxgroup",
+          "source": "packages/uix-styles/src/checkboxgroup/index.ts"
         },
         {
           "subpath": "./chip",
@@ -745,6 +753,37 @@
       ]
     },
     {
+      "id": "uixstyles.checkboxgroup",
+      "name": "CheckboxGroup styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the checkbox group container.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with no dt('...') design-token placeholders, no imports and no runtime logic. It is available at the subpath @ultimate/uix-styles/checkboxgroup only (it is not re-exported from the package root). Selector: .u-checkbox-group (display inline-flex). It is the @primeuix/styles 2.0.3 checkboxgroup module with .p-checkbox-group renamed to .u-checkbox-group (ADR-106). Only the Vue checkbox-group style module consumes it; PrimeNG and PrimeReact have no CheckboxGroup.",
+      "files": ["packages/uix-styles/src/checkboxgroup/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/checkboxgroup#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/checkboxgroup/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/checkboxgroup/index.ts",
+          "contains": ".u-checkbox-group {"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for CheckboxGroup styles is present and is consumed by the Vue checkbox-group style module; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has unit tests under packages/uix-styles/test (checkboxgroup.test.ts and the scope guard) that check the selector and the absence of .p-checkbox; they do not render the CSS."
+        }
+      ]
+    },
+    {
       "id": "uixstyles.chip",
       "name": "Chip styles",
       "framework": "shared",
@@ -1226,6 +1265,7 @@
         "uixstyles.badge",
         "uixstyles.button",
         "uixstyles.checkbox",
+        "uixstyles.checkboxgroup",
         "uixstyles.chip",
         "uixstyles.dialog",
         "uixstyles.floatlabel",
