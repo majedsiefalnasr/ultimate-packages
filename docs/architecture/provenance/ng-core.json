@@ -316,5 +316,17 @@
     "ultimateDestination": "packages/ng-core/src/basecomponent/layer-order.spec.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored test, not derived from upstream. Verifies that an initialised component registers the layer-order statement first in the document head when cssLayer is on, registers none when it is off, and follows a cssLayer switched on after init (F6, #173)."
+  },
+  {
+    "originalPath": "packages/primeng/src/icons/check/check.ts",
+    "ultimateDestination": "packages/ng-core/src/icons/check-icon.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Path data copied verbatim from PrimeNG 21.1.9 `CheckIcon` and compared with the extracted source (#195, ADR-106). The `[data-p-icon=\"check\"]` attribute selector on a consumer `svg` becomes the `u-check-icon` element, which renders its own `svg` on UBaseIcon with `role=\"img\"`, a `label` and `spin`."
+  },
+  {
+    "originalPath": "packages/primeng/src/icons/minus/minus.ts",
+    "ultimateDestination": "packages/ng-core/src/icons/minus-icon.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Path data copied verbatim from PrimeNG 21.1.9 `MinusIcon` and compared with the extracted source (#195, ADR-106). The `[data-p-icon=\"minus\"]` attribute selector on a consumer `svg` becomes the `u-minus-icon` element, which renders its own `svg` on UBaseIcon with `role=\"img\"`, a `label` and `spin`."
   }
 ]

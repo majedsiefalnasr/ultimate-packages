@@ -154,5 +154,11 @@
     "ultimateDestination": "packages/uix-styles/src/colorpicker/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/colorpicker/index.ts, recovered from dist/colorpicker/index.mjs (ADR-082, #206). The `.p-colorpicker*` selectors are renamed to `.u-color-picker*`, the names Ultimate emits; every declaration and token is upstream's (whitespace-normalised comparison with the pinned dist), including the `colorpicker.preview.focus.border.color` reference that Aura does not define. The `p-disabled` and `p-invalid` state classes are not renamed. Shared by the Angular, React and Vue ColorPicker."
+  },
+  {
+    "originalPath": "src/checkboxgroup/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/checkboxgroup/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/checkboxgroup/index.ts, recovered from dist/checkboxgroup/index.mjs (ADR-082, #195). The `.p-checkbox-group` selector is renamed to `.u-checkbox-group`; the one declaration is upstream's. Used by the Vue CheckboxGroup (ADR-106)."
   }
 ]

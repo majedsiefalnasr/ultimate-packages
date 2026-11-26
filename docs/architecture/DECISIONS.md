@@ -230,6 +230,8 @@ Status: Accepted (Angular Form Foundation Tier spec, confirmed by implementation
 
 **The secondary-entry-point outcome, and its refinement of GAP-009.** `input-number` ships via a real `ng-packagr` secondary entry point (`packages/ng/input-number/ng-package.json`, `./input-number` in `packages/ng/package.json`'s `exports` map) — the opposite outcome from `UInputText`'s `input-text`, which GAP-009 documents as the 5th confirmed trigger of the `ShimReferenceTagger` defect (one secondary entry point's source directly importing a file that is itself another secondary entry point's root). `UInputNumber` also has ancestor-`UFluid` detection (inherited via `UBaseInput`'s `hasFluid`), but `input-number.ts` itself never imports `UFluid`'s class — the `U_FLUID_ANCESTOR` token indirection means the cross-secondary-entry-point class import that triggers the defect never happens in `UInputNumber`'s own compilation unit. This is recorded as a refinement, not a contradiction, of GAP-009's existing evidence: the defect is triggered specifically by a direct, class-level cross-secondary-entry-point import, not by inherited ancestor-detection behavior in general. Practical consequence for future work: a component needing ancestor-`UFluid` detection should route it through `UBaseInput`'s token pattern, not a direct `UFluid` import, to remain eligible for its own secondary entry point. See GAP-009's own entry for the full refinement note.
 
+**Amended by ADR-106 (2026-11-26):** the paragraph on `UCheckbox`'s specific migration no longer holds. `UCheckbox` derives `checked` from `modelValue`, `trueValue` or the `value` item and the indeterminate state, as PrimeNG's `Checkbox` does. It has no separate `checked` signal, no `toggle()` and no Space handler; the native input toggles on Space. `writeControlValue` only calls `setModelValue`, and a user change writes through `writeModelValue` and `onModelChange`. The `writeControlValue` bridge and the rest of this ADR are unchanged. Original text stays as history.
+
 ---
 
 ## ADR-048 — The pinned last-MIT Prime versions are the normative Prime-parity baseline
@@ -2270,3 +2272,132 @@ Standing rulings applied: `transitionOptions` takes `@ultimate/uix-motion` optio
 - Typed markup no longer creates elements while the caret is measured.
 - Any later React component whose Aura key differs from its own name can register the extra key through `additionalPresetKeys`.
 - Tests assert the rows above in jsdom (Mention 37, `getCursorOffset` 4, `additionalPresetKeys` 8). They do not measure real caret pixels, check right-to-left placement in a browser, run the motion in a real browser or read screen-reader output; browser end-to-end tests were not run.
+
+## ADR-106 — Checkbox: Prime's value modes and indeterminate state in Angular, one shared stylesheet in all three frameworks, focus and blur, custom icons, `pt`, `unstyled` and `dt`, a Vue CheckboxGroup, and recorded exclusions (L0a, ticket #195)
+
+Status: Proposed for user approval in the PR (gap-closing spec #167, Stage 2 layer L0a, ticket #195).
+
+User rulings for this ticket ([#195](https://github.com/majedsiefalnasr/ultimate-packages/issues/195), spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167)):
+
+- **D1, rows the report missed.** The 14 rows A18 to A31, found on a re-read of the pinned sources, are part of this ticket. `styleClass`, Vue `formField` and `ptOptions` follow the standing rulings.
+- **D2, CheckboxGroup.** Vue gets `UCheckboxGroup` now, on a new `@ultimate/uix-styles/checkboxgroup` module. It is Vue only, because only PrimeVue ships a CheckboxGroup. The same rule applies to `RadioButtonGroup` in #196.
+- **D3, indeterminate.** The Angular indeterminate state also sets the native `indeterminate` property on the input, as PrimeVue does. This is a divergence from PrimeNG, which changes only the icon. React stays N, because PrimeReact has no indeterminate state.
+- **D4, Angular `label`.** The Ultimate-only `label` input is removed. Callers name the checkbox with a `<label for>` and `inputId`, `ariaLabel` or `ariaLabelledBy`. This is breaking.
+- **D5, React tooltip.** `tooltip` and `tooltipOptions` are removed; a caller wraps the checkbox in `UTooltip`. Row 10 is I for React. This is breaking.
+- **D6, disabled opacity.** No `p-disabled` opacity rule is added. The disabled look stays the Aura `checkbox` disabled tokens.
+- **1A, filled variant.** Row A19 is P in all three frameworks, because `variant` has no fallback to a global `inputStyle` (as in ADR-096 choice 9 and ADR-105 divergence 5).
+- **2A, ADR-047.** This ADR amends the ADR-047 paragraph on `UCheckbox`'s specific migration.
+
+Standing rulings applied: React `tooltip` stays composition with `UTooltip` (I); `ptOptions` stays P until the global `pt` source exists (ADR-080); Vue forms registration stays M in the separate Vue Forms spec (ADR-076, ruling R3); there is no global `inputStyle` or variant config (ADR-096 choice 9).
+
+**Context.**
+
+- Checkbox is a native `input type="checkbox"` under a styled box that shows a check or minus icon. PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5 all call it `Checkbox`; PrimeVue 4.5.5 also ships `CheckboxGroup`.
+- The Phase 4 report (`docs/architecture/research/phase4/batch6/checkbox.md`) found 17 rows per framework: Angular C 3, P 2, M 11, N 1; React C 5, P 1, M 8, N 3; Vue C 7, P 1, M 7, N 2. It has no U and no I rows; the count table in #195 is shifted one column and shows them. Angular held only booleans, ignored `binary`, had no indeterminate state, readonly, focus events, custom icon, `pt` sections or native input attributes, and named itself through the Ultimate-only `label`. React had hand-written CSS with one Aura token, no ref handle, focus events, ARIA forwarding, custom icon, `pt` or `unstyled`. Vue compared array items by reference, left `focus` and `blur` unbound, and built its base under an empty component name with a local `cx`, so `pt`, `unstyled` and `dt` did not reach it.
+- A re-read for this ticket corrected four report rows: React row 8 was P (only `inputRef`, no handle), Angular row 11 was P (the name came from `label`, not `ariaLabel`), Angular row 13 was P (`pt` inherited but no section bound), and Angular rows 15 and 16 were already C by inheritance from the Stage 1 base. It also found the 14 rows A18 to A31 below. Row A30 is the Ultimate-only Angular `label` input. It is not a Prime capability, so it is not a parity row and is not counted; ruling D4 removes it.
+- PrimeNG's indeterminate state is visual only: `checkbox.ts` shows the minus icon and reports the checkbox as unchecked, but never sets the native property (`checkbox.ts:80,151,215-219,253-256`). PrimeVue sets it (`Checkbox.vue:108-111`).
+
+**Decision.**
+
+1. **Angular value modes (ADR-047 as amended here).** `binary` compares the value with `trueValue` and writes `trueValue` or `falseValue`. Without `binary` the value is an array and `value` is the item the checkbox adds or removes, matched with the uix-utils `contains` and `equals`. A non-binary change reads the array from the host's own `NgControl` when there is one, as PrimeNG does, so several checkboxes on one array do not overwrite each other. `checked` derives from the value; there is no separate `checked` state.
+2. **Indeterminate (ruling D3).** Angular and Vue show the minus icon, report the checkbox as unchecked, set the native `indeterminate` property and clear the state on the first change, which writes `trueValue` or removes the item. Vue emits `update:indeterminate`. React has none.
+3. **Readonly and disabled.** All three block the change and put back the native `checked` and `indeterminate` state that the browser already flipped.
+4. **Events and focus.** All three emit focus and blur from the input. Angular marks the control touched on blur, emits `onChange` with `{originalEvent, checked}` and has `focus()`. React's `onChange` gets PrimeReact's event with `value`, `checked`, `target`, `stopPropagation` and `preventDefault`, and the input takes focus afterwards unless the handler prevented the default. The React ref handle is `{focus, getElement, getInput}`.
+5. **Icons.** Angular takes `checkboxIcon` (a class, rendered as a `span`) and an `#icon` template with `{checked, class, dataP}`. React takes `icon` (a class, a function or an element) through the react-core `renderIcon`. Vue has PrimeVue's `icon` slot with `{checked, indeterminate, class, dataP}`. The default icons are `UCheckIcon` and `UMinusIcon`, which Angular now has in ng-core.
+6. **Accessible name and native attributes.** Angular and Vue take `ariaLabel` and `ariaLabelledBy` (`ariaLabelledby` in Vue); React forwards `aria-*` props to the input. All three put `id` (`inputId`), `name`, `required`, the tab index and `aria-invalid` on the input; Angular and Vue also take `inputClass`, `inputStyle` and `readonly`, and Angular and React `autofocus`.
+7. **Shared styling (ADR-082).** All three import `@ultimate/uix-styles/checkbox` under the Aura `checkbox` key; React loses its hand-written CSS (ADR-067). The root classes follow each Prime: `invalid` adds `p-invalid`, `variant="filled"` adds `p-variant-filled`, and in Angular and Vue `size` adds `u-checkbox-sm u-inputfield-sm` or `u-checkbox-lg u-inputfield-lg`. Angular keeps PrimeNG's `.ng-invalid.ng-dirty` rule locally, because it selects Angular form state classes.
+8. **`pt`, `ptOptions`, `unstyled` and `dt`.** The sections are `root`, `input`, `box` and `icon` in all three. Angular binds the root through `UBind` and provides itself as `U_PARENT_INSTANCE`. React uses `createPassThrough` and `useMergeProps` with the `{checked, disabled}` context and passes `unstyled` to `useComponentBase`. Vue builds its base with `createBaseInput({componentName: "checkbox", styleModule})`, uses `ptmi('root')` with `inheritAttrs` off and passes `{checked, indeterminate, disabled}`.
+9. **Data attributes.** The root and box carry each Prime's `data-p-*` and `data-p` attributes.
+10. **Vue CheckboxGroup (ruling D2).** `UCheckboxGroup` holds one array (`v-model`) for the `UCheckbox` components in its slot, which read and write it through the `$pcCheckboxGroup` context. It gives them its `name`, or a generated one after mount, and its `invalid` state. Its root class is `u-checkbox-group u-component`, styled by `@ultimate/uix-styles/checkboxgroup` (`display: inline-flex`). It ships as `./checkbox-group`.
+
+**Choices made while implementing (not separately ruled; they stay as written unless this ADR is amended).** Items 1 to 11 were listed with the plan and approved with it; items 12 to 30 came up while implementing.
+
+1. The React ref handle is `{focus, getElement, getInput}`, so `UCheckbox` is a `forwardRef` object; the export tests expect `"object"`.
+2. `UCheckIcon` and `UMinusIcon` are added to ng-core `icons`, with PrimeNG's path data.
+3. Angular `binary` behaves as in PrimeNG: without it the value is an array.
+4. Angular drops its own Space handler and leaves Space to the native input; readonly puts back the native `checked`; the control is marked touched on blur, not on change.
+5. The root classes follow each Prime, including `p-highlight` where PrimeNG and PrimeReact set it.
+6. Rating's `renderIcon` moves into react-core, and Rating and Checkbox both use it.
+7. React moves focus back to the input after `onChange`, as PrimeReact does.
+8. Angular does not carry PrimeNG's deprecated `styleClass` (row A29, I), the `formControl` input, the `p-checkBox` and `p-check-box` selector aliases or `pTemplate`.
+9. React imports the shared `@ultimate/uix-styles/checkbox` stylesheet.
+10. Component metadata, skills and the AI context are updated and regenerated.
+11. Row 14 `ptOptions` stays P (ADR-080).
+12. Angular binds `autofocus` through `UAutoFocus`. PrimeNG declares the input and binds it nowhere.
+13. Angular adds `aria-invalid` for `invalid`, which PrimeNG does not set; React and Vue set it only while invalid.
+14. The default icons are hidden from assistive technology with `aria-hidden` in all three; the native input carries the state.
+15. Angular also guards the change against `disabled`, as PrimeNG's click handler does, and writes the native `checked` and `indeterminate` back after every change.
+16. Angular's indeterminate state is a `linkedSignal` of the `indeterminate` input, so a later change of the input still applies after a user change. A missing array value counts as empty in Angular and Vue.
+17. Angular adds one CSS rule that sizes the `svg` inside `u-check-icon` and `u-minus-icon`, because those are host elements around their `svg`.
+18. Angular exports the `UCheckboxChangeEvent` and `UCheckboxIconContext` types.
+19. Angular's `writeControlValue` marks the view for check, so an array changed in place and written again re-renders.
+20. React adds `u-checkbox-checked` to the checked root, because the shared stylesheet selects it; the old `u-checkbox-box-checked` class is gone.
+21. React puts `aria-*` props and `tabIndex` on the input only and every other prop on the root. PrimeReact also leaves the `aria-*` props on the root.
+22. React's `autoFocus` is the native attribute rather than PrimeReact's effect.
+23. React does not carry `React.memo`, the `props` entry of the ref handle, the `focused` state, the `tooltip` section or the imperative resync of the input's `checked`.
+24. The react-core `UCheckIcon` forwards other `svg` attributes and takes `spin`, and react-core exports `renderIcon`, `UIconSource` and `UIconSlotProps`; Rating's `URatingIcon` and `URatingIconProps` alias them.
+25. Vue's `data-p` reads the `invalid` prop, and the input name falls back to the `name` prop, because `$formName` and `$invalid` come from the forms integration (ADR-076).
+26. Vue's base no longer shadows `cx` or `mounted`, and declares `invalid` and `name`.
+27. `UCheckboxGroup` declares `name` and `invalid` itself and provides only `$pcCheckboxGroup`, not `$parentInstance`.
+28. The size classes are `u-inputfield-sm` and `u-inputfield-lg`, the names the shared IconField stylesheet selects; the shared state classes stay `p-*`.
+29. The Angular story, the Angular browser spec and the Angular playground's proof page name the checkbox through `inputId` and an external `<label for>`. The comments in the React browser spec and in the React and Vue SSR hydration specs no longer describe React's old hand-written CSS and its zero-size box; their assertions are unchanged.
+30. Tests are named after the behaviour they check, not after row numbers.
+
+**Divergences from Prime.**
+
+1. Angular sets the native `indeterminate` property (ruling D3); PrimeNG does not.
+2. React row 10 is I: the tooltip is composition through `UTooltip` (ruling D5).
+3. Angular row A29 is I: `styleClass` is deprecated in PrimeNG and not carried (choice 8).
+4. `variant` has no fallback to a global `inputStyle`, because Ultimate's config has none, so row A19 stays P in all three (ruling 1A).
+5. `ptOptions` has no visible effect beyond a `mergeProps` function until the global `pt` source exists (ADR-080), so row 14 stays P.
+6. Vue does not register with a form (`formField`, `$formName`, `$invalid`), so row A31 stays M until the Vue Forms spec (ADR-076).
+7. Angular adds `aria-invalid` and binds `autofocus` (choices 12 and 13); React puts `aria-*` props on the input only (choice 21).
+
+**Classification after this ticket** (C complete, P partial, M missing, I intentional, N absent from the corresponding Prime; rows 1 to 17 in the Phase 4 matrix order, then A18 to A31; values are Angular / React / Vue; from a re-read of the pinned sources and the specs in this ticket; the Phase 4 report is not edited, and nothing here is browser-verified). `PN` is PrimeNG `checkbox/checkbox.ts`, `PR` PrimeReact `checkbox/Checkbox.js` and `PV` PrimeVue `checkbox/Checkbox.vue`.
+
+| Row | Capability                               | Before    | After     | Evidence                                                                          |
+| --- | ---------------------------------------- | --------- | --------- | --------------------------------------------------------------------------------- |
+| 1   | `trueValue`/`falseValue`                 | M / C / C | C / C / C | `PN:176-181,216,286`; `PR:32-63`; `PV:80-90,118-121`                              |
+| 2   | Array membership                         | M / N / P | C / N / C | `PN:216,263-296`; `PV:82-90,121`; PrimeReact has no array branch                  |
+| 3   | Indeterminate, cleared on change         | M / N / C | C / N / C | `PN:151,219,253-256,291-293`; `PV:50-67,92-111`                                   |
+| 4   | Disabled                                 | C / C / C | C / C / C | `PN:298-302`; `PR:37`; `PV:81`                                                    |
+| 5   | Readonly                                 | M / C / C | C / C / C | `PN:166,298-302`; `PR:37`; `PV:14,81`                                             |
+| 6   | Focus callback                           | M / M / M | C / C / C | `PN:205-206,304-307`; `PR:74-77`; `PV:19,101-103`                                 |
+| 7   | Blur callback                            | M / M / M | C / C / C | `PN:211,310-313`; `PR:79-82`; `PV:20,104-106`                                     |
+| 8   | Imperative focus                         | M / C / N | C / C / N | `PN:315-317`; `PR:84-89`; PrimeVue has no focus method                            |
+| 9   | Custom icon                              | M / M / M | C / C / C | `PN:75-82,161,224-251`; `PR:147-166`; `PV:25-28`                                  |
+| 10  | Tooltip                                  | N / C / N | N / I / N | `PR:106,175` (ruling D5)                                                          |
+| 11  | `aria-label`                             | C / M / C | C / C / C | `PN:66,120`; `PR:123,139`; `PV:17`                                                |
+| 12  | `aria-labelledby`                        | M / M / C | C / C / C | `PN:65,115`; `PR:123,139`; `PV:16`                                                |
+| 13  | `pt`                                     | M / M / M | C / C / C | `PN:69,74,77-80,259-261`; `PR:16-27,107-161`; `PV:2,24-27,68-79`                  |
+| 14  | `ptOptions`                              | M / M / M | P / P / P | ADR-080                                                                           |
+| 15  | `unstyled`                               | P / M / M | C / C / C | `PR:16,27`; PrimeVue `checkbox/style/CheckboxStyle.js`                            |
+| 16  | Per-instance `dt`                        | P / N / M | C / N / C | PrimeReact has no per-instance `dt` (`componentbase/ComponentBase.js:420-423`)    |
+| 17  | Aura tokens and preset key               | C / P / C | C / C / C | PrimeNG `checkbox/style/checkboxstyle.ts:1-31`; PrimeReact `CheckboxBase.js:4-15` |
+| A18 | `invalid` class and `aria-invalid`       | M / P / C | C / C / C | PrimeNG style `:22`; `PR:137`, `CheckboxBase.js:12`; `PV:18`                      |
+| A19 | `variant` filled                         | M / M / C | P / P / P | `PN:238`; `CheckboxBase.js:13`; no global `inputStyle` (ruling 1A)                |
+| A20 | `size`                                   | M / N / P | C / N / C | `PN:193`, PrimeNG style `:24-25`; PrimeVue `CheckboxStyle.js`                     |
+| A21 | `inputId`, `name`, `required`, tab index | M / P / C | C / C / C | `PN:56-62,105-130`; `PR:126-136`; `PV:5-15`                                       |
+| A22 | `inputClass` and `inputStyle`            | M / N / C | C / N / C | `PN:67-68,135,146`; `PV:7-8`                                                      |
+| A23 | `autofocus`                              | M / C / N | C / C / N | `PN:171`; `PR:99-102`                                                             |
+| A24 | `data-p-*` and `data-p`                  | M / M / M | C / C / C | `PN:74-93,330-338`; `PR:113-114,157-158`; `PV:2,24,123-131`                       |
+| A25 | Change event payload                     | M / P / C | C / C / C | `PN:199,295`; `PR:40-72`; `PV:44,97`                                              |
+| A26 | Angular `.ng-invalid.ng-dirty` rule      | M / N / N | C / N / N | PrimeNG style `:9-11`                                                             |
+| A27 | Root classes and other props on the root | C / P / P | C / C / C | PrimeNG style `:18-26`; `PR:108-119`; PrimeVue `CheckboxStyle.js`, `PV:43`        |
+| A28 | CheckboxGroup                            | N / N / M | N / N / C | PrimeVue `checkboxgroup/CheckboxGroup.vue`, `BaseCheckboxGroup.vue` (ruling D2)   |
+| A29 | `styleClass`                             | M / N / N | I / N / N | `PN:89,141` (choice 8)                                                            |
+| A31 | Vue `formField`, `$formName`, `$invalid` | N / N / M | N / N / M | `PV:106,116,125` (ADR-076)                                                        |
+
+- **Angular:** C 24, P 2, M 0, I 1, N 3. Open: row 14 (P, ADR-080) and A19 (P, no global `inputStyle`). Row A29 is I. N rows: 10, A28, A31.
+- **React:** C 18, P 2, M 0, I 1, N 9. Open: rows 14 and A19 (P). Row 10 is I. N rows: 2, 3, 16, A20, A22, A26, A28, A29, A31.
+- **Vue:** C 22, P 2, M 1, I 0, N 5. Open: rows 14 and A19 (P) and A31 (M, Vue Forms spec). N rows: 8, 10, A23, A26, A29.
+- Before columns: rows 1 to 17 are the Phase 4 report's values; rows A18 to A31 are the Phase 1 re-read for this ticket. Row A30 (the Ultimate-only Angular `label`) is not counted.
+- The specs are `packages/ng/src/checkbox/checkbox.spec.ts`, `packages/react/src/checkbox/checkbox.spec.tsx`, `packages/vue/src/checkbox/checkbox.spec.ts`, `packages/vue/src/checkbox-group/checkbox-group.spec.ts`, `packages/react-core/src/icons/render-icon.spec.tsx` and `packages/ng-core/src/icons/icons.spec.ts`.
+
+**Consequences.**
+
+- **Breaking for Angular callers.** Without `binary` the value is an array and the checkbox adds or removes `value`; set `binary` for a boolean. The `label` input is gone (ruling D4). The control is marked touched on blur, not on change.
+- **Breaking for React callers.** `tooltip` and `tooltipOptions` are gone (ruling D5); wrap the checkbox in `UTooltip`. `UCheckbox` is a `forwardRef` component whose ref is the handle, the `u-checkbox-box-checked` class is gone, and the CSS comes from `@ultimate/uix-styles/checkbox`.
+- The three checkboxes now draw the same Aura structure. React's look changes most, because its hand-written CSS is replaced; the Angular checked box gains its icon. Visual baselines that show a checkbox change and need the user's review before they are updated.
+- `@ultimate/uix-styles` gains the `checkboxgroup` export and `@ultimate/vue` the `./checkbox-group` subpath. react-core gains `renderIcon`, which adds to its bundle size.
+- Tests assert the rows above in jsdom. They do not check the rendered look, real focus order or screen-reader output; browser end-to-end tests were not run for this ticket.
