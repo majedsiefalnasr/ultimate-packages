@@ -88,3 +88,90 @@ describe("URadioButton", () => {
     expect(ref.current?.getElement()).toBeInstanceOf(HTMLDivElement);
   });
 });
+
+describe("URadioButton — input attributes, pass-through and styling", () => {
+  const root = (container: HTMLElement) => container.firstElementChild as HTMLElement;
+
+  it("puts required and tabIndex on the native input", () => {
+    render(<URadioButton checked={false} required tabIndex={3} />);
+    const input = screen.getByRole("radio");
+    expect(input).toBeRequired();
+    expect(input).toHaveAttribute("tabindex", "3");
+  });
+
+  it("puts aria-label and aria-labelledby on the native input", () => {
+    render(<URadioButton checked={false} aria-label="Accept" aria-labelledby="terms" />);
+    const input = screen.getByRole("radio");
+    expect(input).toHaveAttribute("aria-label", "Accept");
+    expect(input).toHaveAttribute("aria-labelledby", "terms");
+  });
+
+  it("calls onFocus and onBlur from the native input", () => {
+    const onFocus = vi.fn();
+    const onBlur = vi.fn();
+    render(<URadioButton checked={false} onFocus={onFocus} onBlur={onBlur} />);
+    const input = screen.getByRole("radio");
+    fireEvent.focus(input);
+    fireEvent.blur(input);
+    expect(onFocus).toHaveBeenCalledOnce();
+    expect(onBlur).toHaveBeenCalledOnce();
+  });
+
+  it("puts other attributes on the root, not the input", () => {
+    const { container } = render(<URadioButton checked={false} data-testid="accept" />);
+    expect(root(container)).toHaveAttribute("data-testid", "accept");
+    expect(screen.getByRole("radio")).not.toHaveAttribute("data-testid");
+  });
+
+  it("applies the state and variant classes and data attributes", () => {
+    const { container } = render(<URadioButton checked disabled invalid variant="filled" />);
+    for (const name of [
+      "u-radio-button",
+      "u-radio-button-checked",
+      "p-disabled",
+      "p-invalid",
+      "p-variant-filled",
+    ]) {
+      expect(root(container)).toHaveClass(name);
+    }
+    expect(root(container)).toHaveAttribute("data-p-checked", "true");
+    expect(root(container)).toHaveAttribute("data-p-disabled", "true");
+  });
+
+  it("applies pass-through attributes with the checked and disabled context", () => {
+    const { container } = render(
+      <URadioButton
+        checked
+        pt={{
+          root: { "data-slot": "root" },
+          input: { "data-slot": "input" },
+          box: ({ context }: { context: { checked: boolean; disabled: boolean } }) => ({
+            "data-slot": `box-${context.checked}-${context.disabled}`,
+          }),
+          icon: { "data-slot": "icon" },
+        }}
+      />
+    );
+    expect(root(container)).toHaveAttribute("data-slot", "root");
+    expect(root(container)).toHaveAttribute("data-pc-name", "radiobutton");
+    expect(screen.getByRole("radio")).toHaveAttribute("data-slot", "input");
+    expect(container.querySelector(".u-radio-button-box")).toHaveAttribute(
+      "data-slot",
+      "box-true-false"
+    );
+    expect(container.querySelector(".u-radio-button-icon")).toHaveAttribute("data-slot", "icon");
+  });
+
+  it("renders no Ultimate classes when unstyled", () => {
+    const { container } = render(<URadioButton checked unstyled />);
+    expect(container.querySelector("[class*='u-radio-button']")).toBeNull();
+  });
+
+  it("registers the shared radiobutton styles", () => {
+    render(<URadioButton checked={false} />);
+    const css = Array.from(document.querySelectorAll("style"))
+      .map((style) => style.textContent)
+      .join("");
+    expect(css).toContain(".u-radio-button-sm");
+  });
+});
