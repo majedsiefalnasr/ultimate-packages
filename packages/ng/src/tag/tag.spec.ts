@@ -70,6 +70,20 @@ describe("UTag — per-instance unstyled and dt (F15 pilot)", () => {
     document.head.querySelectorAll("style[data-u-ng-style]").forEach((el) => el.remove());
   });
 
+  it("projects a custom icon element marked with tagIcon (row 04)", () => {
+    @Component({
+      standalone: true,
+      imports: [UTag],
+      template: `<u-tag><svg tagIcon class="custom-icon"></svg>Star</u-tag>`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector(".u-tag > .custom-icon")).not.toBeNull();
+    expect(fixture.nativeElement.querySelector(".u-tag-label .custom-icon")).toBeNull();
+    expect(fixture.nativeElement.querySelector(".u-tag-label")?.textContent?.trim()).toBe("Star");
+  });
+
   it("renders no Ultimate classes when unstyled, and keeps the icon classes clean", () => {
     @Component({
       standalone: true,

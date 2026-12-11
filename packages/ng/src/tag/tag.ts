@@ -21,8 +21,9 @@ import { tagStyleModule } from "./tag-style";
  * projection convention — real source both accepts a `value` @Input and
  * `<ng-content>`; this port uses `<ng-content>` as the primary content path,
  * same precedent as `UMessage`). Deliberately excludes real source's custom
- * icon `TemplateRef` override — same "smaller surface than upstream"
- * precedent as every sibling component.
+ * icon `TemplateRef` override; a custom icon is projected with the `tagIcon`
+ * attribute instead (row 04). Same "smaller surface than upstream" precedent
+ * as every sibling component.
  */
 @Component({
   standalone: true,
@@ -31,6 +32,7 @@ import { tagStyleModule } from "./tag-style";
     @if (icon()) {
       <span [class]="iconClass()"></span>
     }
+    <ng-content select="[tagIcon]"></ng-content>
     <span [class]="cx('label')"
       ><ng-content>{{ value() }}</ng-content></span
     >
