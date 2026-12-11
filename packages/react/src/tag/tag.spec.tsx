@@ -2,6 +2,7 @@ import * as React from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { UTag } from "./tag";
+import { tagStyleModule } from "./tag-style";
 
 describe("UTag", () => {
   it("renders children", () => {
@@ -53,6 +54,16 @@ describe("UTag — root attributes and style (rows 07 and 09)", () => {
     expect(root.style.color).toBe("red");
     expect(root.className).toContain("mine");
     expect(root.className).toContain("u-tag");
+  });
+});
+
+// Row 10: the style reads the Aura `tag` tokens from the shared module (ADR-082).
+describe("UTag — shared style (row 10)", () => {
+  it("reads the Aura tag tokens, with no hard-coded colours or --u-tag fallbacks", () => {
+    expect(tagStyleModule.css).toContain("dt('tag.primary.background')");
+    expect(tagStyleModule.css).toContain("dt('tag.warn.background')");
+    expect(tagStyleModule.css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    expect(tagStyleModule.css).not.toContain("--u-tag");
   });
 });
 
