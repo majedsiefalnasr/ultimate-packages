@@ -1216,5 +1216,29 @@
     "ultimateDestination": "packages/ng/src/color-picker/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel that re-exports `UColorPicker` and its change-event type. It shares only the exported component name with the compared upstream entry point."
+  },
+  {
+    "originalPath": "packages/primeng/src/radiobutton/radiobutton.ts",
+    "ultimateDestination": "packages/ng/src/radio-button/radio-button.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeNG RadioButton. Template and public surface follow upstream on UBaseEditableHolder; value matching stays strict (===) and name exclusivity is left to the browser instead of upstream's RadioControlRegistry. styleClass is not ported."
+  },
+  {
+    "originalPath": "packages/primeng/src/radiobutton/style/radiobuttonstyle.ts",
+    "ultimateDestination": "packages/ng/src/radio-button/radio-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Class names and the ng-invalid rule follow upstream with u- prefixes; the structural CSS is imported from @ultimate/uix-styles/radiobutton (ADR-082)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/radio-button/radio-button.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored tests."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/radio-button/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel."
   }
 ]
