@@ -8,6 +8,7 @@ const load = () => JSON.parse(readFileSync("scripts/inventory/vue-choice-range.j
 const run = (input) => inventory({ root: process.cwd(), input });
 const families = [
   "checkbox",
+  "checkbox-group",
   "knob",
   "radio-button",
   "rating",
@@ -72,13 +73,21 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
   const terms = {
     "vue.checkbox": [
       "update:indeterminate",
-      "never emitted",
+      "$pcCheckboxGroup",
+      "ptmi('root')",
       "UMinusIcon",
       "createBaseInput",
       "u-checkbox-sm",
       "@ultimate/uix-styles/checkbox",
     ],
-    "vue.radio-button": ["binary", "!!dValue", "createBaseInput", "never reads the inherited"],
+    "vue.radio-button": [
+      "binary",
+      "!!dValue",
+      "createBaseInput",
+      "clearSiblings",
+      "ptmi",
+      "@ultimate/uix-styles/radiobutton",
+    ],
     "vue.toggle-button": [
       "createBaseEditableHolder",
       "dValue === true",
@@ -95,26 +104,39 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
       "never applied",
     ],
     "vue.rating": [
-      "synthetic FocusEvent",
+      "native radio focus and blur events",
       "rate",
       "no readonly or disabled guard",
-      "dValue - 1",
+      "onicon",
       "hidden-accessible",
+      "ptmi('root')",
     ],
     "vue.slider": [
-      "never bound",
-      "NaN",
+      "touchmove",
+      "inset-inline-start",
       "any other orientation",
       "no ordering guard",
       "slideend",
-      'tabindex="0"',
+      "ariaLabel",
     ],
-    "vue.knob": ["bare clamped number", "event.code", "fixed 10", "without a guard", "{value}"],
+    "vue.knob": [
+      "bare clamped number",
+      "event.code",
+      "fixed 10",
+      "without a guard",
+      "{value}",
+      "ptmi('root')",
+      "touchstart",
+    ],
   };
   for (const [id, list] of Object.entries(terms))
     for (const term of list) assert.ok(by(id).surface.includes(term), `${id}: ${term}`);
   for (const record of load().records) {
-    assert.ok(record.relationships.includes("package.ultimate.themes.presets"), record.id);
+    assert.equal(
+      record.relationships.includes("package.ultimate.themes.presets"),
+      record.id !== "vue.checkbox-group",
+      `${record.id}: the Aura preset has no checkboxgroup key`
+    );
     assert.equal(
       record.relationships.includes("package.ultimate.component-metadata.records"),
       record.id === "vue.checkbox",

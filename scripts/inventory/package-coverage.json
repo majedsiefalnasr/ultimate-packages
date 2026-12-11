@@ -755,6 +755,10 @@
       "tickets": [108]
     },
     {
+      "id": "package.ultimate.react.badge",
+      "tickets": [108]
+    },
+    {
       "id": "package.ultimate.react.block-ui",
       "tickets": [123]
     },
@@ -872,6 +876,10 @@
     },
     {
       "id": "package.ultimate.react.input-chips",
+      "tickets": [111]
+    },
+    {
+      "id": "package.ultimate.react.input-group",
       "tickets": [111]
     },
     {
@@ -1215,6 +1223,10 @@
       "tickets": [145]
     },
     {
+      "id": "package.ultimate.uix-styles.avatar",
+      "tickets": [146]
+    },
+    {
       "id": "package.ultimate.uix-styles.badge",
       "tickets": [146]
     },
@@ -1231,11 +1243,67 @@
       "tickets": [146]
     },
     {
+      "id": "package.ultimate.uix-styles.checkboxgroup",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.chip",
+      "tickets": [146]
+    },
+    {
       "id": "package.ultimate.uix-styles.dialog",
       "tickets": [146]
     },
     {
       "id": "package.ultimate.uix-styles.root",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.floatlabel",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.iconfield",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.iftalabel",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.inputgroup",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.textarea",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.toggleswitch",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.slider",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.radiobutton",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.tag",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.rating",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.knob",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.colorpicker",
       "tickets": [146]
     },
     {
@@ -1372,6 +1440,10 @@
     },
     {
       "id": "package.ultimate.vue.checkbox",
+      "tickets": [115]
+    },
+    {
+      "id": "package.ultimate.vue.checkbox-group",
       "tickets": [115]
     },
     {

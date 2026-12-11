@@ -1,5 +1,6 @@
 export * from "./avatar";
 export * from "./avatar-group";
+export * from "./badge";
 export * from "./block-ui";
 export * from "./button";
 export * from "./button-group";
@@ -35,6 +36,7 @@ export * from "./file-upload";
 export * from "./key-filter";
 export * from "./float-label";
 export * from "./icon-field";
+export * from "./input-group";
 export * from "./input-chips";
 export * from "./mention";
 export * from "./multi-state-checkbox";

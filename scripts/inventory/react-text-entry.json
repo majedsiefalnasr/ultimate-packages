@@ -14,7 +14,8 @@
         "packages/react/src/float-label",
         "packages/react/src/icon-field",
         "packages/react/src/input-chips",
-        "packages/react/src/mention"
+        "packages/react/src/mention",
+        "packages/react/src/input-group"
       ],
       "entries": [
         {
@@ -88,6 +89,14 @@
         {
           "subpath": "./mention",
           "source": "packages/react/src/mention/index.ts"
+        },
+        {
+          "subpath": ".",
+          "source": "packages/react/src/input-group/index.ts"
+        },
+        {
+          "subpath": "./input-group",
+          "source": "packages/react/src/input-group/index.ts"
         }
       ]
     }
@@ -98,8 +107,8 @@
       "name": "React UInputText",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled native text input with invalid/variant/fluid state classes.",
-      "surface": "UInputText and UInputTextProps expose a forwarded HTMLInputElement ref plus an inputRef prop; both are merged by an internal setRef (forwardRef callback or object, then inputRef). UInputTextProps extends Omit<InputHTMLAttributes<HTMLInputElement>, value|onChange|size> and adds value?:string, onChange?:ChangeEventHandler, invalid, variant:filled|outlined, fluid and inputRef. The component renders a single native input with type=\"text\", disabled, aria-invalid when invalid, and className = cx(root with invalid/variantFilled/fluid/disabled) plus className; the rest spread comes last, so rest can override type and other attributes. InputTextClassesParams declares a filled param that the component never passes: the u-inputtext-filled class is never set by the component, and variant=outlined has no distinct class (only variant=filled adds u-inputtext-variant-filled). inputTextStyleModule defines classes u-inputtext/u-component, -disabled, -filled, -invalid, -variant-filled, -fluid and --u-inputtext-* CSS variables. componentName is input-text while the Aura registry key is inputtext, so registry existence is not proof of token resolution. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/input-text. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Native text input with value-derived filled state, invalid/variant/size/fluid classes, pass-through and unstyled; controlled or uncontrolled.",
+      "surface": "UInputText and UInputTextProps expose a forwarded HTMLInputElement ref plus an inputRef prop; both are merged by an internal setRef (forwardRef callback or object, then inputRef). UInputTextProps extends Omit<InputHTMLAttributes<HTMLInputElement>, value|onChange|size> and adds value?:string, onChange?:ChangeEventHandler, invalid, variant:filled|outlined, size:small|large (the visual size, so the native size attribute is reachable only through pt.root), fluid, inputRef, unstyled, pt and ptOptions. The component renders a single native input with type=\"text\" (overridable by the rest props), aria-invalid when invalid, and merges its own props, the rest, the root class and ptm('root') through useMergeProps. p-filled follows the value: for a controlled value it is the value being non-empty, for an uncontrolled input it is state seeded from defaultValue and updated on change. Root classes: u-inputtext u-component, p-filled, p-invalid, p-variant-filled, u-inputtext-fluid, u-inputtext-sm and u-inputtext-lg; variant=outlined has no distinct class, and no disabled class is emitted (the shared CSS styles :disabled). useComponentBase receives componentName inputtext (the Aura registry key), the style module and unstyled, so unstyled drops the Ultimate classes. The style module's CSS is the shared @ultimate/uix-styles/inputtext module (ADR-082). keyfilter, tooltip and validatePattern are not props: useKeyFilter and UTooltip are separate composition (ADR-086, rows 12 to 14 are I). React has no per-instance dt, as PrimeReact. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/input-text. useComponentBase and createPassThrough from @ultimate/react-core own cx class resolution, style registration and ptm; those are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/input-text/index.ts",
         "packages/react/src/input-text/input-text.tsx",
@@ -121,16 +130,24 @@
           "contains": "export const inputTextStyleModule"
         },
         {
-          "path": "packages/react/src/input-text/input-text-style.ts",
-          "contains": "filled?: boolean"
-        },
-        {
           "path": "packages/react/src/index.ts",
           "contains": "export * from \"./input-text\";"
         },
         {
           "path": "packages/react/package.json",
           "contains": "\"./input-text\": {"
+        },
+        {
+          "path": "packages/react/src/input-text/input-text-style.ts",
+          "contains": "\"p-filled\": params.filled,"
+        },
+        {
+          "path": "packages/react/src/input-text/input-text-style.ts",
+          "contains": "import { style as inputTextStyle } from \"@ultimate/uix-styles/inputtext\";"
+        },
+        {
+          "path": "packages/react/src/input-text/input-text.tsx",
+          "contains": "componentName: \"inputtext\","
         }
       ],
       "relationships": [
@@ -165,8 +182,8 @@
       "name": "React UInputTextarea",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled native textarea with optional auto-resize.",
-      "surface": "UInputTextarea and UInputTextareaProps expose a forwarded HTMLTextAreaElement ref plus inputRef. UInputTextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, value|onChange> and adds value, onChange, invalid, variant:filled|outlined, fluid, autoResize and inputRef. With autoResize the component keeps a cachedScrollHeight ref, a resize() routine that resets height and sets it from scrollHeight, an effect keyed on autoResize and rest.value, and an onInput wrapper that calls resize and then the consumer onInput. autoResize adds the -resizable class. InputTextareaClassesParams declares filled but the component never passes it: the filled class is never set by the component; variant=outlined has no distinct class. inputTextareaStyleModule defines the u-inputtextarea classes. componentName is input-textarea while the Aura registry key is textarea (name mismatch; registry existence is not proof of resolution). Exports are named from @ultimate/react and @ultimate/react/input-textarea. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Native textarea, controlled or uncontrolled, with optional auto-resize.",
+      "surface": "UInputTextarea and UInputTextareaProps expose a forwarded HTMLTextAreaElement ref plus inputRef. UInputTextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, value|onChange> and adds value, onChange, invalid, variant:filled|outlined, size:small|large, fluid, autoResize, inputRef, unstyled, pt and ptOptions. With autoResize the component keeps a cachedScrollHeight ref and a resize() routine that resets height and sets it from scrollHeight, caps it at an inline max-height only when one is set, and runs from an effect keyed on autoResize and value, and from the input, focus, blur and keyup handlers, each of which calls the consumer handler. p-filled follows the value and is tracked in state for an uncontrolled defaultValue. The remaining props are merged with ptm('root') through useMergeProps. autoResize adds the u-textarea-resizable class. The root class is u-textarea u-component plus p-filled, p-invalid, p-variant-filled, u-textarea-fluid, u-textarea-resizable and u-textarea-sm or u-textarea-lg. componentName and the pass-through key are textarea, the Aura registry key. keyfilter and tooltip are separate composition, not props (ADR-097). Exports are named from @ultimate/react and @ultimate/react/input-textarea. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The style module imports the shared @ultimate/uix-styles/textarea CSS (ADR-082). The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/input-textarea/index.ts",
         "packages/react/src/input-textarea/input-textarea.tsx",
@@ -229,7 +246,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Masked text input with buffer-based slot editing.",
-      "surface": "UInputMask, UInputMaskProps and UInputMaskChangeEvent{originalEvent,value,target{name,id,value}}. UInputMaskProps is a closed prop list with no native attribute spread: value:string|null, mask (required), slotChar default _, autoClear default true, unmask default false, onChange(event), onComplete({originalEvent,value}), disabled, readOnly, invalid, variant, fluid, name, id, placeholder, className and inputRef. Consumer onFocus/onBlur/onKeyDown and other native attributes are not accepted. Forwarded HTMLInputElement ref. A buffer/mask algorithm is ported from PrimeReact: definitions 9, a and * plus ? for optional tail; the regex slots are unanchored per-character tests (unanchored). Handlers: onFocus, onBlur, onKeyDown (Backspace/Delete/Escape), onKeyPress (React keypress, deprecated), onInput and onPaste; onChange is also invoked from blur and key handling, not only from typing. A single effect depends on [mask, value] with an eslint-disable comment, so updateValue/initMask are not in the dependency list; the last-required-position ref is not reset when mask changes. Mobile (Android/iOS) branches are excluded. inputMaskStyleModule and the source-only InputMaskClassesParams resolver contract (not a barrel export) reuse --u-inputtext-* variables with fallbacks; the Aura registry has no inputmask module. Exports from @ultimate/react and @ultimate/react/input-mask. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "UInputMask, UInputMaskProps and UInputMaskChangeEvent{originalEvent,value,target{name,id,value}}. UInputMaskProps extends the native input attributes (without value, defaultValue, onChange and size) and adds value:string|null, mask (required), slotChar default _, autoClear default true, characterPattern, keepBuffer, unmask default false, onChange(event), onComplete({originalEvent,value}), invalid, variant, size ('small'|'large'), fluid, inputRef, unstyled, pt and ptOptions. Native attributes spread onto the input, and the caller's onFocus, onBlur, onKeyDown, onKeyPress, onInput, onPaste, onCompositionStart and onCompositionEnd are chained with the component's own handlers. Forwarded HTMLInputElement ref. A buffer/mask algorithm is ported from PrimeReact: definitions 9, a and * plus ? for the optional tail. Behaviors: Backspace and Delete (Delete removes the character at a collapsed caret), Escape (restores the value held at focus), Enter (finalizes), a composition guard, a deferred paste reformat, an Android Chrome branch, a caret timeout that is cleaned up on unmount, and an echo check that skips re-applying a value the input already holds, so a controlled parent cannot wipe an incomplete value while the user types. onChange is also invoked from blur and key handling. The component calls createPassThrough with the name inputmask and merges ptm('root') onto the input. inputMaskStyleModule registers the shared @ultimate/uix-styles/inputtext CSS under the inputtext key (ADR-095), because react-core has no additional-keys support; root classes are u-inputmask u-inputtext u-component with p-filled, p-invalid, p-variant-filled, u-inputtext-fluid, u-inputtext-sm and u-inputtext-lg. The source-only InputMaskClassesParams resolver contract is not a barrel export. The Aura registry has no inputmask module. Mobile and IME paths are tested with simulated events only. Exports from @ultimate/react and @ultimate/react/input-mask. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/input-mask/index.ts",
         "packages/react/src/input-mask/input-mask.tsx",
@@ -247,6 +264,10 @@
         {
           "path": "packages/react/src/input-mask/input-mask.tsx",
           "contains": "export interface UInputMaskProps"
+        },
+        {
+          "path": "packages/react/src/input-mask/input-mask.tsx",
+          "contains": "createPassThrough(\"inputmask\""
         },
         {
           "path": "packages/react/src/input-mask/input-mask-style.ts",
@@ -422,7 +443,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Wrapper span that hosts a floating label variant around an input.",
-      "surface": "UFloatLabel and UFloatLabelProps{variant?:in|on|over (default over), className?, children?}; no native props. forwardRef<HTMLSpanElement>. Renders a span with cx(root, {variant}) around children. floatLabelStyleModule root class function yields u-float-label with -over/-on/-in. The CSS uses :has() selectors keyed on u-input-text, u-textarea, u-filled, u-invalid and u-inputwrapper-* class names; UInputText and UInputTextarea render u-inputtext and u-inputtextarea with u-inputtext-filled/-invalid, so these selectors does not match the sibling components' classes by default. The spec and stories add class names such as u-input-text and u-filled by hand. Aura key floatlabel; componentName float-label. Exports from @ultimate/react and @ultimate/react/float-label. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "UFloatLabel and UFloatLabelProps (extends React.HTMLAttributes<HTMLSpanElement>; variant?:in|on|over (default over), unstyled?, pt?, ptOptions?). forwardRef<HTMLSpanElement>. Renders a span that merges the remaining props, the root class and ptm('root') around children. floatLabelStyleModule root class function yields u-float-label with -over/-on/-in. The CSS is the shared @ultimate/uix-styles/floatlabel module (ADR-082), so it reads the Aura floatlabel tokens and matches Angular and Vue; it keys the float state on the classes the sibling fields emit (u-inputtext, u-textarea, p-filled, p-invalid), so the filled and invalid label states apply to UInputText. React has no per-instance dt (PrimeReact has none). The decisions are in ADR-090. Aura key floatlabel; componentName floatlabel. Exports from @ultimate/react and @ultimate/react/float-label. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The style module imports @ultimate/uix-styles/floatlabel. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/float-label/index.ts",
         "packages/react/src/float-label/float-label.tsx",
@@ -485,7 +506,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Layout wrapper placing an icon beside an input, plus the UInputIcon span.",
-      "surface": "UIconField, UInputIcon, UIconFieldProps{iconPosition:left|right (default left in code), className, children} and UInputIconProps{className, children}. UIconField is forwardRef<HTMLDivElement>; UInputIcon is forwardRef<HTMLSpanElement> and always sets aria-hidden=\"true\". iconPosition only toggles the root class u-icon-field-left or u-icon-field-right; the CSS has no rules for those two classes and positions icons through :first-child/:last-child. The doc comment names right as a default while the code defaults to left. CSS selectors for .u-input-text inside the field do not match the u-inputtext class rendered by UInputText. iconFieldStyleModule and inputIconStyleModule (root u-input-icon, empty CSS) are separate registrations; the Aura registry has iconfield but no inputicon key. Exports from @ultimate/react and @ultimate/react/icon-field. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "UIconField, UInputIcon, UIconFieldProps{iconPosition:left|right (default left, where PrimeReact defaults to right; ADR-091), unstyled, pt, ptOptions, className, children and the remaining div attributes} and UInputIconProps{unstyled, pt, ptOptions, className, children and the remaining span attributes}. UIconField is forwardRef<HTMLDivElement>; UInputIcon is forwardRef<HTMLSpanElement> and renders aria-hidden=\"true\" by default, merged first so an aria-hidden prop or a pt entry replaces it. Both merge their own class, the remaining props and ptm('root') through createPassThrough and useMergeProps. iconPosition only toggles the root class u-icon-field-left or u-icon-field-right; the CSS positions icons through :first-child/:last-child. The shared CSS is the @ultimate/uix-styles/iconfield module, keyed on u-inputtext and p-inputwrapper, so it reads the Aura iconfield tokens. iconFieldStyleModule and inputIconStyleModule (root u-input-icon, empty CSS) are separate registrations; componentNames are iconfield and inputicon, and the Aura registry has iconfield but no inputicon key. Exports from @ultimate/react and @ultimate/react/icon-field. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/icon-field/index.ts",
         "packages/react/src/icon-field/icon-field.tsx",
@@ -624,7 +645,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Textarea with trigger-character suggestion overlay.",
-      "surface": "UMention<T>, UMentionProps<T>, UMentionSearchEvent{originalEvent,trigger,query} and UMentionSelectEvent<T>{originalEvent,suggestion}. UMention is a generic function component and not a forwardRef: it accepts no ref. Props: value default empty, onChange(value), suggestions, field, trigger default @, delay default 0, autoHighlight default true, placeholder, disabled, rows default 3, inputId, className, onSearch, onSelect, onFocus, onBlur. The textarea has role=combobox, aria-expanded, aria-autocomplete=list and aria-activedescendant but no aria-controls although the list ul carries its own id. The search debounce uses setTimeout with delay and the timer is not cleared on unmount. Enter selects only when a highlight index is set. The overlay is an inline absolute div: no portal and no caret-based positioning. trigger is located with lastIndexOf on the text before the caret. mentionStyleModule is hard-coded CSS without tokens; the Aura registry has no mention key. Exports from @ultimate/react and @ultimate/react/mention. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "UMention<T>, UMentionProps<T>, UMentionChangeEvent, UMentionSearchEvent{originalEvent,trigger,query}, UMentionSelectEvent<T>{originalEvent,suggestion}, UMentionItemTemplateOptions{trigger,index} and UMentionRef{show,hide,focus,getElement,getOverlay,getInput}. UMention is React.forwardRef(UMentionInner) cast to a generic signature, so it keeps the suggestion type T and accepts a ref; the handle has no props entry. The textarea is UInputTextarea from the input-textarea record: every prop UMention does not name (variant, invalid, autoResize, placeholder, disabled, rows and other native attributes) goes to the textarea only, while id, className and style go to the root. Props: value (controlled) or defaultValue (uncontrolled), onChange(event) whose target is the textarea on typing and on picking a suggestion (ADR-105), onInput, onFocus, onBlur, suggestions, field (string or one per trigger; a dot path is resolved), trigger default @ (string or array), delay default 0, autoHighlight default true, scrollHeight default 200px, itemTemplate(suggestion, {trigger,index}), headerTemplate and footerTemplate (node or function of the props), inputId, inputRef, inputClassName, inputStyle, panelClassName, panelStyle, transitionOptions (@ultimate/uix-motion options over u-anchored-overlay), onSearch, onSelect, onShow, onHide, unstyled, pt (root, input, panel, items, item with trigger context and selected state) and ptOptions. The trigger is found on every keystroke with lastIndexOf on the text before the caret, and again on ArrowLeft/ArrowRight; the search debounce uses setTimeout with delay, and the timer is cleared on unmount by useUnmountEffect together with the overlay listeners, scroll handler and z-index. The panel opens only when the search returns suggestions and closes on a space, when the caret leaves the trigger's word, or on an empty result. ArrowDown/ArrowUp move the highlight without wrapping and scroll it into view; Enter selects only when a highlight index is set; Escape and Backspace over the trigger close. The panel is rendered in place through Portal appendTo=self, placed at the caret by getCursorOffset from @ultimate/uix-utils/dom, stacked by useZIndex, closed on an outside click by useOverlayListener, realigned on resize and on scroll of any scrollable ancestor by ConnectedOverlayScrollHandler, and animated by useMotion. The textarea has role=combobox, aria-haspopup=listbox, aria-expanded, aria-autocomplete=list, aria-controls naming the list ul while it is open, and aria-activedescendant; items are role=option with aria-selected. The root carries u-mention, p-inputwrapper, p-inputwrapper-filled and p-inputwrapper-focus, or data-p-inputwrapper-filled when unstyled. mentionStyleModule keeps the structural rules locally and paints the panel, list and items with dt() references to the Aura autocomplete overlay, list and option tokens; the Aura registry has no mention key, so mentionPresetKeys registers autocomplete as an additional preset key. MentionRootClassesParams{focused,filled} and MentionItemClassesParams{selected} type the class resolvers. Exports from @ultimate/react and @ultimate/react/mention. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. No scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/mention/index.ts",
         "packages/react/src/mention/mention.tsx",
@@ -638,7 +659,13 @@
         "@ultimate/react#UMentionSearchEvent",
         "@ultimate/react/mention#UMentionSearchEvent",
         "@ultimate/react#UMentionSelectEvent",
-        "@ultimate/react/mention#UMentionSelectEvent"
+        "@ultimate/react/mention#UMentionSelectEvent",
+        "@ultimate/react#UMentionChangeEvent",
+        "@ultimate/react/mention#UMentionChangeEvent",
+        "@ultimate/react#UMentionItemTemplateOptions",
+        "@ultimate/react/mention#UMentionItemTemplateOptions",
+        "@ultimate/react#UMentionRef",
+        "@ultimate/react/mention#UMentionRef"
       ],
       "evidence": [
         {
@@ -646,8 +673,48 @@
           "contains": "export interface UMentionProps"
         },
         {
+          "path": "packages/react/src/mention/mention.tsx",
+          "contains": "const UMentionBase = React.forwardRef(UMentionInner);"
+        },
+        {
+          "path": "packages/react/src/mention/mention.tsx",
+          "contains": "<UInputTextarea"
+        },
+        {
+          "path": "packages/react/src/mention/mention.tsx",
+          "contains": "event.target = input;"
+        },
+        {
+          "path": "packages/react/src/mention/mention.tsx",
+          "contains": "const position = getCursorOffset("
+        },
+        {
+          "path": "packages/react/src/mention/mention.tsx",
+          "contains": "scrollHandlerRef.current = new ConnectedOverlayScrollHandler("
+        },
+        {
+          "path": "packages/react/src/mention/mention.tsx",
+          "contains": "useUnmountEffect(() => {"
+        },
+        {
+          "path": "packages/react/src/mention/mention.tsx",
+          "contains": "\"aria-controls\": listVisible && suggestions ? listId : undefined,"
+        },
+        {
+          "path": "packages/react/src/mention/mention.tsx",
+          "contains": "const { ptm } = createPassThrough(\"mention\", { props: { pt, ptOptions } });"
+        },
+        {
           "path": "packages/react/src/mention/mention-style.ts",
           "contains": "export const mentionStyleModule"
+        },
+        {
+          "path": "packages/react/src/mention/mention-style.ts",
+          "contains": "export const mentionPresetKeys: readonly string[] = [\"autocomplete\"];"
+        },
+        {
+          "path": "packages/themes/src/presets/aura/index.ts",
+          "contains": "import { autocomplete } from \"./autocomplete\";"
         },
         {
           "path": "packages/react/src/index.ts",
@@ -661,8 +728,76 @@
       "relationships": [
         "package.ultimate.react.mention",
         "package.ultimate.react-core.base",
-        "package.ultimate.react-core.styling"
+        "package.ultimate.react-core.styling",
+        "package.ultimate.themes.presets",
+        "react.input-textarea"
       ],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+        },
+        {
+          "state": "not-run",
+          "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "outcome": "not-run",
+          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
+          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+        },
+        {
+          "state": "ci-enforced",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+        }
+      ]
+    },
+    {
+      "id": "react.input-group",
+      "name": "React UInputGroup and UInputGroupAddon",
+      "framework": "react",
+      "availability": "public",
+      "purpose": "Layout wrapper joining an input with addons, buttons and icons, plus the addon div.",
+      "surface": "UInputGroup, UInputGroupAddon, UInputGroupProps and UInputGroupAddonProps{unstyled, pt, ptOptions, className, children and the remaining div attributes}. Both are forwardRef<HTMLDivElement> and render one root div that merges its own class, the remaining props and ptm('root') through createPassThrough and useMergeProps. Root classes are u-input-group and u-input-group-addon. The shared CSS is the @ultimate/uix-styles/inputgroup module (ADR-082), registered by UInputGroup's style module; the addon style module has empty css. componentNames are inputgroup and inputgroupaddon; the Aura registry has inputgroup but no inputgroupaddon key. PrimeReact ships no InputGroup component, only the p-inputgroup CSS pattern, so these components are an Ultimate addition (ADR-094). Exports from @ultimate/react and @ultimate/react/input-group. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "files": [
+        "packages/react/src/input-group/index.ts",
+        "packages/react/src/input-group/input-group.tsx",
+        "packages/react/src/input-group/input-group-style.ts"
+      ],
+      "exports": [
+        "@ultimate/react#UInputGroup",
+        "@ultimate/react/input-group#UInputGroup",
+        "@ultimate/react#UInputGroupAddon",
+        "@ultimate/react/input-group#UInputGroupAddon",
+        "@ultimate/react#UInputGroupProps",
+        "@ultimate/react/input-group#UInputGroupProps",
+        "@ultimate/react#UInputGroupAddonProps",
+        "@ultimate/react/input-group#UInputGroupAddonProps"
+      ],
+      "evidence": [
+        {
+          "path": "packages/react/src/input-group/input-group.tsx",
+          "contains": "export interface UInputGroupProps"
+        },
+        {
+          "path": "packages/react/src/input-group/input-group-style.ts",
+          "contains": "export const inputGroupStyleModule"
+        },
+        {
+          "path": "packages/react/src/input-group/input-group-style.ts",
+          "contains": "@ultimate/uix-styles/inputgroup\""
+        },
+        {
+          "path": "packages/react/src/index.ts",
+          "contains": "export * from \"./input-group\";"
+        },
+        {
+          "path": "packages/react/package.json",
+          "contains": "\"./input-group\": {"
+        }
+      ],
+      "relationships": ["package.ultimate.react.input-group", "package.ultimate.themes.presets"],
       "claims": [
         {
           "state": "implemented",
@@ -743,6 +878,14 @@
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     },
     {
+      "path": "packages/react/src/input-group/input-group.spec.tsx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/input-group/input-group.stories.tsx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
       "path": "packages/react/src/input-chips/input-chips.spec.tsx",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     },
@@ -818,6 +961,10 @@
     {
       "id": "package.ultimate.react.input-chips",
       "record": "react.input-chips"
+    },
+    {
+      "id": "package.ultimate.react.input-group",
+      "record": "react.input-group"
     },
     {
       "id": "package.ultimate.react.mention",

@@ -13,7 +13,7 @@ PrimeNG 21.1.9 is the design reference, not a runtime dependency (no `primeng` i
 ## Components
 
 - **Button (`UButton`, `u-button`)** — native `<button>` host, disabled/loading state (renders a `USpinnerIcon` while loading), ripple effect via `URipple`.
-- **Checkbox (`UCheckbox`, `u-checkbox`)** — binary (boolean) checkbox implementing `ControlValueAccessor`, works with both Reactive Forms and template-driven `ngModel`.
+- **Checkbox (`UCheckbox`, `u-checkbox`)** — binary or array-value checkbox implementing `ControlValueAccessor`, works with both Reactive Forms and template-driven `ngModel`.
 - **Dialog (`UDialog`, `u-dialog`)** — modal overlay wiring `UOverlay` (body-append + z-index) and `UFocusTrap` (Tab-cycling) together, with `@ultimate/uix-motion`-driven enter/leave animation, Escape-key dismissal, and focus-return-on-close.
 - **Menu (`UMenu`, `u-menu`)** — flat `role="menu"` list of `UMenuItem` entries, inline or as a popup (`[popup]="true"` plus `toggle()`/`show()`/`hide()`, GAP-067), with roving-tabindex keyboard navigation, `routerLink` navigation, and opt-in per-item `[uTooltip]` support via `UMenuItem.tooltip`.
 - **Tooltip (`UTooltip`, `[uTooltip]`)** — attribute directive showing a positioned `role="tooltip"` element on hover/focus.
@@ -38,7 +38,8 @@ import { UButton, UCheckbox, UDialog } from "@ultimate/ng";
   template: `
     <u-button label="Open" (onClick)="visible.set(true)" />
     <u-dialog [visible]="visible()" header="Example" (visibleChange)="visible.set($event)">
-      <u-checkbox [formControl]="accepted" [binary]="true" label="Accept" />
+      <u-checkbox [formControl]="accepted" binary inputId="accept" />
+      <label for="accept">Accept</label>
     </u-dialog>
   `,
 })
@@ -84,22 +85,36 @@ Naming migration: every component's PrimeNG selector/class prefix (`p-*`) is ren
 
 ### Checkbox (`UCheckbox`, `u-checkbox`)
 
-**PrimeNG foundation:** adapted from `Checkbox` in PrimeNG's `checkbox/checkbox.ts`, extending `UBaseEditableHolder` (see `@ultimate/ng-core`) for the `ControlValueAccessor` contract. Implements only upstream's boolean/binary mode — `value`/`trueValue`/`falseValue` (multi-value/group-checkbox mode), `indeterminate` state, and the check/minus icon template-override system are excluded. `providers: [NG_VALUE_ACCESSOR]` is declared directly on `UCheckbox` (not inherited from the base class — DI providers on a base `@Directive` don't propagate to a derived `@Component`), matching upstream's own pattern of redeclaring `CHECKBOX_VALUE_ACCESSOR` per leaf component. The template binds native `[disabled]` to the base class's combined `$disabled()` signal, not the raw `disabled()` input, so both a template binding and CVA's `setDisabledState` correctly disable the control.
+**PrimeNG foundation:** adapted from `Checkbox` in PrimeNG's `checkbox/checkbox.ts`, extending `UBaseEditableHolder` (see `@ultimate/ng-core`) for the `ControlValueAccessor` contract. `providers: [NG_VALUE_ACCESSOR]` is declared directly on `UCheckbox` (not inherited from the base class — DI providers on a base `@Directive` don't propagate to a derived `@Component`), matching upstream's own pattern of redeclaring `CHECKBOX_VALUE_ACCESSOR` per leaf component. The template binds native `[disabled]` to the base class's combined `$disabled()` signal, not the raw `disabled()` input, so both a template binding and CVA's `setDisabledState` correctly disable the control. Excludes upstream's deprecated `styleClass`, the `formControl` input, the `p-checkBox`/`p-check-box` selector aliases and `pTemplate`.
 
-**Ultimate behavior:** a native `<input type="checkbox">` inside a `.u-checkbox-box` wrapper, toggled by click or Space, with an optional text `label`. Works with both `ReactiveFormsModule` (`[formControl]`) and CVA-driven disabling.
+**Ultimate behavior:** a native `<input type="checkbox">` followed by a `.u-checkbox-box` that holds the icon. With `binary`, the value is `trueValue` or `falseValue`; without it, the value is an array and `value` is the item the checkbox adds or removes. `indeterminate` shows the minus icon, sets the native mixed state and is cleared by the first change. `readonly` blocks user changes. The control is marked touched on blur.
 
 **Public API:**
 
-| Member     | Type                   | Kind              | Notes                                                                                                                                               |
-| ---------- | ---------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `binary`   | `boolean`              | input             | default `false`; boolean/binary mode only                                                                                                           |
-| `label`    | `string`               | input             | rendered next to the checkbox, also reflected as the input's `aria-label`                                                                           |
-| `disabled` | `boolean \| undefined` | input (inherited) | from `UBaseEditableHolder`                                                                                                                          |
-| —          | —                      | —                 | no `UCheckbox`-specific outputs beyond the `ControlValueAccessor` contract (`registerOnChange`/`registerOnTouched`/`writeValue`/`setDisabledState`) |
+| Member                              | Type                               | Kind              | Notes                                                              |
+| ----------------------------------- | ---------------------------------- | ----------------- | ------------------------------------------------------------------ |
+| `value`                             | `unknown`                          | input             | the item added to or removed from an array value                   |
+| `binary`                            | `boolean`                          | input             | default `false`                                                    |
+| `trueValue` / `falseValue`          | `unknown`                          | input             | default `true` / `false`; `binary` mode                            |
+| `indeterminate`                     | `boolean`                          | input             | mixed state until the first change                                 |
+| `inputId`, `name`, `tabindex`       | `string`, `string`, `number`       | input             | on the native input                                                |
+| `required`, `readonly`, `invalid`   | `boolean`                          | input             | `invalid` adds `p-invalid` and `aria-invalid`                      |
+| `autofocus`                         | `boolean`                          | input             | focuses the input on load                                          |
+| `ariaLabel`, `ariaLabelledBy`       | `string`                           | input             | accessible name                                                    |
+| `inputClass`, `inputStyle`          | `string`, `Record<string, string>` | input             | on the native input                                                |
+| `variant`                           | `"filled" \| "outlined"`           | input             |                                                                    |
+| `size`                              | `"small" \| "large"`               | input             |                                                                    |
+| `checkboxIcon`                      | `string`                           | input             | class of a custom checked icon                                     |
+| `disabled`                          | `boolean \| undefined`             | input (inherited) | from `UBaseEditableHolder`                                         |
+| `pt`, `ptOptions`, `unstyled`, `dt` |                                    | input (inherited) | `pt` sections: `root`, `input`, `box`, `icon`                      |
+| `onChange`                          | `UCheckboxChangeEvent`             | output            | `{ originalEvent, checked }`; `checked` is the new value           |
+| `onFocus` / `onBlur`                | `FocusEvent`                       | output            |                                                                    |
+| `focus()`                           |                                    | method            | focuses the native input                                           |
+| `#icon`                             | template                           | content           | context `{ checked, class, dataP }`; replaces the check/minus icon |
 
-**Styling:** consumes `style` from `@ultimate/uix-styles/checkbox`; class-name slots (`root`, `box`, `input`, `icon`, `label`) are resolved locally in `checkbox-style.ts`. `root`'s `p-highlight`/`p-disabled` modifier classes are deliberately left unrenamed (not `u-highlight`/`u-disabled`) because `@ultimate/uix-styles/checkbox`'s own CSS selectors reference those literal PrimeNG-wide shared class names.
+**Styling:** consumes `style` from `@ultimate/uix-styles/checkbox`; class-name slots (`root`, `box`, `input`, `icon`) are resolved locally in `checkbox-style.ts`. `root`'s `p-highlight`/`p-disabled`/`p-invalid`/`p-variant-filled` modifier classes are deliberately left unrenamed (not `u-highlight`/`u-disabled`) because `@ultimate/uix-styles/checkbox`'s own CSS selectors reference those literal PrimeNG-wide shared class names.
 
-**Accessibility:** native `<input type="checkbox">` semantics (`checkbox.spec.ts` asserts the rendered element is a real `input[type="checkbox"]`), so checked/disabled/keyboard-activation state is exposed to assistive tech for free; `label()` is also reflected as `[attr.aria-label]` on the input. Space toggles the control (`(keydown.space)`, with `preventDefault()` to stop page scroll) in addition to native click activation.
+**Accessibility:** native `<input type="checkbox">` semantics (`checkbox.spec.ts` asserts the rendered element is a real `input[type="checkbox"]`), so checked/disabled state and Space activation come from the browser. Name it with an external `<label for>` and `inputId`, or with `ariaLabel`/`ariaLabelledBy`. The default icons are `aria-hidden`.
 
 ### Dialog (`UDialog`, `u-dialog`)
 

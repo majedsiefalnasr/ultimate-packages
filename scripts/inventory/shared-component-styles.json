@@ -32,6 +32,14 @@
       "record": "uixstyles.checkbox"
     },
     {
+      "id": "package.ultimate.uix-styles.checkboxgroup",
+      "record": "uixstyles.checkboxgroup"
+    },
+    {
+      "id": "package.ultimate.uix-styles.chip",
+      "record": "uixstyles.chip"
+    },
+    {
       "id": "package.ultimate.uix-styles.dialog",
       "record": "uixstyles.dialog"
     },
@@ -62,6 +70,58 @@
     {
       "id": "package.ultimate.uix-styles.virtualscroller",
       "record": "uixstyles.virtualscroller"
+    },
+    {
+      "id": "package.ultimate.uix-styles.avatar",
+      "record": "uixstyles.avatar"
+    },
+    {
+      "id": "package.ultimate.uix-styles.floatlabel",
+      "record": "uixstyles.floatlabel"
+    },
+    {
+      "id": "package.ultimate.uix-styles.iconfield",
+      "record": "uixstyles.iconfield"
+    },
+    {
+      "id": "package.ultimate.uix-styles.iftalabel",
+      "record": "uixstyles.iftalabel"
+    },
+    {
+      "id": "package.ultimate.uix-styles.inputgroup",
+      "record": "uixstyles.inputgroup"
+    },
+    {
+      "id": "package.ultimate.uix-styles.textarea",
+      "record": "uixstyles.textarea"
+    },
+    {
+      "id": "package.ultimate.uix-styles.toggleswitch",
+      "record": "uixstyles.toggleswitch"
+    },
+    {
+      "id": "package.ultimate.uix-styles.slider",
+      "record": "uixstyles.slider"
+    },
+    {
+      "id": "package.ultimate.uix-styles.radiobutton",
+      "record": "uixstyles.radiobutton"
+    },
+    {
+      "id": "package.ultimate.uix-styles.tag",
+      "record": "uixstyles.tag"
+    },
+    {
+      "id": "package.ultimate.uix-styles.rating",
+      "record": "uixstyles.rating"
+    },
+    {
+      "id": "package.ultimate.uix-styles.knob",
+      "record": "uixstyles.knob"
+    },
+    {
+      "id": "package.ultimate.uix-styles.colorpicker",
+      "record": "uixstyles.colorpicker"
     }
   ],
   "packages": [
@@ -72,6 +132,10 @@
         {
           "subpath": ".",
           "source": "packages/uix-styles/src/index.ts"
+        },
+        {
+          "subpath": "./avatar",
+          "source": "packages/uix-styles/src/avatar/index.ts"
         },
         {
           "subpath": "./base",
@@ -90,8 +154,64 @@
           "source": "packages/uix-styles/src/checkbox/index.ts"
         },
         {
+          "subpath": "./checkboxgroup",
+          "source": "packages/uix-styles/src/checkboxgroup/index.ts"
+        },
+        {
+          "subpath": "./chip",
+          "source": "packages/uix-styles/src/chip/index.ts"
+        },
+        {
           "subpath": "./dialog",
           "source": "packages/uix-styles/src/dialog/index.ts"
+        },
+        {
+          "subpath": "./floatlabel",
+          "source": "packages/uix-styles/src/floatlabel/index.ts"
+        },
+        {
+          "subpath": "./iconfield",
+          "source": "packages/uix-styles/src/iconfield/index.ts"
+        },
+        {
+          "subpath": "./iftalabel",
+          "source": "packages/uix-styles/src/iftalabel/index.ts"
+        },
+        {
+          "subpath": "./inputgroup",
+          "source": "packages/uix-styles/src/inputgroup/index.ts"
+        },
+        {
+          "subpath": "./textarea",
+          "source": "packages/uix-styles/src/textarea/index.ts"
+        },
+        {
+          "subpath": "./toggleswitch",
+          "source": "packages/uix-styles/src/toggleswitch/index.ts"
+        },
+        {
+          "subpath": "./slider",
+          "source": "packages/uix-styles/src/slider/index.ts"
+        },
+        {
+          "subpath": "./radiobutton",
+          "source": "packages/uix-styles/src/radiobutton/index.ts"
+        },
+        {
+          "subpath": "./tag",
+          "source": "packages/uix-styles/src/tag/index.ts"
+        },
+        {
+          "subpath": "./rating",
+          "source": "packages/uix-styles/src/rating/index.ts"
+        },
+        {
+          "subpath": "./knob",
+          "source": "packages/uix-styles/src/knob/index.ts"
+        },
+        {
+          "subpath": "./colorpicker",
+          "source": "packages/uix-styles/src/colorpicker/index.ts"
         },
         {
           "subpath": "./inputnumber",
@@ -125,6 +245,461 @@
     }
   ],
   "records": [
+    {
+      "id": "uixstyles.avatar",
+      "name": "Avatar styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the avatar and avatar group components.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/avatar only (it is not re-exported from the package root). Selectors: .u-avatar plus image, clickable, circle, lg and xl modifiers, .u-avatar-icon, and .u-avatar-group with logical margin-inline-start offsets per avatar size; tokens use the avatar.* namespace, including avatar.group.*. It is the @primeuix/styles 2.0.3 avatar module with the u- prefix and one added rule, .u-avatar-clickable (ADR-087).",
+      "files": ["packages/uix-styles/src/avatar/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/avatar#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/avatar/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/avatar/index.ts",
+          "contains": ".u-avatar {"
+        },
+        {
+          "path": "packages/uix-styles/src/avatar/index.ts",
+          "contains": ".u-avatar-clickable {"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for Avatar styles is present and is consumed by the Angular, React and Vue avatar and avatar group style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no product tests or browser checks. Test files under packages/uix-styles/test exist but their presence is not a passing result here."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.floatlabel",
+      "name": "FloatLabel styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the float label component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/floatlabel only (it is not re-exported from the package root). Selectors: .u-float-label with the -over, -on and -in variant classes, keyed with :has() on the classes the sibling fields emit (u-inputtext, u-textarea, u-select-label, u-multi-select-label, u-cascade-select-label, u-input-icon, p-filled, p-invalid and p-inputwrapper-filled and -focus); tokens use the floatlabel.* namespace plus form.field.padding.x and icon.size. It is the @primeuix/styles 2.0.3 floatlabel module with the root renamed to u-float-label and the sibling selectors changed to the emitted class names (ADR-090).",
+      "files": ["packages/uix-styles/src/floatlabel/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/floatlabel#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/floatlabel/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/floatlabel/index.ts",
+          "contains": ".u-float-label {"
+        },
+        {
+          "path": "packages/uix-styles/src/floatlabel/index.ts",
+          "contains": ".u-float-label:has(input.p-filled) label"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for FloatLabel styles is present and is consumed by the Angular, React and Vue float label style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks the style string and the sibling class names; it does not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.iconfield",
+      "name": "IconField styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the icon field and input icon components.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/iconfield only (it is not re-exported from the package root). Selectors: .u-icon-field and .u-input-icon, with the icon placed by :first-child and :last-child against DOM order; the field padding rules key on the classes the sibling fields emit (u-inputtext and p-inputwrapper), and the small and large icon sizes are keyed with :has() on u-inputtext-sm and u-inputfield-sm, and on their -lg counterparts. Tokens use the form.field.padding.x, form.field.sm and lg font size, icon.size and iconfield.icon.color names. It is the @primeuix/styles 2.0.3 iconfield module with the root renamed to u-icon-field, the icon renamed to u-input-icon and the sibling selectors changed to the emitted class names (ADR-091).",
+      "files": ["packages/uix-styles/src/iconfield/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/iconfield#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/iconfield/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/iconfield/index.ts",
+          "contains": ".u-icon-field {"
+        },
+        {
+          "path": "packages/uix-styles/src/iconfield/index.ts",
+          "contains": ".u-icon-field .u-inputtext:not(:first-child)"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for IconField styles is present and is consumed by the Angular, React and Vue icon field style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks the style string and the sibling class names; it does not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.textarea",
+      "name": "Textarea styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the textarea component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/textarea only (it is not re-exported from the package root). Selectors: .u-textarea with :enabled:hover and :enabled:focus, the p-invalid and p-variant-filled modifiers (with filled hover and focus backgrounds and the invalid placeholder), :disabled, ::placeholder, .u-textarea-fluid, .u-textarea-resizable, and the .u-textarea-sm and .u-textarea-lg sizes. Tokens use the textarea.* names, including textarea.sm and textarea.lg font size and padding. It is the @primeuix/styles 2.0.3 textarea module with the root renamed to u-textarea (ADR-097).",
+      "files": ["packages/uix-styles/src/textarea/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/textarea#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/textarea/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/textarea/index.ts",
+          "contains": ".u-textarea {"
+        },
+        {
+          "path": "packages/uix-styles/src/textarea/index.ts",
+          "contains": ".u-textarea-lg {"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for Textarea styles is present and is consumed by the Angular, React and Vue textarea style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks the style string, the Aura textarea tokens and the selector names; it does not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.toggleswitch",
+      "name": "ToggleSwitch styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the toggleswitch component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/toggleswitch only (it is not re-exported from the package root). Selectors: .u-toggle-switch (position: relative), .u-toggle-switch-input, .u-toggle-switch-slider and .u-toggle-switch-handle, the u-toggle-switch-checked modifier, hover and focus-visible rules keyed on :has() over the input, and the p-invalid and p-disabled modifiers. Tokens use the toggleswitch.* names, including the handle, checked, hover, focus ring, invalid and disabled tokens. It is the @primeuix/styles 2.0.3 toggleswitch module with the root renamed to u-toggle-switch (ADR-100).",
+      "files": ["packages/uix-styles/src/toggleswitch/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/toggleswitch#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/toggleswitch/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/toggleswitch/index.ts",
+          "contains": ".u-toggle-switch {"
+        },
+        {
+          "path": "packages/uix-styles/src/toggleswitch/index.ts",
+          "contains": ".u-toggle-switch-handle {"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for ToggleSwitch styles is present and is consumed by the Angular, React and Vue toggle-switch style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks the style string and the token names; it does not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.slider",
+      "name": "Slider styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the slider component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/slider only (it is not re-exported from the package root). Selectors: .u-slider (position: relative) with the .u-slider-horizontal and .u-slider-vertical modifiers, .u-slider-range, .u-slider-handle (position: absolute, with a ::before inner circle and hover and focus-visible rules) and the p-disabled modifier. Tokens use the slider.* names, including the track, range, handle, handle content, focus ring and transition tokens. It is the @primeuix/styles 2.0.3 slider module with the root renamed to u-slider and position: absolute added on the handle and the range (ADR-101).",
+      "files": ["packages/uix-styles/src/slider/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/slider#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/slider/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/slider/index.ts",
+          "contains": ".u-slider {"
+        },
+        {
+          "path": "packages/uix-styles/src/slider/index.ts",
+          "contains": ".u-slider-handle {"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for Slider styles is present and is consumed by the Angular, React and Vue slider style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks the style string and the token names; it does not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.radiobutton",
+      "name": "RadioButton styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the radio button component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/radiobutton only (it is not re-exported from the package root). Selectors: .u-radio-button, -input, -box, -icon, -checked and the size modifiers u-radio-button-sm and u-radio-button-lg; p-disabled, p-invalid and p-variant-filled are shared state classes. Tokens use the radiobutton.* namespace, including the sm, lg and icon.disabled tokens. It is consumed by the Angular, React and Vue radio-button style modules (ADR-107).",
+      "files": ["packages/uix-styles/src/radiobutton/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/radiobutton#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/radiobutton/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/radiobutton/index.ts",
+          "contains": ".u-radio-button {"
+        },
+        {
+          "path": "packages/uix-styles/src/radiobutton/index.ts",
+          "contains": "dt('radiobutton.sm.width')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for RadioButton styles is present and is consumed by the Angular, React and Vue radio-button style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test (radiobutton.test.ts) that checks the radiobutton.* tokens and selectors; its presence is not a passing result."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.tag",
+      "name": "Tag styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the tag component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/tag only (it is not re-exported from the package root). Selectors: .u-tag, .u-tag-icon, .u-tag-rounded and one severity class each for success, info, warn, danger, secondary and contrast. Tokens use the tag.* namespace. It is consumed by the Angular, React and Vue tag style modules (ADR-108).",
+      "files": ["packages/uix-styles/src/tag/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/tag#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/tag/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/tag/index.ts",
+          "contains": ".u-tag {"
+        },
+        {
+          "path": "packages/uix-styles/src/tag/index.ts",
+          "contains": "dt('tag.primary.background')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for Tag styles is present and is consumed by the Angular, React and Vue tag style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test (tag.test.ts) that checks the tag.* tokens and selectors; its presence is not a passing result."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.rating",
+      "name": "Rating styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the rating component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/rating only (it is not re-exported from the package root). Selectors: .u-rating (position: relative, inline-flex with the gap), .u-rating-option with the p-focus-visible focus ring, .u-rating-icon, a hover rule on options of a rating that is neither p-disabled nor p-readonly, .u-rating-option-active, .u-rating-icon.p-invalid and .u-rating.p-readonly .u-rating-option. Tokens use the rating.* names (gap, transition duration, focus ring, icon size, color, hover color and active color) plus form.field.invalid.border.color for the invalid icon stroke. It is the @primeuix/styles 2.0.3 rating module with the root renamed to u-rating and the invalid stroke moved from the undefined rating.invalid.icon.color to the form-field token (ADR-102).",
+      "files": ["packages/uix-styles/src/rating/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/rating#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/rating/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/rating/index.ts",
+          "contains": ".u-rating {"
+        },
+        {
+          "path": "packages/uix-styles/src/rating/index.ts",
+          "contains": ".u-rating-icon.p-invalid {"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for Rating styles is present and is consumed by the Angular, React and Vue rating style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks the style string and the token names; it does not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.knob",
+      "name": "Knob styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the knob component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/knob only (it is not re-exported from the package root). Selectors: .u-knob-range (fill none, stroke transition), .u-knob-value (the u-knob-dash-frame animation, fill none), .u-knob-text, .u-knob svg (round, with transitions) and .u-knob svg:focus-visible with the focus ring, plus @keyframes u-knob-dash-frame. Tokens use the knob.* names (transition duration and the focus ring shadow, width, style, color and offset). It is the @primeuix/styles 2.0.3 knob module with .p-knob* and the p-knob-dash-frame keyframes renamed to u-knob* (ADR-103).",
+      "files": ["packages/uix-styles/src/knob/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/knob#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/knob/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/knob/index.ts",
+          "contains": ".u-knob svg:focus-visible {"
+        },
+        {
+          "path": "packages/uix-styles/src/knob/index.ts",
+          "contains": "@keyframes u-knob-dash-frame {"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for Knob styles is present and is consumed by the Angular, React and Vue knob style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that compares the style string with the pinned G3-A fixture; it does not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.colorpicker",
+      "name": "ColorPicker styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the color picker component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/colorpicker only (it is not re-exported from the package root). Selectors: .u-color-picker (inline-block, relative), .u-color-picker-dragging (pointer cursor), .u-color-picker-preview and .u-color-picker-preview:enabled:focus-visible (size, radius, transitions and the focus ring), .u-color-picker-panel (background, border, radius, shadow, 193 x 166 px, absolute at the top left), .u-color-picker-panel-inline (static, no shadow), .u-color-picker-content, .u-color-picker-color-selector (150 x 150 px), .u-color-picker-color-background (the two gradients), .u-color-picker-color-handle, .u-color-picker-hue (the hue gradient) and .u-color-picker-hue-handle; positions use the logical inset-block-start and inset-inline-start properties. Tokens use the colorpicker.* names (preview size, border radius, focus border colour and focus ring, transition duration, panel background, border colour, border radius and shadow, and handle colour); colorpicker.preview.focus.border.color is kept from upstream although Aura does not define it. There is no z-index rule. It is the @primeuix/styles 2.0.3 colorpicker module with .p-colorpicker* renamed to .u-color-picker* (ADR-104).",
+      "files": ["packages/uix-styles/src/colorpicker/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/colorpicker#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/colorpicker/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/colorpicker/index.ts",
+          "contains": ".u-color-picker-preview:enabled:focus-visible {"
+        },
+        {
+          "path": "packages/uix-styles/src/colorpicker/index.ts",
+          "contains": ".u-color-picker-panel-inline {"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for ColorPicker styles is present and is consumed by the Angular, React and Vue color-picker style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks its tokens, selectors and logical placement; colorpicker is not a G3-A fixture key, so no pinned fixture comparison exists, and the test does not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.iftalabel",
+      "name": "IftaLabel styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the infield top-aligned label component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/iftalabel only (it is not re-exported from the package root). Selectors: .u-ifta-label with its absolutely positioned label; the field padding rules key on the classes the sibling fields emit (u-inputtext, u-textarea, u-select-label, u-multi-select-label, u-cascade-select-label, u-autocomplete-input-multiple and u-treeselect-label); the invalid colour is keyed with :has() on p-invalid, the focus colour on input and textarea :focus and on p-inputwrapper-focus, and the icon offset on u-input-icon. Tokens use the iftalabel.* namespace. It is the @primeuix/styles 2.0.3 iftalabel module with the root renamed to u-ifta-label and the sibling selectors changed to the emitted class names (ADR-092). No component currently emits p-inputwrapper-focus, so the focus colour reaches plain inputs and textareas only.",
+      "files": ["packages/uix-styles/src/iftalabel/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/iftalabel#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/iftalabel/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/iftalabel/index.ts",
+          "contains": ".u-ifta-label {"
+        },
+        {
+          "path": "packages/uix-styles/src/iftalabel/index.ts",
+          "contains": ".u-ifta-label:has(.p-invalid) label"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for IftaLabel styles is present and is consumed by the Angular and Vue ifta label style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks the style string and the sibling class names; it does not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.inputgroup",
+      "name": "InputGroup styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the input group and input group addon components.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/inputgroup only (it is not re-exported from the package root). Selectors: .u-input-group and .u-input-group-addon, the nested layout of .u-icon-field, .u-float-label and .u-ifta-label inside a group, and the joined-field radius, border and focus rules keyed on the classes the sibling fields emit (u-inputtext, p-inputwrapper, p-inputwrapper-focus and p-focus). Tokens use the inputgroup.addon.* names: background, border color, border radius, color, min width and padding. It is the @primeuix/styles 2.0.3 inputgroup module with the root renamed to u-input-group, the addon to u-input-group-addon and the sibling selectors changed to the emitted class names (ADR-093).",
+      "files": ["packages/uix-styles/src/inputgroup/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/inputgroup#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/inputgroup/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/inputgroup/index.ts",
+          "contains": ".u-input-group-addon {"
+        },
+        {
+          "path": "packages/uix-styles/src/inputgroup/index.ts",
+          "contains": ".u-input-group .p-inputwrapper-focus"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for InputGroup styles is present and is consumed by the Angular, React and Vue input group style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks the style string and the sibling class names; it does not render the CSS."
+        }
+      ]
+    },
     {
       "id": "uixstyles.badge",
       "name": "Badge styles",
@@ -260,6 +835,72 @@
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.checkboxgroup",
+      "name": "CheckboxGroup styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the checkbox group container.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with no dt('...') design-token placeholders, no imports and no runtime logic. It is available at the subpath @ultimate/uix-styles/checkboxgroup only (it is not re-exported from the package root). Selector: .u-checkbox-group (display inline-flex). It is the @primeuix/styles 2.0.3 checkboxgroup module with .p-checkbox-group renamed to .u-checkbox-group (ADR-106). Only the Vue checkbox-group style module consumes it; PrimeNG and PrimeReact have no CheckboxGroup.",
+      "files": ["packages/uix-styles/src/checkboxgroup/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/checkboxgroup#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/checkboxgroup/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/checkboxgroup/index.ts",
+          "contains": ".u-checkbox-group {"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for CheckboxGroup styles is present and is consumed by the Vue checkbox-group style module; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has unit tests under packages/uix-styles/test (checkboxgroup.test.ts and the scope guard) that check the selector and the absence of .p-checkbox; they do not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.chip",
+      "name": "Chip styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the chip component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/chip only (it is not re-exported from the package root). Selectors: .u-chip, .u-chip-icon, .u-chip-image, .u-chip-label and .u-chip-remove-icon with its :focus-visible ring, and the :has() rules that adjust the root padding when a remove icon or an image is present. Tokens use the chip.* names (background, color, border radius, padding, gap, icon, image, remove icon and transition). It is the @primeuix/styles 2.0.3 chip module with the root renamed to u-chip, plus a u-chip-label rule that upstream lacks (ADR-098).",
+      "files": ["packages/uix-styles/src/chip/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/chip#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/chip/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/chip/index.ts",
+          "contains": ".u-chip {"
+        },
+        {
+          "path": "packages/uix-styles/src/chip/index.ts",
+          "contains": ".u-chip-remove-icon:focus-visible {"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for Chip styles is present and is consumed by the Angular, React and Vue chip style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks the style string and the token names; it does not render the CSS."
         }
       ]
     },
@@ -682,7 +1323,7 @@
       "name": "Shared styles package entry and type",
       "framework": "shared",
       "purpose": "The package root barrel and the shared StyleType alias, plus reconciliation of subpath entries against package exports and build configuration.",
-      "surface": "See [authored signatures and interpretation](README.md). src/index.ts re-exports the base module's style as the named root export base and re-exports everything from src/types.ts with a relative star re-export. src/types.ts declares `export type StyleType = string;`, a type contract (no runtime value) redefined locally instead of importing from another package; no module in this package currently imports it. Subpath reconciliation: packages/uix-styles/package.json declares 13 exports (the root plus ./base, ./badge, ./button, ./checkbox, ./dialog, ./inputnumber, ./inputtext, ./menu, ./paginator, ./table, ./tooltip, ./virtualscroller). packages/uix-styles/tsup.config.ts builds src/index.ts plus one entry per directory found under src, which yields the same 12 subpath entries by directory discovery. The two sets agree at the inspected revision. The root does not re-export any component style.",
+      "surface": "See [authored signatures and interpretation](README.md). src/index.ts re-exports the base module's style as the named root export base and re-exports everything from src/types.ts with a relative star re-export. src/types.ts declares `export type StyleType = string;`, a type contract (no runtime value) redefined locally instead of importing from another package; no module in this package currently imports it. Subpath reconciliation: packages/uix-styles/package.json declares 15 exports (the root plus ./avatar, ./base, ./badge, ./button, ./checkbox, ./dialog, ./floatlabel, ./inputnumber, ./inputtext, ./menu, ./paginator, ./table, ./tooltip, ./virtualscroller). packages/uix-styles/tsup.config.ts builds src/index.ts plus one entry per directory found under src, which yields the same 14 subpath entries by directory discovery. The two sets agree at the inspected revision. The root does not re-export any component style.",
       "files": ["packages/uix-styles/src/index.ts", "packages/uix-styles/src/types.ts"],
       "availability": "public",
       "exports": ["@ultimate/uix-styles#StyleType", "@ultimate/uix-styles#base"],
@@ -706,14 +1347,29 @@
       ],
       "relationships": [
         "uixstyles.base",
+        "uixstyles.avatar",
         "uixstyles.badge",
         "uixstyles.button",
         "uixstyles.checkbox",
+        "uixstyles.checkboxgroup",
+        "uixstyles.chip",
         "uixstyles.dialog",
+        "uixstyles.floatlabel",
+        "uixstyles.iconfield",
+        "uixstyles.iftalabel",
+        "uixstyles.inputgroup",
         "uixstyles.inputnumber",
         "uixstyles.inputtext",
         "uixstyles.menu",
         "uixstyles.paginator",
+        "uixstyles.textarea",
+        "uixstyles.toggleswitch",
+        "uixstyles.slider",
+        "uixstyles.radiobutton",
+        "uixstyles.tag",
+        "uixstyles.rating",
+        "uixstyles.knob",
+        "uixstyles.colorpicker",
         "uixstyles.table",
         "uixstyles.tooltip",
         "uixstyles.virtualscroller"

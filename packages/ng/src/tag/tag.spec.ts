@@ -70,6 +70,56 @@ describe("UTag — per-instance unstyled and dt (F15 pilot)", () => {
     document.head.querySelectorAll("style[data-u-ng-style]").forEach((el) => el.remove());
   });
 
+  it("projects a custom icon element marked with tagIcon (row 04)", () => {
+    @Component({
+      standalone: true,
+      imports: [UTag],
+      template: `<u-tag><svg tagIcon class="custom-icon"></svg>Star</u-tag>`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector(".u-tag > .custom-icon")).not.toBeNull();
+    expect(fixture.nativeElement.querySelector(".u-tag-label .custom-icon")).toBeNull();
+    expect(fixture.nativeElement.querySelector(".u-tag-label")?.textContent?.trim()).toBe("Star");
+  });
+
+  it("applies pt classes to the root, label and icon sections (row 11)", () => {
+    @Component({
+      standalone: true,
+      imports: [UTag],
+      template: `<u-tag
+        icon="pi pi-check"
+        [pt]="{ root: { class: 'root-x' }, label: { class: 'lbl-x' }, icon: { class: 'ico-x' } }"
+        >Done</u-tag
+      >`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector("u-tag").classList.contains("root-x")).toBe(true);
+    expect(fixture.nativeElement.querySelector(".u-tag-label").classList.contains("lbl-x")).toBe(
+      true
+    );
+    expect(fixture.nativeElement.querySelector(".u-tag-icon").classList.contains("ico-x")).toBe(
+      true
+    );
+  });
+
+  it("maps severity warning to the warn variant (row 05)", () => {
+    @Component({
+      standalone: true,
+      imports: [UTag],
+      template: `<u-tag severity="warning">Careful</u-tag>`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement.querySelector("u-tag");
+    expect(host.classList.contains("u-tag-warn")).toBe(true);
+    expect(host.classList.contains("u-tag-warning")).toBe(false);
+  });
+
   it("renders no Ultimate classes when unstyled, and keeps the icon classes clean", () => {
     @Component({
       standalone: true,

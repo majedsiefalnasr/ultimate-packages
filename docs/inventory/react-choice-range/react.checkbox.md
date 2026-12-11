@@ -6,11 +6,11 @@ Framework: react; availability: public
 
 ## Authored interpretation
 
-Controlled native checkbox with true/false value mapping, an optional tooltip and a change event object.
+Controlled native checkbox with true/false value mapping, a change event object, an invalid state, a custom icon and pass-through.
 
 ## Framework surface
 
-UCheckbox is a plain function component, not a forwardRef. UCheckboxProps requires checked:unknown and adds trueValue (default true), falseValue (default false), onChange, disabled, readOnly, invalid, name, value:unknown, id, inputId, inputRef:React.Ref<HTMLInputElement>, tooltip, tooltipOptions:Record<string, unknown>, autoFocus and className. Refs: inputRef (function or object) is merged by setInputRef, which also writes an internalInputRef that is never read; elementRef targets the root div for the tooltip. State is fully controlled: isChecked = checked === trueValue, and handleChange returns without calling onChange when disabled, readOnly or onChange is absent; otherwise it emits UCheckboxChangeEvent {originalEvent, value, checked (the other of trueValue/falseValue), target {type:"checkbox", name, id, value, checked}}. The value prop is only passed into the event, never to the DOM input. The component renders a fragment: a root div (id, cx root with checked, plus className) containing a native input type=checkbox (id=inputId, name, checked, disabled, readOnly, autoFocus, aria-invalid={invalid}) and a box div that holds UCheckIcon from @ultimate/react-core only when checked; there is no label, aria-label or aria-labelledby prop. When tooltip is set, UTooltip from ../tooltip is rendered with target=elementRef and tooltipOptions spread after content. checkboxStyleModule defines classes root (checked), box (checked), input and icon; there is no ClassesParams interface, and no disabled or invalid class. componentName checkbox matches the Aura components registry key checkbox. CHECKBOX_METADATA in packages/component-metadata/src/records/checkbox.ts lists packages/react/src/checkbox/checkbox.tsx as the React source; checkbox.api.mdx is a generated documentation fixture and is excluded. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.
+UCheckbox is a React.forwardRef component whose ref exposes UCheckboxHandle {focus(), getElement(), getInput()}. UCheckboxProps extends the div HTML attributes without onChange, onFocus, onBlur and children, requires checked:unknown and adds trueValue (default true), falseValue (default false), onChange, onFocus, onBlur, disabled, readOnly, required, invalid, variant (outlined or filled; there is no global input style), name, value:unknown, id, inputId, inputRef:React.Ref<HTMLInputElement>, icon (UIconSource), tabIndex, autoFocus, className, unstyled, pt and ptOptions. aria-* props go on the native input and every other remaining prop goes on the root div. Refs: inputRef (function or object) is merged by setInputRef with internalInputRef, which the handle and the re-focus read; rootRef is the root div. State is fully controlled: isChecked = checked === trueValue, and handleChange returns without calling onChange when disabled, readOnly or onChange is absent; otherwise it emits UCheckboxChangeEvent {originalEvent, value, checked (the other of trueValue/falseValue), stopPropagation, preventDefault, target {type:"checkbox", name, id, value, checked}} and then focuses the input unless the handler called preventDefault. The value prop is only passed into the event, never to the DOM input. PrimeReact has no indeterminate state, so none is provided. Markup: a root div (id, cx root with checked, disabled, invalid and filled, plus className, data-p-highlight and data-p-disabled) containing a native input type=checkbox (id=inputId, name, checked, disabled, readOnly, required, tabIndex, autoFocus, aria-invalid when invalid, onChange, onFocus, onBlur and the forwarded aria-* props) and a box div (data-p-highlight, data-p-disabled) that holds, only when checked, the custom icon through renderIcon from @ultimate/react-core or the aria-hidden UCheckIcon. Each part is merged with its pass-through section (root, input, box, icon) through createPassThrough('checkbox') with the context {checked, disabled} and useMergeProps. The tooltip and tooltipOptions props are not provided (composition through UTooltip, ADR-106). checkboxStyleModule imports the shared @ultimate/uix-styles/checkbox module and defines classes root (u-checkbox u-component with u-checkbox-checked p-highlight, p-disabled, p-invalid and p-variant-filled), box, input and icon; there is no ClassesParams interface. componentName checkbox matches the Aura components registry key checkbox. CHECKBOX_METADATA in packages/component-metadata/src/records/checkbox.ts lists packages/react/src/checkbox/checkbox.tsx as the React source; checkbox.api.mdx is a generated documentation fixture and is excluded. Public runtime and types (UCheckbox, UCheckboxProps, UCheckboxChangeEvent, UCheckboxHandle) are named exports from both @ultimate/react and @ultimate/react/checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package.
 
 ## Public exports
 
@@ -20,6 +20,8 @@ UCheckbox is a plain function component, not a forwardRef. UCheckboxProps requir
 @ultimate/react/checkbox#UCheckboxProps
 @ultimate/react#UCheckboxChangeEvent
 @ultimate/react/checkbox#UCheckboxChangeEvent
+@ultimate/react#UCheckboxHandle
+@ultimate/react/checkbox#UCheckboxHandle
 
 ## Owned source and evidence
 
@@ -29,13 +31,17 @@ packages/react/src/checkbox/checkbox-style.ts
 
 ```text
 packages/react/src/checkbox/index.ts: export { UCheckbox } from
-packages/react/src/checkbox/checkbox.tsx: export function UCheckbox({
+packages/react/src/checkbox/checkbox.tsx: export const UCheckbox = React.forwardRef<UCheckboxHandle, UCheckboxProps>(
 packages/react/src/checkbox/checkbox.tsx: export interface UCheckboxChangeEvent
 packages/react/src/checkbox/checkbox.tsx: const isChecked = checked === trueValue;
-packages/react/src/checkbox/checkbox.tsx: {tooltip && <UTooltip target={elementRef}
+packages/react/src/checkbox/checkbox.tsx: export interface UCheckboxHandle {
+packages/react/src/checkbox/checkbox.tsx: createPassThrough("checkbox", {
+packages/react/src/checkbox/checkbox.tsx: renderIcon(icon, iconProps)
+packages/react/src/checkbox/checkbox.tsx: internalInputRef.current?.focus();
 packages/react/src/checkbox/checkbox.tsx: internalInputRef.current = node;
+packages/react/src/checkbox/checkbox-style.ts: import { style as checkboxStyle } from "@ultimate/uix-styles/checkbox";
 packages/react/src/checkbox/checkbox-style.ts: export const checkboxStyleModule
-packages/react/src/checkbox/checkbox.tsx: aria-invalid={invalid}
+packages/react/src/checkbox/checkbox.tsx: "aria-invalid": invalid || undefined,
 packages/component-metadata/src/records/checkbox.ts: export const CHECKBOX_METADATA
 packages/themes/src/presets/aura/index.ts:     checkbox,
 packages/react/src/index.ts: export * from "./checkbox";
@@ -51,7 +57,7 @@ package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.react-core.icons (pending cross-batch)
-package.ultimate.react.tooltip (pending cross-batch)
+package.ultimate.uix-styles.checkbox (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
@@ -60,7 +66,7 @@ package.ultimate.component-metadata.records (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+    "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
   },
   {
     "state": "not-run",

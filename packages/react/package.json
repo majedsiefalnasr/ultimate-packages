@@ -149,6 +149,11 @@
       "import": "./dist/icon-field/index.mjs",
       "default": "./dist/icon-field/index.mjs"
     },
+    "./input-group": {
+      "types": "./dist/input-group/index.d.mts",
+      "import": "./dist/input-group/index.mjs",
+      "default": "./dist/input-group/index.mjs"
+    },
     "./input-chips": {
       "types": "./dist/input-chips/index.d.mts",
       "import": "./dist/input-chips/index.mjs",
@@ -293,6 +298,11 @@
       "types": "./dist/avatar-group/index.d.mts",
       "import": "./dist/avatar-group/index.mjs",
       "default": "./dist/avatar-group/index.mjs"
+    },
+    "./badge": {
+      "types": "./dist/badge/index.d.mts",
+      "import": "./dist/badge/index.mjs",
+      "default": "./dist/badge/index.mjs"
     },
     "./block-ui": {
       "types": "./dist/block-ui/index.d.mts",

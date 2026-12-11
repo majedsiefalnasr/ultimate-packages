@@ -79,8 +79,21 @@ test("accessors, outputs, composition, accessibility and style facts are recorde
   assert.ok(by("angular.rating").exports.includes("@ultimate/ng#URatingRateEvent"));
   assert.ok(by("angular.slider").exports.includes("@ultimate/ng#USliderChangeEvent"));
   for (const [id, terms] of Object.entries({
-    "angular.checkbox": ["binary", "no read", "CHECKBOX_METADATA", "@ultimate/uix-styles/checkbox"],
-    "angular.radio-button": ["ariaLabel", "binary", "name", "p-variant-filled"],
+    "angular.checkbox": [
+      "binary",
+      "contains",
+      "linkedSignal",
+      "UCheckIcon",
+      "CHECKBOX_METADATA",
+      "@ultimate/uix-styles/checkbox",
+    ],
+    "angular.radio-button": [
+      "ariaLabel",
+      "binary",
+      "URadioSiblings",
+      "p-variant-filled",
+      "@ultimate/uix-styles/radiobutton",
+    ],
     "angular.toggle-button": ["onLabel", "offLabel", "role", "aria-pressed", "HostListener"],
     "angular.toggle-switch": ["trueValue", "falseValue", "role=switch", "aria-checked"],
     "angular.select-button": [
@@ -98,9 +111,25 @@ test("accessors, outputs, composition, accessibility and style facts are recorde
       "stars",
       "u-hidden-accessible",
       "generated id",
+      "native radio group",
+      "#onicon",
     ],
-    "angular.slider": ["onSlideEnd", "range", "orientation", "no aria-label", "mousemove"],
-    "angular.knob": ["valueTemplate", "event.code", "aria-valuenow", "no aria-label", "p-disabled"],
+    "angular.slider": [
+      "onSlideEnd",
+      "range",
+      "orientation",
+      "mousemove",
+      "touchmove",
+      "inset-inline-start",
+    ],
+    "angular.knob": [
+      "valueTemplate",
+      "event.code",
+      "aria-valuenow",
+      "touchstart",
+      "p-disabled",
+      "DestroyRef",
+    ],
   }))
     for (const term of terms) assert.ok(by(id).surface.includes(term), `${id}: ${term}`);
 });

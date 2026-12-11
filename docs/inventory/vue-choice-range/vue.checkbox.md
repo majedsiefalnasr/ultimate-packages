@@ -6,11 +6,11 @@ Framework: vue; availability: public
 
 ## Authored interpretation
 
-Native checkbox input with a decorative check or minus box, supporting binary mode, array-membership mode and an indeterminate state.
+Native checkbox input with a decorative check or minus box, supporting binary mode, array-membership mode, an indeterminate state, an icon slot, pass-through and a UCheckboxGroup context.
 
 ## Framework surface
 
-UCheckbox (Options API SFC Checkbox.vue, name "UCheckbox") and createBaseCheckbox (BaseCheckbox.ts) plus checkboxStyleModule and CheckboxClassesParams (checkbox-style.ts; not re-exported from index.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. Declared props: value, binary, indeterminate, trueValue, falseValue, disabled, readonly, required, tabindex, inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, invalid, name (plus inherited size, fluid, variant, modelValue, defaultValue). Emits declared: change, focus, blur, update:indeterminate. Template: root div with one native input type="checkbox" (id, value, name, checked, tabindex, disabled, readonly, required, aria-labelledby, aria-label, aria-invalid set from invalid) and a decorative box div rendering UCheckIcon when checked or UMinusIcon when dIndeterminate; no slots. Only @change is bound on the input: onFocus and onBlur methods exist, but no template listener calls them, so focus and blur are declared in emits and never emitted. checked is false whenever dIndeterminate is true; otherwise binary mode compares dValue with trueValue and non-binary mode requires an array dValue that includes value. onChange returns before writing when disabled or readonly; binary mode writes trueValue when indeterminate or unchecked and falseValue when checked; array mode filters value out when checked or indeterminate and appends it otherwise; when dIndeterminate it then clears it and emits update:indeterminate false; then writeValue(newValue, event) and change with the native event. updateIndeterminate copies dIndeterminate to the native input.indeterminate in mounted, updated and the indeterminate watcher. styleParams passes checked, disabled, invalid, variant (resolvedVariant) and size, so the inherited size prop is read: the root renders u-checkbox with u-checkbox-checked, p-disabled, p-invalid, p-variant-filled (variant filled), u-checkbox-sm (size small) and u-checkbox-lg (size large). The css includes the style string imported from @ultimate/uix-styles/checkbox. A checkbox group is not ported (source comment). writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. Style module registered as checkbox. checkbox.api.mdx is generated documentation and is excluded.
+UCheckbox (Options API SFC Checkbox.vue, name "UCheckbox", inheritAttrs false) and createBaseCheckbox (BaseCheckbox.ts) plus checkboxStyleModule and CheckboxClassesParams (checkbox-style.ts; not re-exported from index.ts). Base factory chain: createBaseCheckbox extends createBaseInput({componentName: "checkbox", styleModule: checkboxStyleModule}) (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), so cx, style registration under the Aura checkbox key, unstyled, per-instance dt and pt come from the shared base chain with no local cx or mounted shadow. Declared props: value, binary, indeterminate, trueValue, falseValue, disabled, readonly, required, tabindex, inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, invalid, name (plus inherited size, fluid, variant, modelValue, defaultValue). Emits: change, focus, blur, update:indeterminate; the input binds @focus, @blur and @change, so focus and blur are emitted with the native event. Template: a root div (cx root, data-p-checked, data-p-indeterminate, data-p-disabled, data-p, and getPTOptions('root'), which resolves through ptmi('root')) holding a native input type="checkbox" (id, cx input plus inputClass, inputStyle, value, name (the group's name inside a group), checked, tabindex, disabled, readonly, required, aria-labelledby, aria-label, aria-invalid when invalid, pt input) and a decorative box div (pt box) whose icon slot (scoped checked, indeterminate, class and dataP) defaults to UCheckIcon when checked or UMinusIcon when dIndeterminate, each aria-hidden with the pt icon section. Pass-through sections get the context {checked, indeterminate, disabled}. Group context: the component injects $pcCheckboxGroup (default undefined); inside a UCheckboxGroup it reads the group's dValue, uses its groupName and shows its invalid state, and a change is written through the group's writeValue. checked is false whenever dIndeterminate is true; otherwise binary mode compares the value with trueValue and array mode uses contains(value, current value) from @ultimate/uix-utils/object. onChange restores the native checked and indeterminate state and returns when disabled or readonly; binary mode writes trueValue when indeterminate or unchecked and falseValue when checked; array mode filters value out with equals when checked or indeterminate and appends it otherwise; when dIndeterminate it then clears it and emits update:indeterminate false; then it calls writeValue(newValue, event) on the group or on itself and emits change with the native event. updateIndeterminate copies dIndeterminate to the native input.indeterminate in mounted, updated and the indeterminate watcher. styleParams passes checked, disabled, invalid (the group's inside a group), variant (resolvedVariant) and size: the root renders u-checkbox u-component with u-checkbox-checked, p-disabled, p-invalid, p-variant-filled (variant filled), u-checkbox-sm u-inputfield-sm (size small) and u-checkbox-lg u-inputfield-lg (size large); data-p lists the component's own invalid flag and the checked, disabled, filled and size flags. The css includes the style string imported from @ultimate/uix-styles/checkbox. The @primevue/forms integration is not ported (left to the separate Vue Forms spec). writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. Style module registered as checkbox. checkbox.api.mdx is generated documentation and is excluded.
 
 ## Public exports
 
@@ -29,12 +29,17 @@ packages/vue/src/checkbox/checkbox-style.ts
 ```text
 packages/vue/src/checkbox/Checkbox.vue: name: "UCheckbox"
 packages/vue/src/checkbox/Checkbox.vue: emits: ["change", "focus", "blur", "update:indeterminate"]
+packages/vue/src/checkbox/Checkbox.vue: @focus="onFocus"
 packages/vue/src/checkbox/Checkbox.vue: @change="onChange"
+packages/vue/src/checkbox/Checkbox.vue: inheritAttrs: false,
+packages/vue/src/checkbox/Checkbox.vue: $pcCheckboxGroup: { default: undefined },
+packages/vue/src/checkbox/Checkbox.vue: const resolve = key === "root" ? this.ptmi : this.ptm;
+packages/vue/src/checkbox/Checkbox.vue: name="icon"
 packages/vue/src/checkbox/Checkbox.vue: this.$emit("update:indeterminate", false);
-packages/vue/src/checkbox/BaseCheckbox.ts: extends: createBaseInput(),
+packages/vue/src/checkbox/BaseCheckbox.ts: extends: createBaseInput({ componentName: "checkbox", styleModule: checkboxStyleModule }),
 packages/vue/src/checkbox/checkbox-style.ts: import { style as checkboxCss } from "@ultimate/uix-styles/checkbox";
 packages/vue/src/checkbox/checkbox-style.ts: export const checkboxStyleModule
-packages/vue/src/checkbox/checkbox-style.ts: "u-checkbox-sm"
+packages/vue/src/checkbox/checkbox-style.ts: "u-checkbox-sm u-inputfield-sm": size === "small",
 packages/vue/src/checkbox/index.ts: createBaseCheckbox
 packages/vue/src/index.ts: export * from "./checkbox";
 packages/vue/package.json: "./checkbox": {
@@ -49,6 +54,8 @@ package.ultimate.vue-core.icons (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.uix-styles.checkbox (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
+package.ultimate.uix-utils.object (pending cross-batch)
+package.ultimate.vue.checkbox-group → [vue.checkbox-group](vue.checkbox-group.md) (reconciled family alias)
 
 ## Verification
 
@@ -56,7 +63,7 @@ package.ultimate.component-metadata.records (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+    "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
   },
   {
     "state": "not-run",

@@ -3,13 +3,13 @@
     "originalPath": "packages/primevue/src/ripple/Ripple.js",
     "ultimateDestination": "packages/vue/src/ripple/ripple.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream mechanism (read in full via extract-primevue-source.mjs from primevue@4.5.5, cross-checked against @primeuix/styles' ripple/index.mjs stylesheet): mousedown listener sets the ink element's width/height/top/left as inline pixel styles computed from the host's offset and outer size (getOffset, getOuterWidth/getOuterHeight, getWidth/getHeight), then toggles a u-ink-active class (renamed from upstream's p-ink-active) which triggers a 0.4s CSS keyframe animation (scale 0->2.5, fade opacity) defined in the theme stylesheet — CSS-driven, not JS-driven. Also ports upstream's animationend listener and 401ms setTimeout fallback that removes the active class after the animation completes. Corrects an earlier task-brief draft that assumed a --ink-size CSS custom property; no such property exists in the real upstream source — sizing/positioning are plain inline styles, confirmed by reading Ripple.js and the ripple stylesheet directly. Standalone directive primitive built via vue-core's createDirective factory, matching Angular's URipple precedent (packages/ng/src/ripple/ripple.ts) both in mechanism fidelity and in the same Option B exclusion: no BaseRipple/RippleStyle DI-styling registration, no UltimateConfig ripple-toggle gating — the ripple effect applies unconditionally. Full Ultimate namespace rename (u-ink/u-ink-active, not p-ink/p-ink-active)."
+    "modificationDescription": "Verified upstream mechanism (read in full via extract-primevue-source.mjs from primevue@4.5.5, cross-checked against @primeuix/styles' ripple/index.mjs stylesheet): mousedown listener sets the ink element's width/height/top/left as inline pixel styles computed from the host's offset and outer size (getOffset, getOuterWidth/getOuterHeight, getWidth/getHeight), then toggles a u-ink-active class (renamed from upstream's p-ink-active) which triggers a 0.4s CSS keyframe animation (scale 0->2.5, fade opacity) defined in the theme stylesheet \u2014 CSS-driven, not JS-driven. Also ports upstream's animationend listener and 401ms setTimeout fallback that removes the active class after the animation completes. Corrects an earlier task-brief draft that assumed a --ink-size CSS custom property; no such property exists in the real upstream source \u2014 sizing/positioning are plain inline styles, confirmed by reading Ripple.js and the ripple stylesheet directly. Standalone directive primitive built via vue-core's createDirective factory, matching Angular's URipple precedent (packages/ng/src/ripple/ripple.ts) both in mechanism fidelity and in the same Option B exclusion: no BaseRipple/RippleStyle DI-styling registration, no UltimateConfig ripple-toggle gating \u2014 the ripple effect applies unconditionally. Full Ultimate namespace rename (u-ink/u-ink-active, not p-ink/p-ink-active)."
   },
   {
     "originalPath": "packages/primevue/src/ripple/BaseRipple.js",
     "ultimateDestination": "packages/vue/src/ripple/ripple.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream: BaseRipple.extend('ripple', { style: RippleStyle }) registers PrimeVue's DI-based BaseDirective/theming plumbing. This file's Ultimate equivalent uses vue-core's createDirective factory instead (Option B — no pt/ptm/ptmo passthrough, no PrimeVueService global config-change subscription); no separate BaseRipple-equivalent file needed."
+    "modificationDescription": "Verified upstream: BaseRipple.extend('ripple', { style: RippleStyle }) registers PrimeVue's DI-based BaseDirective/theming plumbing. This file's Ultimate equivalent uses vue-core's createDirective factory instead (Option B \u2014 no pt/ptm/ptmo passthrough, no PrimeVueService global config-change subscription); no separate BaseRipple-equivalent file needed."
   },
   {
     "originalPath": "n/a",
@@ -27,19 +27,19 @@
     "originalPath": "packages/primevue/src/button/Button.vue",
     "ultimateDestination": "packages/vue/src/button/Button.vue",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified real prop surface and rendering order by extracting and reading Button.vue/BaseButton.vue in full (extract-primevue-source.mjs from primevue@4.5.5): loading-icon-or-icon -> label -> children (default slot) -> badge (conditional), root wraps all — matches the task brief's draft. v-ripple applied directly to the root element (unlike React's UButton, which deferred Ripple entirely per ADR-031 — Vue's real Button wires it directly, verified against the real source, and so does this implementation). Default aria-label computed as label + badge, matching verified BaseButton.vue's own defaultAriaLabel computed (upstream falls back to $attrs.ariaLabel; this implementation uses an explicit typed ariaLabel prop instead — see base-button.ts's own provenance entry for that deviation). Badge rendered as a plain span with badge/badgeClass (badgeSeverity accepted but not yet visually differentiated — no UBadge subcomponent exists in this package yet; upstream renders a real Badge subcomponent). First real .vue SFC in this package (everything built in Tasks 3-16 was plain .ts via defineComponent/h()/createDirective) — building it surfaced and required fixing two real, pre-existing defects in the Task 3/15 .vue-SFC esbuild-plugin build shim (packages/vue/tsup.config.ts): (1) the shim's onLoad handler called @vitejs/plugin-vue's transform() without ever running the plugin's buildStart lifecycle hook, leaving its internal `compiler` resolved-option null and crashing template parsing; (2) esbuild had no resolver for the `\\0plugin-vue:export-helper` virtual module the compiled SFC output imports. Both fixed in tsup.config.ts. A third, separate defect was found in tsup's own dts pipeline: `dts: true` bundles declarations via rollup-plugin-dts, a plain Rollup pass with no .vue awareness, which cannot resolve `.vue` imports at all (fails with \"'default' is not exported by 'Button.vue'\") — switched dts generation to a dedicated `vue-tsc --declaration --emitDeclarationOnly` build step (tsconfig.dts.json, package.json's build script), which understands .vue natively and is already a required devDependency. Also added packages/vue/src/shims-vue.d.ts (a standard `declare module \"*.vue\"` ambient shim), needed to keep vue-tsc's own --noEmit typecheck of this SFC reliably clean."
+    "modificationDescription": "Verified real prop surface and rendering order by extracting and reading Button.vue/BaseButton.vue in full (extract-primevue-source.mjs from primevue@4.5.5): loading-icon-or-icon -> label -> children (default slot) -> badge (conditional), root wraps all \u2014 matches the task brief's draft. v-ripple applied directly to the root element (unlike React's UButton, which deferred Ripple entirely per ADR-031 \u2014 Vue's real Button wires it directly, verified against the real source, and so does this implementation). Default aria-label computed as label + badge, matching verified BaseButton.vue's own defaultAriaLabel computed (upstream falls back to $attrs.ariaLabel; this implementation uses an explicit typed ariaLabel prop instead \u2014 see base-button.ts's own provenance entry for that deviation). Badge rendered as a plain span with badge/badgeClass (badgeSeverity accepted but not yet visually differentiated \u2014 no UBadge subcomponent exists in this package yet; upstream renders a real Badge subcomponent). First real .vue SFC in this package (everything built in Tasks 3-16 was plain .ts via defineComponent/h()/createDirective) \u2014 building it surfaced and required fixing two real, pre-existing defects in the Task 3/15 .vue-SFC esbuild-plugin build shim (packages/vue/tsup.config.ts): (1) the shim's onLoad handler called @vitejs/plugin-vue's transform() without ever running the plugin's buildStart lifecycle hook, leaving its internal `compiler` resolved-option null and crashing template parsing; (2) esbuild had no resolver for the `\\0plugin-vue:export-helper` virtual module the compiled SFC output imports. Both fixed in tsup.config.ts. A third, separate defect was found in tsup's own dts pipeline: `dts: true` bundles declarations via rollup-plugin-dts, a plain Rollup pass with no .vue awareness, which cannot resolve `.vue` imports at all (fails with \"'default' is not exported by 'Button.vue'\") \u2014 switched dts generation to a dedicated `vue-tsc --declaration --emitDeclarationOnly` build step (tsconfig.dts.json, package.json's build script), which understands .vue natively and is already a required devDependency. Also added packages/vue/src/shims-vue.d.ts (a standard `declare module \"*.vue\"` ambient shim), needed to keep vue-tsc's own --noEmit typecheck of this SFC reliably clean."
   },
   {
     "originalPath": "packages/primevue/src/button/BaseButton.vue",
     "ultimateDestination": "packages/vue/src/button/base-button.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream prop surface (label, icon, iconPos, iconClass, badge, badgeClass, badgeSeverity, loading, loadingIcon, as, asChild, link, severity, raised, rounded, text, outlined, size, variant, plain, fluid) against the real extracted BaseButton.vue — matches verbatim, including the odd `fluid: { type: Boolean, default: null }`. Ported via createBaseComponent's extends: mechanism. pcFluid ambient-context injection preserved, matching Angular's UButton Fluid-ancestor-detection wiring (ADR-018). One deliberate deviation from upstream: upstream has no explicit ariaLabel prop (its defaultAriaLabel computed reads the arbitrary $attrs.ariaLabel fallthrough attr instead); this implementation declares ariaLabel as its own explicit, typed prop, consistent with Option B's no-passthrough-system posture and this task's own test contract. Filename is base-button.ts (kebab-case), not BaseButton.ts (PascalCase) as the task brief's draft suggested, matching this codebase's own established naming convention for every other non-SFC .ts file (button-style.ts, spinner-icon.ts, base-component.ts, etc.)."
+    "modificationDescription": "Verified upstream prop surface (label, icon, iconPos, iconClass, badge, badgeClass, badgeSeverity, loading, loadingIcon, as, asChild, link, severity, raised, rounded, text, outlined, size, variant, plain, fluid) against the real extracted BaseButton.vue \u2014 matches verbatim, including the odd `fluid: { type: Boolean, default: null }`. Ported via createBaseComponent's extends: mechanism. pcFluid ambient-context injection preserved, matching Angular's UButton Fluid-ancestor-detection wiring (ADR-018). One deliberate deviation from upstream: upstream has no explicit ariaLabel prop (its defaultAriaLabel computed reads the arbitrary $attrs.ariaLabel fallthrough attr instead); this implementation declares ariaLabel as its own explicit, typed prop, consistent with Option B's no-passthrough-system posture and this task's own test contract. Filename is base-button.ts (kebab-case), not BaseButton.ts (PascalCase) as the task brief's draft suggested, matching this codebase's own established naming convention for every other non-SFC .ts file (button-style.ts, spinner-icon.ts, base-component.ts, etc.)."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/button/button-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Implementation-time verification finding (this task's Step 2): the brief's draft assumed `@ultimate/uix-styles/button` exports a `buttonStyle` object already shaped as StyleModule's { css, classes } contract. The real file (packages/uix-styles/src/button/index.ts) only exports a plain `style: string` (raw CSS with dt() token references) — no `classes` resolver map exists anywhere in that package (confirmed via its own test/button.test.ts, which only asserts against the style string). StyleModule (packages/vue-core/src/base/base-component.ts) requires both css and a classes map. This file imports the real `style` export for css and authors the classes map locally — following the same adaptation already independently established for Angular's packages/ng/src/button/button-style.ts, which hit the identical mismatch and resolved it the same way."
+    "modificationDescription": "Implementation-time verification finding (this task's Step 2): the brief's draft assumed `@ultimate/uix-styles/button` exports a `buttonStyle` object already shaped as StyleModule's { css, classes } contract. The real file (packages/uix-styles/src/button/index.ts) only exports a plain `style: string` (raw CSS with dt() token references) \u2014 no `classes` resolver map exists anywhere in that package (confirmed via its own test/button.test.ts, which only asserts against the style string). StyleModule (packages/vue-core/src/base/base-component.ts) requires both css and a classes map. This file imports the real `style` export for css and authors the classes map locally \u2014 following the same adaptation already independently established for Angular's packages/ng/src/button/button-style.ts, which hit the identical mismatch and resolved it the same way."
   },
   {
     "originalPath": "n/a",
@@ -57,25 +57,25 @@
     "originalPath": "packages/primevue/src/tooltip/Tooltip.js",
     "ultimateDestination": "packages/vue/src/tooltip/tooltip.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream target-based directive mechanism by extracting and reading Tooltip.js/BaseTooltip.js in full (extract-primevue-source.mjs from primevue@4.5.5): imperative event binding (mouseenter/mouseleave/focus/blur), floating panel created via createElement, ZIndex.set('tooltip', ...). Two-mode content-injection contract preserved exactly, confirmed against real upstream create(): `if (!el.$_ptooltipEscape) { tooltipText.innerHTML = el.$_ptooltipValue } else { tooltipText.textContent/createTextNode(...) }` — escape defaults to true (safe createTextNode path) in both the string-binding and object-binding branches of beforeMount/updated; escape: false is an explicit opt-in raw-innerHTML path only reachable when the caller passes an object binding with escape explicitly set to false (spec §25's verified security-relevant divergence). Intentional deviation: adds aria-describedby wiring absent from verified upstream — additive to any pre-existing value, owned-id-only removal on cleanup (spec §9). Simplified relative to upstream: this implementation always binds mouseenter/mouseleave/focus/blur (upstream's modifiers.focus branches to focus/blur-only OR mouseenter/mouseleave/click-only, plus keydown-Escape and window-resize handling, plus positional align()/alignTop/alignLeft/etc/arrow-element logic) — Option B's scoped-down architecture omits the modifier-driven placement/arrow system and click/keydown/resize handling as unnecessary complexity not required by this task's contract; simple fixed below-target positioning is used instead."
+    "modificationDescription": "Verified upstream target-based directive mechanism by extracting and reading Tooltip.js/BaseTooltip.js in full (extract-primevue-source.mjs from primevue@4.5.5): imperative event binding (mouseenter/mouseleave/focus/blur), floating panel created via createElement, ZIndex.set('tooltip', ...). Two-mode content-injection contract preserved exactly, confirmed against real upstream create(): `if (!el.$_ptooltipEscape) { tooltipText.innerHTML = el.$_ptooltipValue } else { tooltipText.textContent/createTextNode(...) }` \u2014 escape defaults to true (safe createTextNode path) in both the string-binding and object-binding branches of beforeMount/updated; escape: false is an explicit opt-in raw-innerHTML path only reachable when the caller passes an object binding with escape explicitly set to false (spec \u00a725's verified security-relevant divergence). Intentional deviation: adds aria-describedby wiring absent from verified upstream \u2014 additive to any pre-existing value, owned-id-only removal on cleanup (spec \u00a79). Simplified relative to upstream: this implementation always binds mouseenter/mouseleave/focus/blur (upstream's modifiers.focus branches to focus/blur-only OR mouseenter/mouseleave/click-only, plus keydown-Escape and window-resize handling, plus positional align()/alignTop/alignLeft/etc/arrow-element logic) \u2014 Option B's scoped-down architecture omits the modifier-driven placement/arrow system and click/keydown/resize handling as unnecessary complexity not required by this task's contract; simple fixed below-target positioning is used instead."
   },
   {
     "originalPath": "packages/primevue/src/tooltip/BaseTooltip.js",
     "ultimateDestination": "packages/vue/src/tooltip/tooltip.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream: BaseTooltip.extend('tooltip', {...}) registering TooltipStyle — this file's Ultimate equivalent uses vue-core's createDirective factory instead, with style registration performed explicitly via registerComponentStyle('tooltip', tooltipStyleModule) inside showTooltip (a directive has no component mounted() lifecycle point to do this automatically, unlike createBaseComponent's own mounted() hook)."
+    "modificationDescription": "Verified upstream: BaseTooltip.extend('tooltip', {...}) registering TooltipStyle \u2014 this file's Ultimate equivalent uses vue-core's createDirective factory instead, with style registration performed explicitly via registerComponentStyle('tooltip', tooltipStyleModule) inside showTooltip (a directive has no component mounted() lifecycle point to do this automatically, unlike createBaseComponent's own mounted() hook)."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/tooltip/tooltip-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Implementation-time verification finding (this task's Step 2, same mismatch already found for @ultimate/uix-styles/button in Task 17): the brief's draft assumed @ultimate/uix-styles/tooltip exports a `tooltipStyle` object already shaped as StyleModule's { css, classes } contract. The real file (packages/uix-styles/src/tooltip/index.ts) only exports a plain `style: string` (raw CSS with dt() token references, named `style` not `tooltipStyle`) — no `classes` resolver map exists anywhere in that package. StyleModule (packages/vue-core/src/base/base-component.ts) requires both css and a classes map. This file imports the real `style` export (aliased to tooltipCss) for css and authors the classes map (root/text/arrow slots) locally, following the same adaptation already established for button-style.ts (Task 17) and Angular's tooltip-style.ts."
+    "modificationDescription": "Implementation-time verification finding (this task's Step 2, same mismatch already found for @ultimate/uix-styles/button in Task 17): the brief's draft assumed @ultimate/uix-styles/tooltip exports a `tooltipStyle` object already shaped as StyleModule's { css, classes } contract. The real file (packages/uix-styles/src/tooltip/index.ts) only exports a plain `style: string` (raw CSS with dt() token references, named `style` not `tooltipStyle`) \u2014 no `classes` resolver map exists anywhere in that package. StyleModule (packages/vue-core/src/base/base-component.ts) requires both css and a classes map. This file imports the real `style` export (aliased to tooltipCss) for css and authors the classes map (root/text/arrow slots) locally, following the same adaptation already established for button-style.ts (Task 17) and Angular's tooltip-style.ts."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/tooltip/tooltip.spec.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored test suite, including explicit regression coverage for the two-mode content-injection security contract (spec §25) and the aria-describedby accessibility deviation (spec §9)."
+    "modificationDescription": "Ultimate-authored test suite, including explicit regression coverage for the two-mode content-injection security contract (spec \u00a725) and the aria-describedby accessibility deviation (spec \u00a79)."
   },
   {
     "originalPath": "n/a",
@@ -87,31 +87,31 @@
     "originalPath": "packages/primevue/src/button/Button.vue",
     "ultimateDestination": "packages/vue/src/button/Button.vue",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "This task retrofitted the real, already-reviewed Task 17 Button.vue/base-button.ts (not rebuilt) to add tooltip/tooltipOptions prop sugar over v-tooltip, matching verified Button.vue's own tooltip integration pattern — third independent confirmation of the sugar-prop pattern already established for Angular/React (spec §9). All Task 17 logic (styleParams computed, resolvedAriaLabel, rootAttrs, rendering order) preserved unchanged; only the directives map, tooltipBinding computed, and the root element's v-tooltip binding were added."
+    "modificationDescription": "This task retrofitted the real, already-reviewed Task 17 Button.vue/base-button.ts (not rebuilt) to add tooltip/tooltipOptions prop sugar over v-tooltip, matching verified Button.vue's own tooltip integration pattern \u2014 third independent confirmation of the sugar-prop pattern already established for Angular/React (spec \u00a79). All Task 17 logic (styleParams computed, resolvedAriaLabel, rootAttrs, rendering order) preserved unchanged; only the directives map, tooltipBinding computed, and the root element's v-tooltip binding were added."
   },
   {
     "originalPath": "packages/primevue/src/checkbox/Checkbox.vue",
     "ultimateDestination": "packages/vue/src/checkbox/Checkbox.vue",
-    "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified real rendered DOM (this task's Step 1, read via extract-primevue-source.mjs against primevue@4.5.5): dual-element pattern — a real semantic native input[type=checkbox] plus a decorative box rendering CheckIcon/MinusIcon. indeterminate prop with d_indeterminate/update:indeterminate/updateIndeterminate() DOM-property sync in mounted/updated — verified real, opposite finding from PrimeReact's Checkbox (which has none). binary mode split (true: trueValue/falseValue against a single modelValue; false/default: array-membership mode against this checkbox's own value prop) — a real mode PrimeReact's Checkbox has no equivalent for at all. $pcCheckboxGroup composition, groupName/$formName resolution, and formField.onBlur explicitly excluded — out of Phase 4 proof-set scope. Corrected two brief-draft bugs found during verification: (1) real upstream's array-mode onChange branches on `this.checked || this.d_indeterminate`, not `this.checked` alone — the brief's draft would incorrectly add-instead-of-remove a value when unchecking from an indeterminate array-mode state; fixed to match upstream. (2) MinusIcon is the real, dedicated vue-core icon added as this task's own addendum to Task 14 (packages/vue-core/src/icons/minus-icon.ts), not the brief draft's WindowMinimizeIcon placeholder alias."
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Compared side by side with PrimeVue 4.5.5 Checkbox.vue for #195 (ADR-106). The native input and box template, the root data attributes and `data-p`, the `icon` slot with its scope, `ptmi('root')` with the checkbox context, the sections, `inheritAttrs: false`, the binary and array value modes with `contains` and `equals`, the indeterminate state with `update:indeterminate`, the group value, name and invalid state, and the `change`, `focus` and `blur` events are upstream's. Added: `aria-hidden` on the icons, the restore of the native state after a blocked change and a non-array value treated as an empty array. Not carried: `formField`, `$formName` and `$invalid` from @primevue/forms (ADR-039, ADR-076), so `data-p` reads the `invalid` prop and the name falls back to the `name` prop."
   },
   {
     "originalPath": "packages/primevue/src/checkbox/BaseCheckbox.vue",
     "ultimateDestination": "packages/vue/src/checkbox/BaseCheckbox.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified real chain: Checkbox extends BaseCheckbox extends BaseInput extends BaseEditableHolder extends BaseComponent. formControl prop and its @primevue/forms coupling excluded (spec §20). Real prop surface (value/binary/indeterminate/trueValue/falseValue/readonly/required/tabindex/inputId/inputClass/inputStyle/ariaLabelledby/ariaLabel) verified against BaseCheckbox.vue verbatim, plus invalid/name (declared locally per this project's Option B posture of explicit typed props over PrimeVue's inject/$formName/$attrs-fallthrough resolution for these) and disabled (declared locally after verification found it referenced by real Checkbox.vue's template/onChange and CheckboxStyle.js's classes.root but never actually declared as a prop anywhere in the real BaseComponent/BaseEditableHolder/BaseInput/BaseCheckbox chain read in full — a genuine upstream .d.ts-vs-runtime-mixin discrepancy, not something this project could silently inherit). Implementation-time verification finding (Global Constraints: verify createBaseInput's real API, don't assume): createBaseInput() takes zero parameters and always internally builds createBaseEditableHolder() with that function's own default empty componentName/styleModule — there is no way to thread this component's real componentName/styleModule through createBaseInput() itself, so cx() would silently resolve no real checkbox classes if createBaseInput() were extended bare (the brief's original draft's bug). Fixed by extending createBaseInput() for the real 4-tier prop/computed/inject surface, then shadowing cx()/mounted() locally with closures over the real checkboxStyleModule (Vue's Options API methods-merge is override-by-name, closer to leaf wins) — writeValue/dValue themselves (used by Checkbox.vue) were verified as real, correctly-signatured BaseEditableHolder members needing no fix."
+    "modificationDescription": "Source class REFERENCE (ADR-064): a factory with the prop surface of PrimeVue 4.5.5 BaseCheckbox.vue. For #195 (ADR-106) it passes `componentName` and `styleModule` to `createBaseInput`, so class resolution, style registration, `unstyled`, `dt` and `pt` come from the shared base chain; the local `cx` and `mounted` shadows are removed. `invalid`, `name` and `disabled` are declared here. The `formControl` prop, its @primevue/forms coupling and the `$pcCheckbox` provide are not carried."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/checkbox/checkbox-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Implementation-time verification finding (this task's Step 2, same mismatch already found for @ultimate/uix-styles/button in Task 17 and @ultimate/uix-styles/tooltip in Task 18): @ultimate/uix-styles/checkbox exports only a plain style: string (raw CSS with dt() token references), not a StyleModule-shaped { css, classes } object. classes authored locally here, root/box/input/icon slot names and checked/disabled/invalid/variant-filled/size root params mirroring real upstream CheckboxStyle.js (.vendor-extracted/vue/checkbox/style/CheckboxStyle.js) verbatim, translated from upstream's p-checkbox* class prefix to this project's u-checkbox* convention (same p- -> u- translation already established for button/tooltip)."
+    "modificationDescription": "Source class COPY for the class resolver (ADR-064). Compared with PrimeVue 4.5.5 CheckboxStyle.js: the root resolver and the `box`, `input` and `icon` classes are upstream's, renamed from `p-checkbox*` to `u-checkbox*`; `u-component` and the `u-inputfield-*` size classes (upstream `p-component` and `p-inputfield-*`) are added for #195 (ADR-106). The CSS is the shared @ultimate/uix-styles/checkbox module, which exports a plain string, so the {css, classes} shape is local."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/checkbox/checkbox.spec.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored test suite, including explicit coverage for both controlled/uncontrolled modes, indeterminate, and binary:false array-membership mode — a materially broader test surface than Phase 3's React UCheckbox needed, since Vue's verified BaseEditableHolder/Checkbox support all of these and PrimeReact's does not."
+    "modificationDescription": "Ultimate-authored test suite, including explicit coverage for both controlled/uncontrolled modes, indeterminate, and binary:false array-membership mode \u2014 a materially broader test surface than Phase 3's React UCheckbox needed, since Vue's verified BaseEditableHolder/Checkbox support all of these and PrimeReact's does not."
   },
   {
     "originalPath": "n/a",
@@ -123,13 +123,13 @@
     "originalPath": "packages/primevue/src/dialog/Dialog.vue",
     "ultimateDestination": "packages/vue/src/dialog/Dialog.vue",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified controlled contract: visible prop + emit('update:visible') (Vue's v-model convention, spec §15) — a genuine framework-native API-shape divergence from Angular's [visible]/(visibleChange) and React's visible/onHide. role=dialog/aria-modal/aria-labelledby already correct upstream, preserved. Composes UPortal (Task 7) + v-focustrap (Task 10, {disabled: !modal}) + native <transition> wired to createMotionTransitionHooks (Task 12, name: 'u-dialog') + shared Escape adapter (Task 8's createGlobalEscapeKeyMixin, PRIORITY.DIALOG) + ZIndex 'modal' key (Task 9) + scroll-lock adapter (Task 11) — each piece wired directly in this component's own body, matching the verified 'no shared orchestration service' pattern. Focus-return-on-close and mask-click drag-selection-guard behavior preserved: onEnter captures document.activeElement, onLeave restores it; onMaskMouseDown/onMaskMouseUp both require the mask element itself (a strict superset of upstream's mouseup-only comparison that still passes for a genuine mask click). EXCLUDES draggable and maximizable (verified real upstream features) per spec §15's resolved fork — no such props, handlers, or UI anywhere in this file. Real API-shape finding made and resolved during this task: <transition> without :css=\"false\" would double-apply the same u-dialog-enter-active/leave-active class names createMotionTransitionHooks' own createMotion already self-drives (both derive identical class names from the shared name option) — set :css=\"false\" so Vue's <transition> is a pure JS-hook dispatcher and createMotion owns all actual class toggling/timing, matching Task 12's own design intent. Also found: @vue/test-utils stubs <transition> by default, silently skipping onEnter/onLeave (and therefore all of scroll-lock/z-index/show/hide/mask-dismiss) unless global.stubs.transition is disabled for this component's tests specifically."
+    "modificationDescription": "Verified controlled contract: visible prop + emit('update:visible') (Vue's v-model convention, spec \u00a715) \u2014 a genuine framework-native API-shape divergence from Angular's [visible]/(visibleChange) and React's visible/onHide. role=dialog/aria-modal/aria-labelledby already correct upstream, preserved. Composes UPortal (Task 7) + v-focustrap (Task 10, {disabled: !modal}) + native <transition> wired to createMotionTransitionHooks (Task 12, name: 'u-dialog') + shared Escape adapter (Task 8's createGlobalEscapeKeyMixin, PRIORITY.DIALOG) + ZIndex 'modal' key (Task 9) + scroll-lock adapter (Task 11) \u2014 each piece wired directly in this component's own body, matching the verified 'no shared orchestration service' pattern. Focus-return-on-close and mask-click drag-selection-guard behavior preserved: onEnter captures document.activeElement, onLeave restores it; onMaskMouseDown/onMaskMouseUp both require the mask element itself (a strict superset of upstream's mouseup-only comparison that still passes for a genuine mask click). EXCLUDES draggable and maximizable (verified real upstream features) per spec \u00a715's resolved fork \u2014 no such props, handlers, or UI anywhere in this file. Real API-shape finding made and resolved during this task: <transition> without :css=\"false\" would double-apply the same u-dialog-enter-active/leave-active class names createMotionTransitionHooks' own createMotion already self-drives (both derive identical class names from the shared name option) \u2014 set :css=\"false\" so Vue's <transition> is a pure JS-hook dispatcher and createMotion owns all actual class toggling/timing, matching Task 12's own design intent. Also found: @vue/test-utils stubs <transition> by default, silently skipping onEnter/onLeave (and therefore all of scroll-lock/z-index/show/hide/mask-dismiss) unless global.stubs.transition is disabled for this component's tests specifically."
   },
   {
     "originalPath": "packages/primevue/src/dialog/BaseDialog.vue",
     "ultimateDestination": "packages/vue/src/dialog/BaseDialog.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream prop surface (visible/header/footer/modal/closable/closeOnEscape/dismissableMask/blockScroll/baseZIndex/autoZIndex/position/appendTo), scoped to Phase 4's excluded-draggable/maximizable boundary — no draggable/keepInViewport/minX/minY/maximizable/maximizeIcon/minimizeIcon/breakpoints/maximizeButtonProps props declared. showHeader/contentStyle/contentClass/contentProps/closeIcon/closeButtonProps are real upstream props not reproduced here (no demonstrated Ultimate consumer need, YAGNI). ariaCloseLabel is this implementation's own addition, replacing upstream's $primevue.config.locale.aria.close (Option B — no PrimeVueService global config, spec §7). extends createBaseComponent({componentName, styleModule}) directly — Dialog needs no editable-holder/input tier, so createBaseComponent's real parameterized signature threads componentName/styleModule cleanly with no cx()-shadowing workaround (unlike BaseCheckbox.ts's own necessary workaround, Task 19)."
+    "modificationDescription": "Verified upstream prop surface (visible/header/footer/modal/closable/closeOnEscape/dismissableMask/blockScroll/baseZIndex/autoZIndex/position/appendTo), scoped to Phase 4's excluded-draggable/maximizable boundary \u2014 no draggable/keepInViewport/minX/minY/maximizable/maximizeIcon/minimizeIcon/breakpoints/maximizeButtonProps props declared. showHeader/contentStyle/contentClass/contentProps/closeIcon/closeButtonProps are real upstream props not reproduced here (no demonstrated Ultimate consumer need, YAGNI). ariaCloseLabel is this implementation's own addition, replacing upstream's $primevue.config.locale.aria.close (Option B \u2014 no PrimeVueService global config, spec \u00a77). extends createBaseComponent({componentName, styleModule}) directly \u2014 Dialog needs no editable-holder/input tier, so createBaseComponent's real parameterized signature threads componentName/styleModule cleanly with no cx()-shadowing workaround (unlike BaseCheckbox.ts's own necessary workaround, Task 19)."
   },
   {
     "originalPath": "n/a",
@@ -141,7 +141,7 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/dialog/dialog.spec.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored test suite (the Task 20 brief's own draft, verified to genuinely exercise real component behavior — not stubbed), including explicit negative regression tests for the draggable/maximizable exclusion (spec §15/§23), multi-dialog Escape-priority stacking (spec §11, verified via direct instrumentation during this task that the two dialogs under test receive genuinely distinct incrementing displayOrder values — 1 and 2 — not a hardcoded/undefined placeholder), and multi-dialog scroll-lock refcounting (spec §16). Adds global.stubs.transition = false for this file's mount() calls (restored after) — a required real-environment fix found during this task: @vue/test-utils stubs <transition> by default, which would otherwise skip the component's real onEnter/onLeave business logic entirely and make every interaction-dependent assertion in this suite pass or fail for the wrong reason."
+    "modificationDescription": "Ultimate-authored test suite (the Task 20 brief's own draft, verified to genuinely exercise real component behavior \u2014 not stubbed), including explicit negative regression tests for the draggable/maximizable exclusion (spec \u00a715/\u00a723), multi-dialog Escape-priority stacking (spec \u00a711, verified via direct instrumentation during this task that the two dialogs under test receive genuinely distinct incrementing displayOrder values \u2014 1 and 2 \u2014 not a hardcoded/undefined placeholder), and multi-dialog scroll-lock refcounting (spec \u00a716). Adds global.stubs.transition = false for this file's mount() calls (restored after) \u2014 a required real-environment fix found during this task: @vue/test-utils stubs <transition> by default, which would otherwise skip the component's real onEnter/onLeave business logic entirely and make every interaction-dependent assertion in this suite pass or fail for the wrong reason."
   },
   {
     "originalPath": "n/a",
@@ -153,31 +153,31 @@
     "originalPath": "packages/primevue/src/menu/Menu.vue",
     "ultimateDestination": "packages/vue/src/menu/Menu.vue",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified full behavior surface (Task 21's Step 1, re-reading .vendor-extracted/vue/menu/Menu.vue in full): dual-mode (inline/popup), aria-activedescendant virtual focus, full keyboard set (arrows/Home/End/Enter/Space/Escape/Tab), the verified Escape-case switch-statement fall-through into Tab preserved exactly as a documented quirk (not silently fixed). Escape handling is Menu's own LOCAL keydown handler on its list element — NOT the shared uix-utils/escape adapter (confirmed zero imports of createGlobalEscapeKeyMixin/createDisplayOrderMixin/escapeRegistry anywhere in menu/); focusTrapDirective (Task 10) is likewise genuinely not imported — real upstream Menu.vue has no FocusTrap. Outside-click/resize dismissal authored Menu-locally, matching Dialog's established posture. ZIndex 'menu' key verified (Z_INDEX_KEYS.menu) and reused via useZIndex(). Two real corrections against the brief's own Step 7 draft, found during implementation: (1) the draft tracked focusedOptionIndex as a bare index into `model` for aria-activedescendant while rendering each Menuitem's own :id as a separate `${_uid}_${i}` string — the two never matched, which would have silently broken the aria-activedescendant mechanism entirely (the referenced id never existed in the DOM) and this task's own Home/End/disabled-skip tests (`#${activeId}` lookups always resolving to nothing); fixed by deriving both the rendered item id and the aria-activedescendant value from the same `itemId(modelIndex)` helper. (2) scroll dismissal: real upstream Menu.vue (onEnter/onLeave) binds/unbinds a ConnectedOverlayScrollHandler (packages/core/src/utils/ConnectedOverlayScrollHandler.js, read during Step 1) on the target's scrollable ancestors via getScrollableParents, dismissing the popup when one of them scrolls — the brief's own Step 7 draft code omitted this and explicitly flagged it as a gap to close before the task is complete. Closed here as a Menu-local bindScrollListener/unbindScrollListener pair matching the brief's own specified shape (a single window-level listener in the capture phase, checking whether the scroll event's target is an ancestor of this.target, calling hide() if so) rather than porting the ConnectedOverlayScrollHandler class or using uix-utils/dom's real getScrollableParents export — same bind/unbind-pair shape and double-bind guard as bindResizeListener/bindOutsideClickListener, cleaned up in both onLeave and beforeUnmount. Also uses createMotionTransitionHooks (:css=\"false\") for the overlay <transition>, diverging from real upstream's plain CSS-driven transition (name=\"p-anchored-overlay\", no :css=\"false\", no JS done()) — a real-environment finding made while running this task's own tests: Vue's native CSS-driven <transition> never resolves its leave-transition-end wait in jsdom (no real computed transition/animation duration), so overlayVisible/v-if toggling never actually removed the rendered overlay under test; createMotionTransitionHooks' own whenEnd already resolves immediately when an element has no real transition/animation duration, matching the same jsdom-safe short-circuit Dialog (Task 20) already relies on for the identical reason."
+    "modificationDescription": "Verified full behavior surface (Task 21's Step 1, re-reading .vendor-extracted/vue/menu/Menu.vue in full): dual-mode (inline/popup), aria-activedescendant virtual focus, full keyboard set (arrows/Home/End/Enter/Space/Escape/Tab), the verified Escape-case switch-statement fall-through into Tab preserved exactly as a documented quirk (not silently fixed). Escape handling is Menu's own LOCAL keydown handler on its list element \u2014 NOT the shared uix-utils/escape adapter (confirmed zero imports of createGlobalEscapeKeyMixin/createDisplayOrderMixin/escapeRegistry anywhere in menu/); focusTrapDirective (Task 10) is likewise genuinely not imported \u2014 real upstream Menu.vue has no FocusTrap. Outside-click/resize dismissal authored Menu-locally, matching Dialog's established posture. ZIndex 'menu' key verified (Z_INDEX_KEYS.menu) and reused via useZIndex(). Two real corrections against the brief's own Step 7 draft, found during implementation: (1) the draft tracked focusedOptionIndex as a bare index into `model` for aria-activedescendant while rendering each Menuitem's own :id as a separate `${_uid}_${i}` string \u2014 the two never matched, which would have silently broken the aria-activedescendant mechanism entirely (the referenced id never existed in the DOM) and this task's own Home/End/disabled-skip tests (`#${activeId}` lookups always resolving to nothing); fixed by deriving both the rendered item id and the aria-activedescendant value from the same `itemId(modelIndex)` helper. (2) scroll dismissal: real upstream Menu.vue (onEnter/onLeave) binds/unbinds a ConnectedOverlayScrollHandler (packages/core/src/utils/ConnectedOverlayScrollHandler.js, read during Step 1) on the target's scrollable ancestors via getScrollableParents, dismissing the popup when one of them scrolls \u2014 the brief's own Step 7 draft code omitted this and explicitly flagged it as a gap to close before the task is complete. Closed here as a Menu-local bindScrollListener/unbindScrollListener pair matching the brief's own specified shape (a single window-level listener in the capture phase, checking whether the scroll event's target is an ancestor of this.target, calling hide() if so) rather than porting the ConnectedOverlayScrollHandler class or using uix-utils/dom's real getScrollableParents export \u2014 same bind/unbind-pair shape and double-bind guard as bindResizeListener/bindOutsideClickListener, cleaned up in both onLeave and beforeUnmount. Also uses createMotionTransitionHooks (:css=\"false\") for the overlay <transition>, diverging from real upstream's plain CSS-driven transition (name=\"p-anchored-overlay\", no :css=\"false\", no JS done()) \u2014 a real-environment finding made while running this task's own tests: Vue's native CSS-driven <transition> never resolves its leave-transition-end wait in jsdom (no real computed transition/animation duration), so overlayVisible/v-if toggling never actually removed the rendered overlay under test; createMotionTransitionHooks' own whenEnd already resolves immediately when an element has no real transition/animation duration, matching the same jsdom-safe short-circuit Dialog (Task 20) already relies on for the identical reason."
   },
   {
     "originalPath": "packages/primevue/src/menu/Menuitem.vue",
     "ultimateDestination": "packages/vue/src/menu/Menuitem.vue",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified real rendered attributes (Task 21's Step 1): role=menuitem, aria-label, aria-disabled. Selector-strategy deviation: Ultimate's own data-u-menuitem/data-u-disabled convention replaces PrimeVue's real data-pc-section/data-p-disabled/data-p-focused attributes, since those are passthrough-system-coupled and the full pt system is excluded (Option B). Restores real upstream's actual DOM shape more faithfully than the brief's own Step 6 draft: real Menuitem.vue wraps its <a> in an inner <div class=\"cx('itemContent')\">, which is the real click/mousemove target and the real hover/focus styling hook (.u-menu-item-content:hover in menu-style.ts) — the brief's draft put @click/@mousemove directly on the <a>, omitting the itemContent wrapper entirely; restored here. isFocused (focusedOptionId === id, matching real upstream's isItemFocused()) drives a real 'focused' class on the item via cx('item', {focused, disabled}), matching real upstream's .p-focus/.data-p-focused styling hook rather than leaving it unwired. Self-review finding: the item-mousemove emit payload includes `item` (not just `id`, as the brief's Step 6 draft had it) — Menu.vue's own model-index-based itemMouseMove needs the actual model item object (this.model.indexOf(event.item)) to resolve the hovered index; without it, event.item was undefined and hover-driven focus tracking silently reset focusedOptionIndex to -1 on every mousemove instead of tracking the hovered item. Caught and fixed during this task's own self-review; covered by a dedicated test in menu.spec.ts."
+    "modificationDescription": "Verified real rendered attributes (Task 21's Step 1): role=menuitem, aria-label, aria-disabled. Selector-strategy deviation: Ultimate's own data-u-menuitem/data-u-disabled convention replaces PrimeVue's real data-pc-section/data-p-disabled/data-p-focused attributes, since those are passthrough-system-coupled and the full pt system is excluded (Option B). Restores real upstream's actual DOM shape more faithfully than the brief's own Step 6 draft: real Menuitem.vue wraps its <a> in an inner <div class=\"cx('itemContent')\">, which is the real click/mousemove target and the real hover/focus styling hook (.u-menu-item-content:hover in menu-style.ts) \u2014 the brief's draft put @click/@mousemove directly on the <a>, omitting the itemContent wrapper entirely; restored here. isFocused (focusedOptionId === id, matching real upstream's isItemFocused()) drives a real 'focused' class on the item via cx('item', {focused, disabled}), matching real upstream's .p-focus/.data-p-focused styling hook rather than leaving it unwired. Self-review finding: the item-mousemove emit payload includes `item` (not just `id`, as the brief's Step 6 draft had it) \u2014 Menu.vue's own model-index-based itemMouseMove needs the actual model item object (this.model.indexOf(event.item)) to resolve the hovered index; without it, event.item was undefined and hover-driven focus tracking silently reset focusedOptionIndex to -1 on every mousemove instead of tracking the hovered item. Caught and fixed during this task's own self-review; covered by a dedicated test in menu.spec.ts."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/menu/menu-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Implementation-time verification finding (same mismatch already found for button/tooltip/checkbox/dialog in Tasks 17-20): @ultimate/uix-styles/menu only exports a plain `style: string` (raw CSS with dt() token references), not a pre-shaped `{ css, classes }` StyleModule as the brief's Step 2 draft assumed (`import { menuStyle } from \"@ultimate/uix-styles/menu\"` — no such named export exists). classes map (root/list/item/itemContent/itemLink/itemLabel/itemIcon/separator/submenuLabel) authored locally here, cross-checked against the real CSS selectors in packages/uix-styles/src/menu/index.ts and against real Menu.vue/Menuitem.vue's own cx(...) call sites read during Step 1, adapted to this project's u-menu* class-name convention and plain-string-array cx() contract. submenuLabel kept for CSS-selector completeness only — nested/multi-level model support (item.items) is out of this task's flat-model scope, matching Dialog's own maximizable-exclusion precedent."
+    "modificationDescription": "Implementation-time verification finding (same mismatch already found for button/tooltip/checkbox/dialog in Tasks 17-20): @ultimate/uix-styles/menu only exports a plain `style: string` (raw CSS with dt() token references), not a pre-shaped `{ css, classes }` StyleModule as the brief's Step 2 draft assumed (`import { menuStyle } from \"@ultimate/uix-styles/menu\"` \u2014 no such named export exists). classes map (root/list/item/itemContent/itemLink/itemLabel/itemIcon/separator/submenuLabel) authored locally here, cross-checked against the real CSS selectors in packages/uix-styles/src/menu/index.ts and against real Menu.vue/Menuitem.vue's own cx(...) call sites read during Step 1, adapted to this project's u-menu* class-name convention and plain-string-array cx() contract. submenuLabel kept for CSS-selector completeness only \u2014 nested/multi-level model support (item.items) is out of this task's flat-model scope, matching Dialog's own maximizable-exclusion precedent."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/menu/BaseMenu.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified real upstream prop surface (.vendor-extracted/vue/menu/BaseMenu.vue, Task 21's Step 1): model/popup/appendTo/autoZIndex/baseZIndex/tabindex/ariaLabel/ariaLabelledby, matching the brief's Step 5 draft exactly. Real BaseMenu.vue's own provide() { $pcMenu: this, $parentInstance: this } (passthrough-system inject/provide wiring) deliberately not reproduced — Option B excludes it entirely."
+    "modificationDescription": "Verified real upstream prop surface (.vendor-extracted/vue/menu/BaseMenu.vue, Task 21's Step 1): model/popup/appendTo/autoZIndex/baseZIndex/tabindex/ariaLabel/ariaLabelledby, matching the brief's Step 5 draft exactly. Real BaseMenu.vue's own provide() { $pcMenu: this, $parentInstance: this } (passthrough-system inject/provide wiring) deliberately not reproduced \u2014 Option B excludes it entirely."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/menu/menu.spec.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored test suite (15 tests total) covering the brief's full verified key set (14 assertions matching the Step 3 draft, including a dedicated test confirming Escape uses Menu's own local handler rather than the shared uix-utils/escape mechanism), plus three additional Ultimate-authored tests: two exercising the scroll-dismissal gap the brief's own Step 7 note explicitly flagged as needing closure (dismissal when a scrollable ancestor of the trigger target scrolls; no dismissal when an unrelated, non-ancestor element scrolls), and one exercising real upstream Menu.vue's itemMouseMove hover-focus-tracking behavior — this last test also caught a real implementation bug during this task's own self-review (Menuitem's item-mousemove emit originally carried only `id`, not `item`; Menu.vue's model-index-based itemMouseMove needs `event.item` to resolve the hovered model index via this.model.indexOf(event.item), so the bug silently reset focusedOptionIndex to -1 on every hover instead of tracking it — fixed in Menuitem.vue by adding `item` to the item-mousemove payload). Three real-environment findings made while running this task's own tests, all documented inline: (1) same @vue/test-utils <transition>-stubbing fix already established in dialog.spec.ts (Task 20) — global.stubs.transition = false for this file, restored after. (2) A new finding specific to Menu: <UPortal> only swaps from rendering null to a real <Teleport> once its own onMounted-set `mounted` ref flips, a microtask boundary after mount() returns; calling show() synchronously in the same tick (as the brief's own Step 3 draft bodies do) toggles overlayVisible before Portal's Teleport has stabilized, so the wrapping <transition>'s first appearance never invokes its JS enter hook (onEnter — where listener binding/z-index/the show emit all happen). Fixed by awaiting nextTick() between mount() and show() in every popup-mode test. (3) wrapper.find('ul[role=\"menu\"]')/list.trigger(...) throw 'Cannot call trigger on an empty DOMWrapper' once popup mode actually teleports content outside @vue/test-utils' own wrapper tree (fixed via document.querySelector + real dispatchEvent, matching dialog.spec.ts's own established fix for the same class of problem); and the outside-click test's original document.body target made bindOutsideClickListener's isOutsideTarget check unconditionally false (document.body.contains(anything) is always true), masking the very dismissal behavior the test meant to exercise (fixed with a distinct non-body trigger element). Also fixes a pre-existing, project-wide latent typing gap surfaced for the first time by this file's own need to call real instance methods: `wrapper.vm.<method>()` type-checks as `never` for any Options-API component built via the `extends: createBase*()` pattern (confirmed the same gap exists for UDialog's own real `close()` method, never previously surfaced since no other component's tests call an instance method directly) — worked around locally in this file via a small `UMenuInstance` interface cast (`wrapper.vm as unknown as UMenuInstance`), not fixed project-wide (out of this task's scope)."
+    "modificationDescription": "Ultimate-authored test suite (15 tests total) covering the brief's full verified key set (14 assertions matching the Step 3 draft, including a dedicated test confirming Escape uses Menu's own local handler rather than the shared uix-utils/escape mechanism), plus three additional Ultimate-authored tests: two exercising the scroll-dismissal gap the brief's own Step 7 note explicitly flagged as needing closure (dismissal when a scrollable ancestor of the trigger target scrolls; no dismissal when an unrelated, non-ancestor element scrolls), and one exercising real upstream Menu.vue's itemMouseMove hover-focus-tracking behavior \u2014 this last test also caught a real implementation bug during this task's own self-review (Menuitem's item-mousemove emit originally carried only `id`, not `item`; Menu.vue's model-index-based itemMouseMove needs `event.item` to resolve the hovered model index via this.model.indexOf(event.item), so the bug silently reset focusedOptionIndex to -1 on every hover instead of tracking it \u2014 fixed in Menuitem.vue by adding `item` to the item-mousemove payload). Three real-environment findings made while running this task's own tests, all documented inline: (1) same @vue/test-utils <transition>-stubbing fix already established in dialog.spec.ts (Task 20) \u2014 global.stubs.transition = false for this file, restored after. (2) A new finding specific to Menu: <UPortal> only swaps from rendering null to a real <Teleport> once its own onMounted-set `mounted` ref flips, a microtask boundary after mount() returns; calling show() synchronously in the same tick (as the brief's own Step 3 draft bodies do) toggles overlayVisible before Portal's Teleport has stabilized, so the wrapping <transition>'s first appearance never invokes its JS enter hook (onEnter \u2014 where listener binding/z-index/the show emit all happen). Fixed by awaiting nextTick() between mount() and show() in every popup-mode test. (3) wrapper.find('ul[role=\"menu\"]')/list.trigger(...) throw 'Cannot call trigger on an empty DOMWrapper' once popup mode actually teleports content outside @vue/test-utils' own wrapper tree (fixed via document.querySelector + real dispatchEvent, matching dialog.spec.ts's own established fix for the same class of problem); and the outside-click test's original document.body target made bindOutsideClickListener's isOutsideTarget check unconditionally false (document.body.contains(anything) is always true), masking the very dismissal behavior the test meant to exercise (fixed with a distinct non-body trigger element). Also fixes a pre-existing, project-wide latent typing gap surfaced for the first time by this file's own need to call real instance methods: `wrapper.vm.<method>()` type-checks as `never` for any Options-API component built via the `extends: createBase*()` pattern (confirmed the same gap exists for UDialog's own real `close()` method, never previously surfaced since no other component's tests call an instance method directly) \u2014 worked around locally in this file via a small `UMenuInstance` interface cast (`wrapper.vm as unknown as UMenuInstance`), not fixed project-wide (out of this task's scope)."
   },
   {
     "originalPath": "n/a",
@@ -195,7 +195,7 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/shims-vue.d.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored TypeScript ambient module declaration for `*.vue` imports (standard Vue+TypeScript SFC type shim), no upstream equivalent — build-tooling infrastructure, not derived from any Prime source."
+    "modificationDescription": "Ultimate-authored TypeScript ambient module declaration for `*.vue` imports (standard Vue+TypeScript SFC type shim), no upstream equivalent \u2014 build-tooling infrastructure, not derived from any Prime source."
   },
   {
     "originalPath": "packages/primevue/src/virtualscroller/VirtualScroller.vue",
@@ -207,13 +207,13 @@
     "originalPath": "packages/primevue/src/virtualscroller/VirtualScroller.vue",
     "ultimateDestination": "packages/vue/src/scroller/Scroller.vue",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified real PrimeVue 4.5.5 VirtualScroller measurement/windowing architecture (VirtualScroller.vue:288-289,596-599): this.element.offsetHeight content measurement plus real ResizeObserver usage alongside a window-resize listener — the one framework of the three whose real upstream genuinely already uses ResizeObserver, confirming this plan's choice to use it for all three frameworks is a direct match to real upstream here (and a legitimate modern substitute for Angular/React, per the plan's targeted revision finding #2). calculateNumItemsInViewport/calculateLast consumed from @ultimate/uix-data (see that package's own provenance entry) rather than reimplemented locally. getLast(last, isCols=false) array-bounds clamp ported with isCols declared but unreachable in this vertical-only plan. Loader markup (.u-scroller-loader/.u-scroller-loading-icon), scrollTo/scrollToIndex instance methods, disabled passthrough mode, lazy-load firing via Promise.resolve().then() emitting lazy-load with {first,last} payload, and aria-busy binding all adapted from verified upstream behavior with full Ultimate namespace rename, using export default {...} (no nonexistent named export). Excludes horizontal/both orientation, getRenderedRange() (Vue's exact shape not independently re-verified at the call-site level this planning pass), rich virtualized-grid ARIA (aria-rowcount/aria-setsize) beyond aria-busy, and step-batched lazy-load-page grouping — each a real, confirmed upstream feature deliberately scoped out of this plan (see plan's Explicitly Deferred section)."
+    "modificationDescription": "Verified real PrimeVue 4.5.5 VirtualScroller measurement/windowing architecture (VirtualScroller.vue:288-289,596-599): this.element.offsetHeight content measurement plus real ResizeObserver usage alongside a window-resize listener \u2014 the one framework of the three whose real upstream genuinely already uses ResizeObserver, confirming this plan's choice to use it for all three frameworks is a direct match to real upstream here (and a legitimate modern substitute for Angular/React, per the plan's targeted revision finding #2). calculateNumItemsInViewport/calculateLast consumed from @ultimate/uix-data (see that package's own provenance entry) rather than reimplemented locally. getLast(last, isCols=false) array-bounds clamp ported with isCols declared but unreachable in this vertical-only plan. Loader markup (.u-scroller-loader/.u-scroller-loading-icon), scrollTo/scrollToIndex instance methods, disabled passthrough mode, lazy-load firing via Promise.resolve().then() emitting lazy-load with {first,last} payload, and aria-busy binding all adapted from verified upstream behavior with full Ultimate namespace rename, using export default {...} (no nonexistent named export). Excludes horizontal/both orientation, getRenderedRange() (Vue's exact shape not independently re-verified at the call-site level this planning pass), rich virtualized-grid ARIA (aria-rowcount/aria-setsize) beyond aria-busy, and step-batched lazy-load-page grouping \u2014 each a real, confirmed upstream feature deliberately scoped out of this plan (see plan's Explicitly Deferred section)."
   },
   {
     "originalPath": "packages/primevue/src/virtualscroller/VirtualScroller.vue",
     "ultimateDestination": "packages/vue/src/scroller/scroller-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Structural layout CSS (.u-scroller/.u-scroller-content/.u-scroller-item/.u-scroller-loader) adapted from real PrimeVue VirtualScroller's own rendered structure, reshaped to a plain {css, classes} object matching createBaseComponent's styleModule contract (same adaptation already established by button-style.ts/tooltip-style.ts/checkbox-style.ts/dialog-style.ts/menu-style.ts). Composes Task 1's ported @ultimate/uix-styles/virtualscroller loader mask/icon tokens via ${virtualscrollerStyle} interpolation, following the same composition pattern already established by packages/ng/src/scroller/scroller-style.ts (Angular Task 3) and packages/react/src/scroller/scroller-style.ts (React Task 8). Real PrimeVue loader class names renamed .p-*→.u-*."
+    "modificationDescription": "Structural layout CSS (.u-scroller/.u-scroller-content/.u-scroller-item/.u-scroller-loader) adapted from real PrimeVue VirtualScroller's own rendered structure, reshaped to a plain {css, classes} object matching createBaseComponent's styleModule contract (same adaptation already established by button-style.ts/tooltip-style.ts/checkbox-style.ts/dialog-style.ts/menu-style.ts). Composes Task 1's ported @ultimate/uix-styles/virtualscroller loader mask/icon tokens via ${virtualscrollerStyle} interpolation, following the same composition pattern already established by packages/ng/src/scroller/scroller-style.ts (Angular Task 3) and packages/react/src/scroller/scroller-style.ts (React Task 8). Real PrimeVue loader class names renamed .p-*\u2192.u-*."
   },
   {
     "originalPath": "n/a",
@@ -231,25 +231,25 @@
     "originalPath": "packages/primevue/src/paginator/Paginator.vue",
     "ultimateDestination": "packages/vue/src/paginator/base-paginator.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "props (first/rows/totalRecords/pageLinkSize) adapted from real PrimeVue 4.5.5 Paginator's own prop surface, composed with createBaseComponent (packages/vue-core) matching the same extends: createBase*() pattern already established by Button/Checkbox/Dialog/Menu/Scroller. d_first/d_rows internal data mirrors real upstream's own d_first/d_rows internal-state-with-full-v-model pattern (watchers sync d_first/d_rows when parent changes first/rows externally, per spec §8), and emits page/update:first/update:rows matching real upstream's two-way-binding event surface. Wires in this component's own paginatorStyleModule."
+    "modificationDescription": "props (first/rows/totalRecords/pageLinkSize) adapted from real PrimeVue 4.5.5 Paginator's own prop surface, composed with createBaseComponent (packages/vue-core) matching the same extends: createBase*() pattern already established by Button/Checkbox/Dialog/Menu/Scroller. d_first/d_rows internal data mirrors real upstream's own d_first/d_rows internal-state-with-full-v-model pattern (watchers sync d_first/d_rows when parent changes first/rows externally, per spec \u00a78), and emits page/update:first/update:rows matching real upstream's two-way-binding event surface. Wires in this component's own paginatorStyleModule."
   },
   {
     "originalPath": "packages/primevue/src/paginator/Paginator.vue",
     "ultimateDestination": "packages/vue/src/paginator/Paginator.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "Verified real PrimeVue 4.5.5 Paginator source (Paginator.vue and siblings, commit 66dde6788220fc9e6822342919d1ceb0e3460ece), adapted with full Ultimate namespace rename across Tasks 10-12: internal-with-full-v-model state-ownership model (v-model:first/v-model:rows round-trip correctly; d_first watcher-syncs when parent changes first externally, matching real upstream exactly per spec §8); pageCount derived via @ultimate/uix-data's getPageCount rather than reimplemented locally (see that package's own provenance entry); first/prev/next/last controls and page-link boundary algorithm (§9 of the spec) adapted from verified upstream behavior, using export default {...} (no nonexistent named export). Excludes rows-per-page dropdown, jump-to-page input, and named-slot template customization beyond icon overrides — each a real, confirmed upstream feature deliberately scoped out of this plan's task set (Tasks 10-12)."
+    "modificationDescription": "Verified real PrimeVue 4.5.5 Paginator source (Paginator.vue and siblings, commit 66dde6788220fc9e6822342919d1ceb0e3460ece), adapted with full Ultimate namespace rename across Tasks 10-12: internal-with-full-v-model state-ownership model (v-model:first/v-model:rows round-trip correctly; d_first watcher-syncs when parent changes first externally, matching real upstream exactly per spec \u00a78); pageCount derived via @ultimate/uix-data's getPageCount rather than reimplemented locally (see that package's own provenance entry); first/prev/next/last controls and page-link boundary algorithm (\u00a79 of the spec) adapted from verified upstream behavior, using export default {...} (no nonexistent named export). Excludes rows-per-page dropdown, jump-to-page input, and named-slot template customization beyond icon overrides \u2014 each a real, confirmed upstream feature deliberately scoped out of this plan's task set (Tasks 10-12)."
   },
   {
     "originalPath": "packages/primevue/src/paginator/Paginator.vue",
     "ultimateDestination": "packages/vue/src/paginator/paginator-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Structural layout CSS (.u-paginator/.u-paginator-content/.u-paginator-first/.u-paginator-prev/.u-paginator-next/.u-paginator-last/.u-paginator-page slots) adapted from real PrimeVue Paginator's own rendered structure, reshaped to a plain {css, classes} object matching createBaseComponent's styleModule contract (same adaptation already established by button-style.ts/checkbox-style.ts/scroller-style.ts). Composes Task 1's ported @ultimate/uix-styles/paginator tokens via ${paginatorCss} interpolation, following the same composition pattern already established by packages/ng/src/paginator/paginator-style.ts (Angular Tasks 2-6) and packages/react/src/paginator/paginator-style.ts (React Tasks 7-9). Implementation-time finding: the real @ultimate/uix-styles/paginator module (packages/uix-styles/src/paginator/index.ts) exports only a plain style: string, not a pre-shaped {css, classes} object, so the classes map is authored locally here rather than re-exported, matching button-style.ts's own established adaptation. Real PrimeVue root/part class names renamed .p-*→.u-*."
+    "modificationDescription": "Structural layout CSS (.u-paginator/.u-paginator-content/.u-paginator-first/.u-paginator-prev/.u-paginator-next/.u-paginator-last/.u-paginator-page slots) adapted from real PrimeVue Paginator's own rendered structure, reshaped to a plain {css, classes} object matching createBaseComponent's styleModule contract (same adaptation already established by button-style.ts/checkbox-style.ts/scroller-style.ts). Composes Task 1's ported @ultimate/uix-styles/paginator tokens via ${paginatorCss} interpolation, following the same composition pattern already established by packages/ng/src/paginator/paginator-style.ts (Angular Tasks 2-6) and packages/react/src/paginator/paginator-style.ts (React Tasks 7-9). Implementation-time finding: the real @ultimate/uix-styles/paginator module (packages/uix-styles/src/paginator/index.ts) exports only a plain style: string, not a pre-shaped {css, classes} object, so the classes map is authored locally here rather than re-exported, matching button-style.ts's own established adaptation. Real PrimeVue root/part class names renamed .p-*\u2192.u-*."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/paginator/paginator.spec.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored test, not derived from an upstream PrimeVue test file. Confirms pageCount is computed via uix-data's getPageCount (exposed as a data-page-count attribute), verifies v-model:first round-trips correctly and d_first watcher-syncs when parent changes first externally (state-ownership behavior per spec §8), and covers the page-link boundary algorithm with known-input/known-output assertions, per the plan's testing matrix (spec §18)."
+    "modificationDescription": "Ultimate-authored test, not derived from an upstream PrimeVue test file. Confirms pageCount is computed via uix-data's getPageCount (exposed as a data-page-count attribute), verifies v-model:first round-trips correctly and d_first watcher-syncs when parent changes first externally (state-ownership behavior per spec \u00a78), and covers the page-link boundary algorithm with known-input/known-output assertions, per the plan's testing matrix (spec \u00a718)."
   },
   {
     "originalPath": "n/a",
@@ -261,7 +261,7 @@
     "originalPath": "packages/primevue/src/virtualscroller/VirtualScroller.vue",
     "ultimateDestination": "packages/vue/src/scroller/Scroller.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "UScroller's optional content-level composition point is informed by real PrimeVue 4.5.5 VirtualScroller's own content-render mechanism (commit 66dde6788220fc9e6822342919d1ceb0e3460ece), specifically the `content` scoped slot and its props (VirtualScroller.vue:4-20), and `getOptions`'s real per-item metadata shape. Ultimate's implementation is informed by this cited upstream mechanism, not copied verbatim — the scoped-slot's props shape, dispatch structure, and getItemOptions naming are Ultimate's own, matching createBaseComponent's existing conventions; only the architectural mechanism (an optional content scoped slot carrying generic per-item metadata) is mirrored."
+    "modificationDescription": "UScroller's optional content-level composition point is informed by real PrimeVue 4.5.5 VirtualScroller's own content-render mechanism (commit 66dde6788220fc9e6822342919d1ceb0e3460ece), specifically the `content` scoped slot and its props (VirtualScroller.vue:4-20), and `getOptions`'s real per-item metadata shape. Ultimate's implementation is informed by this cited upstream mechanism, not copied verbatim \u2014 the scoped-slot's props shape, dispatch structure, and getItemOptions naming are Ultimate's own, matching createBaseComponent's existing conventions; only the architectural mechanism (an optional content scoped slot carrying generic per-item metadata) is mirrored."
   },
   {
     "originalPath": "packages/primevue/src/datatable/DataTable.vue",
@@ -273,19 +273,19 @@
     "originalPath": "packages/primevue/src/datatable/DataTable.vue",
     "ultimateDestination": "packages/vue/src/table/Table.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "Verified real PrimeVue 4.5.5 DataTable source (DataTable.vue and siblings, commit 66dde6788220fc9e6822342919d1ceb0e3460ece), adapted with full Ultimate namespace rename across Tasks 17-22: sort (single/multi mode, aria-sort, sort emit), filter (operator+constraints per column) and v-model:selection two-way-binding surface adapted from verified upstream behavior; row equality for selection uses @ultimate/uix-utils/object's deepEquals rather than reimplementing an object-diff locally; pagination composes the real UPaginator instance (Tasks 10-12) rather than reimplementing paging; virtualization composes the real UScroller instance's content scoped-slot (Tasks 10-12) rather than reimplementing windowing; also adds row editing and row grouping (subheader mode). Excludes column resize/reorder, frozen columns/rows, row expansion, export-to-CSV, and context-menu selection — each a real, confirmed upstream feature deliberately scoped out of this plan's task set (Tasks 17-22)."
+    "modificationDescription": "Verified real PrimeVue 4.5.5 DataTable source (DataTable.vue and siblings, commit 66dde6788220fc9e6822342919d1ceb0e3460ece), adapted with full Ultimate namespace rename across Tasks 17-22: sort (single/multi mode, aria-sort, sort emit), filter (operator+constraints per column) and v-model:selection two-way-binding surface adapted from verified upstream behavior; row equality for selection uses @ultimate/uix-utils/object's deepEquals rather than reimplementing an object-diff locally; pagination composes the real UPaginator instance (Tasks 10-12) rather than reimplementing paging; virtualization composes the real UScroller instance's content scoped-slot (Tasks 10-12) rather than reimplementing windowing; also adds row editing and row grouping (subheader mode). Excludes column resize/reorder, frozen columns/rows, row expansion, export-to-CSV, and context-menu selection \u2014 each a real, confirmed upstream feature deliberately scoped out of this plan's task set (Tasks 17-22)."
   },
   {
     "originalPath": "packages/primevue/src/datatable/DataTable.vue",
     "ultimateDestination": "packages/vue/src/table/table-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Structural layout CSS (.u-table/.u-table-table/.u-table-thead/.u-table-tbody/.u-table-row slots) adapted from real PrimeVue DataTable's own rendered structure, reshaped to a plain {css, classes} object matching createBaseComponent's styleModule contract (same adaptation already established by button-style.ts/checkbox-style.ts/scroller-style.ts/paginator-style.ts). Composes Task 1's ported @ultimate/uix-styles/table tokens via ${tableCss} interpolation, following the same composition pattern already established by packages/ng/src/table/table-style.ts and packages/react/src/table/table-style.ts. Implementation-time finding: the real @ultimate/uix-styles/table module (packages/uix-styles/src/table/index.ts) exports only a plain style: string, not a pre-shaped {css, classes} object, so the classes map is authored locally here rather than re-exported, matching paginator-style.ts's own established adaptation. Real PrimeVue root/part class names renamed .p-*→.u-*."
+    "modificationDescription": "Structural layout CSS (.u-table/.u-table-table/.u-table-thead/.u-table-tbody/.u-table-row slots) adapted from real PrimeVue DataTable's own rendered structure, reshaped to a plain {css, classes} object matching createBaseComponent's styleModule contract (same adaptation already established by button-style.ts/checkbox-style.ts/scroller-style.ts/paginator-style.ts). Composes Task 1's ported @ultimate/uix-styles/table tokens via ${tableCss} interpolation, following the same composition pattern already established by packages/ng/src/table/table-style.ts and packages/react/src/table/table-style.ts. Implementation-time finding: the real @ultimate/uix-styles/table module (packages/uix-styles/src/table/index.ts) exports only a plain style: string, not a pre-shaped {css, classes} object, so the classes map is authored locally here rather than re-exported, matching paginator-style.ts's own established adaptation. Real PrimeVue root/part class names renamed .p-*\u2192.u-*."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/table/table.spec.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored test, not derived from an upstream PrimeVue test file. Covers sort (single/multi, aria-sort attribute, sort emit), filter (operator+constraints per column), v-model:selection round-tripping, keyboard row navigation, row editing, row grouping, and composition of the real UPaginator/UScroller instances (rather than reimplemented paging/virtualization), per the plan's testing matrix (spec §18)."
+    "modificationDescription": "Ultimate-authored test, not derived from an upstream PrimeVue test file. Covers sort (single/multi, aria-sort attribute, sort emit), filter (operator+constraints per column), v-model:selection round-tripping, keyboard row navigation, row editing, row grouping, and composition of the real UPaginator/UScroller instances (rather than reimplemented paging/virtualization), per the plan's testing matrix (spec \u00a718)."
   },
   {
     "originalPath": "n/a",
@@ -327,7 +327,7 @@
     "originalPath": "@primeuix/styles@2.0.3 orderlist",
     "ultimateDestination": "packages/vue/src/order-list/order-list-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 orderlist: 3 of 3 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-3 mapping (packages/themes/test/utils/g3e-port.mjs); the root rule targets the section wrapper and the list rule targets .u-order-list-list. The PrimeNG-local controls-position rule is recorded, not ported (feature absent). Ultimate-authored, not upstream: the retained rules for the narrow responsive controls and striped rows (E3-R2)."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 orderlist: 3 of 3 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-3 mapping (packages/themes/test/utils/g3e-port.mjs); the root rule targets the section wrapper and the list rule targets .u-order-list-list. The PrimeNG-local controls-position rule is recorded, not ported (feature absent). Ultimate-authored, not upstream: the retained rules for the narrow responsive controls and striped rows (E3-R2)."
   },
   {
     "originalPath": "packages/primevue/src/picklist/PickList.vue",
@@ -363,7 +363,7 @@
     "originalPath": "@primeuix/styles@2.0.3 picklist",
     "ultimateDestination": "packages/vue/src/pick-list/pick-list-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 picklist: 4 of 4 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-3 mapping (packages/themes/test/utils/g3e-port.mjs). Ultimate-authored, not upstream: the retained rules for striped rows."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 picklist: 4 of 4 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-3 mapping (packages/themes/test/utils/g3e-port.mjs). Ultimate-authored, not upstream: the retained rules for striped rows."
   },
   {
     "originalPath": "packages/primevue/src/dataview/DataView.vue",
@@ -399,7 +399,7 @@
     "originalPath": "@primeuix/styles@2.0.3 dataview",
     "ultimateDestination": "packages/vue/src/data-view/data-view-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 dataview: 5 of 7 upstream groups (header/footer omitted, no facets), selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-4 mapping (packages/themes/test/utils/g3e-port.mjs). Base role from Prime's base styles: the loading overlay mask (X-5). Ultimate-authored, not upstream: the retained grid layout rule (intentional, D-E4-1)."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 dataview: 5 of 7 upstream groups (header/footer omitted, no facets), selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-4 mapping (packages/themes/test/utils/g3e-port.mjs). Base role from Prime's base styles: the loading overlay mask (X-5). Ultimate-authored, not upstream: the retained grid layout rule (intentional, D-E4-1)."
   },
   {
     "originalPath": "packages/primevue/src/organizationchart/OrganizationChart.vue",
@@ -435,7 +435,7 @@
     "originalPath": "@primeuix/styles@2.0.3 organizationchart",
     "ultimateDestination": "packages/vue/src/organization-chart/organization-chart-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 organizationchart: 9 of 18 upstream groups (table layout and connectors omitted, GAP-127), selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-4 mapping (packages/themes/test/utils/g3e-port.mjs). Ultimate-authored, not upstream: the retained flex-tree layout and pseudo-element connector rules."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 organizationchart: 9 of 18 upstream groups (table layout and connectors omitted, GAP-127), selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-4 mapping (packages/themes/test/utils/g3e-port.mjs). Ultimate-authored, not upstream: the retained flex-tree layout and pseudo-element connector rules."
   },
   {
     "originalPath": "packages/primevue/src/stepper/StepperSeparator.vue",
@@ -444,178 +444,178 @@
     "modificationDescription": "GAP-063 (Prime-parity Vue Plan). Mirrors PrimeVue 4.5.5's StepperSeparator.vue: a single span carrying the stepper style module's separator class. Ultimate differences: built on vue-core's createBaseComponent with the stepper style module (no $pcStepper inject or pass-through ptmo binding), renamed UStepperSeparator, internal to UStepPanel's vertical layout and not exported from index.ts."
   },
   {
-    "originalPath": "src/avatar/index.ts",
+    "originalPath": "packages/primevue/src/avatar/style/AvatarStyle.js",
     "ultimateDestination": "packages/vue/src/avatar/avatar-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 avatar, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A1."
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class resolver (ADR-064). The resolver keys (`image`, `circle`, `lg`, `xl`, `label` and `icon`) are PrimeVue 4.5.5 AvatarStyle.js `classes` with `p-avatar` renamed to `u-avatar`. The CSS is the shared `@ultimate/uix-styles/avatar` module (ADR-082, ADR-087); this file holds none of its own. Changed for #201."
   },
   {
     "originalPath": "src/chip/index.ts",
     "ultimateDestination": "packages/vue/src/chip/chip-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 chip, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A5."
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class resolver (ADR-064). The resolver keys (`image`, `icon`, `label` and `removeIcon`) are PrimeVue 4.5.5 ChipStyle.js `classes` with `p-chip` renamed to `u-chip`, and the root adds `p-disabled` from the `disabled` param as upstream does. The CSS is the shared `@ultimate/uix-styles/chip` module (ADR-082, ADR-098); this file holds none of its own. Changed for #203."
   },
   {
     "originalPath": "src/tag/index.ts",
     "ultimateDestination": "packages/vue/src/tag/tag-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 tag, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 tag, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
   },
   {
     "originalPath": "src/skeleton/index.ts",
     "ultimateDestination": "packages/vue/src/skeleton/skeleton-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 skeleton, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A3, PX-A6, FX-A2."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 skeleton, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A3, PX-A6, FX-A2."
   },
   {
     "originalPath": "src/overlaybadge/index.ts",
     "ultimateDestination": "packages/vue/src/overlay-badge/overlay-badge-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 overlaybadge, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 overlaybadge, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
   },
   {
-    "originalPath": "src/knob/index.ts",
+    "originalPath": "packages/primevue/src/knob/style/KnobStyle.js",
     "ultimateDestination": "packages/vue/src/knob/knob-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 knob, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the class resolver (ADR-064). Side-by-side with PrimeVue 4.5.5 knob/style/KnobStyle.js for #200 (ADR-103): the root class with `p-disabled` and `p-invalid`, and the range, value and text classes, are upstream's with `p-knob` renamed to `u-knob`. The CSS is the shared `@ultimate/uix-styles/knob` module (ADR-082), which replaces the G3-A port this file held. Changed for #200."
   },
   {
     "originalPath": "src/progressbar/index.ts",
     "ultimateDestination": "packages/vue/src/progress-bar/progress-bar-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 progressbar, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A1."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 progressbar, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A1."
   },
   {
     "originalPath": "src/progressspinner/index.ts",
     "ultimateDestination": "packages/vue/src/progress-spinner/progress-spinner-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 progressspinner, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 progressspinner, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
   },
   {
     "originalPath": "src/metergroup/index.ts",
     "ultimateDestination": "packages/vue/src/meter-group/meter-group-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 metergroup, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A2."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 metergroup, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A2."
   },
   {
     "originalPath": "src/timeline/index.ts",
     "ultimateDestination": "packages/vue/src/timeline/timeline-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 timeline, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A3."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 timeline, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A3."
   },
   {
     "originalPath": "src/terminal/index.ts",
     "ultimateDestination": "packages/vue/src/terminal/terminal-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 terminal, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A5, FX-A4."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 terminal, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A5, FX-A4."
   },
   {
     "originalPath": "src/message/index.ts",
     "ultimateDestination": "packages/vue/src/message/message-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 message, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A5."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 message, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A5."
   },
   {
     "originalPath": "src/toast/index.ts",
     "ultimateDestination": "packages/vue/src/toast/toast-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 toast, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A4, FX-A7."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 toast, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A4, FX-A7."
   },
   {
     "originalPath": "src/inlinemessage/index.ts",
     "ultimateDestination": "packages/vue/src/inline-message/inline-message-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 inlinemessage, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A6."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 inlinemessage, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A6."
   },
   {
     "originalPath": "src/accordion/index.ts",
     "ultimateDestination": "packages/vue/src/accordion/accordion-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 accordion, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B1, PX-B5, PX-B11, FX-B1."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 accordion, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B1, PX-B5, PX-B11, FX-B1."
   },
   {
     "originalPath": "src/blockui/index.ts",
     "ultimateDestination": "packages/vue/src/block-ui/block-ui-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 blockui, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B3, PX-B4."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 blockui, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B3, PX-B4."
   },
   {
     "originalPath": "src/card/index.ts",
     "ultimateDestination": "packages/vue/src/card/card-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 card, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); no exceptions."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 card, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); no exceptions."
   },
   {
     "originalPath": "src/divider/index.ts",
     "ultimateDestination": "packages/vue/src/divider/divider-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 divider, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B6, FX-B3, FX-B4."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 divider, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B6, FX-B3, FX-B4."
   },
   {
     "originalPath": "src/fieldset/index.ts",
     "ultimateDestination": "packages/vue/src/fieldset/fieldset-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 fieldset, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B9, FX-B1."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 fieldset, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B9, FX-B1."
   },
   {
     "originalPath": "src/inplace/index.ts",
     "ultimateDestination": "packages/vue/src/inplace/inplace-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 inplace, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B2, PX-B5."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 inplace, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B2, PX-B5."
   },
   {
     "originalPath": "src/panel/index.ts",
     "ultimateDestination": "packages/vue/src/panel/panel-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 panel, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B7, FX-B1."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 panel, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B7, FX-B1."
   },
   {
     "originalPath": "src/scrollpanel/index.ts",
     "ultimateDestination": "packages/vue/src/scroll-panel/scroll-panel-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 scrollpanel, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions unresolved-token exception (Spec §5.6)."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 scrollpanel, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions unresolved-token exception (Spec \u00a75.6)."
   },
   {
     "originalPath": "src/splitter/index.ts",
     "ultimateDestination": "packages/vue/src/splitter/splitter-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 splitter, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B9, FX-B6, FX-B7."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 splitter, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B9, FX-B6, FX-B7."
   },
   {
     "originalPath": "src/toolbar/index.ts",
     "ultimateDestination": "packages/vue/src/toolbar/toolbar-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 toolbar, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); no exceptions."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 toolbar, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); no exceptions."
   },
   {
     "originalPath": "src/breadcrumb/index.ts",
     "ultimateDestination": "packages/vue/src/breadcrumb/breadcrumb-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 breadcrumb, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions C-7 disabled base role, FX-C1."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 breadcrumb, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions C-7 disabled base role, FX-C1."
   },
   {
     "originalPath": "src/dock/index.ts",
     "ultimateDestination": "packages/vue/src/dock/dock-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 dock, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions C-7 disabled base role, R-C1, R-C2, FX-C2, FX-C3."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 dock, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions C-7 disabled base role, R-C1, R-C2, FX-C2, FX-C3."
   },
   {
     "originalPath": "src/steps/index.ts",
     "ultimateDestination": "packages/vue/src/steps/steps-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 steps, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions PX-C1, PX-C2, FX-C4."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 steps, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions PX-C1, PX-C2, FX-C4."
   },
   {
     "originalPath": "src/stepper/index.ts",
     "ultimateDestination": "packages/vue/src/stepper/stepper-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 stepper, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions C-7 disabled base role, FX-C5."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 stepper, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions C-7 disabled base role, FX-C5."
   },
   {
     "originalPath": "src/tabs/index.ts",
     "ultimateDestination": "packages/vue/src/tabs/tabs-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 tabs, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions C-7 disabled base role."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 tabs, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions C-7 disabled base role."
   },
   {
     "originalPath": "packages/primevue/src/contextmenu/BaseContextMenu.vue",
@@ -627,13 +627,13 @@
     "originalPath": "@primeuix/styles@2.0.3 contextmenu",
     "ultimateDestination": "packages/vue/src/context-menu/context-menu-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 contextmenu, selectors adapted to Ultimate's DOM per the GAP-064 G3-C2 mapping (packages/themes/test/utils/g3c2-port.mjs); exceptions FX-M1, FX-M3"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 contextmenu, selectors adapted to Ultimate's DOM per the GAP-064 G3-C2 mapping (packages/themes/test/utils/g3c2-port.mjs); exceptions FX-M1, FX-M3"
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/context-menu/context-menu.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored ContextMenu stories, including the GAP-064 G3-C2 ItemStates verification story (Spec §9.1; icons, disabled items and nesting as the component supports)."
+    "modificationDescription": "Ultimate-authored ContextMenu stories, including the GAP-064 G3-C2 ItemStates verification story (Spec \u00a79.1; icons, disabled items and nesting as the component supports)."
   },
   {
     "originalPath": "n/a",
@@ -651,13 +651,13 @@
     "originalPath": "@primeuix/styles@2.0.3 megamenu",
     "ultimateDestination": "packages/vue/src/mega-menu/mega-menu-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 megamenu, selectors adapted to Ultimate's DOM per the GAP-064 G3-C2 mapping (packages/themes/test/utils/g3c2-port.mjs); exceptions FX-M1, FX-M4, FX-M5, FX-M6, FX-M7, PX-M5; item-focus groups ported as :has(:focus-visible) adaptations (Spec §20); Ultimate-only D5 rule R-M1"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 megamenu, selectors adapted to Ultimate's DOM per the GAP-064 G3-C2 mapping (packages/themes/test/utils/g3c2-port.mjs); exceptions FX-M1, FX-M4, FX-M5, FX-M6, FX-M7, PX-M5; item-focus groups ported as :has(:focus-visible) adaptations (Spec \u00a720); Ultimate-only D5 rule R-M1"
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/mega-menu/mega-menu.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored MegaMenu stories, including the GAP-064 G3-C2 ItemStates verification story (Spec §9.1; icons, disabled items and nesting as the component supports)."
+    "modificationDescription": "Ultimate-authored MegaMenu stories, including the GAP-064 G3-C2 ItemStates verification story (Spec \u00a79.1; icons, disabled items and nesting as the component supports)."
   },
   {
     "originalPath": "packages/primevue/src/megamenu/MegaMenu.vue",
@@ -669,13 +669,13 @@
     "originalPath": "@primeuix/styles@2.0.3 menubar",
     "ultimateDestination": "packages/vue/src/menubar/menubar-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 menubar, selectors adapted to Ultimate's DOM per the GAP-064 G3-C2 mapping (packages/themes/test/utils/g3c2-port.mjs); exceptions FX-M1, FX-M4; item-focus groups ported as :has(:focus-visible) adaptations (Spec §20)"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 menubar, selectors adapted to Ultimate's DOM per the GAP-064 G3-C2 mapping (packages/themes/test/utils/g3c2-port.mjs); exceptions FX-M1, FX-M4; item-focus groups ported as :has(:focus-visible) adaptations (Spec \u00a720)"
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/menubar/menubar.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored Menubar stories, including the GAP-064 G3-C2 ItemStates verification story (Spec §9.1; icons, disabled items and nesting as the component supports)."
+    "modificationDescription": "Ultimate-authored Menubar stories, including the GAP-064 G3-C2 ItemStates verification story (Spec \u00a79.1; icons, disabled items and nesting as the component supports)."
   },
   {
     "originalPath": "packages/primevue/src/panelmenu/BasePanelMenu.vue",
@@ -687,13 +687,13 @@
     "originalPath": "@primeuix/styles@2.0.3 panelmenu",
     "ultimateDestination": "packages/vue/src/panel-menu/panel-menu-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 panelmenu, selectors adapted to Ultimate's DOM per the GAP-064 G3-C2 mapping (packages/themes/test/utils/g3c2-port.mjs); exceptions FX-M2, PX-M3, PX-M4; Ultimate-only D5 rules R-M4, R-M5; F-3a/F-3b corrections recorded in the G3-C2 Spec §7"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 panelmenu, selectors adapted to Ultimate's DOM per the GAP-064 G3-C2 mapping (packages/themes/test/utils/g3c2-port.mjs); exceptions FX-M2, PX-M3, PX-M4; Ultimate-only D5 rules R-M4, R-M5; F-3a/F-3b corrections recorded in the G3-C2 Spec \u00a77"
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/panel-menu/panel-menu.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored PanelMenu stories, including the GAP-064 G3-C2 ItemStates verification story (Spec §9.1; icons, disabled items and nesting as the component supports)."
+    "modificationDescription": "Ultimate-authored PanelMenu stories, including the GAP-064 G3-C2 ItemStates verification story (Spec \u00a79.1; icons, disabled items and nesting as the component supports)."
   },
   {
     "originalPath": "packages/primevue/src/panelmenu/PanelMenuList.vue",
@@ -711,19 +711,19 @@
     "originalPath": "@primeuix/styles@2.0.3 tieredmenu",
     "ultimateDestination": "packages/vue/src/tiered-menu/tiered-menu-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 tieredmenu, selectors adapted to Ultimate's DOM per the GAP-064 G3-C2 mapping (packages/themes/test/utils/g3c2-port.mjs); exceptions FX-M1, PX-M1, PX-M2; item-focus groups ported as :has(:focus-visible) adaptations (Spec §20); Ultimate-only D5 rule R-M3"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 tieredmenu, selectors adapted to Ultimate's DOM per the GAP-064 G3-C2 mapping (packages/themes/test/utils/g3c2-port.mjs); exceptions FX-M1, PX-M1, PX-M2; item-focus groups ported as :has(:focus-visible) adaptations (Spec \u00a720); Ultimate-only D5 rule R-M3"
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/tiered-menu/tiered-menu.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored TieredMenu stories, including the GAP-064 G3-C2 ItemStates verification story (Spec §9.1; icons, disabled items and nesting as the component supports)."
+    "modificationDescription": "Ultimate-authored TieredMenu stories, including the GAP-064 G3-C2 ItemStates verification story (Spec \u00a79.1; icons, disabled items and nesting as the component supports)."
   },
   {
     "originalPath": "packages/primevue/src/tieredmenu/TieredMenuSub.vue",
     "ultimateDestination": "packages/vue/src/tiered-menu/TieredMenuSub.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "Adapted from PrimeVue 4.5.5 TieredMenuSub. TieredMenuSub→UTieredMenuSub: the nested submenu list, adapted to Ultimate's UMenuItem model and DOM. GAP-064 G3-C2: style key renamed to the Aura key (ADR-051)"
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 TieredMenuSub. TieredMenuSub\u2192UTieredMenuSub: the nested submenu list, adapted to Ultimate's UMenuItem model and DOM. GAP-064 G3-C2: style key renamed to the Aura key (ADR-051)"
   },
   {
     "originalPath": "packages/primevue/src/confirmdialog/BaseConfirmDialog.vue",
@@ -735,13 +735,13 @@
     "originalPath": "@primeuix/styles@2.0.3 confirmdialog",
     "ultimateDestination": "packages/vue/src/confirm-dialog/confirm-dialog-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 confirmdialog, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); D-D2 content scoping by :has(> .u-confirmdialog-message) (PX-D6); D5 rules R-D3, R-D4; F-D2 correction (content scoping) recorded in the G3-D Spec §7"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 confirmdialog, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); D-D2 content scoping by :has(> .u-confirmdialog-message) (PX-D6); D5 rules R-D3, R-D4; F-D2 correction (content scoping) recorded in the G3-D Spec \u00a77"
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/confirm-dialog/confirm-dialog.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored ConfirmDialog stories, including the GAP-064 G3-D WithIcon verification story (Spec §9.1)."
+    "modificationDescription": "Ultimate-authored ConfirmDialog stories, including the GAP-064 G3-D WithIcon verification story (Spec \u00a79.1)."
   },
   {
     "originalPath": "packages/primevue/src/confirmpopup/BaseConfirmPopup.vue",
@@ -753,25 +753,25 @@
     "originalPath": "@primeuix/styles@2.0.3 confirmpopup",
     "ultimateDestination": "packages/vue/src/confirm-popup/confirm-popup-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 confirmpopup, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); exceptions FX-D1, FX-D2 (no arrow, no flip; PX-D1)"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 confirmpopup, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); exceptions FX-D1, FX-D2 (no arrow, no flip; PX-D1)"
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/confirm-popup/confirm-popup.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored ConfirmPopup stories, including the GAP-064 G3-D WithIcon verification story (Spec §9.1)."
+    "modificationDescription": "Ultimate-authored ConfirmPopup stories, including the GAP-064 G3-D WithIcon verification story (Spec \u00a79.1)."
   },
   {
     "originalPath": "@primeuix/styles@2.0.3 drawer",
     "ultimateDestination": "packages/vue/src/drawer/drawer-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 drawer, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); exceptions FX-D3, FX-D4 (no animation, no mask open class; PX-D2, PX-D7)"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 drawer, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); exceptions FX-D3, FX-D4 (no animation, no mask open class; PX-D2, PX-D7)"
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/drawer/drawer.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored Drawer stories, including the GAP-064 G3-D position (Top, Bottom, Full) and Rtl verification stories (Spec §9.1), plus the reach-only WithFooter story (X-1)."
+    "modificationDescription": "Ultimate-authored Drawer stories, including the GAP-064 G3-D position (Top, Bottom, Full) and Rtl verification stories (Spec \u00a79.1), plus the reach-only WithFooter story (X-1)."
   },
   {
     "originalPath": "n/a",
@@ -783,7 +783,7 @@
     "originalPath": "@primeuix/styles@2.0.3 popover",
     "ultimateDestination": "packages/vue/src/popover/popover-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 popover, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); exceptions FX-D1, FX-D2 (no arrow, no flip; PX-D1); OI-D1 position rule only"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 popover, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); exceptions FX-D1, FX-D2 (no arrow, no flip; PX-D1); OI-D1 position rule only"
   },
   {
     "originalPath": "packages/primevue/src/speeddial/BaseSpeedDial.vue",
@@ -795,13 +795,13 @@
     "originalPath": "@primeuix/styles@2.0.3 speeddial",
     "ultimateDestination": "packages/vue/src/speed-dial/speed-dial-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 speeddial, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); base mask and disabled roles (B-2), D-D3a :has open state, D5 rules R-D1, R-D2; exceptions FX-D7, FX-D8 (PX-D3, PX-D4); F-D1 correction (trigger reachability) recorded in the G3-D Spec §7"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 speeddial, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); base mask and disabled roles (B-2), D-D3a :has open state, D5 rules R-D1, R-D2; exceptions FX-D7, FX-D8 (PX-D3, PX-D4); F-D1 correction (trigger reachability) recorded in the G3-D Spec \u00a77"
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/speed-dial/speed-dial.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored SpeedDial stories, including the GAP-064 G3-D Directions and Mask verification stories (Spec §9.1; PR-2 layout scaffolding)."
+    "modificationDescription": "Ultimate-authored SpeedDial stories, including the GAP-064 G3-D Directions and Mask verification stories (Spec \u00a79.1; PR-2 layout scaffolding)."
   },
   {
     "originalPath": "packages/primevue/src/splitbutton/BaseSplitButton.vue",
@@ -813,25 +813,25 @@
     "originalPath": "@primeuix/styles@2.0.3 splitbutton",
     "ultimateDestination": "packages/vue/src/split-button/split-button-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 splitbutton, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); exceptions FX-D5, FX-D6 (popup menu portaled; no fluid/rounded/raised variants; PX-D5)"
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 splitbutton, selectors adapted to Ultimate's DOM per the GAP-064 G3-D mapping (packages/themes/test/utils/g3d-port.mjs); exceptions FX-D5, FX-D6 (popup menu portaled; no fluid/rounded/raised variants; PX-D5)"
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/split-button/split-button.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored SplitButton stories, including the GAP-064 G3-D Disabled verification story (Spec §9.1)."
+    "modificationDescription": "Ultimate-authored SplitButton stories, including the GAP-064 G3-D Disabled verification story (Spec \u00a79.1)."
   },
   {
     "originalPath": "@primeuix/styles@2.0.3 image",
     "ultimateDestination": "packages/vue/src/image/image-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 image: 12 of 16 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-1 mapping (packages/themes/test/utils/g3e-port.mjs); groups 13–16 (enter/leave motion) omitted (E1-7, D). Base roles from Prime's base styles: `.u-image-mask` overlay mask (X-5) and `.u-image-toolbar > button:disabled` opacity. Ultimate-authored, not upstream: the runtime role `.u-image-mask { z-index: 1100 }` (X-4; Ultimate's existing value retained)."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 image: 12 of 16 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-1 mapping (packages/themes/test/utils/g3e-port.mjs); groups 13\u201316 (enter/leave motion) omitted (E1-7, D). Base roles from Prime's base styles: `.u-image-mask` overlay mask (X-5) and `.u-image-toolbar > button:disabled` opacity. Ultimate-authored, not upstream: the runtime role `.u-image-mask { z-index: 1100 }` (X-4; Ultimate's existing value retained)."
   },
   {
     "originalPath": "@primeuix/styles@2.0.3 imagecompare",
     "ultimateDestination": "packages/vue/src/image-compare/image-compare-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 imagecompare: 12 of 12 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-1 mapping (packages/themes/test/utils/g3e-port.mjs). The final D5 retained span rule `.u-image-compare > span { position: absolute; inset: 0; }` is Ultimate-authored, not an upstream declaration (the E1-V2 C1 adaptation is Angular-only). The approved Firefox thumb declaration references the undefined imagecompare.handle.border.style token (E1-B1)."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 imagecompare: 12 of 12 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-1 mapping (packages/themes/test/utils/g3e-port.mjs). The final D5 retained span rule `.u-image-compare > span { position: absolute; inset: 0; }` is Ultimate-authored, not an upstream declaration (the E1-V2 C1 adaptation is Angular-only). The approved Firefox thumb declaration references the undefined imagecompare.handle.border.style token (E1-B1)."
   },
   {
     "originalPath": "packages/primevue/src/imagecompare/BaseImageCompare.vue",
@@ -843,7 +843,7 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/image-compare/image-compare.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored ImageCompare stories, including the GAP-064 G3-E Sized and Rtl verification stories (Spec §5.2); their wrapper is a flex container (D-E1-1(a)), the canonical PrimeNG showcase setup."
+    "modificationDescription": "Ultimate-authored ImageCompare stories, including the GAP-064 G3-E Sized and Rtl verification stories (Spec \u00a75.2); their wrapper is a flex container (D-E1-1(a)), the canonical PrimeNG showcase setup."
   },
   {
     "originalPath": "n/a",
@@ -855,31 +855,31 @@
     "originalPath": "@primeuix/styles@2.0.3 carousel",
     "ultimateDestination": "packages/vue/src/carousel/carousel-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 carousel: 15 of 17 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-2 mapping (packages/themes/test/utils/g3e-port.mjs); groups 16–17 (`.p-items-hidden` visibility) omitted (FX-E3, GAP-107). Ultimate-authored, not upstream: the runtime role `.u-carousel-item-list { transition: transform 500ms ease 0s }` (X-4) and the retained rules `.u-carousel-item` (flex-shrink, box-sizing) and the disabled navigator rule (PX-E1, GAP-106)."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 carousel: 15 of 17 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-2 mapping (packages/themes/test/utils/g3e-port.mjs); groups 16\u201317 (`.p-items-hidden` visibility) omitted (FX-E3, GAP-107). Ultimate-authored, not upstream: the runtime role `.u-carousel-item-list { transition: transform 500ms ease 0s }` (X-4) and the retained rules `.u-carousel-item` (flex-shrink, box-sizing) and the disabled navigator rule (PX-E1, GAP-106)."
   },
   {
     "originalPath": "@primeuix/styles@2.0.3 galleria",
     "ultimateDestination": "packages/vue/src/galleria/galleria-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 galleria: 24 of 67 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-2 mapping (packages/themes/test/utils/g3e-port.mjs); 43 groups omitted (FX-E4 nav icon, FX-E5 indicators/caption/thumbnail positions, FX-E6 thumbnail carousel GAP-110, FX-E7 motion). Base roles from Prime's base styles: `.u-galleria-mask` overlay mask background/colour (X-5) and the disabled navigator opacity. Ultimate-authored, not upstream: the runtime role `.u-galleria-mask { z-index: 1100 }` (X-4)."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 galleria: 24 of 67 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-2 mapping (packages/themes/test/utils/g3e-port.mjs); 43 groups omitted (FX-E4 nav icon, FX-E5 indicators/caption/thumbnail positions, FX-E6 thumbnail carousel GAP-110, FX-E7 motion). Base roles from Prime's base styles: `.u-galleria-mask` overlay mask background/colour (X-5) and the disabled navigator opacity. Ultimate-authored, not upstream: the runtime role `.u-galleria-mask { z-index: 1100 }` (X-4)."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/image/image.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored Image stories, including the GAP-064 G3-E verification stories added in E-0 (Spec §5.2)."
+    "modificationDescription": "Ultimate-authored Image stories, including the GAP-064 G3-E verification stories added in E-0 (Spec \u00a75.2)."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/carousel/carousel.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored Carousel stories, including the GAP-064 G3-E Vertical and Rtl verification stories added in E-0 (Spec §5.2)."
+    "modificationDescription": "Ultimate-authored Carousel stories, including the GAP-064 G3-E Vertical and Rtl verification stories added in E-0 (Spec \u00a75.2)."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/galleria/galleria.stories.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored Galleria stories, including the GAP-064 G3-E WithoutThumbnails and FullScreen verification stories added in E-0 (Spec §5.2)."
+    "modificationDescription": "Ultimate-authored Galleria stories, including the GAP-064 G3-E WithoutThumbnails and FullScreen verification stories added in E-0 (Spec \u00a75.2)."
   },
   {
     "originalPath": "n/a",
@@ -891,19 +891,19 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/e2e/non-text-contrast.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored browser-test helper. GAP-124 B-AC1/B-AC2/B-AC6/B-AC7 coverage-based non-text contrast measurement (Spec §10)."
+    "modificationDescription": "Ultimate-authored browser-test helper. GAP-124 B-AC1/B-AC2/B-AC6/B-AC7 coverage-based non-text contrast measurement (Spec \u00a710)."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/e2e/gap-124-contrast.spec.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored browser test. GAP-124 B-AC1/B-AC2/B-AC6/B-AC7 coverage-based non-text contrast measurement of the DataView loading icon (Spec §10)."
+    "modificationDescription": "Ultimate-authored browser test. GAP-124 B-AC1/B-AC2/B-AC6/B-AC7 coverage-based non-text contrast measurement of the DataView loading icon (Spec \u00a710)."
   },
   {
     "originalPath": "packages/primevue/src/chip/Chip.vue",
     "ultimateDestination": "packages/vue/src/chip/Chip.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 2). Keeps PrimeVue 4.5.5 Chip.vue's template structure (v-if visible root with cx('root') and aria-label, image v-if, icon v-else-if with [cx('icon'), icon], label v-if label !== null, now a span instead of a div) and its component options (extends base, inheritAttrs: false, data visible: true, onKeydown Enter/Backspace, close emitting remove). Adds alt, disabled, removeAriaLabel and the imageError emit; the remove control's role, tabindex and aria-label come from PrimeNG (second entry). Drops the default/removeicon slots, the icon slot, dataP and pt; uses UTimesIcon. Added in c42f709d (Phase C Batch 1, Chip row)."
+    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 2). Keeps PrimeVue 4.5.5 Chip.vue's template structure (v-if visible root with cx('root') and aria-label, image v-if, icon v-else-if with [cx('icon'), icon], label v-if label !== null, now a span instead of a div) and its component options (extends base, inheritAttrs: false, data visible: true, onKeydown Enter/Backspace, close emitting remove). Adds alt, disabled, removeAriaLabel and the imageError emit; the remove control's role, tabindex and aria-label come from PrimeNG (second entry). Drops the default/removeicon slots, the icon slot, dataP and pt; uses UTimesIcon. Added in c42f709d (Phase C Batch 1, Chip row). Changed for #203 (ADR-098): adds the default slot, the `icon` slot (rendered inside the icon part, because a fragment cannot take the icon class), the `removeicon` slot with `removeCallback` and `keydownCallback`, the `removeIcon` font class, `ptmi('root')` with `inheritAttrs: false`, `ptm` on each part, `data-p` and the `p-disabled` root class. `TimesCircleIcon` is still not carried."
   },
   {
     "originalPath": "packages/primeng/src/chip/chip.ts",
@@ -915,7 +915,7 @@
     "originalPath": "packages/primevue/src/chip/BaseChip.vue",
     "ultimateDestination": "packages/vue/src/chip/BaseChip.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 2). Keeps PrimeVue 4.5.5 BaseChip.vue's prop definitions (label [String, Number] default null, icon, image, removable) in a defineComponent factory extending createBaseComponent; adds alt, disabled and removeAriaLabel, drops removeIcon and provide. Added in c42f709d; f146ea8c and ec3112f3 (GAP-082) only added Vue typing."
+    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 2). Keeps PrimeVue 4.5.5 BaseChip.vue's prop definitions (label [String, Number] default null, icon, image, removable) in a defineComponent factory extending createBaseComponent; adds alt, disabled and removeAriaLabel, drops removeIcon and provide. Added in c42f709d; f146ea8c and ec3112f3 (GAP-082) only added Vue typing. Changed for #203 (ADR-098): adds the `removeIcon` prop as upstream has it, and gives `removeAriaLabel` the English default \"Remove\" (user ruling)."
   },
   {
     "originalPath": "packages/primevue/src/chip/package.json",
@@ -963,7 +963,7 @@
     "originalPath": "packages/primevue/src/toolbar/Toolbar.vue",
     "ultimateDestination": "packages/vue/src/toolbar/Toolbar.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 backfill batch 3). Compared with PrimeVue 4.5.5 Toolbar.vue: the root element line is kept token for token apart from pt (:class=\"cx('root')\" role=\"toolbar\" :aria-labelledby=\"ariaLabelledby\", including PrimeVue's own ariaLabelledby spelling), and the div with cx('start'/'center'/'end') around each named slot is kept in the same order (rendered conditionally here). Uncertainty stated: these are standard attributes and public slot names. Adds a leading default slot and renders each region only when its slot is given. Added in be9f35e4 (Phase C Batch 1, Toolbar row)."
+    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 backfill batch 3). Compared with PrimeVue 4.5.5 Toolbar.vue: the root element line is kept token for token (:class=\"cx('root')\" role=\"toolbar\" :aria-labelledby=\"ariaLabelledby\" v-bind=\"ptmi('root')\", including PrimeVue's own ariaLabelledby spelling), and the div with cx('start'/'center'/'end') and v-bind=\"ptm('start'|'center'|'end')\" around each named slot is kept in the same order (rendered conditionally here, ADR-089). Uncertainty stated: these are standard attributes and public slot names. Adds a leading default slot and renders each region only when its slot is given. Added in be9f35e4 (Phase C Batch 1, Toolbar row); #205 adds the ptmi and ptm bindings, which also fall the root's attributes through."
   },
   {
     "originalPath": "packages/primevue/src/toolbar/BaseToolbar.vue",
@@ -982,5 +982,425 @@
     "ultimateDestination": "packages/vue/src/card/Card.vue",
     "modificationStatus": "adapted",
     "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 Card.vue: the template is upstream's, section for section (`:class=\"cx(x)\" v-bind=\"ptm(x)\"`, `ptmi('root')` on the root, the v-if guards on header, caption, title, subtitle and footer), with whitespace normalized and slot tags self-closed. The script keeps `extends`, `inheritAttrs: false` and the component name `UCard` instead of `Card`. A0 (#170) changes no template line: the pilot works because createBaseComponent now mixes in the passthrough mixin. Existing file, entry added in A0 (#170) because the file's ptm and ptmi calls now resolve to the shared mechanism."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputtext/InputText.vue",
+    "ultimateDestination": "packages/vue/src/input-text/InputText.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 InputText.vue: the single native `input[type=text]`, its `:class=\"cx('root')\"`, `:value`, `:name`, `:disabled`, `:aria-invalid`, `:data-p` and `@input` bindings, `writeValue` in `onInput`, `inheritAttrs: false`, `ptmi('root', { context: { filled, disabled } })` and the `dataP` computed (`cn` over invalid, fluid, variant-derived filled and the size token) are upstream's, with `d_value`, `$invalid`, `$fluid`, `$variant` and `$filled` replaced by `dValue`, `invalid`, `resolvedFluid`, `resolvedVariant` and `filled`. The `formField` merge is absent (`@primevue/forms`, row 3, separate Vue Forms spec). `placeholder`, `focus` and `blur` are Ultimate's additions, and `p-filled` follows the value (`filled`). Changed for #188."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputtext/BaseInputText.vue",
+    "ultimateDestination": "packages/vue/src/input-text/BaseInputText.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Shares the `extends` of the input base and the attachment of the component's style with PrimeVue 4.5.5 BaseInputText.vue; the file is a typed factory (`createBaseInputText`) and passes `componentName` and `styleModule` through `createBaseInput(options)`, so it no longer shadows `cx` and `mounted`. The `$pcInputText` and `$parentInstance` provides are absent. The `disabled`, `invalid`, `name` and `placeholder` props are declared here instead of in the base. Changed for #188."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputtext/style/InputTextStyle.js",
+    "ultimateDestination": "packages/vue/src/input-text/input-text-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class resolver (ADR-064). Side-by-side with PrimeVue 4.5.5 InputTextStyle.js `classes.root`: `p-inputtext p-component` becomes `u-inputtext u-component`, and `p-filled`, `p-invalid`, `p-variant-filled` and the fluid and size modifiers follow the upstream keys, with `p-inputtext-fluid`, `p-inputtext-sm` and `p-inputtext-lg` renamed to `u-inputtext-*` and the `p-inputfield-sm` and `p-inputfield-lg` classes dropped. The CSS is the shared `@ultimate/uix-styles/inputtext` module (ADR-082), replacing the hand-ported copy. Changed for #188."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputtext/InputText.vue",
+    "ultimateDestination": "packages/vue/src/input-text/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UInputText and createBaseInputText; it shares only the exported component with PrimeVue's inputtext module."
+  },
+  {
+    "originalPath": "packages/primevue/src/avatar/Avatar.vue",
+    "ultimateDestination": "packages/vue/src/avatar/Avatar.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 Avatar.vue: the default slot that replaces the content, the content order (`label`, else the `icon` slot, else the `icon` class string, else the `image`), the `@error` handler that only emits `error` (no fallback and no failed state, as upstream), `aria-label` and `aria-labelledby` and `ptmi('root')` with `inheritAttrs: false` are upstream's. `ptm('label')`, `ptm('icon')` and `ptm('image')` on the inner elements are Ultimate's wiring (ADR-087). The `data-p` attribute is absent. The `icon` slot is wrapped in a span that carries `u-avatar-icon` and the icon `ptm`, which upstream does not do (ADR-087, divergence 5). Changed for #201."
+  },
+  {
+    "originalPath": "packages/primevue/src/avatar/BaseAvatar.vue",
+    "ultimateDestination": "packages/vue/src/avatar/BaseAvatar.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Shares the `extends` of the component base and the `label`, `icon`, `image`, `size`, `shape`, `ariaLabelledby` and `ariaLabel` props with PrimeVue 4.5.5 BaseAvatar.vue; the file is a typed factory (`createBaseAvatar`) and attaches the avatar style through `createBaseComponent`. Changed for #201."
+  },
+  {
+    "originalPath": "packages/primevue/src/avatar/Avatar.vue",
+    "ultimateDestination": "packages/vue/src/avatar/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UAvatar and createBaseAvatar; it shares only the exported component with PrimeVue's avatar module."
+  },
+  {
+    "originalPath": "packages/primevue/src/avatargroup/AvatarGroup.vue",
+    "ultimateDestination": "packages/vue/src/avatar-group/AvatarGroup.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 AvatarGroup.vue: a single root with `role=\"group\"` that renders the default slot, with `ptmi('root')` and `inheritAttrs: false`, are upstream's. The root is a `div` in both (ADR-087). Changed for #201."
+  },
+  {
+    "originalPath": "packages/primevue/src/avatargroup/BaseAvatarGroup.vue",
+    "ultimateDestination": "packages/vue/src/avatar-group/BaseAvatarGroup.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Shares the `extends` of the component base with PrimeVue 4.5.5 BaseAvatarGroup.vue; the file is a typed factory (`createBaseAvatarGroup`) and attaches the group style through `createBaseComponent`. Changed for #201."
+  },
+  {
+    "originalPath": "packages/primevue/src/avatargroup/AvatarGroup.vue",
+    "ultimateDestination": "packages/vue/src/avatar-group/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UAvatarGroup and createBaseAvatarGroup; it shares only the exported component with PrimeVue's avatargroup module."
+  },
+  {
+    "originalPath": "packages/primevue/src/avatargroup/style/AvatarGroupStyle.js",
+    "ultimateDestination": "packages/vue/src/avatar-group/avatar-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class resolver (ADR-064). The group root class is PrimeVue 4.5.5 AvatarGroupStyle.js `classes.root` (`p-avatar-group p-component`), renamed to `u-avatar-group u-component`. Like upstream, the group uses the whole avatar style: the CSS is the shared `@ultimate/uix-styles/avatar` module (ADR-082), with logical, size-specific offsets from the `avatar.group.*` tokens (ADR-087). Changed for #201."
+  },
+  {
+    "originalPath": "packages/primevue/src/badge/Badge.vue",
+    "ultimateDestination": "packages/vue/src/badge/Badge.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 Badge.vue: the single root span with `:class=\"cx('root')\"`, `v-bind=\"ptmi('root')\"` and the default slot that falls back to `value` are upstream's. `inheritAttrs: false` is kept because `ptmi('root')` carries the fall-through attributes. The `data-p` attribute and the `$pcBadge`/`$parentInstance` provide pair are not carried: upstream uses them for the deprecated `v-badge` directive, which is a deliberate gap here (ADR-088). Existing file, entry added in #202 because the file now carries the pass-through wiring."
+  },
+  {
+    "originalPath": "packages/primevue/src/overlaybadge/OverlayBadge.vue",
+    "ultimateDestination": "packages/vue/src/overlay-badge/OverlayBadge.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 OverlayBadge.vue: the root div with `:class=\"cx('root')\"` and `v-bind=\"ptmi('root')\"`, the default slot and the composed badge with `v-bind=\"$props\"` and `:pt=\"ptm('pcBadge')\"` are upstream's. `inheritAttrs: false` is kept because `ptmi('root')` carries the fall-through attributes. Existing file, entry added in #202 because the file now carries the pass-through wiring."
+  },
+  {
+    "originalPath": "packages/primevue/src/floatlabel/FloatLabel.vue",
+    "ultimateDestination": "packages/vue/src/float-label/FloatLabel.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 FloatLabel.vue for #191 (ADR-090): the single root span with the `cx('root')` class, `ptmi('root')` bound on it and the default slot, with `inheritAttrs: false`, are upstream's. The `variant` argument to `cx('root')` is Ultimate's (PrimeVue's class resolver reads the prop itself). The `$pcFloatLabel` provide key is not carried (no consumer); the `$parentInstance` lookup comes from the vue-core pass-through mixin. Existing file, entry added in #191."
+  },
+  {
+    "originalPath": "packages/primevue/src/floatlabel/BaseFloatLabel.vue",
+    "ultimateDestination": "packages/vue/src/float-label/BaseFloatLabel.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Shares only interface facts with PrimeVue 4.5.5 BaseFloatLabel.vue: the `variant` prop (String, default `over`) and the one-tier `extends: BaseComponent` chain, here `createBaseComponent`. The `provide()` pair is not carried (see FloatLabel.vue)."
+  },
+  {
+    "originalPath": "packages/primevue/src/floatlabel/style/FloatLabelStyle.js",
+    "ultimateDestination": "packages/vue/src/float-label/float-label-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class resolver (ADR-064). Side-by-side with PrimeVue 4.5.5 FloatLabelStyle.js `classes.root`: `p-floatlabel` with the `-over`, `-on` and `-in` variants becomes `u-float-label*`, and the resolver takes a plain params object instead of the props wrapper. The hand-ported CSS copy is replaced by the shared `@ultimate/uix-styles/floatlabel` module (ADR-082). Changed for #191."
+  },
+  {
+    "originalPath": "packages/primevue/src/floatlabel/FloatLabel.vue",
+    "ultimateDestination": "packages/vue/src/float-label/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UFloatLabel; it shares only the exported component with PrimeVue's floatlabel module."
+  },
+  {
+    "originalPath": "packages/primevue/src/iconfield/IconField.vue",
+    "ultimateDestination": "packages/vue/src/icon-field/IconField.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 IconField.vue for #192 (ADR-091): the single root element with the `cx('root')` class, `ptmi('root')` bound on it and the default slot, with `inheritAttrs: false`, are upstream's. Like PrimeVue it has no `iconPosition` prop. The `$pcIconField` provide key is not carried (no consumer). Existing file, entry added in #192."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputicon/InputIcon.vue",
+    "ultimateDestination": "packages/vue/src/icon-field/InputIcon.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 InputIcon.vue for #192 (ADR-091): the single root element with `cx('root')`, `ptmi('root')` and the default slot, with `inheritAttrs: false`, are upstream's. PrimeVue sets `aria-hidden=\"true\"` as a fixed attribute; here it is placed before `v-bind` so an attribute or `pt` entry replaces it (user ruling, ADR-091). The `$pcInputIcon` provide key and the `class` prop are not carried. Existing file, entry added in #192."
+  },
+  {
+    "originalPath": "packages/primevue/src/iconfield/BaseIconField.vue",
+    "ultimateDestination": "packages/vue/src/icon-field/BaseIconField.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Shares only the one-tier `extends: BaseComponent` chain with PrimeVue 4.5.5 BaseIconField.vue, here `createBaseComponent` with the component name `iconfield`. The `provide()` pair is not carried (see IconField.vue)."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputicon/BaseInputIcon.vue",
+    "ultimateDestination": "packages/vue/src/icon-field/BaseInputIcon.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Shares only the one-tier `extends: BaseComponent` chain with PrimeVue 4.5.5 BaseInputIcon.vue, here `createBaseComponent` with the component name `inputicon`. The `class` prop and the `provide()` pair are not carried (see InputIcon.vue)."
+  },
+  {
+    "originalPath": "packages/primevue/src/iconfield/style/IconFieldStyle.js",
+    "ultimateDestination": "packages/vue/src/icon-field/icon-field-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class resolver (ADR-064). Side-by-side with PrimeVue 4.5.5 IconFieldStyle.js `classes`: `p-iconfield` becomes `u-icon-field` and the `inputicon` class becomes `u-input-icon`. The hand-ported CSS copy is replaced by the shared `@ultimate/uix-styles/iconfield` module (ADR-082). Changed for #192."
+  },
+  {
+    "originalPath": "packages/primevue/src/iconfield/IconField.vue",
+    "ultimateDestination": "packages/vue/src/icon-field/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UIconField and UInputIcon; it shares only the exported component names with PrimeVue's iconfield module."
+  },
+  {
+    "originalPath": "packages/primevue/src/iftalabel/IftaLabel.vue",
+    "ultimateDestination": "packages/vue/src/ifta-label/IftaLabel.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 IftaLabel.vue for #193 (ADR-092): the single root span with the `cx('root')` class, `ptmi('root')` bound on it and the default slot, with `inheritAttrs: false`, are upstream's. The `$pcIftaLabel` provide key is not carried (no consumer); the `$parentInstance` lookup comes from the vue-core pass-through mixin. Existing file, entry added in #193."
+  },
+  {
+    "originalPath": "packages/primevue/src/iftalabel/BaseIftaLabel.vue",
+    "ultimateDestination": "packages/vue/src/ifta-label/BaseIftaLabel.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Shares only the one-tier `extends: BaseComponent` chain with PrimeVue 4.5.5 BaseIftaLabel.vue, here `createBaseComponent` with the component name `iftalabel`. The `provide()` pair is not carried (see IftaLabel.vue)."
+  },
+  {
+    "originalPath": "packages/primevue/src/iftalabel/style/IftaLabelStyle.js",
+    "ultimateDestination": "packages/vue/src/ifta-label/ifta-label-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class (ADR-064). Side-by-side with PrimeVue 4.5.5 IftaLabelStyle.js `classes.root`: `p-iftalabel` becomes `u-ifta-label`. The hand-ported CSS copy is replaced by the shared `@ultimate/uix-styles/iftalabel` module (ADR-082). Changed for #193."
+  },
+  {
+    "originalPath": "packages/primevue/src/iftalabel/IftaLabel.vue",
+    "ultimateDestination": "packages/vue/src/ifta-label/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UIftaLabel; it shares only the exported component name with PrimeVue's iftalabel module."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputgroup/InputGroup.vue",
+    "ultimateDestination": "packages/vue/src/input-group/InputGroup.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 inputgroup/InputGroup.vue for #194 (ADR-093): the single root div rendering the default slot, with `cx('root')` on it, are upstream's. The `ptmi('root')` binding alongside it and `inheritAttrs: false` were added in #194 to reach the upstream pass-through contract."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputgroupaddon/InputGroupAddon.vue",
+    "ultimateDestination": "packages/vue/src/input-group/InputGroupAddon.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 inputgroupaddon/InputGroupAddon.vue for #194 (ADR-093): the single root div rendering the default slot is upstream's. The `ptmi('root')` binding and `inheritAttrs: false` were added in #194, as on the group."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputgroup/BaseInputGroup.vue",
+    "ultimateDestination": "packages/vue/src/input-group/BaseInputGroup.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Shares only the one-tier `extends: BaseComponent` chain with PrimeVue 4.5.5 BaseInputGroup.vue, here `createBaseComponent` with the component name `inputgroup`."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputgroupaddon/BaseInputGroupAddon.vue",
+    "ultimateDestination": "packages/vue/src/input-group/BaseInputGroupAddon.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Shares only the one-tier `extends: BaseComponent` chain with PrimeVue 4.5.5 BaseInputGroupAddon.vue, here `createBaseComponent` with the component name `inputgroupaddon`, as in PrimeVue's style key (renamed from `input-group-addon` in #194)."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputgroup/style/InputGroupStyle.js",
+    "ultimateDestination": "packages/vue/src/input-group/input-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the class resolvers (ADR-064). Side-by-side with PrimeVue 4.5.5 inputgroup/style/InputGroupStyle.js and inputgroupaddon/style/InputGroupAddonStyle.js for #194 (ADR-093): `classes.root` (`p-inputgroup` renamed to `u-input-group`) and the addon's classes-only shape are upstream's. The hand-ported CSS copy is replaced by the shared `@ultimate/uix-styles/inputgroup` module (ADR-082), which carries the sibling selectors fixed in #194. Changed in #194."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputgroup/InputGroup.vue",
+    "ultimateDestination": "packages/vue/src/input-group/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UInputGroup and UInputGroupAddon; it shares only the exported component names with PrimeVue's inputgroup module."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputmask/InputMask.vue",
+    "ultimateDestination": "packages/vue/src/input-mask/InputMask.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 InputMask.vue for #190 (ADR-095): the nested `InputText` render with its bindings, the pass-through merge of `pcInputText` and root, the buffer algorithm (`initMask`, `checkVal`, `shiftL`, `shiftR`, `seekNext`, `seekPrev`), `updateValue`, `isValueUpdated`, the emitted events and the Android Chrome branch are upstream's. Differences: keys are read from `event.key`; `caret()` writes only while the input is focused and has no `offsetParent` guard; keypress ignores ctrl, alt and meta chords and non-character keys but lets shift through; `onInput` returns while a composition is open; paste only emits `paste` and the browser's `input` event reformats; `complete` carries `{ originalEvent, value }`; an uncontrolled instance also stores its own value; a `slotChar` watcher re-initializes the mask; timers are cleared on unmount; without a mask the component is a plain input. `formField.onBlur` is not carried (Vue Forms is out of scope). Existing file, rewritten in #190."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputmask/BaseInputMask.vue",
+    "ultimateDestination": "packages/vue/src/input-mask/BaseInputMask.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Shares the props (`slotChar`, `id`, `mask`, `placeholder`, `autoClear`, `unmask`, `readonly`, `disabled`, `invalid`, `name`) and the `extends: BaseInput` chain with PrimeVue 4.5.5 BaseInputMask.vue, here `createBaseInput` with the component name `inputmask`. No local `cx` or `mounted` shadows the base. Existing file, rewritten in #190."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputmask/style/InputMaskStyle.js",
+    "ultimateDestination": "packages/vue/src/input-mask/input-mask-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). PrimeVue 4.5.5 InputMaskStyle.js carries no CSS of its own, only the root class resolver, because the component renders a nested InputText. Here the root class is `u-inputmask` and the CSS is empty (ADR-095). Existing file, rewritten in #190."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputmask/index.js",
+    "ultimateDestination": "packages/vue/src/input-mask/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Barrel re-export shaped like PrimeVue's `inputmask` entry point, with no shared implementation."
+  },
+  {
+    "originalPath": "packages/primevue/src/textarea/Textarea.vue",
+    "ultimateDestination": "packages/vue/src/textarea/Textarea.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 Textarea.vue for #189 (ADR-097): the single native textarea with the `cx('root')` class, `ptmi('root')` bound on it with `inheritAttrs: false`, the `ResizeObserver` and `updated()` resize, and the `data-p` token are upstream's. `p-filled` follows the value and `size` reaches the style. PrimeVue's `formField` merge belongs to the separate Vue Forms spec and is not carried. Existing file, entry added in #189."
+  },
+  {
+    "originalPath": "packages/primevue/src/textarea/BaseTextarea.vue",
+    "ultimateDestination": "packages/vue/src/textarea/BaseTextarea.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate base factory that shares only interface facts with PrimeVue 4.5.5 BaseTextarea.vue (the `autoResize` prop on top of BaseInput). It passes `componentName` and `styleModule` to `createBaseInput`, so `unstyled`, per-instance `dt` and `pt` come from the base chain, and no longer shadows `cx` and `mounted`. Changed for #189."
+  },
+  {
+    "originalPath": "packages/primevue/src/textarea/style/TextareaStyle.js",
+    "ultimateDestination": "packages/vue/src/textarea/textarea-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class resolver (ADR-064). Side-by-side with PrimeVue 4.5.5 TextareaStyle.js `classes.root`: `p-textarea` with the filled, resizable, invalid, fluid, variant and size modifiers becomes `u-textarea*`. The hand-ported CSS copy, which lacked the filled hover and focus backgrounds, the invalid placeholder and the sizes, is replaced by the shared `@ultimate/uix-styles/textarea` module (ADR-082). Changed for #189."
+  },
+  {
+    "originalPath": "packages/primevue/src/textarea/Textarea.vue",
+    "ultimateDestination": "packages/vue/src/textarea/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate barrel that re-exports `UTextarea`. It shares only the exported component name with the compared upstream entry point. Entry added in #189."
+  },
+  {
+    "originalPath": "packages/primevue/src/toggleswitch/ToggleSwitch.vue",
+    "ultimateDestination": "packages/vue/src/toggle-switch/ToggleSwitch.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 ToggleSwitch.vue for #197 (ADR-100): the native input with role=switch, checked from `dValue === trueValue`, the readonly, tabindex, inputId, aria label, aria labelledby and invalid wiring, the focus and blur emits, the slider and handle pair, the `handle` slot scoped with `checked`, and the data-p-checked, data-p-disabled and data-p hooks are upstream's. `ptmi('root')`, `ptm('input')`, `ptm('slider')` and `ptm('handle')` place pass-through on each part and `inheritAttrs` is off. Dropped: `$pcToggleSwitch` (no consumer). Changed for #197."
+  },
+  {
+    "originalPath": "packages/primevue/src/toggleswitch/BaseToggleSwitch.vue",
+    "ultimateDestination": "packages/vue/src/toggle-switch/BaseToggleSwitch.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate base factory that shares only interface facts with PrimeVue 4.5.5 BaseToggleSwitch.vue (the trueValue, falseValue, readonly, tabindex, inputId, inputClass, inputStyle, aria and invalid props on top of BaseEditableHolder). It passes `componentName` and `styleModule` to `createBaseEditableHolder`, so `unstyled`, per-instance `dt` and `pt` come from the base chain, and no longer shadows `cx` and `mounted`. Changed for #197."
+  },
+  {
+    "originalPath": "packages/primevue/src/toggleswitch/style/ToggleSwitchStyle.js",
+    "ultimateDestination": "packages/vue/src/toggle-switch/toggle-switch-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class resolver (ADR-064). Side-by-side with PrimeVue 4.5.5 ToggleSwitchStyle.js `classes.root`: `p-toggleswitch` with the checked, disabled and invalid modifiers becomes `u-toggle-switch*`. The hand-ported CSS copy is replaced by the shared `@ultimate/uix-styles/toggleswitch` module (ADR-082). Changed for #197."
+  },
+  {
+    "originalPath": "packages/primevue/src/toggleswitch/ToggleSwitch.vue",
+    "ultimateDestination": "packages/vue/src/toggle-switch/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate barrel that re-exports `UToggleSwitch` and `createBaseToggleSwitch`. It shares only the exported component name with the compared upstream entry point. Entry added in #197."
+  },
+  {
+    "originalPath": "packages/primevue/src/slider/Slider.vue",
+    "ultimateDestination": "packages/vue/src/slider/Slider.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 Slider.vue for #198 (ADR-101): the root, range, handle, start handle and end handle template, the `role=slider` handles with their value and name attributes, the touchstart, touchmove and touchend handlers, `inset-inline-start` placement, the track click, the keyboard map and the removal of drag listeners on unmount are upstream's. The step rule is Prime's relative rule. Added: `ptmi('root')` with `inheritAttrs` off, `invalid`, the right-to-left pointer mirror, the latest value on slide end and a zero-size track guard. Changed from upstream (recorded as I): the tab stop is removed when disabled, the change payload is `{originalEvent, value}` and `slideend` is also emitted on a track click. `$pcSlider` is not carried. Changed for #198."
+  },
+  {
+    "originalPath": "packages/primevue/src/slider/BaseSlider.vue",
+    "ultimateDestination": "packages/vue/src/slider/BaseSlider.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate base factory that shares only interface facts with PrimeVue 4.5.5 BaseSlider.vue for #198 (ADR-101): the prop names `min`, `max`, `orientation`, `step`, `range`, `tabindex`, `ariaLabel` and `ariaLabelledby`. It is built with `createBaseEditableHolder` under the Aura `slider` key and adds `invalid`. Changed for #198."
+  },
+  {
+    "originalPath": "packages/primevue/src/slider/style/SliderStyle.js",
+    "ultimateDestination": "packages/vue/src/slider/slider-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class resolver (ADR-064). Side-by-side with PrimeVue 4.5.5 slider/style/SliderStyle.js for #198 (ADR-101): the root, range and handle class keys with the orientation, `p-disabled` and `p-invalid` states are upstream's, with the `p-slider*` names renamed to `u-slider*`. The hand-ported CSS copy is replaced by the shared `@ultimate/uix-styles/slider` module (ADR-082). Changed for #198."
+  },
+  {
+    "originalPath": "packages/primevue/src/slider/Slider.vue",
+    "ultimateDestination": "packages/vue/src/slider/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of USlider and createBaseSlider; it shares only the exported names with PrimeVue's slider entry point."
+  },
+  {
+    "originalPath": "packages/primevue/src/rating/Rating.vue",
+    "ultimateDestination": "packages/vue/src/rating/Rating.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 Rating.vue for #199 (ADR-102): the option template with the visually hidden native radio, the `onicon` and `officon` slots scoped with `value`, `class` and `toggleCallback`, the group name with its generated fallback, the wrapper click that selects and moves focus to the radio, the native `focus` and `blur` emits, the `aria-label` on each radio and the `option`, `hiddenOptionInputContainer`, `hiddenOptionInput`, `onIcon` and `offIcon` sections are upstream's. Added: `invalid` with `aria-invalid`, the `onIcon` and `offIcon` class props and the restoring of the checked state after a blocked change. A native change only selects (PrimeVue clears when the changed star is the focused one), the focus ring uses a pointer flag instead of `sourceCapabilities`, the wrapper skips a click on the radio itself, and the value event stays `rate`. Not carried: the locale-driven star labels (no core locale surface), forms registration (Vue Forms spec) and `$pcRating` (no consumer). Changed for #199."
+  },
+  {
+    "originalPath": "packages/primevue/src/rating/BaseRating.vue",
+    "ultimateDestination": "packages/vue/src/rating/BaseRating.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate base factory that shares only interface facts with PrimeVue 4.5.5 BaseRating.vue for #199 (ADR-102): the prop names `stars`, `readonly`, `name`, `onIcon` and `offIcon`. It is built with `createBaseEditableHolder` under the Aura `rating` key and adds `invalid`. The custom `cx` and `mounted` are removed. Changed for #199."
+  },
+  {
+    "originalPath": "packages/primevue/src/rating/style/RatingStyle.js",
+    "ultimateDestination": "packages/vue/src/rating/rating-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the class resolver (ADR-064). Side-by-side with PrimeVue 4.5.5 rating/style/RatingStyle.js for #199 (ADR-102): the root class with the readonly and disabled states, the option class with the active and focus-visible states and the on and off icon classes with the invalid state are upstream's, with the `p-rating*` names renamed to `u-rating*`. The hand-ported CSS copy is replaced by the shared `@ultimate/uix-styles/rating` module (ADR-082), which drops the broken `rating.icon.disabled.color` reference. Changed for #199."
+  },
+  {
+    "originalPath": "packages/icons/src/star/StarIcon.vue",
+    "ultimateDestination": "packages/vue/src/rating/rating-icons.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "SVG path data of the PrimeIcons `star` glyph, and of `starfill` from packages/icons/src/starfill/StarFillIcon.vue, copied verbatim from PrimeVue 4.5.5 and confirmed byte for byte (#199, ADR-102). Only the path strings are carried; the icon components are not."
+  },
+  {
+    "originalPath": "packages/primevue/src/rating/Rating.vue",
+    "ultimateDestination": "packages/vue/src/rating/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of URating and createBaseRating; it shares only the exported names with PrimeVue's rating entry point."
+  },
+  {
+    "originalPath": "packages/primevue/src/knob/Knob.vue",
+    "ultimateDestination": "packages/vue/src/knob/Knob.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 Knob.vue for #200 (ADR-103): the SVG with the range and value arcs and their geometry, the click, mouse and touch handlers that map a point to an angle and a stepped value, the arrow, Home, End and PageUp/PageDown keys, the tab index that is -1 when disabled or readonly, `aria-label`, `aria-labelledby`, the string or function `valueTemplate` that replaces every `{value}`, `ptmi('root')` and the `svg`, `range`, `value` and `text` sections are upstream's. Added: `invalid`, a drag that follows only the touch that started it and reads the point against the SVG box (PrimeVue reads the mouse-move `offsetX`), listener cleanup on unmount, and the `change` event on the keyboard too. Not carried: forms registration (Vue Forms spec) and `$pcKnob` (no consumer). Changed for #200."
+  },
+  {
+    "originalPath": "packages/primevue/src/knob/BaseKnob.vue",
+    "ultimateDestination": "packages/vue/src/knob/BaseKnob.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate base factory that shares only interface facts with PrimeVue 4.5.5 BaseKnob.vue for #200 (ADR-103): the prop names and defaults, including `tabindex`, the `[String, Function]` `valueTemplate` and the colour defaults read with `$dt()` from the `knob` tokens. It is built with `createBaseEditableHolder` under the Aura `knob` key and adds `disabled` and `invalid`. The custom `cx` and `mounted` are removed. Changed for #200."
+  },
+  {
+    "originalPath": "packages/primevue/src/knob/Knob.vue",
+    "ultimateDestination": "packages/vue/src/knob/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UKnob, createBaseKnob and the value-template type; it shares only the exported names with PrimeVue's knob entry point."
+  },
+  {
+    "originalPath": "packages/primevue/src/colorpicker/ColorPicker.vue",
+    "ultimateDestination": "packages/vue/src/color-picker/ColorPicker.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Side-by-side with PrimeVue 4.5.5 ColorPicker.vue for #206 (ADR-104): the readonly preview input, the panel in `Portal` with the saturation/brightness selector and the hue strip, `inline`, `format` (`hex` written as `rrggbb` without `#`, `rgb`, `hsb`), the Space, Escape and Tab keys, `absolutePosition`/`relativePosition`, the `overlay` z-index, the outside-click, scrollable-ancestor and non-touch resize dismissal, `show` and `hide` as the panel enters and leaves, the hue kept in `localHue` for grey, white and black, the HSB maths, `inheritAttrs: false`, `ptmi('root')` and the `preview`, `panel`/`overlay`, `content`, `colorSelector`, `colorBackground`, `colorHandle`, `hue` and `hueHandle` sections are upstream's. Adapted: the vue-core `Portal`, `useZIndex` and `createMotionTransitionHooks` (`u-anchored-overlay`) and the uix-utils `ConnectedOverlayScrollHandler`; the handles are positioned by template bindings instead of direct style writes. Added: `change` carries `originalEvent` beside `event` and `value`, the `aria-label` \"Select a color\", `aria-labelledby`, `aria-haspopup` and `aria-expanded` on the input, a drag measured with `clientX`/`getBoundingClientRect` that follows only the touch that started it and ends on `touchcancel`, no model-to-HSB sync while a drag runs, and drag-listener cleanup on unmount. Not carried: `panelClass` (deprecated; `overlayClass` is kept), forms registration (Vue Forms spec), the OverlayEventBus `overlay-click` emit (no Ultimate bus), the `transition` pass-through section and the `p-colorpicker-dragging` data attribute. Changed for #206."
+  },
+  {
+    "originalPath": "packages/primevue/src/colorpicker/BaseColorPicker.vue",
+    "ultimateDestination": "packages/vue/src/color-picker/BaseColorPicker.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate base factory that shares only interface facts with PrimeVue 4.5.5 BaseColorPicker.vue for #206 (ADR-104): the prop names and defaults `defaultColor`, `inline`, `format`, `tabindex`, `autoZIndex`, `baseZIndex`, `appendTo`, `inputId` and `overlayClass`. It is built with `createBaseEditableHolder` under the Aura `colorpicker` key and adds `disabled`, `invalid`, `ariaLabel` and `ariaLabelledby`. `panelClass` (deprecated) is not carried. Changed for #206."
+  },
+  {
+    "originalPath": "packages/primevue/src/colorpicker/style/ColorPickerStyle.js",
+    "ultimateDestination": "packages/vue/src/color-picker/color-picker-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the class resolver (ADR-064). Side-by-side with PrimeVue 4.5.5 colorpicker/style/ColorPickerStyle.js for #206 (ADR-104): the preview class with `p-disabled`, the panel class with the inline modifier, `p-disabled` and `p-invalid`, and the selector, background, handle, hue and hue-handle classes are upstream's with `p-colorpicker` renamed to `u-color-picker`. Added: the `content` class (missing from PrimeVue's map, a reference defect) and the overlay and dragging root modifiers PrimeNG emits. The CSS is the shared `@ultimate/uix-styles/colorpicker` module (ADR-082). Changed for #206."
+  },
+  {
+    "originalPath": "packages/primevue/src/colorpicker/ColorPicker.vue",
+    "ultimateDestination": "packages/vue/src/color-picker/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UColorPicker and createBaseColorPicker; it shares only the exported names with PrimeVue's colorpicker entry point."
+  },
+  {
+    "originalPath": "packages/primevue/src/checkboxgroup/CheckboxGroup.vue",
+    "ultimateDestination": "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Compared with PrimeVue 4.5.5 CheckboxGroup.vue for #195 (ADR-106): the root with `ptmi('root')`, `inheritAttrs: false`, the default slot and the generated group name are upstream's, on the Ultimate `uuid` helper."
+  },
+  {
+    "originalPath": "packages/primevue/src/checkboxgroup/BaseCheckboxGroup.vue",
+    "ultimateDestination": "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Source class REFERENCE (ADR-064). A factory on `createBaseEditableHolder` that provides `$pcCheckboxGroup`, as PrimeVue 4.5.5 BaseCheckboxGroup.vue does. `name` and `invalid` are declared here, and `$parentInstance` is not provided."
+  },
+  {
+    "originalPath": "packages/primevue/src/checkboxgroup/style/CheckboxGroupStyle.js",
+    "ultimateDestination": "packages/vue/src/checkbox-group/checkbox-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class (ADR-064): `p-checkbox-group p-component` renamed to `u-checkbox-group u-component`. The CSS is the shared @ultimate/uix-styles/checkboxgroup module (#195, ADR-106)."
+  },
+  {
+    "originalPath": "packages/primevue/src/checkboxgroup/CheckboxGroup.vue",
+    "ultimateDestination": "packages/vue/src/checkbox-group/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UCheckboxGroup and createBaseCheckboxGroup; it shares only the exported component name with PrimeVue's checkboxgroup entry point (#195)."
+  },
+  {
+    "originalPath": "packages/primevue/src/radiobutton/RadioButton.vue",
+    "ultimateDestination": "packages/vue/src/radio-button/RadioButton.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue RadioButton. RadioButtonGroup context and the forms integration are not ported; value matching stays strict (===). A file-private set of live radios clears the checked state of same-name radios in the same form."
+  },
+  {
+    "originalPath": "packages/primevue/src/radiobutton/BaseRadioButton.vue",
+    "ultimateDestination": "packages/vue/src/radio-button/BaseRadioButton.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Prop factory on the Ultimate createBaseInput chain, with upstream's prop surface as the reference."
+  },
+  {
+    "originalPath": "packages/primevue/src/radiobutton/style/RadioButtonStyle.js",
+    "ultimateDestination": "packages/vue/src/radio-button/radio-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Class names and params follow upstream with u- prefixes; the structural CSS is imported from @ultimate/uix-styles/radiobutton (ADR-082)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/radio-button/radio-button.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored tests."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/radio-button/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel."
   }
 ]

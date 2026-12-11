@@ -209,14 +209,19 @@
       "reason": "Detailed inventory remains owned by [#149](https://github.com/majedsiefalnasr/ultimate-packages/issues/149). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     },
     {
-      "id": "package.ultimate.react.tooltip",
-      "batch": "ticket-123",
-      "reason": "Detailed inventory remains owned by [#123](https://github.com/majedsiefalnasr/ultimate-packages/issues/123). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
-    },
-    {
       "id": "package.ultimate.themes.presets",
       "batch": "ticket-151",
       "reason": "Detailed inventory remains owned by [#151](https://github.com/majedsiefalnasr/ultimate-packages/issues/151). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.checkbox",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.radiobutton",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     }
   ],
   "aliases": [
@@ -271,8 +276,8 @@
       "name": "React UCheckbox",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled native checkbox with true/false value mapping, an optional tooltip and a change event object.",
-      "surface": "UCheckbox is a plain function component, not a forwardRef. UCheckboxProps requires checked:unknown and adds trueValue (default true), falseValue (default false), onChange, disabled, readOnly, invalid, name, value:unknown, id, inputId, inputRef:React.Ref<HTMLInputElement>, tooltip, tooltipOptions:Record<string, unknown>, autoFocus and className. Refs: inputRef (function or object) is merged by setInputRef, which also writes an internalInputRef that is never read; elementRef targets the root div for the tooltip. State is fully controlled: isChecked = checked === trueValue, and handleChange returns without calling onChange when disabled, readOnly or onChange is absent; otherwise it emits UCheckboxChangeEvent {originalEvent, value, checked (the other of trueValue/falseValue), target {type:\"checkbox\", name, id, value, checked}}. The value prop is only passed into the event, never to the DOM input. The component renders a fragment: a root div (id, cx root with checked, plus className) containing a native input type=checkbox (id=inputId, name, checked, disabled, readOnly, autoFocus, aria-invalid={invalid}) and a box div that holds UCheckIcon from @ultimate/react-core only when checked; there is no label, aria-label or aria-labelledby prop. When tooltip is set, UTooltip from ../tooltip is rendered with target=elementRef and tooltipOptions spread after content. checkboxStyleModule defines classes root (checked), box (checked), input and icon; there is no ClassesParams interface, and no disabled or invalid class. componentName checkbox matches the Aura components registry key checkbox. CHECKBOX_METADATA in packages/component-metadata/src/records/checkbox.ts lists packages/react/src/checkbox/checkbox.tsx as the React source; checkbox.api.mdx is a generated documentation fixture and is excluded. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Controlled native checkbox with true/false value mapping, a change event object, an invalid state, a custom icon and pass-through.",
+      "surface": "UCheckbox is a React.forwardRef component whose ref exposes UCheckboxHandle {focus(), getElement(), getInput()}. UCheckboxProps extends the div HTML attributes without onChange, onFocus, onBlur and children, requires checked:unknown and adds trueValue (default true), falseValue (default false), onChange, onFocus, onBlur, disabled, readOnly, required, invalid, variant (outlined or filled; there is no global input style), name, value:unknown, id, inputId, inputRef:React.Ref<HTMLInputElement>, icon (UIconSource), tabIndex, autoFocus, className, unstyled, pt and ptOptions. aria-* props go on the native input and every other remaining prop goes on the root div. Refs: inputRef (function or object) is merged by setInputRef with internalInputRef, which the handle and the re-focus read; rootRef is the root div. State is fully controlled: isChecked = checked === trueValue, and handleChange returns without calling onChange when disabled, readOnly or onChange is absent; otherwise it emits UCheckboxChangeEvent {originalEvent, value, checked (the other of trueValue/falseValue), stopPropagation, preventDefault, target {type:\"checkbox\", name, id, value, checked}} and then focuses the input unless the handler called preventDefault. The value prop is only passed into the event, never to the DOM input. PrimeReact has no indeterminate state, so none is provided. Markup: a root div (id, cx root with checked, disabled, invalid and filled, plus className, data-p-highlight and data-p-disabled) containing a native input type=checkbox (id=inputId, name, checked, disabled, readOnly, required, tabIndex, autoFocus, aria-invalid when invalid, onChange, onFocus, onBlur and the forwarded aria-* props) and a box div (data-p-highlight, data-p-disabled) that holds, only when checked, the custom icon through renderIcon from @ultimate/react-core or the aria-hidden UCheckIcon. Each part is merged with its pass-through section (root, input, box, icon) through createPassThrough('checkbox') with the context {checked, disabled} and useMergeProps. The tooltip and tooltipOptions props are not provided (composition through UTooltip, ADR-106). checkboxStyleModule imports the shared @ultimate/uix-styles/checkbox module and defines classes root (u-checkbox u-component with u-checkbox-checked p-highlight, p-disabled, p-invalid and p-variant-filled), box, input and icon; there is no ClassesParams interface. componentName checkbox matches the Aura components registry key checkbox. CHECKBOX_METADATA in packages/component-metadata/src/records/checkbox.ts lists packages/react/src/checkbox/checkbox.tsx as the React source; checkbox.api.mdx is a generated documentation fixture and is excluded. Public runtime and types (UCheckbox, UCheckboxProps, UCheckboxChangeEvent, UCheckboxHandle) are named exports from both @ultimate/react and @ultimate/react/checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/checkbox/index.ts",
         "packages/react/src/checkbox/checkbox.tsx",
@@ -284,7 +289,9 @@
         "@ultimate/react#UCheckboxProps",
         "@ultimate/react/checkbox#UCheckboxProps",
         "@ultimate/react#UCheckboxChangeEvent",
-        "@ultimate/react/checkbox#UCheckboxChangeEvent"
+        "@ultimate/react/checkbox#UCheckboxChangeEvent",
+        "@ultimate/react#UCheckboxHandle",
+        "@ultimate/react/checkbox#UCheckboxHandle"
       ],
       "evidence": [
         {
@@ -293,7 +300,7 @@
         },
         {
           "path": "packages/react/src/checkbox/checkbox.tsx",
-          "contains": "export function UCheckbox({"
+          "contains": "export const UCheckbox = React.forwardRef<UCheckboxHandle, UCheckboxProps>("
         },
         {
           "path": "packages/react/src/checkbox/checkbox.tsx",
@@ -305,7 +312,19 @@
         },
         {
           "path": "packages/react/src/checkbox/checkbox.tsx",
-          "contains": "{tooltip && <UTooltip target={elementRef}"
+          "contains": "export interface UCheckboxHandle {"
+        },
+        {
+          "path": "packages/react/src/checkbox/checkbox.tsx",
+          "contains": "createPassThrough(\"checkbox\", {"
+        },
+        {
+          "path": "packages/react/src/checkbox/checkbox.tsx",
+          "contains": "renderIcon(icon, iconProps)"
+        },
+        {
+          "path": "packages/react/src/checkbox/checkbox.tsx",
+          "contains": "internalInputRef.current?.focus();"
         },
         {
           "path": "packages/react/src/checkbox/checkbox.tsx",
@@ -313,11 +332,15 @@
         },
         {
           "path": "packages/react/src/checkbox/checkbox-style.ts",
+          "contains": "import { style as checkboxStyle } from \"@ultimate/uix-styles/checkbox\";"
+        },
+        {
+          "path": "packages/react/src/checkbox/checkbox-style.ts",
           "contains": "export const checkboxStyleModule"
         },
         {
           "path": "packages/react/src/checkbox/checkbox.tsx",
-          "contains": "aria-invalid={invalid}"
+          "contains": "\"aria-invalid\": invalid || undefined,"
         },
         {
           "path": "packages/component-metadata/src/records/checkbox.ts",
@@ -350,13 +373,13 @@
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
         "package.ultimate.react-core.icons",
-        "package.ultimate.react.tooltip",
+        "package.ultimate.uix-styles.checkbox",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -379,8 +402,8 @@
       "name": "React URadioButton",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled native radio input that reports the negation of its checked prop through a change event.",
-      "surface": "URadioButton is a plain function component, not a forwardRef. URadioButtonProps requires checked:boolean and adds value:unknown, onChange, disabled, readOnly, invalid, name, id, inputId, inputRef:React.Ref<HTMLInputElement>, autoFocus and className. Refs: inputRef (function or object) is merged by setInputRef, which also writes an internalInputRef that is never read. State is fully controlled and never flips internally: handleChange returns when disabled, readOnly or onChange is absent; otherwise nextChecked = !checked and the component emits URadioButtonChangeEvent {originalEvent, value, checked: !checked, target {type:\"radio\", name, id, value, checked}}. The input is type=radio with id=inputId, name, checked, disabled, readOnly, autoFocus and aria-invalid={invalid}; there is no value attribute on the DOM input (value only travels in the event), no group management and no label, aria-label or aria-labelledby prop. Markup is a root div (cx root with checked, plus className) around the input and a box div (cx box with checked) holding an icon div. radioButtonStyleModule defines classes root (checked), box (checked), input and icon; there is no ClassesParams interface and no invalid or disabled class. componentName radio-button differs from the Aura components registry key radiobutton, so registry existence is not proof of token resolution. The style file comments mention @ultimate/uix-styles but nothing is imported. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/radio-button; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Controlled native radio input with a ref handle, accessible names, focus and blur callbacks, pass-through and a change event that reports the negation of its checked prop.",
+      "surface": "URadioButton is a React.forwardRef component whose ref is URadioButtonHandle {focus(), getElement(): HTMLDivElement | null, getInput(): HTMLInputElement | null}, exported as a type from index.ts. URadioButtonProps extends React.HTMLAttributes<HTMLDivElement> minus onChange, onFocus, onBlur and children, requires checked:boolean and adds value:unknown, onChange, onFocus and onBlur (React.FocusEvent<HTMLInputElement>), disabled, readOnly, required, invalid, variant (outlined or filled; there is no global input style), name, id, inputId, inputRef:React.Ref<HTMLInputElement>, tabIndex, autoFocus, className, unstyled, pt and ptOptions. useComponentBase({componentName: 'radiobutton', styleModule, unstyled}) supplies cx, and createPassThrough('radiobutton') supplies ptm for the root, input, box and icon sections with a {checked, disabled} context, merged through useMergeProps; ptOptions stays partial (ADR-080). The handle is created with useImperativeHandle; inputRef (function or object) is still merged by setInputRef, which stores the node in internalInputRef.current and forwards it. Props starting with aria- go on the native input and every other prop not destructured goes on the root div. Root: class from cx('root', {checked, disabled, invalid, filled}) plus className, id, data-p-checked and data-p-disabled. Input: type=radio, id=inputId, class cx('input'), name, checked, disabled, readOnly, required, tabIndex, autoFocus, aria-invalid when invalid, onChange, onFocus and onBlur; a box div with an icon div follows. There is no value attribute on the input. handleChange returns early when disabled, readOnly or no onChange is set; otherwise it calls onChange with {originalEvent, value, checked: nextChecked, target: {type 'radio', name, id, value, checked}} where nextChecked is !checked, and it never flips internal state, so the caller owns the state and radios sharing a name are grouped by that state (no registry, ADR-107). There is no binary option (checked is already a boolean) and no tooltip prop; compose with UTooltip (ADR-107). CSS: radioButtonStyleModule imports @ultimate/uix-styles/radiobutton and registers under the Aura radiobutton key; classes root u-radio-button u-component with u-radio-button-checked, p-disabled, p-invalid and p-variant-filled, and box, input and icon classes; there is no size prop. Root @ultimate/react re-exports URadioButton, URadioButtonProps, URadioButtonChangeEvent and URadioButtonHandle, also exposed via @ultimate/react/radio-button.",
       "files": [
         "packages/react/src/radio-button/index.ts",
         "packages/react/src/radio-button/radio-button.tsx",
@@ -392,16 +415,14 @@
         "@ultimate/react#URadioButtonProps",
         "@ultimate/react/radio-button#URadioButtonProps",
         "@ultimate/react#URadioButtonChangeEvent",
-        "@ultimate/react/radio-button#URadioButtonChangeEvent"
+        "@ultimate/react/radio-button#URadioButtonChangeEvent",
+        "@ultimate/react#URadioButtonHandle",
+        "@ultimate/react/radio-button#URadioButtonHandle"
       ],
       "evidence": [
         {
           "path": "packages/react/src/radio-button/index.ts",
           "contains": "export { URadioButton } from"
-        },
-        {
-          "path": "packages/react/src/radio-button/radio-button.tsx",
-          "contains": "export function URadioButton({"
         },
         {
           "path": "packages/react/src/radio-button/radio-button.tsx",
@@ -418,6 +439,30 @@
         {
           "path": "packages/react/src/radio-button/radio-button-style.ts",
           "contains": "export const radioButtonStyleModule"
+        },
+        {
+          "path": "packages/react/src/radio-button/index.ts",
+          "contains": "URadioButtonHandle,"
+        },
+        {
+          "path": "packages/react/src/radio-button/radio-button.tsx",
+          "contains": "export const URadioButton = React.forwardRef<URadioButtonHandle, URadioButtonProps>("
+        },
+        {
+          "path": "packages/react/src/radio-button/radio-button.tsx",
+          "contains": "export interface URadioButtonHandle"
+        },
+        {
+          "path": "packages/react/src/radio-button/radio-button.tsx",
+          "contains": "React.useImperativeHandle(ref, () => ({"
+        },
+        {
+          "path": "packages/react/src/radio-button/radio-button.tsx",
+          "contains": "createPassThrough(\"radiobutton\", {"
+        },
+        {
+          "path": "packages/react/src/radio-button/radio-button.tsx",
+          "contains": "componentName: \"radiobutton\","
         },
         {
           "path": "packages/themes/src/presets/aura/index.ts",
@@ -444,12 +489,13 @@
         "package.ultimate.react.radio-button",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.radiobutton"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -573,8 +619,8 @@
       "name": "React UInputSwitch",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled on/off switch rendered as a native checkbox input with role=switch and a slider element.",
-      "surface": "UInputSwitch is a plain function component, not a forwardRef. UInputSwitchProps requires checked:unknown and adds trueValue (default true), falseValue (default false), onChange, disabled, invalid, name, id, inputId, inputRef:React.Ref<HTMLInputElement>, autoFocus and className; it has no readOnly prop. Refs: inputRef (function or object) is merged by setInputRef, which also writes an internalInputRef that is never read. State is fully controlled: isChecked = checked === trueValue; handleChange returns when disabled or onChange is absent, else emits UInputSwitchChangeEvent {originalEvent, value (falseValue when checked, otherwise trueValue), target {name, id, value}}. Markup: a root div with data-p-highlight and data-p-disabled around a native input type=checkbox role=\"switch\" (id=inputId, name, checked, disabled, autoFocus, aria-invalid={invalid}, aria-checked={isChecked}) and an empty span for the slider; there is no label, aria-label or aria-labelledby prop. inputSwitchStyleModule defines classes root (checked, disabled), input and slider; there is no ClassesParams interface. Aura components registry has no key for input-switch (componentName input-switch), so no theme link is recorded. The component is React-native naming and is separate from the Angular and Vue toggle-switch records. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/input-switch; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Controlled on/off switch rendered as a native checkbox input with role=switch, a slider and a handle element, with an imperative handle and pass-through.",
+      "surface": "UInputSwitch is a React.forwardRef component (componentName toggleswitch) whose ref exposes UInputSwitchHandle {focus(), getElement(), getInput()}. UInputSwitchProps requires checked:unknown and adds trueValue (default true), falseValue (default false), onChange, onFocus, onBlur, disabled, invalid, name, id, inputId, inputRef, tabIndex, autoFocus, unstyled, pt and ptOptions; it has no readOnly prop. aria-* props go on the input and every other prop goes on the root. State is fully controlled: isChecked = checked === trueValue; handleChange returns when disabled or onChange is absent, else emits UInputSwitchChangeEvent {originalEvent, value (falseValue when checked, otherwise trueValue), stopPropagation, preventDefault, target {name, id, value}}. Markup: a root div with data-p-highlight and data-p-disabled around a native input type=checkbox role=switch (id=inputId, name, checked, disabled, tabIndex, autoFocus, aria-invalid, aria-checked) and a slider span containing a handle span, each part merged with its pass-through section (root, input, slider, handle) through createPassThrough and useMergeProps. There is no root role=checkbox wrapper and no tooltip prop. inputSwitchStyleModule imports the shared @ultimate/uix-styles/toggleswitch module and defines classes root (checked, disabled, invalid), input, slider and handle. The component registers under the Aura components registry key toggleswitch. The component is React-native naming and is separate from the Angular and Vue toggle-switch records. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/input-switch. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/input-switch/index.ts",
         "packages/react/src/input-switch/input-switch.tsx",
@@ -586,7 +632,9 @@
         "@ultimate/react#UInputSwitchProps",
         "@ultimate/react/input-switch#UInputSwitchProps",
         "@ultimate/react#UInputSwitchChangeEvent",
-        "@ultimate/react/input-switch#UInputSwitchChangeEvent"
+        "@ultimate/react/input-switch#UInputSwitchChangeEvent",
+        "@ultimate/react#UInputSwitchHandle",
+        "@ultimate/react/input-switch#UInputSwitchHandle"
       ],
       "evidence": [
         {
@@ -595,7 +643,7 @@
         },
         {
           "path": "packages/react/src/input-switch/input-switch.tsx",
-          "contains": "export function UInputSwitch({"
+          "contains": "export const UInputSwitch = React.forwardRef<UInputSwitchHandle, UInputSwitchProps>("
         },
         {
           "path": "packages/react/src/input-switch/input-switch.tsx",
@@ -607,15 +655,27 @@
         },
         {
           "path": "packages/react/src/input-switch/input-switch.tsx",
-          "contains": "role=\"switch\""
+          "contains": "role: \"switch\","
         },
         {
           "path": "packages/react/src/input-switch/input-switch.tsx",
-          "contains": "aria-checked={isChecked}"
+          "contains": "\"aria-checked\": isChecked,"
         },
         {
           "path": "packages/react/src/input-switch/input-switch.tsx",
           "contains": "internalInputRef.current = node;"
+        },
+        {
+          "path": "packages/react/src/input-switch/input-switch.tsx",
+          "contains": "React.useImperativeHandle(ref, () => ({"
+        },
+        {
+          "path": "packages/react/src/input-switch/input-switch.tsx",
+          "contains": "componentName: \"toggleswitch\","
+        },
+        {
+          "path": "packages/react/src/input-switch/input-switch-style.ts",
+          "contains": "@ultimate/uix-styles/toggleswitch"
         },
         {
           "path": "packages/react/src/input-switch/input-switch-style.ts",
@@ -771,8 +831,8 @@
       "name": "React UMultiStateCheckbox",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled click-to-cycle control that steps through a list of option values and optionally back to null.",
-      "surface": "UMultiStateCheckbox<T, V = T> is a generic plain function component, not a forwardRef. UMultiStateCheckboxProps requires value:V|null, options:T[] and onChange, and adds optionValue and optionLabel (property-name strings), optionIcon:(option:T)=>React.ReactNode, empty (default true), disabled, readOnly, tabIndex (default 0), id, className and aria-label; UMultiStateCheckboxChangeEvent<V> is {originalEvent, value:V|null}. Module-private getOptionValue and getOptionLabel are not exported. State is fully controlled: the selected index is found by strict equality, and toggle (skipped when disabled or readOnly) advances to the next option; after the last option it emits null when empty is true and the first option when empty is false; when no option matches it advances to the first option. Space (event.code or event.key) toggles with preventDefault; click toggles. The component does not emit an onChange on mount. Markup: a root div with role=\"button\", tabIndex (-1 when disabled), onClick, onKeyDown and aria-label (the aria-label prop, else the selected option label, else \"none\") containing a box div that renders optionIcon(selectedOption) when both exist; there is no native input and no aria-checked or aria-disabled. The style classes.root is a plain string, so the {disabled} parameter passed to cx is ignored and no disabled class is emitted even though the CSS defines .u-multi-state-checkbox-disabled; the classes object also has an icon key that the component never uses. multiStateCheckboxStyleModule is exported; there is no ClassesParams interface. Aura components registry has no key for multi-state-checkbox (componentName multi-state-checkbox), so no theme link is recorded. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/multi-state-checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Controlled click-to-cycle control that steps through a list of option values and optionally back to null, exposed as a checkbox with a live announcement.",
+      "surface": "UMultiStateCheckbox<T, V = T> is a generic forwardRef component whose ref is a UMultiStateCheckboxHandle {focus, getElement}. UMultiStateCheckboxProps extends the div HTML attributes (minus onChange, onFocus, onBlur and children) and requires value:V|null and options:T[]; it adds onChange (optional), onFocus, onBlur, optionValue and optionLabel (property-name strings), optionIcon:(option:T)=>React.ReactNode, empty (default true), disabled, readOnly, invalid, variant (filled or outlined), name, autoFocus, nullLabel (default Not Selected), unstyled, pt and ptOptions. UMultiStateCheckboxChangeEvent<V> is {originalEvent, value:V|null, stopPropagation, preventDefault, target:{name, id, value}}. State is fully controlled: the selected index is found by strict equality, and toggle (skipped when disabled or readOnly, for both click and Space) advances to the next option; after the last option it emits null when empty is true and the first option when empty is false; when no option matches it advances to the first option. The component does not emit an onChange on mount (ADR-099). Markup: a root div carrying the rest props, data-p-disabled and the pt root section, containing a focusable box div with role=\"checkbox\", aria-checked (true when an option is selected, otherwise false), aria-label (the aria-label prop, else the selected option label, else nullLabel), aria-invalid, aria-disabled, aria-readonly, tabIndex (-1 when disabled), onClick and onKeyDown, plus a polite live-region span with the same text; aria-* props go on the box. The box renders optionIcon(selectedOption) inside an icon span when both exist. There is no native input, so there is no inputId. The style classes.root resolves the disabled, invalid and p-variant-filled modifiers. The component registers under multistatecheckbox for pass-through (sections root, box, icon and srOnlyAria). Aura components registry has no key for multi-state-checkbox, so no theme link is recorded. multiStateCheckboxStyleModule is exported. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/multi-state-checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/multi-state-checkbox/index.ts",
         "packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx",
@@ -784,7 +844,9 @@
         "@ultimate/react#UMultiStateCheckboxProps",
         "@ultimate/react/multi-state-checkbox#UMultiStateCheckboxProps",
         "@ultimate/react#UMultiStateCheckboxChangeEvent",
-        "@ultimate/react/multi-state-checkbox#UMultiStateCheckboxChangeEvent"
+        "@ultimate/react/multi-state-checkbox#UMultiStateCheckboxChangeEvent",
+        "@ultimate/react#UMultiStateCheckboxHandle",
+        "@ultimate/react/multi-state-checkbox#UMultiStateCheckboxHandle"
       ],
       "evidence": [
         {
@@ -793,7 +855,7 @@
         },
         {
           "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx",
-          "contains": "export function UMultiStateCheckbox<T = unknown, V = T>({"
+          "contains": "React.forwardRef(UMultiStateCheckboxInner)"
         },
         {
           "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx",
@@ -801,15 +863,15 @@
         },
         {
           "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx",
-          "contains": "role=\"button\""
+          "contains": "role: \"checkbox\","
         },
         {
           "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx",
-          "contains": "ariaLabel ?? (selectedOption ? getOptionLabel(selectedOption, optionLabel) : \"none\")"
+          "contains": "const selectedLabel = selectedOption ? getOptionLabel(selectedOption, optionLabel) : nullLabel;"
         },
         {
           "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox-style.ts",
-          "contains": "root: \"u-multi-state-checkbox u-component\","
+          "contains": "\"u-multi-state-checkbox u-component\","
         },
         {
           "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox-style.ts",
@@ -834,6 +896,18 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx",
+          "contains": "{ className: \"u-hidden-accessible\", \"aria-live\": \"polite\" },"
+        },
+        {
+          "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx",
+          "contains": "if (disabled || readOnly) return;"
+        },
+        {
+          "path": "packages/react/src/multi-state-checkbox/index.ts",
+          "contains": "UMultiStateCheckboxHandle"
         }
       ],
       "relationships": [
@@ -867,8 +941,8 @@
       "name": "React UTriStateCheckbox",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled true/false/null checkbox that cycles states on click, Space or Enter.",
-      "surface": "UTriStateCheckbox is a plain function component, not a forwardRef. UTriStateCheckboxProps requires value:boolean|null and adds onChange, disabled, readOnly, invalid, id, inputId, tabIndex (default 0), className and aria-label; there is no name, inputRef or autoFocus prop. State is fully controlled and has no internal state: cycle (skipped when disabled or readOnly) emits UTriStateCheckboxChangeEvent {originalEvent, value} following null -> true -> false -> null, calling onChange optionally. Click, Enter, Space (key \" \" or code Space) all cycle; keydown calls preventDefault. Markup inside the root div (cx root with disabled and invalid): a hidden native input type=checkbox (id=inputId, checked={value === true}, readOnly, disabled, aria-invalid={invalid || undefined}, aria-hidden=\"true\", tabIndex=-1) with no onChange so it is inert; a span with className u-hidden-accessible and aria-live=\"polite\" whose text is \"true\", \"false\" or \"none\" (the class is registered by useComponentStyle via the shared hidden-accessible rule); and a sibling box div with role=\"checkbox\", aria-checked \"true\"/\"false\"/\"mixed\", aria-label, tabIndex and the click and key handlers, showing UCheckIcon for true and UTimesIcon for false from @ultimate/react-core. triStateCheckboxStyleModule defines classes root (disabled, invalid), box, input and icon; the icon key is unused because the icon elements carry no className; there is no ClassesParams interface. Aura components registry has no key for tri-state-checkbox (componentName tri-state-checkbox), so no theme link is recorded. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/tri-state-checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Controlled true/false/null checkbox that cycles states on click, label activation, Space, Enter or NumpadEnter.",
+      "surface": "UTriStateCheckbox is a forwardRef component whose ref is a UTriStateCheckboxHandle {focus, getElement}. UTriStateCheckboxProps extends the div HTML attributes (minus onChange, onFocus, onBlur and children) and requires value:boolean|null; it adds onChange, onFocus, onBlur, disabled, readOnly, invalid, variant (filled or outlined), name, inputId, autoFocus, checkIcon, uncheckIcon, trueLabel, falseLabel, nullLabel, unstyled, pt and ptOptions; tabIndex defaults to 0. State is fully controlled and has no internal state: any value other than true or false is treated as null, and cycle (skipped when disabled or readOnly) emits UTriStateCheckboxChangeEvent {originalEvent, value, stopPropagation, preventDefault, target:{name, id, value}} following null -> true -> false -> null. Box click, label activation of the hidden input, and Enter, NumpadEnter and Space (read from event.code, with preventDefault) all cycle. Markup inside the root div (cx root with disabled, invalid and variantFilled, plus data-p-disabled while disabled): a hidden native input type=checkbox (id=inputId, name, checked={value === true}, readOnly, disabled, aria-hidden, tabIndex=-1, onChange cycles, onFocus moves focus to the box, pointer-events none in CSS); a span with className u-hidden-accessible and aria-live=\"polite\" whose text is trueLabel, falseLabel or nullLabel (defaults True, False and Not Selected); and a box div with role=\"checkbox\", aria-checked \"true\"/\"false\"/\"mixed\", aria-invalid, tabIndex, the click, key, focus and blur handlers and every forwarded aria-* prop, showing checkIcon or UCheckIcon for true and uncheckIcon or UTimesIcon for false. Remaining props go on the root. The pass-through name is tristatecheckbox with sections root, box, input, srOnlyAria, checkIcon and uncheckIcon. triStateCheckboxStyleModule defines classes root (disabled, invalid, variantFilled), box, input and icon; the icon key is now used on the default icons. tooltip is not a prop (composition, ADR-096). Aura components registry has no key for tristatecheckbox, so no theme link is recorded. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/tri-state-checkbox; the root barrel line and manifest subpath are both present. useComponentBase, createPassThrough and useMergeProps from @ultimate/react-core are external foundation records, not duplicated here. Local style CSS is hand-authored and registered, and reads the checkbox.filled.background token for the filled variant; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/tri-state-checkbox/index.ts",
         "packages/react/src/tri-state-checkbox/tri-state-checkbox.tsx",
@@ -880,7 +954,9 @@
         "@ultimate/react#UTriStateCheckboxProps",
         "@ultimate/react/tri-state-checkbox#UTriStateCheckboxProps",
         "@ultimate/react#UTriStateCheckboxChangeEvent",
-        "@ultimate/react/tri-state-checkbox#UTriStateCheckboxChangeEvent"
+        "@ultimate/react/tri-state-checkbox#UTriStateCheckboxChangeEvent",
+        "@ultimate/react#UTriStateCheckboxHandle",
+        "@ultimate/react/tri-state-checkbox#UTriStateCheckboxHandle"
       ],
       "evidence": [
         {
@@ -889,19 +965,19 @@
         },
         {
           "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox.tsx",
-          "contains": "export function UTriStateCheckbox({"
+          "contains": "React.forwardRef<UTriStateCheckboxHandle, UTriStateCheckboxProps>("
         },
         {
           "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox.tsx",
-          "contains": "if (value === null) next = true;"
+          "contains": "const next: boolean | null = value === null ? true : value === true ? false : null;"
         },
         {
           "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox.tsx",
-          "contains": "className=\"u-hidden-accessible\" aria-live=\"polite\""
+          "contains": "{ className: \"u-hidden-accessible\", \"aria-live\": \"polite\" }"
         },
         {
           "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox.tsx",
-          "contains": "role=\"checkbox\""
+          "contains": "role: \"checkbox\""
         },
         {
           "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox.tsx",
@@ -909,7 +985,7 @@
         },
         {
           "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox.tsx",
-          "contains": "<UTimesIcon />"
+          "contains": "<UTimesIcon className="
         },
         {
           "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox-style.ts",
@@ -930,6 +1006,18 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox.tsx",
+          "contains": "onChange: cycle,"
+        },
+        {
+          "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox-style.ts",
+          "contains": "pointer-events: none;"
+        },
+        {
+          "path": "packages/react/src/tri-state-checkbox/index.ts",
+          "contains": "UTriStateCheckboxHandle"
         }
       ],
       "relationships": [
@@ -964,12 +1052,13 @@
       "name": "React URating",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled star rating row with click and arrow-key selection.",
-      "surface": "URating is a plain function component, not a forwardRef. URatingProps requires value:number|null and onChange and adds stars (default 5), readOnly, disabled, className and aria-labelledby; URatingChangeEvent is {originalEvent, value:number|null}. There is no name, id or cancel prop and no ref prop. State is fully controlled plus one internal focusedIndex state: rate (skipped unless enabled = !disabled && !readOnly) sets next to null when the clicked star equals value, so clicking the active star toggles the rating off, then calls onChange. Keyboard per star: Enter and Space rate that star; ArrowLeft/ArrowUp rate (value ?? 0) - 1, wrapping to stars below 1; ArrowRight/ArrowDown rate (value ?? 0) + 1, wrapping to 1 above stars; arrow keys therefore change the value, not only focus. Markup: a root div with role=\"group\" and aria-labelledby (cx root with disabled: !enabled), then one div per star with role=\"radio\", aria-checked={value === starValue}, aria-label \"1 star\" or \"N stars\", tabIndex 0 when enabled else -1 (every star is tabbable), click, key, focus and blur handlers, and an inline svg with className onIcon or offIcon, aria-hidden and a data-testid of star-on-N or star-off-N that ships in production markup. ratingStyleModule is exported with the RatingClassesParams and RatingOptionClassesParams interfaces; classes root, option, onIcon, offIcon. componentName rating matches the Aura components registry key rating. The style file comment mentions @ultimate/uix-styles but nothing is imported. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/rating; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Controlled star rating row with pointer and keyboard selection, pointer clearing, an optional cancel item, an invalid state, custom icons and pass-through.",
+      "surface": "URating is a forwardRef component whose handle URatingHandle exposes getElement(). URatingProps extends the div HTML attributes without onChange and children and adds value (number|null, default null), onChange, stars (default 5), readOnly, disabled, invalid, cancel (default false), name, onIcon, offIcon and cancelIcon (URatingIcon, an alias of UIconSource from @ultimate/react-core: a class string rendered on a span, an element cloned with the icon props, or a function of the icon props; rendered through the shared renderIcon), onIconProps, offIconProps, cancelIconProps, unstyled, pt and ptOptions. URatingChangeEvent is {originalEvent, value:number|null, stopPropagation, preventDefault, target:{name, id, value}}. Every other prop, including onFocus and onBlur, is merged onto the root div with role=\"group\" and the pt root section. State is controlled plus internal focusedOptionIndex and isFocusVisibleItem state and a pointerDown ref. Changes are emitted only when enabled = !disabled && !readOnly. Per star a div with role=\"radio\", aria-checked={value === starValue}, aria-label \"1 star\" or \"N stars\", aria-invalid when invalid, tabIndex 0 when enabled and none when disabled or read-only, data-p-focused, cx item (u-rating-option with u-rating-option-active and p-focus-visible) and the pt item section with the context { active }. Its icon is the custom onIcon or offIcon, or an aria-hidden 14 by 14 svg with the PrimeIcons star-fill or star path from rating-icons.ts (RATING_STAR_PATH and RATING_STAR_FILL_PATH; the cancel item uses RATING_BAN_PATH), merged with the onIcon or offIcon pt section and icon props; the icons carry p-invalid when invalid. Keyboard per star: Enter and Space select that star; ArrowLeft and ArrowUp step to (value ?? 0) - 1, wrapping to stars below 1; ArrowRight and ArrowDown step to (value ?? 0) + 1, wrapping to 1 above stars. The keyboard never clears. A pointer click on the selected star emits null; any other click selects. The focus ring shows only for keyboard focus, through the pointerDown ref set on mouse down. With cancel, a cancel item (role=\"button\", aria-label \"Clear\", cx cancelItem, pt cancelItem) renders before the stars with the cancelIcon or the PrimeIcons ban svg, and emits null on click, Enter or Space. ratingStyleModule is a StyleModule with classes root, item, onIcon, offIcon, cancelItem and cancelIcon, and its CSS is the shared @ultimate/uix-styles/rating module on the Aura rating tokens. componentName rating matches the Aura components registry key rating. createPassThrough('rating') and useMergeProps from @ultimate/react-core build the pass-through; useComponentBase resolves cx and registers the style. Public runtime and types (URating, URatingProps, URatingChangeEvent, URatingHandle, URatingIcon, URatingIconProps) are named exports from both @ultimate/react and @ultimate/react/rating; the root barrel line and manifest subpath are both present. The tooltip props are not provided (composition through UTooltip). The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/rating/index.ts",
         "packages/react/src/rating/rating.tsx",
-        "packages/react/src/rating/rating-style.ts"
+        "packages/react/src/rating/rating-style.ts",
+        "packages/react/src/rating/rating-icons.ts"
       ],
       "exports": [
         "@ultimate/react#URating",
@@ -977,7 +1066,13 @@
         "@ultimate/react#URatingProps",
         "@ultimate/react/rating#URatingProps",
         "@ultimate/react#URatingChangeEvent",
-        "@ultimate/react/rating#URatingChangeEvent"
+        "@ultimate/react/rating#URatingChangeEvent",
+        "@ultimate/react#URatingHandle",
+        "@ultimate/react/rating#URatingHandle",
+        "@ultimate/react#URatingIcon",
+        "@ultimate/react/rating#URatingIcon",
+        "@ultimate/react#URatingIconProps",
+        "@ultimate/react/rating#URatingIconProps"
       ],
       "evidence": [
         {
@@ -986,31 +1081,39 @@
         },
         {
           "path": "packages/react/src/rating/rating.tsx",
-          "contains": "export function URating({"
+          "contains": "export const URating = React.forwardRef<URatingHandle, URatingProps>"
         },
         {
           "path": "packages/react/src/rating/rating.tsx",
-          "contains": "const next = value === newValue ? null : newValue;"
+          "contains": "if (enabled && starValue === value) {"
         },
         {
           "path": "packages/react/src/rating/rating.tsx",
-          "contains": "role=\"radio\""
+          "contains": "role: \"radio\","
         },
         {
           "path": "packages/react/src/rating/rating.tsx",
-          "contains": "data-testid={`star-on-${starValue}`}"
+          "contains": "cancel = false,"
+        },
+        {
+          "path": "packages/react/src/rating/rating.tsx",
+          "contains": "React.useImperativeHandle(ref, () => ({ getElement: () => rootRef.current }));"
+        },
+        {
+          "path": "packages/react/src/rating/rating.tsx",
+          "contains": "createPassThrough(\"rating\""
         },
         {
           "path": "packages/react/src/rating/rating-style.ts",
-          "contains": "export interface RatingClassesParams"
-        },
-        {
-          "path": "packages/react/src/rating/rating-style.ts",
-          "contains": "export interface RatingOptionClassesParams"
+          "contains": "@ultimate/uix-styles/rating"
         },
         {
           "path": "packages/react/src/rating/rating-style.ts",
           "contains": "export const ratingStyleModule"
+        },
+        {
+          "path": "packages/react/src/rating/rating-icons.ts",
+          "contains": "export const RATING_BAN_PATH"
         },
         {
           "path": "packages/themes/src/presets/aura/index.ts",
@@ -1037,12 +1140,13 @@
         "package.ultimate.react.rating",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.react-core.icons"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -1065,8 +1169,8 @@
       "name": "React USlider",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled single-handle or two-handle range slider with mouse and keyboard interaction and an optional slide-end callback.",
-      "surface": "USlider is a plain function component, not a forwardRef. USliderProps requires value:number|number[] and onChange and adds min (default 0), max (default 100), step (no default), range (default false), orientation \"horizontal\"|\"vertical\" (default horizontal), disabled, className and onSlideEnd; USliderChangeEvent is {originalEvent: Event|React.SyntheticEvent, value:number|number[]}. There is no name, id or aria-label prop and no ref prop. State is fully controlled; internal refs hold the active handle index, the bar rect and a dragging flag. Value is read by type, not by the range flag: an array gives the pair (otherwise [min, max]) and a number gives the single value (otherwise min). applyStep floors the raw value when step is falsy, else rounds to the step with decimal correction; updateValue clamps and, in range mode, copies the array and replaces the active handle. onMouseDown (skipped when disabled) focuses the target, calls preventDefault and adds document mousemove and mouseup listeners that are removed only on mouseup, with no unmount cleanup. Those listeners are closures from the render in which mousedown ran, so they capture that render's value (stale after later renders) and onSlideEnd after a drag reports that captured value. onSlideEnd is also emitted after a bar click, which ignores clicks on role=slider elements and picks the nearest handle in range mode. Keyboard (event.key): ArrowDown/ArrowLeft subtract step, ArrowUp/ArrowRight add step (step ?? 1), PageDown/PageUp change by ten steps, Home sets min, End sets max. Handles are span elements with role=\"slider\", tabIndex={0}, aria-valuemin, aria-valuenow, aria-valuemax and aria-orientation; there is no aria-label or aria-labelledby and no aria-disabled, and disabled does not change tabIndex. No touch event handlers exist, and when max equals min and the value equals min, toPercent evaluates 0 / 0 (NaN). sliderStyleModule is exported with the SliderClassesParams interface (orientation, disabled); classes root, range, handle. componentName slider matches the Aura components registry key slider. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/slider; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Controlled single-handle or two-handle range slider with mouse and touch drag, keyboard stepping, an invalid state, pass-through and an optional slide-end callback.",
+      "surface": "USlider is a React.forwardRef function component; the ref is the root div element. USliderProps extends React.HTMLAttributes<HTMLDivElement> (without onChange and defaultValue), requires value:number|number[] and onChange, and adds min (default 0), max (default 100), step (no default), range (default false), orientation \"horizontal\"|\"vertical\" (default horizontal), disabled, invalid, tabIndex (default 0), className, onSlideEnd, unstyled, pt and ptOptions; USliderChangeEvent is {originalEvent: Event|React.SyntheticEvent, value:number|number[]}. aria-label and aria-labelledby are forwarded to the handles; every other attribute goes to the root. State is fully controlled, and the latest props are read through a ref so drag callbacks never use a stale value. Value is read by type, not by the range flag: an array gives the pair (otherwise [min, max]) and a number gives the single value (otherwise min). snapToStep applies Prime's rule relative to the current value (floor when step is falsy); updateValue rounds with toFixed(10), clamps and, in range mode, copies the array and replaces the active handle. onMouseDown and onTouchStart (skipped when disabled) focus the handle and add document mousemove and mouseup, or touchmove, touchend and touchcancel, listeners that are removed when the drag ends and when the component unmounts; touch follows the identifier that started the drag. The pointer is mirrored when the element direction is rtl, a zero-size track is ignored, and max less than or equal to min gives 0 per cent. onSlideEnd reports the latest value at the end of a drag and after a bar click, which ignores the click that follows a drag and clicks on role=slider elements and picks the nearest handle in range mode. Keyboard (event.key): ArrowDown/ArrowLeft subtract step, ArrowUp/ArrowRight add step (step ?? 1), PageDown/PageUp change by ten steps, Home sets min, End sets max. Handles are span elements with role=\"slider\", tabIndex (removed when disabled), aria-valuemin, aria-valuenow (the actual value), aria-valuemax and aria-orientation, placed with inset-inline-start (horizontal) or bottom (vertical); there is no aria-disabled. Pass-through sections are root, range, handle, startHandler and endHandler through createPassThrough and useMergeProps; unstyled drops the Ultimate classes. sliderStyleModule is exported with the SliderClassesParams interface (orientation, disabled, invalid); classes root, range, handle. componentName slider matches the Aura components registry key slider. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/slider; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The CSS is the shared @ultimate/uix-styles/slider module (ADR-082, ADR-101). The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/slider/index.ts",
         "packages/react/src/slider/slider.tsx",
@@ -1087,7 +1191,7 @@
         },
         {
           "path": "packages/react/src/slider/slider.tsx",
-          "contains": "export function USlider({"
+          "contains": "export const USlider = React.forwardRef"
         },
         {
           "path": "packages/react/src/slider/slider.tsx",
@@ -1099,15 +1203,15 @@
         },
         {
           "path": "packages/react/src/slider/slider.tsx",
-          "contains": "document.addEventListener(\"mousemove\", move);"
+          "contains": "document.addEventListener(\"mousemove\", move"
         },
         {
           "path": "packages/react/src/slider/slider.tsx",
-          "contains": "tabIndex={0}"
+          "contains": "tabIndex = 0,"
         },
         {
           "path": "packages/react/src/slider/slider.tsx",
-          "contains": "role=\"slider\""
+          "contains": "role: \"slider\","
         },
         {
           "path": "packages/react/src/slider/slider-style.ts",
@@ -1136,6 +1240,18 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/react/src/slider/slider.tsx",
+          "contains": "unstyled?: boolean;"
+        },
+        {
+          "path": "packages/react/src/slider/slider.tsx",
+          "contains": "document.addEventListener(\"touchmove\""
+        },
+        {
+          "path": "packages/react/src/slider/slider-style.ts",
+          "contains": "@ultimate/uix-styles/slider"
         }
       ],
       "relationships": [
@@ -1147,7 +1263,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -1170,8 +1286,8 @@
       "name": "React UKnob",
       "framework": "react",
       "availability": "public",
-      "purpose": "Controlled circular SVG dial adjusted by click, drag and keyboard.",
-      "surface": "UKnob is a plain function component, not a forwardRef; index.ts exports only UKnob and UKnobProps (no change-event type). UKnobProps requires value:number and onChange(value: number) which receives a bare number, not an event object, and adds size (100), min (0), max (100), step (1), strokeWidth (14), showValue (true), readOnly, disabled, valueTemplate (\"{value}\"), valueColor (\"#3B82F6\"), rangeColor (\"#D1D5DB\"), textColor (\"#374151\") and className. There is no name, id or aria-label prop and no ref prop; an internal svgRef is used only for pointer geometry. State is fully controlled. updateModelValue clamps to [min, max] before onChange. Click maps event.nativeEvent.offsetX and offsetY to an angle; mousedown adds document mousemove and mouseup listeners (removed on mouseup, no unmount cleanup) and uses svg getBoundingClientRect. Keyboard (event.code): ArrowRight/ArrowUp add step, ArrowLeft/ArrowDown subtract step, Home sets min, End sets max, PageUp and PageDown change by a fixed 10 regardless of step. The enabled flag (!disabled && !readOnly) gates the handlers. Markup: a root div (cx root only, so disabled and readOnly are not reflected in a class) around an svg with role=\"slider\", width and height equal to size, viewBox 0 0 100 100, tabIndex 0 when enabled else -1, aria-valuemin, aria-valuemax and aria-valuenow; there is no aria-label, aria-labelledby, aria-disabled or aria-readonly. Two paths draw the range and value arcs, and an optional text element shows valueTemplate with {value} replaced. The source header comment states touch handling is excluded; no touch handling exists. knobStyleModule is exported; classes root (plain string), range, value, text; there is no ClassesParams interface. componentName knob matches the Aura components registry key knob. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/knob; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "purpose": "Controlled circular SVG dial adjusted by click, mouse and touch drag and keyboard, with an invalid state, accessible names and pass-through.",
+      "surface": "UKnob is a forwardRef component whose ref is the root div element (no handle object); index.ts exports UKnob, UKnobProps and UKnobValueTemplate (no change-event type). UKnobProps extends the div HTML attributes without onChange and defaultValue, requires value:number and onChange(value: number), which receives a bare number, not an event object, and adds size (100), min (0), max (100), step (1), strokeWidth (14), showValue (true), readOnly, disabled, invalid, tabIndex (0), valueTemplate (UKnobValueTemplate: a string in which every {value} is replaced, or a function of the value; default \"{value}\"), valueColor, rangeColor and textColor (defaulting to $dt('knob.value.background').variable, $dt('knob.range.background').variable and $dt('knob.text.color').variable from @ultimate/uix-styled, no literal fallback), className, unstyled, pt and ptOptions. aria-label and aria-labelledby go to the svg; every other prop, including id and style, is merged onto the root div with the pt root section. There is no name prop. State is fully controlled; the latest props are read through a propsRef so a drag never works from a stale value. updateModelValue clamps to [min, max] before onChange. Click maps event.nativeEvent.offsetX and offsetY to an angle. mousedown and touchstart begin a drag that adds document listeners (mousemove and mouseup, or a non-passive touchmove plus touchend and touchcancel), reads the pointer against the svg getBoundingClientRect, follows only the touch that started it, ignores moves while the knob is disabled or read-only, and removes the listeners when the drag ends or the component unmounts. Keyboard (event.code): ArrowRight/ArrowUp add step, ArrowLeft/ArrowDown subtract step, Home sets min, End sets max, PageUp and PageDown change by a fixed 10 regardless of step. The enabled flag (!disabled && !readOnly) gates every handler, the keyboard included. Markup: a root div (cx root with p-disabled and p-invalid) around an svg (pt svg) with role=\"slider\", width and height equal to size, viewBox 0 0 100 100, tabIndex from the prop when enabled else -1, aria-valuemin, aria-valuemax and aria-valuenow; two paths (pt range and value) draw the range and value arcs, and an optional text element shows the value template, merged with PrimeReact's label section and then the text section. knobStyleModule is a StyleModule with the KnobClassesParams interface; classes root, range, value, text, and its CSS is the shared @ultimate/uix-styles/knob module on the Aura knob tokens. componentName knob matches the Aura components registry key knob. createPassThrough('knob') and useMergeProps from @ultimate/react-core build the pass-through; useComponentBase resolves cx and registers the style. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/knob; the root barrel line and manifest subpath are both present. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
       "files": [
         "packages/react/src/knob/index.ts",
         "packages/react/src/knob/knob.tsx",
@@ -1181,7 +1297,9 @@
         "@ultimate/react#UKnob",
         "@ultimate/react/knob#UKnob",
         "@ultimate/react#UKnobProps",
-        "@ultimate/react/knob#UKnobProps"
+        "@ultimate/react/knob#UKnobProps",
+        "@ultimate/react#UKnobValueTemplate",
+        "@ultimate/react/knob#UKnobValueTemplate"
       ],
       "evidence": [
         {
@@ -1190,11 +1308,11 @@
         },
         {
           "path": "packages/react/src/knob/knob.tsx",
-          "contains": "export function UKnob({"
+          "contains": "export const UKnob = React.forwardRef<HTMLDivElement, UKnobProps>"
         },
         {
           "path": "packages/react/src/knob/knob.tsx",
-          "contains": "export interface UKnobProps"
+          "contains": "export interface UKnobProps extends Omit<"
         },
         {
           "path": "packages/react/src/knob/knob.tsx",
@@ -1210,11 +1328,27 @@
         },
         {
           "path": "packages/react/src/knob/knob.tsx",
-          "contains": "valueTemplate.replace(\"{value}\", value.toString())"
+          "contains": "valueTemplate.replace(/{value}/g, value.toString())"
         },
         {
           "path": "packages/react/src/knob/knob.tsx",
-          "contains": "role=\"slider\""
+          "contains": "role: \"slider\","
+        },
+        {
+          "path": "packages/react/src/knob/knob.tsx",
+          "contains": "document.addEventListener(\"touchmove\", move, { passive: false });"
+        },
+        {
+          "path": "packages/react/src/knob/knob.tsx",
+          "contains": "createPassThrough(\"knob\""
+        },
+        {
+          "path": "packages/react/src/knob/knob.tsx",
+          "contains": "ptm(\"label\"),"
+        },
+        {
+          "path": "packages/react/src/knob/knob-style.ts",
+          "contains": "@ultimate/uix-styles/knob"
         },
         {
           "path": "packages/react/src/knob/knob-style.ts",
@@ -1250,7 +1384,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",

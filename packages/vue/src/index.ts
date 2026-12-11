@@ -13,6 +13,7 @@ export * from "./accordion-header";
 export * from "./accordion-content";
 export * from "./tooltip";
 export * from "./checkbox";
+export * from "./checkbox-group";
 export * from "./radio-button";
 export * from "./toggle-button";
 export * from "./toggle-switch";

@@ -85,18 +85,29 @@
       "name": "Angular UCheckbox",
       "framework": "angular",
       "availability": "public",
-      "purpose": "Boolean checkbox control backed by a native input with an optional text label and a ControlValueAccessor contract.",
-      "surface": "Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. From UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal), the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi, and overrides writeControlValue. Standalone, OnPush, ViewEncapsulation.None. Component selector u-checkbox; componentName checkbox. Signal inputs: binary (booleanAttribute, default false) and label (string). binary has no read site in checkbox.ts (declared at the input line only, so it does not change behavior in this source). No outputs; state flows through the ControlValueAccessor methods. Template: native input type=checkbox with [checked] from the checked signal, [disabled]=$disabled(), [attr.aria-label]=label(), (change) and (keydown.space) handlers (handleSpace calls preventDefault then toggles), a box div, and a label span rendered only when label() is set. The only accessible name is label() through aria-label; there is no ariaLabel or ariaLabelledBy input. writeControlValue sets the checked signal to !!value and calls setModelValue(value); toggle() writes the next boolean to modelValue and calls onModelChange and onModelTouched. Host class from cx('root') with checked and disabled params. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/checkbox. Public API: UCheckbox (class). Owned source-only declarations: CheckboxClassesParams (checked, disabled), checkboxStyleModule (classes root, box, input, icon, label; the icon key has no template element in this source). CSS comes from the @ultimate/uix-styles/checkbox style export interpolated by checkboxStyleModule; root class u-checkbox with u-checkbox-checked p-highlight and p-disabled modifiers. Theme identity checkbox matches componentName and the Aura components registry. CHECKBOX_METADATA in packages/component-metadata/src/records/checkbox.ts associates sourcePath packages/ng/src/checkbox/checkbox.ts with this source; the generated checkbox.api.mdx is an excluded documentation fixture. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "purpose": "Native checkbox control with binary and array value modes, an indeterminate state, accessible names, an icon template, pass-through and a ControlValueAccessor contract.",
+      "surface": "Inherits dt, unstyled and pt from UBaseComponent; from UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal) and the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi and provides itself as U_PARENT_INSTANCE. The UBind host directive binds the host and root pass-through sections (ngAfterViewChecked calls setAttrs with ptms(['host', 'root'])), and the input, box and icon elements bind their own sections through ptm. Standalone, OnPush, ViewEncapsulation.None. Component selector u-checkbox; componentName checkbox. Signal inputs: value (the array item), binary (booleanAttribute, default false), trueValue (default true), falseValue (default false), indeterminate (booleanAttribute), inputId, name, required, tabindex (numberAttribute), ariaLabel, ariaLabelledBy, inputClass, inputStyle, readonly, invalid, autofocus (applied through the UAutoFocus directive), variant (filled or outlined; there is no global input style fallback), size (small or large) and checkboxIcon (a class rendered on a span in place of the default check icon). There is no label input: an external <label for> on inputId, ariaLabel or ariaLabelledBy names the control. Outputs: onChange (UCheckboxChangeEvent {originalEvent, checked}), onFocus and onBlur (FocusEvent); focus() moves focus to the native input. Value modes: with binary, checked() compares modelValue with trueValue and a change writes trueValue or falseValue; without binary the value is an array, checked() uses contains(value, modelValue) from @ultimate/uix-utils/object, and a change removes value with equals or appends it, reading the current array from the host's own NgControl when one is injected so controls that share one array do not overwrite each other. indeterminate is mirrored into a linkedSignal (isIndeterminate): while it is set, checked() is false, the native input gets the indeterminate property (unlike PrimeNG, which only switches the icon; PrimeVue sets the native mixed state too), the minus icon renders, and the first user change clears it after writing trueValue (binary) or toggling the item. handleChange skips the write when $disabled() or readonly() is set, always restores the native checked and indeterminate properties from the model, and emits onChange only for an accepted change; there is no custom Space key handler. Blur emits onBlur and calls onModelTouched, so the control is marked touched on blur. writeControlValue calls setModelValue(value) and markForCheck, so an array changed in place re-renders. Template: a native input type=checkbox (class from cx('input') merged with inputClass, inputStyle, id, value, name, checked, indeterminate, disabled, required, readonly, tabindex, aria-labelledby, aria-label, aria-invalid when invalid, uAutoFocus, and the focus, blur and change handlers) and a box div. Inside the box an #icon template (UCheckboxIconContext {checked, class, dataP}) replaces the icons; otherwise, when checked, checkboxIcon renders a span or UCheckIcon from @ultimate/ng-core renders, and UMinusIcon renders while indeterminate, each aria-hidden. Host: class from cx('root') with checked, disabled, invalid, variant and size, plus data-p-highlight, data-p-checked, data-p-disabled and data-p (the invalid, checked, disabled, filled and size flags), as in PrimeNG. Root @ultimate/ng re-exports this component and the types UCheckboxChangeEvent and UCheckboxIconContext. Also exposed via @ultimate/ng/checkbox. Owned source-only declarations: CheckboxClassesParams (checked, disabled, invalid, variant, size) and checkboxStyleModule (classes root, box, input, icon). CSS is the shared @ultimate/uix-styles/checkbox style interpolated by checkboxStyleModule plus two Angular-only rules: PrimeNG's .u-checkbox.ng-invalid.ng-dirty box border, and an svg sizing rule for the u-check-icon and u-minus-icon host elements. Root class u-checkbox u-component with the u-checkbox-checked p-highlight, p-disabled, p-invalid, p-variant-filled, u-checkbox-sm u-inputfield-sm and u-checkbox-lg u-inputfield-lg modifiers. PrimeNG's deprecated styleClass, the formControl input, the p-checkBox and p-check-box selector aliases, pTemplate and the $pcCheckbox token are not provided (ADR-106). Theme identity checkbox matches componentName and the Aura components registry. CHECKBOX_METADATA in packages/component-metadata/src/records/checkbox.ts associates sourcePath packages/ng/src/checkbox/checkbox.ts with this source; the generated checkbox.api.mdx is an excluded documentation fixture. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
       "files": [
         "packages/ng/src/checkbox/index.ts",
         "packages/ng/src/checkbox/checkbox.ts",
         "packages/ng/src/checkbox/checkbox-style.ts"
       ],
-      "exports": ["@ultimate/ng#UCheckbox", "@ultimate/ng/checkbox#UCheckbox"],
+      "exports": [
+        "@ultimate/ng#UCheckbox",
+        "@ultimate/ng/checkbox#UCheckbox",
+        "@ultimate/ng#UCheckboxChangeEvent",
+        "@ultimate/ng/checkbox#UCheckboxChangeEvent",
+        "@ultimate/ng#UCheckboxIconContext",
+        "@ultimate/ng/checkbox#UCheckboxIconContext"
+      ],
       "evidence": [
         {
           "path": "packages/ng/src/checkbox/index.ts",
           "contains": "export { UCheckbox }"
+        },
+        {
+          "path": "packages/ng/src/checkbox/index.ts",
+          "contains": "export type { UCheckboxChangeEvent, UCheckboxIconContext }"
         },
         {
           "path": "packages/ng/src/checkbox/checkbox.ts",
@@ -105,6 +116,34 @@
         {
           "path": "packages/ng/src/checkbox/checkbox.ts",
           "contains": "binary = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "path": "packages/ng/src/checkbox/checkbox.ts",
+          "contains": "protected readonly isIndeterminate = linkedSignal(() => this.indeterminate());"
+        },
+        {
+          "path": "packages/ng/src/checkbox/checkbox.ts",
+          "contains": "[indeterminate]=\"isIndeterminate()\""
+        },
+        {
+          "path": "packages/ng/src/checkbox/checkbox.ts",
+          "contains": ": contains(this.value(), this.modelValue() as unknown[]);"
+        },
+        {
+          "path": "packages/ng/src/checkbox/checkbox.ts",
+          "contains": "const control = this.injector.get(NgControl, null, { optional: true, self: true });"
+        },
+        {
+          "path": "packages/ng/src/checkbox/checkbox.ts",
+          "contains": "hostDirectives: [UBind],"
+        },
+        {
+          "path": "packages/ng/src/checkbox/checkbox.ts",
+          "contains": "{ provide: U_PARENT_INSTANCE, useExisting: UCheckbox },"
+        },
+        {
+          "path": "packages/ng/src/checkbox/checkbox.ts",
+          "contains": "this.onModelTouched();"
         },
         {
           "path": "packages/ng/src/checkbox/checkbox-style.ts",
@@ -119,12 +158,16 @@
           "contains": "export interface CheckboxClassesParams"
         },
         {
+          "path": "packages/ng/src/checkbox/checkbox-style.ts",
+          "contains": "\"u-checkbox-sm u-inputfield-sm\": params.size === \"small\","
+        },
+        {
           "path": "packages/component-metadata/src/records/checkbox.ts",
           "contains": "export const CHECKBOX_METADATA"
         },
         {
           "path": "packages/ng/src/checkbox/checkbox.ts",
-          "contains": "[attr.aria-label]=\"label()\""
+          "contains": "[attr.aria-label]=\"ariaLabel()\""
         },
         {
           "path": "packages/themes/src/presets/aura/index.ts",
@@ -146,12 +189,14 @@
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
         "package.ultimate.uix-styles.checkbox",
-        "package.ultimate.component-metadata.records"
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.icons",
+        "package.ultimate.uix-utils.object"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, shared style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -174,18 +219,23 @@
       "name": "Angular UKnob",
       "framework": "angular",
       "availability": "public",
-      "purpose": "Circular value dial drawn as an inline SVG arc pair, adjustable by click, drag and keyboard, with a change output and a ControlValueAccessor contract.",
-      "surface": "Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. From UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal), the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi, and overrides writeControlValue. Standalone, OnPush, ViewEncapsulation.None. Component selector u-knob; componentName knob. Signal inputs: size (default 100), min (0), max (100), step (1), strokeWidth (14), showValue (booleanAttribute, default true), readonly (booleanAttribute), valueTemplate (default '{value}'), valueColor, rangeColor and textColor (CSS var() fallback strings). Output onChange: output<number>() emitted from updateModelValue with the clamped value. Template: one SVG with viewBox 0 0 100 100 and role=slider, aria-valuemin, aria-valuemax and aria-valuenow from the protected _value computed, tabindex -1 when readonly or disabled else 0, click/keydown/mousedown handlers, a range path, a value path and an optional text element. There is no aria-label or aria-labelledby and no input to supply one. Keyboard uses event.code: ArrowRight/ArrowUp add step, ArrowLeft/ArrowDown subtract step, Home, End, and PageUp/PageDown add or subtract a fixed 10. Mouse drag registers document mousemove and mouseup listeners removed on mouseup. Host class is cx('root') only; $disabled is not passed to the class resolver, so no p-disabled class is emitted and disabled is not reflected in the root class. writeControlValue writes the value when it is a number, otherwise min, to setModelValue. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/knob. Public API: UKnob (class). Owned source-only declarations: knobStyleModule (classes root, range, value, text, as plain strings; no ClassesParams interface is exported). CSS is hand-ported locally with no uix-styles import and its comment cites GAP-064 G3-A. Root class u-knob u-component. Theme identity knob matches componentName and the Aura components registry key knob. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "purpose": "Circular value dial drawn as an inline SVG arc pair, adjustable by click, mouse and touch drag and keyboard, with an invalid state, accessible names, pass-through, a change output and a ControlValueAccessor contract.",
+      "surface": "Inherits dt, unstyled and pt from UBaseComponent; from UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal) and the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi and itself as U_PARENT_INSTANCE, and overrides writeControlValue to write the value when it is a number, otherwise min. Standalone, OnPush, ViewEncapsulation.None, hostDirectives [UBind]; ngAfterViewChecked sets the root attributes from ptms(['host','root']). Component selector u-knob; componentName knob. Signal inputs: size (default 100), min (0), max (100), step (1), strokeWidth (14), showValue (booleanAttribute, default true), readonly and invalid (booleanAttribute), tabindex (numberAttribute, default 0), ariaLabel, ariaLabelledBy, valueTemplate (UKnobValueTemplate: a string in which every {value} is replaced, or a function of the value; default '{value}'), and valueColor, rangeColor and textColor, whose defaults are $dt('knob.value.background').variable, $dt('knob.range.background').variable and $dt('knob.text.color').variable from @ultimate/uix-styled (var(--u-knob-...) with the configured prefix, no literal fallback). Output onChange: output<number>() emitted from updateModelValue with the clamped value, which also calls the form change and touched callbacks. Template: one SVG (pt section svg) with viewBox 0 0 100 100 and role=slider, CSS width and height from size, aria-valuemin, aria-valuemax and aria-valuenow from the protected _value computed, aria-label and aria-labelledby from the inputs, tabindex -1 when readonly or disabled else the tabindex input, click/keydown/mousedown/touchstart handlers, a range path (pt range), a value path (pt value) and an optional text element (pt text). No name or required attribute is written. Keyboard uses event.code: ArrowRight/ArrowUp add step, ArrowLeft/ArrowDown subtract step, Home, End, and PageUp/PageDown add or subtract a fixed 10. A click maps offsetX and offsetY to an angle. Mouse and touch drags register document listeners (mousemove and mouseup, or a non-passive touchmove plus touchend and touchcancel) that read the pointer against the svg bounding box, follow only the touch that started the drag, ignore moves while the knob is disabled or readonly, and are removed when the drag ends or, through DestroyRef, when the component is destroyed. Host class is cx('root', { disabled: $disabled(), invalid }), so the root carries p-disabled and p-invalid. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/knob. Public API: UKnob (class), UKnobValueTemplate (type). Owned source-only declarations: knobStyleModule (classes root, range, value, text) and the KnobClassesParams interface. The CSS imports the shared @ultimate/uix-styles/knob module. Root class u-knob u-component. Theme identity knob matches componentName and the Aura components registry key knob. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
       "files": [
         "packages/ng/src/knob/index.ts",
         "packages/ng/src/knob/knob.ts",
         "packages/ng/src/knob/knob-style.ts"
       ],
-      "exports": ["@ultimate/ng#UKnob", "@ultimate/ng/knob#UKnob"],
+      "exports": [
+        "@ultimate/ng#UKnob",
+        "@ultimate/ng/knob#UKnob",
+        "@ultimate/ng#UKnobValueTemplate",
+        "@ultimate/ng/knob#UKnobValueTemplate"
+      ],
       "evidence": [
         {
           "path": "packages/ng/src/knob/index.ts",
-          "contains": "export { UKnob }"
+          "contains": "export { UKnob, type UKnobValueTemplate }"
         },
         {
           "path": "packages/ng/src/knob/knob.ts",
@@ -204,12 +254,36 @@
           "contains": "role=\"slider\""
         },
         {
+          "path": "packages/ng/src/knob/knob.ts",
+          "contains": "hostDirectives: [UBind],"
+        },
+        {
+          "path": "packages/ng/src/knob/knob.ts",
+          "contains": "invalid = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "path": "packages/ng/src/knob/knob.ts",
+          "contains": "document.addEventListener(\"touchmove\", move, { passive: false });"
+        },
+        {
+          "path": "packages/ng/src/knob/knob.ts",
+          "contains": "valueColor = input<string>($dt(\"knob.value.background\").variable);"
+        },
+        {
+          "path": "packages/ng/src/knob/knob.ts",
+          "contains": ": template.replace(/{value}/g, value.toString());"
+        },
+        {
+          "path": "packages/ng/src/knob/knob-style.ts",
+          "contains": "@ultimate/uix-styles/knob"
+        },
+        {
           "path": "packages/ng/src/knob/knob-style.ts",
           "contains": "export const knobStyleModule"
         },
         {
           "path": "packages/ng/src/knob/knob-style.ts",
-          "contains": "root: \"u-knob u-component\","
+          "contains": "\"u-knob u-component\","
         },
         {
           "path": "packages/themes/src/presets/aura/index.ts",
@@ -234,7 +308,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, shared style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -257,14 +331,19 @@
       "name": "Angular URadioButton",
       "framework": "angular",
       "availability": "public",
-      "purpose": "Radio control backed by a native radio input, with value matching or binary mode and a ControlValueAccessor contract.",
-      "surface": "Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. From UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal), the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi, and overrides writeControlValue. Standalone, OnPush, ViewEncapsulation.None. Component selector u-radio-button; componentName radiobutton. Signal inputs: value (unknown), binary (booleanAttribute, default false), name (string) and ariaLabel (string). No outputs. Template: native input type=radio with [attr.name], [checked], [disabled]=$disabled(), [attr.value] and [attr.aria-label]=ariaLabel(), plus a box div wrapping an icon div; there is no label element. writeControlValue sets checked to !!value in binary mode, otherwise to value === value(), then calls setModelValue(value). select() sets checked true and writes value() (or true in binary mode) to modelValue, onModelChange and onModelTouched; the component has no code path that unchecks itself, and mutual exclusion relies on the native name grouping per its doc comment. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/radio-button. Public API: URadioButton (class). Owned source-only declarations: RadioButtonClassesParams (checked, disabled), radioButtonStyleModule (classes root, box, input, icon). CSS is hand-ported locally with no @ultimate/uix-styles/radiobutton import; the CSS contains p-invalid and p-variant-filled selectors, but classesParams emits only checked and disabled (no invalid or variant input exists), so those modifiers are never applied by this source. Root class u-radio-button with u-radio-button-checked and p-disabled. Theme identity radiobutton matches componentName and the Aura components registry key radiobutton. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "purpose": "Native radio control with value matching or binary mode, focus and click outputs, accessible names, pass-through and a ControlValueAccessor contract.",
+      "surface": "Inherits dt, unstyled and pt from UBaseComponent; from UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal) and the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi, provides itself as U_PARENT_INSTANCE and overrides writeControlValue. The UBind host directive binds the host and root pass-through sections (ngAfterViewChecked calls setAttrs with ptms(['host', 'root'])), and the input, box and icon elements bind their own sections through ptm. Standalone, OnPush, ViewEncapsulation.None. Component selector u-radio-button; componentName radiobutton. Signal inputs: value (unknown), binary (booleanAttribute, default false), name, ariaLabel, ariaLabelledBy, inputId, required (booleanAttribute), tabindex (numberAttribute), inputClass, inputStyle, invalid, autofocus (applied through the UAutoFocus directive), variant (filled or outlined; there is no global input style fallback) and size (small or large). Outputs: onClick (URadioButtonClickEvent {originalEvent, value}), onFocus and onBlur (FocusEvent); focus() moves focus to the native input. Template: a native input type=radio (class from cx('input') merged with inputClass, inputStyle, id, name, checked, disabled, value, required, tabindex, aria-labelledby, aria-label, aria-invalid when invalid, uAutoFocus, and the focus, blur and change handlers) and a box div wrapping an icon div; there is no label element. writeControlValue sets checked to !!value in binary mode, otherwise to value === value(), then calls setModelValue(value); value matching stays a strict === comparison (ADR-107; PrimeNG uses equals). handleChange (ignored while $disabled()) sets checked, calls the private URadioSiblings helper, writes value() (or true in binary mode) to the model through writeModelValue and onModelChange, and emits onClick. URadioSiblings is an unexported root-provided service that holds the live radios; select() clears checked on the other radios with the same name and the same input form, because the browser unchecks the previous native radio but Angular forms do not write back to sibling accessors. There is no public registry or group component (ADR-107). Blur calls onModelTouched and emits onBlur, so the control is marked touched on blur. Host: class from cx('root') with checked, disabled, invalid, variant and size, plus data-p-checked, data-p-disabled and data-p. Root @ultimate/ng re-exports this component and the type URadioButtonClickEvent. Also exposed via @ultimate/ng/radio-button. Owned source-only declarations: RadioButtonClassesParams (checked, disabled, invalid, variant, size) and radioButtonStyleModule (classes root, box, input, icon). CSS is the shared @ultimate/uix-styles/radiobutton style interpolated by radioButtonStyleModule plus one Angular-only rule for the .u-radio-button.ng-invalid.ng-dirty box border. Root class u-radio-button u-component with the u-radio-button-checked, p-disabled, p-invalid, p-variant-filled, u-radio-button-sm u-inputfield-sm and u-radio-button-lg u-inputfield-lg modifiers. PrimeNG's deprecated styleClass and its RadioControlRegistry are not provided. Theme identity radiobutton matches componentName and the Aura components registry key radiobutton. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
       "files": [
         "packages/ng/src/radio-button/index.ts",
         "packages/ng/src/radio-button/radio-button.ts",
         "packages/ng/src/radio-button/radio-button-style.ts"
       ],
-      "exports": ["@ultimate/ng#URadioButton", "@ultimate/ng/radio-button#URadioButton"],
+      "exports": [
+        "@ultimate/ng#URadioButton",
+        "@ultimate/ng/radio-button#URadioButton",
+        "@ultimate/ng#URadioButtonClickEvent",
+        "@ultimate/ng/radio-button#URadioButtonClickEvent"
+      ],
       "evidence": [
         {
           "path": "packages/ng/src/radio-button/index.ts",
@@ -291,8 +370,40 @@
           "contains": "export const radioButtonStyleModule"
         },
         {
+          "path": "packages/ng/src/radio-button/index.ts",
+          "contains": "export type { URadioButtonClickEvent }"
+        },
+        {
+          "path": "packages/ng/src/radio-button/radio-button.ts",
+          "contains": "class URadioSiblings {"
+        },
+        {
+          "path": "packages/ng/src/radio-button/radio-button.ts",
+          "contains": "radio.checked.set(false);"
+        },
+        {
+          "path": "packages/ng/src/radio-button/radio-button.ts",
+          "contains": "hostDirectives: [UBind],"
+        },
+        {
+          "path": "packages/ng/src/radio-button/radio-button.ts",
+          "contains": "{ provide: U_PARENT_INSTANCE, useExisting: URadioButton },"
+        },
+        {
+          "path": "packages/ng/src/radio-button/radio-button.ts",
+          "contains": "[uAutoFocus]=\"autofocus()\""
+        },
+        {
+          "path": "packages/ng/src/radio-button/radio-button.ts",
+          "contains": "this.onModelTouched();"
+        },
+        {
           "path": "packages/ng/src/radio-button/radio-button-style.ts",
-          "contains": ".u-radio-button.p-variant-filled .u-radio-button-box"
+          "contains": "import { style as radioButtonStyle } from \"@ultimate/uix-styles/radiobutton\";"
+        },
+        {
+          "path": "packages/ng/src/radio-button/radio-button-style.ts",
+          "contains": "\"u-radio-button-sm u-inputfield-sm\": params.size === \"small\","
         },
         {
           "path": "packages/themes/src/presets/aura/index.ts",
@@ -312,12 +423,13 @@
         "package.ultimate.ng-core.base-editable-holder",
         "package.ultimate.ng-core.model-holder",
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.radiobutton"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, shared style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -340,18 +452,21 @@
       "name": "Angular URating",
       "framework": "angular",
       "availability": "public",
-      "purpose": "Star rating control built from per-star radio inputs, with keyboard stepping, focus and rate outputs and a ControlValueAccessor contract.",
-      "surface": "Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. From UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal), the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi, and overrides writeControlValue. Standalone, OnPush, ViewEncapsulation.None. Component selector u-rating; componentName rating. Signal inputs: readonly (booleanAttribute), stars (numberAttribute, default 5) and name (string). The name doc comment says it defaults to a generated id, but the source has no id generation: name only feeds [attr.name] on each radio input. Outputs: onRate: output<URatingRateEvent>() emitted from onOptionSelect, onFocus: output<FocusEvent>() emitted from onInputFocus with a synthetic new FocusEvent('focus'), and onBlur: output<FocusEvent>() emitted from onInputBlur with a synthetic new FocusEvent('blur'). Exported type URatingRateEvent is { originalEvent: Event; value: number | null }. Template: per star a div (cx('option')) with a click handler, a span.u-hidden-accessible wrapping a native input type=radio ([attr.name], [attr.disabled], [attr.readonly], [checked] when modelValue() === star + 1, [attr.aria-label] of '1 star' or 'N stars', focus/blur/change/keydown handlers), and an aria-hidden inline SVG star-fill (onIcon) or star (offIcon). Selecting the already selected value writes null. onStarKeyDown handles Enter and space (select), ArrowLeft/ArrowUp (previous, wrapping) and ArrowRight/ArrowDown (next, wrapping). The host sets no role or aria attributes. writeControlValue passes the value to setModelValue. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/rating. Public API: URating (class), URatingRateEvent (type). Owned source-only declarations: RatingClassesParams (star, value, focused; only focused is read by the option class resolver), ratingStyleModule (classes root, option, onIcon, offIcon). CSS is hand-ported locally with no uix-styles import; root class u-rating with p-disabled, option class u-rating-option with p-focus-visible. Theme identity rating matches componentName and the Aura components registry key rating. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "purpose": "Star rating control built from per-star native radio inputs in one radio group, with pointer clearing, an invalid state, custom icons, pass-through, focus and rate outputs and a ControlValueAccessor contract.",
+      "surface": "Inherits dt, unstyled and pt from UBaseComponent; from UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal) and the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi and itself as U_PARENT_INSTANCE, and overrides writeControlValue to pass the value to setModelValue. Standalone, OnPush, ViewEncapsulation.None, hostDirectives [UBind]; ngAfterViewChecked sets the root attributes from ptms(['host','root']). Component selector u-rating; componentName rating. Signal inputs: readonly, required, invalid and autofocus (booleanAttribute), stars (numberAttribute, default 5), name, iconOnClass, iconOnStyle, iconOffClass and iconOffStyle. When name is omitted every radio shares a generated id-based group name, uuid('u_id_') + '_name'. Outputs: onRate: output<URatingRateEvent>() with { originalEvent, value }, and onFocus and onBlur: output<FocusEvent>() that emit the native radio focus and blur events (onFocus only while the rating is editable). Content templates #onicon and #officon (contentChild TemplateRef<URatingIconTemplateContext>, context { $implicit: value, class }) replace the default icons; otherwise iconOnClass or iconOffClass render a span with iconOnStyle or iconOffStyle, else an aria-hidden 14 by 14 svg draws the PrimeIcons star-fill (onIcon) or star (offIcon) path from rating-icons.ts. Template: per star a div (cx('option') with active and focusVisible, data-p-active, data-p-focused, pt section option with the context { active, focused }) with a click handler, a span.u-hidden-accessible (pt hiddenOptionInputContainer) wrapping a native input type=radio (pt hiddenOptionInput; value, name, disabled, readonly, required, checked when the model equals the star, aria-label '1 star' or 'N stars', aria-invalid when invalid, uAutoFocus on the selected star or the first one when autofocus). Keyboard is the native radio group: there is no keydown handler, so the arrow keys and Space are the browser's. A native change only selects and marks the control touched; when readonly or disabled blocks it, the radios' checked state is put back. A pointer click on an option selects that star, clears the value when the star is already selected, skips clicks whose target is the radio itself and moves focus to the radio. The focus ring (p-focus-visible) shows only for keyboard focus, through a focusFromPointer flag. The host carries cx('root') with p-readonly and p-disabled, and data-p. Public API: URating (class), URatingRateEvent and URatingIconTemplateContext (types); root @ultimate/ng re-exports @ultimate/ng/rating. Owned source-only declarations: ratingStyleModule (classes root, option, onIcon and offIcon; the icons carry p-invalid when invalid), the RatingRootClassesParams, RatingOptionClassesParams and RatingIconClassesParams interfaces, and the RATING_STAR_PATH and RATING_STAR_FILL_PATH constants. The CSS imports the shared @ultimate/uix-styles/rating module and adds the Angular-only .u-rating.ng-invalid.ng-dirty .u-rating-icon rule. Theme identity rating matches componentName and the Aura components registry key rating. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
       "files": [
         "packages/ng/src/rating/index.ts",
         "packages/ng/src/rating/rating.ts",
-        "packages/ng/src/rating/rating-style.ts"
+        "packages/ng/src/rating/rating-style.ts",
+        "packages/ng/src/rating/rating-icons.ts"
       ],
       "exports": [
         "@ultimate/ng#URating",
         "@ultimate/ng#URatingRateEvent",
         "@ultimate/ng/rating#URating",
-        "@ultimate/ng/rating#URatingRateEvent"
+        "@ultimate/ng/rating#URatingRateEvent",
+        "@ultimate/ng#URatingIconTemplateContext",
+        "@ultimate/ng/rating#URatingIconTemplateContext"
       ],
       "evidence": [
         {
@@ -363,28 +478,44 @@
           "contains": "export class URating extends UBaseEditableHolder"
         },
         {
-          "path": "packages/ng/src/rating/index.ts",
-          "contains": "export type { URatingRateEvent }"
-        },
-        {
           "path": "packages/ng/src/rating/rating.ts",
           "contains": "onRate = output<URatingRateEvent>();"
         },
         {
-          "path": "packages/ng/src/rating/rating.ts",
-          "contains": "this.onFocus.emit(new FocusEvent(\"focus\"));"
+          "path": "packages/ng/src/rating/index.ts",
+          "contains": "export type { URatingIconTemplateContext, URatingRateEvent }"
         },
         {
           "path": "packages/ng/src/rating/rating.ts",
-          "contains": "/** Name of the underlying radio group (defaults to a generated id). */"
+          "contains": "hostDirectives: [UBind],"
+        },
+        {
+          "path": "packages/ng/src/rating/rating.ts",
+          "contains": "private readonly generatedName = `${uuid(\"u_id_\")}_name`;"
+        },
+        {
+          "path": "packages/ng/src/rating/rating.ts",
+          "contains": "invalid = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "path": "packages/ng/src/rating/rating.ts",
+          "contains": "contentChild<TemplateRef<URatingIconTemplateContext>>(\"onicon\");"
+        },
+        {
+          "path": "packages/ng/src/rating/rating.ts",
+          "contains": "this.onFocus.emit(event);"
         },
         {
           "path": "packages/ng/src/rating/rating-style.ts",
-          "contains": "export interface RatingClassesParams"
+          "contains": "@ultimate/uix-styles/rating"
         },
         {
           "path": "packages/ng/src/rating/rating-style.ts",
           "contains": "export const ratingStyleModule"
+        },
+        {
+          "path": "packages/ng/src/rating/rating-icons.ts",
+          "contains": "export const RATING_STAR_FILL_PATH"
         },
         {
           "path": "packages/themes/src/presets/aura/index.ts",
@@ -409,7 +540,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, shared style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -524,8 +655,8 @@
       "name": "Angular USlider",
       "framework": "angular",
       "availability": "public",
-      "purpose": "Single or two-handle range slider with horizontal and vertical orientation, mouse drag and keyboard stepping, change and slide-end outputs and a ControlValueAccessor contract.",
-      "surface": "Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. From UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal), the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi, and overrides writeControlValue. Standalone, OnPush, ViewEncapsulation.None. Component selector u-slider; componentName slider. Signal inputs: min (numberAttribute, default 0), max (numberAttribute, default 100), orientation ('horizontal' | 'vertical', default horizontal), step (number | undefined) and range (booleanAttribute, default false). Outputs: onChange: output<USliderChangeEvent>() emitted from updateValue, and onSlideEnd: output<USliderChangeEvent>() emitted from emitSlideEnd on mouseup and on a bar click. Exported type USliderChangeEvent is { originalEvent: Event; value: number | number[] }. Template: a range span plus one handle span (range false) or two handle spans (range true), each handle with role=slider, tabindex 0, aria-valuemin, aria-valuenow, aria-valuemax and aria-orientation. There is no aria-label or aria-labelledby on the handles and no input to supply one. Drag is mouse only: onMouseDown registers document mousemove and mouseup listeners that are removed only on mouseup, and neither slider.ts nor knob.ts defines ngOnDestroy. Host (click) calls onBarClick, which picks the nearest handle in range mode. Without step, applyStep floors the value; keyboard handling covers ArrowDown/ArrowLeft and ArrowUp/ArrowRight by step (default 1), PageDown/PageUp by (step || 1) * 10, Home and End. Range mode models [start, end] and falls back to [min, max] when modelValue is not an array. writeControlValue writes value ?? (range ? [min, min] : min) to setModelValue. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/slider. Public API: USlider (class), USliderChangeEvent (type). Owned source-only declarations: sliderStyleModule (classes root, range, handle; the root resolver takes an inline params type and no ClassesParams interface is exported). CSS is hand-ported locally with no uix-styles import; root class u-slider with u-slider-horizontal or u-slider-vertical and p-disabled. Theme identity slider matches componentName and the Aura components registry key slider. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "purpose": "Single or two-handle range slider with horizontal and vertical orientation, mouse and touch drag, keyboard stepping, an invalid state, change and slide-end outputs, pass-through and a ControlValueAccessor contract.",
+      "surface": "Inherits dt, unstyled and pt from UBaseComponent; from UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal) and the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR and U_PARENT_INSTANCE through useExisting, declares the UBind host directive (ngAfterViewChecked sets the host and root attributes from ptms) and overrides writeControlValue. Standalone, OnPush, ViewEncapsulation.None. Component selector u-slider; componentName slider. Signal inputs: min (numberAttribute, default 0), max (numberAttribute, default 100), orientation ('horizontal' | 'vertical', default horizontal), step (number | undefined), range (booleanAttribute, default false), invalid (booleanAttribute, default false), tabindex (numberAttribute, default 0), and ariaLabel and ariaLabelledBy (string | undefined). Outputs: onChange: output<USliderChangeEvent>() emitted from updateValue, and onSlideEnd: output<USliderChangeEvent>() emitted from emitSlideEnd at the end of a mouse or touch drag and on a bar click. Exported type USliderChangeEvent is { originalEvent: Event; value: number | number[] }. Template: a range span plus one handle span (range false) or two handle spans (range true), bound to the range, handle, startHandler and endHandler pass-through sections; each handle has role=slider, tabindex bound to the tabindex input and removed when disabled, aria-valuemin, aria-valuenow, aria-valuemax, aria-orientation, and aria-label and aria-labelledby when supplied. The handles and the range are placed with inset-inline-start (horizontal) or bottom (vertical). Pointer input is mouse and touch: beginDrag adds document mousemove and mouseup, or touchmove, touchend and touchcancel, listeners that are removed when the drag ends and by a DestroyRef callback on destroy; touch follows the identifier that started the drag. The pointer is converted with Prime's relative step rule and mirrored when getComputedStyle(element).direction is rtl; a zero-size track is ignored. Host (click) calls onBarClick, which ignores the click that follows a drag and picks the nearest handle in range mode. Keyboard handling covers ArrowDown/ArrowLeft and ArrowUp/ArrowRight by step (default 1), PageDown/PageUp by (step || 1) * 10, Home and End. Range mode models [start, end] without sorting and falls back to [min, max] when modelValue is not an array. writeControlValue writes value ?? (range ? [min, min] : min) to setModelValue. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/slider. Public API: USlider (class), USliderChangeEvent (type). Owned source-only declarations: sliderStyleModule (classes root, range, handle) and the SliderClassesParams interface. The CSS is the shared @ultimate/uix-styles/slider module (ADR-082, ADR-101); root classes are u-slider u-component, u-slider-horizontal or u-slider-vertical, p-disabled and p-invalid. unstyled drops those classes in the spec; whether style registration is skipped is a base-chain matter not asserted here. Theme identity slider matches componentName and the Aura components registry key slider. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
       "files": [
         "packages/ng/src/slider/index.ts",
         "packages/ng/src/slider/slider.ts",
@@ -577,6 +708,22 @@
         {
           "path": "packages/ng/package.json",
           "contains": "\"test\": \"ng test --project=ng\""
+        },
+        {
+          "path": "packages/ng/src/slider/slider.ts",
+          "contains": "hostDirectives: [UBind],"
+        },
+        {
+          "path": "packages/ng/src/slider/slider.ts",
+          "contains": "invalid = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "path": "packages/ng/src/slider/slider.ts",
+          "contains": "document.addEventListener(\"touchmove\", move, { passive: false });"
+        },
+        {
+          "path": "packages/ng/src/slider/slider-style.ts",
+          "contains": "@ultimate/uix-styles/slider"
         }
       ],
       "relationships": [
@@ -589,7 +736,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, shared style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -699,18 +846,25 @@
       "name": "Angular UToggleSwitch",
       "framework": "angular",
       "availability": "public",
-      "purpose": "On/off switch backed by a native checkbox input with role=switch, configurable true and false values and a ControlValueAccessor contract.",
-      "surface": "Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. From UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal), the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi, and overrides writeControlValue. Standalone, OnPush, ViewEncapsulation.None. Component selector u-toggle-switch; componentName toggleswitch. Signal inputs: trueValue (unknown, default true) and falseValue (unknown, default false). No outputs. checked is a plain arrow function (not a signal) returning modelValue() === trueValue(). Template: native input type=checkbox role=switch with [checked], [disabled]=$disabled(), [attr.aria-checked]=checked() and (change)=handleChange, then a slider div wrapping a handle div; there is no label input and no aria-label or aria-labelledby input. writeControlValue passes the value straight to setModelValue; handleChange writes falseValue() when checked, otherwise trueValue(), to modelValue, onModelChange and onModelTouched. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/toggle-switch. Public API: UToggleSwitch (class). Owned source-only declarations: ToggleSwitchClassesParams (checked, disabled), toggleSwitchStyleModule (classes root, input, slider, handle). CSS is hand-ported locally with no uix-styles import; it contains a p-invalid selector that classesParams never emits. Root class u-toggle-switch with u-toggle-switch-checked and p-disabled. Theme identity toggleswitch matches componentName and the Aura components registry key toggleswitch. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "purpose": "On/off switch backed by a native checkbox input with role=switch, configurable true and false values, readonly, invalid, a handle template and a ControlValueAccessor contract.",
+      "surface": "UToggleSwitch (selector u-toggle-switch, componentName toggleswitch) is a standalone OnPush component with ViewEncapsulation.None that extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR and U_PARENT_INSTANCE through useExisting, declares the UBind host directive and overrides writeControlValue. It inherits dt, unstyled and pt from UBaseComponent, and the disabled signal input, $disabled and the ControlValueAccessor methods from UBaseEditableHolder. Signal inputs: trueValue (unknown, default true), falseValue (unknown, default false), tabindex (numberAttribute), inputId, name, required, readonly, invalid and autofocus (booleanAttribute, default false), ariaLabel and ariaLabelledBy. Output: onChange emitting UToggleSwitchChangeEvent {originalEvent, checked}. A contentChild #handle template (context UToggleSwitchHandleContext {checked}) replaces the handle content. checked is a plain arrow function returning modelValue() === trueValue(). Template: a native input type=checkbox role=switch bound through uBind to the input pass-through section, with id, checked, disabled, required, name, tabindex, aria-checked, aria-labelledby, aria-label, aria-invalid (set from invalid) and uAutoFocus, then a slider div and a handle div, each bound to its own pass-through section. The host carries data-p-checked, data-p-disabled and data-p, and ngAfterViewChecked binds the host and root sections. handleChange restores the native state and returns when disabled or readonly; otherwise it writes falseValue() when checked and trueValue() when not to modelValue and onModelChange and emits onChange. handleBlur calls onModelTouched, so the control is touched on blur, not on change. The style module imports the shared @ultimate/uix-styles/toggleswitch module and adds only the Angular .ng-invalid.ng-dirty rule; classes root (checked, disabled, invalid), input, slider and handle. Root class u-toggle-switch u-component with u-toggle-switch-checked, p-disabled and p-invalid. Theme identity toggleswitch matches componentName and the Aura components registry key toggleswitch. Root @ultimate/ng re-exports this component and the UToggleSwitchChangeEvent and UToggleSwitchHandleContext types; also exposed via @ultimate/ng/toggle-switch. Style module exports and class-parameter interfaces are source-only internals, not barrel exports.",
       "files": [
         "packages/ng/src/toggle-switch/index.ts",
         "packages/ng/src/toggle-switch/toggle-switch.ts",
         "packages/ng/src/toggle-switch/toggle-switch-style.ts"
       ],
-      "exports": ["@ultimate/ng#UToggleSwitch", "@ultimate/ng/toggle-switch#UToggleSwitch"],
+      "exports": [
+        "@ultimate/ng#UToggleSwitch",
+        "@ultimate/ng/toggle-switch#UToggleSwitch",
+        "@ultimate/ng#UToggleSwitchChangeEvent",
+        "@ultimate/ng/toggle-switch#UToggleSwitchChangeEvent",
+        "@ultimate/ng#UToggleSwitchHandleContext",
+        "@ultimate/ng/toggle-switch#UToggleSwitchHandleContext"
+      ],
       "evidence": [
         {
           "path": "packages/ng/src/toggle-switch/index.ts",
-          "contains": "export { UToggleSwitch }"
+          "contains": "type UToggleSwitchChangeEvent,"
         },
         {
           "path": "packages/ng/src/toggle-switch/toggle-switch.ts",
@@ -723,6 +877,22 @@
         {
           "path": "packages/ng/src/toggle-switch/toggle-switch.ts",
           "contains": "readonly checked = () => this.modelValue() === this.trueValue();"
+        },
+        {
+          "path": "packages/ng/src/toggle-switch/toggle-switch.ts",
+          "contains": "hostDirectives: [UBind],"
+        },
+        {
+          "path": "packages/ng/src/toggle-switch/toggle-switch.ts",
+          "contains": "(blur)=\"handleBlur()\""
+        },
+        {
+          "path": "packages/ng/src/toggle-switch/toggle-switch.ts",
+          "contains": "contentChild<TemplateRef<UToggleSwitchHandleContext>>"
+        },
+        {
+          "path": "packages/ng/src/toggle-switch/toggle-switch-style.ts",
+          "contains": "@ultimate/uix-styles/toggleswitch"
         },
         {
           "path": "packages/ng/src/toggle-switch/toggle-switch.ts",
@@ -877,6 +1047,21 @@
     {
       "id": "package.ultimate.uix-styles.checkbox",
       "batch": "ticket-146",
+      "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
+    },
+    {
+      "id": "package.ultimate.uix-styles.radiobutton",
+      "batch": "ticket-146",
+      "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
+    },
+    {
+      "id": "package.ultimate.ng-core.icons",
+      "batch": "ticket-148",
+      "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
+    },
+    {
+      "id": "package.ultimate.uix-utils.object",
+      "batch": "ticket-144",
       "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
     }
   ],

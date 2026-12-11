@@ -78,16 +78,19 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
       "trueValue",
       "inputRef",
       "internalInputRef",
-      "UTooltip",
-      "never read",
-      "not a forwardRef",
+      "forwardRef",
+      "UCheckboxHandle",
+      "renderIcon",
+      "stopPropagation",
     ],
     "radio-button": [
-      "checked: !checked",
+      "nextChecked is !checked",
       "inputRef",
       "internalInputRef",
       "no value attribute",
-      "not a forwardRef",
+      "forwardRef",
+      "URadioButtonHandle",
+      "@ultimate/uix-styles/radiobutton",
     ],
     "toggle-button": ["onLabel", "offLabel", "data-p-highlight", "Enter", "tabIndex", ":has"],
     "input-switch": [
@@ -107,10 +110,10 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
     ],
     "multi-state-checkbox": [
       "empty",
-      'role="button"',
+      'role="checkbox"',
       "aria-label",
-      "disabled class",
-      "icon key",
+      "nullLabel",
+      "live-region",
       "optionIcon",
     ],
     "tri-state-checkbox": [
@@ -121,17 +124,25 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
       "readOnly",
       "sibling",
     ],
-    rating: ["stars", 'role="radio"', "data-testid", "1 star", "focusedIndex", "toggles"],
+    rating: ["stars", 'role="radio"', "1 star", "cancel", "getElement", "pointerDown"],
     slider: [
       "onSlideEnd",
       "range",
       "orientation",
       'role="slider"',
-      "tabIndex={0}",
+      "tabIndex",
       "SliderClassesParams",
       "stale",
     ],
-    knob: ["onChange(value", "valueTemplate", "PageUp", "offsetX", "touch handling", "KnobProps"],
+    knob: [
+      "onChange(value",
+      "valueTemplate",
+      "PageUp",
+      "offsetX",
+      "touchstart",
+      "KnobProps",
+      "forwardRef",
+    ],
   }))
     for (const term of terms) assert.ok(by(`react.${id}`).surface.includes(term), `${id}: ${term}`);
   const themed = [
@@ -158,7 +169,7 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
   assert.ok(
     by("react.select-button").relationships.includes("package.ultimate.react.toggle-button")
   );
-  assert.ok(by("react.checkbox").relationships.includes("package.ultimate.react.tooltip"));
+  assert.ok(!by("react.checkbox").relationships.includes("package.ultimate.react.tooltip"));
 });
 
 test("aliases, pending targets and product checks keep ticket boundaries and honest claims", () => {

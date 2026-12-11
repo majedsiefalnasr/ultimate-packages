@@ -47,7 +47,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - scripts/inventory/vue-actions.json: ticket #109; scope vue-actions; revision 37aa7ce8525c6f1622127eb1735ec41beb4096c5
 - scripts/inventory/vue-choice-range.json: ticket #115; scope vue-choice-range; revision 638b5a660b62be5b39a9402db09bccc2a9e9d2e4
 - scripts/inventory/vue-collection-presentation.json: ticket #136; scope vue-collection-presentation; revision 3864a1d23b5ef0c5601ff740c104fdec4584d14d
-- scripts/inventory/vue-core.json: ticket #150; scope vue-core-150; revision b9051a6668bf08b91654c23925a41cdcd9b84119
+- scripts/inventory/vue-core.json: ticket #150; scope vue-core-150; revision b771b663b3577147faded76c5720b9768f0c75bf
 - scripts/inventory/vue-disclosure-steps.json: ticket #130; scope vue-disclosure-steps; revision 3864a1d23b5ef0c5601ff740c104fdec4584d14d
 - scripts/inventory/vue-feedback.json: ticket #142; scope vue-feedback; revision fdd42818185ed77ae0c025f732310672581c1cea
 - scripts/inventory/vue-media-containers.json: ticket #139; scope vue-media-containers; revision cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6
@@ -182,7 +182,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.ng.toggle-switch: #113 -> scripts/inventory/angular-choice-range.json#angular.toggle-switch
 - package.ultimate.ng.toolbar: #107 -> scripts/inventory/angular-actions.json#angular.toolbar
 - package.ultimate.ng.tooltip: #122 -> scripts/inventory/angular-overlays-notifications.json#angular.tooltip
-- package.ultimate.react: #108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141 -> aggregate of 87 resolved families (#108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141)
+- package.ultimate.react: #108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141 -> aggregate of 89 resolved families (#108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141)
 - package.ultimate.react-core: #149 -> scripts/inventory/react-core.json#reactcore.root
 - package.ultimate.react-core.base: #149 -> scripts/inventory/react-core.json#reactcore.base
 - package.ultimate.react-core.confirmation: #149 -> scripts/inventory/react-core.json#reactcore.confirmation
@@ -200,6 +200,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.react.autocomplete: #117 -> scripts/inventory/react-option-selection.json#react.autocomplete
 - package.ultimate.react.avatar: #108 -> scripts/inventory/react-actions.json#react.avatar
 - package.ultimate.react.avatar-group: #108 -> scripts/inventory/react-actions.json#react.avatar-group
+- package.ultimate.react.badge: #108 -> scripts/inventory/react-actions.json#react.badge
 - package.ultimate.react.block-ui: #123 -> scripts/inventory/react-overlays-notifications.json#react.block-ui
 - package.ultimate.react.breadcrumb: #126 -> scripts/inventory/react-menu-navigation.json#react.breadcrumb
 - package.ultimate.react.button: #108 -> scripts/inventory/react-actions.json#react.button
@@ -229,6 +230,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.react.image: #138 -> scripts/inventory/react-media-containers.json#react.image
 - package.ultimate.react.inplace: #141 -> scripts/inventory/react-feedback.json#react.inplace
 - package.ultimate.react.input-chips: #111 -> scripts/inventory/react-text-entry.json#react.input-chips
+- package.ultimate.react.input-group: #111 -> scripts/inventory/react-text-entry.json#react.input-group
 - package.ultimate.react.input-mask: #111 -> scripts/inventory/react-text-entry.json#react.input-mask
 - package.ultimate.react.input-number: #120 -> scripts/inventory/react-numeric-date-color-file.json#react.input-number
 - package.ultimate.react.input-otp: #111 -> scripts/inventory/react-text-entry.json#react.input-otp
@@ -308,17 +310,32 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.uix-styled.stylesheet: #145 -> scripts/inventory/styled-runtime.json#uixstyled.stylesheet
 - package.ultimate.uix-styled.utils: #145 -> scripts/inventory/styled-runtime.json#uixstyled.utils
 - package.ultimate.uix-styles: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.root
+- package.ultimate.uix-styles.avatar: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.avatar
 - package.ultimate.uix-styles.badge: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.badge
 - package.ultimate.uix-styles.base: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.base
 - package.ultimate.uix-styles.button: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.button
 - package.ultimate.uix-styles.checkbox: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.checkbox
+- package.ultimate.uix-styles.checkboxgroup: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.checkboxgroup
+- package.ultimate.uix-styles.chip: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.chip
+- package.ultimate.uix-styles.colorpicker: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.colorpicker
 - package.ultimate.uix-styles.dialog: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.dialog
+- package.ultimate.uix-styles.floatlabel: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.floatlabel
+- package.ultimate.uix-styles.iconfield: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.iconfield
+- package.ultimate.uix-styles.iftalabel: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.iftalabel
+- package.ultimate.uix-styles.inputgroup: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.inputgroup
 - package.ultimate.uix-styles.inputnumber: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.inputnumber
 - package.ultimate.uix-styles.inputtext: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.inputtext
+- package.ultimate.uix-styles.knob: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.knob
 - package.ultimate.uix-styles.menu: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.menu
 - package.ultimate.uix-styles.paginator: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.paginator
+- package.ultimate.uix-styles.radiobutton: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.radiobutton
+- package.ultimate.uix-styles.rating: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.rating
 - package.ultimate.uix-styles.root: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.root
+- package.ultimate.uix-styles.slider: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.slider
 - package.ultimate.uix-styles.table: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.table
+- package.ultimate.uix-styles.tag: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.tag
+- package.ultimate.uix-styles.textarea: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.textarea
+- package.ultimate.uix-styles.toggleswitch: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.toggleswitch
 - package.ultimate.uix-styles.tooltip: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.tooltip
 - package.ultimate.uix-styles.virtualscroller: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.virtualscroller
 - package.ultimate.uix-utils: #143, #144 -> aggregate of 10 resolved families (#143, #144)
@@ -332,7 +349,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.uix-utils.scroll-lock: #144 -> scripts/inventory/uix-utils-values.json#uixutils.scroll-lock
 - package.ultimate.uix-utils.uuid: #144 -> scripts/inventory/uix-utils-values.json#uixutils.uuid
 - package.ultimate.uix-utils.zindex: #144 -> scripts/inventory/uix-utils-values.json#uixutils.zindex
-- package.ultimate.vue: #109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142 -> aggregate of 95 resolved families (#109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142)
+- package.ultimate.vue: #109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142 -> aggregate of 96 resolved families (#109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142)
 - package.ultimate.vue-core: #150 -> scripts/inventory/vue-core.json#vuecore.root
 - package.ultimate.vue-core.base: #150 -> scripts/inventory/vue-core.json#vuecore.base
 - package.ultimate.vue-core.directive: #150 -> scripts/inventory/vue-core.json#vuecore.directive
@@ -363,6 +380,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.vue.carousel: #139 -> scripts/inventory/vue-media-containers.json#vue.carousel
 - package.ultimate.vue.cascade-select: #118 -> scripts/inventory/vue-option-selection.json#vue.cascade-select
 - package.ultimate.vue.checkbox: #115 -> scripts/inventory/vue-choice-range.json#vue.checkbox
+- package.ultimate.vue.checkbox-group: #115 -> scripts/inventory/vue-choice-range.json#vue.checkbox-group
 - package.ultimate.vue.chip: #109 -> scripts/inventory/vue-actions.json#vue.chip
 - package.ultimate.vue.color-picker: #121 -> scripts/inventory/vue-numeric-date-color-file.json#vue.color-picker
 - package.ultimate.vue.confirm-dialog: #124 -> scripts/inventory/vue-overlays-notifications.json#vue.confirm-dialog
@@ -444,11 +462,11 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 
 ## References
 
-1868 references; 0 unresolved.
+1945 references; 0 unresolved.
 
 - scripts/inventory/ai.json: 18 references, 0 unresolved
 - scripts/inventory/angular-actions.json: 47 references, 0 unresolved
-- scripts/inventory/angular-choice-range.json: 49 references, 0 unresolved
+- scripts/inventory/angular-choice-range.json: 55 references, 0 unresolved
 - scripts/inventory/angular-collection-presentation.json: 17 references, 0 unresolved
 - scripts/inventory/angular-core.json: 34 references, 0 unresolved
 - scripts/inventory/angular-disclosure-steps.json: 12 references, 0 unresolved
@@ -465,8 +483,8 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - scripts/inventory/data-motion-primitives.json: 31 references, 0 unresolved
 - scripts/inventory/mcp.json: 37 references, 0 unresolved
 - scripts/inventory/metadata-registry.json: 41 references, 0 unresolved
-- scripts/inventory/react-actions.json: 47 references, 0 unresolved
-- scripts/inventory/react-choice-range.json: 48 references, 0 unresolved
+- scripts/inventory/react-actions.json: 54 references, 0 unresolved
+- scripts/inventory/react-choice-range.json: 51 references, 0 unresolved
 - scripts/inventory/react-collection-presentation.json: 22 references, 0 unresolved
 - scripts/inventory/react-core.json: 35 references, 0 unresolved
 - scripts/inventory/react-disclosure-steps.json: 19 references, 0 unresolved
@@ -477,15 +495,15 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - scripts/inventory/react-option-selection.json: 23 references, 0 unresolved
 - scripts/inventory/react-overlays-notifications.json: 83 references, 0 unresolved
 - scripts/inventory/react-table-viewport.json: 34 references, 0 unresolved
-- scripts/inventory/react-text-entry.json: 41 references, 0 unresolved
+- scripts/inventory/react-text-entry.json: 45 references, 0 unresolved
 - scripts/inventory/root-files.json: 0 references, 0 unresolved
-- scripts/inventory/shared-component-styles.json: 37 references, 0 unresolved
+- scripts/inventory/shared-component-styles.json: 82 references, 0 unresolved
 - scripts/inventory/styled-runtime.json: 33 references, 0 unresolved
 - scripts/inventory/theme-contract.json: 20 references, 0 unresolved
 - scripts/inventory/uix-utils-dom.json: 9 references, 0 unresolved
 - scripts/inventory/uix-utils-values.json: 4 references, 0 unresolved
 - scripts/inventory/vue-actions.json: 60 references, 0 unresolved
-- scripts/inventory/vue-choice-range.json: 46 references, 0 unresolved
+- scripts/inventory/vue-choice-range.json: 58 references, 0 unresolved
 - scripts/inventory/vue-collection-presentation.json: 25 references, 0 unresolved
 - scripts/inventory/vue-core.json: 32 references, 0 unresolved
 - scripts/inventory/vue-disclosure-steps.json: 30 references, 0 unresolved

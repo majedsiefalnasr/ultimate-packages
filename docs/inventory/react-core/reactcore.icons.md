@@ -6,11 +6,11 @@ Framework: react; availability: public
 
 ## Authored interpretation
 
-Small SVG icon components shared by React components.
+Small SVG icon components and the custom-icon renderer shared by React components.
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). Root exports USpinnerIcon, UTimesIcon, UWindowMaximizeIcon, UWindowMinimizeIcon, UCheckIcon and the type IconProps (className, label, spin). USpinnerIcon sets role img, aria-label and the u-icon-spin class.
+See [authored signatures and interpretation](README.md). Root exports USpinnerIcon, UTimesIcon, UWindowMaximizeIcon, UWindowMinimizeIcon, UCheckIcon, the type IconProps (className, label, spin), and renderIcon with the types UIconSource (a class string rendered on a span, an element cloned with the icon props, or a function of the icon props) and UIconSlotProps. USpinnerIcon sets role img, aria-label and the u-icon-spin class. UCheckIcon forwards the remaining svg props and supports spin. renderIcon merges the slot class with the custom icon's class and is shared by UCheckbox and URating.
 
 ## Public exports
 
@@ -20,6 +20,9 @@ See [authored signatures and interpretation](README.md). Root exports USpinnerIc
 @ultimate/react-core#UWindowMinimizeIcon
 @ultimate/react-core#UCheckIcon
 @ultimate/react-core#IconProps
+@ultimate/react-core#renderIcon
+@ultimate/react-core#UIconSlotProps
+@ultimate/react-core#UIconSource
 
 ## Owned source and evidence
 
@@ -29,6 +32,7 @@ packages/react-core/src/icons/spinner-icon.tsx
 packages/react-core/src/icons/times-icon.tsx
 packages/react-core/src/icons/window-maximize-icon.tsx
 packages/react-core/src/icons/window-minimize-icon.tsx
+packages/react-core/src/icons/render-icon.tsx
 
 ```text
 packages/react-core/src/icons/spinner-icon.tsx: export function USpinnerIcon(
@@ -36,6 +40,7 @@ packages/react-core/src/icons/check-icon.tsx: export function UCheckIcon(
 packages/react-core/src/icons/times-icon.tsx: export function UTimesIcon(
 packages/react-core/src/icons/window-maximize-icon.tsx: export function UWindowMaximizeIcon(
 packages/react-core/src/icons/window-minimize-icon.tsx: export function UWindowMinimizeIcon(
+packages/react-core/src/icons/render-icon.tsx: export function renderIcon(
 ```
 
 ## Relationships

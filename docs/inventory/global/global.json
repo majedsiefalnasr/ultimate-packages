@@ -1,7 +1,18 @@
 {
-  "complete": true,
+  "complete": false,
   "ownerReview": "required",
-  "problems": [],
+  "problems": [
+    {
+      "kind": "scoped",
+      "subject": "scripts/inventory/angular-choice-range.json",
+      "detail": "disposition: packages/ng/src/radio-button/index.spec.ts: Expected exactly one record owner or reasoned disposition"
+    },
+    {
+      "kind": "scoped",
+      "subject": "scripts/inventory/react-choice-range.json",
+      "detail": "disposition: packages/react/src/radio-button/index.spec.tsx: Expected exactly one record owner or reasoned disposition"
+    }
+  ],
   "coverageInput": {
     "path": "scripts/inventory/package-coverage.json",
     "revision": "81ed699f"
@@ -33,7 +44,7 @@
       "revision": "d2e8101bf77e8e440c7166211ad5eae0e0ac6df8",
       "records": 8,
       "aliases": 8,
-      "pending": 6
+      "pending": 9
     },
     {
       "path": "scripts/inventory/angular-collection-presentation.json",
@@ -184,9 +195,9 @@
       "scope": "react-actions",
       "ticket": 108,
       "revision": "c7a8d706e9ebfb22ebf6cc6635a77819cce95576",
-      "records": 8,
-      "aliases": 8,
-      "pending": 7
+      "records": 9,
+      "aliases": 9,
+      "pending": 8
     },
     {
       "path": "scripts/inventory/react-choice-range.json",
@@ -195,7 +206,7 @@
       "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
       "records": 10,
       "aliases": 10,
-      "pending": 6
+      "pending": 7
     },
     {
       "path": "scripts/inventory/react-collection-presentation.json",
@@ -292,8 +303,8 @@
       "scope": "react-text-entry",
       "ticket": 111,
       "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-      "records": 9,
-      "aliases": 9,
+      "records": 10,
+      "aliases": 10,
       "pending": 5
     },
     {
@@ -310,8 +321,8 @@
       "scope": "shared-component-styles-146",
       "ticket": 146,
       "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
-      "records": 13,
-      "aliases": 14,
+      "records": 28,
+      "aliases": 29,
       "pending": 1
     },
     {
@@ -364,9 +375,9 @@
       "scope": "vue-choice-range",
       "ticket": 115,
       "revision": "638b5a660b62be5b39a9402db09bccc2a9e9d2e4",
-      "records": 8,
-      "aliases": 8,
-      "pending": 8
+      "records": 9,
+      "aliases": 9,
+      "pending": 11
     },
     {
       "path": "scripts/inventory/vue-collection-presentation.json",
@@ -381,7 +392,7 @@
       "path": "scripts/inventory/vue-core.json",
       "scope": "vue-core-150",
       "ticket": 150,
-      "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+      "revision": "b771b663b3577147faded76c5720b9768f0c75bf",
       "records": 12,
       "aliases": 13,
       "pending": 9
@@ -1082,7 +1093,7 @@
     {
       "id": "package.ultimate.react",
       "owner": "#108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141",
-      "resolution": "aggregate of 87 resolved families (#108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141)"
+      "resolution": "aggregate of 89 resolved families (#108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141)"
     },
     {
       "id": "package.ultimate.react-core",
@@ -1168,6 +1179,11 @@
       "id": "package.ultimate.react.avatar-group",
       "owner": "#108",
       "resolution": "scripts/inventory/react-actions.json#react.avatar-group"
+    },
+    {
+      "id": "package.ultimate.react.badge",
+      "owner": "#108",
+      "resolution": "scripts/inventory/react-actions.json#react.badge"
     },
     {
       "id": "package.ultimate.react.block-ui",
@@ -1313,6 +1329,11 @@
       "id": "package.ultimate.react.input-chips",
       "owner": "#111",
       "resolution": "scripts/inventory/react-text-entry.json#react.input-chips"
+    },
+    {
+      "id": "package.ultimate.react.input-group",
+      "owner": "#111",
+      "resolution": "scripts/inventory/react-text-entry.json#react.input-group"
     },
     {
       "id": "package.ultimate.react.input-mask",
@@ -1710,6 +1731,11 @@
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root"
     },
     {
+      "id": "package.ultimate.uix-styles.avatar",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.avatar"
+    },
+    {
       "id": "package.ultimate.uix-styles.badge",
       "owner": "#146",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.badge"
@@ -1730,9 +1756,44 @@
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox"
     },
     {
+      "id": "package.ultimate.uix-styles.checkboxgroup",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkboxgroup"
+    },
+    {
+      "id": "package.ultimate.uix-styles.chip",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.chip"
+    },
+    {
+      "id": "package.ultimate.uix-styles.colorpicker",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.colorpicker"
+    },
+    {
       "id": "package.ultimate.uix-styles.dialog",
       "owner": "#146",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.dialog"
+    },
+    {
+      "id": "package.ultimate.uix-styles.floatlabel",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.floatlabel"
+    },
+    {
+      "id": "package.ultimate.uix-styles.iconfield",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.iconfield"
+    },
+    {
+      "id": "package.ultimate.uix-styles.iftalabel",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.iftalabel"
+    },
+    {
+      "id": "package.ultimate.uix-styles.inputgroup",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.inputgroup"
     },
     {
       "id": "package.ultimate.uix-styles.inputnumber",
@@ -1745,6 +1806,11 @@
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.inputtext"
     },
     {
+      "id": "package.ultimate.uix-styles.knob",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.knob"
+    },
+    {
       "id": "package.ultimate.uix-styles.menu",
       "owner": "#146",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.menu"
@@ -1755,14 +1821,44 @@
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.paginator"
     },
     {
+      "id": "package.ultimate.uix-styles.radiobutton",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton"
+    },
+    {
+      "id": "package.ultimate.uix-styles.rating",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.rating"
+    },
+    {
       "id": "package.ultimate.uix-styles.root",
       "owner": "#146",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root"
     },
     {
+      "id": "package.ultimate.uix-styles.slider",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.slider"
+    },
+    {
       "id": "package.ultimate.uix-styles.table",
       "owner": "#146",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.table"
+    },
+    {
+      "id": "package.ultimate.uix-styles.tag",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.tag"
+    },
+    {
+      "id": "package.ultimate.uix-styles.textarea",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.textarea"
+    },
+    {
+      "id": "package.ultimate.uix-styles.toggleswitch",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.toggleswitch"
     },
     {
       "id": "package.ultimate.uix-styles.tooltip",
@@ -1832,7 +1928,7 @@
     {
       "id": "package.ultimate.vue",
       "owner": "#109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142",
-      "resolution": "aggregate of 95 resolved families (#109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142)"
+      "resolution": "aggregate of 96 resolved families (#109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142)"
     },
     {
       "id": "package.ultimate.vue-core",
@@ -1983,6 +2079,11 @@
       "id": "package.ultimate.vue.checkbox",
       "owner": "#115",
       "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox"
+    },
+    {
+      "id": "package.ultimate.vue.checkbox-group",
+      "owner": "#115",
+      "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox-group"
     },
     {
       "id": "package.ultimate.vue.chip",
@@ -2924,6 +3025,14 @@
       "from": "scripts/inventory/angular-choice-range.json",
       "origin": "pending",
       "source": "angular-choice-range",
+      "target": "package.ultimate.ng-core.icons",
+      "resolution": "scripts/inventory/angular-core.json#ngcore.icons",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "pending",
+      "source": "angular-choice-range",
       "target": "package.ultimate.ng-core.model-holder",
       "resolution": "scripts/inventory/angular-core.json#ngcore.model-holder",
       "via": "alias"
@@ -2942,6 +3051,22 @@
       "source": "angular-choice-range",
       "target": "package.ultimate.uix-styles.checkbox",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "pending",
+      "source": "angular-choice-range",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "pending",
+      "source": "angular-choice-range",
+      "target": "package.ultimate.uix-utils.object",
+      "resolution": "scripts/inventory/uix-utils-values.json#uixutils.object",
       "via": "alias"
     },
     {
@@ -2966,6 +3091,14 @@
       "source": "angular.checkbox",
       "target": "package.ultimate.ng-core.basecomponent",
       "resolution": "scripts/inventory/angular-core.json#ngcore.basecomponent",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "relationship",
+      "source": "angular.checkbox",
+      "target": "package.ultimate.ng-core.icons",
+      "resolution": "scripts/inventory/angular-core.json#ngcore.icons",
       "via": "alias"
     },
     {
@@ -2998,6 +3131,14 @@
       "source": "angular.checkbox",
       "target": "package.ultimate.uix-styles.checkbox",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "relationship",
+      "source": "angular.checkbox",
+      "target": "package.ultimate.uix-utils.object",
+      "resolution": "scripts/inventory/uix-utils-values.json#uixutils.object",
       "via": "alias"
     },
     {
@@ -3078,6 +3219,14 @@
       "source": "angular.radio-button",
       "target": "package.ultimate.themes.presets",
       "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "relationship",
+      "source": "angular.radio-button",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
       "via": "alias"
     },
     {
@@ -8010,6 +8159,14 @@
     },
     {
       "from": "scripts/inventory/react-actions.json",
+      "origin": "pending",
+      "source": "react-actions",
+      "target": "package.ultimate.uix-styles.badge",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.badge",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-actions.json",
       "origin": "relationship",
       "source": "react.avatar",
       "target": "package.ultimate.react-core.base",
@@ -8083,6 +8240,46 @@
     {
       "from": "scripts/inventory/react-actions.json",
       "origin": "relationship",
+      "source": "react.badge",
+      "target": "package.ultimate.react-core.base",
+      "resolution": "scripts/inventory/react-core.json#reactcore.base",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-actions.json",
+      "origin": "relationship",
+      "source": "react.badge",
+      "target": "package.ultimate.react-core.styling",
+      "resolution": "scripts/inventory/react-core.json#reactcore.styling",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-actions.json",
+      "origin": "relationship",
+      "source": "react.badge",
+      "target": "package.ultimate.react.badge",
+      "resolution": "scripts/inventory/react-actions.json#react.badge",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-actions.json",
+      "origin": "relationship",
+      "source": "react.badge",
+      "target": "package.ultimate.themes.presets",
+      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-actions.json",
+      "origin": "relationship",
+      "source": "react.badge",
+      "target": "package.ultimate.uix-styles.badge",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.badge",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-actions.json",
+      "origin": "relationship",
       "source": "react.button",
       "target": "package.ultimate.component-metadata.records",
       "resolution": "scripts/inventory/metadata-registry.json#metadata.root",
@@ -8110,6 +8307,14 @@
       "source": "react.button",
       "target": "package.ultimate.react-core.styling",
       "resolution": "scripts/inventory/react-core.json#reactcore.styling",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-actions.json",
+      "origin": "relationship",
+      "source": "react.button",
+      "target": "package.ultimate.react.badge",
+      "resolution": "scripts/inventory/react-actions.json#react.badge",
       "via": "alias"
     },
     {
@@ -8364,16 +8569,24 @@
       "from": "scripts/inventory/react-choice-range.json",
       "origin": "pending",
       "source": "react-choice-range",
-      "target": "package.ultimate.react.tooltip",
-      "resolution": "scripts/inventory/react-overlays-notifications.json#react.tooltip",
+      "target": "package.ultimate.themes.presets",
+      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
       "via": "alias"
     },
     {
       "from": "scripts/inventory/react-choice-range.json",
       "origin": "pending",
       "source": "react-choice-range",
-      "target": "package.ultimate.themes.presets",
-      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "target": "package.ultimate.uix-styles.checkbox",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-choice-range.json",
+      "origin": "pending",
+      "source": "react-choice-range",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
       "via": "alias"
     },
     {
@@ -8420,16 +8633,16 @@
       "from": "scripts/inventory/react-choice-range.json",
       "origin": "relationship",
       "source": "react.checkbox",
-      "target": "package.ultimate.react.tooltip",
-      "resolution": "scripts/inventory/react-overlays-notifications.json#react.tooltip",
+      "target": "package.ultimate.themes.presets",
+      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
       "via": "alias"
     },
     {
       "from": "scripts/inventory/react-choice-range.json",
       "origin": "relationship",
       "source": "react.checkbox",
-      "target": "package.ultimate.themes.presets",
-      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "target": "package.ultimate.uix-styles.checkbox",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox",
       "via": "alias"
     },
     {
@@ -8547,9 +8760,25 @@
     {
       "from": "scripts/inventory/react-choice-range.json",
       "origin": "relationship",
+      "source": "react.radio-button",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-choice-range.json",
+      "origin": "relationship",
       "source": "react.rating",
       "target": "package.ultimate.react-core.base",
       "resolution": "scripts/inventory/react-core.json#reactcore.base",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-choice-range.json",
+      "origin": "relationship",
+      "source": "react.rating",
+      "target": "package.ultimate.react-core.icons",
+      "resolution": "scripts/inventory/react-core.json#reactcore.icons",
       "via": "alias"
     },
     {
@@ -11779,6 +12008,22 @@
     {
       "from": "scripts/inventory/react-text-entry.json",
       "origin": "relationship",
+      "source": "react.input-group",
+      "target": "package.ultimate.react.input-group",
+      "resolution": "scripts/inventory/react-text-entry.json#react.input-group",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-text-entry.json",
+      "origin": "relationship",
+      "source": "react.input-group",
+      "target": "package.ultimate.themes.presets",
+      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-text-entry.json",
+      "origin": "relationship",
       "source": "react.input-mask",
       "target": "package.ultimate.react-core.base",
       "resolution": "scripts/inventory/react-core.json#reactcore.base",
@@ -11923,6 +12168,22 @@
     {
       "from": "scripts/inventory/react-text-entry.json",
       "origin": "relationship",
+      "source": "react.mention",
+      "target": "package.ultimate.themes.presets",
+      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-text-entry.json",
+      "origin": "relationship",
+      "source": "react.mention",
+      "target": "react.input-textarea",
+      "resolution": "scripts/inventory/react-text-entry.json#react.input-textarea",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/react-text-entry.json",
+      "origin": "relationship",
       "source": "react.password",
       "target": "package.ultimate.react-core.base",
       "resolution": "scripts/inventory/react-core.json#reactcore.base",
@@ -11971,6 +12232,22 @@
     {
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
+      "source": "uixstyles.avatar",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.avatar",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
       "source": "uixstyles.badge",
       "target": "package.ultimate.uix-styled.root",
       "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
@@ -12035,6 +12312,54 @@
     {
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
+      "source": "uixstyles.checkboxgroup",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.checkboxgroup",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.chip",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.chip",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.colorpicker",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.colorpicker",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
       "source": "uixstyles.dialog",
       "target": "package.ultimate.uix-styled.root",
       "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
@@ -12044,6 +12369,70 @@
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
       "source": "uixstyles.dialog",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.floatlabel",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.floatlabel",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.iconfield",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.iconfield",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.iftalabel",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.iftalabel",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.inputgroup",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.inputgroup",
       "target": "uixstyles.root",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
       "via": "record"
@@ -12083,6 +12472,22 @@
     {
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
+      "source": "uixstyles.knob",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.knob",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
       "source": "uixstyles.menu",
       "target": "package.ultimate.uix-styled.root",
       "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
@@ -12110,6 +12515,46 @@
       "source": "uixstyles.paginator",
       "target": "uixstyles.root",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.radiobutton",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.radiobutton",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.rating",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.rating",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.avatar",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.avatar",
       "via": "record"
     },
     {
@@ -12148,8 +12593,64 @@
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
       "source": "uixstyles.root",
+      "target": "uixstyles.checkboxgroup",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkboxgroup",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.chip",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.chip",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.colorpicker",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.colorpicker",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
       "target": "uixstyles.dialog",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.dialog",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.floatlabel",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.floatlabel",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.iconfield",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.iconfield",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.iftalabel",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.iftalabel",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.inputgroup",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.inputgroup",
       "via": "record"
     },
     {
@@ -12172,6 +12673,14 @@
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
       "source": "uixstyles.root",
+      "target": "uixstyles.knob",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.knob",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
       "target": "uixstyles.menu",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.menu",
       "via": "record"
@@ -12188,8 +12697,56 @@
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
       "source": "uixstyles.root",
+      "target": "uixstyles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.rating",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.rating",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.slider",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.slider",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
       "target": "uixstyles.table",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.table",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.tag",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.tag",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.textarea",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.textarea",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.toggleswitch",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.toggleswitch",
       "via": "record"
     },
     {
@@ -12211,6 +12768,22 @@
     {
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
+      "source": "uixstyles.slider",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.slider",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
       "source": "uixstyles.table",
       "target": "package.ultimate.uix-styled.root",
       "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
@@ -12220,6 +12793,54 @@
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
       "source": "uixstyles.table",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.tag",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.tag",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.textarea",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.textarea",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.toggleswitch",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.toggleswitch",
       "target": "uixstyles.root",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
       "via": "record"
@@ -13292,9 +13913,33 @@
       "from": "scripts/inventory/vue-choice-range.json",
       "origin": "pending",
       "source": "vue-choice-range",
+      "target": "package.ultimate.uix-styles.checkboxgroup",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkboxgroup",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "pending",
+      "source": "vue-choice-range",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "pending",
+      "source": "vue-choice-range",
       "target": "package.ultimate.uix-utils.object",
       "resolution": "scripts/inventory/uix-utils-values.json#uixutils.object",
       "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "pending",
+      "source": "vue-choice-range",
+      "target": "package.ultimate.uix-utils.root",
+      "resolution": "scripts/inventory/root-files.json#files",
+      "via": "files"
     },
     {
       "from": "scripts/inventory/vue-choice-range.json",
@@ -13356,6 +14001,14 @@
       "from": "scripts/inventory/vue-choice-range.json",
       "origin": "relationship",
       "source": "vue.checkbox",
+      "target": "package.ultimate.uix-utils.object",
+      "resolution": "scripts/inventory/uix-utils-values.json#uixutils.object",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox",
       "target": "package.ultimate.vue-core.base",
       "resolution": "scripts/inventory/vue-core.json#vuecore.base",
       "via": "alias"
@@ -13382,6 +14035,62 @@
       "source": "vue.checkbox",
       "target": "package.ultimate.vue.checkbox",
       "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox",
+      "target": "package.ultimate.vue.checkbox-group",
+      "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox-group",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.uix-styles.checkboxgroup",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkboxgroup",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.uix-utils.root",
+      "resolution": "scripts/inventory/root-files.json#files",
+      "via": "files"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.vue-core.base",
+      "resolution": "scripts/inventory/vue-core.json#vuecore.base",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.vue-core.styling",
+      "resolution": "scripts/inventory/vue-core.json#vuecore.styling",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.vue.checkbox",
+      "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.vue.checkbox-group",
+      "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox-group",
       "via": "alias"
     },
     {
@@ -13422,6 +14131,14 @@
       "source": "vue.radio-button",
       "target": "package.ultimate.themes.presets",
       "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.radio-button",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
       "via": "alias"
     },
     {

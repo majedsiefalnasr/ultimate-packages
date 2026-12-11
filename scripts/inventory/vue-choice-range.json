@@ -7,6 +7,7 @@
       "path": "packages/vue",
       "roots": [
         "packages/vue/src/checkbox",
+        "packages/vue/src/checkbox-group",
         "packages/vue/src/radio-button",
         "packages/vue/src/toggle-button",
         "packages/vue/src/toggle-switch",
@@ -23,6 +24,14 @@
         {
           "subpath": "./checkbox",
           "source": "packages/vue/src/checkbox/index.ts"
+        },
+        {
+          "subpath": ".",
+          "source": "packages/vue/src/checkbox-group/index.ts"
+        },
+        {
+          "subpath": "./checkbox-group",
+          "source": "packages/vue/src/checkbox-group/index.ts"
         },
         {
           "subpath": ".",
@@ -89,8 +98,8 @@
       "name": "Vue UCheckbox",
       "framework": "vue",
       "availability": "public",
-      "purpose": "Native checkbox input with a decorative check or minus box, supporting binary mode, array-membership mode and an indeterminate state.",
-      "surface": "UCheckbox (Options API SFC Checkbox.vue, name \"UCheckbox\") and createBaseCheckbox (BaseCheckbox.ts) plus checkboxStyleModule and CheckboxClassesParams (checkbox-style.ts; not re-exported from index.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. Declared props: value, binary, indeterminate, trueValue, falseValue, disabled, readonly, required, tabindex, inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, invalid, name (plus inherited size, fluid, variant, modelValue, defaultValue). Emits declared: change, focus, blur, update:indeterminate. Template: root div with one native input type=\"checkbox\" (id, value, name, checked, tabindex, disabled, readonly, required, aria-labelledby, aria-label, aria-invalid set from invalid) and a decorative box div rendering UCheckIcon when checked or UMinusIcon when dIndeterminate; no slots. Only @change is bound on the input: onFocus and onBlur methods exist, but no template listener calls them, so focus and blur are declared in emits and never emitted. checked is false whenever dIndeterminate is true; otherwise binary mode compares dValue with trueValue and non-binary mode requires an array dValue that includes value. onChange returns before writing when disabled or readonly; binary mode writes trueValue when indeterminate or unchecked and falseValue when checked; array mode filters value out when checked or indeterminate and appends it otherwise; when dIndeterminate it then clears it and emits update:indeterminate false; then writeValue(newValue, event) and change with the native event. updateIndeterminate copies dIndeterminate to the native input.indeterminate in mounted, updated and the indeterminate watcher. styleParams passes checked, disabled, invalid, variant (resolvedVariant) and size, so the inherited size prop is read: the root renders u-checkbox with u-checkbox-checked, p-disabled, p-invalid, p-variant-filled (variant filled), u-checkbox-sm (size small) and u-checkbox-lg (size large). The css includes the style string imported from @ultimate/uix-styles/checkbox. A checkbox group is not ported (source comment). writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. Style module registered as checkbox. checkbox.api.mdx is generated documentation and is excluded.",
+      "purpose": "Native checkbox input with a decorative check or minus box, supporting binary mode, array-membership mode, an indeterminate state, an icon slot, pass-through and a UCheckboxGroup context.",
+      "surface": "UCheckbox (Options API SFC Checkbox.vue, name \"UCheckbox\", inheritAttrs false) and createBaseCheckbox (BaseCheckbox.ts) plus checkboxStyleModule and CheckboxClassesParams (checkbox-style.ts; not re-exported from index.ts). Base factory chain: createBaseCheckbox extends createBaseInput({componentName: \"checkbox\", styleModule: checkboxStyleModule}) (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), so cx, style registration under the Aura checkbox key, unstyled, per-instance dt and pt come from the shared base chain with no local cx or mounted shadow. Declared props: value, binary, indeterminate, trueValue, falseValue, disabled, readonly, required, tabindex, inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, invalid, name (plus inherited size, fluid, variant, modelValue, defaultValue). Emits: change, focus, blur, update:indeterminate; the input binds @focus, @blur and @change, so focus and blur are emitted with the native event. Template: a root div (cx root, data-p-checked, data-p-indeterminate, data-p-disabled, data-p, and getPTOptions('root'), which resolves through ptmi('root')) holding a native input type=\"checkbox\" (id, cx input plus inputClass, inputStyle, value, name (the group's name inside a group), checked, tabindex, disabled, readonly, required, aria-labelledby, aria-label, aria-invalid when invalid, pt input) and a decorative box div (pt box) whose icon slot (scoped checked, indeterminate, class and dataP) defaults to UCheckIcon when checked or UMinusIcon when dIndeterminate, each aria-hidden with the pt icon section. Pass-through sections get the context {checked, indeterminate, disabled}. Group context: the component injects $pcCheckboxGroup (default undefined); inside a UCheckboxGroup it reads the group's dValue, uses its groupName and shows its invalid state, and a change is written through the group's writeValue. checked is false whenever dIndeterminate is true; otherwise binary mode compares the value with trueValue and array mode uses contains(value, current value) from @ultimate/uix-utils/object. onChange restores the native checked and indeterminate state and returns when disabled or readonly; binary mode writes trueValue when indeterminate or unchecked and falseValue when checked; array mode filters value out with equals when checked or indeterminate and appends it otherwise; when dIndeterminate it then clears it and emits update:indeterminate false; then it calls writeValue(newValue, event) on the group or on itself and emits change with the native event. updateIndeterminate copies dIndeterminate to the native input.indeterminate in mounted, updated and the indeterminate watcher. styleParams passes checked, disabled, invalid (the group's inside a group), variant (resolvedVariant) and size: the root renders u-checkbox u-component with u-checkbox-checked, p-disabled, p-invalid, p-variant-filled (variant filled), u-checkbox-sm u-inputfield-sm (size small) and u-checkbox-lg u-inputfield-lg (size large); data-p lists the component's own invalid flag and the checked, disabled, filled and size flags. The css includes the style string imported from @ultimate/uix-styles/checkbox. The @primevue/forms integration is not ported (left to the separate Vue Forms spec). writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. Style module registered as checkbox. checkbox.api.mdx is generated documentation and is excluded.",
       "files": [
         "packages/vue/src/checkbox/BaseCheckbox.ts",
         "packages/vue/src/checkbox/Checkbox.vue",
@@ -114,7 +123,27 @@
         },
         {
           "path": "packages/vue/src/checkbox/Checkbox.vue",
+          "contains": "@focus=\"onFocus\""
+        },
+        {
+          "path": "packages/vue/src/checkbox/Checkbox.vue",
           "contains": "@change=\"onChange\""
+        },
+        {
+          "path": "packages/vue/src/checkbox/Checkbox.vue",
+          "contains": "inheritAttrs: false,"
+        },
+        {
+          "path": "packages/vue/src/checkbox/Checkbox.vue",
+          "contains": "$pcCheckboxGroup: { default: undefined },"
+        },
+        {
+          "path": "packages/vue/src/checkbox/Checkbox.vue",
+          "contains": "const resolve = key === \"root\" ? this.ptmi : this.ptm;"
+        },
+        {
+          "path": "packages/vue/src/checkbox/Checkbox.vue",
+          "contains": "name=\"icon\""
         },
         {
           "path": "packages/vue/src/checkbox/Checkbox.vue",
@@ -122,7 +151,7 @@
         },
         {
           "path": "packages/vue/src/checkbox/BaseCheckbox.ts",
-          "contains": "extends: createBaseInput(),"
+          "contains": "extends: createBaseInput({ componentName: \"checkbox\", styleModule: checkboxStyleModule }),"
         },
         {
           "path": "packages/vue/src/checkbox/checkbox-style.ts",
@@ -134,7 +163,7 @@
         },
         {
           "path": "packages/vue/src/checkbox/checkbox-style.ts",
-          "contains": "\"u-checkbox-sm\""
+          "contains": "\"u-checkbox-sm u-inputfield-sm\": size === \"small\","
         },
         {
           "path": "packages/vue/src/checkbox/index.ts",
@@ -156,12 +185,14 @@
         "package.ultimate.vue-core.icons",
         "package.ultimate.themes.presets",
         "package.ultimate.uix-styles.checkbox",
-        "package.ultimate.component-metadata.records"
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.uix-utils.object",
+        "package.ultimate.vue.checkbox-group"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -180,12 +211,110 @@
       ]
     },
     {
+      "id": "vue.checkbox-group",
+      "name": "Vue UCheckboxGroup",
+      "framework": "vue",
+      "availability": "public",
+      "purpose": "Container that holds one array value for the UCheckbox components in its slot, with a shared input name and invalid state.",
+      "surface": "UCheckboxGroup (Options API SFC CheckboxGroup.vue, name \"UCheckboxGroup\", inheritAttrs false) and createBaseCheckboxGroup (BaseCheckboxGroup.ts) plus checkboxGroupStyleModule (checkbox-group-style.ts; not re-exported from index.ts). Base factory chain: createBaseCheckboxGroup extends createBaseEditableHolder({componentName: \"checkboxgroup\", styleModule: checkboxGroupStyleModule}) (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), as PrimeVue 4.5.5's BaseCheckboxGroup does, so cx, unstyled, per-instance dt and pt come from the shared base chain. Declared props: name and invalid (plus the inherited modelValue and defaultValue). It provides itself as $pcCheckboxGroup, which every child UCheckbox injects: children read dValue, write through writeValue, and take groupName and invalid. groupName starts as the name prop; mounted fills it with uuid('checkbox-group-') from @ultimate/uix-utils when no name is passed, and the name watcher does the same when name is cleared. Template: a root div with cx('root') and ptmi('root') around the default slot. checkboxGroupStyleModule imports the shared @ultimate/uix-styles/checkboxgroup module (.u-checkbox-group, display inline-flex) and defines the root class u-checkbox-group u-component. The Aura preset has no checkboxgroup key, so no theme link is recorded, and component-metadata has no CheckboxGroup record. The @primevue/forms integration is not ported (left to the separate Vue Forms spec). The group is Vue-only: PrimeNG and PrimeReact have no CheckboxGroup (ADR-106). UCheckboxGroup and createBaseCheckboxGroup are named exports from both @ultimate/vue and @ultimate/vue/checkbox-group.",
+      "files": [
+        "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+        "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+        "packages/vue/src/checkbox-group/index.ts",
+        "packages/vue/src/checkbox-group/checkbox-group-style.ts"
+      ],
+      "exports": [
+        "@ultimate/vue#UCheckboxGroup",
+        "@ultimate/vue/checkbox-group#UCheckboxGroup",
+        "@ultimate/vue#createBaseCheckboxGroup",
+        "@ultimate/vue/checkbox-group#createBaseCheckboxGroup"
+      ],
+      "evidence": [
+        {
+          "path": "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+          "contains": "name: \"UCheckboxGroup\""
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+          "contains": "inheritAttrs: false,"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+          "contains": "v-bind=\"ptmi('root')\""
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+          "contains": "this.groupName = this.groupName || uuid(\"checkbox-group-\");"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+          "contains": "extends: createBaseEditableHolder({"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+          "contains": "componentName: \"checkboxgroup\","
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+          "contains": "return { $pcCheckboxGroup: this };"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/checkbox-group-style.ts",
+          "contains": "import { style as checkboxGroupCss } from \"@ultimate/uix-styles/checkboxgroup\";"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/checkbox-group-style.ts",
+          "contains": "export const checkboxGroupStyleModule"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/index.ts",
+          "contains": "createBaseCheckboxGroup"
+        },
+        {
+          "path": "packages/vue/src/index.ts",
+          "contains": "export * from \"./checkbox-group\";"
+        },
+        {
+          "path": "packages/vue/package.json",
+          "contains": "\"./checkbox-group\": {"
+        }
+      ],
+      "relationships": [
+        "package.ultimate.vue.checkbox-group",
+        "package.ultimate.vue-core.base",
+        "package.ultimate.vue-core.styling",
+        "package.ultimate.vue.checkbox",
+        "package.ultimate.uix-styles.checkboxgroup",
+        "package.ultimate.uix-utils.root"
+      ],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
+        },
+        {
+          "state": "not-run",
+          "behavior": "Bounded Vue product spec for the checkbox group was not executed for this inventory.",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/checkbox-group/",
+          "outcome": "not-run",
+          "revision": "4030a6a93a3892f939f5a10a3521909422c8e033",
+          "limitations": "This inventory records source facts only; no product test result is claimed here. Presence of the spec file is not pass evidence."
+        },
+        {
+          "state": "ci-enforced",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+        }
+      ]
+    },
+    {
       "id": "vue.radio-button",
       "name": "Vue URadioButton",
       "framework": "vue",
       "availability": "public",
-      "purpose": "Native radio input with a decorative circle, holding either its own value or, in binary mode, a boolean.",
-      "surface": "URadioButton (Options API SFC RadioButton.vue, name \"URadioButton\") and createBaseRadioButton (BaseRadioButton.ts) plus radioButtonStyleModule and RadioButtonClassesParams (radio-button-style.ts; not re-exported from index.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. Declared props: value, binary, readonly, tabindex, inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, disabled, required, invalid, name (plus inherited size, fluid, variant, modelValue, defaultValue). The template never reads the inherited size, fluid or variant props. Emits change (native event), focus and blur (native events). Template: root div with one native input type=\"radio\" (id, value, name, checked, tabindex, disabled, readonly, required, aria-labelledby, aria-label, aria-invalid set from invalid) with @change, @focus and @blur bound, and a decorative box div containing an icon div; no slots. checked is dValue != null and (binary ? !!dValue : dValue === value). onChange returns before writing when disabled or readonly; it writes !checked in binary mode and value otherwise, then emits change. styleParams passes checked, disabled and invalid; the root renders u-radio-button with u-radio-button-checked, p-disabled and p-invalid. A radio group is not ported (source comment). writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. The css is hand-ported in radio-button-style.ts rather than imported from uix-styles. Style module registered as radiobutton.",
+      "purpose": "Native radio input with a decorative circle, holding either its own value or, in binary mode, a boolean, with focus and blur events and pass-through.",
+      "surface": "URadioButton (Options API SFC RadioButton.vue, name URadioButton, inheritAttrs false, emits change, focus and blur) and createBaseRadioButton (BaseRadioButton.ts) plus radioButtonStyleModule and RadioButtonClassesParams (radio-button-style.ts; not re-exported from index.ts). createBaseRadioButton extends createBaseInput({componentName: 'radiobutton', styleModule: radioButtonStyleModule}) from vue-core, so cx, style registration under the Aura radiobutton key, unstyled, per-instance dt, pt, size and variant (resolvedVariant) come from the base chain. Props: value (any, default null), binary, readonly, tabindex (Number), inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, disabled, required, invalid and name, plus size and variant from the base. checked is dValue != null && (binary ? !!dValue : dValue === value), a strict === comparison (ADR-107). onChange does nothing while disabled or readonly; otherwise it writes value (or !checked in binary mode) through writeValue, calls clearSiblings and emits change. clearSiblings uses a module-level Set of mounted radios (added in mounted, removed in beforeUnmount) and sets dValue to null on the other radios with the same name and the same input form; it emits no update:modelValue, so radios bound to different models in one name group look unchecked while their models keep their last value. There is no public registry and no RadioButtonGroup (ADR-107). focus() calls the native input's focus; it is an Ultimate addition, as PrimeVue has no such method. Template: a root div with cx('root', styleParams), data-p-checked, data-p-disabled, data-p and getPTOptions('root') (ptmi); a native input type=radio with id, class cx('input') plus inputClass, inputStyle, value, name, checked, tabindex, disabled, readonly, required, aria-labelledby, aria-label, aria-invalid, getPTOptions('input') (ptm) and the change, focus and blur handlers; then a box div and an icon div bound to the box and icon sections. pt sections receive a {checked, disabled} context. CSS is the shared @ultimate/uix-styles/radiobutton style imported by radio-button-style.ts; classes root u-radio-button u-component with u-radio-button-checked, p-disabled, p-invalid, p-variant-filled and size modifiers, and box, input and icon classes. Root @ultimate/vue re-exports both exports, also exposed via @ultimate/vue/radio-button.",
       "files": [
         "packages/vue/src/radio-button/BaseRadioButton.ts",
         "packages/vue/src/radio-button/RadioButton.vue",
@@ -216,10 +345,6 @@
           "contains": "const newValue = this.binary ? !this.checked : this.value;"
         },
         {
-          "path": "packages/vue/src/radio-button/BaseRadioButton.ts",
-          "contains": "extends: createBaseInput(),"
-        },
-        {
           "path": "packages/vue/src/radio-button/radio-button-style.ts",
           "contains": "export const radioButtonStyleModule"
         },
@@ -238,18 +363,43 @@
         {
           "path": "packages/vue/package.json",
           "contains": "\"./radio-button\": {"
+        },
+        {
+          "path": "packages/vue/src/radio-button/RadioButton.vue",
+          "contains": "inheritAttrs: false,"
+        },
+        {
+          "path": "packages/vue/src/radio-button/RadioButton.vue",
+          "contains": "const radios = new Set();"
+        },
+        {
+          "path": "packages/vue/src/radio-button/RadioButton.vue",
+          "contains": "radio.dValue = null;"
+        },
+        {
+          "path": "packages/vue/src/radio-button/RadioButton.vue",
+          "contains": "v-bind=\"getPTOptions('root')\""
+        },
+        {
+          "path": "packages/vue/src/radio-button/BaseRadioButton.ts",
+          "contains": "extends: createBaseInput({ componentName: \"radiobutton\", styleModule: radioButtonStyleModule }),"
+        },
+        {
+          "path": "packages/vue/src/radio-button/radio-button-style.ts",
+          "contains": "import { style as radioButtonCss } from \"@ultimate/uix-styles/radiobutton\";"
         }
       ],
       "relationships": [
         "package.ultimate.vue.radio-button",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.radiobutton"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -366,8 +516,8 @@
       "name": "Vue UToggleSwitch",
       "framework": "vue",
       "availability": "public",
-      "purpose": "Checkbox-based switch with a decorative slider and handle, toggling between configurable true and false values.",
-      "surface": "UToggleSwitch (Options API SFC ToggleSwitch.vue, name \"UToggleSwitch\") and createBaseToggleSwitch (BaseToggleSwitch.ts) plus toggleSwitchStyleModule and ToggleSwitchClassesParams (toggle-switch-style.ts; not re-exported from index.ts). Base factory chain: createBaseX extends createBaseEditableHolder directly (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), not createBaseInput, so there is no pcFluid injection or inherited variant prop; because the holder is created with its empty default style module, the factory shadows cx() and mounted() locally over its own style module. Declared props: trueValue (true), falseValue (false), readonly, tabindex, inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, disabled, invalid plus modelValue and defaultValue; it declares no name, value or fluid prop. Emits change (native event), focus and blur (native events). Template: root div with one native input type=\"checkbox\" role=\"switch\" (id, checked, tabindex, disabled, readonly, aria-checked, aria-labelledby, aria-label, aria-invalid set from invalid) with @focus, @blur and @change bound, and a slider div containing a handle div; no slots. checked is dValue === trueValue. onChange returns before writing when disabled or readonly; it writes falseValue when checked and trueValue otherwise, then emits change. styleParams passes checked, disabled and invalid; the root renders u-toggle-switch with u-toggle-switch-checked, p-disabled and p-invalid. writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. The css is hand-ported rather than imported from uix-styles. Style module registered as toggleswitch.",
+      "purpose": "Checkbox-based switch with a slider and handle, a handle slot and pass-through, toggling between configurable true and false values.",
+      "surface": "UToggleSwitch (Options API SFC ToggleSwitch.vue, name \"UToggleSwitch\", inheritAttrs off) and createBaseToggleSwitch (BaseToggleSwitch.ts) plus toggleSwitchStyleModule and ToggleSwitchClassesParams (toggle-switch-style.ts; not re-exported from index.ts). Base factory chain: createBaseX extends createBaseEditableHolder({componentName: \"toggleswitch\", styleModule}) directly (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), not createBaseInput, so there is no pcFluid injection or inherited variant prop; cx, style registration, unstyled, per-instance dt and pt come from the base chain. Declared props: trueValue (true), falseValue (false), readonly, tabindex, inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, disabled, invalid plus modelValue and defaultValue; it declares no name, value or fluid prop. Emits change (native event), focus and blur (native events). Template: root div with data-p-checked, data-p-disabled and data-p, placed through ptmi('root'), around one native input type=\"checkbox\" role=\"switch\" (id, checked, tabindex, disabled, readonly, aria-checked, aria-labelledby, aria-label, aria-invalid set from invalid, ptm('input')) with @focus, @blur and @change bound, and a slider div (ptm('slider')) containing a handle div (ptm('handle')) that renders the handle slot scoped with checked. checked is dValue === trueValue. onChange returns before writing when disabled or readonly; it writes falseValue when checked and trueValue otherwise, then emits change. styleParams passes checked, disabled and invalid; the root renders u-toggle-switch with u-toggle-switch-checked, p-disabled and p-invalid. writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. The css is the shared @ultimate/uix-styles/toggleswitch module. Style module registered as toggleswitch.",
       "files": [
         "packages/vue/src/toggle-switch/BaseToggleSwitch.ts",
         "packages/vue/src/toggle-switch/ToggleSwitch.vue",
@@ -399,7 +549,19 @@
         },
         {
           "path": "packages/vue/src/toggle-switch/BaseToggleSwitch.ts",
-          "contains": "extends: createBaseEditableHolder(),"
+          "contains": "extends: createBaseEditableHolder({"
+        },
+        {
+          "path": "packages/vue/src/toggle-switch/ToggleSwitch.vue",
+          "contains": "<slot name=\"handle\" :checked=\"checked\" />"
+        },
+        {
+          "path": "packages/vue/src/toggle-switch/ToggleSwitch.vue",
+          "contains": "v-bind=\"ptmi('root')\""
+        },
+        {
+          "path": "packages/vue/src/toggle-switch/toggle-switch-style.ts",
+          "contains": "@ultimate/uix-styles/toggleswitch"
         },
         {
           "path": "packages/vue/src/toggle-switch/toggle-switch-style.ts",
@@ -543,13 +705,14 @@
       "name": "Vue URating",
       "framework": "vue",
       "availability": "public",
-      "purpose": "Row of star options backed by visually hidden radio inputs, with keyboard stepping.",
-      "surface": "URating (Options API SFC Rating.vue, name \"URating\") and createBaseRating (BaseRating.ts) plus ratingStyleModule, RatingClassesParams and RatingOptionClassesParams (rating-style.ts; not re-exported from index.ts). Base factory chain: createBaseX extends createBaseEditableHolder directly (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), not createBaseInput, so there is no pcFluid injection or inherited variant prop; because the holder is created with its empty default style module, the factory shadows cx() and mounted() locally over its own style module. Declared props: stars (5), readonly, disabled, name, ariaLabelledby plus modelValue and defaultValue. Emits rate ({ originalEvent, value }), focus and blur; focus and blur carry new synthetic FocusEvent objects, not the native event. Template: root div role=\"group\" with aria-labelledby; one option div (tabindex \"-1\") per star containing a hidden-accessible span with an input type=\"radio\" (value, name, disabled, readonly, checked when dValue === star, aria-label \"1 star\" or \"N stars\") bound to @focus, @blur, @change and @keydown, followed by an aria-hidden SVG star, the on icon when dValue is neither null nor undefined and star <= dValue, otherwise the off icon; no slots and no cancel icon. onOptionSelect returns when readonly or disabled; it writes null when the chosen star equals dValue and the star otherwise, sets focusedIndex to -1 for null and the star otherwise, and emits rate. onInputFocus returns when readonly or disabled; onInputBlur always resets focusedIndex and emits blur, with no readonly or disabled guard. onStarKeyDown returns when readonly or disabled; Enter and Space select the star; ArrowLeft and ArrowUp step to dValue - 1 (to stars when dValue is falsy or the result is below 1); ArrowRight and ArrowDown step to dValue + 1 (to 1 when dValue is falsy or the result exceeds stars). The source comment says the keyboard stepping was added to match the React realization. styleParams: the root receives { disabled } and each option receives { focused }, rendering u-rating (with u-rating-disabled) and u-rating-option (with u-rating-option-focused). writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. The css is hand-ported rather than imported from uix-styles. Style module registered as rating.",
+      "purpose": "Row of star options backed by visually hidden native radio inputs in one radio group, with pointer clearing, an invalid state, icon slots and pass-through.",
+      "surface": "URating (Options API SFC Rating.vue, name \"URating\", inheritAttrs false) and createBaseRating (BaseRating.ts) plus ratingStyleModule, RatingRootClassesParams, RatingOptionClassesParams and RatingIconClassesParams (rating-style.ts; not re-exported from index.ts). Base factory chain: createBaseRating extends createBaseEditableHolder({componentName: \"rating\", styleModule}) (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), so cx, style registration under the Aura rating key, unstyled, dt and pt come from the shared base chain; it does not shadow cx or mounted. Declared props: stars (5), readonly, disabled, invalid, name, onIcon and offIcon (class strings) and ariaLabelledby, plus modelValue and defaultValue. Emits rate ({ originalEvent, value }), focus and blur, carrying the native radio focus and blur events. Template: root div role=\"group\" with aria-labelledby, cx root (p-readonly, p-disabled), data-p and ptmi('root'); one option div per star (cx option with active and focusVisible, data-p-active, data-p-focused, ptm('option') with the context { active, focused }) with a click handler, containing a hidden-accessible span (ptm hiddenOptionInputContainer) with an input type=\"radio\" (value, name, checked when the value equals the star, disabled, readonly, aria-label \"1 star\" or \"N stars\", aria-invalid when invalid, ptm hiddenOptionInput) bound to @focus, @blur and @change, followed by the onicon or officon slot (scope value, class and toggleCallback) whose fallback is a span with the onIcon or offIcon class, else an aria-hidden 14 by 14 svg with the PrimeIcons star-fill or star path from rating-icons.ts (RATING_STAR_FILL_PATH and RATING_STAR_PATH); the icons carry p-invalid when invalid. When name is omitted every radio shares a generated group name, uuid('u_id_') + '_name'. Keyboard is the native radio group: there is no keydown handler. A native change only selects; when readonly or disabled blocks it, the radios' checked state is put back. A pointer click on an option selects that star, clears the value when the star is already selected, skips clicks whose target is the radio itself and moves focus to the radio. The focus ring shows only for keyboard focus, through a focusFromPointer flag. onFocus returns when readonly or disabled; onBlur always resets focusedOptionIndex and emits blur, with no readonly or disabled guard. writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. The CSS is the shared @ultimate/uix-styles/rating module. Forms registration is not provided.",
       "files": [
         "packages/vue/src/rating/BaseRating.ts",
         "packages/vue/src/rating/Rating.vue",
         "packages/vue/src/rating/index.ts",
-        "packages/vue/src/rating/rating-style.ts"
+        "packages/vue/src/rating/rating-style.ts",
+        "packages/vue/src/rating/rating-icons.ts"
       ],
       "exports": [
         "@ultimate/vue#URating",
@@ -568,27 +731,39 @@
         },
         {
           "path": "packages/vue/src/rating/Rating.vue",
-          "contains": "this.$emit(\"blur\", new FocusEvent(\"blur\"));"
+          "contains": "this.$emit(\"blur\", event);"
         },
         {
           "path": "packages/vue/src/rating/Rating.vue",
-          "contains": "const newValue = this.dValue === value ? null : value;"
+          "contains": "this.select(event, value === this.current ? null : value);"
         },
         {
           "path": "packages/vue/src/rating/Rating.vue",
-          "contains": "const prev = this.dValue ? this.dValue - 1 : this.stars;"
+          "contains": "generatedName: `${uuid(\"u_id_\")}_name`,"
+        },
+        {
+          "path": "packages/vue/src/rating/Rating.vue",
+          "contains": "v-bind=\"ptmi('root')\""
+        },
+        {
+          "path": "packages/vue/src/rating/Rating.vue",
+          "contains": "name=\"onicon\""
         },
         {
           "path": "packages/vue/src/rating/BaseRating.ts",
-          "contains": "extends: createBaseEditableHolder(),"
+          "contains": "extends: createBaseEditableHolder({"
+        },
+        {
+          "path": "packages/vue/src/rating/rating-style.ts",
+          "contains": "@ultimate/uix-styles/rating"
         },
         {
           "path": "packages/vue/src/rating/rating-style.ts",
           "contains": "export const ratingStyleModule"
         },
         {
-          "path": "packages/vue/src/rating/rating-style.ts",
-          "contains": "export interface RatingOptionClassesParams"
+          "path": "packages/vue/src/rating/rating-icons.ts",
+          "contains": "export const RATING_STAR_PATH"
         },
         {
           "path": "packages/vue/src/rating/index.ts",
@@ -612,7 +787,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -635,8 +810,8 @@
       "name": "Vue USlider",
       "framework": "vue",
       "availability": "public",
-      "purpose": "Draggable single-value or two-handle range slider with mouse, click and keyboard input.",
-      "surface": "USlider (Options API SFC Slider.vue, name \"USlider\") and createBaseSlider (BaseSlider.ts) plus sliderStyleModule (slider-style.ts; its root params are an inline type, so no params interface is exported; not re-exported from index.ts). Base factory chain: createBaseX extends createBaseEditableHolder directly (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), not createBaseInput, so there is no pcFluid injection or inherited variant prop; because the holder is created with its empty default style module, the factory shadows cx() and mounted() locally over its own style module. Declared props: min (0), max (100), orientation (\"horizontal\"), step (null), range (false), disabled, ariaLabelledby, ariaLabel plus modelValue and defaultValue. The ariaLabelledby and ariaLabel props are declared but never bound in the template, and there is no readonly prop. Emits change ({ originalEvent, value }) and slideend ({ originalEvent, value }). Template: root div with @click bound to onBarClick; single mode renders a range span and one handle span, range mode renders a range span and two handle spans (indices 0 and 1); each handle has role=\"slider\", tabindex=\"0\" (also when disabled), aria-valuemin, aria-valuenow, aria-valuemax, aria-orientation and @mousedown and @keydown; no aria-disabled; mouse events only, with document mousemove and mouseup listeners added on mousedown and removed only on mouseup. singleValue is dValue when it is a number else min; rangeValue is dValue when it is an array else [min, max]. toPercent returns 0 below min, 100 above max, otherwise ((value - min) * 100) / (max - min), which is 0/0 (NaN) when min, max and value are all equal. The style computeds test orientation === \"horizontal\" (left and width) and otherwise use bottom and height, while the root class marks vertical only for \"vertical\", so any other orientation string gets the horizontal class with vertical positioning. applyStep floors the raw value when step is falsy and otherwise rounds to the nearest multiple of step, fixed to the step's decimal places when step is non-integer. updateValue clamps to min and max; in range mode it replaces only the active handle's entry with no ordering guard between handles. Pointer values pass through applyStep; keyboard values do not: ArrowLeft and ArrowDown subtract, ArrowRight and ArrowUp add (step or 1), PageDown and PageUp use ten times that, Home and End use min and max, each with preventDefault. onMouseDown and onKeyDown return when disabled; onBarClick returns when disabled, while dragging, or when the target has role slider, and picks the nearer handle in range mode (ties go to index 0) and then emits slideend; keyboard input never emits slideend. writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. The css is hand-ported rather than imported from uix-styles. Style module registered as slider.",
+      "purpose": "Draggable single-value or two-handle range slider with mouse, touch, click and keyboard input, an invalid state and pass-through.",
+      "surface": "USlider (Options API SFC Slider.vue, name \"USlider\", inheritAttrs false) and createBaseSlider (BaseSlider.ts) plus sliderStyleModule (slider-style.ts, which also exports the SliderClassesParams interface; neither is re-exported from index.ts). Base factory chain: createBaseSlider extends createBaseEditableHolder({componentName: \"slider\", styleModule}) directly (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), not createBaseInput, so there is no pcFluid injection or inherited variant prop; cx, style registration under the Aura slider key, unstyled, per-instance dt and pt come from the shared base chain. Declared props: min (0), max (100), orientation (\"horizontal\"), step (null), range (false), disabled, invalid, tabindex (0), ariaLabelledby, ariaLabel plus modelValue and defaultValue; there is no readonly prop. Emits change ({ originalEvent, value }) and slideend ({ originalEvent, value }). Template: root div with ptmi('root') and @click bound to onBarClick; single mode renders a range span and one handle span, range mode renders a range span and two handle spans (indices 0 and 1) bound to the range, handle, startHandler and endHandler pass-through sections; each handle has role=\"slider\", tabindex bound to the tabindex prop and removed when disabled, aria-valuemin, aria-valuenow, aria-valuemax, aria-orientation, aria-label and aria-labelledby from the props, @mousedown, @touchstart.passive and @keydown; no aria-disabled. The handles and the range are placed with inset-inline-start (horizontal) or bottom (vertical); toPercent returns 0 when max is not greater than min. Pointer input is mouse and touch: beginDrag adds document mousemove and mouseup, or touchmove, touchend and touchcancel, listeners that are removed when the drag ends and in beforeUnmount; touch follows the identifier that started the drag. The pointer value is converted with Prime's relative step rule and mirrored when getComputedStyle(el).direction is rtl; a zero-size track is ignored. The style computeds test orientation === \"horizontal\" and otherwise use bottom and height, while the root class marks vertical only for \"vertical\", so any other orientation string gets the horizontal class with vertical positioning. updateValue rounds with toFixed(10) and clamps to min and max; in range mode it replaces only the active handle's entry with no ordering guard between handles. Pointer values pass through the step rule; keyboard values do not: ArrowLeft and ArrowDown subtract, ArrowRight and ArrowUp add (step or 1), PageDown and PageUp use ten times that, Home and End use min and max, each with preventDefault. onMouseDown, onTouchStart and onKeyDown return when disabled; onBarClick returns when disabled, for the click that follows a drag, or when the target has role slider, and picks the nearer handle in range mode (ties go to index 0) and then emits slideend; the end of a drag also emits slideend, and keyboard input never emits slideend. writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. The CSS is the shared @ultimate/uix-styles/slider module (ADR-082, ADR-101). Style module registered as slider.",
       "files": [
         "packages/vue/src/slider/BaseSlider.ts",
         "packages/vue/src/slider/Slider.vue",
@@ -664,7 +839,7 @@
         },
         {
           "path": "packages/vue/src/slider/Slider.vue",
-          "contains": "return ((value - this.min) * 100) / (this.max - this.min);"
+          "contains": "if (max <= min || value < min) return 0;"
         },
         {
           "path": "packages/vue/src/slider/Slider.vue",
@@ -672,7 +847,7 @@
         },
         {
           "path": "packages/vue/src/slider/Slider.vue",
-          "contains": "if (!this.step) return Math.floor(raw);"
+          "contains": "if (!step) return Math.floor(raw);"
         },
         {
           "path": "packages/vue/src/slider/Slider.vue",
@@ -684,7 +859,7 @@
         },
         {
           "path": "packages/vue/src/slider/BaseSlider.ts",
-          "contains": "extends: createBaseEditableHolder(),"
+          "contains": "extends: createBaseEditableHolder({"
         },
         {
           "path": "packages/vue/src/slider/slider-style.ts",
@@ -705,6 +880,18 @@
         {
           "path": "packages/vue/package.json",
           "contains": "\"./slider\": {"
+        },
+        {
+          "path": "packages/vue/src/slider/Slider.vue",
+          "contains": "inheritAttrs: false,"
+        },
+        {
+          "path": "packages/vue/src/slider/Slider.vue",
+          "contains": "document.addEventListener(\"touchmove\", move, { passive: false });"
+        },
+        {
+          "path": "packages/vue/src/slider/slider-style.ts",
+          "contains": "@ultimate/uix-styles/slider"
         }
       ],
       "relationships": [
@@ -716,7 +903,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -739,8 +926,8 @@
       "name": "Vue UKnob",
       "framework": "vue",
       "availability": "public",
-      "purpose": "Circular SVG dial that sets a numeric value by click, drag or keyboard.",
-      "surface": "UKnob (Options API SFC Knob.vue, name \"UKnob\") and createBaseKnob (BaseKnob.ts) plus knobStyleModule (knob-style.ts; no params interface is exported; not re-exported from index.ts). Base factory chain: createBaseX extends createBaseEditableHolder directly (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), not createBaseInput, so there is no pcFluid injection or inherited variant prop; because the holder is created with its empty default style module, the factory shadows cx() and mounted() locally over its own style module. Declared props: size (a Number, 100), readonly, step (1), min (0), max (100), strokeWidth (14), showValue (true), valueTemplate (\"{value}\"), disabled, valueColor, rangeColor, textColor (default hex colours), ariaLabelledby, ariaLabel plus modelValue and defaultValue. Emits change with the bare clamped number, not an event object. Template: root div containing one svg (viewBox 0 0 100 100, role=\"slider\", width and height from size, tabindex -1 when readonly or disabled else 0, aria-valuemin, aria-valuemax, aria-valuenow, aria-labelledby, aria-label, @click, @mousedown, @keydown), a range path, a value path and an optional text element showing valueToDisplay; no slots, no aria-disabled or aria-readonly. currentValue is dValue when it is a number else min. valueToDisplay replaces the first \"{value}\" in valueTemplate with currentValue. mapRange divides by (inMax - inMin) without a guard for max equal to min. updateFromAngle maps angles above -PI/3, and angles below the start angle after adding 2*PI, to a value, rounds it to a multiple of step from min, then updateModelValue clamps it and calls writeValue(clamped) without an event; angles in neither range return without change, and step is not guarded against 0. onClick and onMouseDown return when disabled or readonly and map offsets to an angle via atan2 from the centre (size / 2); onClick reads event.offsetX and event.offsetY; onMouseDown adds document mousemove and mouseup listeners removed only on mouseup. onKeyDown switches on event.code: ArrowRight and ArrowUp add step, ArrowLeft and ArrowDown subtract step, Home and End set min and max, PageUp and PageDown add or subtract a fixed 10 (not a multiple of step). The root class is the constant u-knob u-component. writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. The css is hand-ported rather than imported from uix-styles; a comment in knob-style.ts cites @primeuix/styles 2.0.3 structural CSS and packages/themes/test/utils/g3a-port.mjs. Style module registered as knob.",
+      "purpose": "Circular SVG dial that sets a numeric value by click, mouse and touch drag or keyboard, with an invalid state and pass-through.",
+      "surface": "UKnob (Options API SFC Knob.vue, name \"UKnob\", inheritAttrs false) and createBaseKnob plus the UKnobValueTemplate type (BaseKnob.ts), and knobStyleModule with the KnobClassesParams interface (knob-style.ts; not re-exported from index.ts). Base factory chain: createBaseKnob extends createBaseEditableHolder({componentName: \"knob\", styleModule}) (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), so cx, style registration under the Aura knob key, unstyled, dt and pt come from the shared base chain; it does not shadow cx or mounted. Declared props: size (a Number, 100), readonly, step (1), min (0), max (100), valueColor, rangeColor and textColor (defaults $dt('knob.value.background').variable, $dt('knob.range.background').variable and $dt('knob.text.color').variable from @ultimate/uix-styled, no literal fallback), strokeWidth (14), showValue (true), valueTemplate (String or Function, \"{value}\"), tabindex (0), disabled, invalid, ariaLabelledby, ariaLabel plus modelValue and defaultValue. Emits change with the bare clamped number, not an event object, for pointer and keyboard changes. Template: root div (cx root with p-disabled and p-invalid, ptmi('root')) containing one svg (viewBox 0 0 100 100, role=\"slider\", width and height from size, tabindex -1 when readonly or disabled else the tabindex prop, aria-valuemin, aria-valuemax, aria-valuenow, aria-labelledby, aria-label, ptm('svg'), @click, @mousedown, a passive @touchstart, @keydown), a range path (ptm range), a value path (ptm value) and an optional text element (ptm text) showing valueToDisplay; no slots, no aria-disabled or aria-readonly. currentValue is dValue when it is a number else min. valueToDisplay calls a function template with currentValue, or replaces every \"{value}\" in a string template. mapRange divides by (inMax - inMin) without a guard for max equal to min. updateFromAngle maps angles above -PI/3, and angles below the start angle after adding 2*PI, to a value, rounds it to a multiple of step from min, then updateModelValue clamps it, calls writeValue(clamped) and emits change; angles in neither range return without change, and step is not guarded against 0. onClick returns when disabled or readonly and reads event.offsetX and event.offsetY. onMouseDown and onTouchStart begin a drag that adds document listeners (mousemove and mouseup, or a non-passive touchmove plus touchend and touchcancel), reads the pointer against the svg bounding box, follows only the touch that started it, ignores moves while the knob is disabled or readonly, and removes the listeners when the drag ends or in beforeUnmount. onKeyDown switches on event.code: ArrowRight and ArrowUp add step, ArrowLeft and ArrowDown subtract step, Home and End set min and max, PageUp and PageDown add or subtract a fixed 10 (not a multiple of step). writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. The CSS is the shared @ultimate/uix-styles/knob module. Forms registration is not provided. Style module registered as knob.",
       "files": [
         "packages/vue/src/knob/BaseKnob.ts",
         "packages/vue/src/knob/Knob.vue",
@@ -751,12 +938,18 @@
         "@ultimate/vue#UKnob",
         "@ultimate/vue/knob#UKnob",
         "@ultimate/vue#createBaseKnob",
-        "@ultimate/vue/knob#createBaseKnob"
+        "@ultimate/vue/knob#createBaseKnob",
+        "@ultimate/vue#UKnobValueTemplate",
+        "@ultimate/vue/knob#UKnobValueTemplate"
       ],
       "evidence": [
         {
           "path": "packages/vue/src/knob/Knob.vue",
           "contains": "name: \"UKnob\""
+        },
+        {
+          "path": "packages/vue/src/knob/Knob.vue",
+          "contains": "inheritAttrs: false,"
         },
         {
           "path": "packages/vue/src/knob/Knob.vue",
@@ -783,12 +976,32 @@
           "contains": "return ((x - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;"
         },
         {
+          "path": "packages/vue/src/knob/Knob.vue",
+          "contains": "v-bind=\"ptmi('root')\""
+        },
+        {
+          "path": "packages/vue/src/knob/Knob.vue",
+          "contains": "@touchstart.passive=\"onTouchStart\""
+        },
+        {
+          "path": "packages/vue/src/knob/Knob.vue",
+          "contains": "beforeUnmount() {"
+        },
+        {
           "path": "packages/vue/src/knob/BaseKnob.ts",
-          "contains": "extends: createBaseEditableHolder(),"
+          "contains": "extends: createBaseEditableHolder({"
         },
         {
           "path": "packages/vue/src/knob/BaseKnob.ts",
           "contains": "size: { type: Number, default: 100 },"
+        },
+        {
+          "path": "packages/vue/src/knob/BaseKnob.ts",
+          "contains": "export type UKnobValueTemplate"
+        },
+        {
+          "path": "packages/vue/src/knob/knob-style.ts",
+          "contains": "@ultimate/uix-styles/knob"
         },
         {
           "path": "packages/vue/src/knob/knob-style.ts",
@@ -816,7 +1029,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -847,6 +1060,14 @@
     {
       "path": "packages/vue/src/checkbox/checkbox.api.mdx",
       "reason": "Generated API documentation fixture for UCheckbox (from the component-metadata Checkbox record); not a separately exported runtime API."
+    },
+    {
+      "path": "packages/vue/src/checkbox-group/checkbox-group.spec.ts",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/checkbox-group/checkbox-group.stories.ts",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     },
     {
       "path": "packages/vue/src/radio-button/radio-button.spec.ts",
@@ -937,6 +1158,11 @@
       "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     },
     {
+      "id": "package.ultimate.uix-styles.radiobutton",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
       "id": "package.ultimate.vue.ripple",
       "batch": "ticket-142",
       "reason": "Detailed inventory remains owned by [#142](https://github.com/majedsiefalnasr/ultimate-packages/issues/142). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
@@ -945,12 +1171,26 @@
       "id": "package.ultimate.uix-utils.object",
       "batch": "ticket-144",
       "reason": "Detailed inventory remains owned by [#144](https://github.com/majedsiefalnasr/ultimate-packages/issues/144). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.checkboxgroup",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-utils.root",
+      "batch": "ticket-157",
+      "reason": "Detailed inventory remains owned by [#157](https://github.com/majedsiefalnasr/ultimate-packages/issues/157). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     }
   ],
   "aliases": [
     {
       "id": "package.ultimate.vue.checkbox",
       "record": "vue.checkbox"
+    },
+    {
+      "id": "package.ultimate.vue.checkbox-group",
+      "record": "vue.checkbox-group"
     },
     {
       "id": "package.ultimate.vue.radio-button",

@@ -1,12 +1,28 @@
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { describe, expect, it } from "vitest";
-import { USpinnerIcon, UTimesIcon, UWindowMaximizeIcon, UWindowMinimizeIcon } from ".";
+import {
+  UCheckIcon,
+  UMinusIcon,
+  USpinnerIcon,
+  UTimesIcon,
+  UWindowMaximizeIcon,
+  UWindowMinimizeIcon,
+} from ".";
 
 @Component({
   standalone: true,
-  imports: [USpinnerIcon, UTimesIcon, UWindowMaximizeIcon, UWindowMinimizeIcon],
+  imports: [
+    UCheckIcon,
+    UMinusIcon,
+    USpinnerIcon,
+    UTimesIcon,
+    UWindowMaximizeIcon,
+    UWindowMinimizeIcon,
+  ],
   template: `
+    <u-check-icon aria-label="checked" />
+    <u-minus-icon aria-label="mixed" />
     <u-spinner-icon aria-label="loading" />
     <u-times-icon aria-label="close" />
     <u-window-maximize-icon aria-label="maximize" />
@@ -20,7 +36,7 @@ describe("icon components", () => {
     const fixture = TestBed.createComponent(TestHostComponent);
     fixture.detectChanges();
     const svgs = fixture.nativeElement.querySelectorAll("svg");
-    expect(svgs.length).toBe(4);
+    expect(svgs.length).toBe(6);
   });
 
   it('each svg has role="img" and reflects the aria-label input', () => {

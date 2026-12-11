@@ -2,15 +2,28 @@ import { describe, it, expect } from "vitest";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { style as base } from "../src/base";
+import { style as avatarStyle } from "../src/avatar";
 import { style as badgeStyle } from "../src/badge";
 import { style as buttonStyle } from "../src/button";
 import { style as checkboxStyle } from "../src/checkbox";
+import { style as checkboxgroupStyle } from "../src/checkboxgroup";
+import { style as colorpickerStyle } from "../src/colorpicker";
 import { style as dialogStyle } from "../src/dialog";
+import { style as floatlabelStyle } from "../src/floatlabel";
+import { style as iftalabelStyle } from "../src/iftalabel";
+import { style as iconfieldStyle } from "../src/iconfield";
+import { style as inputgroupStyle } from "../src/inputgroup";
 import { style as inputnumberStyle } from "../src/inputnumber";
 import { style as inputtextStyle } from "../src/inputtext";
+import { style as knobStyle } from "../src/knob";
 import { style as menuStyle } from "../src/menu";
 import { style as paginatorStyle } from "../src/paginator";
+import { style as ratingStyle } from "../src/rating";
+import { style as sliderStyle } from "../src/slider";
 import { style as tableStyle } from "../src/table";
+import { style as tagStyle } from "../src/tag";
+import { style as toggleswitchStyle } from "../src/toggleswitch";
+import { style as radiobuttonStyle } from "../src/radiobutton";
 import { style as tooltipStyle } from "../src/tooltip";
 import { style as virtualscrollerStyle } from "../src/virtualscroller";
 
@@ -42,8 +55,8 @@ describe("base module scope guard", () => {
   });
 });
 
-describe("component style modules — exactly 12 exist alongside base", () => {
-  it("uix-styles/src/ contains only base + the Phase 2 component modules + virtualscroller + table + inputtext + inputnumber", () => {
+describe("component style modules — exactly 18 exist alongside base", () => {
+  it("uix-styles/src/ contains only base + the Phase 2 component modules + virtualscroller + table + inputtext + inputnumber + floatlabel + iconfield + iftalabel + inputgroup + textarea + chip", () => {
     const actualModules = readdirSync(join(__dirname, "..", "src"), { withFileTypes: true })
       .filter((e) => e.isDirectory())
       .map((e) => e.name)
@@ -51,19 +64,38 @@ describe("component style modules — exactly 12 exist alongside base", () => {
     expect(actualModules).toEqual(
       [
         "base",
+        "avatar",
         "badge",
         "button",
         "checkbox",
+        "checkboxgroup",
+        "chip",
+        "colorpicker",
         "dialog",
+        "floatlabel",
+        "iconfield",
+        "iftalabel",
+        "inputgroup",
         "inputnumber",
         "inputtext",
+        "knob",
         "menu",
         "paginator",
+        "radiobutton",
+        "rating",
+        "slider",
         "table",
+        "tag",
+        "textarea",
+        "toggleswitch",
         "tooltip",
         "virtualscroller",
       ].sort()
     );
+  });
+
+  it("avatar style uses only .u-avatar* selectors", () => {
+    expect(avatarStyle).not.toMatch(/\.p-avatar/);
   });
 
   it("badge style uses only .u-badge* selectors", () => {
@@ -76,6 +108,9 @@ describe("component style modules — exactly 12 exist alongside base", () => {
   it("checkbox style uses only .u-checkbox* selectors", () => {
     expect(checkboxStyle).not.toMatch(/\.p-checkbox/);
   });
+  it("checkboxgroup style uses only .u-checkbox-group* selectors", () => {
+    expect(checkboxgroupStyle).not.toMatch(/\.p-checkbox/);
+  });
   it("dialog style uses only .u-dialog* selectors", () => {
     expect(dialogStyle).not.toMatch(/\.p-dialog/);
   });
@@ -84,6 +119,20 @@ describe("component style modules — exactly 12 exist alongside base", () => {
   });
   it("inputtext style uses only .u-inputtext* selectors", () => {
     expect(inputtextStyle).not.toMatch(/\.p-inputtext/);
+  });
+  it("floatlabel style uses only .u-float-label* selectors", () => {
+    expect(floatlabelStyle).not.toMatch(/\.p-floatlabel/);
+  });
+  it("iconfield style uses only .u-icon-field and .u-input-icon selectors", () => {
+    expect(iconfieldStyle).not.toMatch(/\.p-iconfield/);
+    expect(iconfieldStyle).not.toMatch(/\.p-inputicon/);
+  });
+  it("iftalabel style uses only .u-ifta-label* selectors", () => {
+    expect(iftalabelStyle).not.toMatch(/\.p-iftalabel/);
+  });
+  it("inputgroup style uses only .u-input-group* and emitted state selectors", () => {
+    expect(inputgroupStyle).not.toMatch(/\.p-inputgroup/);
+    expect(inputgroupStyle).not.toMatch(/\.u-inputwrapper/);
   });
   it("menu style uses only .u-menu* selectors", () => {
     expect(menuStyle).not.toMatch(/\.p-menu/);
@@ -97,6 +146,27 @@ describe("component style modules — exactly 12 exist alongside base", () => {
   });
   it("tooltip style uses only .u-tooltip* selectors", () => {
     expect(tooltipStyle).not.toMatch(/\.p-tooltip/);
+  });
+  it("tag style uses only .u-tag* selectors", () => {
+    expect(tagStyle).not.toMatch(/\.p-tag/);
+  });
+  it("radiobutton style uses only .u-radio-button* selectors", () => {
+    expect(radiobuttonStyle).not.toMatch(/\.p-radiobutton/);
+  });
+  it("toggleswitch style uses only .u-toggle-switch* selectors", () => {
+    expect(toggleswitchStyle).not.toMatch(/\.p-toggleswitch/);
+  });
+  it("slider style uses only .u-slider* selectors", () => {
+    expect(sliderStyle).not.toMatch(/\.p-slider/);
+  });
+  it("rating style uses only .u-rating* selectors", () => {
+    expect(ratingStyle).not.toMatch(/\.p-rating/);
+  });
+  it("knob style uses only .u-knob* selectors", () => {
+    expect(knobStyle).not.toMatch(/\.p-knob/);
+  });
+  it("colorpicker style uses only .u-color-picker* selectors", () => {
+    expect(colorpickerStyle).not.toMatch(/\.p-colorpicker/);
   });
 
   it("virtualscroller style uses only .u-scroller* selectors", () => {

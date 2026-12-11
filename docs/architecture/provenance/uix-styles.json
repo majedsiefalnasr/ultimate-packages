@@ -57,19 +57,19 @@
     "originalPath": ".vendor-extracted/uix-styles-components/src/virtualscroller/index.ts",
     "ultimateDestination": "packages/uix-styles/src/virtualscroller/index.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 virtualscroller module (loader mask/icon dt() token references only — upstream's virtualscroller style module has no structural/layout CSS of its own, unlike badge/button/checkbox/dialog/menu/tooltip); .p-virtualscroller-loader/.p-virtualscroller-loading-icon class-name string literals renamed to .u-scroller-loader/.u-scroller-loading-icon to match Phase 2's Ultimate namespace decision. Consumed by all three frameworks' scroller-style.ts modules (packages/ng, packages/react, packages/vue) via ${virtualscrollerStyle} interpolation."
+    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 virtualscroller module (loader mask/icon dt() token references only \u2014 upstream's virtualscroller style module has no structural/layout CSS of its own, unlike badge/button/checkbox/dialog/menu/tooltip); .p-virtualscroller-loader/.p-virtualscroller-loading-icon class-name string literals renamed to .u-scroller-loader/.u-scroller-loading-icon to match Phase 2's Ultimate namespace decision. Consumed by all three frameworks' scroller-style.ts modules (packages/ng, packages/react, packages/vue) via ${virtualscrollerStyle} interpolation."
   },
   {
     "originalPath": ".vendor-extracted/uix-styles-components/src/paginator/index.ts",
     "ultimateDestination": "packages/uix-styles/src/paginator/index.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 paginator module (root/content/first/prev/next/last/page structural CSS with dt() token references); .p-paginator* class-name string literals renamed to .u-paginator* to match Phase 2's Ultimate namespace decision. Consumed by all three frameworks' paginator-style.ts modules (packages/ng, packages/react, packages/vue) via ${paginatorStyle}/${paginatorCss} interpolation. Exports only a plain style: string (no pre-shaped classes resolver), same shape as the base/badge/button/checkbox/dialog/menu/tooltip modules — each consuming framework's own paginator-style.ts authors its own classes map locally, matching button-style.ts's established pattern (see each framework's own provenance entry)."
+    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 paginator module (root/content/first/prev/next/last/page structural CSS with dt() token references); .p-paginator* class-name string literals renamed to .u-paginator* to match Phase 2's Ultimate namespace decision. Consumed by all three frameworks' paginator-style.ts modules (packages/ng, packages/react, packages/vue) via ${paginatorStyle}/${paginatorCss} interpolation. Exports only a plain style: string (no pre-shaped classes resolver), same shape as the base/badge/button/checkbox/dialog/menu/tooltip modules \u2014 each consuming framework's own paginator-style.ts authors its own classes map locally, matching button-style.ts's established pattern (see each framework's own provenance entry)."
   },
   {
     "originalPath": ".vendor-extracted/uix-styles-components/src/datatable/index.ts",
     "ultimateDestination": "packages/uix-styles/src/table/index.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 datatable module (root/table/thead/tbody/row structural CSS with dt() token references); .p-datatable* class-name string literals renamed to .u-table* to match Phase 2's Ultimate namespace decision. Exports only a plain style: string (no pre-shaped classes resolver), same shape as the base/badge/button/checkbox/dialog/menu/tooltip/paginator modules — each consuming framework's own table-style.ts authors its own classes map locally, matching button-style.ts's/paginator-style.ts's established pattern (see each framework's own provenance entry). Consumed by all three frameworks' table-style.ts modules (packages/ng, packages/react, packages/vue) via ${tableStyle}/${tableCss} interpolation."
+    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 datatable module (root/table/thead/tbody/row structural CSS with dt() token references); .p-datatable* class-name string literals renamed to .u-table* to match Phase 2's Ultimate namespace decision. Exports only a plain style: string (no pre-shaped classes resolver), same shape as the base/badge/button/checkbox/dialog/menu/tooltip/paginator modules \u2014 each consuming framework's own table-style.ts authors its own classes map locally, matching button-style.ts's/paginator-style.ts's established pattern (see each framework's own provenance entry). Consumed by all three frameworks' table-style.ts modules (packages/ng, packages/react, packages/vue) via ${tableStyle}/${tableCss} interpolation."
   },
   {
     "originalPath": "src/inputnumber/index.ts",
@@ -82,5 +82,95 @@
     "ultimateDestination": "packages/uix-styles/src/inputtext/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/inputtext/index.ts, recovered from dist/inputtext/index.mjs.map sourcesContent (GAP-094 backfill batch 1). Only .p-inputtext* selectors are renamed to .u-inputtext*; the .p-invalid and .p-variant-filled modifiers are kept. Verified: applying that rename to upstream yields this file byte for byte. Added in 541238d7 (Angular form-foundation Plan) and rewritten to this faithful copy in 3da383df."
+  },
+  {
+    "originalPath": "src/avatar/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/avatar/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/avatar/index.ts, recovered from dist/avatar/index.mjs. Only .p-avatar* selectors are renamed to .u-avatar*. One rule is added: `.u-avatar-clickable { cursor: pointer; }` for PrimeReact's click styling (ADR-087). Shared by the Angular, React and Vue avatar and avatar group style modules (ADR-082). Changed for #201."
+  },
+  {
+    "originalPath": "src/floatlabel/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/floatlabel/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/floatlabel/index.ts, recovered from dist/floatlabel/index.mjs (ADR-082, #191). The `.p-floatlabel*` selectors are renamed to `.u-float-label*` (the name Ultimate already emits), and the sibling-field selectors are changed to the classes the Ultimate siblings emit: `.p-inputtext` becomes `.u-inputtext`, `.p-multiselect-label` becomes `.u-multi-select-label`, `.p-cascadeselect-label` becomes `.u-cascade-select-label`, `.p-inputicon` becomes `.u-input-icon`, `.p-treeselect-label` becomes `.u-treeselect-label`, and `.p-chip` becomes `.u-chip`. The state classes `p-filled`, `p-invalid` and `p-inputwrapper-*` are kept, because the siblings emit them unrenamed. Upstream's `.p-multiselect-label:has(.p-chip)` and `.p-treeselect-label` padding selectors are carried, which the earlier local copies had dropped. Shared by the Angular, React and Vue float label style modules."
+  },
+  {
+    "originalPath": "src/iconfield/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/iconfield/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/iconfield/index.ts, recovered from dist/iconfield/index.mjs (ADR-082, #192). The `.p-iconfield*` selectors are renamed to `.u-icon-field*` and `.p-inputicon` to `.u-input-icon`, the names Ultimate emits. The sibling-field selectors follow the classes the Ultimate siblings emit: `.p-inputtext` becomes `.u-inputtext`, and the size rules accept both `.u-inputtext-sm`/`-lg` and `.u-inputfield-sm`/`-lg`. The `p-inputwrapper` state class is kept because the siblings emit it unrenamed. Shared by the Angular, React and Vue icon field style modules."
+  },
+  {
+    "originalPath": "src/iftalabel/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/iftalabel/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/iftalabel/index.ts, recovered from dist/iftalabel/index.mjs (ADR-082, #193). The `.p-iftalabel*` selectors are renamed to `.u-ifta-label*` and `.p-inputicon` to `.u-input-icon`, the names Ultimate emits. The sibling-field selectors follow the classes the Ultimate siblings emit: `.p-inputtext` becomes `.u-inputtext`, `.p-multiselect-label` becomes `.u-multi-select-label`, `.p-cascadeselect-label` becomes `.u-cascade-select-label`, `.p-treeselect-label` becomes `.u-treeselect-label`, and `.p-chip` becomes `.u-chip`. The state classes `p-invalid` and `p-inputwrapper-focus` are kept, because the siblings emit them unrenamed. Upstream's `.p-multiselect-label:has(.p-chip)` and `.p-treeselect-label` padding selectors are carried, which the earlier local copies had dropped. Shared by the Angular and Vue ifta label style modules."
+  },
+  {
+    "originalPath": "src/inputgroup/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/inputgroup/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/inputgroup/index.ts, recovered from dist/inputgroup/index.mjs (ADR-082, #194). The `.p-inputgroup*` selectors are renamed to `.u-input-group*`, and the `.p-iconfield`, `.p-floatlabel` and `.p-iftalabel` wrappers to `.u-icon-field`, `.u-float-label` and `.u-ifta-label`. The sibling-field selectors follow the classes the Ultimate siblings emit: `.p-inputtext` becomes `.u-inputtext`, and the focus rule keys on the `.p-focus` state class the Select family emits (upstream's `.u-focus` is not rendered by any component). Upstream's `.p-inputwrapper` and `.p-inputwrapper-focus` state classes are kept, because the siblings emit them unrenamed. Shared by the Angular and Vue input group style modules."
+  },
+  {
+    "originalPath": "src/textarea/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/textarea/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/textarea/index.ts, recovered from dist/textarea/index.mjs (ADR-082, #189). The `.p-textarea*` selectors are renamed to `.u-textarea*`, the names Ultimate emits. The state classes `p-invalid` and `p-variant-filled` are kept, because the siblings emit them unrenamed. The rules read the Aura `textarea` tokens, including the `sm` and `lg` sizes. Shared by the Angular, React and Vue textarea style modules."
+  },
+  {
+    "originalPath": "src/chip/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/chip/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/chip/index.ts, recovered from dist/chip/index.mjs (ADR-082, #203). The `.p-chip*` selectors are renamed to `.u-chip*`, the names Ultimate emits. Every declaration and token is upstream's. One rule is added: `.u-chip-label` keeps its `line-height: 1.5` and `0.25rem` block padding, which the earlier local copies of all three frameworks carried and @primeuix/styles does not have (PrimeReact's ChipBase has an equivalent). Shared by the Angular, React and Vue chip style modules."
+  },
+  {
+    "originalPath": "src/toggleswitch/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/toggleswitch/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/toggleswitch/index.ts, recovered from dist/toggleswitch/index.mjs (ADR-082, #197). The `.p-toggleswitch*` selectors are renamed to `.u-toggle-switch*`, the names Ultimate emits. The state classes `p-disabled` and `p-invalid` are kept, because the siblings emit them unrenamed. The rules read the Aura `toggleswitch` tokens, with `position: relative` on the root. Shared by the Angular, React and Vue toggle-switch style modules."
+  },
+  {
+    "originalPath": "src/slider/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/slider/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/slider/index.ts, recovered from dist/slider/index.mjs (ADR-082, #198). The `.p-slider*` selectors are renamed to `.u-slider*`, the names Ultimate emits. The state classes `p-disabled` and `p-invalid` are kept, because the siblings emit them unrenamed. The rules read the Aura `slider` tokens, with `position: absolute` added on the handle and the range, which Prime sets inline. Shared by the Angular, React and Vue slider style modules."
+  },
+  {
+    "originalPath": "src/rating/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/rating/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/rating/index.ts, recovered from dist/rating/index.mjs (ADR-082, #199). The `.p-rating*` selectors are renamed to `.u-rating*`, the names Ultimate emits. The state classes `p-focus-visible`, `p-disabled`, `p-readonly` and `p-invalid` are kept, because the siblings emit them unrenamed. The rules read the Aura `rating` tokens. The invalid icon stroke reads `form.field.invalid.border.color`, because Aura defines no `rating.invalid.icon.color` and upstream marks that rule `@todo`. Shared by the Angular, React and Vue Rating."
+  },
+  {
+    "originalPath": "src/knob/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/knob/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/knob/index.ts, recovered from dist/knob/index.mjs (ADR-082, #200). The `.p-knob*` selectors and the `p-knob-dash-frame` keyframes are renamed to `u-knob*`, the names Ultimate emits; every declaration and token is upstream's, and a test compares the module with the pinned fixture. Shared by the Angular, React and Vue Knob."
+  },
+  {
+    "originalPath": "src/colorpicker/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/colorpicker/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/colorpicker/index.ts, recovered from dist/colorpicker/index.mjs (ADR-082, #206). The `.p-colorpicker*` selectors are renamed to `.u-color-picker*`, the names Ultimate emits; every declaration and token is upstream's (whitespace-normalised comparison with the pinned dist), including the `colorpicker.preview.focus.border.color` reference that Aura does not define. The `p-disabled` and `p-invalid` state classes are not renamed. Shared by the Angular, React and Vue ColorPicker."
+  },
+  {
+    "originalPath": "src/checkboxgroup/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/checkboxgroup/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/checkboxgroup/index.ts, recovered from dist/checkboxgroup/index.mjs (ADR-082, #195). The `.p-checkbox-group` selector is renamed to `.u-checkbox-group`; the one declaration is upstream's. Used by the Vue CheckboxGroup (ADR-106)."
+  },
+  {
+    "originalPath": "package/dist/radiobutton/index.mjs",
+    "ultimateDestination": "packages/uix-styles/src/radiobutton/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Ported from the radiobutton module of @primeuix/styles@2.0.3; .p-radiobutton* class-name string literals renamed to .u-radio-button* to match the Ultimate namespace. Generic shared-state selectors (.p-disabled, .p-invalid, .p-variant-filled) left unrenamed. Shared by the Angular and Vue radio-button style modules (ADR-082)."
+  },
+  {
+    "originalPath": "package/dist/tag/index.mjs",
+    "ultimateDestination": "packages/uix-styles/src/tag/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Ported from the tag module of @primeuix/styles@2.0.3; .p-tag* class-name string literals renamed to .u-tag* to match the Ultimate namespace. Declarations are upstream's. Shared by the Angular, React and Vue tag style modules (ADR-082, #204)."
   }
 ]

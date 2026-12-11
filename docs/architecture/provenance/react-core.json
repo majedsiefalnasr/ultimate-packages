@@ -3,7 +3,7 @@
     "originalPath": "components/lib/componentbase/ComponentBase.js",
     "ultimateDestination": "packages/react-core/src/base/component-base.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Ultimate-owned, scoped-down reimplementation of PrimeReact's ComponentBase. Verified source: cx() resolves css.classes[key](params) (ComponentBase.js lines ~511-513). Ultimate decision: excluded the full pt/ptm/ptmo passthrough system at first (~150 lines of nested-key resolution in the verified source), per spec §7's Option B posture, same YAGNI justification as Angular's ADR-018. ADR-077 later builds the instance-level passthrough mechanism in passthrough.ts next to this file, and this file is unchanged by it. Amended in Task 14 (UButton): ClassValue's Record<string, boolean> widened to Record<string, boolean | undefined>, since a boolean? prop passed straight into a boolean-modifier class-name record position naturally types as boolean | undefined -- resolveClassValue()'s classNames() call already treats undefined and false identically at runtime, so this is a pure type-widening fix with no behavior change, made once here so every future component's style module (checkbox/dialog/menu, Tasks 16-18) doesn't have to locally re-patch around the same gap. F15 (ticket #175): per-instance unstyled. PrimeReact 10.9.9 componentbase/ComponentBase.js (`isUnstyled`, `cx`) is the reference: cx() returns undefined for an unstyled instance and the component, theme-variable and box-model styles are not registered, while the shared base rule still is. useComponentBase takes `unstyled` and returns `isUnstyled`. PrimeReact has no per-instance dt, so there is none (D-SHARED #5). Only the behavior is shared; the code is Ultimate-authored."
+    "modificationDescription": "Ultimate-owned, scoped-down reimplementation of PrimeReact's ComponentBase. Verified source: cx() resolves css.classes[key](params) (ComponentBase.js lines ~511-513). Ultimate decision: excluded the full pt/ptm/ptmo passthrough system at first (~150 lines of nested-key resolution in the verified source), per spec §7's Option B posture, same YAGNI justification as Angular's ADR-018. ADR-077 later builds the instance-level passthrough mechanism in passthrough.ts next to this file, and this file is unchanged by it. Amended in Task 14 (UButton): ClassValue's Record<string, boolean> widened to Record<string, boolean | undefined>, since a boolean? prop passed straight into a boolean-modifier class-name record position naturally types as boolean | undefined -- resolveClassValue()'s classNames() call already treats undefined and false identically at runtime, so this is a pure type-widening fix with no behavior change, made once here so every future component's style module (checkbox/dialog/menu, Tasks 16-18) doesn't have to locally re-patch around the same gap. F15 (ticket #175): per-instance unstyled. PrimeReact 10.9.9 componentbase/ComponentBase.js (`isUnstyled`, `cx`) is the reference: cx() returns undefined for an unstyled instance and the component, theme-variable and box-model styles are not registered, while the shared base rule still is. useComponentBase takes `unstyled` and returns `isUnstyled`. PrimeReact has no per-instance dt, so there is none (D-SHARED #5). Ticket #207 (ADR-105): useComponentBase also takes an optional `additionalPresetKeys` list and passes it to useComponentStyle (ADR-051, ADR-067 (b)). Only the behavior is shared; the code is Ultimate-authored."
   },
   {
     "originalPath": "n/a",
@@ -231,7 +231,7 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/react-core/src/styling/use-component-style.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored mount-time registration hook, calling reactCoreStyleSheet.add() once per componentName via useMountEffect — not per-render. No direct upstream equivalent (PrimeReact's useHandleStyle bundles this together with base/common/global style loading and passthrough hook invocation, both excluded per spec §7). A1 (#171): registers its structural CSS through registerComponentCss from @ultimate/uix-styled so it follows theme:change. PrimeReact 10.9.9 has no theme:change subscriber, so the behavior follows the user ruling of 2026-11-19 (partial in all three) and the PrimeNG and PrimeVue listeners. F15 (ticket #175): takes an `unstyled` flag. An unstyled instance registers only the shared hidden-accessible rule, as PrimeReact 10.9.9 componentbase/ComponentBase.js `useHandleStyle` loads its base and global styles and skips the common and component styles when unstyled. The effect now depends on `unstyled`, so an instance that turns styled later registers its styles; PrimeReact's effect runs on mount only. Only the behavior is shared; the code is Ultimate-authored."
+    "modificationDescription": "Ultimate-authored mount-time registration hook, calling reactCoreStyleSheet.add() once per componentName via useMountEffect — not per-render. No direct upstream equivalent (PrimeReact's useHandleStyle bundles this together with base/common/global style loading and passthrough hook invocation, both excluded per spec §7). A1 (#171): registers its structural CSS through registerComponentCss from @ultimate/uix-styled so it follows theme:change. PrimeReact 10.9.9 has no theme:change subscriber, so the behavior follows the user ruling of 2026-11-19 (partial in all three) and the PrimeNG and PrimeVue listeners. F15 (ticket #175): takes an `unstyled` flag. An unstyled instance registers only the shared hidden-accessible rule, as PrimeReact 10.9.9 componentbase/ComponentBase.js `useHandleStyle` loads its base and global styles and skips the common and component styles when unstyled. The effect now depends on `unstyled`, so an instance that turns styled later registers its styles; PrimeReact's effect runs on mount only. Ticket #207 (ADR-105): an optional `additionalPresetKeys` argument registers the theme variables of further Aura preset keys, never structural CSS under them, as vue-core's registerComponentStyle does (ADR-051, ADR-067 (b)). Only the behavior is shared; the code is Ultimate-authored."
   },
   {
     "originalPath": "n/a",
@@ -273,7 +273,7 @@
     "originalPath": "components/lib/icons/check/index.js",
     "ultimateDestination": "packages/react-core/src/icons/check-icon.tsx",
     "modificationStatus": "adapted",
-    "modificationDescription": "Same treatment as spinner-icon.tsx above: path data ported verbatim, passthrough spread excluded. New relative to Angular's icon set — UCheckbox styles its native input directly on the Angular side, no icon; React's Checkbox uses a decorative check icon (verified: Checkbox.js's CheckIcon usage)."
+    "modificationDescription": "Source class COPY (ADR-064). Path data copied verbatim from PrimeReact 10.9.9 CheckIcon. The IconBase pass-through spread is not ported. For #195 (ADR-106) the component forwards other svg attributes to the `svg`, so Checkbox can pass its icon classes and pass-through attributes, and applies the `u-icon-spin` class for `spin`."
   },
   {
     "originalPath": "n/a",
@@ -285,7 +285,7 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/react-core/src/icons/index.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored barrel re-export, no upstream equivalent. Exposed only via the single root package entry point — no ./icons subpath export (spec §3, tightened)."
+    "modificationDescription": "Ultimate-authored barrel re-export, no upstream equivalent. Exposed only via the single root package entry point, with no ./icons subpath export (spec §3, tightened). Also exports `renderIcon` and its types (#195)."
   },
   {
     "originalPath": "n/a",
@@ -322,5 +322,11 @@
     "ultimateDestination": "packages/react-core/src/styling/layer-order.spec.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored test, not derived from upstream. Verifies that a mounted component registers the layer-order statement first in document.head when cssLayer is on, registers none when it is off, and follows a cssLayer switched on after mount (F6, #173)."
+  },
+  {
+    "originalPath": "components/lib/utils/IconUtils.js",
+    "ultimateDestination": "packages/react-core/src/icons/render-icon.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Source class REFERENCE (ADR-064). Covers what Checkbox and Rating need from PrimeReact 10.9.9 `IconUtils.getJSXIcon`: a class string becomes a `span`, a function receives the icon props, and an element is cloned with them. Moved from the React Rating component for #195 (ADR-106)."
   }
 ]

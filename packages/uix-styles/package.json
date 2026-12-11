@@ -24,6 +24,11 @@
       "import": "./dist/badge/index.mjs",
       "default": "./dist/badge/index.mjs"
     },
+    "./avatar": {
+      "types": "./dist/avatar/index.d.mts",
+      "import": "./dist/avatar/index.mjs",
+      "default": "./dist/avatar/index.mjs"
+    },
     "./button": {
       "types": "./dist/button/index.d.mts",
       "import": "./dist/button/index.mjs",
@@ -34,10 +39,40 @@
       "import": "./dist/checkbox/index.mjs",
       "default": "./dist/checkbox/index.mjs"
     },
+    "./checkboxgroup": {
+      "types": "./dist/checkboxgroup/index.d.mts",
+      "import": "./dist/checkboxgroup/index.mjs",
+      "default": "./dist/checkboxgroup/index.mjs"
+    },
+    "./chip": {
+      "types": "./dist/chip/index.d.mts",
+      "import": "./dist/chip/index.mjs",
+      "default": "./dist/chip/index.mjs"
+    },
     "./dialog": {
       "types": "./dist/dialog/index.d.mts",
       "import": "./dist/dialog/index.mjs",
       "default": "./dist/dialog/index.mjs"
+    },
+    "./floatlabel": {
+      "types": "./dist/floatlabel/index.d.mts",
+      "import": "./dist/floatlabel/index.mjs",
+      "default": "./dist/floatlabel/index.mjs"
+    },
+    "./iconfield": {
+      "types": "./dist/iconfield/index.d.mts",
+      "import": "./dist/iconfield/index.mjs",
+      "default": "./dist/iconfield/index.mjs"
+    },
+    "./iftalabel": {
+      "types": "./dist/iftalabel/index.d.mts",
+      "import": "./dist/iftalabel/index.mjs",
+      "default": "./dist/iftalabel/index.mjs"
+    },
+    "./inputgroup": {
+      "types": "./dist/inputgroup/index.d.mts",
+      "import": "./dist/inputgroup/index.mjs",
+      "default": "./dist/inputgroup/index.mjs"
     },
     "./inputnumber": {
       "types": "./dist/inputnumber/index.d.mts",
@@ -68,6 +103,46 @@
       "types": "./dist/tooltip/index.d.mts",
       "import": "./dist/tooltip/index.mjs",
       "default": "./dist/tooltip/index.mjs"
+    },
+    "./tag": {
+      "types": "./dist/tag/index.d.mts",
+      "import": "./dist/tag/index.mjs",
+      "default": "./dist/tag/index.mjs"
+    },
+    "./radiobutton": {
+      "types": "./dist/radiobutton/index.d.mts",
+      "import": "./dist/radiobutton/index.mjs",
+      "default": "./dist/radiobutton/index.mjs"
+    },
+    "./toggleswitch": {
+      "types": "./dist/toggleswitch/index.d.mts",
+      "import": "./dist/toggleswitch/index.mjs",
+      "default": "./dist/toggleswitch/index.mjs"
+    },
+    "./slider": {
+      "types": "./dist/slider/index.d.mts",
+      "import": "./dist/slider/index.mjs",
+      "default": "./dist/slider/index.mjs"
+    },
+    "./knob": {
+      "types": "./dist/knob/index.d.mts",
+      "import": "./dist/knob/index.mjs",
+      "default": "./dist/knob/index.mjs"
+    },
+    "./colorpicker": {
+      "types": "./dist/colorpicker/index.d.mts",
+      "import": "./dist/colorpicker/index.mjs",
+      "default": "./dist/colorpicker/index.mjs"
+    },
+    "./rating": {
+      "types": "./dist/rating/index.d.mts",
+      "import": "./dist/rating/index.mjs",
+      "default": "./dist/rating/index.mjs"
+    },
+    "./textarea": {
+      "types": "./dist/textarea/index.d.mts",
+      "import": "./dist/textarea/index.mjs",
+      "default": "./dist/textarea/index.mjs"
     },
     "./virtualscroller": {
       "types": "./dist/virtualscroller/index.d.mts",
