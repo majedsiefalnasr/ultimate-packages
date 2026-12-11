@@ -1,5 +1,5 @@
 <template>
-  <span :class="cx('root', { severity, rounded })">
+  <span :class="cx('root', { severity, rounded })" v-bind="ptmi('root')">
     <span v-if="icon" :class="cx('icon')">
       <i :class="icon" aria-hidden="true"></i>
     </span>

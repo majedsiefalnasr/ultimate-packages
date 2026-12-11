@@ -30,6 +30,22 @@ describe("UTag", () => {
   });
 });
 
+// Rows 07-09: consumer class, style and data attributes reach the root element.
+describe("UTag — root attributes (rows 07-09)", () => {
+  it("passes consumer class, style and data attributes to the root", () => {
+    const wrapper = mount(UTag, {
+      props: { severity: "danger" },
+      attrs: { class: "consumer", style: "color: red", "data-testid": "tag" },
+      slots: { default: "X" },
+    });
+    const root = wrapper.find(".u-tag");
+    expect(root.classes()).toContain("consumer");
+    expect(root.classes()).toContain("u-tag-danger");
+    expect(root.attributes("style")).toContain("color: red");
+    expect(root.attributes("data-testid")).toBe("tag");
+  });
+});
+
 // F15 pilot: per-instance `unstyled` and `dt` come from `createBaseComponent`
 // (PrimeVue 4.5.5 BaseComponent `isUnstyled`/`cx`/`_loadScopedThemeStyles`).
 describe("UTag — per-instance unstyled and dt (F15 pilot)", () => {
