@@ -104,6 +104,11 @@
       "import": "./dist/tooltip/index.mjs",
       "default": "./dist/tooltip/index.mjs"
     },
+    "./tag": {
+      "types": "./dist/tag/index.d.mts",
+      "import": "./dist/tag/index.mjs",
+      "default": "./dist/tag/index.mjs"
+    },
     "./radiobutton": {
       "types": "./dist/radiobutton/index.d.mts",
       "import": "./dist/radiobutton/index.mjs",

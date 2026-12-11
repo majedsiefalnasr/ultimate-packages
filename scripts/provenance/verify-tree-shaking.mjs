@@ -60,6 +60,7 @@ const alias = {
   "@ultimate/uix-styles/button": distEntry("uix-styles", "button/index.mjs"),
   "@ultimate/uix-styles/checkbox": distEntry("uix-styles", "checkbox/index.mjs"),
   "@ultimate/uix-styles/radiobutton": distEntry("uix-styles", "radiobutton/index.mjs"),
+  "@ultimate/uix-styles/tag": distEntry("uix-styles", "tag/index.mjs"),
   "@ultimate/uix-styles/tooltip": distEntry("uix-styles", "tooltip/index.mjs"),
   "@ultimate/uix-styles/dialog": distEntry("uix-styles", "dialog/index.mjs"),
   "@ultimate/uix-styles/menu": distEntry("uix-styles", "menu/index.mjs"),
