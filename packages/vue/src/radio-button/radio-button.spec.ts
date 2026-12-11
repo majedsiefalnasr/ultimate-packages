@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { defineComponent } from "vue";
 import { mount } from "@vue/test-utils";
 import { Theme } from "@ultimate/uix-styled";
 import { URadioButton } from "./index";
@@ -154,5 +155,44 @@ describe("URadioButton — focus, pass-through, unstyled and dt", () => {
       .map((style) => style.textContent)
       .join("");
     expect(css).toContain("--u-radiobutton-width:3rem");
+  });
+});
+
+describe("URadioButton — sibling checked state", () => {
+  async function clickBoth(template: string) {
+    const Host = defineComponent({ components: { URadioButton }, template });
+    const wrapper = mount(Host, { attachTo: document.body });
+    const inputs = wrapper.findAll("input");
+    await inputs[0].setValue(true);
+    await inputs[1].setValue(true);
+    const checked = wrapper
+      .findAll(".u-radio-button")
+      .map((radio) => radio.classes().includes("u-radio-button-checked"));
+    wrapper.unmount();
+    return checked;
+  }
+
+  it("drops the checked state on a sibling with the same name and no binding", async () => {
+    expect(
+      await clickBoth(
+        `<div><URadioButton name="g" value="a" /><URadioButton name="g" value="b" /></div>`
+      )
+    ).toEqual([false, true]);
+  });
+
+  it("leaves radios with the same name in another form alone", async () => {
+    expect(
+      await clickBoth(
+        `<div><form><URadioButton name="g" value="a" /></form><form><URadioButton name="g" value="b" /></form></div>`
+      )
+    ).toEqual([true, true]);
+  });
+
+  it("leaves radios with a different name alone", async () => {
+    expect(
+      await clickBoth(
+        `<div><URadioButton name="g1" value="a" /><URadioButton name="g2" value="b" /></div>`
+      )
+    ).toEqual([true, true]);
   });
 });

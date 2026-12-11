@@ -1377,7 +1377,7 @@
     "originalPath": "packages/primevue/src/radiobutton/RadioButton.vue",
     "ultimateDestination": "packages/vue/src/radio-button/RadioButton.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "Adapted from PrimeVue RadioButton. RadioButtonGroup context and the forms integration are not ported; value matching stays strict (===)."
+    "modificationDescription": "Adapted from PrimeVue RadioButton. RadioButtonGroup context and the forms integration are not ported; value matching stays strict (===). A file-private set of live radios clears the checked state of same-name radios in the same form."
   },
   {
     "originalPath": "packages/primevue/src/radiobutton/BaseRadioButton.vue",

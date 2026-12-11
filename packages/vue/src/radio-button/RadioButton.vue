@@ -37,6 +37,12 @@
 import { cn } from "@ultimate/uix-utils/classnames";
 import { createBaseRadioButton } from "./BaseRadioButton";
 
+// Live radio buttons. The browser unchecks the previous native radio of a group,
+// but this component's own `dValue` would stay set, so a sibling kept its checked
+// class. On selection, the radios with the same `name` in the same form owner are
+// cleared. Private to this file: no group component or public registry.
+const radios = new Set();
+
 // Real rendered DOM verified against .vendor-extracted/vue/radiobutton/RadioButton.vue
 // (this task's own Step 1): dual-element pattern — a real native
 // input[type=radio] carrying checked/disabled/readonly/required/tabindex/
@@ -57,6 +63,12 @@ export default {
   extends: createBaseRadioButton(),
   inheritAttrs: false,
   emits: ["change", "focus", "blur"],
+  mounted() {
+    radios.add(this);
+  },
+  beforeUnmount() {
+    radios.delete(this);
+  },
   computed: {
     checked() {
       return this.dValue != null && (this.binary ? !!this.dValue : this.dValue === this.value);
@@ -90,11 +102,23 @@ export default {
 
       return resolve(key, { context: { checked: this.checked, disabled: this.disabled } });
     },
+    clearSiblings() {
+      if (!this.name) return;
+
+      const form = this.$refs.input.form;
+
+      for (const radio of radios) {
+        if (radio !== this && radio.name === this.name && radio.$refs.input?.form === form) {
+          radio.dValue = null;
+        }
+      }
+    },
     onChange(event) {
       if (this.disabled || this.readonly) return;
 
       const newValue = this.binary ? !this.checked : this.value;
       this.writeValue(newValue, event);
+      this.clearSiblings();
       this.$emit("change", event);
     },
     onFocus(event) {
