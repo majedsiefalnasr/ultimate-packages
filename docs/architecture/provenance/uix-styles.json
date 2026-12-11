@@ -160,5 +160,11 @@
     "ultimateDestination": "packages/uix-styles/src/checkboxgroup/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "Copy of @primeuix/styles 2.0.3 src/checkboxgroup/index.ts, recovered from dist/checkboxgroup/index.mjs (ADR-082, #195). The `.p-checkbox-group` selector is renamed to `.u-checkbox-group`; the one declaration is upstream's. Used by the Vue CheckboxGroup (ADR-106)."
+  },
+  {
+    "originalPath": "package/dist/radiobutton/index.mjs",
+    "ultimateDestination": "packages/uix-styles/src/radiobutton/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Ported from the radiobutton module of @primeuix/styles@2.0.3; .p-radiobutton* class-name string literals renamed to .u-radio-button* to match the Ultimate namespace. Generic shared-state selectors (.p-disabled, .p-invalid, .p-variant-filled) left unrenamed. Shared by the Angular and Vue radio-button style modules (ADR-082)."
   }
 ]

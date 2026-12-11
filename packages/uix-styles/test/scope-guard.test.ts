@@ -22,6 +22,7 @@ import { style as ratingStyle } from "../src/rating";
 import { style as sliderStyle } from "../src/slider";
 import { style as tableStyle } from "../src/table";
 import { style as toggleswitchStyle } from "../src/toggleswitch";
+import { style as radiobuttonStyle } from "../src/radiobutton";
 import { style as tooltipStyle } from "../src/tooltip";
 import { style as virtualscrollerStyle } from "../src/virtualscroller";
 
@@ -79,6 +80,7 @@ describe("component style modules — exactly 18 exist alongside base", () => {
         "knob",
         "menu",
         "paginator",
+        "radiobutton",
         "rating",
         "slider",
         "table",
@@ -142,6 +144,9 @@ describe("component style modules — exactly 18 exist alongside base", () => {
   });
   it("tooltip style uses only .u-tooltip* selectors", () => {
     expect(tooltipStyle).not.toMatch(/\.p-tooltip/);
+  });
+  it("radiobutton style uses only .u-radio-button* selectors", () => {
+    expect(radiobuttonStyle).not.toMatch(/\.p-radiobutton/);
   });
   it("toggleswitch style uses only .u-toggle-switch* selectors", () => {
     expect(toggleswitchStyle).not.toMatch(/\.p-toggleswitch/);
