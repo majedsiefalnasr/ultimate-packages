@@ -6,16 +6,18 @@ Framework: angular; availability: public
 
 ## Authored interpretation
 
-Radio control backed by a native radio input, with value matching or binary mode and a ControlValueAccessor contract.
+Native radio control with value matching or binary mode, focus and click outputs, accessible names, pass-through and a ControlValueAccessor contract.
 
 ## Framework surface
 
-Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. From UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal), the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi, and overrides writeControlValue. Standalone, OnPush, ViewEncapsulation.None. Component selector u-radio-button; componentName radiobutton. Signal inputs: value (unknown), binary (booleanAttribute, default false), name (string) and ariaLabel (string). No outputs. Template: native input type=radio with [attr.name], [checked], [disabled]=$disabled(), [attr.value] and [attr.aria-label]=ariaLabel(), plus a box div wrapping an icon div; there is no label element. writeControlValue sets checked to !!value in binary mode, otherwise to value === value(), then calls setModelValue(value). select() sets checked true and writes value() (or true in binary mode) to modelValue, onModelChange and onModelTouched; the component has no code path that unchecks itself, and mutual exclusion relies on the native name grouping per its doc comment. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/radio-button. Public API: URadioButton (class). Owned source-only declarations: RadioButtonClassesParams (checked, disabled), radioButtonStyleModule (classes root, box, input, icon). CSS is hand-ported locally with no @ultimate/uix-styles/radiobutton import; the CSS contains p-invalid and p-variant-filled selectors, but classesParams emits only checked and disabled (no invalid or variant input exists), so those modifiers are never applied by this source. Root class u-radio-button with u-radio-button-checked and p-disabled. Theme identity radiobutton matches componentName and the Aura components registry key radiobutton. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.
+Inherits dt, unstyled and pt from UBaseComponent; from UBaseEditableHolder it inherits the disabled signal input, $disabled (disabled() or the setDisabledState signal) and the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. The component extends UBaseEditableHolder, provides NG_VALUE_ACCESSOR via useExisting with multi, provides itself as U_PARENT_INSTANCE and overrides writeControlValue. The UBind host directive binds the host and root pass-through sections (ngAfterViewChecked calls setAttrs with ptms(['host', 'root'])), and the input, box and icon elements bind their own sections through ptm. Standalone, OnPush, ViewEncapsulation.None. Component selector u-radio-button; componentName radiobutton. Signal inputs: value (unknown), binary (booleanAttribute, default false), name, ariaLabel, ariaLabelledBy, inputId, required (booleanAttribute), tabindex (numberAttribute), inputClass, inputStyle, invalid, autofocus (applied through the UAutoFocus directive), variant (filled or outlined; there is no global input style fallback) and size (small or large). Outputs: onClick (URadioButtonClickEvent {originalEvent, value}), onFocus and onBlur (FocusEvent); focus() moves focus to the native input. Template: a native input type=radio (class from cx('input') merged with inputClass, inputStyle, id, name, checked, disabled, value, required, tabindex, aria-labelledby, aria-label, aria-invalid when invalid, uAutoFocus, and the focus, blur and change handlers) and a box div wrapping an icon div; there is no label element. writeControlValue sets checked to !!value in binary mode, otherwise to value === value(), then calls setModelValue(value); value matching stays a strict === comparison (ADR-107; PrimeNG uses equals). handleChange (ignored while $disabled()) sets checked, calls the private URadioSiblings helper, writes value() (or true in binary mode) to the model through writeModelValue and onModelChange, and emits onClick. URadioSiblings is an unexported root-provided service that holds the live radios; select() clears checked on the other radios with the same name and the same input form, because the browser unchecks the previous native radio but Angular forms do not write back to sibling accessors. There is no public registry or group component (ADR-107). Blur calls onModelTouched and emits onBlur, so the control is marked touched on blur. Host: class from cx('root') with checked, disabled, invalid, variant and size, plus data-p-checked, data-p-disabled and data-p. Root @ultimate/ng re-exports this component and the type URadioButtonClickEvent. Also exposed via @ultimate/ng/radio-button. Owned source-only declarations: RadioButtonClassesParams (checked, disabled, invalid, variant, size) and radioButtonStyleModule (classes root, box, input, icon). CSS is the shared @ultimate/uix-styles/radiobutton style interpolated by radioButtonStyleModule plus one Angular-only rule for the .u-radio-button.ng-invalid.ng-dirty box border. Root class u-radio-button u-component with the u-radio-button-checked, p-disabled, p-invalid, p-variant-filled, u-radio-button-sm u-inputfield-sm and u-radio-button-lg u-inputfield-lg modifiers. PrimeNG's deprecated styleClass and its RadioControlRegistry are not provided. Theme identity radiobutton matches componentName and the Aura components registry key radiobutton. No dedicated component-metadata record exists in the current records directory. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.
 
 ## Public exports
 
 @ultimate/ng#URadioButton
 @ultimate/ng/radio-button#URadioButton
+@ultimate/ng#URadioButtonClickEvent
+@ultimate/ng/radio-button#URadioButtonClickEvent
 
 ## Owned source and evidence
 
@@ -30,7 +32,15 @@ packages/ng/src/radio-button/radio-button.ts: ariaLabel = input<string>();
 packages/ng/src/radio-button/radio-button.ts: const isChecked = this.binary() ? !!value : value === this.value();
 packages/ng/src/radio-button/radio-button-style.ts: export interface RadioButtonClassesParams
 packages/ng/src/radio-button/radio-button-style.ts: export const radioButtonStyleModule
-packages/ng/src/radio-button/radio-button-style.ts: .u-radio-button.p-variant-filled .u-radio-button-box
+packages/ng/src/radio-button/index.ts: export type { URadioButtonClickEvent }
+packages/ng/src/radio-button/radio-button.ts: class URadioSiblings {
+packages/ng/src/radio-button/radio-button.ts: radio.checked.set(false);
+packages/ng/src/radio-button/radio-button.ts: hostDirectives: [UBind],
+packages/ng/src/radio-button/radio-button.ts: { provide: U_PARENT_INSTANCE, useExisting: URadioButton },
+packages/ng/src/radio-button/radio-button.ts: [uAutoFocus]="autofocus()"
+packages/ng/src/radio-button/radio-button.ts: this.onModelTouched();
+packages/ng/src/radio-button/radio-button-style.ts: import { style as radioButtonStyle } from "@ultimate/uix-styles/radiobutton";
+packages/ng/src/radio-button/radio-button-style.ts: "u-radio-button-sm u-inputfield-sm": params.size === "small",
 packages/themes/src/presets/aura/index.ts:     radiobutton: radioButton,
 .github/workflows/ci.yml: run: pnpm run test
 packages/ng/package.json: "test": "ng test --project=ng"
@@ -43,6 +53,7 @@ package.ultimate.ng-core.base-editable-holder (pending cross-batch)
 package.ultimate.ng-core.model-holder (pending cross-batch)
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.radiobutton (pending cross-batch)
 
 ## Verification
 
@@ -50,7 +61,7 @@ package.ultimate.themes.presets (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+    "behavior": "Component, shared style module and behavioral spec exist; source inspection is not a passing test."
   },
   {
     "state": "not-run",

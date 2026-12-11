@@ -33,7 +33,7 @@
       "revision": "d2e8101bf77e8e440c7166211ad5eae0e0ac6df8",
       "records": 8,
       "aliases": 8,
-      "pending": 8
+      "pending": 9
     },
     {
       "path": "scripts/inventory/angular-collection-presentation.json",
@@ -195,7 +195,7 @@
       "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
       "records": 10,
       "aliases": 10,
-      "pending": 6
+      "pending": 7
     },
     {
       "path": "scripts/inventory/react-collection-presentation.json",
@@ -310,8 +310,8 @@
       "scope": "shared-component-styles-146",
       "ticket": 146,
       "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
-      "records": 26,
-      "aliases": 27,
+      "records": 27,
+      "aliases": 28,
       "pending": 1
     },
     {
@@ -366,7 +366,7 @@
       "revision": "638b5a660b62be5b39a9402db09bccc2a9e9d2e4",
       "records": 9,
       "aliases": 9,
-      "pending": 10
+      "pending": 11
     },
     {
       "path": "scripts/inventory/vue-collection-presentation.json",
@@ -1810,6 +1810,11 @@
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.paginator"
     },
     {
+      "id": "package.ultimate.uix-styles.radiobutton",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton"
+    },
+    {
       "id": "package.ultimate.uix-styles.rating",
       "owner": "#146",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.rating"
@@ -3036,6 +3041,14 @@
       "from": "scripts/inventory/angular-choice-range.json",
       "origin": "pending",
       "source": "angular-choice-range",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "pending",
+      "source": "angular-choice-range",
       "target": "package.ultimate.uix-utils.object",
       "resolution": "scripts/inventory/uix-utils-values.json#uixutils.object",
       "via": "alias"
@@ -3190,6 +3203,14 @@
       "source": "angular.radio-button",
       "target": "package.ultimate.themes.presets",
       "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "relationship",
+      "source": "angular.radio-button",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
       "via": "alias"
     },
     {
@@ -8546,6 +8567,14 @@
     },
     {
       "from": "scripts/inventory/react-choice-range.json",
+      "origin": "pending",
+      "source": "react-choice-range",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-choice-range.json",
       "origin": "relationship",
       "source": "react.checkbox",
       "target": "package.ultimate.component-metadata.records",
@@ -8710,6 +8739,14 @@
       "source": "react.radio-button",
       "target": "package.ultimate.themes.presets",
       "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-choice-range.json",
+      "origin": "relationship",
+      "source": "react.radio-button",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
       "via": "alias"
     },
     {
@@ -12467,6 +12504,22 @@
     {
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
+      "source": "uixstyles.radiobutton",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.radiobutton",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
       "source": "uixstyles.rating",
       "target": "package.ultimate.uix-styled.root",
       "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
@@ -12622,6 +12675,14 @@
       "source": "uixstyles.root",
       "target": "uixstyles.paginator",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.paginator",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
       "via": "record"
     },
     {
@@ -13820,6 +13881,14 @@
       "from": "scripts/inventory/vue-choice-range.json",
       "origin": "pending",
       "source": "vue-choice-range",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "pending",
+      "source": "vue-choice-range",
       "target": "package.ultimate.uix-utils.object",
       "resolution": "scripts/inventory/uix-utils-values.json#uixutils.object",
       "via": "alias"
@@ -14022,6 +14091,14 @@
       "source": "vue.radio-button",
       "target": "package.ultimate.themes.presets",
       "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.radio-button",
+      "target": "package.ultimate.uix-styles.radiobutton",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.radiobutton",
       "via": "alias"
     },
     {

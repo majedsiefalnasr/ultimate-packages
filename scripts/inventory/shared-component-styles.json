@@ -104,6 +104,10 @@
       "record": "uixstyles.slider"
     },
     {
+      "id": "package.ultimate.uix-styles.radiobutton",
+      "record": "uixstyles.radiobutton"
+    },
+    {
       "id": "package.ultimate.uix-styles.rating",
       "record": "uixstyles.rating"
     },
@@ -184,6 +188,10 @@
         {
           "subpath": "./slider",
           "source": "packages/uix-styles/src/slider/index.ts"
+        },
+        {
+          "subpath": "./radiobutton",
+          "source": "packages/uix-styles/src/radiobutton/index.ts"
         },
         {
           "subpath": "./rating",
@@ -436,6 +444,41 @@
         {
           "state": "not-run",
           "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test that checks the style string and the token names; it does not render the CSS."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.radiobutton",
+      "name": "RadioButton styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the radio button component.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/radiobutton only (it is not re-exported from the package root). Selectors: .u-radio-button, -input, -box, -icon, -checked and the size modifiers u-radio-button-sm and u-radio-button-lg; p-disabled, p-invalid and p-variant-filled are shared state classes. Tokens use the radiobutton.* namespace, including the sm, lg and icon.disabled tokens. It is consumed by the Angular, React and Vue radio-button style modules (ADR-107).",
+      "files": ["packages/uix-styles/src/radiobutton/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/radiobutton#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/radiobutton/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/radiobutton/index.ts",
+          "contains": ".u-radio-button {"
+        },
+        {
+          "path": "packages/uix-styles/src/radiobutton/index.ts",
+          "contains": "dt('radiobutton.sm.width')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for RadioButton styles is present and is consumed by the Angular, React and Vue radio-button style modules; this record describes the current source without asserting framework parity."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no browser checks. The module has a unit test under packages/uix-styles/test (radiobutton.test.ts) that checks the radiobutton.* tokens and selectors; its presence is not a passing result."
         }
       ]
     },
@@ -1279,6 +1322,7 @@
         "uixstyles.textarea",
         "uixstyles.toggleswitch",
         "uixstyles.slider",
+        "uixstyles.radiobutton",
         "uixstyles.rating",
         "uixstyles.knob",
         "uixstyles.colorpicker",

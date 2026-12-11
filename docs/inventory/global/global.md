@@ -328,6 +328,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.uix-styles.knob: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.knob
 - package.ultimate.uix-styles.menu: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.menu
 - package.ultimate.uix-styles.paginator: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.paginator
+- package.ultimate.uix-styles.radiobutton: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.radiobutton
 - package.ultimate.uix-styles.rating: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.rating
 - package.ultimate.uix-styles.root: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.root
 - package.ultimate.uix-styles.slider: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.slider
@@ -460,11 +461,11 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 
 ## References
 
-1933 references; 0 unresolved.
+1942 references; 0 unresolved.
 
 - scripts/inventory/ai.json: 18 references, 0 unresolved
 - scripts/inventory/angular-actions.json: 47 references, 0 unresolved
-- scripts/inventory/angular-choice-range.json: 53 references, 0 unresolved
+- scripts/inventory/angular-choice-range.json: 55 references, 0 unresolved
 - scripts/inventory/angular-collection-presentation.json: 17 references, 0 unresolved
 - scripts/inventory/angular-core.json: 34 references, 0 unresolved
 - scripts/inventory/angular-disclosure-steps.json: 12 references, 0 unresolved
@@ -482,7 +483,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - scripts/inventory/mcp.json: 37 references, 0 unresolved
 - scripts/inventory/metadata-registry.json: 41 references, 0 unresolved
 - scripts/inventory/react-actions.json: 54 references, 0 unresolved
-- scripts/inventory/react-choice-range.json: 49 references, 0 unresolved
+- scripts/inventory/react-choice-range.json: 51 references, 0 unresolved
 - scripts/inventory/react-collection-presentation.json: 22 references, 0 unresolved
 - scripts/inventory/react-core.json: 35 references, 0 unresolved
 - scripts/inventory/react-disclosure-steps.json: 19 references, 0 unresolved
@@ -495,13 +496,13 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - scripts/inventory/react-table-viewport.json: 34 references, 0 unresolved
 - scripts/inventory/react-text-entry.json: 45 references, 0 unresolved
 - scripts/inventory/root-files.json: 0 references, 0 unresolved
-- scripts/inventory/shared-component-styles.json: 76 references, 0 unresolved
+- scripts/inventory/shared-component-styles.json: 79 references, 0 unresolved
 - scripts/inventory/styled-runtime.json: 33 references, 0 unresolved
 - scripts/inventory/theme-contract.json: 20 references, 0 unresolved
 - scripts/inventory/uix-utils-dom.json: 9 references, 0 unresolved
 - scripts/inventory/uix-utils-values.json: 4 references, 0 unresolved
 - scripts/inventory/vue-actions.json: 60 references, 0 unresolved
-- scripts/inventory/vue-choice-range.json: 56 references, 0 unresolved
+- scripts/inventory/vue-choice-range.json: 58 references, 0 unresolved
 - scripts/inventory/vue-collection-presentation.json: 25 references, 0 unresolved
 - scripts/inventory/vue-core.json: 32 references, 0 unresolved
 - scripts/inventory/vue-disclosure-steps.json: 30 references, 0 unresolved

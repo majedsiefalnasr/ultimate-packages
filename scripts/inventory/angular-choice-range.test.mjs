@@ -87,7 +87,13 @@ test("accessors, outputs, composition, accessibility and style facts are recorde
       "CHECKBOX_METADATA",
       "@ultimate/uix-styles/checkbox",
     ],
-    "angular.radio-button": ["ariaLabel", "binary", "name", "p-variant-filled"],
+    "angular.radio-button": [
+      "ariaLabel",
+      "binary",
+      "URadioSiblings",
+      "p-variant-filled",
+      "@ultimate/uix-styles/radiobutton",
+    ],
     "angular.toggle-button": ["onLabel", "offLabel", "role", "aria-pressed", "HostListener"],
     "angular.toggle-switch": ["trueValue", "falseValue", "role=switch", "aria-checked"],
     "angular.select-button": [

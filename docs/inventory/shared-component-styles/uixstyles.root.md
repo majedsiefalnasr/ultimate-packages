@@ -50,6 +50,7 @@ uixstyles.paginator
 uixstyles.textarea
 uixstyles.toggleswitch
 uixstyles.slider
+uixstyles.radiobutton
 uixstyles.rating
 uixstyles.knob
 uixstyles.colorpicker
