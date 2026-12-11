@@ -56,6 +56,27 @@ describe("UTag — root attributes and style (rows 07 and 09)", () => {
   });
 });
 
+// Row 11: `pt` reaches the root, icon and label sections.
+describe("UTag — pt sections (row 11)", () => {
+  it("applies pt classes to the root, icon and label sections", () => {
+    const { container } = render(
+      <UTag
+        icon={<i className="pi pi-check" />}
+        pt={{
+          root: { className: "root-x" },
+          icon: { className: "ico-x" },
+          label: { className: "lbl-x" },
+        }}
+      >
+        Done
+      </UTag>
+    );
+    expect(container.querySelector(".u-tag")?.classList.contains("root-x")).toBe(true);
+    expect(container.querySelector(".u-tag-icon")?.classList.contains("ico-x")).toBe(true);
+    expect(container.querySelector(".u-tag-label")?.classList.contains("lbl-x")).toBe(true);
+  });
+});
+
 // Row 02: children replace the value, as in Angular and Vue (ADR-108 I row).
 describe("UTag — children replace value (row 02)", () => {
   it("shows the children and not the value when both are given", () => {
