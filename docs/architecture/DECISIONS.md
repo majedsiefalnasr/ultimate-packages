@@ -2280,7 +2280,7 @@ Status: Accepted (user approval, 2026-12-11, as written, including the implement
 User rulings for this ticket ([#195](https://github.com/majedsiefalnasr/ultimate-packages/issues/195), spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167)):
 
 - **D1, rows the report missed.** The 14 rows A18 to A31, found on a re-read of the pinned sources, are part of this ticket. `styleClass`, Vue `formField` and `ptOptions` follow the standing rulings.
-- **D2, CheckboxGroup.** Vue gets `UCheckboxGroup` now, on a new `@ultimate/uix-styles/checkboxgroup` module. It is Vue only, because only PrimeVue ships a CheckboxGroup. The same rule applies to `RadioButtonGroup` in #196.
+- **D2, CheckboxGroup.** Vue gets `UCheckboxGroup` now, on a new `@ultimate/uix-styles/checkboxgroup` module. It is Vue only, because only PrimeVue ships a CheckboxGroup. The same rule applies to `RadioButtonGroup` in #196. **Amended by ADR-107 D6 (2026-12-11):** RadioButton gets no `RadioButtonGroup` in any framework; same-name radios rely on the browser plus a private helper, and row 13 is I.
 - **D3, indeterminate.** The Angular indeterminate state also sets the native `indeterminate` property on the input, as PrimeVue does. This is a divergence from PrimeNG, which changes only the icon. React stays N, because PrimeReact has no indeterminate state.
 - **D4, Angular `label`.** The Ultimate-only `label` input is removed. Callers name the checkbox with a `<label for>` and `inputId`, `ariaLabel` or `ariaLabelledBy`. This is breaking.
 - **D5, React tooltip.** `tooltip` and `tooltipOptions` are removed; a caller wraps the checkbox in `UTooltip`. Row 10 is I for React. This is breaking.
@@ -2404,7 +2404,7 @@ Standing rulings applied: React `tooltip` stays composition with `UTooltip` (I);
 
 ## ADR-107 — RadioButton: the code-comment exclusions ported, one shared stylesheet in all three frameworks, focus and blur, `pt`, `unstyled` and `dt`, same-name state kept by a private helper instead of a registry or group component, and recorded exclusions (L0a, ticket #196)
 
-Status: Proposed (for the user's review in the pull request; gap-closing spec #167, Stage 2 layer L0a, ticket #196). It becomes Accepted when the user approves the text, including the implementation choices below.
+Status: Accepted (user approval, 2026-12-11, as written, including the implementation choices 1 to 14 below; gap-closing spec #167, Stage 2 layer L0a, ticket #196).
 
 User rulings for this ticket ([#196](https://github.com/majedsiefalnasr/ultimate-packages/issues/196), spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167)):
 
