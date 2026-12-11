@@ -30,6 +30,28 @@ describe("UTag", () => {
   });
 });
 
+// Row 11: `pt` reaches the icon and label sections, as it does for the root.
+describe("UTag — pt sections (row 11)", () => {
+  it("applies pt classes to the label and icon sections", () => {
+    const wrapper = mount(UTag, {
+      props: { icon: "pi pi-check", pt: { label: { class: "lbl-x" }, icon: { class: "ico-x" } } },
+      slots: { default: "Done" },
+    });
+    expect(wrapper.find(".u-tag-label").classes()).toContain("lbl-x");
+    expect(wrapper.find(".u-tag-icon").classes()).toContain("ico-x");
+  });
+});
+
+// Row 04: a custom icon can be passed through the `icon` slot (PrimeVue's icon template).
+describe("UTag — icon slot (row 04)", () => {
+  it("renders the icon slot content in place of the icon prop", () => {
+    const wrapper = mount(UTag, {
+      slots: { icon: '<svg class="custom-icon"></svg>', default: "Star" },
+    });
+    expect(wrapper.find(".u-tag-icon .custom-icon").exists()).toBe(true);
+  });
+});
+
 // Rows 07-09: consumer class, style and data attributes reach the root element.
 describe("UTag — root attributes (rows 07-09)", () => {
   it("passes consumer class, style and data attributes to the root", () => {

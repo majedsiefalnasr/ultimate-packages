@@ -1,9 +1,11 @@
 <template>
   <span :class="cx('root', { severity, rounded })" v-bind="ptmi('root')">
-    <span v-if="icon" :class="cx('icon')">
-      <i :class="icon" aria-hidden="true"></i>
+    <span v-if="icon || $slots.icon" :class="cx('icon')" v-bind="ptm('icon')">
+      <slot name="icon">
+        <i :class="icon" aria-hidden="true"></i>
+      </slot>
     </span>
-    <span :class="cx('label')"
+    <span :class="cx('label')" v-bind="ptm('label')"
       ><slot>{{ value }}</slot></span
     >
   </span>
