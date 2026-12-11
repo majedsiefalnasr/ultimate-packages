@@ -2502,3 +2502,51 @@ Standing rulings applied: `ptOptions` stays P until the global `pt` source exist
 - `@ultimate/uix-styles` gains the `radiobutton` export.
 - Bundle size, measured on this branch with `pnpm size:measure` and checked with `validate-bundle-size.mjs --base-ref origin/feat/gap-l0a`: all 17 packages pass; react 98.7 KB (+13.2% against the checked-in baseline) and vue 147.8 KB (+11.7%). These are the cumulative L0a growth, close to the 15% gate; the base was not re-measured to isolate this ticket.
 - Tests assert the rows above in jsdom. They do not check the rendered look, real focus order or screen-reader output; browser end-to-end tests were not run for this ticket.
+
+## ADR-108 — Tag: children replace `value` in all three frameworks, one shared stylesheet, `pt` sections, an icon slot, and the `warning` alias (L0a, ticket #204)
+
+Status: Proposed (for user review in the PR; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0a, ticket [#204](https://github.com/majedsiefalnasr/ultimate-packages/issues/204)).
+
+User rulings for this ticket:
+
+- **D1, React content.** React `children` replace `value`, as in Angular and Vue. PrimeReact renders `value` and `children` in two spans; this is a recorded divergence (row 02 is I for React).
+- **D2, Angular content.** Projected content replaces the `value` fallback and stays that way (row 02 is I for Angular), so the three frameworks behave alike.
+- **D3, `warning`.** The `warning` severity is added and renders the `warn` variant.
+- **D4, icon slot.** Angular and Vue get a way to supply a custom icon (row 04).
+- **D5, React root props.** React gets `style` and passes the remaining props to the root, as RadioButton and Checkbox do (rows 07 and 09).
+- **D6, shared style.** Tag's structural CSS moves to `@ultimate/uix-styles/tag`, consumed by all three frameworks (ADR-082, option A); no framework keeps a local copy.
+
+Standing rulings applied: `ptOptions` stays P until the global `pt` source exists (ADR-080); the shared structural CSS lives in `@ultimate/uix-styles` (ADR-082); component keys follow the Aura names (ADR-067); the browser baselines change only after reviewed before and after images.
+
+**Context.**
+
+- Tag is a severity-coloured label with an optional icon. The Phase 4 report (`docs/architecture/research/phase4/batch7/tag.md`) is frozen. Its capability matrix and its "Cell letters" line disagree for Angular row 02 (matrix P, letters C); this ADR follows the matrix. The count table in #204 is shifted one column, so the row letters are used.
+- A re-read for this ticket found that Angular rows 13 and 14, Vue rows 13 and 14 and React row 13 were already met by the existing per-instance `unstyled` and `dt` tests, so those rows are re-classified C with no code change.
+
+**Decision.**
+
+1. **Shared styling (ADR-082).** New `tag` module in `@ultimate/uix-styles` from `@primeuix/styles` 2.0.3 with `.p-tag*` renamed to `.u-tag*`. Angular and Vue render the same declarations as before. React drops its hard-coded colours and `--u-tag-*` fallbacks and reads the Aura `tag` tokens, so its look changes.
+2. **Angular.** A custom icon is projected with the `tagIcon` attribute and sits before the label (row 04). The host, icon and label sections take `pt` through `UBind` (row 11). `severity="warning"` maps to `warn`.
+3. **Vue.** The root binds `ptmi('root')`, so consumer `class`, `style` and attributes reach it (rows 07 to 09). An `icon` slot replaces the icon prop's markup (row 04). The icon and label sections take `pt` (row 11). `severity="warning"` maps to `warn`.
+4. **React.** `UTagProps` extends `HTMLAttributes<HTMLSpanElement>` without `children`; `style`, `className` and the remaining props reach the root (rows 07 and 09). The root, icon and label sections take `pt` and `ptOptions` (row 11). `severity="warning"` maps to `warn` (row 05).
+
+**Choices made while implementing (not separately ruled; they stay as written unless this ADR is amended).**
+
+1. Angular uses a `tagIcon` content attribute, not PrimeNG's `TemplateRef` icon template.
+2. The Vue `icon` slot keeps the icon wrapper span and replaces only the `<i>` fallback inside it.
+3. PrimeNG and PrimeVue have no `warning` value; only PrimeReact does, and PrimeReact renders it as `p-tag-warning`, which has no style. Mapping it to `warn` in all three is an Ultimate choice, and the Angular and Vue alias is an extension beyond Prime.
+4. The Vue `inheritAttrs: false` claim in the report was true for Tag (the failing test showed the consumer class was dropped), unlike RadioButton.
+5. Vue uses `ptmi` and `ptm` directly; `getPTOptions` is a RadioButton-local method, not a shared one.
+6. React's `--u-tag-*` custom properties stop working; this is a breaking change.
+7. The Angular and Vue host classes and DOM are unchanged apart from the new icon projection and slot.
+8. Existing consumers of React Tag that passed `className` keep working; rest props now reach the root.
+
+**Classification after this ticket (source re-read; not browser-verified).**
+
+- Angular: C 12, P 1, M 0, I 1, N 0. Open P: row 12 `ptOptions` (ADR-080). I: row 02.
+- React: C 10, P 1, M 0, I 1, N 2. Open P: row 12 `ptOptions`. I: row 02. N: rows 04 and 14.
+- Vue: C 13, P 1, M 0, I 0, N 0. Open P: row 12 `ptOptions`.
+
+**Browser checks.** The Tag G3-A screenshot specs in Angular and Vue (`g3a-aura-styles.spec.ts`, grep `/tag/i`: Default, Severity, All severities; chromium, firefox, webkit) passed with `--update-snapshots=none`: 18 tests per framework. The run used the Playwright v1.63.0 Docker image on Node 24.20.0, not CI's 24.15.0. No PNG was updated.
+
+**Not covered.** React has no Tag screenshot spec, so React's look under the shared stylesheet is not browser-verified. No accessibility run and no check of real focus order or screen-reader output was done for Tag.

@@ -534,3 +534,12 @@ Ticket #196 (spec #167) brings RadioButton towards parity against the pinned ora
 - **React `radio-button.tsx` and `radio-button-style.ts` (source class COPY, sub-label `adapted`).** Compared with PrimeReact `RadioButton.js` and `RadioButtonBase.js`. The component keeps the controlled `checked`/`onChange` contract and adds `required`, `tabIndex`, `aria-*` on the input, `onFocus`/`onBlur`, root attributes, `variant`, `pt`/`ptOptions`/`unstyled` and the ref handle. The style module registers under the Aura `radiobutton` key (it was `radio-button`) and imports the shared CSS. `tooltip` is not ported and `binary` is not added.
 
 The Angular, React and Vue RadioButton files move from `known-missing.json` to manifest entries.
+
+### L0a Tag source disclosure
+
+Ticket #204 (spec #167) brings Tag towards parity against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004); the sources were read from the checksum-verified archives in `.vendor-cache` (ADR-064).
+
+- **`packages/uix-styles/src/tag/index.ts` (source class COPY, sub-label `adapted`).** Taken from the `tag` module of `@primeuix/styles` 2.0.3. The `.p-tag*` selectors are renamed to `.u-tag*`; the declarations are upstream's.
+- **Angular `tag.ts` and `tag-style.ts` (source class COPY, sub-label `adapted`).** Compared with PrimeNG `tag.ts` and `tagstyle.ts`. A custom icon is projected with the `tagIcon` attribute instead of upstream's icon template; the host, icon and label sections take `pt`; `severity="warning"` maps to the `warn` variant. The style module imports the shared CSS.
+- **Vue `Tag.vue` and `tag-style.ts` (source class COPY, sub-label `adapted`).** Compared with PrimeVue `Tag.vue` and `TagStyle.js`. The root binds `ptmi('root')`, so consumer `class`, `style` and attributes reach it; an `icon` slot replaces the icon prop's markup; the icon and label sections take `pt`; `severity="warning"` maps to `warn`. The style module imports the shared CSS.
+- **React `tag.tsx` and `tag-style.ts` (source class COPY, sub-label `adapted`).** Compared with PrimeReact `Tag.js` and `TagBase.js`. The component adds root attributes and `style`, `severity="warning"`, and `pt`/`ptOptions` on the root, icon and label sections. `children` replace `value`, as in Angular and Vue (a recorded divergence from PrimeReact). The style module drops its hard-coded colours and imports the shared CSS.

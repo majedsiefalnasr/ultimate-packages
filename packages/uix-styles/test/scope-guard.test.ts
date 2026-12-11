@@ -21,6 +21,7 @@ import { style as paginatorStyle } from "../src/paginator";
 import { style as ratingStyle } from "../src/rating";
 import { style as sliderStyle } from "../src/slider";
 import { style as tableStyle } from "../src/table";
+import { style as tagStyle } from "../src/tag";
 import { style as toggleswitchStyle } from "../src/toggleswitch";
 import { style as radiobuttonStyle } from "../src/radiobutton";
 import { style as tooltipStyle } from "../src/tooltip";
@@ -84,6 +85,7 @@ describe("component style modules — exactly 18 exist alongside base", () => {
         "rating",
         "slider",
         "table",
+        "tag",
         "textarea",
         "toggleswitch",
         "tooltip",
@@ -144,6 +146,9 @@ describe("component style modules — exactly 18 exist alongside base", () => {
   });
   it("tooltip style uses only .u-tooltip* selectors", () => {
     expect(tooltipStyle).not.toMatch(/\.p-tooltip/);
+  });
+  it("tag style uses only .u-tag* selectors", () => {
+    expect(tagStyle).not.toMatch(/\.p-tag/);
   });
   it("radiobutton style uses only .u-radio-button* selectors", () => {
     expect(radiobuttonStyle).not.toMatch(/\.p-radiobutton/);

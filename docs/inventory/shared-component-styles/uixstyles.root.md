@@ -51,6 +51,7 @@ uixstyles.textarea
 uixstyles.toggleswitch
 uixstyles.slider
 uixstyles.radiobutton
+uixstyles.tag
 uixstyles.rating
 uixstyles.knob
 uixstyles.colorpicker

@@ -333,6 +333,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.uix-styles.root: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.root
 - package.ultimate.uix-styles.slider: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.slider
 - package.ultimate.uix-styles.table: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.table
+- package.ultimate.uix-styles.tag: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.tag
 - package.ultimate.uix-styles.textarea: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.textarea
 - package.ultimate.uix-styles.toggleswitch: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.toggleswitch
 - package.ultimate.uix-styles.tooltip: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.tooltip
@@ -461,7 +462,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 
 ## References
 
-1942 references; 0 unresolved.
+1945 references; 0 unresolved.
 
 - scripts/inventory/ai.json: 18 references, 0 unresolved
 - scripts/inventory/angular-actions.json: 47 references, 0 unresolved
@@ -496,7 +497,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - scripts/inventory/react-table-viewport.json: 34 references, 0 unresolved
 - scripts/inventory/react-text-entry.json: 45 references, 0 unresolved
 - scripts/inventory/root-files.json: 0 references, 0 unresolved
-- scripts/inventory/shared-component-styles.json: 79 references, 0 unresolved
+- scripts/inventory/shared-component-styles.json: 82 references, 0 unresolved
 - scripts/inventory/styled-runtime.json: 33 references, 0 unresolved
 - scripts/inventory/theme-contract.json: 20 references, 0 unresolved
 - scripts/inventory/uix-utils-dom.json: 9 references, 0 unresolved
