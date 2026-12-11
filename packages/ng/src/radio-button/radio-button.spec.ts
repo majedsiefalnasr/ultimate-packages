@@ -1,8 +1,19 @@
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
+import { Theme } from "@ultimate/uix-styled";
 import { describe, expect, it, vi } from "vitest";
-import { URadioButton } from "./radio-button";
+import { URadioButton, type URadioButtonClickEvent } from "./radio-button";
+
+function render(inputs: Record<string, unknown> = {}) {
+  const fixture = TestBed.createComponent(URadioButton);
+  for (const [name, value] of Object.entries(inputs)) fixture.componentRef.setInput(name, value);
+  fixture.detectChanges();
+  const host = fixture.nativeElement as HTMLElement;
+  const input = host.querySelector("input") as HTMLInputElement;
+  const box = host.querySelector(".u-radio-button-box") as HTMLElement;
+  return { fixture, component: fixture.componentInstance, host, input, box };
+}
 
 describe("URadioButton", () => {
   it("renders a native input[type=radio]", () => {
@@ -132,5 +143,136 @@ describe("URadioButton", () => {
     fixture.detectChanges();
 
     expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  describe("native input attributes", () => {
+    it("carries id, required, tabindex and aria-labelledby", () => {
+      const { input } = render({
+        inputId: "radio-1",
+        required: true,
+        tabindex: "3",
+        ariaLabelledBy: "label-1",
+      });
+      expect(input.id).toBe("radio-1");
+      expect(input.hasAttribute("required")).toBe(true);
+      expect(input.getAttribute("tabindex")).toBe("3");
+      expect(input.getAttribute("aria-labelledby")).toBe("label-1");
+    });
+
+    it("omits the optional attributes when they are not set", () => {
+      const { input } = render();
+      for (const name of ["id", "required", "tabindex", "aria-labelledby", "aria-invalid"]) {
+        expect(input.hasAttribute(name)).toBe(false);
+      }
+    });
+
+    it("shows the invalid state", () => {
+      const { host, input } = render({ invalid: true });
+      expect(host.classList.contains("p-invalid")).toBe(true);
+      expect(input.getAttribute("aria-invalid")).toBe("true");
+    });
+
+    it("applies the size and variant classes", () => {
+      const { host } = render({ size: "small", variant: "filled" });
+      expect(host.classList.contains("u-radio-button-sm")).toBe(true);
+      expect(host.classList.contains("p-variant-filled")).toBe(true);
+    });
+  });
+
+  describe("events, focus and touched", () => {
+    it("emits onClick with the native event and the selected value", () => {
+      const { fixture, component, input } = render({ value: "option1" });
+      const events: URadioButtonClickEvent[] = [];
+      component.onClick.subscribe((event) => events.push(event));
+      input.click();
+      fixture.detectChanges();
+      expect(events).toHaveLength(1);
+      expect(events[0].value).toBe("option1");
+      expect(events[0].originalEvent.type).toBe("change");
+    });
+
+    it("emits onFocus and onBlur and marks the control touched on blur, not on change", () => {
+      @Component({
+        standalone: true,
+        imports: [URadioButton, ReactiveFormsModule],
+        template: `<u-radio-button
+          [formControl]="control"
+          value="a"
+          (onFocus)="focused($event)"
+          (onBlur)="blurred($event)"
+        />`,
+      })
+      class HostComponent {
+        control = new FormControl<string | null>(null);
+        focused = vi.fn();
+        blurred = vi.fn();
+      }
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+      const input = fixture.nativeElement.querySelector("input") as HTMLInputElement;
+      input.dispatchEvent(new FocusEvent("focus"));
+      expect(fixture.componentInstance.focused).toHaveBeenCalledTimes(1);
+      input.click();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.control.touched).toBe(false);
+      input.dispatchEvent(new FocusEvent("blur"));
+      expect(fixture.componentInstance.blurred).toHaveBeenCalledTimes(1);
+      expect(fixture.componentInstance.control.touched).toBe(true);
+    });
+
+    it("focuses the native input through focus()", () => {
+      const { component, host, input } = render();
+      document.body.appendChild(host);
+      component.focus();
+      expect(document.activeElement).toBe(input);
+      host.remove();
+    });
+
+    it("focuses the input on load with autofocus", async () => {
+      const fixture = TestBed.createComponent(URadioButton);
+      document.body.appendChild(fixture.nativeElement);
+      fixture.componentRef.setInput("autofocus", true);
+      fixture.detectChanges();
+      await new Promise((resolve) => setTimeout(resolve));
+      const input = fixture.nativeElement.querySelector("input");
+      expect(document.activeElement).toBe(input);
+      fixture.nativeElement.remove();
+    });
+  });
+
+  describe("pass-through, unstyled and dt", () => {
+    it("applies pt sections to the root, input, box and icon", () => {
+      const { host, input, box } = render({
+        pt: {
+          root: { "data-pt": "root" },
+          input: { "data-pt": "input" },
+          box: { "data-pt": "box" },
+          icon: { "data-pt": "icon" },
+        },
+      });
+      expect(host.getAttribute("data-pt")).toBe("root");
+      expect(input.getAttribute("data-pt")).toBe("input");
+      expect(box.getAttribute("data-pt")).toBe("box");
+      expect(box.firstElementChild?.getAttribute("data-pt")).toBe("icon");
+    });
+
+    it("renders no Ultimate classes when unstyled", () => {
+      const { host } = render({ unstyled: true });
+      expect(host.classList.contains("u-radio-button")).toBe(false);
+      expect(host.querySelector(".u-radio-button-box")).toBeNull();
+      expect(host.querySelector(".u-radio-button-input")).toBeNull();
+    });
+
+    it("scopes the dt tokens to the instance", () => {
+      Theme.setTheme({
+        preset: { components: { radiobutton: { width: "1rem" } } },
+        options: { prefix: "u", darkModeSelector: "system", cssLayer: false },
+      });
+      const { host } = render({ dt: { width: "3rem" } });
+      const attr = host.getAttributeNames().find((name) => name.startsWith("pc"));
+      expect(attr).toBeDefined();
+      const scoped = document.head.querySelector(`style[data-u-ng-style="${attr}-radiobutton"]`);
+      expect(scoped?.textContent).toContain("--u-radiobutton-width:3rem");
+    });
   });
 });

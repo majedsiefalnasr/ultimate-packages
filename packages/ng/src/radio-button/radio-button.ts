@@ -1,14 +1,27 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   ViewEncapsulation,
   booleanAttribute,
+  inject,
   input,
+  numberAttribute,
+  output,
   signal,
+  viewChild,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR } from "@angular/forms";
-import { UBaseEditableHolder } from "@ultimate/ng-core";
+import { UBaseEditableHolder, UBind, U_PARENT_INSTANCE } from "@ultimate/ng-core";
+import { UAutoFocus } from "@ultimate/ng/autofocus";
+import { cn } from "@ultimate/uix-utils/classnames";
 import { radioButtonStyleModule } from "./radio-button-style";
+
+/** Payload of `onClick`: the native event and the value of the selected radio. */
+export interface URadioButtonClickEvent {
+  originalEvent: Event;
+  value: unknown;
+}
 
 /**
  * Ultimate-owned adaptation of PrimeNG's `RadioButton` component (see
@@ -20,20 +33,18 @@ import { radioButtonStyleModule } from "./radio-button-style";
  * `RadioButton extends BaseEditableHolder<RadioButtonPassThrough>`, not
  * `BaseInput`.
  *
- * Deliberately excludes upstream's `RadioControlRegistry`-driven
- * radio-group cross-instance synchronization (upstream's `RadioButton`
- * looks up a sibling-selection registry via `NgControl`/DI to uncheck other
- * radios sharing the same `name`/form-group when one is selected).
- * `URadioButton` relies on the native `<input type="radio">`'s own
- * browser-native grouping behavior instead (radios sharing the same `name`
- * attribute are mutually exclusive natively) — no registry, no DI lookup,
- * matching the same "deliberately excludes a much larger prop surface"
- * precedent already established by `UCheckbox`'s own doc comment. Also
- * excludes `ariaLabelledBy`/`ariaLabel`/`tabindex`/`styleClass`/`autofocus`/
- * `variant`/`size`/`onFocus`/`onBlur` outputs, and the checked-state icon
- * (upstream's icon has no equivalent yet in `@ultimate/ng-core`'s icon set —
- * same reasoning `UCheckbox` already documents), for the same reason:
- * outside this task's minimal Checkbox-pattern surface.
+ * Deliberately excludes upstream's `RadioControlRegistry`: radios sharing a
+ * `name` are made exclusive by the browser, with no registry and no group
+ * component.
+ *
+ * The native input carries `id` (`inputId`), `name`, `value`, `required`,
+ * `tabindex`, the accessible name (`ariaLabel`, `ariaLabelledBy`),
+ * `inputClass`, `inputStyle` and `autofocus`; `invalid` adds `p-invalid` and
+ * `aria-invalid`. The control is marked touched on blur.
+ *
+ * `pt`, `unstyled` and `dt` come from `UBaseComponent`. The root section is
+ * bound through the `UBind` host directive, and `input`, `box` and `icon` bind
+ * their own sections. Also excluded: upstream's deprecated `styleClass`.
  *
  * `name` is declared as this component's own local `input()` (not inherited
  * from `UBaseEditableHolder`, which has no `name`/`required` surface) —
@@ -52,31 +63,52 @@ import { radioButtonStyleModule } from "./radio-button-style";
 @Component({
   standalone: true,
   selector: "u-radio-button",
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: URadioButton, multi: true }],
+  imports: [UBind, UAutoFocus],
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: URadioButton, multi: true },
+    { provide: U_PARENT_INSTANCE, useExisting: URadioButton },
+  ],
   template: `
     <input
+      #input
       type="radio"
-      [class]="cx('input')"
+      [uBind]="ptm('input')"
+      [class]="inputClasses()"
+      [style]="inputStyle()"
+      [attr.id]="inputId()"
       [attr.name]="name()"
       [checked]="checked()"
       [disabled]="$disabled()"
       [attr.value]="value()"
+      [attr.required]="required() ? '' : null"
+      [attr.tabindex]="tabindex()"
+      [attr.aria-labelledby]="ariaLabelledBy()"
       [attr.aria-label]="ariaLabel()"
-      (change)="handleChange()"
+      [attr.aria-invalid]="invalid() ? 'true' : null"
+      [uAutoFocus]="autofocus()"
+      (focus)="handleFocus($event)"
+      (blur)="handleBlur($event)"
+      (change)="handleChange($event)"
     />
-    <div [class]="cx('box')">
-      <div [class]="cx('icon')"></div>
+    <div [uBind]="ptm('box')" [class]="cx('box')" [attr.data-p]="dataP()">
+      <div [uBind]="ptm('icon')" [class]="cx('icon')" [attr.data-p]="dataP()"></div>
     </div>
   `,
   host: {
     "[class]": "cx('root', classesParams())",
+    "[attr.data-p-checked]": "checked()",
+    "[attr.data-p-disabled]": "$disabled()",
+    "[attr.data-p]": "dataP()",
   },
+  hostDirectives: [UBind],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 export class URadioButton extends UBaseEditableHolder {
   protected override readonly componentName = "radiobutton";
   protected override readonly styleModule = radioButtonStyleModule;
+
+  private readonly bindDirective = inject(UBind, { self: true });
 
   /** Value of the radio button — compared against the written control value to derive `checked` (non-binary mode). */
   value = input<unknown>();
@@ -86,12 +118,71 @@ export class URadioButton extends UBaseEditableHolder {
   name = input<string>();
   /** Accessible label for the native input. */
   ariaLabel = input<string>();
+  /** IDs of the elements that name the radio button. */
+  ariaLabelledBy = input<string>();
+  /** Identifier of the native input, for an external `<label for>`. */
+  inputId = input<string>();
+  /** Marks the native input as required. */
+  required = input(false, { transform: booleanAttribute });
+  /** Index of the native input in the tabbing order. */
+  tabindex = input<number | undefined, unknown>(undefined, { transform: numberAttribute });
+  /** Class of the native input. */
+  inputClass = input<string>();
+  /** Inline style of the native input. */
+  inputStyle = input<Record<string, string> | null>();
+  /** Shows the invalid state. */
+  invalid = input(false, { transform: booleanAttribute });
+  /** Focuses the radio button on load. */
+  autofocus = input(false, { transform: booleanAttribute });
+  /** Input variant. */
+  variant = input<"filled" | "outlined">();
+  /** Size of the radio button. */
+  size = input<"small" | "large">();
+
+  /** Emitted when the user selects the radio button. */
+  onClick = output<URadioButtonClickEvent>();
+  /** Emitted when the native input receives focus. */
+  onFocus = output<FocusEvent>();
+  /** Emitted when the native input loses focus. */
+  onBlur = output<FocusEvent>();
+
+  private readonly inputElement = viewChild<ElementRef<HTMLInputElement>>("input");
 
   /** Current checked state, reflected by the native input and CVA. */
   readonly checked = signal(false);
 
+  /** Focuses the native input. */
+  focus(): void {
+    this.inputElement()?.nativeElement.focus();
+  }
+
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
+
   protected classesParams() {
-    return { checked: this.checked(), disabled: this.$disabled() };
+    return {
+      checked: this.checked(),
+      disabled: this.$disabled(),
+      invalid: this.invalid(),
+      variant: this.variant(),
+      size: this.size(),
+    };
+  }
+
+  protected inputClasses(): string | undefined {
+    return cn(this.cx("input"), this.inputClass());
+  }
+
+  protected dataP(): string | null {
+    const flags = [
+      this.invalid() ? "invalid" : "",
+      this.checked() ? "checked" : "",
+      this.$disabled() ? "disabled" : "",
+      this.variant() === "filled" ? "filled" : "",
+      this.size() ?? "",
+    ].filter(Boolean);
+    return flags.length ? flags.join(" ") : null;
   }
 
   /** Writes a CVA-driven value into `checked` and, via `setModelValue`, into `modelValue`. */
@@ -101,18 +192,23 @@ export class URadioButton extends UBaseEditableHolder {
     setModelValue(value);
   }
 
-  protected handleChange(): void {
+  protected handleChange(event: Event): void {
     if (this.$disabled()) {
       return;
     }
-    this.select();
-  }
-
-  private select(): void {
     this.checked.set(true);
     const next = this.binary() ? true : this.value();
     this.writeModelValue(next);
     this.onModelChange(next);
+    this.onClick.emit({ originalEvent: event, value: this.value() });
+  }
+
+  protected handleFocus(event: FocusEvent): void {
+    this.onFocus.emit(event);
+  }
+
+  protected handleBlur(event: FocusEvent): void {
     this.onModelTouched();
+    this.onBlur.emit(event);
   }
 }
