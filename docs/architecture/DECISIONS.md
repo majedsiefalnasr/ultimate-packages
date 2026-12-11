@@ -2275,7 +2275,7 @@ Standing rulings applied: `transitionOptions` takes `@ultimate/uix-motion` optio
 
 ## ADR-106 — Checkbox: Prime's value modes and indeterminate state in Angular, one shared stylesheet in all three frameworks, focus and blur, custom icons, `pt`, `unstyled` and `dt`, a Vue CheckboxGroup, and recorded exclusions (L0a, ticket #195)
 
-Status: Proposed for user approval in the PR (gap-closing spec #167, Stage 2 layer L0a, ticket #195).
+Status: Accepted (user approval, 2026-12-11, as written, including the implementation choices; gap-closing spec #167, Stage 2 layer L0a, ticket #195).
 
 User rulings for this ticket ([#195](https://github.com/majedsiefalnasr/ultimate-packages/issues/195), spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167)):
 
