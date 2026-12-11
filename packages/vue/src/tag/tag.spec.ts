@@ -30,6 +30,16 @@ describe("UTag", () => {
   });
 });
 
+// Row 05: `warning` is PrimeVue's severity name; it maps to the warn variant.
+describe("UTag — warning severity alias (row 05)", () => {
+  it("maps severity warning to the warn variant", () => {
+    const wrapper = mount(UTag, { props: { severity: "warning" }, slots: { default: "Careful" } });
+    const classes = wrapper.find(".u-tag").classes();
+    expect(classes).toContain("u-tag-warn");
+    expect(classes).not.toContain("u-tag-warning");
+  });
+});
+
 // Row 11: `pt` reaches the icon and label sections, as it does for the root.
 describe("UTag — pt sections (row 11)", () => {
   it("applies pt classes to the label and icon sections", () => {

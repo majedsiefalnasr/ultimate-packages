@@ -1,5 +1,5 @@
 <template>
-  <span :class="cx('root', { severity, rounded })" v-bind="ptmi('root')">
+  <span :class="cx('root', { severity: resolvedSeverity, rounded })" v-bind="ptmi('root')">
     <span v-if="icon || $slots.icon" :class="cx('icon')" v-bind="ptm('icon')">
       <slot name="icon">
         <i :class="icon" aria-hidden="true"></i>
@@ -27,5 +27,11 @@ export default {
   name: "UTag",
   extends: createBaseTag(),
   inheritAttrs: false,
+  computed: {
+    // `warning` is PrimeVue's name for the `warn` variant.
+    resolvedSeverity() {
+      return this.severity === "warning" ? "warn" : this.severity;
+    },
+  },
 };
 </script>
