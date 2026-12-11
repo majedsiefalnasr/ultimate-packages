@@ -1,7 +1,7 @@
 import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { URadioButton } from "./radio-button";
+import { render, screen, fireEvent, act } from "@testing-library/react";
+import { URadioButton, type URadioButtonHandle } from "./radio-button";
 
 describe("URadioButton", () => {
   it("renders a native radio input reflecting the checked prop", () => {
@@ -77,5 +77,14 @@ describe("URadioButton", () => {
     fireEvent.click(radios[1]);
     expect(radios[1]).toBeChecked();
     expect(radios[0]).not.toBeChecked();
+  });
+
+  it("ref handle exposes focus(), getElement() and getInput()", () => {
+    const ref = React.createRef<URadioButtonHandle>();
+    render(<URadioButton ref={ref} checked={false} onChange={() => {}} />);
+    act(() => ref.current?.focus());
+    expect(document.activeElement).toBe(screen.getByRole("radio"));
+    expect(ref.current?.getInput()).toBe(screen.getByRole("radio"));
+    expect(ref.current?.getElement()).toBeInstanceOf(HTMLDivElement);
   });
 });

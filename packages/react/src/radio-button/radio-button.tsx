@@ -40,67 +40,89 @@ export interface URadioButtonProps {
  * same "deliberately excludes a much larger prop surface" precedent already
  * established by `UCheckbox`.
  */
-export function URadioButton({
-  checked,
-  value,
-  onChange,
-  disabled = false,
-  readOnly = false,
-  invalid = false,
-  name,
-  id,
-  inputId,
-  inputRef,
-  autoFocus = false,
-  className,
-}: URadioButtonProps): React.ReactElement {
-  const { cx } = useComponentBase({
-    componentName: "radio-button",
-    styleModule: radioButtonStyleModule,
-  });
-  const internalInputRef = React.useRef<HTMLInputElement | null>(null);
-
-  const setInputRef = React.useCallback(
-    (node: HTMLInputElement | null) => {
-      internalInputRef.current = node;
-      if (typeof inputRef === "function") {
-        inputRef(node);
-      } else if (inputRef) {
-        (inputRef as React.MutableRefObject<HTMLInputElement | null>).current = node;
-      }
-    },
-    [inputRef]
-  );
-
-  const handleChange = (originalEvent: React.ChangeEvent<HTMLInputElement>) => {
-    if (disabled || readOnly || !onChange) return;
-    const nextChecked = !checked;
-    onChange({
-      originalEvent,
-      value,
-      checked: nextChecked,
-      target: { type: "radio", name, id, value, checked: nextChecked },
-    });
-  };
-
-  return (
-    <div id={id} className={[cx("root", { checked }), className].filter(Boolean).join(" ")}>
-      <input
-        ref={setInputRef}
-        type="radio"
-        id={inputId}
-        className={cx("input")}
-        name={name}
-        checked={checked}
-        disabled={disabled}
-        readOnly={readOnly}
-        autoFocus={autoFocus}
-        aria-invalid={invalid}
-        onChange={handleChange}
-      />
-      <div className={cx("box", { checked })}>
-        <div className={cx("icon")} />
-      </div>
-    </div>
-  );
+export interface URadioButtonHandle {
+  focus: () => void;
+  getElement: () => HTMLDivElement | null;
+  getInput: () => HTMLInputElement | null;
 }
+
+export const URadioButton = React.forwardRef<URadioButtonHandle, URadioButtonProps>(
+  function URadioButton(
+    {
+      checked,
+      value,
+      onChange,
+      disabled = false,
+      readOnly = false,
+      invalid = false,
+      name,
+      id,
+      inputId,
+      inputRef,
+      autoFocus = false,
+      className,
+    },
+    ref
+  ): React.ReactElement {
+    const { cx } = useComponentBase({
+      componentName: "radio-button",
+      styleModule: radioButtonStyleModule,
+    });
+    const internalInputRef = React.useRef<HTMLInputElement | null>(null);
+    const rootRef = React.useRef<HTMLDivElement | null>(null);
+
+    React.useImperativeHandle(ref, () => ({
+      focus: () => internalInputRef.current?.focus(),
+      getElement: () => rootRef.current,
+      getInput: () => internalInputRef.current,
+    }));
+
+    const setInputRef = React.useCallback(
+      (node: HTMLInputElement | null) => {
+        internalInputRef.current = node;
+        if (typeof inputRef === "function") {
+          inputRef(node);
+        } else if (inputRef) {
+          (inputRef as React.MutableRefObject<HTMLInputElement | null>).current = node;
+        }
+      },
+      [inputRef]
+    );
+
+    const handleChange = (originalEvent: React.ChangeEvent<HTMLInputElement>) => {
+      if (disabled || readOnly || !onChange) return;
+      const nextChecked = !checked;
+      onChange({
+        originalEvent,
+        value,
+        checked: nextChecked,
+        target: { type: "radio", name, id, value, checked: nextChecked },
+      });
+    };
+
+    return (
+      <div
+        ref={rootRef}
+        id={id}
+        className={[cx("root", { checked }), className].filter(Boolean).join(" ")}
+      >
+        <input
+          ref={setInputRef}
+          type="radio"
+          id={inputId}
+          className={cx("input")}
+          name={name}
+          checked={checked}
+          disabled={disabled}
+          readOnly={readOnly}
+          autoFocus={autoFocus}
+          aria-invalid={invalid}
+          onChange={handleChange}
+        />
+        <div className={cx("box", { checked })}>
+          <div className={cx("icon")} />
+        </div>
+      </div>
+    );
+  }
+);
