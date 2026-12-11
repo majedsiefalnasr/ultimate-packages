@@ -275,4 +275,85 @@ describe("URadioButton", () => {
       expect(scoped?.textContent).toContain("--u-radiobutton-width:3rem");
     });
   });
+
+  describe("sibling checked state", () => {
+    @Component({
+      standalone: true,
+      imports: [URadioButton, ReactiveFormsModule],
+      template: `
+        <u-radio-button name="g" value="a" [formControl]="control" />
+        <u-radio-button name="g" value="b" [formControl]="control" />
+      `,
+    })
+    class SharedControlHost {
+      control = new FormControl<string | null>(null);
+    }
+
+    @Component({
+      standalone: true,
+      imports: [URadioButton],
+      template: `
+        <u-radio-button name="g" value="a" />
+        <u-radio-button name="g" value="b" />
+      `,
+    })
+    class NameOnlyHost {}
+
+    @Component({
+      standalone: true,
+      imports: [URadioButton],
+      template: `
+        <form><u-radio-button name="g" value="a" /></form>
+        <form><u-radio-button name="g" value="b" /></form>
+      `,
+    })
+    class TwoFormsHost {}
+
+    @Component({
+      standalone: true,
+      imports: [URadioButton],
+      template: `
+        <u-radio-button name="g1" value="a" />
+        <u-radio-button name="g2" value="b" />
+      `,
+    })
+    class TwoNamesHost {}
+
+    async function clickBoth(host: new () => unknown) {
+      const fixture = TestBed.createComponent(host);
+      const settle = async () => {
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+      };
+      await settle();
+      const hosts = Array.from(
+        fixture.nativeElement.querySelectorAll("u-radio-button")
+      ) as HTMLElement[];
+      const inputs = Array.from(
+        fixture.nativeElement.querySelectorAll("input")
+      ) as HTMLInputElement[];
+      inputs[0].click();
+      await settle();
+      inputs[1].click();
+      await settle();
+      return hosts.map((el) => el.classList.contains("u-radio-button-checked"));
+    }
+
+    it("drops the checked state on the sibling that shares one FormControl", async () => {
+      expect(await clickBoth(SharedControlHost)).toEqual([false, true]);
+    });
+
+    it("drops the checked state on a sibling with the same name and no binding", async () => {
+      expect(await clickBoth(NameOnlyHost)).toEqual([false, true]);
+    });
+
+    it("leaves radios with the same name in another form alone", async () => {
+      expect(await clickBoth(TwoFormsHost)).toEqual([true, true]);
+    });
+
+    it("leaves radios with a different name alone", async () => {
+      expect(await clickBoth(TwoNamesHost)).toEqual([true, true]);
+    });
+  });
 });

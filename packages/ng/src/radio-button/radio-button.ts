@@ -1,7 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
+  Injectable,
   ViewEncapsulation,
   booleanAttribute,
   inject,
@@ -24,6 +26,42 @@ export interface URadioButtonClickEvent {
 }
 
 /**
+ * Internal, root-scoped list of live radio buttons. The browser unchecks the
+ * previous native radio of a group, but Angular forms do not write back to the
+ * sibling accessors, so a sibling's `checked` signal (and its host class) would
+ * stay set. On selection, `select` clears `checked` on the other radios with
+ * the same `name` in the same form owner. Not exported from the package.
+ */
+@Injectable({ providedIn: "root" })
+class URadioSiblings {
+  private readonly radios = new Set<URadioButton>();
+
+  add(radio: URadioButton): void {
+    this.radios.add(radio);
+  }
+
+  remove(radio: URadioButton): void {
+    this.radios.delete(radio);
+  }
+
+  select(selected: URadioButton): void {
+    const name = selected.name();
+    if (!name) {
+      return;
+    }
+    for (const radio of this.radios) {
+      if (
+        radio !== selected &&
+        radio.name() === name &&
+        radio.formOwner() === selected.formOwner()
+      ) {
+        radio.checked.set(false);
+      }
+    }
+  }
+}
+
+/**
  * Ultimate-owned adaptation of PrimeNG's `RadioButton` component (see
  * `.vendor-extracted/ng/radiobutton/radiobutton.ts`). Renders a native
  * `<input type="radio">` inside a `.u-radio-button-box` wrapper (matching
@@ -33,9 +71,11 @@ export interface URadioButtonClickEvent {
  * `RadioButton extends BaseEditableHolder<RadioButtonPassThrough>`, not
  * `BaseInput`.
  *
- * Deliberately excludes upstream's `RadioControlRegistry`: radios sharing a
- * `name` are made exclusive by the browser, with no registry and no group
- * component.
+ * Deliberately excludes upstream's public `RadioControlRegistry` and any group
+ * component: radios sharing a `name` are made exclusive by the browser. A
+ * private, unexported helper (`URadioSiblings`) only clears the `checked` state
+ * of the radios the browser unchecked (same `name`, same form owner), because
+ * Angular forms do not write back to sibling accessors.
  *
  * The native input carries `id` (`inputId`), `name`, `value`, `required`,
  * `tabindex`, the accessible name (`ariaLabel`, `ariaLabelledBy`),
@@ -109,6 +149,13 @@ export class URadioButton extends UBaseEditableHolder {
   protected override readonly styleModule = radioButtonStyleModule;
 
   private readonly bindDirective = inject(UBind, { self: true });
+  private readonly siblings = inject(URadioSiblings);
+
+  constructor() {
+    super();
+    this.siblings.add(this);
+    inject(DestroyRef).onDestroy(() => this.siblings.remove(this));
+  }
 
   /** Value of the radio button — compared against the written control value to derive `checked` (non-binary mode). */
   value = input<unknown>();
@@ -150,6 +197,11 @@ export class URadioButton extends UBaseEditableHolder {
 
   /** Current checked state, reflected by the native input and CVA. */
   readonly checked = signal(false);
+
+  /** The form the native input belongs to (`null` outside a form); used to scope name groups. */
+  formOwner(): HTMLFormElement | null {
+    return this.inputElement()?.nativeElement.form ?? null;
+  }
 
   /** Focuses the native input. */
   focus(): void {
@@ -197,6 +249,7 @@ export class URadioButton extends UBaseEditableHolder {
       return;
     }
     this.checked.set(true);
+    this.siblings.select(this);
     const next = this.binary() ? true : this.value();
     this.writeModelValue(next);
     this.onModelChange(next);

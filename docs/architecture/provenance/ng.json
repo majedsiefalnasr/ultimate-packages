@@ -1221,7 +1221,7 @@
     "originalPath": "packages/primeng/src/radiobutton/radiobutton.ts",
     "ultimateDestination": "packages/ng/src/radio-button/radio-button.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Adapted from PrimeNG RadioButton. Template and public surface follow upstream on UBaseEditableHolder; value matching stays strict (===) and name exclusivity is left to the browser instead of upstream's RadioControlRegistry. styleClass is not ported."
+    "modificationDescription": "Adapted from PrimeNG RadioButton. Template and public surface follow upstream on UBaseEditableHolder; value matching stays strict (===) and name exclusivity is left to the browser, plus a private URadioSiblings helper that clears the checked state of same-name radios in the same form (replaces upstream's public RadioControlRegistry). styleClass is not ported."
   },
   {
     "originalPath": "packages/primeng/src/radiobutton/style/radiobuttonstyle.ts",
