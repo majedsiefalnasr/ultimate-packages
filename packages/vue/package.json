@@ -29,6 +29,11 @@
       "import": "./dist/checkbox/index.mjs",
       "default": "./dist/checkbox/index.mjs"
     },
+    "./checkbox-group": {
+      "types": "./dist/checkbox-group/index.d.mts",
+      "import": "./dist/checkbox-group/index.mjs",
+      "default": "./dist/checkbox-group/index.mjs"
+    },
     "./radio-button": {
       "types": "./dist/radio-button/index.d.mts",
       "import": "./dist/radio-button/index.mjs",

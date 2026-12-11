@@ -78,9 +78,10 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
       "trueValue",
       "inputRef",
       "internalInputRef",
-      "UTooltip",
-      "never read",
-      "not a forwardRef",
+      "forwardRef",
+      "UCheckboxHandle",
+      "renderIcon",
+      "stopPropagation",
     ],
     "radio-button": [
       "checked: !checked",
@@ -166,7 +167,7 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
   assert.ok(
     by("react.select-button").relationships.includes("package.ultimate.react.toggle-button")
   );
-  assert.ok(by("react.checkbox").relationships.includes("package.ultimate.react.tooltip"));
+  assert.ok(!by("react.checkbox").relationships.includes("package.ultimate.react.tooltip"));
 });
 
 test("aliases, pending targets and product checks keep ticket boundaries and honest claims", () => {

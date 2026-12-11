@@ -6,7 +6,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Checkbox API
 
-A boolean input control rendered as a native checkbox, with an optional text label.
+A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
 
 - Package: @ultimate/react
 - Source: packages/react/src/checkbox/checkbox.tsx
@@ -19,17 +19,24 @@ A boolean input control rendered as a native checkbox, with an optional text lab
 - **falseValue** (type unknown, optional, default false)
 - **disabled** (type boolean, optional, default false)
 - **readOnly** (type boolean, optional, default false)
+- **required** (type boolean &#124; undefined, optional)
 - **invalid** (type boolean, optional, default false)
+- **variant** (type "outlined" &#124; "filled" &#124; undefined, optional)
 - **name** (type string &#124; undefined, optional)
 - **value** (type unknown, optional)
 - **id** (type string &#124; undefined, optional)
 - **inputId** (type string &#124; undefined, optional)
 - **inputRef** (type React.Ref&#60;HTMLInputElement&#62; &#124; undefined, optional)
-- **tooltip** (type string &#124; undefined, optional)
-- **tooltipOptions** (type Record&#60;string, unknown&#62; &#124; undefined, optional)
+- **icon** (type UIconSource &#124; undefined, optional)
+- **tabIndex** (type number &#124; undefined, optional)
 - **autoFocus** (type boolean, optional, default false)
 - **className** (type string &#124; undefined, optional)
+- **unstyled** (type boolean &#124; undefined, optional)
+- **pt** (type PassThrough &#124; undefined, optional)
+- **ptOptions** (type PassThroughOptions &#124; undefined, optional)
 
 ## Events
 
-- **onChange** (callback-prop, semantic id change): UCheckboxChangeEvent: &#123; originalEvent: React.ChangeEvent&#60;HTMLInputElement&#62;; value: unknown; checked: unknown; target: &#123; type: 'checkbox'; name?: string; id?: string; value: unknown; checked: unknown &#125; &#125;
+- **onChange** (callback-prop, semantic id change): UCheckboxChangeEvent: &#123; originalEvent: React.ChangeEvent&#60;HTMLInputElement&#62;; value: unknown; checked: unknown; stopPropagation: () =&#62; void; preventDefault: () =&#62; void; target: &#123; type: 'checkbox'; name?: string; id?: string; value: unknown; checked: unknown &#125; &#125;
+- **onFocus** (callback-prop, semantic id focus): React.FocusEvent&#60;HTMLInputElement&#62; of the native input.
+- **onBlur** (callback-prop, semantic id blur): React.FocusEvent&#60;HTMLInputElement&#62; of the native input.

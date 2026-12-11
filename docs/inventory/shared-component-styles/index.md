@@ -7,6 +7,7 @@ Scoped sample only; not platform completeness.
 - [Base styles](uixstyles.base.md)
 - [Button styles](uixstyles.button.md)
 - [Checkbox styles](uixstyles.checkbox.md)
+- [CheckboxGroup styles](uixstyles.checkboxgroup.md)
 - [Chip styles](uixstyles.chip.md)
 - [ColorPicker styles](uixstyles.colorpicker.md)
 - [Dialog styles](uixstyles.dialog.md)

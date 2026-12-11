@@ -61,6 +61,18 @@ describe("package exports: ./checkbox", () => {
   });
 });
 
+describe("package exports: ./checkbox-group", () => {
+  it("entry point builds", () => {
+    expect(existsSync(join(__dirname, "..", "dist", "checkbox-group", "index.mjs"))).toBe(true);
+    expect(existsSync(join(__dirname, "..", "dist", "checkbox-group", "index.d.mts"))).toBe(true);
+  });
+
+  it("UCheckboxGroup is callable/defined", async () => {
+    const mod = await import("../dist/checkbox-group/index.mjs");
+    expect(mod.UCheckboxGroup).toBeTypeOf("object");
+  });
+});
+
 describe("package exports: ./dialog", () => {
   it("entry point builds", () => {
     expect(existsSync(join(__dirname, "..", "dist", "dialog", "index.mjs"))).toBe(true);

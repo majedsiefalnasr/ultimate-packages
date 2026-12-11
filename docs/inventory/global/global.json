@@ -33,7 +33,7 @@
       "revision": "d2e8101bf77e8e440c7166211ad5eae0e0ac6df8",
       "records": 8,
       "aliases": 8,
-      "pending": 6
+      "pending": 8
     },
     {
       "path": "scripts/inventory/angular-collection-presentation.json",
@@ -310,8 +310,8 @@
       "scope": "shared-component-styles-146",
       "ticket": 146,
       "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
-      "records": 25,
-      "aliases": 26,
+      "records": 26,
+      "aliases": 27,
       "pending": 1
     },
     {
@@ -364,9 +364,9 @@
       "scope": "vue-choice-range",
       "ticket": 115,
       "revision": "638b5a660b62be5b39a9402db09bccc2a9e9d2e4",
-      "records": 8,
-      "aliases": 8,
-      "pending": 8
+      "records": 9,
+      "aliases": 9,
+      "pending": 10
     },
     {
       "path": "scripts/inventory/vue-collection-presentation.json",
@@ -1745,6 +1745,11 @@
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox"
     },
     {
+      "id": "package.ultimate.uix-styles.checkboxgroup",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkboxgroup"
+    },
+    {
       "id": "package.ultimate.uix-styles.chip",
       "owner": "#146",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.chip"
@@ -1902,7 +1907,7 @@
     {
       "id": "package.ultimate.vue",
       "owner": "#109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142",
-      "resolution": "aggregate of 95 resolved families (#109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142)"
+      "resolution": "aggregate of 96 resolved families (#109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142)"
     },
     {
       "id": "package.ultimate.vue-core",
@@ -2053,6 +2058,11 @@
       "id": "package.ultimate.vue.checkbox",
       "owner": "#115",
       "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox"
+    },
+    {
+      "id": "package.ultimate.vue.checkbox-group",
+      "owner": "#115",
+      "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox-group"
     },
     {
       "id": "package.ultimate.vue.chip",
@@ -2994,6 +3004,14 @@
       "from": "scripts/inventory/angular-choice-range.json",
       "origin": "pending",
       "source": "angular-choice-range",
+      "target": "package.ultimate.ng-core.icons",
+      "resolution": "scripts/inventory/angular-core.json#ngcore.icons",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "pending",
+      "source": "angular-choice-range",
       "target": "package.ultimate.ng-core.model-holder",
       "resolution": "scripts/inventory/angular-core.json#ngcore.model-holder",
       "via": "alias"
@@ -3012,6 +3030,14 @@
       "source": "angular-choice-range",
       "target": "package.ultimate.uix-styles.checkbox",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "pending",
+      "source": "angular-choice-range",
+      "target": "package.ultimate.uix-utils.object",
+      "resolution": "scripts/inventory/uix-utils-values.json#uixutils.object",
       "via": "alias"
     },
     {
@@ -3036,6 +3062,14 @@
       "source": "angular.checkbox",
       "target": "package.ultimate.ng-core.basecomponent",
       "resolution": "scripts/inventory/angular-core.json#ngcore.basecomponent",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "relationship",
+      "source": "angular.checkbox",
+      "target": "package.ultimate.ng-core.icons",
+      "resolution": "scripts/inventory/angular-core.json#ngcore.icons",
       "via": "alias"
     },
     {
@@ -3068,6 +3102,14 @@
       "source": "angular.checkbox",
       "target": "package.ultimate.uix-styles.checkbox",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/angular-choice-range.json",
+      "origin": "relationship",
+      "source": "angular.checkbox",
+      "target": "package.ultimate.uix-utils.object",
+      "resolution": "scripts/inventory/uix-utils-values.json#uixutils.object",
       "via": "alias"
     },
     {
@@ -8490,16 +8532,16 @@
       "from": "scripts/inventory/react-choice-range.json",
       "origin": "pending",
       "source": "react-choice-range",
-      "target": "package.ultimate.react.tooltip",
-      "resolution": "scripts/inventory/react-overlays-notifications.json#react.tooltip",
+      "target": "package.ultimate.themes.presets",
+      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
       "via": "alias"
     },
     {
       "from": "scripts/inventory/react-choice-range.json",
       "origin": "pending",
       "source": "react-choice-range",
-      "target": "package.ultimate.themes.presets",
-      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "target": "package.ultimate.uix-styles.checkbox",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox",
       "via": "alias"
     },
     {
@@ -8546,16 +8588,16 @@
       "from": "scripts/inventory/react-choice-range.json",
       "origin": "relationship",
       "source": "react.checkbox",
-      "target": "package.ultimate.react.tooltip",
-      "resolution": "scripts/inventory/react-overlays-notifications.json#react.tooltip",
+      "target": "package.ultimate.themes.presets",
+      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
       "via": "alias"
     },
     {
       "from": "scripts/inventory/react-choice-range.json",
       "origin": "relationship",
       "source": "react.checkbox",
-      "target": "package.ultimate.themes.presets",
-      "resolution": "scripts/inventory/theme-contract.json#themes.aura",
+      "target": "package.ultimate.uix-styles.checkbox",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox",
       "via": "alias"
     },
     {
@@ -8676,6 +8718,14 @@
       "source": "react.rating",
       "target": "package.ultimate.react-core.base",
       "resolution": "scripts/inventory/react-core.json#reactcore.base",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/react-choice-range.json",
+      "origin": "relationship",
+      "source": "react.rating",
+      "target": "package.ultimate.react-core.icons",
+      "resolution": "scripts/inventory/react-core.json#reactcore.icons",
       "via": "alias"
     },
     {
@@ -12209,6 +12259,22 @@
     {
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
+      "source": "uixstyles.checkboxgroup",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.checkboxgroup",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
       "source": "uixstyles.chip",
       "target": "package.ultimate.uix-styled.root",
       "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
@@ -12452,6 +12518,14 @@
       "source": "uixstyles.root",
       "target": "uixstyles.checkbox",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkbox",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
+      "target": "uixstyles.checkboxgroup",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkboxgroup",
       "via": "record"
     },
     {
@@ -13738,9 +13812,25 @@
       "from": "scripts/inventory/vue-choice-range.json",
       "origin": "pending",
       "source": "vue-choice-range",
+      "target": "package.ultimate.uix-styles.checkboxgroup",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkboxgroup",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "pending",
+      "source": "vue-choice-range",
       "target": "package.ultimate.uix-utils.object",
       "resolution": "scripts/inventory/uix-utils-values.json#uixutils.object",
       "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "pending",
+      "source": "vue-choice-range",
+      "target": "package.ultimate.uix-utils.root",
+      "resolution": "scripts/inventory/root-files.json#files",
+      "via": "files"
     },
     {
       "from": "scripts/inventory/vue-choice-range.json",
@@ -13802,6 +13892,14 @@
       "from": "scripts/inventory/vue-choice-range.json",
       "origin": "relationship",
       "source": "vue.checkbox",
+      "target": "package.ultimate.uix-utils.object",
+      "resolution": "scripts/inventory/uix-utils-values.json#uixutils.object",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox",
       "target": "package.ultimate.vue-core.base",
       "resolution": "scripts/inventory/vue-core.json#vuecore.base",
       "via": "alias"
@@ -13828,6 +13926,62 @@
       "source": "vue.checkbox",
       "target": "package.ultimate.vue.checkbox",
       "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox",
+      "target": "package.ultimate.vue.checkbox-group",
+      "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox-group",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.uix-styles.checkboxgroup",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.checkboxgroup",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.uix-utils.root",
+      "resolution": "scripts/inventory/root-files.json#files",
+      "via": "files"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.vue-core.base",
+      "resolution": "scripts/inventory/vue-core.json#vuecore.base",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.vue-core.styling",
+      "resolution": "scripts/inventory/vue-core.json#vuecore.styling",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.vue.checkbox",
+      "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/vue-choice-range.json",
+      "origin": "relationship",
+      "source": "vue.checkbox-group",
+      "target": "package.ultimate.vue.checkbox-group",
+      "resolution": "scripts/inventory/vue-choice-range.json#vue.checkbox-group",
       "via": "alias"
     },
     {

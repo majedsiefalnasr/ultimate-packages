@@ -82,8 +82,7 @@ import { expect, test } from "@playwright/test";
  *    `Page 2`).
  * 2. `UCheckbox`'s style module (`packages/vue/src/checkbox/checkbox-style.ts`)
  *    does correctly import/compose the shared, real
- *    `@ultimate/uix-styles/checkbox` module (unlike React's own hand-rolled
- *    gap for this same component), whose `.u-checkbox` rule sets `width`/
+ *    `@ultimate/uix-styles/checkbox` module, whose `.u-checkbox` rule sets `width`/
  *    `height: dt('checkbox.width'/'checkbox.height')` — but that design-token
  *    custom property is likewise unset in this harness's applied theme
  *    (confirmed directly against the captured raw SSR HTML's inline `style`

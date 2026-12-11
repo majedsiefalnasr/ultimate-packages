@@ -444,15 +444,16 @@
       "id": "reactcore.icons",
       "name": "Base icons",
       "framework": "react",
-      "purpose": "Small SVG icon components shared by React components.",
-      "surface": "See [authored signatures and interpretation](README.md). Root exports USpinnerIcon, UTimesIcon, UWindowMaximizeIcon, UWindowMinimizeIcon, UCheckIcon and the type IconProps (className, label, spin). USpinnerIcon sets role img, aria-label and the u-icon-spin class.",
+      "purpose": "Small SVG icon components and the custom-icon renderer shared by React components.",
+      "surface": "See [authored signatures and interpretation](README.md). Root exports USpinnerIcon, UTimesIcon, UWindowMaximizeIcon, UWindowMinimizeIcon, UCheckIcon, the type IconProps (className, label, spin), and renderIcon with the types UIconSource (a class string rendered on a span, an element cloned with the icon props, or a function of the icon props) and UIconSlotProps. USpinnerIcon sets role img, aria-label and the u-icon-spin class. UCheckIcon forwards the remaining svg props and supports spin. renderIcon merges the slot class with the custom icon's class and is shared by UCheckbox and URating.",
       "files": [
         "packages/react-core/src/icons/index.ts",
         "packages/react-core/src/icons/check-icon.tsx",
         "packages/react-core/src/icons/spinner-icon.tsx",
         "packages/react-core/src/icons/times-icon.tsx",
         "packages/react-core/src/icons/window-maximize-icon.tsx",
-        "packages/react-core/src/icons/window-minimize-icon.tsx"
+        "packages/react-core/src/icons/window-minimize-icon.tsx",
+        "packages/react-core/src/icons/render-icon.tsx"
       ],
       "availability": "public",
       "exports": [
@@ -461,7 +462,10 @@
         "@ultimate/react-core#UWindowMaximizeIcon",
         "@ultimate/react-core#UWindowMinimizeIcon",
         "@ultimate/react-core#UCheckIcon",
-        "@ultimate/react-core#IconProps"
+        "@ultimate/react-core#IconProps",
+        "@ultimate/react-core#renderIcon",
+        "@ultimate/react-core#UIconSlotProps",
+        "@ultimate/react-core#UIconSource"
       ],
       "evidence": [
         {
@@ -483,6 +487,10 @@
         {
           "path": "packages/react-core/src/icons/window-minimize-icon.tsx",
           "contains": "export function UWindowMinimizeIcon("
+        },
+        {
+          "path": "packages/react-core/src/icons/render-icon.tsx",
+          "contains": "export function renderIcon("
         }
       ],
       "relationships": ["package.ultimate.uix-utils.classnames"],
@@ -797,6 +805,10 @@
     },
     {
       "path": "packages/react-core/src/icons/icons.spec.tsx",
+      "reason": "Supporting behavioral tests; presence alone is not passing execution."
+    },
+    {
+      "path": "packages/react-core/src/icons/render-icon.spec.tsx",
       "reason": "Supporting behavioral tests; presence alone is not passing execution."
     },
     {

@@ -12,8 +12,7 @@ import { runAccessibilityScan, storyUrl } from "./accessibility-envelope";
  * computed accessibility-tree checked state and real keyboard focus/
  * focus-visible/Space-toggling behavior.
  *
- * REAL-BROWSER FINDINGS (documented here, not fixed — out of Task 7's
- * scope, which may not modify any React component/style source):
+ * REAL-BROWSER FINDINGS:
  *
  * 1. `checkbox-style.ts`'s `.u-checkbox-input` rule sets `opacity: 0` on
  *    the real native `<input type="checkbox">` — a real, intentional
@@ -26,19 +25,11 @@ import { runAccessibilityScan, storyUrl } from "./accessibility-envelope";
  *    no concept of computed opacity at all, so this is a real gap only a
  *    real browser can surface.
  *
- * 2. `.u-checkbox-box` itself sets no explicit width/height — it is sized
- *    only by its content (the check icon, rendered only when `checked`).
- *    Confirmed via real bounding-box measurement: the Checked story's box
- *    genuinely measures 14x14px (sized by the icon), but Default/Disabled/
- *    Invalid (all unchecked, no icon) genuinely measure 0x0px — present in
- *    the DOM with the right classes/attributes, but not "visible" by
- *    Playwright's nonzero-bounding-box definition. A real CSS sizing gap
- *    jsdom's unlaid-out DOM cannot detect at all — the same class of
- *    ancestor/self-sizing gap Angular's Task 6 found for UScroller and
- *    UPaginator's icon buttons. Assertions below use `getByRole` (real DOM
- *    presence/state, not on-screen visibility) for the unchecked stories,
- *    and `.u-checkbox-box`'s real `toBeVisible()` only for the Checked
- *    story, where it is genuinely nonzero.
+ * 2. `.u-checkbox-box` takes its size from the shared
+ *    `@ultimate/uix-styles/checkbox` module's `checkbox.width`/`height`
+ *    tokens. Assertions below use `getByRole` (real DOM presence/state) for
+ *    the unchecked stories and `.u-checkbox-box`'s `toBeVisible()` for the
+ *    Checked story.
  */
 test.describe("React/Checkbox", () => {
   test("Default story: computed role/checked state, keyboard focus and Space toggling", async ({
@@ -70,8 +61,6 @@ test.describe("React/Checkbox", () => {
 
   test("Default story: visual regression", async ({ page }) => {
     await page.goto(storyUrl("react-checkbox--default"));
-    // .u-checkbox-box measures 0x0px here (real finding #2 above, unchecked
-    // + no icon) -- asserting real DOM presence, not on-screen visibility.
     await expect(page.getByRole("checkbox")).toHaveCount(1);
     await expect(page).toHaveScreenshot();
   });

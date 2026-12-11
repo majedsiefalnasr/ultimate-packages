@@ -8,6 +8,7 @@ const load = () => JSON.parse(readFileSync("scripts/inventory/vue-choice-range.j
 const run = (input) => inventory({ root: process.cwd(), input });
 const families = [
   "checkbox",
+  "checkbox-group",
   "knob",
   "radio-button",
   "rating",
@@ -72,7 +73,8 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
   const terms = {
     "vue.checkbox": [
       "update:indeterminate",
-      "never emitted",
+      "$pcCheckboxGroup",
+      "ptmi('root')",
       "UMinusIcon",
       "createBaseInput",
       "u-checkbox-sm",
@@ -123,7 +125,11 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
   for (const [id, list] of Object.entries(terms))
     for (const term of list) assert.ok(by(id).surface.includes(term), `${id}: ${term}`);
   for (const record of load().records) {
-    assert.ok(record.relationships.includes("package.ultimate.themes.presets"), record.id);
+    assert.equal(
+      record.relationships.includes("package.ultimate.themes.presets"),
+      record.id !== "vue.checkbox-group",
+      `${record.id}: the Aura preset has no checkboxgroup key`
+    );
     assert.equal(
       record.relationships.includes("package.ultimate.component-metadata.records"),
       record.id === "vue.checkbox",

@@ -13,10 +13,10 @@ PrimeReact 10.9.9 is the design reference, not a runtime dependency (no `primere
 ## Components
 
 - **Button (`UButton`)** — native `<button>` host, disabled/loading state (renders a `USpinnerIcon` while loading), optional icon/badge, optional `tooltip` prop sugar.
-- **Checkbox (`UCheckbox`)** — binary controlled checkbox (`checked`/`onChange`), no built-in form-library binding (React has no CVA-equivalent contract; see `react-core`'s forms posture).
+- **Checkbox (`UCheckbox`)** — controlled checkbox (`checked`/`onChange`), no built-in form-library binding (React has no CVA-equivalent contract; see `react-core`'s forms posture).
 - **Dialog (`UDialog`)** — modal (or non-modal) overlay composing `Portal` (body-append), `FocusTrap` (Tab-cycling), and `useMotion`-driven enter/leave animation, with Escape-key dismissal and focus-return-on-close.
 - **Menu (`UMenu`)** — inline or popup `role="menu"` list of `UMenuItem` entries using `aria-activedescendant` virtual focus, keyboard navigation, and an imperative `toggle`/`show`/`hide` handle for popup mode.
-- **Tooltip (`UTooltip`)** — a ref-target overlay primitive showing a positioned `role="tooltip"` element on hover/focus, plus prop-sugar wiring from `UButton`/`UCheckbox`'s own `tooltip` prop.
+- **Tooltip (`UTooltip`)** — a ref-target overlay primitive showing a positioned `role="tooltip"` element on hover/focus, plus prop-sugar wiring from `UButton`'s own `tooltip` prop.
 
 ## Usage
 
@@ -71,25 +71,32 @@ Naming migration: every component's PrimeReact class-name prefix (`p-*`) is rena
 
 ### Checkbox (`UCheckbox`)
 
-**PrimeReact foundation:** adapted from `Checkbox` in PrimeReact's `checkbox/Checkbox.js`. Implements only upstream's boolean/binary mode via `checked`/`trueValue`/`falseValue` — the multi-value/group-checkbox mode and indeterminate state are excluded.
+**PrimeReact foundation:** adapted from `Checkbox` in PrimeReact's `checkbox/Checkbox.js`. As upstream, it is controlled through `checked`/`trueValue`/`falseValue`; PrimeReact 10.9.9 has no array mode, checkbox group or indeterminate state. The `tooltip` props are left to composition with `UTooltip`.
 
-**Ultimate behavior:** a native `<input type="checkbox">` inside a `.u-checkbox-box` wrapper. Fully controlled — no internal state; the consumer owns `checked` and updates it from `onChange`.
+**Ultimate behavior:** a root `<div>` holding a native `<input type="checkbox">` and a `.u-checkbox-box`. Fully controlled — no internal state; the consumer owns `checked` and updates it from `onChange`. `aria-*` props and `tabIndex` go on the input and every other prop on the root. The ref exposes `focus()`, `getElement()` and `getInput()`.
 
 **Key props:**
 
-| Prop                       | Type                                    | Notes                                                         |
-| -------------------------- | --------------------------------------- | ------------------------------------------------------------- |
-| `checked`                  | `unknown`                               | compared against `trueValue` to derive the checked state      |
-| `trueValue` / `falseValue` | `unknown`                               | default `true`/`false`                                        |
-| `onChange`                 | `(event: UCheckboxChangeEvent) => void` | `event.checked` is the next `trueValue`/`falseValue`          |
-| `disabled` / `readOnly`    | `boolean`                               | default `false`                                               |
-| `tooltip`                  | `string`                                | rendered via `UTooltip` targeting the checkbox's root `<div>` |
+| Prop                       | Type                                    | Notes                                                                                    |
+| -------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `checked`                  | `unknown`                               | compared against `trueValue` to derive the checked state                                 |
+| `trueValue` / `falseValue` | `unknown`                               | default `true`/`false`                                                                   |
+| `onChange`                 | `(event: UCheckboxChangeEvent) => void` | `event.checked` is the next value; `event.preventDefault()` stops the input taking focus |
+| `onFocus` / `onBlur`       | `(event: React.FocusEvent) => void`     | the native input's                                                                       |
+| `disabled` / `readOnly`    | `boolean`                               | default `false`                                                                          |
+| `invalid` / `required`     | `boolean`                               | invalid sets `p-invalid` and `aria-invalid`                                              |
+| `variant`                  | `"outlined" \| "filled"`                | `filled` draws the filled background                                                     |
+| `inputId` / `inputRef`     | `string` / `React.Ref`                  | the native input                                                                         |
+| `icon`                     | `UIconSource`                           | a class string, an element or a function of the icon props, replacing the check icon     |
+| `pt` / `ptOptions`         | `PassThrough`                           | sections `root`, `input`, `box`, `icon`; the context carries `checked` and `disabled`    |
+| `unstyled`                 | `boolean`                               | no Ultimate classes or styles                                                            |
 
 ```tsx
-<UCheckbox checked={accepted} onChange={(e) => setAccepted(Boolean(e.checked))} />
+<label htmlFor="accept">Accept</label>
+<UCheckbox inputId="accept" checked={accepted} onChange={(e) => setAccepted(Boolean(e.checked))} />
 ```
 
-**Accessibility:** native `<input type="checkbox">` semantics; `aria-invalid` reflects the `invalid` prop.
+**Accessibility:** native `<input type="checkbox">` semantics; name it with a `<label htmlFor>`, `aria-label` or `aria-labelledby`. `aria-invalid` reflects the `invalid` prop.
 
 ### Dialog (`UDialog`)
 
@@ -143,7 +150,7 @@ const menuRef = useRef<UMenuHandle>(null);
 
 ### Tooltip (`UTooltip`)
 
-**PrimeReact foundation:** adapted from `Tooltip` in PrimeReact's `tooltip/Tooltip.js`. **API shape:** `UTooltip` is a **ref-target primitive** — a standalone component taking a `target` (a `React.RefObject<HTMLElement>`, a raw `HTMLElement`, or a CSS selector string/array) plus `content` and positioning props, rendered via `Portal`. It is **not** an attribute/directive form. `UButton` and `UCheckbox` layer **prop sugar** on top of this primitive: their own `tooltip`/`tooltipOptions` props internally render a `<UTooltip target={internalRef} content={tooltip} {...tooltipOptions} />` alongside the button/checkbox itself — so most consumers never import or render `UTooltip` directly, but it remains available standalone for any other ref'd element.
+**PrimeReact foundation:** adapted from `Tooltip` in PrimeReact's `tooltip/Tooltip.js`. **API shape:** `UTooltip` is a **ref-target primitive** — a standalone component taking a `target` (a `React.RefObject<HTMLElement>`, a raw `HTMLElement`, or a CSS selector string/array) plus `content` and positioning props, rendered via `Portal`. It is **not** an attribute/directive form. `UButton` layers **prop sugar** on top of this primitive: its own `tooltip`/`tooltipOptions` props internally render a `<UTooltip target={internalRef} content={tooltip} {...tooltipOptions} />` alongside the button itself. Other components compose with `UTooltip` through their root element, which `UCheckbox` exposes as `getElement()`.
 
 **Accessibility improvement (intentional deviation):** `UTooltip` adds a verified-absent-upstream `aria-describedby` link from the target element to the tooltip panel's id. The wiring is **additive** (an existing `aria-describedby` value on the target is preserved, not overwritten) and performs **owned-ID-only cleanup** on hide/unmount (only the tooltip's own id is stripped from the attribute, leaving any pre-existing unrelated ids intact); multi-tooltip-same-target is an explicit non-goal. See spec §9, ADR-024's Intentional Deviations table.
 

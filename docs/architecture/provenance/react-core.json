@@ -273,7 +273,7 @@
     "originalPath": "components/lib/icons/check/index.js",
     "ultimateDestination": "packages/react-core/src/icons/check-icon.tsx",
     "modificationStatus": "adapted",
-    "modificationDescription": "Same treatment as spinner-icon.tsx above: path data ported verbatim, passthrough spread excluded. New relative to Angular's icon set — UCheckbox styles its native input directly on the Angular side, no icon; React's Checkbox uses a decorative check icon (verified: Checkbox.js's CheckIcon usage)."
+    "modificationDescription": "Source class COPY (ADR-064). Path data copied verbatim from PrimeReact 10.9.9 CheckIcon. The IconBase pass-through spread is not ported. For #195 (ADR-106) the component forwards other svg attributes to the `svg`, so Checkbox can pass its icon classes and pass-through attributes, and applies the `u-icon-spin` class for `spin`."
   },
   {
     "originalPath": "n/a",
@@ -285,7 +285,7 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/react-core/src/icons/index.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored barrel re-export, no upstream equivalent. Exposed only via the single root package entry point — no ./icons subpath export (spec §3, tightened)."
+    "modificationDescription": "Ultimate-authored barrel re-export, no upstream equivalent. Exposed only via the single root package entry point, with no ./icons subpath export (spec §3, tightened). Also exports `renderIcon` and its types (#195)."
   },
   {
     "originalPath": "n/a",
@@ -322,5 +322,11 @@
     "ultimateDestination": "packages/react-core/src/styling/layer-order.spec.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored test, not derived from upstream. Verifies that a mounted component registers the layer-order statement first in document.head when cssLayer is on, registers none when it is off, and follows a cssLayer switched on after mount (F6, #173)."
+  },
+  {
+    "originalPath": "components/lib/utils/IconUtils.js",
+    "ultimateDestination": "packages/react-core/src/icons/render-icon.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Source class REFERENCE (ADR-064). Covers what Checkbox and Rating need from PrimeReact 10.9.9 `IconUtils.getJSXIcon`: a class string becomes a `span`, a function receives the icon props, and an element is cloned with them. Moved from the React Rating component for #195 (ADR-106)."
   }
 ]

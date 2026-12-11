@@ -9,8 +9,8 @@ import { join } from "node:path";
 // precedent (`packages/uix-styled/test/exports.test.ts`), extended to
 // cover every declared entry point rather than just one.
 //
-// UButton and UMenu are `React.forwardRef(...)` results (typeof "object",
-// not "function"); UCheckbox, UDialog, and UTooltip are plain function
+// UButton, UCheckbox and UMenu are `React.forwardRef(...)` results (typeof
+// "object", not "function"); UDialog and UTooltip are plain function
 // components. Assert definedness with the shape each component actually
 // has rather than a uniform "function" check.
 
@@ -23,7 +23,7 @@ describe("package exports: barrel (.)", () => {
   it("every barrel export is callable/defined", async () => {
     const mod = await import("../dist/index.mjs");
     expect(mod.UButton).toBeTypeOf("object"); // forwardRef
-    expect(mod.UCheckbox).toBeTypeOf("function");
+    expect(mod.UCheckbox).toBeTypeOf("object"); // forwardRef
     expect(mod.UDialog).toBeTypeOf("function");
     expect(mod.UMenu).toBeTypeOf("object"); // forwardRef
     expect(mod.UTooltip).toBeTypeOf("function");
@@ -50,7 +50,7 @@ describe("package exports: ./checkbox", () => {
 
   it("UCheckbox is callable/defined", async () => {
     const mod = await import("../dist/checkbox/index.mjs");
-    expect(mod.UCheckbox).toBeTypeOf("function");
+    expect(mod.UCheckbox).toBeTypeOf("object"); // forwardRef
   });
 });
 

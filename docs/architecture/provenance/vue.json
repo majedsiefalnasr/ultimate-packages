@@ -92,20 +92,20 @@
   {
     "originalPath": "packages/primevue/src/checkbox/Checkbox.vue",
     "ultimateDestination": "packages/vue/src/checkbox/Checkbox.vue",
-    "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified real rendered DOM (this task's Step 1, read via extract-primevue-source.mjs against primevue@4.5.5): dual-element pattern \u2014 a real semantic native input[type=checkbox] plus a decorative box rendering CheckIcon/MinusIcon. indeterminate prop with d_indeterminate/update:indeterminate/updateIndeterminate() DOM-property sync in mounted/updated \u2014 verified real, opposite finding from PrimeReact's Checkbox (which has none). binary mode split (true: trueValue/falseValue against a single modelValue; false/default: array-membership mode against this checkbox's own value prop) \u2014 a real mode PrimeReact's Checkbox has no equivalent for at all. $pcCheckboxGroup composition, groupName/$formName resolution, and formField.onBlur explicitly excluded \u2014 out of Phase 4 proof-set scope. Corrected two brief-draft bugs found during verification: (1) real upstream's array-mode onChange branches on `this.checked || this.d_indeterminate`, not `this.checked` alone \u2014 the brief's draft would incorrectly add-instead-of-remove a value when unchecking from an indeterminate array-mode state; fixed to match upstream. (2) MinusIcon is the real, dedicated vue-core icon added as this task's own addendum to Task 14 (packages/vue-core/src/icons/minus-icon.ts), not the brief draft's WindowMinimizeIcon placeholder alias."
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Compared side by side with PrimeVue 4.5.5 Checkbox.vue for #195 (ADR-106). The native input and box template, the root data attributes and `data-p`, the `icon` slot with its scope, `ptmi('root')` with the checkbox context, the sections, `inheritAttrs: false`, the binary and array value modes with `contains` and `equals`, the indeterminate state with `update:indeterminate`, the group value, name and invalid state, and the `change`, `focus` and `blur` events are upstream's. Added: `aria-hidden` on the icons, the restore of the native state after a blocked change and a non-array value treated as an empty array. Not carried: `formField`, `$formName` and `$invalid` from @primevue/forms (ADR-039, ADR-076), so `data-p` reads the `invalid` prop and the name falls back to the `name` prop."
   },
   {
     "originalPath": "packages/primevue/src/checkbox/BaseCheckbox.vue",
     "ultimateDestination": "packages/vue/src/checkbox/BaseCheckbox.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified real chain: Checkbox extends BaseCheckbox extends BaseInput extends BaseEditableHolder extends BaseComponent. formControl prop and its @primevue/forms coupling excluded (spec \u00a720). Real prop surface (value/binary/indeterminate/trueValue/falseValue/readonly/required/tabindex/inputId/inputClass/inputStyle/ariaLabelledby/ariaLabel) verified against BaseCheckbox.vue verbatim, plus invalid/name (declared locally per this project's Option B posture of explicit typed props over PrimeVue's inject/$formName/$attrs-fallthrough resolution for these) and disabled (declared locally after verification found it referenced by real Checkbox.vue's template/onChange and CheckboxStyle.js's classes.root but never actually declared as a prop anywhere in the real BaseComponent/BaseEditableHolder/BaseInput/BaseCheckbox chain read in full \u2014 a genuine upstream .d.ts-vs-runtime-mixin discrepancy, not something this project could silently inherit). Implementation-time verification finding (Global Constraints: verify createBaseInput's real API, don't assume): createBaseInput() takes zero parameters and always internally builds createBaseEditableHolder() with that function's own default empty componentName/styleModule \u2014 there is no way to thread this component's real componentName/styleModule through createBaseInput() itself, so cx() would silently resolve no real checkbox classes if createBaseInput() were extended bare (the brief's original draft's bug). Fixed by extending createBaseInput() for the real 4-tier prop/computed/inject surface, then shadowing cx()/mounted() locally with closures over the real checkboxStyleModule (Vue's Options API methods-merge is override-by-name, closer to leaf wins) \u2014 writeValue/dValue themselves (used by Checkbox.vue) were verified as real, correctly-signatured BaseEditableHolder members needing no fix."
+    "modificationDescription": "Source class REFERENCE (ADR-064): a factory with the prop surface of PrimeVue 4.5.5 BaseCheckbox.vue. For #195 (ADR-106) it passes `componentName` and `styleModule` to `createBaseInput`, so class resolution, style registration, `unstyled`, `dt` and `pt` come from the shared base chain; the local `cx` and `mounted` shadows are removed. `invalid`, `name` and `disabled` are declared here. The `formControl` prop, its @primevue/forms coupling and the `$pcCheckbox` provide are not carried."
   },
   {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/checkbox/checkbox-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Implementation-time verification finding (this task's Step 2, same mismatch already found for @ultimate/uix-styles/button in Task 17 and @ultimate/uix-styles/tooltip in Task 18): @ultimate/uix-styles/checkbox exports only a plain style: string (raw CSS with dt() token references), not a StyleModule-shaped { css, classes } object. classes authored locally here, root/box/input/icon slot names and checked/disabled/invalid/variant-filled/size root params mirroring real upstream CheckboxStyle.js (.vendor-extracted/vue/checkbox/style/CheckboxStyle.js) verbatim, translated from upstream's p-checkbox* class prefix to this project's u-checkbox* convention (same p- -> u- translation already established for button/tooltip)."
+    "modificationDescription": "Source class COPY for the class resolver (ADR-064). Compared with PrimeVue 4.5.5 CheckboxStyle.js: the root resolver and the `box`, `input` and `icon` classes are upstream's, renamed from `p-checkbox*` to `u-checkbox*`; `u-component` and the `u-inputfield-*` size classes (upstream `p-component` and `p-inputfield-*`) are added for #195 (ADR-106). The CSS is the shared @ultimate/uix-styles/checkbox module, which exports a plain string, so the {css, classes} shape is local."
   },
   {
     "originalPath": "n/a",
@@ -1348,5 +1348,29 @@
     "ultimateDestination": "packages/vue/src/color-picker/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UColorPicker and createBaseColorPicker; it shares only the exported names with PrimeVue's colorpicker entry point."
+  },
+  {
+    "originalPath": "packages/primevue/src/checkboxgroup/CheckboxGroup.vue",
+    "ultimateDestination": "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Compared with PrimeVue 4.5.5 CheckboxGroup.vue for #195 (ADR-106): the root with `ptmi('root')`, `inheritAttrs: false`, the default slot and the generated group name are upstream's, on the Ultimate `uuid` helper."
+  },
+  {
+    "originalPath": "packages/primevue/src/checkboxgroup/BaseCheckboxGroup.vue",
+    "ultimateDestination": "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Source class REFERENCE (ADR-064). A factory on `createBaseEditableHolder` that provides `$pcCheckboxGroup`, as PrimeVue 4.5.5 BaseCheckboxGroup.vue does. `name` and `invalid` are declared here, and `$parentInstance` is not provided."
+  },
+  {
+    "originalPath": "packages/primevue/src/checkboxgroup/style/CheckboxGroupStyle.js",
+    "ultimateDestination": "packages/vue/src/checkbox-group/checkbox-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY for the root class (ADR-064): `p-checkbox-group p-component` renamed to `u-checkbox-group u-component`. The CSS is the shared @ultimate/uix-styles/checkboxgroup module (#195, ADR-106)."
+  },
+  {
+    "originalPath": "packages/primevue/src/checkboxgroup/CheckboxGroup.vue",
+    "ultimateDestination": "packages/vue/src/checkbox-group/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UCheckboxGroup and createBaseCheckboxGroup; it shares only the exported component name with PrimeVue's checkboxgroup entry point (#195)."
   }
 ]

@@ -1243,6 +1243,10 @@
       "tickets": [146]
     },
     {
+      "id": "package.ultimate.uix-styles.checkboxgroup",
+      "tickets": [146]
+    },
+    {
       "id": "package.ultimate.uix-styles.chip",
       "tickets": [146]
     },
@@ -1428,6 +1432,10 @@
     },
     {
       "id": "package.ultimate.vue.checkbox",
+      "tickets": [115]
+    },
+    {
+      "id": "package.ultimate.vue.checkbox-group",
       "tickets": [115]
     },
     {

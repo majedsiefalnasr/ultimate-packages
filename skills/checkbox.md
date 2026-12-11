@@ -1,6 +1,6 @@
 ---
 component: Checkbox
-metadataVersion: 2
+metadataVersion: 3
 frameworks: [ng, react, vue]
 ---
 
@@ -21,7 +21,28 @@ frameworks: [ng, react, vue]
 ### ng props
 
 - `binary`: boolean (default: false)
-- `label`: string | undefined
+- `value`: unknown
+- `trueValue`: unknown (default: true)
+- `falseValue`: unknown (default: false)
+- `indeterminate`: boolean (default: false)
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `required`: boolean (default: false)
+- `tabindex`: number | undefined
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `inputClass`: string | undefined
+- `inputStyle`: Record<string, string> | null | undefined
+- `readonly`: boolean (default: false)
+- `invalid`: boolean (default: false)
+- `autofocus`: boolean (default: false)
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `checkboxIcon`: string | undefined
+
+### ng events
+
+- `onChange` (output): change
 
 ### react props
 
@@ -30,20 +51,27 @@ frameworks: [ng, react, vue]
 - `falseValue`: unknown (default: false)
 - `disabled`: boolean (default: false)
 - `readOnly`: boolean (default: false)
+- `required`: boolean | undefined
 - `invalid`: boolean (default: false)
+- `variant`: "outlined" | "filled" | undefined
 - `name`: string | undefined
 - `value`: unknown
 - `id`: string | undefined
 - `inputId`: string | undefined
 - `inputRef`: React.Ref<HTMLInputElement> | undefined
-- `tooltip`: string | undefined
-- `tooltipOptions`: Record<string, unknown> | undefined
+- `icon`: UIconSource | undefined
+- `tabIndex`: number | undefined
 - `autoFocus`: boolean (default: false)
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### react events
 
 - `onChange` (callback-prop): change
+- `onFocus` (callback-prop): focus
+- `onBlur` (callback-prop): blur
 
 ### vue props
 

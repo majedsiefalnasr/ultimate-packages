@@ -7,6 +7,7 @@
       "path": "packages/vue",
       "roots": [
         "packages/vue/src/checkbox",
+        "packages/vue/src/checkbox-group",
         "packages/vue/src/radio-button",
         "packages/vue/src/toggle-button",
         "packages/vue/src/toggle-switch",
@@ -23,6 +24,14 @@
         {
           "subpath": "./checkbox",
           "source": "packages/vue/src/checkbox/index.ts"
+        },
+        {
+          "subpath": ".",
+          "source": "packages/vue/src/checkbox-group/index.ts"
+        },
+        {
+          "subpath": "./checkbox-group",
+          "source": "packages/vue/src/checkbox-group/index.ts"
         },
         {
           "subpath": ".",
@@ -89,8 +98,8 @@
       "name": "Vue UCheckbox",
       "framework": "vue",
       "availability": "public",
-      "purpose": "Native checkbox input with a decorative check or minus box, supporting binary mode, array-membership mode and an indeterminate state.",
-      "surface": "UCheckbox (Options API SFC Checkbox.vue, name \"UCheckbox\") and createBaseCheckbox (BaseCheckbox.ts) plus checkboxStyleModule and CheckboxClassesParams (checkbox-style.ts; not re-exported from index.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. Declared props: value, binary, indeterminate, trueValue, falseValue, disabled, readonly, required, tabindex, inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, invalid, name (plus inherited size, fluid, variant, modelValue, defaultValue). Emits declared: change, focus, blur, update:indeterminate. Template: root div with one native input type=\"checkbox\" (id, value, name, checked, tabindex, disabled, readonly, required, aria-labelledby, aria-label, aria-invalid set from invalid) and a decorative box div rendering UCheckIcon when checked or UMinusIcon when dIndeterminate; no slots. Only @change is bound on the input: onFocus and onBlur methods exist, but no template listener calls them, so focus and blur are declared in emits and never emitted. checked is false whenever dIndeterminate is true; otherwise binary mode compares dValue with trueValue and non-binary mode requires an array dValue that includes value. onChange returns before writing when disabled or readonly; binary mode writes trueValue when indeterminate or unchecked and falseValue when checked; array mode filters value out when checked or indeterminate and appends it otherwise; when dIndeterminate it then clears it and emits update:indeterminate false; then writeValue(newValue, event) and change with the native event. updateIndeterminate copies dIndeterminate to the native input.indeterminate in mounted, updated and the indeterminate watcher. styleParams passes checked, disabled, invalid, variant (resolvedVariant) and size, so the inherited size prop is read: the root renders u-checkbox with u-checkbox-checked, p-disabled, p-invalid, p-variant-filled (variant filled), u-checkbox-sm (size small) and u-checkbox-lg (size large). The css includes the style string imported from @ultimate/uix-styles/checkbox. A checkbox group is not ported (source comment). writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. Style module registered as checkbox. checkbox.api.mdx is generated documentation and is excluded.",
+      "purpose": "Native checkbox input with a decorative check or minus box, supporting binary mode, array-membership mode, an indeterminate state, an icon slot, pass-through and a UCheckboxGroup context.",
+      "surface": "UCheckbox (Options API SFC Checkbox.vue, name \"UCheckbox\", inheritAttrs false) and createBaseCheckbox (BaseCheckbox.ts) plus checkboxStyleModule and CheckboxClassesParams (checkbox-style.ts; not re-exported from index.ts). Base factory chain: createBaseCheckbox extends createBaseInput({componentName: \"checkbox\", styleModule: checkboxStyleModule}) (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), so cx, style registration under the Aura checkbox key, unstyled, per-instance dt and pt come from the shared base chain with no local cx or mounted shadow. Declared props: value, binary, indeterminate, trueValue, falseValue, disabled, readonly, required, tabindex, inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, invalid, name (plus inherited size, fluid, variant, modelValue, defaultValue). Emits: change, focus, blur, update:indeterminate; the input binds @focus, @blur and @change, so focus and blur are emitted with the native event. Template: a root div (cx root, data-p-checked, data-p-indeterminate, data-p-disabled, data-p, and getPTOptions('root'), which resolves through ptmi('root')) holding a native input type=\"checkbox\" (id, cx input plus inputClass, inputStyle, value, name (the group's name inside a group), checked, tabindex, disabled, readonly, required, aria-labelledby, aria-label, aria-invalid when invalid, pt input) and a decorative box div (pt box) whose icon slot (scoped checked, indeterminate, class and dataP) defaults to UCheckIcon when checked or UMinusIcon when dIndeterminate, each aria-hidden with the pt icon section. Pass-through sections get the context {checked, indeterminate, disabled}. Group context: the component injects $pcCheckboxGroup (default undefined); inside a UCheckboxGroup it reads the group's dValue, uses its groupName and shows its invalid state, and a change is written through the group's writeValue. checked is false whenever dIndeterminate is true; otherwise binary mode compares the value with trueValue and array mode uses contains(value, current value) from @ultimate/uix-utils/object. onChange restores the native checked and indeterminate state and returns when disabled or readonly; binary mode writes trueValue when indeterminate or unchecked and falseValue when checked; array mode filters value out with equals when checked or indeterminate and appends it otherwise; when dIndeterminate it then clears it and emits update:indeterminate false; then it calls writeValue(newValue, event) on the group or on itself and emits change with the native event. updateIndeterminate copies dIndeterminate to the native input.indeterminate in mounted, updated and the indeterminate watcher. styleParams passes checked, disabled, invalid (the group's inside a group), variant (resolvedVariant) and size: the root renders u-checkbox u-component with u-checkbox-checked, p-disabled, p-invalid, p-variant-filled (variant filled), u-checkbox-sm u-inputfield-sm (size small) and u-checkbox-lg u-inputfield-lg (size large); data-p lists the component's own invalid flag and the checked, disabled, filled and size flags. The css includes the style string imported from @ultimate/uix-styles/checkbox. The @primevue/forms integration is not ported (left to the separate Vue Forms spec). writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. Style module registered as checkbox. checkbox.api.mdx is generated documentation and is excluded.",
       "files": [
         "packages/vue/src/checkbox/BaseCheckbox.ts",
         "packages/vue/src/checkbox/Checkbox.vue",
@@ -114,7 +123,27 @@
         },
         {
           "path": "packages/vue/src/checkbox/Checkbox.vue",
+          "contains": "@focus=\"onFocus\""
+        },
+        {
+          "path": "packages/vue/src/checkbox/Checkbox.vue",
           "contains": "@change=\"onChange\""
+        },
+        {
+          "path": "packages/vue/src/checkbox/Checkbox.vue",
+          "contains": "inheritAttrs: false,"
+        },
+        {
+          "path": "packages/vue/src/checkbox/Checkbox.vue",
+          "contains": "$pcCheckboxGroup: { default: undefined },"
+        },
+        {
+          "path": "packages/vue/src/checkbox/Checkbox.vue",
+          "contains": "const resolve = key === \"root\" ? this.ptmi : this.ptm;"
+        },
+        {
+          "path": "packages/vue/src/checkbox/Checkbox.vue",
+          "contains": "name=\"icon\""
         },
         {
           "path": "packages/vue/src/checkbox/Checkbox.vue",
@@ -122,7 +151,7 @@
         },
         {
           "path": "packages/vue/src/checkbox/BaseCheckbox.ts",
-          "contains": "extends: createBaseInput(),"
+          "contains": "extends: createBaseInput({ componentName: \"checkbox\", styleModule: checkboxStyleModule }),"
         },
         {
           "path": "packages/vue/src/checkbox/checkbox-style.ts",
@@ -134,7 +163,7 @@
         },
         {
           "path": "packages/vue/src/checkbox/checkbox-style.ts",
-          "contains": "\"u-checkbox-sm\""
+          "contains": "\"u-checkbox-sm u-inputfield-sm\": size === \"small\","
         },
         {
           "path": "packages/vue/src/checkbox/index.ts",
@@ -156,12 +185,14 @@
         "package.ultimate.vue-core.icons",
         "package.ultimate.themes.presets",
         "package.ultimate.uix-styles.checkbox",
-        "package.ultimate.component-metadata.records"
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.uix-utils.object",
+        "package.ultimate.vue.checkbox-group"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",
@@ -170,6 +201,104 @@
           "outcome": "not-run",
           "revision": "638b5a660b62be5b39a9402db09bccc2a9e9d2e4",
           "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+        },
+        {
+          "state": "ci-enforced",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+        }
+      ]
+    },
+    {
+      "id": "vue.checkbox-group",
+      "name": "Vue UCheckboxGroup",
+      "framework": "vue",
+      "availability": "public",
+      "purpose": "Container that holds one array value for the UCheckbox components in its slot, with a shared input name and invalid state.",
+      "surface": "UCheckboxGroup (Options API SFC CheckboxGroup.vue, name \"UCheckboxGroup\", inheritAttrs false) and createBaseCheckboxGroup (BaseCheckboxGroup.ts) plus checkboxGroupStyleModule (checkbox-group-style.ts; not re-exported from index.ts). Base factory chain: createBaseCheckboxGroup extends createBaseEditableHolder({componentName: \"checkboxgroup\", styleModule: checkboxGroupStyleModule}) (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), as PrimeVue 4.5.5's BaseCheckboxGroup does, so cx, unstyled, per-instance dt and pt come from the shared base chain. Declared props: name and invalid (plus the inherited modelValue and defaultValue). It provides itself as $pcCheckboxGroup, which every child UCheckbox injects: children read dValue, write through writeValue, and take groupName and invalid. groupName starts as the name prop; mounted fills it with uuid('checkbox-group-') from @ultimate/uix-utils when no name is passed, and the name watcher does the same when name is cleared. Template: a root div with cx('root') and ptmi('root') around the default slot. checkboxGroupStyleModule imports the shared @ultimate/uix-styles/checkboxgroup module (.u-checkbox-group, display inline-flex) and defines the root class u-checkbox-group u-component. The Aura preset has no checkboxgroup key, so no theme link is recorded, and component-metadata has no CheckboxGroup record. The @primevue/forms integration is not ported (left to the separate Vue Forms spec). The group is Vue-only: PrimeNG and PrimeReact have no CheckboxGroup (ADR-106). UCheckboxGroup and createBaseCheckboxGroup are named exports from both @ultimate/vue and @ultimate/vue/checkbox-group.",
+      "files": [
+        "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+        "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+        "packages/vue/src/checkbox-group/index.ts",
+        "packages/vue/src/checkbox-group/checkbox-group-style.ts"
+      ],
+      "exports": [
+        "@ultimate/vue#UCheckboxGroup",
+        "@ultimate/vue/checkbox-group#UCheckboxGroup",
+        "@ultimate/vue#createBaseCheckboxGroup",
+        "@ultimate/vue/checkbox-group#createBaseCheckboxGroup"
+      ],
+      "evidence": [
+        {
+          "path": "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+          "contains": "name: \"UCheckboxGroup\""
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+          "contains": "inheritAttrs: false,"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+          "contains": "v-bind=\"ptmi('root')\""
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+          "contains": "this.groupName = this.groupName || uuid(\"checkbox-group-\");"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+          "contains": "extends: createBaseEditableHolder({"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+          "contains": "componentName: \"checkboxgroup\","
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+          "contains": "return { $pcCheckboxGroup: this };"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/checkbox-group-style.ts",
+          "contains": "import { style as checkboxGroupCss } from \"@ultimate/uix-styles/checkboxgroup\";"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/checkbox-group-style.ts",
+          "contains": "export const checkboxGroupStyleModule"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/index.ts",
+          "contains": "createBaseCheckboxGroup"
+        },
+        {
+          "path": "packages/vue/src/index.ts",
+          "contains": "export * from \"./checkbox-group\";"
+        },
+        {
+          "path": "packages/vue/package.json",
+          "contains": "\"./checkbox-group\": {"
+        }
+      ],
+      "relationships": [
+        "package.ultimate.vue.checkbox-group",
+        "package.ultimate.vue-core.base",
+        "package.ultimate.vue-core.styling",
+        "package.ultimate.vue.checkbox",
+        "package.ultimate.uix-styles.checkboxgroup",
+        "package.ultimate.uix-utils.root"
+      ],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
+        },
+        {
+          "state": "not-run",
+          "behavior": "Bounded Vue product spec for the checkbox group was not executed for this inventory.",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/checkbox-group/",
+          "outcome": "not-run",
+          "revision": "4030a6a93a3892f939f5a10a3521909422c8e033",
+          "limitations": "This inventory records source facts only; no product test result is claimed here. Presence of the spec file is not pass evidence."
         },
         {
           "state": "ci-enforced",
@@ -912,6 +1041,14 @@
       "reason": "Generated API documentation fixture for UCheckbox (from the component-metadata Checkbox record); not a separately exported runtime API."
     },
     {
+      "path": "packages/vue/src/checkbox-group/checkbox-group.spec.ts",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/checkbox-group/checkbox-group.stories.ts",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
       "path": "packages/vue/src/radio-button/radio-button.spec.ts",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     },
@@ -1008,12 +1145,26 @@
       "id": "package.ultimate.uix-utils.object",
       "batch": "ticket-144",
       "reason": "Detailed inventory remains owned by [#144](https://github.com/majedsiefalnasr/ultimate-packages/issues/144). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.checkboxgroup",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-utils.root",
+      "batch": "ticket-157",
+      "reason": "Detailed inventory remains owned by [#157](https://github.com/majedsiefalnasr/ultimate-packages/issues/157). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     }
   ],
   "aliases": [
     {
       "id": "package.ultimate.vue.checkbox",
       "record": "vue.checkbox"
+    },
+    {
+      "id": "package.ultimate.vue.checkbox-group",
+      "record": "vue.checkbox-group"
     },
     {
       "id": "package.ultimate.vue.radio-button",

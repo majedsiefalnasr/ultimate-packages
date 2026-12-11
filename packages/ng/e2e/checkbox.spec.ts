@@ -5,11 +5,11 @@ import { runAccessibilityScan, storyUrl } from "./accessibility-envelope";
  * Real-browser coverage for UCheckbox (Ng/Checkbox), Task 6.
  *
  * Vitest/TestBed already covers (packages/ng/src/checkbox/checkbox.spec.ts):
- * native input[type=checkbox] rendering, click/Space-key toggling,
- * FormControl (CVA) integration, disabled input/setDisabledState, label
- * class rendering. This file adds only genuinely new real-browser
- * coverage: the computed accessibility-tree checked state and real
- * keyboard focus/focus-visible behavior.
+ * native input[type=checkbox] rendering, click toggling, FormControl (CVA)
+ * integration, disabled input/setDisabledState, external-label association.
+ * This file adds only genuinely new real-browser coverage: the computed
+ * accessibility-tree checked state, real keyboard focus/focus-visible
+ * behavior and native Space toggling.
  */
 test.describe("Ng/Checkbox", () => {
   test("Default story: computed role/checked state, keyboard focus and Space toggling", async ({
@@ -48,9 +48,7 @@ test.describe("Ng/Checkbox", () => {
   test("With Label story: accessible name comes from the visible label text", async ({ page }) => {
     await page.goto(storyUrl("ng-checkbox--with-label"));
     // Computed accessible name via the real accessibility tree — proves the
-    // <span class="u-checkbox-label"> Vitest only checks for class/text
-    // presence on is actually wired as this checkbox's AX name, not merely
-    // adjacent markup.
+    // external <label for> is wired to the input through inputId.
     const checkbox = page.getByRole("checkbox", { name: "Accept terms" });
     await expect(checkbox).toBeVisible();
   });

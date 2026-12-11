@@ -19,6 +19,7 @@ import { style as baseStyle } from "@ultimate/uix-styles/base";
 import { style as badgeStyle } from "@ultimate/uix-styles/badge";
 import { style as buttonStyle } from "@ultimate/uix-styles/button";
 import { style as checkboxStyle } from "@ultimate/uix-styles/checkbox";
+import { style as checkboxGroupStyle } from "@ultimate/uix-styles/checkboxgroup";
 import { style as dialogStyle } from "@ultimate/uix-styles/dialog";
 import { style as menuStyle } from "@ultimate/uix-styles/menu";
 import { style as tooltipStyle } from "@ultimate/uix-styles/tooltip";
