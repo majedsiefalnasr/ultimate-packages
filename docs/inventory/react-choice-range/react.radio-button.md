@@ -6,11 +6,11 @@ Framework: react; availability: public
 
 ## Authored interpretation
 
-Controlled native radio input that reports the negation of its checked prop through a change event.
+Controlled native radio input with a ref handle, accessible names, focus and blur callbacks, pass-through and a change event that reports the negation of its checked prop.
 
 ## Framework surface
 
-URadioButton is a plain function component, not a forwardRef. URadioButtonProps requires checked:boolean and adds value:unknown, onChange, disabled, readOnly, invalid, name, id, inputId, inputRef:React.Ref<HTMLInputElement>, autoFocus and className. Refs: inputRef (function or object) is merged by setInputRef, which also writes an internalInputRef that is never read. State is fully controlled and never flips internally: handleChange returns when disabled, readOnly or onChange is absent; otherwise nextChecked = !checked and the component emits URadioButtonChangeEvent {originalEvent, value, checked: !checked, target {type:"radio", name, id, value, checked}}. The input is type=radio with id=inputId, name, checked, disabled, readOnly, autoFocus and aria-invalid={invalid}; there is no value attribute on the DOM input (value only travels in the event), no group management and no label, aria-label or aria-labelledby prop. Markup is a root div (cx root with checked, plus className) around the input and a box div (cx box with checked) holding an icon div. radioButtonStyleModule defines classes root (checked), box (checked), input and icon; there is no ClassesParams interface and no invalid or disabled class. componentName radio-button differs from the Aura components registry key radiobutton, so registry existence is not proof of token resolution. The style file comments mention @ultimate/uix-styles but nothing is imported. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/radio-button; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.
+URadioButton is a React.forwardRef component whose ref is URadioButtonHandle {focus(), getElement(): HTMLDivElement | null, getInput(): HTMLInputElement | null}, exported as a type from index.ts. URadioButtonProps extends React.HTMLAttributes<HTMLDivElement> minus onChange, onFocus, onBlur and children, requires checked:boolean and adds value:unknown, onChange, onFocus and onBlur (React.FocusEvent<HTMLInputElement>), disabled, readOnly, required, invalid, variant (outlined or filled; there is no global input style), name, id, inputId, inputRef:React.Ref<HTMLInputElement>, tabIndex, autoFocus, className, unstyled, pt and ptOptions. useComponentBase({componentName: 'radiobutton', styleModule, unstyled}) supplies cx, and createPassThrough('radiobutton') supplies ptm for the root, input, box and icon sections with a {checked, disabled} context, merged through useMergeProps; ptOptions stays partial (ADR-080). The handle is created with useImperativeHandle; inputRef (function or object) is still merged by setInputRef, which stores the node in internalInputRef.current and forwards it. Props starting with aria- go on the native input and every other prop not destructured goes on the root div. Root: class from cx('root', {checked, disabled, invalid, filled}) plus className, id, data-p-checked and data-p-disabled. Input: type=radio, id=inputId, class cx('input'), name, checked, disabled, readOnly, required, tabIndex, autoFocus, aria-invalid when invalid, onChange, onFocus and onBlur; a box div with an icon div follows. There is no value attribute on the input. handleChange returns early when disabled, readOnly or no onChange is set; otherwise it calls onChange with {originalEvent, value, checked: nextChecked, target: {type 'radio', name, id, value, checked}} where nextChecked is !checked, and it never flips internal state, so the caller owns the state and radios sharing a name are grouped by that state (no registry, ADR-107). There is no binary option (checked is already a boolean) and no tooltip prop; compose with UTooltip (ADR-107). CSS: radioButtonStyleModule imports @ultimate/uix-styles/radiobutton and registers under the Aura radiobutton key; classes root u-radio-button u-component with u-radio-button-checked, p-disabled, p-invalid and p-variant-filled, and box, input and icon classes; there is no size prop. Root @ultimate/react re-exports URadioButton, URadioButtonProps, URadioButtonChangeEvent and URadioButtonHandle, also exposed via @ultimate/react/radio-button.
 
 ## Public exports
 
@@ -20,6 +20,8 @@ URadioButton is a plain function component, not a forwardRef. URadioButtonProps 
 @ultimate/react/radio-button#URadioButtonProps
 @ultimate/react#URadioButtonChangeEvent
 @ultimate/react/radio-button#URadioButtonChangeEvent
+@ultimate/react#URadioButtonHandle
+@ultimate/react/radio-button#URadioButtonHandle
 
 ## Owned source and evidence
 
@@ -29,11 +31,16 @@ packages/react/src/radio-button/radio-button-style.ts
 
 ```text
 packages/react/src/radio-button/index.ts: export { URadioButton } from
-packages/react/src/radio-button/radio-button.tsx: export function URadioButton({
 packages/react/src/radio-button/radio-button.tsx: export interface URadioButtonChangeEvent
 packages/react/src/radio-button/radio-button.tsx: const nextChecked = !checked;
 packages/react/src/radio-button/radio-button.tsx: internalInputRef.current = node;
 packages/react/src/radio-button/radio-button-style.ts: export const radioButtonStyleModule
+packages/react/src/radio-button/index.ts: URadioButtonHandle,
+packages/react/src/radio-button/radio-button.tsx: export const URadioButton = React.forwardRef<URadioButtonHandle, URadioButtonProps>(
+packages/react/src/radio-button/radio-button.tsx: export interface URadioButtonHandle
+packages/react/src/radio-button/radio-button.tsx: React.useImperativeHandle(ref, () => ({
+packages/react/src/radio-button/radio-button.tsx: createPassThrough("radiobutton", {
+packages/react/src/radio-button/radio-button.tsx: componentName: "radiobutton",
 packages/themes/src/presets/aura/index.ts:     radiobutton:
 packages/react/src/index.ts: export * from "./radio-button";
 packages/react/package.json: "./radio-button": {
@@ -47,6 +54,7 @@ package.ultimate.react.radio-button → [react.radio-button](react.radio-button.
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.radiobutton (pending cross-batch)
 
 ## Verification
 
@@ -54,7 +62,7 @@ package.ultimate.themes.presets (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+    "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
   },
   {
     "state": "not-run",

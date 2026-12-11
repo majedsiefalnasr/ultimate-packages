@@ -6,11 +6,11 @@ Framework: vue; availability: public
 
 ## Authored interpretation
 
-Native radio input with a decorative circle, holding either its own value or, in binary mode, a boolean.
+Native radio input with a decorative circle, holding either its own value or, in binary mode, a boolean, with focus and blur events and pass-through.
 
 ## Framework surface
 
-URadioButton (Options API SFC RadioButton.vue, name "URadioButton") and createBaseRadioButton (BaseRadioButton.ts) plus radioButtonStyleModule and RadioButtonClassesParams (radio-button-style.ts; not re-exported from index.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. Declared props: value, binary, readonly, tabindex, inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, disabled, required, invalid, name (plus inherited size, fluid, variant, modelValue, defaultValue). The template never reads the inherited size, fluid or variant props. Emits change (native event), focus and blur (native events). Template: root div with one native input type="radio" (id, value, name, checked, tabindex, disabled, readonly, required, aria-labelledby, aria-label, aria-invalid set from invalid) with @change, @focus and @blur bound, and a decorative box div containing an icon div; no slots. checked is dValue != null and (binary ? !!dValue : dValue === value). onChange returns before writing when disabled or readonly; it writes !checked in binary mode and value otherwise, then emits change. styleParams passes checked, disabled and invalid; the root renders u-radio-button with u-radio-button-checked, p-disabled and p-invalid. A radio group is not ported (source comment). writeValue sets dValue and emits update:modelValue only when the component is controlled (modelValue passed, or neither modelValue nor defaultValue passed); value-change is always emitted. The css is hand-ported in radio-button-style.ts rather than imported from uix-styles. Style module registered as radiobutton.
+URadioButton (Options API SFC RadioButton.vue, name URadioButton, inheritAttrs false, emits change, focus and blur) and createBaseRadioButton (BaseRadioButton.ts) plus radioButtonStyleModule and RadioButtonClassesParams (radio-button-style.ts; not re-exported from index.ts). createBaseRadioButton extends createBaseInput({componentName: 'radiobutton', styleModule: radioButtonStyleModule}) from vue-core, so cx, style registration under the Aura radiobutton key, unstyled, per-instance dt, pt, size and variant (resolvedVariant) come from the base chain. Props: value (any, default null), binary, readonly, tabindex (Number), inputId, inputClass, inputStyle, ariaLabelledby, ariaLabel, disabled, required, invalid and name, plus size and variant from the base. checked is dValue != null && (binary ? !!dValue : dValue === value), a strict === comparison (ADR-107). onChange does nothing while disabled or readonly; otherwise it writes value (or !checked in binary mode) through writeValue, calls clearSiblings and emits change. clearSiblings uses a module-level Set of mounted radios (added in mounted, removed in beforeUnmount) and sets dValue to null on the other radios with the same name and the same input form; it emits no update:modelValue, so radios bound to different models in one name group look unchecked while their models keep their last value. There is no public registry and no RadioButtonGroup (ADR-107). focus() calls the native input's focus; it is an Ultimate addition, as PrimeVue has no such method. Template: a root div with cx('root', styleParams), data-p-checked, data-p-disabled, data-p and getPTOptions('root') (ptmi); a native input type=radio with id, class cx('input') plus inputClass, inputStyle, value, name, checked, tabindex, disabled, readonly, required, aria-labelledby, aria-label, aria-invalid, getPTOptions('input') (ptm) and the change, focus and blur handlers; then a box div and an icon div bound to the box and icon sections. pt sections receive a {checked, disabled} context. CSS is the shared @ultimate/uix-styles/radiobutton style imported by radio-button-style.ts; classes root u-radio-button u-component with u-radio-button-checked, p-disabled, p-invalid, p-variant-filled and size modifiers, and box, input and icon classes. Root @ultimate/vue re-exports both exports, also exposed via @ultimate/vue/radio-button.
 
 ## Public exports
 
@@ -31,12 +31,17 @@ packages/vue/src/radio-button/RadioButton.vue: name: "URadioButton"
 packages/vue/src/radio-button/RadioButton.vue: emits: ["change", "focus", "blur"]
 packages/vue/src/radio-button/RadioButton.vue: this.dValue != null && (this.binary ? !!this.dValue : this.dValue === this.value)
 packages/vue/src/radio-button/RadioButton.vue: const newValue = this.binary ? !this.checked : this.value;
-packages/vue/src/radio-button/BaseRadioButton.ts: extends: createBaseInput(),
 packages/vue/src/radio-button/radio-button-style.ts: export const radioButtonStyleModule
 packages/vue/src/radio-button/radio-button-style.ts: "u-radio-button-checked"
 packages/vue/src/radio-button/index.ts: createBaseRadioButton
 packages/vue/src/index.ts: export * from "./radio-button";
 packages/vue/package.json: "./radio-button": {
+packages/vue/src/radio-button/RadioButton.vue: inheritAttrs: false,
+packages/vue/src/radio-button/RadioButton.vue: const radios = new Set();
+packages/vue/src/radio-button/RadioButton.vue: radio.dValue = null;
+packages/vue/src/radio-button/RadioButton.vue: v-bind="getPTOptions('root')"
+packages/vue/src/radio-button/BaseRadioButton.ts: extends: createBaseInput({ componentName: "radiobutton", styleModule: radioButtonStyleModule }),
+packages/vue/src/radio-button/radio-button-style.ts: import { style as radioButtonCss } from "@ultimate/uix-styles/radiobutton";
 ```
 
 ## Relationships
@@ -45,6 +50,7 @@ package.ultimate.vue.radio-button → [vue.radio-button](vue.radio-button.md) (r
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.radiobutton (pending cross-batch)
 
 ## Verification
 
@@ -52,7 +58,7 @@ package.ultimate.themes.presets (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+    "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
   },
   {
     "state": "not-run",

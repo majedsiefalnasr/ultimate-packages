@@ -523,3 +523,14 @@ Ticket #195 (spec #167, ADR-106) brings Checkbox to parity across the three fram
 - **Specs and stories.** The Checkbox, CheckboxGroup, icon and `renderIcon` specs and the stories are Ultimate-authored. The Angular spec record is rewritten for the new tests.
 
 No Checkbox file was in `known-missing.json`, so it is unchanged. Eight entries are added and eleven records are rewritten or extended (Angular 3, React 3, react-core 2, Vue 3). Per-file records are in `docs/architecture/provenance/ng.json`, `ng-core.json`, `react.json`, `react-core.json`, `vue.json` and `uix-styles.json`.
+
+### L0a RadioButton source disclosure
+
+Ticket #196 (spec #167) brings RadioButton towards parity against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004); the sources were read from the checksum-verified archives in `.vendor-cache` (ADR-064).
+
+- **`packages/uix-styles/src/radiobutton/index.ts` (source class COPY, sub-label `adapted`).** Taken from the `radiobutton` module of `@primeuix/styles` 2.0.3. The `.p-radiobutton*` selectors are renamed to `.u-radio-button*`; `.p-disabled`, `.p-invalid` and `.p-variant-filled` stay.
+- **Angular `radio-button.ts` and `radio-button-style.ts` (source class COPY, sub-label `adapted`).** Compared with PrimeNG `radiobutton.ts` and `radiobuttonstyle.ts`. The control is marked touched on blur, as upstream. Upstream's public `RadioControlRegistry` is replaced by a private, unexported `URadioSiblings` helper that only clears `checked` on same-`name` radios in the same form owner.
+- **Vue `RadioButton.vue`, `BaseRadioButton.ts` and `radio-button-style.ts` (source class COPY, sub-label `adapted`; the base factory is `reimplemented-with-reference`).** Compared with PrimeVue `RadioButton.vue`, `BaseRadioButton.vue` and `RadioButtonStyle.js`. The RadioButtonGroup context is not ported; a file-private set of live radios clears the checked state of same-`name` radios in the same form owner.
+- **React `radio-button.tsx` and `radio-button-style.ts` (source class COPY, sub-label `adapted`).** Compared with PrimeReact `RadioButton.js` and `RadioButtonBase.js`. The component keeps the controlled `checked`/`onChange` contract and adds `required`, `tabIndex`, `aria-*` on the input, `onFocus`/`onBlur`, root attributes, `variant`, `pt`/`ptOptions`/`unstyled` and the ref handle. The style module registers under the Aura `radiobutton` key (it was `radio-button`) and imports the shared CSS. `tooltip` is not ported and `binary` is not added.
+
+The Angular, React and Vue RadioButton files move from `known-missing.json` to manifest entries.

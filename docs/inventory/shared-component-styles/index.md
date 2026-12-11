@@ -20,6 +20,7 @@ Scoped sample only; not platform completeness.
 - [Knob styles](uixstyles.knob.md)
 - [Menu styles](uixstyles.menu.md)
 - [Paginator styles](uixstyles.paginator.md)
+- [RadioButton styles](uixstyles.radiobutton.md)
 - [Rating styles](uixstyles.rating.md)
 - [Shared styles package entry and type](uixstyles.root.md)
 - [Slider styles](uixstyles.slider.md)

@@ -80,7 +80,14 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
       "u-checkbox-sm",
       "@ultimate/uix-styles/checkbox",
     ],
-    "vue.radio-button": ["binary", "!!dValue", "createBaseInput", "never reads the inherited"],
+    "vue.radio-button": [
+      "binary",
+      "!!dValue",
+      "createBaseInput",
+      "clearSiblings",
+      "ptmi",
+      "@ultimate/uix-styles/radiobutton",
+    ],
     "vue.toggle-button": [
       "createBaseEditableHolder",
       "dValue === true",

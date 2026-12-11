@@ -766,5 +766,23 @@
     "ultimateDestination": "packages/react/src/mention/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064 barrel rule). Barrel re-export of UMention and its prop, search-event, select-event, change-event, item-template-option and ref types; it shares only the exported component name with PrimeReact's mention entry point."
+  },
+  {
+    "originalPath": "components/lib/radiobutton/RadioButton.js",
+    "ultimateDestination": "packages/react/src/radio-button/radio-button.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064). Compared side by side with PrimeReact 10.9.9 RadioButton.js for #196. Controlled checked/onChange (onChange fires with checked: !checked), required, tabIndex, aria-* on the input, onFocus/onBlur, root attributes, variant, pt/ptOptions/unstyled and the ref handle (focus, getElement, getInput). tooltip is not ported (UTooltip composition, as UCheckbox); binary is not added (checked is already a boolean)."
+  },
+  {
+    "originalPath": "components/lib/radiobutton/RadioButtonBase.js",
+    "ultimateDestination": "packages/react/src/radio-button/radio-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Class names follow upstream with u- prefixes; p-disabled, p-invalid and p-variant-filled stay. The structural CSS is imported from @ultimate/uix-styles/radiobutton (ADR-082) and the component registers under the Aura radiobutton key."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/radio-button/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel."
   }
 ]

@@ -84,11 +84,13 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
       "stopPropagation",
     ],
     "radio-button": [
-      "checked: !checked",
+      "nextChecked is !checked",
       "inputRef",
       "internalInputRef",
       "no value attribute",
-      "not a forwardRef",
+      "forwardRef",
+      "URadioButtonHandle",
+      "@ultimate/uix-styles/radiobutton",
     ],
     "toggle-button": ["onLabel", "offLabel", "data-p-highlight", "Enter", "tabIndex", ":has"],
     "input-switch": [
