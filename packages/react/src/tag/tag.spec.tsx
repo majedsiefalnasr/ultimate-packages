@@ -30,6 +30,41 @@ describe("UTag", () => {
   });
 });
 
+// Row 05: `warning` is PrimeReact's severity name; it maps to the warn variant.
+describe("UTag — warning severity alias (row 05)", () => {
+  it("maps severity warning to the warn variant", () => {
+    const { container } = render(<UTag severity="warning">Careful</UTag>);
+    const root = container.querySelector(".u-tag") as HTMLElement;
+    expect(root.classList.contains("u-tag-warn")).toBe(true);
+    expect(root.classList.contains("u-tag-warning")).toBe(false);
+  });
+});
+
+// Rows 07 and 09: root attributes and inline style reach the root element.
+describe("UTag — root attributes and style (rows 07 and 09)", () => {
+  it("passes data attributes, style and className to the root", () => {
+    const { container } = render(
+      <UTag data-testid="tag" style={{ color: "red" }} className="mine">
+        X
+      </UTag>
+    );
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.getAttribute("data-testid")).toBe("tag");
+    expect(root.style.color).toBe("red");
+    expect(root.className).toContain("mine");
+    expect(root.className).toContain("u-tag");
+  });
+});
+
+// Row 02: children replace the value, as in Angular and Vue (ADR-108 I row).
+describe("UTag — children replace value (row 02)", () => {
+  it("shows the children and not the value when both are given", () => {
+    render(<UTag value="Hot">New</UTag>);
+    expect(screen.getByText("New")).toBeInTheDocument();
+    expect(screen.queryByText("Hot")).toBeNull();
+  });
+});
+
 // F15 pilot: per-instance `unstyled` (PrimeReact 10.9.9 `isUnstyled`/`cx`).
 // PrimeReact has no per-instance `dt`, so UTag has none.
 describe("UTag — per-instance unstyled (F15 pilot)", () => {

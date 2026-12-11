@@ -2,13 +2,13 @@ import * as React from "react";
 import { useComponentBase } from "@ultimate/react-core";
 import { tagStyleModule } from "./tag-style";
 
-export interface UTagProps {
-  severity?: "success" | "secondary" | "info" | "warn" | "danger" | "contrast";
+export interface UTagProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> {
+  /** `warning` is PrimeReact's name for the `warn` variant. */
+  severity?: "success" | "secondary" | "info" | "warn" | "warning" | "danger" | "contrast";
   value?: string;
   icon?: React.ReactNode;
   rounded?: boolean;
   children?: React.ReactNode;
-  className?: string;
   /** Renders without Ultimate's classes and styles. */
   unstyled?: boolean;
 }
@@ -24,7 +24,7 @@ export interface UTagProps {
  * "smaller surface than upstream" precedent as every sibling component.
  */
 export const UTag = React.forwardRef<HTMLSpanElement, UTagProps>(function UTag(
-  { severity, value, icon, rounded = false, children, className, unstyled },
+  { severity, value, icon, rounded = false, children, className, unstyled, ...rest },
   ref
 ) {
   const { cx } = useComponentBase({
@@ -33,10 +33,15 @@ export const UTag = React.forwardRef<HTMLSpanElement, UTagProps>(function UTag(
     unstyled,
   });
 
+  const resolvedSeverity = severity === "warning" ? "warn" : severity;
+
   return (
     <span
       ref={ref}
-      className={[cx("root", { severity, rounded }), className].filter(Boolean).join(" ")}
+      {...rest}
+      className={[cx("root", { severity: resolvedSeverity, rounded }), className]
+        .filter(Boolean)
+        .join(" ")}
     >
       {icon && <span className={cx("icon")}>{icon}</span>}
       <span className={cx("label")}>{children ?? value}</span>
