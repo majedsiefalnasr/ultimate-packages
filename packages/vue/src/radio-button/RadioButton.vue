@@ -1,5 +1,11 @@
 <template>
-  <div :class="cx('root', styleParams)">
+  <div
+    :class="cx('root', styleParams)"
+    :data-p-checked="checked"
+    :data-p-disabled="disabled"
+    :data-p="dataP"
+    v-bind="getPTOptions('root')"
+  >
     <input
       ref="input"
       type="radio"
@@ -16,17 +22,19 @@
       :aria-labelledby="ariaLabelledby"
       :aria-label="ariaLabel"
       :aria-invalid="invalid || undefined"
+      v-bind="getPTOptions('input')"
       @change="onChange"
       @focus="onFocus"
       @blur="onBlur"
     />
-    <div :class="cx('box')">
-      <div :class="cx('icon')" />
+    <div :class="cx('box')" :data-p="dataP" v-bind="getPTOptions('box')">
+      <div :class="cx('icon')" :data-p="dataP" v-bind="getPTOptions('icon')" />
     </div>
   </div>
 </template>
 
 <script>
+import { cn } from "@ultimate/uix-utils/classnames";
 import { createBaseRadioButton } from "./BaseRadioButton";
 
 // Real rendered DOM verified against .vendor-extracted/vue/radiobutton/RadioButton.vue
@@ -41,9 +49,13 @@ import { createBaseRadioButton } from "./BaseRadioButton";
 // directly via writeValue(), never a radio-group ambient context — same
 // boundary cut UCheckbox's own doc comment already documents for
 // $pcCheckboxGroup.
+//
+// `pt` sections get a `{ checked, disabled }` context, and `inheritAttrs` is off
+// because the root's `ptmi` places the attributes.
 export default {
   name: "URadioButton",
   extends: createBaseRadioButton(),
+  inheritAttrs: false,
   emits: ["change", "focus", "blur"],
   computed: {
     checked() {
@@ -54,10 +66,30 @@ export default {
         checked: this.checked,
         disabled: this.disabled,
         invalid: this.invalid,
+        variant: this.resolvedVariant,
+        size: this.size,
       };
+    },
+    dataP() {
+      return cn({
+        invalid: this.invalid,
+        checked: this.checked,
+        disabled: this.disabled,
+        filled: this.resolvedVariant === "filled",
+        [this.size]: this.size,
+      });
     },
   },
   methods: {
+    /** Focuses the native input. */
+    focus() {
+      this.$refs.input.focus();
+    },
+    getPTOptions(key) {
+      const resolve = key === "root" ? this.ptmi : this.ptm;
+
+      return resolve(key, { context: { checked: this.checked, disabled: this.disabled } });
+    },
     onChange(event) {
       if (this.disabled || this.readonly) return;
 

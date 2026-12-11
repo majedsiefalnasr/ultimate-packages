@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "@vue/test-utils";
+import { Theme } from "@ultimate/uix-styled";
 import { URadioButton } from "./index";
 
 describe("URadioButton — controlled (v-model)", () => {
@@ -80,5 +81,78 @@ describe("URadioButton — accessibility and pass-through", () => {
     await wrapper.find("input").trigger("blur");
     expect(wrapper.emitted("focus")).toBeTruthy();
     expect(wrapper.emitted("blur")).toBeTruthy();
+  });
+});
+
+describe("URadioButton — focus, pass-through, unstyled and dt", () => {
+  const base = { modelValue: "a", value: "a" };
+
+  it("focuses the native input through focus()", () => {
+    const wrapper = mount(URadioButton, { props: base, attachTo: document.body });
+    (wrapper.vm as unknown as { focus: () => void }).focus();
+    expect(document.activeElement).toBe(wrapper.find("input").element);
+    wrapper.unmount();
+  });
+
+  it("applies pass-through sections with the checked context", () => {
+    const wrapper = mount(URadioButton, {
+      props: {
+        ...base,
+        pt: {
+          root: { "data-slot": "root" },
+          input: { "data-slot": "input" },
+          box: ({ context }: { context: { checked: boolean; disabled: boolean } }) => ({
+            "data-slot": `box-${context.checked}-${context.disabled}`,
+          }),
+          icon: { "data-slot": "icon" },
+        },
+      },
+    });
+    expect(wrapper.attributes("data-slot")).toBe("root");
+    expect(wrapper.attributes("data-pc-name")).toBe("radiobutton");
+    expect(wrapper.find("input").attributes("data-slot")).toBe("input");
+    expect(wrapper.find(".u-radio-button-box").attributes("data-slot")).toBe("box-true-false");
+    expect(wrapper.find(".u-radio-button-icon").attributes("data-slot")).toBe("icon");
+  });
+
+  it("puts fall-through attributes on the root only", () => {
+    const wrapper = mount(URadioButton, {
+      props: base,
+      attrs: { "data-testid": "accept", class: "own" },
+    });
+    expect(wrapper.attributes("data-testid")).toBe("accept");
+    expect(wrapper.classes()).toContain("own");
+    expect(wrapper.find("input").attributes("data-testid")).toBeUndefined();
+  });
+
+  it("renders no Ultimate classes when unstyled", () => {
+    const wrapper = mount(URadioButton, { props: { ...base, unstyled: true } });
+    expect(wrapper.html()).not.toContain("u-radio-button");
+  });
+
+  it("applies the size and variant classes", () => {
+    const wrapper = mount(URadioButton, { props: { ...base, size: "small", variant: "filled" } });
+    expect(wrapper.classes()).toContain("u-radio-button-sm");
+    expect(wrapper.classes()).toContain("p-variant-filled");
+  });
+
+  it("registers the shared radiobutton styles", () => {
+    mount(URadioButton, { props: base, attachTo: document.body });
+    const css = Array.from(document.querySelectorAll("style"))
+      .map((style) => style.textContent)
+      .join("");
+    expect(css).toContain(".u-radio-button-sm");
+  });
+
+  it("scopes the dt tokens to the instance", () => {
+    Theme.setTheme({
+      preset: { components: { radiobutton: { width: "1rem" } } },
+      options: { prefix: "u", darkModeSelector: "system", cssLayer: false },
+    });
+    mount(URadioButton, { props: { ...base, dt: { width: "3rem" } }, attachTo: document.body });
+    const css = Array.from(document.querySelectorAll("style"))
+      .map((style) => style.textContent)
+      .join("");
+    expect(css).toContain("--u-radiobutton-width:3rem");
   });
 });
