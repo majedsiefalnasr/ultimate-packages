@@ -25,6 +25,7 @@ Scoped sample only; not platform completeness.
 - [Shared styles package entry and type](uixstyles.root.md)
 - [Slider styles](uixstyles.slider.md)
 - [Table styles](uixstyles.table.md)
+- [Tag styles](uixstyles.tag.md)
 - [Textarea styles](uixstyles.textarea.md)
 - [ToggleSwitch styles](uixstyles.toggleswitch.md)
 - [Tooltip styles](uixstyles.tooltip.md)

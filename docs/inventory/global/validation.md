@@ -59,7 +59,11 @@ Batch inputs:
 - scripts/inventory/vue-table-viewport.json: ticket #133; scope vue-table-viewport; revision 3864a1d23b5ef0c5601ff740c104fdec4584d14d
 - scripts/inventory/vue-text-entry.json: ticket #112; scope vue-text-entry; revision 849ec35cc57b459cf1a6fb24f83b24d4beff559a
 
-Result: global reconciliation passed
+Result: 2 problem(s)
+
+Diagnostics:
+- scoped: scripts/inventory/angular-choice-range.json: disposition: packages/ng/src/radio-button/index.spec.ts: Expected exactly one record owner or reasoned disposition
+- scoped: scripts/inventory/react-choice-range.json: disposition: packages/react/src/radio-button/index.spec.tsx: Expected exactly one record owner or reasoned disposition
 
 Historical (not canonical):
 - scripts/inventory/pilot-sample.json#angular.button: superseded by scripts/inventory/angular-actions.json#angular.button

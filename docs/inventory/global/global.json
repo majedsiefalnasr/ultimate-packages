@@ -1,7 +1,18 @@
 {
-  "complete": true,
+  "complete": false,
   "ownerReview": "required",
-  "problems": [],
+  "problems": [
+    {
+      "kind": "scoped",
+      "subject": "scripts/inventory/angular-choice-range.json",
+      "detail": "disposition: packages/ng/src/radio-button/index.spec.ts: Expected exactly one record owner or reasoned disposition"
+    },
+    {
+      "kind": "scoped",
+      "subject": "scripts/inventory/react-choice-range.json",
+      "detail": "disposition: packages/react/src/radio-button/index.spec.tsx: Expected exactly one record owner or reasoned disposition"
+    }
+  ],
   "coverageInput": {
     "path": "scripts/inventory/package-coverage.json",
     "revision": "81ed699f"
@@ -310,8 +321,8 @@
       "scope": "shared-component-styles-146",
       "ticket": 146,
       "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
-      "records": 27,
-      "aliases": 28,
+      "records": 28,
+      "aliases": 29,
       "pending": 1
     },
     {
@@ -1833,6 +1844,11 @@
       "id": "package.ultimate.uix-styles.table",
       "owner": "#146",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.table"
+    },
+    {
+      "id": "package.ultimate.uix-styles.tag",
+      "owner": "#146",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.tag"
     },
     {
       "id": "package.ultimate.uix-styles.textarea",
@@ -12713,6 +12729,14 @@
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
       "source": "uixstyles.root",
+      "target": "uixstyles.tag",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.tag",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.root",
       "target": "uixstyles.textarea",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.textarea",
       "via": "record"
@@ -12769,6 +12793,22 @@
       "from": "scripts/inventory/shared-component-styles.json",
       "origin": "relationship",
       "source": "uixstyles.table",
+      "target": "uixstyles.root",
+      "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
+      "via": "record"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.tag",
+      "target": "package.ultimate.uix-styled.root",
+      "resolution": "scripts/inventory/styled-runtime.json#uixstyled.root",
+      "via": "alias"
+    },
+    {
+      "from": "scripts/inventory/shared-component-styles.json",
+      "origin": "relationship",
+      "source": "uixstyles.tag",
       "target": "uixstyles.root",
       "resolution": "scripts/inventory/shared-component-styles.json#uixstyles.root",
       "via": "record"
