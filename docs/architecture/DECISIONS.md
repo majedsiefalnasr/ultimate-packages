@@ -2401,3 +2401,104 @@ Standing rulings applied: React `tooltip` stays composition with `UTooltip` (I);
 - The three checkboxes now draw the same Aura structure. React's look changes most, because its hand-written CSS is replaced; the Angular checked box gains its icon. Visual baselines that show a checkbox change and need the user's review before they are updated.
 - `@ultimate/uix-styles` gains the `checkboxgroup` export and `@ultimate/vue` the `./checkbox-group` subpath. react-core gains `renderIcon`, which adds to its bundle size.
 - Tests assert the rows above in jsdom. They do not check the rendered look, real focus order or screen-reader output; browser end-to-end tests were not run for this ticket.
+
+## ADR-107 — RadioButton: the code-comment exclusions ported, one shared stylesheet in all three frameworks, focus and blur, `pt`, `unstyled` and `dt`, same-name state kept by a private helper instead of a registry or group component, and recorded exclusions (L0a, ticket #196)
+
+Status: Proposed (for the user's review in the pull request; gap-closing spec #167, Stage 2 layer L0a, ticket #196). It becomes Accepted when the user approves the text, including the implementation choices below.
+
+User rulings for this ticket ([#196](https://github.com/majedsiefalnasr/ultimate-packages/issues/196), spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167)):
+
+- **D1, code-comment exclusions.** The features that only a code comment excluded are ported: `tabindex`, `autofocus`, `aria-labelledby`, the focus and blur callbacks and `required`.
+- **D2, value matching.** Selection stays a strict `===` comparison in Angular and Vue; PrimeNG and PrimeVue compare with `equals`. Row 1 is I for both.
+- **D3, imperative focus.** All three frameworks get one way to focus the input: Angular `focus()`, React's ref handle `{focus, getElement, getInput}` and Vue `focus()`. PrimeVue has no such method, so the Vue method is an Ultimate extension and row 10 stays N for Vue.
+- **D4, React tooltip.** As in ADR-106 D5, `tooltip` and `tooltipOptions` are not added; a caller wraps the radio button in `UTooltip`. Row 11 is I for React.
+- **D5, React `binary`.** Not added. React's `checked` is already a boolean and PrimeReact has no `binary`; row 2 stays N, and this is recorded here.
+- **D6, same-name radios.** No `RadioButtonGroup` component and no public registry. Radios sharing a `name` rely on the browser's exclusivity, and row 13 is I. A probe in this ticket then showed that the browser unchecks the previous input but a sibling's own `checked` state and host class stayed set when the radios shared one `FormControl` (Angular) or had only a `name` (Angular and Vue). The user chose a small private helper: it adds no public API and clears `checked` on the other radios with the same `name` in the same form owner (choices 8 and 9).
+
+ADR-106 ruling D2 says that the same rule as for `CheckboxGroup` applies to `RadioButtonGroup` in #196, which would give Vue a group component. Ruling D6 departs from that for this ticket: Vue gets no `URadioButtonGroup`.
+
+Standing rulings applied: `ptOptions` stays P until the global `pt` source exists (ADR-080); React `tooltip` stays composition with `UTooltip` (I); there is no global `inputStyle` or variant config (ADR-096 choice 9); the shared structural CSS lives in `@ultimate/uix-styles` (ADR-082); component keys follow the Aura names (ADR-067).
+
+**Context.**
+
+- RadioButton is a native `input type="radio"` under a styled box and a dot. PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5 all call it `RadioButton`; PrimeNG also ships a `RadioControlRegistry` and PrimeVue a `RadioButtonGroup`.
+- The Phase 4 report (`docs/architecture/research/phase4/batch6/radiobutton.md`) found 20 rows per framework: Angular C 4, P 4, M 10, I 0, N 2; React C 5, P 1, M 10, I 0, N 4; Vue C 9, P 2, M 4, I 0, N 5. The count table in #196 is shifted one column. Angular had no `tabindex`, `required`, `aria-labelledby`, `autofocus`, focus or blur events, `onClick`, `focus()`, `pt` sections or `unstyled`, and used a local copy of the CSS. React ignored `required`, `tabIndex`, the ARIA props, focus and blur, `pt` and `unstyled`, registered its style under `radio-button` instead of the Aura `radiobutton` key, and had no `dt()` use. Vue lacked `pt`, `unstyled` and per-instance `dt`, because its base was built without the shared component name and style module.
+- A re-read for this ticket found controls that are not report rows (they are not counted): `inputId`, `invalid`, `inputClass`, `inputStyle`, `size` and `variant` in Angular; `size` and `variant` in Vue; `variant` in React.
+- The old Angular local CSS had no `sm` and `lg` sizes and no tokens for the disabled icon, so the shared module was recovered from `@primeuix/styles` 2.0.3 (ADR-064).
+
+**Decision.**
+
+1. **Shared styling (ADR-082).** New `radiobutton` module in `@ultimate/uix-styles`, exported as `@ultimate/uix-styles/radiobutton`, with the `.p-radiobutton*` selectors renamed to `.u-radio-button*`; `.p-disabled`, `.p-invalid` and `.p-variant-filled` stay. All three frameworks import it under the Aura `radiobutton` key; React loses its hand-written CSS and its `radio-button` key (ADR-067).
+2. **Angular.** Adds `inputId`, `required`, `tabindex`, `ariaLabelledBy`, `autofocus` (through `UAutoFocus`), `invalid`, `inputClass`, `inputStyle`, `size` and `variant`; the outputs `onClick` (`{originalEvent, value}`), `onFocus` and `onBlur`; and `focus()`. The control is marked touched on blur, not when a radio is selected. Value matching stays `===` (ruling D2).
+3. **Vue.** The base uses `createBaseInput({componentName: "radiobutton", styleModule})` and drops its local `cx` and style registration. The root takes `ptmi('root')` with `inheritAttrs` off, and `pt` sections get a `{checked, disabled}` context. Adds `focus()` (ruling D3), `size` and `variant` classes and the `data-p` attributes.
+4. **React.** Adds `required`, `tabIndex`, `onFocus`, `onBlur`, `variant`, `unstyled`, `pt` and `ptOptions`. `aria-*` props go on the input and every other prop on the root, as in `UCheckbox`. The ref handle is `{focus, getElement, getInput}`; `inputRef` stays. `onChange` still receives PrimeReact's event with `checked: !checked` and never flips internal state.
+5. **`pt`, `ptOptions`, `unstyled` and `dt`.** The sections are `root`, `input`, `box` and `icon` in all three. Angular binds the root through `UBind` and provides itself as `U_PARENT_INSTANCE`. `ptOptions` stays P (ADR-080).
+6. **Same-name radios (ruling D6).** Angular and Vue keep a private set of live radios. On selection, the radios with the same `name` in the same form owner (`input.form`) lose their checked state; radios with another name or in another form are left alone. React needs nothing, because `checked` is controlled by the caller.
+
+**Choices made while implementing (not separately ruled; they stay as written unless this ADR is amended).**
+
+1. React's ref handle is added to a `forwardRef` component and `inputRef` stays, so existing callers keep working.
+2. Angular `onClick` emits on selection with the radio's own `value`, as PrimeNG does.
+3. Angular's touched state moves from selection to blur; this is breaking.
+4. Angular and Vue gain `size` and `variant` through the `u-radio-button-sm`, `u-radio-button-lg` and `p-variant-filled` classes; React gains `variant` only, because PrimeReact has no `size`. `variant` has no fallback to a global `inputStyle`.
+5. Angular adds `aria-invalid` for `invalid`; React and Vue set it only while invalid.
+6. Angular binds `autofocus` through `UAutoFocus`; React uses the native `autoFocus` attribute.
+7. Angular does not carry PrimeNG's deprecated `styleClass`, and PrimeNG's `RadioControlRegistry` is not ported.
+8. Angular's `URadioSiblings` is an unexported root service in `radio-button.ts`.
+9. Vue's sibling set is a module-level `Set` in `RadioButton.vue`; it clears the sibling's own `dValue` without emitting `update:modelValue`, so radios bound to different models in one group look unchecked while their models keep their last value.
+10. The React box no longer carries `u-radio-button-box-checked`; the checked state is on the root as `u-radio-button-checked`, which the shared stylesheet selects, and on the root's `data-p-checked`.
+11. The root of all three carries `data-p-checked` and `data-p-disabled`; Angular and Vue also carry `data-p`.
+12. Vue `focus()` is an Ultimate addition to PrimeVue's surface (row 10, ruling D3). Vue `size` and `variant` follow PrimeVue's style module.
+13. The package `PROVENANCE.md` and manifests record the sources; no `@ultimate/component-metadata` record or skill exists for RadioButton, so none is changed.
+14. Tests are named after the behaviour they check, not after row numbers.
+
+**Divergences from Prime.**
+
+1. Row 1 is I in Angular and Vue: selection uses `===` where PrimeNG and PrimeVue use `equals` (ruling D2).
+2. Row 13 is I in Angular and Vue: no public registry and no `RadioButtonGroup`; a private helper only clears the checked state (ruling D6).
+3. Row 11 is I in React: the tooltip is composition through `UTooltip` (ruling D4).
+4. Row 2 stays N in React: no `binary` (ruling D5).
+5. `ptOptions` has no visible effect beyond a `mergeProps` function until the global `pt` source exists (ADR-080), so row 17 stays P.
+6. `variant` has no fallback to a global `inputStyle` (ADR-096 choice 9).
+7. Vue `focus()` is not in PrimeVue (ruling D3).
+
+**Classification after this ticket** (C complete, P partial, M missing, I intentional, N absent from the corresponding Prime; rows in the Phase 4 matrix order; values are Angular / React / Vue; from a re-read of the pinned sources and the specs in this ticket; the Phase 4 report is not edited, and nothing here is browser-verified).
+
+| Row | Capability                            | Before    | After     | Evidence                                         |
+| --- | ------------------------------------- | --------- | --------- | ------------------------------------------------ |
+| 1   | Non-binary selected-value matching    | P / C / P | I / C / I | ruling D2; `===` kept                            |
+| 2   | Binary mode                           | C / N / C | C / N / C | ruling D5; PrimeReact has no `binary`            |
+| 3   | Disabled guard and state              | C / C / C | C / C / C | specs                                            |
+| 4   | Readonly                              | N / C / C | N / C / C | the Phase 4 report: N for Angular                |
+| 5   | `required`                            | M / M / N | C / C / N | ruling D1                                        |
+| 6   | `tabIndex`                            | M / M / C | C / C / C | ruling D1                                        |
+| 7   | Autofocus                             | M / C / N | C / C / N | ruling D1                                        |
+| 8   | Focus callback                        | M / M / C | C / C / C | ruling D1                                        |
+| 9   | Blur callback                         | M / M / C | C / C / C | ruling D1                                        |
+| 10  | Imperative focus                      | M / C / N | C / C / N | ruling D3; PrimeVue has no focus method          |
+| 11  | Tooltip                               | N / M / N | N / I / N | ruling D4                                        |
+| 12  | Component `onClick` callback          | M / N / N | C / N / N | PrimeNG `onClick` emits `{originalEvent, value}` |
+| 13  | Same-name group model synchronization | P / N / P | I / N / I | ruling D6                                        |
+| 14  | `aria-label`                          | C / M / C | C / C / C | specs                                            |
+| 15  | `aria-labelledby`                     | M / M / C | C / C / C | ruling D1                                        |
+| 16  | `pt`                                  | M / M / M | C / C / C | specs                                            |
+| 17  | `ptOptions`                           | M / M / M | P / P / P | ADR-080                                          |
+| 18  | Unstyled                              | P / M / M | C / C / C | specs                                            |
+| 19  | Per-instance `dt` override            | P / N / M | C / N / C | PrimeReact has no per-instance `dt`              |
+| 20  | Aura token consumption and preset key | C / P / C | C / C / C | shared `@ultimate/uix-styles/radiobutton` module |
+
+- **Angular:** C 15, P 1, M 0, I 2, N 2. Open: row 17 (P, ADR-080). I rows: 1 and 13. N rows: 4 and 11.
+- **React:** C 14, P 1, M 0, I 1, N 4. Open: row 17 (P). Row 11 is I. N rows: 2, 12, 13 and 19.
+- **Vue:** C 12, P 1, M 0, I 2, N 5. Open: row 17 (P). I rows: 1 and 13. N rows: 5, 7, 10, 11 and 12.
+- Before columns are the Phase 4 report's values. Rows added by the re-read (see Context) are not counted.
+- The specs are `packages/ng/src/radio-button/radio-button.spec.ts`, `packages/react/src/radio-button/radio-button.spec.tsx`, `packages/vue/src/radio-button/radio-button.spec.ts` and `packages/uix-styles/test/radiobutton.test.ts`.
+
+**Consequences.**
+
+- **Breaking for Angular callers.** The control is marked touched on blur, not when a radio is selected. The look changes: the shared stylesheet adds sizes, hover, focus and disabled states that the old local CSS lacked.
+- **Breaking for React callers.** The style registers under `radiobutton` instead of `radio-button`, so theme tokens apply and the old hand-written CSS is gone; the box no longer has `u-radio-button-box-checked`. `tooltip` was never a prop here, so a caller who wants one wraps the radio button in `UTooltip`. Props not known to the component now land on the root element.
+- **Vue callers.** The look changes with the shared stylesheet; attributes go on the root through `ptmi`.
+- Visual baselines that show a radio button change and need the user's review before they are updated; none was updated in this ticket.
+- `@ultimate/uix-styles` gains the `radiobutton` export.
+- Bundle size, measured on this branch with `pnpm size:measure` and checked with `validate-bundle-size.mjs --base-ref origin/feat/gap-l0a`: all 17 packages pass; react 98.7 KB (+13.2% against the checked-in baseline) and vue 147.8 KB (+11.7%). These are the cumulative L0a growth, close to the 15% gate; the base was not re-measured to isolate this ticket.
+- Tests assert the rows above in jsdom. They do not check the rendered look, real focus order or screen-reader output; browser end-to-end tests were not run for this ticket.
