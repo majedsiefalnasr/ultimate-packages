@@ -2547,4 +2547,6 @@ Standing rulings applied: `ptOptions` stays P until the global `pt` source exist
 - React: C 10, P 1, M 0, I 1, N 2. Open P: row 12 `ptOptions`. I: row 02. N: rows 04 and 14.
 - Vue: C 13, P 1, M 0, I 0, N 0. Open P: row 12 `ptOptions`.
 
-**Not covered.** No browser, accessibility or screenshot run had been done when this ADR was written.
+**Browser checks.** The Tag G3-A screenshot specs in Angular and Vue (`g3a-aura-styles.spec.ts`, grep `/tag/i`: Default, Severity, All severities; chromium, firefox, webkit) passed with `--update-snapshots=none`: 18 tests per framework. The run used the Playwright v1.63.0 Docker image on Node 24.20.0, not CI's 24.15.0. No PNG was updated.
+
+**Not covered.** React has no Tag screenshot spec, so React's look under the shared stylesheet is not browser-verified. No accessibility run and no check of real focus order or screen-reader output was done for Tag.
