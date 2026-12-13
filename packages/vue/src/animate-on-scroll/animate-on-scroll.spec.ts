@@ -8,9 +8,11 @@ class MockIntersectionObserver {
   static instances: MockIntersectionObserver[] = [];
   callback: IntersectionObserverCallback;
   observedElements: Element[] = [];
+  options?: IntersectionObserverInit;
 
-  constructor(callback: IntersectionObserverCallback) {
+  constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
     this.callback = callback;
+    this.options = options;
     MockIntersectionObserver.instances.push(this);
   }
   observe(el: Element): void {
@@ -113,5 +115,38 @@ describe("v-animate-on-scroll", () => {
     );
     vi.runAllTimers();
     expect(() => wrapper.unmount()).not.toThrow();
+  });
+
+  it("passes root, rootMargin and an explicit threshold of 0 to the observer", () => {
+    const root = document.createElement("div");
+    mount(
+      {
+        template: `<div v-animate-on-scroll="{ root, rootMargin: '10px 0px', threshold: 0 }"></div>`,
+        data: () => ({ root }),
+      },
+      { global: { directives: { "animate-on-scroll": animateOnScrollDirective } } }
+    );
+    vi.runAllTimers();
+
+    const [observer] = MockIntersectionObserver.instances;
+    expect(observer.options?.root).toBe(root);
+    expect(observer.options?.rootMargin).toBe("10px 0px");
+    expect(observer.options?.threshold).toBe(0);
+  });
+
+  it("stops observing after the first enter with the .once modifier", () => {
+    const wrapper = mount(
+      { template: `<div v-animate-on-scroll.once="{ enterClass: 'fade-in' }"></div>` },
+      { global: { directives: { "animate-on-scroll": animateOnScrollDirective } } }
+    );
+    vi.runAllTimers();
+
+    const [observer, resetObserver] = MockIntersectionObserver.instances;
+    observer.trigger({ isIntersecting: true, boundingClientRect: { top: 100 } as DOMRect });
+    const el = wrapper.find("div").element;
+    el.dispatchEvent(new Event("animationend"));
+
+    expect(observer.observedElements).not.toContain(el);
+    expect(resetObserver.observedElements).not.toContain(el);
   });
 });
