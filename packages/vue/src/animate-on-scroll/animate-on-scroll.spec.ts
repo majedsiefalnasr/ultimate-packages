@@ -149,4 +149,17 @@ describe("v-animate-on-scroll", () => {
     expect(observer.observedElements).not.toContain(el);
     expect(resetObserver.observedElements).not.toContain(el);
   });
+
+  it("falls back to a threshold of 0.5 when the bound threshold is NaN", () => {
+    mount(
+      {
+        template: `<div v-animate-on-scroll="{ threshold: NaN }"></div>`,
+      },
+      { global: { directives: { "animate-on-scroll": animateOnScrollDirective } } }
+    );
+    vi.runAllTimers();
+
+    const [observer] = MockIntersectionObserver.instances;
+    expect(observer.options?.threshold).toBe(0.5);
+  });
 });

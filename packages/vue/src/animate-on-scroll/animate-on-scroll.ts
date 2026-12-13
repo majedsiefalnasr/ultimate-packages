@@ -63,10 +63,12 @@ export const animateOnScrollDirective = createDirective<AnimateOnScrollValue>({
 });
 
 function observerOptions(value: AnimateOnScrollValue): IntersectionObserverInit {
+  // The observer rejects NaN, so it falls back like a missing value.
+  const threshold = value.threshold ?? 0.5;
   return {
     root: value.root ?? null,
     rootMargin: value.rootMargin,
-    threshold: value.threshold ?? 0.5,
+    threshold: Number.isNaN(threshold) ? 0.5 : threshold,
   };
 }
 
