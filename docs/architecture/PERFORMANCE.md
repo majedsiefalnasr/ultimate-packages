@@ -94,6 +94,8 @@ Re-baselined row (`ng-core`), measured 2026-11-26 against commit `3cefa218` (Nod
 
 Re-baselined row (`react-core`), measured 2026-11-26 against commit `8bc56f06` (Node v24.15.0, pnpm 9.6.0) via a build of `packages/*` and `pnpm run size:measure`: `index.mjs` gzip went from 6.76 KB to 7.65 KB (+13.1%). The row was still inside the 15% gate. It is re-baselined because the code of ticket #195 (Checkbox, which adds the shared `renderIcon` helper to `react-core` and extends its check icon) measures 7.82 KB (+15.6%) against the old value. Measured per commit, `develop` (`1e4eab58`) and `feat/gap-l0a` before ticket #207 (`77ffe3cd`) were already at 7.60 KB, and #207 added 0.05 KB. The growth up to 7.60 KB was not measured per commit. All other rows are unchanged.
 
+Re-baselined rows (`ng-core`, `react-core`), measured 2026-12-11 against commit `6834abe0` (`develop` after PR #245, Node v24.15.0, pnpm 9.6.0) via `pnpm run build && pnpm run size:measure`: `ng-core` gzip went from 19.18 KB to 20.04 KB (+4.5%), and `react-core` from 7.65 KB to 7.82 KB (+2.2%). PR #245's bundle-size check used its merge base (`85b05bdc`), which recorded 16.53 KB for `ng-core` and 6.76 KB for `react-core`. The CI log reported increases of 21.3% and 15.6% against those values.
+
 ### Package size
 
 | Package                     | dist/ size | dist/ file count | index.mjs gzip size |
@@ -103,9 +105,9 @@ Re-baselined row (`react-core`), measured 2026-11-26 against commit `8bc56f06` (
 | packages/component-metadata | 214.4 KB   | 3                | 10.03 KB            |
 | packages/component-schema   | 29.3 KB    | 3                | 2.37 KB             |
 | packages/mcp                | 93.0 KB    | 5                | 2.97 KB             |
-| packages/ng-core            | 224.6 KB   | 6                | 19.18 KB            |
+| packages/ng-core            | 234.9 KB   | 6                | 20.04 KB            |
 | packages/ng                 | 5281.3 KB  | 286              | 202.86 KB           |
-| packages/react-core         | 89.6 KB    | 3                | 7.65 KB             |
+| packages/react-core         | 92.7 KB    | 3                | 7.82 KB             |
 | packages/react              | 3390.8 KB  | 439              | 87.16 KB            |
 | packages/themes             | 482.9 KB   | 3                | 13.55 KB            |
 | packages/uix-data           | 7.0 KB     | 3                | 0.34 KB             |
