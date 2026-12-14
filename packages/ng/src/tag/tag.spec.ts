@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { UltimateConfig } from "@ultimate/ng-core";
 import { Theme } from "@ultimate/uix-styled";
 import { UTag } from "./tag";
@@ -66,10 +66,6 @@ describe("UTag", () => {
 // F15 pilot: per-instance `unstyled` and `dt` come from `UBaseComponent`
 // (PrimeNG 21.1.9 BaseComponent `$unstyled`/`cx`/`_loadScopedThemeStyles`).
 describe("UTag — per-instance unstyled and dt (F15 pilot)", () => {
-  afterEach(() => {
-    document.head.querySelectorAll("style[data-u-ng-style]").forEach((el) => el.remove());
-  });
-
   it("projects a custom icon element marked with tagIcon (row 04)", () => {
     @Component({
       standalone: true,

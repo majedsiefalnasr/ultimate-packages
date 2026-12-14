@@ -34,6 +34,10 @@ The file-level manifests in `docs/architecture/provenance/*.json` record each pr
 
 ---
 
+## Change disclosures
+
+- `packages/ng/src/tag/tag.spec.ts` removes the F15 pilot's broad `data-u-ng-style` cleanup. The hook deleted shared Angular style elements while the per-document registry retained their keys, preventing a later Button spec from reinserting its stylesheet. The spec relies on component destruction to dispose its instance-scoped styles.
+
 ## PrimeNG
 
 - **Source repository:** https://github.com/primefaces/primeng
