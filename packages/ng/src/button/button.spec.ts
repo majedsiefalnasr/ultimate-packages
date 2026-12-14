@@ -106,15 +106,14 @@ describe("UButton", () => {
     fixture.componentRef.setInput("label", "Save");
     fixture.detectChanges();
 
-    // ngCoreStyleSheet's <style> elements carry the Angular-only
-    // `data-u-ng-style` key attribute, but the registered element is
-    // located by its known, unique `.u-button`
-    // selector — matching the DOM-lookup approach used on the React/Vue
-    // side of this same assertion.
-    const styleEl = Array.from(document.head.querySelectorAll("style")).find((el) =>
-      (el.textContent ?? "").includes(".u-button {")
+    // This assertion runs in Vitest's shared Angular document. An earlier
+    // InputGroup spec can register CSS that also contains `.u-button` rules;
+    // select the button's registered sheet directly so the theme assertion
+    // checks the correct component CSS regardless of spec order.
+    const styleEl = document.head.querySelector<HTMLStyleElement>(
+      'style[data-u-ng-style="button"]'
     );
-    expect(styleEl).not.toBeUndefined();
+    expect(styleEl).not.toBeNull();
     const ngCss = styleEl!.textContent ?? "";
 
     expect(ngCss).toContain("var(--u-button-primary-background");
