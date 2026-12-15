@@ -16,6 +16,34 @@ import { UTooltip } from "@ultimate/ng/tooltip";
 import { UBadge } from "../badge/badge";
 import { breadcrumbStyleModule } from "./breadcrumb-style";
 
+/** A breadcrumb item: a menu item plus the breadcrumb-only extras. */
+export interface UBreadcrumbItem extends UMenuItem {
+  /** Value of the badge shown after the label. */
+  badge?: string | number;
+  /** Extra class for the badge. */
+  badgeStyleClass?: string;
+  /** When `false` the label is rendered as HTML instead of text. */
+  escape?: boolean;
+  /** Native `title` of the link. */
+  title?: string;
+  /** Native `tabindex` of the link, `0` when unset. */
+  tabindex?: string | number;
+  /** Rendered as `data-automationid` on the link. */
+  automationId?: string;
+  /** Extra class for the item element. */
+  styleClass?: string;
+  /** Inline style for the item element. */
+  style?: Record<string, string | number>;
+  /** Router link extras, passed to `routerLink`. */
+  queryParams?: Record<string, unknown>;
+  fragment?: string;
+  queryParamsHandling?: "merge" | "preserve" | "";
+  preserveFragment?: boolean;
+  skipLocationChange?: boolean;
+  replaceUrl?: boolean;
+  state?: Record<string, unknown>;
+}
+
 /**
  * Ultimate-owned adaptation of PrimeNG's `Breadcrumb` component (see
  * `.vendor-extracted/ng/breadcrumb/breadcrumb.ts`). Renders a trail-of-links
@@ -190,9 +218,9 @@ export class UBreadcrumb extends UBaseComponent {
   protected override readonly styleModule = breadcrumbStyleModule;
 
   /** An array of menuitems. */
-  model = input<UMenuItem[]>([]);
+  model = input<UBreadcrumbItem[]>([]);
   /** MenuItem configuration for the home icon. */
-  home = input<UMenuItem>();
+  home = input<UBreadcrumbItem>();
   /** Defines a string that labels the home icon for accessibility. */
   homeAriaLabel = input<string>();
 
@@ -211,13 +239,13 @@ export class UBreadcrumb extends UBaseComponent {
   }
 
   /** Fired when an item is selected. */
-  onItemClick = output<{ originalEvent: MouseEvent; item: UMenuItem }>();
+  onItemClick = output<{ originalEvent: MouseEvent; item: UBreadcrumbItem }>();
 
-  protected itemClassesParams(item: UMenuItem) {
+  protected itemClassesParams(item: UBreadcrumbItem) {
     return { disabled: !!item.disabled };
   }
 
-  protected isCurrent(item: UMenuItem): boolean {
+  protected isCurrent(item: UBreadcrumbItem): boolean {
     if (!item.routerLink) return false;
     const path = Array.isArray(item.routerLink) ? item.routerLink.join("/") : item.routerLink;
     return (
@@ -226,7 +254,7 @@ export class UBreadcrumb extends UBaseComponent {
     );
   }
 
-  protected onClick(event: MouseEvent, item: UMenuItem): void {
+  protected onClick(event: MouseEvent, item: UBreadcrumbItem): void {
     if (item.disabled) {
       event.preventDefault();
       return;

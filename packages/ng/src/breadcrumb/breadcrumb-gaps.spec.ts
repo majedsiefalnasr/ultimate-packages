@@ -2,18 +2,17 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { provideRouter } from "@angular/router";
 import { describe, expect, it } from "vitest";
-import type { UMenuItem } from "@ultimate/ng-core";
-import { UBreadcrumb } from "./breadcrumb";
+import { UBreadcrumb, type UBreadcrumbItem } from "./breadcrumb";
 
 /** Phase 4 gap rows for ticket #249 (Angular). Row numbers follow the frozen breadcrumb report. */
 describe("UBreadcrumb Phase 4 gap rows (#249)", () => {
-  const home: UMenuItem = { icon: "pi pi-home", url: "/" };
-  const items: UMenuItem[] = [
+  const home: UBreadcrumbItem = { icon: "pi pi-home", url: "/" };
+  const items: UBreadcrumbItem[] = [
     { label: "Category", routerLink: "/category" },
     { label: "Details", routerLink: "/category/details" },
   ];
 
-  function setup(model: UMenuItem[] = items, inputs: Record<string, unknown> = { home }) {
+  function setup(model: UBreadcrumbItem[] = items, inputs: Record<string, unknown> = { home }) {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(UBreadcrumb);
     fixture.componentRef.setInput("model", model);
@@ -77,8 +76,8 @@ describe("UBreadcrumb Phase 4 gap rows (#249)", () => {
       >`,
     })
     class Host {
-      model: UMenuItem[] = [{ label: "One" }, { label: "Two" }];
-      home: UMenuItem = { label: "Home" };
+      model: UBreadcrumbItem[] = [{ label: "One" }, { label: "Two" }];
+      home: UBreadcrumbItem = { label: "Home" };
     }
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(Host);
