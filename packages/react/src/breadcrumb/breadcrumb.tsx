@@ -1,18 +1,65 @@
 import * as React from "react";
-import { useComponentBase } from "@ultimate/react-core";
+import {
+  createPassThrough,
+  useComponentBase,
+  useMergeProps,
+  type PassThrough,
+  type PassThroughOptions,
+} from "@ultimate/react-core";
 import { breadcrumbStyleModule } from "./breadcrumb-style";
 import type { UMenuItem } from "../menu";
 
-export interface UBreadcrumbProps {
+/** Options handed to an item `template`, as PrimeReact's `BreadCrumb` does. */
+export interface UBreadcrumbTemplateOptions {
+  /** Click handler that runs `command` and `onItemClick`. */
+  onClick: (event: React.MouseEvent) => void;
+  /** Class of the default link. */
+  className: string;
+  /** Class of the default label. */
+  labelClassName: string;
+  /** The default content, for wrapping. */
+  element: React.ReactNode;
+}
+
+/** A breadcrumb item: a menu item plus the breadcrumb-only extras. */
+export interface UBreadcrumbItem extends UMenuItem {
+  /** Link target (`_blank`, `_self`, ...). */
+  target?: string;
+  /** Extra class on the item `li`. */
+  className?: string;
+  /** Inline style on the item `li`. */
+  style?: React.CSSProperties;
+  /** Custom content for this item, replacing the default link. */
+  template?: (item: UBreadcrumbItem, options: UBreadcrumbTemplateOptions) => React.ReactNode;
+}
+
+/** The imperative handle of `UBreadcrumb` (PrimeReact's `BreadCrumb` ref API). */
+export interface UBreadcrumbHandle {
+  /** The root `nav` element. */
+  getElement: () => HTMLElement | null;
+}
+
+export interface UBreadcrumbProps extends Omit<
+  React.HTMLAttributes<HTMLElement>,
+  "onClick" | "children"
+> {
   /** An array of menuitems. */
-  model?: UMenuItem[];
+  model?: UBreadcrumbItem[];
   /** MenuItem configuration for the home icon. */
-  home?: UMenuItem;
+  home?: UBreadcrumbItem;
   /** Defines a string that labels the home icon for accessibility. */
   homeAriaLabel?: string;
+  /** Custom separator glyph. */
+  separatorIcon?: React.ReactNode;
   /** Fired when an item is selected. */
   onItemClick?: (event: { originalEvent: React.SyntheticEvent; item: UMenuItem }) => void;
   className?: string;
+  /** Drops the component classes. */
+  unstyled?: boolean;
+  /** Passthrough attributes per section. */
+  pt?: PassThrough;
+  /** Passthrough options. */
+  ptOptions?: PassThroughOptions;
 }
 
 /**
@@ -32,88 +79,151 @@ export interface UBreadcrumbProps {
  * helper — matches the last item (and the home item) whenever its `url`
  * equals `window.location.pathname`.
  */
-export const UBreadcrumb = React.forwardRef<HTMLElement, UBreadcrumbProps>(function UBreadcrumb(
-  { model = [], home, homeAriaLabel, onItemClick, className },
-  ref
-) {
-  const { cx } = useComponentBase({
-    componentName: "breadcrumb",
-    styleModule: breadcrumbStyleModule,
-  });
+export const UBreadcrumb = React.forwardRef<UBreadcrumbHandle, UBreadcrumbProps>(
+  function UBreadcrumb(props, ref) {
+    const {
+      model = [],
+      home,
+      homeAriaLabel,
+      separatorIcon,
+      onItemClick,
+      className,
+      unstyled,
+      pt,
+      ptOptions,
+      ...rest
+    } = props;
+    const { cx } = useComponentBase({
+      componentName: "breadcrumb",
+      styleModule: breadcrumbStyleModule,
+      unstyled,
+    });
+    const { ptm } = createPassThrough("breadcrumb", { props: { pt, ptOptions } });
+    const mergeProps = useMergeProps();
+    const rootRef = React.useRef<HTMLElement | null>(null);
 
-  const isCurrent = (url?: string): "page" | undefined => {
-    if (!url) return undefined;
-    const path = typeof window !== "undefined" ? window.location.pathname : "";
-    return url === path ? "page" : undefined;
-  };
+    React.useImperativeHandle(ref, () => ({ getElement: () => rootRef.current }), []);
 
-  const handleClick = (event: React.MouseEvent, item: UMenuItem) => {
-    if (item.disabled) {
-      event.preventDefault();
-      return;
-    }
-    item.command?.({ originalEvent: event, item });
-    onItemClick?.({ originalEvent: event, item });
-    if (!item.url) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-  };
+    const isCurrent = (url?: string): "page" | undefined => {
+      if (!url) return undefined;
+      const path = typeof window !== "undefined" ? window.location.pathname : "";
+      return url === path ? "page" : undefined;
+    };
 
-  const renderLink = (item: UMenuItem, key: string) => (
-    <li
-      className={cx("menuitem", { item: true })}
-      key={key}
-      data-u-disabled={String(!!item.disabled)}
-    >
-      <a
-        href={item.url ?? "#"}
-        className={cx("action")}
-        aria-disabled={item.disabled}
-        aria-current={isCurrent(item.url)}
-        tabIndex={item.disabled ? -1 : undefined}
-        onClick={(event) => handleClick(event, item)}
+    const handleClick = (event: React.MouseEvent, item: UBreadcrumbItem) => {
+      if (item.disabled) {
+        event.preventDefault();
+        return;
+      }
+      item.command?.({ originalEvent: event, item });
+      onItemClick?.({ originalEvent: event, item });
+      if (!item.url) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+
+    const renderIcon = (item: UBreadcrumbItem) => {
+      if (!item.icon) return null;
+      if (typeof item.icon === "string") {
+        return <span {...mergeProps({ className: `${cx("icon")} ${item.icon}` }, ptm("icon"))} />;
+      }
+      return <span {...mergeProps({ className: cx("icon") }, ptm("icon"))}>{item.icon}</span>;
+    };
+
+    const renderContent = (item: UBreadcrumbItem, isHome: boolean) => {
+      const onClick = (event: React.MouseEvent) => handleClick(event, item);
+      const linkClassName = cx("action") ?? "";
+      const labelClassName = cx("label") ?? "";
+      const element = (
+        <a
+          {...mergeProps(
+            {
+              href: item.url ?? "#",
+              className: linkClassName,
+              target: item.target,
+              "aria-label": isHome ? homeAriaLabel : undefined,
+              "aria-disabled": item.disabled,
+              "aria-current": isCurrent(item.url),
+              tabIndex: item.disabled ? -1 : undefined,
+              onClick,
+            },
+            ptm("action")
+          )}
+        >
+          {renderIcon(item)}
+          {item.label && (
+            <span {...mergeProps({ className: labelClassName }, ptm("label"))}>{item.label}</span>
+          )}
+        </a>
+      );
+      return item.template
+        ? item.template(item, { onClick, className: linkClassName, labelClassName, element })
+        : element;
+    };
+
+    const renderSeparator = (key: string) => (
+      <li
+        {...mergeProps({ className: cx("separator"), role: "separator" }, ptm("separator"))}
+        key={key}
       >
-        {item.icon && <span className={cx("icon")}>{item.icon}</span>}
-        {item.label && <span className={cx("label")}>{item.label}</span>}
-      </a>
-    </li>
-  );
+        <span {...mergeProps({ className: cx("separatorIcon"), "aria-hidden": true })}>
+          {separatorIcon ?? "›"}
+        </span>
+      </li>
+    );
 
-  const renderSeparator = (key: string) => (
-    <li className={cx("separator")} role="separator" key={key}>
-      ›
-    </li>
-  );
+    const visibleModel = model.filter((item) => item.visible !== false);
+    const showHome = !!home && home.visible !== false;
 
-  const visibleModel = model.filter((item) => item.visible !== false);
-
-  return (
-    <nav ref={ref} className={[cx("root"), className].filter(Boolean).join(" ")}>
-      <ol className={cx("menu")}>
-        {home && home.visible !== false && (
-          <li className={cx("home")} data-u-disabled={String(!!home.disabled)}>
-            <a
-              href={home.url ?? "#"}
-              className={cx("action")}
-              aria-label={homeAriaLabel}
-              aria-disabled={home.disabled}
-              tabIndex={home.disabled ? -1 : undefined}
-              onClick={(event) => handleClick(event, home)}
-            >
-              {home.icon && <span className={cx("icon")}>{home.icon}</span>}
-              {home.label && <span className={cx("label")}>{home.label}</span>}
-            </a>
-          </li>
+    return (
+      <nav
+        {...mergeProps(
+          {
+            ref: rootRef,
+            className: [cx("root"), className].filter(Boolean).join(" "),
+          },
+          rest,
+          ptm("root")
         )}
-        {home && home.visible !== false && visibleModel.length > 0 && renderSeparator("sep_home")}
-        {visibleModel.map((item, index) => (
-          <React.Fragment key={item.label ?? index}>
-            {renderLink(item, `item_${index}`)}
-            {index < visibleModel.length - 1 && renderSeparator(`sep_${index}`)}
-          </React.Fragment>
-        ))}
-      </ol>
-    </nav>
-  );
-});
+      >
+        <ol {...mergeProps({ className: cx("menu") }, ptm("menu"))}>
+          {showHome && home && (
+            <li
+              {...mergeProps(
+                {
+                  className: [cx("home"), home.className].filter(Boolean).join(" "),
+                  style: home.style,
+                  "data-u-disabled": String(!!home.disabled),
+                },
+                ptm("home")
+              )}
+            >
+              {renderContent(home, true)}
+            </li>
+          )}
+          {showHome && visibleModel.length > 0 && renderSeparator("sep_home")}
+          {visibleModel.map((item, index) => (
+            <React.Fragment key={item.label ?? index}>
+              <li
+                {...mergeProps(
+                  {
+                    className: [cx("menuitem", { item: true }), item.className]
+                      .filter(Boolean)
+                      .join(" "),
+                    style: item.style,
+                    "data-u-disabled": String(!!item.disabled),
+                  },
+                  ptm("menuitem", { context: { item, index } })
+                )}
+              >
+                {renderContent(item, false)}
+              </li>
+              {index < visibleModel.length - 1 && renderSeparator(`sep_${index}`)}
+            </React.Fragment>
+          ))}
+        </ol>
+      </nav>
+    );
+  }
+);

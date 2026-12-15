@@ -53,6 +53,30 @@ export interface UMenuItem {
    * visible label on every item regardless of whether it's truncated.
    */
   tooltip?: string;
+  /** Value of the badge shown after the label (`UBreadcrumb`). */
+  badge?: string | number;
+  /** Extra class for the badge (`UBreadcrumb`). */
+  badgeStyleClass?: string;
+  /** When `false` the label is rendered as HTML instead of text (`UBreadcrumb`). */
+  escape?: boolean;
+  /** Native `title` of the link (`UBreadcrumb`). */
+  title?: string;
+  /** Native `tabindex` of the link, `0` when unset (`UBreadcrumb`). */
+  tabindex?: string | number;
+  /** Rendered as `data-automationid` on the link (`UBreadcrumb`). */
+  automationId?: string;
+  /** Extra class for the item element (`UBreadcrumb`). */
+  styleClass?: string;
+  /** Inline style for the item element (`UBreadcrumb`). */
+  style?: Record<string, string | number>;
+  /** Router link extras, passed to `routerLink` (`UBreadcrumb`). */
+  queryParams?: Record<string, unknown>;
+  fragment?: string;
+  queryParamsHandling?: "merge" | "preserve" | "";
+  preserveFragment?: boolean;
+  skipLocationChange?: boolean;
+  replaceUrl?: boolean;
+  state?: Record<string, unknown>;
 }
 
 /**
