@@ -66,7 +66,7 @@ export interface UBlockableUI {
       <div
         #mask
         [uBind]="ptm('mask')"
-        [class]="cx('mask', { fullScreen: fullScreen(), leaving: leaving() })"
+        [class]="cx('mask', { fullScreen: fullScreen() && !target(), leaving: leaving() })"
       >
         @if (contentTemplate(); as template) {
           <ng-container [ngTemplateOutlet]="template"></ng-container>
@@ -209,10 +209,15 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
       this.removeMask();
       return;
     }
-    const onEnd = () => this.removeMask();
-    mask.addEventListener("animationend", onEnd, { once: true });
+    this.clearLeave();
+    // Ignore bubbled `animationend` from animated mask content (a spinner).
+    const onEnd = (event?: Event) => {
+      if (event && event.target !== mask) return;
+      this.removeMask();
+    };
+    mask.addEventListener("animationend", onEnd);
     this.stopAnimationListener = () => mask.removeEventListener("animationend", onEnd);
-    this.leaveTimer = setTimeout(onEnd, LEAVE_FALLBACK_MS);
+    this.leaveTimer = setTimeout(() => onEnd(), LEAVE_FALLBACK_MS);
   }
 
   private removeMask(): void {

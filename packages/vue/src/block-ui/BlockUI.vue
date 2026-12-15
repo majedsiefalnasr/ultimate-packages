@@ -123,10 +123,15 @@ export default {
         this.removeMask();
         return;
       }
-      const onEnd = () => this.removeMask();
-      mask.addEventListener("animationend", onEnd, { once: true });
+      this.clearLeave();
+      // Ignore a bubbled `animationend` from animated mask content.
+      const onEnd = (event) => {
+        if (event && event.target !== mask) return;
+        this.removeMask();
+      };
+      mask.addEventListener("animationend", onEnd);
       this.stopListening = () => mask.removeEventListener("animationend", onEnd);
-      this.leaveTimer = setTimeout(onEnd, LEAVE_FALLBACK_MS);
+      this.leaveTimer = setTimeout(() => onEnd(), LEAVE_FALLBACK_MS);
     },
     removeMask() {
       this.clearLeave();

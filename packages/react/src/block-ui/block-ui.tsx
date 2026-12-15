@@ -177,7 +177,9 @@ export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
     React.useEffect(() => {
       if (!leaving) return;
       const mask = maskRef.current;
-      const remove = () => {
+      const remove = (event?: Event) => {
+        // Ignore a bubbled `animationend` from animated mask content.
+        if (event && event.target !== mask) return;
         clearLeave();
         setLeaving(false);
         setVisible(false);
@@ -186,9 +188,9 @@ export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
         remove();
         return;
       }
-      mask.addEventListener("animationend", remove, { once: true });
+      mask.addEventListener("animationend", remove);
       stopListeningRef.current = () => mask.removeEventListener("animationend", remove);
-      leaveTimerRef.current = setTimeout(remove, LEAVE_FALLBACK_MS);
+      leaveTimerRef.current = setTimeout(() => remove(), LEAVE_FALLBACK_MS);
       return clearLeave;
     }, [leaving, clearLeave]);
 
