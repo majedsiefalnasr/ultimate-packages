@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/angular";
+import { UBlockUI } from "../block-ui";
 import { UCard } from "./card";
 
 const meta: Meta<UCard> = {
@@ -33,6 +34,30 @@ export const WithHeaderAndFooter: Story = {
           <button type="button">Cancel</button>
           <button type="button">Save</button>
         </div>
+      </u-card>
+    `,
+  }),
+};
+
+/** #250 verification story: a card that is the target of a block-ui. */
+export const BlockedTarget: Story = {
+  render: () => ({
+    template: `
+      <u-card #card header="Blocked card" style="display: block; width: 20rem;">
+        <p>Content under the mask.</p>
+      </u-card>
+      <u-block-ui [target]="card" [blocked]="true"></u-block-ui>
+    `,
+    moduleMetadata: { imports: [UBlockUI] },
+  }),
+};
+
+/** #250 verification story: no header or footer content, so both wrappers are empty. */
+export const EmptyRegions: Story = {
+  render: () => ({
+    template: `
+      <u-card header="Empty regions" style="display: block; width: 20rem;">
+        <p>Body only.</p>
       </u-card>
     `,
   }),
