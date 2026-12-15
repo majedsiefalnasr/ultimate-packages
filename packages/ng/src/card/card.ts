@@ -9,7 +9,7 @@ import {
 } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 import { UBaseComponent, UBind, U_PARENT_INSTANCE } from "@ultimate/ng-core";
-import type { UBlockableUI } from "../block-ui";
+import type { UBlockableUI } from "@ultimate/ng/block-ui";
 import { cardStyleModule } from "./card-style";
 
 /**

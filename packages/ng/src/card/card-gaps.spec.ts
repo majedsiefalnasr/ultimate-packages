@@ -1,7 +1,7 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { describe, expect, it } from "vitest";
-import { UBlockUI } from "../block-ui";
+import { UBlockUI } from "@ultimate/ng/block-ui";
 import { UCard } from "./card";
 
 /** Phase 4 gap rows for ticket #250 (Angular). Row numbers follow the frozen card report. */

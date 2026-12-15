@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/angular";
-import { UBlockUI } from "../block-ui";
+import { UBlockUI } from "@ultimate/ng/block-ui";
 import { UCard } from "./card";
 
 const meta: Meta<UCard> = {
