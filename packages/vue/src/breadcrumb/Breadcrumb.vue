@@ -28,6 +28,8 @@
                 'aria-current': entry.current ? 'page' : undefined,
                 onClick: (event) => onClick(event, entry.item),
               },
+              icon: { class: [cx('itemIcon'), entry.item.icon] },
+              label: { class: cx('itemLabel') },
             }"
           />
           <a
@@ -43,7 +45,12 @@
             v-bind="ptm('itemLink', itemContext(entry))"
             @click="onClick($event, entry.item)"
           >
-            <slot v-if="$slots.itemicon" name="itemicon" :item="entry.item" />
+            <slot
+              v-if="$slots.itemicon"
+              name="itemicon"
+              :item="entry.item"
+              :class="cx('itemIcon')"
+            />
             <span
               v-else-if="entry.item.icon"
               :class="[cx('itemIcon'), entry.item.icon]"
@@ -106,11 +113,10 @@ export default {
     entries() {
       const list = [];
       if (this.home && this.isVisible(this.home)) {
-        list.push({ item: this.home, isHome: true, index: -1, current: false });
+        list.push({ item: this.home, isHome: true, index: -1, current: this.isCurrent(this.home) });
       }
-      const last = this.visibleModel.length - 1;
       this.visibleModel.forEach((item, index) => {
-        list.push({ item, isHome: false, index, current: index === last && this.isCurrent(item) });
+        list.push({ item, isHome: false, index, current: this.isCurrent(item) });
       });
       return list;
     },

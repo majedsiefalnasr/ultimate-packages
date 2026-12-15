@@ -167,7 +167,12 @@ export const UBreadcrumb = React.forwardRef<UBreadcrumbHandle, UBreadcrumbProps>
         {...mergeProps({ className: cx("separator"), role: "separator" }, ptm("separator"))}
         key={key}
       >
-        <span {...mergeProps({ className: cx("separatorIcon"), "aria-hidden": true })}>
+        <span
+          {...mergeProps(
+            { className: cx("separatorIcon"), "aria-hidden": true },
+            ptm("separatorIcon")
+          )}
+        >
           {separatorIcon ?? "›"}
         </span>
       </li>
