@@ -27,3 +27,12 @@ export const Unblocked: Story = {
     </UBlockUI>
   ),
 };
+
+export const FullScreen: Story = {
+  args: { blocked: true, fullScreen: true },
+  render: (args) => (
+    <UBlockUI {...args}>
+      <p style={{ padding: "1rem" }}>Content that can be blocked.</p>
+    </UBlockUI>
+  ),
+};

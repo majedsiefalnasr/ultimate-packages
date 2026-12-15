@@ -1,7 +1,7 @@
 import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import { UBlockUI } from "./block-ui";
+import { act, render, screen } from "@testing-library/react";
+import { UBlockUI, type UBlockUIHandle } from "./block-ui";
 
 describe("UBlockUI", () => {
   it("renders its children and no mask when not blocked", () => {
@@ -56,5 +56,130 @@ describe("UBlockUI", () => {
 
     rerender(<UBlockUI blocked={false} onBlocked={onBlocked} onUnblocked={onUnblocked} />);
     expect(onUnblocked).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the own-region mask geometry in the registered style (row 1)", () => {
+    render(<UBlockUI blocked />);
+    const css = Array.from(document.querySelectorAll("style"))
+      .map((el) => el.textContent ?? "")
+      .join("\n");
+    expect(css).toMatch(/\.u-blockui-mask\s*\{\s*position:\s*absolute/);
+  });
+
+  it("layers the mask on the modal/overlay base and clears it on unblock (rows 4, 13)", () => {
+    const { rerender } = render(<UBlockUI blocked baseZIndex={10} />);
+    const mask = document.querySelector(".u-blockui-mask") as HTMLElement;
+    expect(Number(mask.style.zIndex)).toBeGreaterThan(10);
+    rerender(<UBlockUI blocked={false} baseZIndex={10} />);
+    expect(mask.style.zIndex).toBe("");
+    expect(document.querySelector(".u-blockui-mask")).toBeNull();
+  });
+
+  it("uses the modal layer when fullScreen and leaves z-index unset without autoZIndex", () => {
+    const { unmount } = render(<UBlockUI blocked fullScreen />);
+    expect(
+      Number((document.querySelector(".u-blockui-mask") as HTMLElement).style.zIndex)
+    ).toBeGreaterThanOrEqual(1100);
+    unmount();
+    render(<UBlockUI blocked autoZIndex={false} />);
+    expect((document.querySelector(".u-blockui-mask") as HTMLElement).style.zIndex).toBe("");
+  });
+
+  it("exposes block, unblock and getElement through the ref (row 6)", () => {
+    const ref = React.createRef<UBlockUIHandle>();
+    const onBlocked = vi.fn();
+    const onUnblocked = vi.fn();
+    render(<UBlockUI ref={ref} onBlocked={onBlocked} onUnblocked={onUnblocked} />);
+    expect(ref.current?.getElement()).toBe(document.querySelector(".u-blockui-container"));
+
+    act(() => ref.current?.block());
+    expect(document.querySelector(".u-blockui-mask")).not.toBeNull();
+    expect(onBlocked).toHaveBeenCalledOnce();
+
+    act(() => ref.current?.unblock());
+    expect(document.querySelector(".u-blockui-mask")).toBeNull();
+    expect(onUnblocked).toHaveBeenCalledOnce();
+  });
+
+  it("renders the template inside the mask (row 7)", () => {
+    render(<UBlockUI blocked template={<span data-testid="spinner">wait</span>} />);
+    expect(document.querySelector(".u-blockui-mask [data-testid=spinner]")).not.toBeNull();
+  });
+
+  it("renders a function template inside the mask (row 7)", () => {
+    render(<UBlockUI blocked template={() => <i data-testid="fn">fn</i>} />);
+    expect(screen.getByTestId("fn")).toBeInTheDocument();
+  });
+
+  it("keeps the mask until animationend, then removes it (row 8)", () => {
+    const { rerender } = render(<UBlockUI blocked />);
+    const mask = document.querySelector(".u-blockui-mask") as HTMLElement;
+    const spy = vi
+      .spyOn(window, "getComputedStyle")
+      .mockReturnValue({ animationDuration: "0.15s" } as CSSStyleDeclaration);
+    rerender(<UBlockUI blocked={false} />);
+    expect(mask.className).toContain("u-overlay-mask-leave-active");
+    expect(document.querySelector(".u-blockui-mask")).not.toBeNull();
+    act(() => {
+      mask.dispatchEvent(new Event("animationend"));
+    });
+    expect(document.querySelector(".u-blockui-mask")).toBeNull();
+    spy.mockRestore();
+  });
+
+  it("removes the mask after the fallback timer if animationend never fires (row 8)", () => {
+    vi.useFakeTimers();
+    try {
+      const { rerender } = render(<UBlockUI blocked />);
+      const spy = vi
+        .spyOn(window, "getComputedStyle")
+        .mockReturnValue({ animationDuration: "0.15s" } as CSSStyleDeclaration);
+      rerender(<UBlockUI blocked={false} />);
+      expect(document.querySelector(".u-blockui-mask")).not.toBeNull();
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+      expect(document.querySelector(".u-blockui-mask")).toBeNull();
+      spy.mockRestore();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("blurs the focused element when fullScreen blocks and restores it after (row 10)", () => {
+    const tree = (blocked: boolean) => (
+      <>
+        <button data-testid="b">b</button>
+        <UBlockUI blocked={blocked} fullScreen />
+      </>
+    );
+    const { rerender } = render(tree(false));
+    const button = screen.getByTestId("b");
+    button.focus();
+    expect(document.activeElement).toBe(button);
+    rerender(tree(true));
+    expect(document.activeElement).not.toBe(button);
+    rerender(tree(false));
+    expect(document.activeElement).toBe(button);
+  });
+
+  it("forwards native attributes and className/style to the root (row 12)", () => {
+    render(<UBlockUI id="x" data-foo="1" className="mine" style={{ height: 50 }} />);
+    const root = document.getElementById("x") as HTMLElement;
+    expect(root.getAttribute("data-foo")).toBe("1");
+    expect(root.className).toContain("mine");
+    expect(root.style.height).toBe("50px");
+  });
+
+  it("maps pt sections onto the root and the mask (rows 14, 15)", () => {
+    render(<UBlockUI blocked pt={{ root: { "data-pt": "r" }, mask: { "data-pt": "m" } }} />);
+    expect(document.querySelector(".u-blockui-container")?.getAttribute("data-pt")).toBe("r");
+    expect(document.querySelector(".u-blockui-mask")?.getAttribute("data-pt")).toBe("m");
+  });
+
+  it("drops Ultimate's classes when unstyled (row 16)", () => {
+    render(<UBlockUI blocked unstyled />);
+    expect(document.querySelector(".u-blockui-container")).toBeNull();
+    expect(document.querySelector(".u-blockui-mask")).toBeNull();
   });
 });
