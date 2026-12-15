@@ -11,8 +11,6 @@ const css = /*css*/ `
 .u-card-body{padding: dt('card.body.padding');display: flex;flex-direction: column;gap: dt('card.body.gap');}
 .u-card-title{font-size: dt('card.title.font.size');font-weight: dt('card.title.font.weight');}
 .u-card-subtitle{color: dt('card.subtitle.color');}
-.u-card-header:empty{display: none;}
-.u-card-footer:empty{display: none;}
 `;
 
 const classes = {

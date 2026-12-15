@@ -3,7 +3,6 @@ import { TestBed } from "@angular/core/testing";
 import { describe, expect, it } from "vitest";
 import { UBlockUI } from "../block-ui";
 import { UCard } from "./card";
-import { cardStyleModule } from "./card-style";
 
 /** Phase 4 gap rows for ticket #250 (Angular). Row numbers follow the frozen card report. */
 describe("UCard Phase 4 gap rows (#250)", () => {
@@ -33,8 +32,10 @@ describe("UCard Phase 4 gap rows (#250)", () => {
     const footer = q(fixture.nativeElement, ".u-card-footer") as HTMLElement;
     expect(footer.childElementCount).toBe(0);
     expect(footer.textContent).toBe("");
-    expect(cardStyleModule.css).toMatch(/\.u-card-footer:empty\s*\{[^}]*display:\s*none/);
-    expect(cardStyleModule.css).toMatch(/\.u-card-header:empty\s*\{[^}]*display:\s*none/);
+    expect(getComputedStyle(footer).display).toBe("none");
+    expect(
+      getComputedStyle(q(fixture.nativeElement, ".u-card-header") as HTMLElement).display
+    ).toBe("none");
   });
 
   it("row 2: title and subtitle templates replace the string inputs", () => {
@@ -137,6 +138,28 @@ describe("UCard Phase 4 gap rows (#250)", () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.getAttribute("data-r")).toBe("1");
     expect(q(el, ".u-card-title")?.getAttribute("data-t")).toBe("1");
+  });
+
+  it("row 7: every pt section reaches its part and a function receives the instance", () => {
+    const fixture = TestBed.createComponent(UCard);
+    fixture.componentRef.setInput("header", "T");
+    fixture.componentRef.setInput("subheader", "S");
+    fixture.componentRef.setInput("pt", {
+      header: { "data-s": "header" },
+      body: { "data-s": "body" },
+      title: { "data-s": "title" },
+      subtitle: { "data-s": "subtitle" },
+      content: { "data-s": "content" },
+      footer: { "data-s": "footer" },
+      root: () => ({ "data-fn": "1" }),
+    });
+    fixture.detectChanges();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.getAttribute("data-fn")).toBe("1");
+    for (const name of ["header", "body", "title", "subtitle", "content", "footer"]) {
+      expect(q(el, `.u-card-${name}`)?.getAttribute("data-s")).toBe(name);
+    }
   });
 
   it("row 9: unstyled drops the component classes", () => {

@@ -39,6 +39,26 @@ describe("UCard Phase 4 gap rows (#250)", () => {
     expect(wrapper.find(".u-card-title").attributes("data-t")).toBe("1");
   });
 
+  it("row 7: every pt section reaches its part", () => {
+    const wrapper = mount(UCard, {
+      props: {
+        pt: {
+          header: { "data-s": "header" },
+          body: { "data-s": "body" },
+          caption: { "data-s": "caption" },
+          title: { "data-s": "title" },
+          subtitle: { "data-s": "subtitle" },
+          content: { "data-s": "content" },
+          footer: { "data-s": "footer" },
+        },
+      },
+      slots: { header: "H", title: "T", subtitle: "S", content: "C", footer: "F" },
+    });
+    for (const name of ["header", "body", "caption", "title", "subtitle", "content", "footer"]) {
+      expect(wrapper.find(`.u-card-${name}`).attributes("data-s")).toBe(name);
+    }
+  });
+
   it("row 9: unstyled drops the component classes", () => {
     const wrapper = mount(UCard, {
       props: { unstyled: true },

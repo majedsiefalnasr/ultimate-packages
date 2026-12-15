@@ -49,10 +49,7 @@ export const UCard = React.forwardRef<HTMLDivElement, UCardProps>(function UCard
     styleModule: cardStyleModule,
     unstyled,
   });
-  // `pt` and `ptOptions` are read from `props` by `createPassThrough`; they are split off only to keep them out of `rest`.
-  void pt;
-  void ptOptions;
-  const { ptm } = createPassThrough("card", { props });
+  const { ptm } = createPassThrough("card", { props: { ...props, pt, ptOptions } });
   const mergeProps = useMergeProps();
 
   const headerNode = header ? resolveRegion(header, props) : null;

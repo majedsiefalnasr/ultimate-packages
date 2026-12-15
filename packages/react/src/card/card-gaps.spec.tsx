@@ -72,6 +72,33 @@ describe("UCard Phase 4 gap rows (#250)", () => {
     expect(container.querySelector(".u-card-title")?.getAttribute("data-t")).toBe("1");
   });
 
+  it("row 7: every pt section reaches its part and a function receives the props", () => {
+    const { container } = render(
+      <UCard
+        id="c"
+        header="H"
+        title="T"
+        subTitle="S"
+        footer="F"
+        pt={{
+          root: ({ props }: { props: { id?: string } }) => ({ "data-id": props.id }),
+          header: { "data-s": "header" },
+          body: { "data-s": "body" },
+          title: { "data-s": "title" },
+          subTitle: { "data-s": "subtitle" },
+          content: { "data-s": "content" },
+          footer: { "data-s": "footer" },
+        }}
+      >
+        body
+      </UCard>
+    );
+    expect(container.firstElementChild?.getAttribute("data-id")).toBe("c");
+    for (const name of ["header", "body", "title", "subtitle", "content", "footer"]) {
+      expect(container.querySelector(`.u-card-${name}`)?.getAttribute("data-s")).toBe(name);
+    }
+  });
+
   it("row 9: unstyled drops the component classes", () => {
     const { container } = render(<UCard unstyled title="T" className="mine" />);
     const root = container.firstElementChild as HTMLElement;

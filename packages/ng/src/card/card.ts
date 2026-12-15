@@ -70,6 +70,8 @@ import { cardStyleModule } from "./card-style";
       </div>
     </div>
   `,
+  // Not part of the ported style module (the upstream fidelity test pins that CSS): hides an empty wrapper.
+  styles: [".u-card-header:empty, .u-card-footer:empty { display: none; }"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: U_PARENT_INSTANCE, useExisting: UCard }],
