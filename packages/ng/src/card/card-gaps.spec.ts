@@ -32,10 +32,10 @@ describe("UCard Phase 4 gap rows (#250)", () => {
     const footer = q(fixture.nativeElement, ".u-card-footer") as HTMLElement;
     expect(footer.childElementCount).toBe(0);
     expect(footer.textContent).toBe("");
-    expect(getComputedStyle(footer).display).toBe("none");
+    expect(getComputedStyle(footer).display).toBe("contents");
     expect(
       getComputedStyle(q(fixture.nativeElement, ".u-card-header") as HTMLElement).display
-    ).toBe("none");
+    ).toBe("contents");
   });
 
   it("row 2: title and subtitle templates replace the string inputs", () => {

@@ -24,8 +24,8 @@ import { cardStyleModule } from "./card-style";
  * `<ng-template>` overrides `#header`, `#title`, `#subtitle`, `#content` and
  * `#footer`. A `#title` or `#subtitle` template replaces the `header` or
  * `subheader` string. The card implements `UBlockableUI`, so it can be the
- * `target` of a `UBlockUI`. An empty header or footer wrapper is hidden
- * (`:empty`) so it adds no body gap.
+ * `target` of a `UBlockUI`. An empty header or footer wrapper generates no box
+ * (`display: contents` on `:empty`) so it adds no body gap.
  *
  * Deliberately excludes real source's `p-header`/`p-footer` facet selectors
  * (the `[card-header]`/`[card-footer]` slots replace them).
@@ -70,8 +70,8 @@ import { cardStyleModule } from "./card-style";
       </div>
     </div>
   `,
-  // Not part of the ported style module (the upstream fidelity test pins that CSS): hides an empty wrapper.
-  styles: [".u-card-header:empty, .u-card-footer:empty { display: none; }"],
+  // Not part of the ported style module (the upstream fidelity test pins that CSS): removes the box of an empty wrapper (not `display: none`: axe's region rule treats hidden nodes differently).
+  styles: [".u-card-header:empty, .u-card-footer:empty { display: contents; }"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: U_PARENT_INSTANCE, useExisting: UCard }],

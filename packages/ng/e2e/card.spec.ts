@@ -23,7 +23,7 @@ test("Ng/Card: empty header and footer wrappers take no space", async ({ page })
   for (const part of ["header", "footer"]) {
     const wrapper = page.locator(`.u-card-${part}`);
     await expect(wrapper).toHaveCount(1);
-    await expect(wrapper).toBeHidden();
-    expect(await wrapper.evaluate((el) => getComputedStyle(el).display)).toBe("none");
+    expect(await wrapper.evaluate((el) => getComputedStyle(el).display)).toBe("contents");
+    expect(await wrapper.boundingBox()).toBeNull();
   }
 });
