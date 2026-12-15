@@ -13,7 +13,7 @@ import {
 import { RouterModule } from "@angular/router";
 import { ComponentIdGenerator, UBaseComponent, UBind, type UMenuItem } from "@ultimate/ng-core";
 import { UTooltip } from "@ultimate/ng/tooltip";
-import { UBadge } from "../badge/badge";
+import { UBadge } from "@ultimate/ng/badge";
 import { breadcrumbStyleModule } from "./breadcrumb-style";
 
 /** A breadcrumb item: a menu item plus the breadcrumb-only extras. */
