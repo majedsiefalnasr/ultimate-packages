@@ -33,6 +33,32 @@ test("Ng/BlockUI: the mask is layered above the modal base on the initial block"
     .toBeGreaterThanOrEqual(1000);
 });
 
+test("Ng/BlockUI: the mask is layered again after toggling off and on", async ({ page }) => {
+  const storyId = PREFIX + "-blockui--default";
+  await page.goto(storyUrl(storyId));
+  const mask = page.locator(".u-blockui-mask");
+  await expect(mask).toHaveCount(1);
+  const setBlocked = (blocked: boolean) =>
+    page.evaluate(
+      ([id, value]) => {
+        const channel = (
+          window as unknown as {
+            __STORYBOOK_ADDONS_CHANNEL__: { emit: (event: string, payload: unknown) => void };
+          }
+        ).__STORYBOOK_ADDONS_CHANNEL__;
+        channel.emit("updateStoryArgs", { storyId: id, updatedArgs: { blocked: value } });
+      },
+      [storyId, blocked] as const
+    );
+  await setBlocked(false);
+  await expect(mask).toHaveCount(0);
+  await setBlocked(true);
+  await expect(mask).toHaveCount(1);
+  await expect
+    .poll(async () => Number(await mask.evaluate((el) => (el as HTMLElement).style.zIndex || 0)))
+    .toBeGreaterThanOrEqual(1000);
+});
+
 test("Ng/BlockUI: a full-screen mask covers the viewport", async ({ page }) => {
   await page.goto(storyUrl(PREFIX + "-blockui--full-screen"));
   const mask = page.locator(".u-blockui-mask.u-blockui-mask-document");

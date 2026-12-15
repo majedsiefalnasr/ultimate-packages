@@ -182,4 +182,17 @@ describe("UBlockUI", () => {
     expect(document.querySelector(".u-blockui-container")).toBeNull();
     expect(document.querySelector(".u-blockui-mask")).toBeNull();
   });
+
+  it("hands ptOptions to the pass-through resolver (row 15)", () => {
+    const merge = vi.fn((_global: unknown, self: unknown, datasets: unknown) => ({
+      ...(self as object),
+      ...(datasets as object),
+      "data-merged": "yes",
+    }));
+    render(<UBlockUI pt={{ root: { "data-part": "root" } }} ptOptions={{ mergeProps: merge }} />);
+    const root = document.querySelector(".u-blockui-container")!;
+    expect(merge).toHaveBeenCalled();
+    expect(root.getAttribute("data-merged")).toBe("yes");
+    expect(root.getAttribute("data-part")).toBe("root");
+  });
 });

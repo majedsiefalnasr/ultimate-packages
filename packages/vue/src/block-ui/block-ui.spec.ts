@@ -160,4 +160,27 @@ describe("UBlockUI", () => {
     expect(wrapper.find(".u-blockui-container").exists()).toBe(false);
     expect(wrapper.find(".u-blockui-mask").exists()).toBe(false);
   });
+
+  it("hands ptOptions to the pass-through resolver (row 15)", () => {
+    const merge = vi.fn((_global: unknown, self: unknown, datasets: unknown) => ({
+      ...(self as object),
+      ...(datasets as object),
+      "data-merged": "yes",
+    }));
+    const wrapper = mount(UBlockUI, {
+      props: { pt: { root: { "data-part": "root" } }, ptOptions: { mergeProps: merge } },
+    });
+    expect(merge).toHaveBeenCalled();
+    expect(wrapper.attributes("data-merged")).toBe("yes");
+    expect(wrapper.attributes("data-part")).toBe("root");
+  });
+
+  it("scopes a per-instance dt to the root (row 17)", async () => {
+    const wrapper = mount(UBlockUI, { props: { dt: { mask: { background: "red" } } } });
+    await wrapper.vm.$nextTick();
+    const scoped = Array.from((wrapper.element as HTMLElement).attributes).some((a) =>
+      /^pc/.test(a.name)
+    );
+    expect(scoped).toBe(true);
+  });
 });

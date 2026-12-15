@@ -297,4 +297,34 @@ describe("UBlockUI", () => {
     expect(fixture.nativeElement.querySelector(".u-blockui-mask")).toBeNull();
     style.mockRestore();
   });
+
+  describe("ptOptions and dt (rows 15, 17)", () => {
+    it("hands ptOptions to the pass-through resolver (row 15)", () => {
+      const merge = vi.fn((_global: unknown, self: unknown, datasets: unknown) => ({
+        ...(self as object),
+        ...(datasets as object),
+        "data-merged": "yes",
+      }));
+      const fixture = TestBed.createComponent(UBlockUI);
+      fixture.componentRef.setInput("pt", { root: { "data-part": "root" } });
+      fixture.componentRef.setInput("ptOptions", { mergeProps: merge });
+      fixture.detectChanges();
+      expect(merge).toHaveBeenCalled();
+      expect(fixture.nativeElement.getAttribute("data-merged")).toBe("yes");
+      expect(fixture.nativeElement.getAttribute("data-part")).toBe("root");
+    });
+
+    it("scopes a per-instance dt to the host (row 17)", () => {
+      const fixture = TestBed.createComponent(UBlockUI);
+      fixture.detectChanges();
+      const scoped = () =>
+        Array.from(fixture.nativeElement.attributes as NamedNodeMap).some((a) =>
+          /^pc/.test(a.name)
+        );
+      expect(scoped()).toBe(false);
+      fixture.componentRef.setInput("dt", { mask: { background: "red" } });
+      fixture.detectChanges();
+      expect(scoped()).toBe(true);
+    });
+  });
 });
