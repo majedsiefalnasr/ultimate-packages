@@ -1,60 +1,93 @@
 import {
+  AfterViewChecked,
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  ViewChild,
-  ViewEncapsulation,
+  Injector,
+  OnDestroy,
+  TemplateRef,
+  afterNextRender,
   booleanAttribute,
+  contentChild,
   effect,
+  inject,
   input,
   numberAttribute,
   output,
+  signal,
+  untracked,
+  viewChild,
+  ViewEncapsulation,
 } from "@angular/core";
-import { UBaseComponent } from "@ultimate/ng-core";
+import { NgTemplateOutlet } from "@angular/common";
+import { UBaseComponent, UBind } from "@ultimate/ng-core";
 import { scrollLockRegistry } from "@ultimate/uix-utils/scroll-lock";
 import { ZIndex } from "@ultimate/uix-utils/zindex";
 import { blockUiStyleModule } from "./block-ui-style";
 
+/** PrimeNG's default `zIndex.modal`, added to `baseZIndex` for the mask. */
+const MODAL_Z_INDEX = 1100;
+/** Longest wait for the leave animation before the mask is removed anyway (PrimeVue's 300 ms). */
+const LEAVE_FALLBACK_MS = 300;
+
+/** An object that exposes the element a `UBlockUI` should block (PrimeNG's `BlockableUI`). */
+export interface UBlockableUI {
+  getBlockableElement(): HTMLElement;
+}
+
 /**
  * Ultimate-owned adaptation of PrimeNG's `BlockUI` component (see
- * `.vendor-extracted/ng/blockui/blockui.ts`). Confirmed against real
- * source: `blocked` is a plain visibility-toggle boolean (via a getter/
- * setter that calls `block()`/`unblock()`), not a form control — no
- * `ControlValueAccessor`/CVA participation of any kind in any of the 3 real
- * sources (real Angular's own `blocked` setter directly mutates DOM/appends
- * the mask element; it is architecturally a mask-overlay toggle, the same
- * shape as `UDrawer`'s `visible`, not an editable-holder input). Renders a
- * mask over its own projected content (`target` unset) — real source's
- * `target`-driven "block another element" mode is excluded here, same
- * "smaller surface than upstream" precedent as every sibling component;
- * this port always blocks its own content, matching real source's own
- * default/most common usage.
+ * `.vendor-extracted/ng/blockui/blockui.ts`). `blocked` is a plain
+ * visibility-toggle boolean, not a form control: no `ControlValueAccessor`
+ * participation in any of the 3 real sources.
  *
- * When `fullScreen` is set, blocks the whole viewport (fixed position,
- * registers a body-scroll lock via the shared `scrollLockRegistry`, same
- * mechanism `UDialog`/`UDrawer` already use in Vue — reused here directly
- * from `@ultimate/uix-utils/scroll-lock`, matching `UContextMenu`'s own
- * precedent of importing `uix-utils` primitives directly rather than
- * through a framework-specific wrapper that doesn't exist for this need in
- * `ng-core`). Otherwise the mask is absolutely positioned over the host.
+ * Without `target` the mask covers this component's own projected content.
+ * With `target` (an object implementing `getBlockableElement()`, PrimeNG's
+ * `BlockableUI`) the mask is moved into that element, which gets
+ * `position: relative`, and a target without the method throws. A `content`
+ * `<ng-template>` renders inside the mask. `block()`, `unblock()` and
+ * `getElement()` are the imperative API.
+ *
+ * Divergence from PrimeNG: the host is not the mask. The mask is its own
+ * element, so the host keeps its content and `aria-busy`. Full-screen masks
+ * are rendered in place with `position: fixed`, not appended to `body`, so
+ * an ancestor with a transform can constrain them (ruled P, 2026-11-18).
+ *
+ * When `fullScreen` is set, the component also registers a body-scroll lock
+ * through the shared `scrollLockRegistry`.
  */
 @Component({
   standalone: true,
   selector: "u-block-ui",
   template: `
     <ng-content></ng-content>
-    @if (blocked()) {
-      <div #mask [class]="cx('mask', { fullScreen: fullScreen() })"></div>
+    @if (maskVisible()) {
+      <div
+        #mask
+        [uBind]="ptm('mask')"
+        [class]="cx('mask', { fullScreen: fullScreen() && !target(), leaving: leaving() })"
+      >
+        @if (contentTemplate(); as template) {
+          <ng-container [ngTemplateOutlet]="template"></ng-container>
+        }
+      </div>
     }
   `,
+  imports: [NgTemplateOutlet, UBind],
+  hostDirectives: [UBind],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
     "[class]": "cx('root')",
-    "[attr.aria-busy]": "blocked()",
+    "[attr.aria-busy]": "isBlocked()",
   },
 })
-export class UBlockUI extends UBaseComponent {
+export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterViewInit, OnDestroy {
+  private readonly bindDirective = inject(UBind, { self: true });
+  private readonly injector = inject(Injector);
+  private readonly hostRef = inject<ElementRef<HTMLElement>>(ElementRef);
+
   protected override readonly componentName = "blockui";
   protected override readonly styleModule = blockUiStyleModule;
 
@@ -62,61 +95,173 @@ export class UBlockUI extends UBaseComponent {
   blocked = input(false, { transform: booleanAttribute });
   /** Whether to automatically manage layering. */
   autoZIndex = input(true, { transform: booleanAttribute });
-  /** Base zIndex value to use in layering. */
+  /** Base zIndex value to use in layering, added to the modal layer (1100). */
   baseZIndex = input(0, { transform: numberAttribute });
   /** Whether the mask covers the full viewport rather than just this component's own content. */
   fullScreen = input(false, { transform: booleanAttribute });
+  /** Another component (or object) with `getBlockableElement()` to block instead of this one. */
+  target = input<UBlockableUI | null | undefined>();
 
   /** Callback to invoke when UI gets blocked. */
   onBlocked = output<void>();
   /** Callback to invoke when UI gets unblocked. */
   onUnblocked = output<void>();
 
-  @ViewChild("mask") private maskRef?: ElementRef<HTMLElement>;
+  /** Custom mask content: `<ng-template #content>`. */
+  protected readonly contentTemplate = contentChild<TemplateRef<unknown>>("content");
+  private readonly maskRef = viewChild<ElementRef<HTMLElement>>("mask");
+
+  /** Logical state: true from `block()` until `unblock()`. */
+  protected readonly isBlocked = signal(false);
+  /** Whether the mask element is in the DOM; stays true while the leave animation runs. */
+  protected readonly maskVisible = signal(false);
+  protected readonly leaving = signal(false);
 
   private readonly lockId = `u-block-ui-${Math.random().toString(36).slice(2)}`;
-  private wasBlocked = false;
+  private lockedFullScreen = false;
+  private leaveTimer: ReturnType<typeof setTimeout> | undefined;
+  private stopAnimationListener: (() => void) | undefined;
+  private zIndexElement: HTMLElement | undefined;
 
   constructor() {
     super();
-    // A signal `effect()` (not `ngAfterViewChecked`) reacts to `blocked()`
-    // changes: an `ngAfterViewChecked` hook that calls `output().emit()`
-    // synchronously re-enters the same change-detection pass that is
-    // still being checked, tripping Angular's `NG0100`
-    // `ExpressionChangedAfterItHasBeenCheckedError` dev-mode guard.
-    // `effect()` schedules its side effects in a microtask outside the
-    // current CD pass, avoiding that class of problem entirely — the
-    // idiomatic Angular-signals mechanism for reacting to input-signal
-    // changes with imperative side effects (DOM/registry mutations,
-    // event emission), matching this component's own signal-based
-    // architecture.
+    // `blocked` drives block()/unblock(). An `effect()` (not `ngAfterViewChecked`)
+    // keeps the emitted outputs out of the change-detection pass, which would
+    // otherwise trip NG0100.
     effect(() => {
-      const isBlocked = this.blocked();
-      if (isBlocked === this.wasBlocked) {
-        return;
-      }
-      this.wasBlocked = isBlocked;
+      const blocked = this.blocked();
+      untracked(() => (blocked ? this.block() : this.unblock()));
+    });
 
-      if (isBlocked) {
-        if (this.fullScreen()) {
-          scrollLockRegistry.register(this.lockId);
+    // The mask lives in an `@if`, so it appears after `isBlocked` flips. Layer it
+    // and move it into `target` once the element exists.
+    effect(() => {
+      const mask = this.maskRef()?.nativeElement;
+      const autoZIndex = this.autoZIndex();
+      const baseZIndex = this.baseZIndex();
+      const target = this.target();
+      untracked(() => {
+        if (!mask) {
+          this.releaseZIndex();
+          return;
         }
-        if (this.autoZIndex() && this.maskRef) {
-          ZIndex.set("modal", this.maskRef.nativeElement, this.baseZIndex());
+        if (target) {
+          this.mountInTarget(mask, target);
         }
-        this.onBlocked.emit();
-      } else {
-        if (this.fullScreen()) {
-          scrollLockRegistry.unregister(this.lockId);
+        if (autoZIndex && this.isBlocked()) {
+          this.releaseZIndex();
+          ZIndex.set("modal", mask, MODAL_Z_INDEX + baseZIndex);
+          this.zIndexElement = mask;
         }
-        this.onUnblocked.emit();
-      }
+      });
     });
   }
 
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
+
+  ngAfterViewInit(): void {
+    this.assertBlockable(this.target());
+  }
+
+  /** Shows the mask. */
+  block(): void {
+    if (this.isBlocked()) return;
+    const target = this.target();
+    this.assertBlockable(target);
+    this.clearLeave();
+    this.isBlocked.set(true);
+    this.maskVisible.set(true);
+    this.leaving.set(false);
+    if (this.fullScreen() && !target) {
+      scrollLockRegistry.register(this.lockId);
+      this.lockedFullScreen = true;
+    }
+    this.onBlocked.emit();
+  }
+
+  /** Hides the mask once its leave animation has finished. */
+  unblock(): void {
+    if (!this.isBlocked()) return;
+    this.isBlocked.set(false);
+    this.releaseScrollLock();
+    this.onUnblocked.emit();
+    this.leaving.set(true);
+    afterNextRender(() => this.finishLeave(), { injector: this.injector });
+  }
+
+  /** The root element of this component. */
+  getElement(): HTMLElement {
+    return this.hostRef.nativeElement;
+  }
+
   ngOnDestroy(): void {
-    if (this.wasBlocked && this.fullScreen()) {
+    this.clearLeave();
+    this.releaseScrollLock();
+    this.releaseZIndex();
+  }
+
+  private finishLeave(): void {
+    const mask = this.maskRef()?.nativeElement;
+    if (this.isBlocked() || !mask) return;
+    if (!hasAnimation(mask)) {
+      this.removeMask();
+      return;
+    }
+    this.clearLeave();
+    // Ignore bubbled `animationend` from animated mask content (a spinner).
+    const onEnd = (event?: Event) => {
+      if (event && event.target !== mask) return;
+      this.removeMask();
+    };
+    mask.addEventListener("animationend", onEnd);
+    this.stopAnimationListener = () => mask.removeEventListener("animationend", onEnd);
+    this.leaveTimer = setTimeout(() => onEnd(), LEAVE_FALLBACK_MS);
+  }
+
+  private removeMask(): void {
+    this.clearLeave();
+    this.releaseZIndex();
+    this.leaving.set(false);
+    this.maskVisible.set(false);
+  }
+
+  private clearLeave(): void {
+    clearTimeout(this.leaveTimer);
+    this.leaveTimer = undefined;
+    this.stopAnimationListener?.();
+    this.stopAnimationListener = undefined;
+  }
+
+  private releaseScrollLock(): void {
+    if (this.lockedFullScreen) {
       scrollLockRegistry.unregister(this.lockId);
+      this.lockedFullScreen = false;
     }
   }
+
+  private releaseZIndex(): void {
+    if (this.zIndexElement) {
+      ZIndex.clear(this.zIndexElement);
+      this.zIndexElement = undefined;
+    }
+  }
+
+  private mountInTarget(mask: HTMLElement, target: UBlockableUI): void {
+    this.assertBlockable(target);
+    const element = target.getBlockableElement();
+    element.style.position = "relative";
+    if (mask.parentElement !== element) element.appendChild(mask);
+  }
+
+  private assertBlockable(target: UBlockableUI | null | undefined): void {
+    if (target && typeof target.getBlockableElement !== "function") {
+      throw new Error("Target of UBlockUI must implement getBlockableElement()");
+    }
+  }
+}
+
+function hasAnimation(element: HTMLElement): boolean {
+  return parseFloat(getComputedStyle(element).animationDuration || "0") > 0;
 }
