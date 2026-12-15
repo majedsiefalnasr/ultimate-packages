@@ -1,41 +1,69 @@
 <template>
-  <nav :class="cx('root')">
-    <ol :class="cx('list')">
-      <template v-if="home && isVisible(home)">
-        <li :class="cx('homeItem')">
-          <a
-            :href="home.routerLink ? undefined : home.url || '#'"
-            :class="cx('itemLink')"
-            :aria-label="homeAriaLabel"
-            :aria-disabled="isDisabled(home) || undefined"
-            :tabindex="isDisabled(home) ? -1 : 0"
-            @click="onClick($event, home)"
-          >
-            <span v-if="home.icon" :class="[cx('itemIcon'), home.icon]" />
-            <span v-if="home.label" :class="cx('itemLabel')">{{ home.label }}</span>
-          </a>
+  <nav :class="cx('root')" v-bind="ptmi('root')">
+    <ol :class="cx('list')" v-bind="ptm('list')">
+      <template v-for="(entry, n) in entries" :key="n">
+        <li v-if="n > 0" :class="cx('separator')" role="separator" v-bind="ptm('separator')">
+          <slot name="separator">
+            <span aria-hidden="true" :class="cx('separatorIcon')" v-bind="ptm('separatorIcon')"
+              >›</span
+            >
+          </slot>
         </li>
-        <li v-if="model.length > 0" :class="cx('separator')" role="separator">›</li>
-      </template>
-      <template v-for="(item, i) in model" :key="(item.label || '') + i">
-        <li v-if="isVisible(item)" :class="cx('item', { disabled: isDisabled(item) })">
-          <a
-            :href="item.routerLink ? undefined : item.url || '#'"
-            :target="item.target"
-            :class="cx('itemLink')"
-            :aria-disabled="isDisabled(item) || undefined"
-            :aria-current="i === lastIndex && isCurrent(item) ? 'page' : undefined"
-            :tabindex="isDisabled(item) ? -1 : 0"
-            :data-u-disabled="isDisabled(item)"
-            @click="onClick($event, item)"
-          >
-            <span v-if="item.icon" :class="[cx('itemIcon'), item.icon]" />
-            <span v-if="item.label" :class="cx('itemLabel')">{{ item.label }}</span>
-          </a>
-        </li>
-        <li v-if="isVisible(item) && i !== lastIndex" :class="cx('separator')" role="separator"
-          >›</li
+        <li
+          :class="[
+            entry.isHome ? cx('homeItem') : cx('item', { disabled: isDisabled(entry.item) }),
+            entry.item.class,
+          ]"
+          :style="entry.item.style"
+          v-bind="entry.isHome ? ptm('homeItem') : ptm('item', itemContext(entry))"
         >
+          <slot
+            v-if="$slots.item"
+            name="item"
+            :item="entry.item"
+            :label="labelOf(entry.item)"
+            :props="{
+              action: {
+                class: cx('itemLink'),
+                'aria-current': entry.current ? 'page' : undefined,
+                onClick: (event) => onClick(event, entry.item),
+              },
+              icon: { class: [cx('itemIcon'), entry.item.icon] },
+              label: { class: cx('itemLabel') },
+            }"
+          />
+          <a
+            v-else
+            :href="hrefOf(entry.item)"
+            :target="entry.item.target"
+            :class="cx('itemLink')"
+            :aria-label="entry.isHome ? homeAriaLabel : undefined"
+            :aria-disabled="isDisabled(entry.item) || undefined"
+            :aria-current="entry.current ? 'page' : undefined"
+            :tabindex="isDisabled(entry.item) ? -1 : 0"
+            :data-u-disabled="entry.isHome ? undefined : isDisabled(entry.item)"
+            v-bind="ptm('itemLink', itemContext(entry))"
+            @click="onClick($event, entry.item)"
+          >
+            <slot
+              v-if="$slots.itemicon"
+              name="itemicon"
+              :item="entry.item"
+              :class="cx('itemIcon')"
+            />
+            <span
+              v-else-if="entry.item.icon"
+              :class="[cx('itemIcon'), entry.item.icon]"
+              v-bind="ptm('itemIcon', itemContext(entry))"
+            />
+            <span
+              v-if="entry.item.label"
+              :class="cx('itemLabel')"
+              v-bind="ptm('itemLabel', itemContext(entry))"
+              >{{ labelOf(entry.item) }}</span
+            >
+          </a>
+        </li>
       </template>
     </ol>
   </nav>
@@ -61,20 +89,16 @@
 // made for this same capability (both single-file, no separate item
 // sub-component) — consistent cross-framework for this capability.
 //
-// Deliberately excludes upstream's passthrough (`pt`/`ptm`) system,
-// per-item `templates`/slot projection (`item`/`separator`/`itemicon`
-// custom templates), and separator-icon component — none of these appear
-// in this task's scoped-down surface, matching the same reduction `UMenu`
-// already applied to real PrimeVue's `Menu`.
+// Phase 4 gap closure (#249): `pt`/`ptOptions`/`unstyled`/`dt` come from the
+// vue-core base; the `separator`, `item` and `itemicon` slots follow
+// PrimeVue's; the home link takes `target`; `to` (or `routerLink`) resolves
+// the href and navigates through `$router.push` when a router is installed;
+// labels may be functions; hidden items no longer leave a trailing separator.
 //
-// `aria-current="page"` is applied to the last rendered item's link
-// whenever its `url` matches the current location path, adapted from
-// real upstream's own `isCurrentUrl()` (`BreadcrumbItem.vue`) —
-// `routerLink` (Vue Router's own `to`) is out of this project's smaller
-// surface (real upstream checks both `to` and `url`; this adaptation
-// checks `url` only, since `routerLink`-style navigation is not modeled
-// here — matching the Angular/React siblings' own `isCurrent` intent
-// adapted to Vue's own real `url`-only equivalent).
+// `aria-current="page"` is applied to the last visible model item's link
+// whenever its `to`/`routerLink`/`url` equals the current location path,
+// adapted from real upstream's `isCurrentUrl()` (`BreadcrumbItem.vue`),
+// which also compares `to` and `url` against `window.location.pathname`.
 import { createBaseBreadcrumb } from "./BaseBreadcrumb";
 
 export default {
@@ -83,11 +107,34 @@ export default {
   inheritAttrs: false,
   emits: ["item-select"],
   computed: {
-    lastIndex() {
-      return this.model.length - 1;
+    visibleModel() {
+      return this.model.filter((item) => this.isVisible(item));
+    },
+    entries() {
+      const list = [];
+      if (this.home && this.isVisible(this.home)) {
+        list.push({ item: this.home, isHome: true, index: -1, current: this.isCurrent(this.home) });
+      }
+      this.visibleModel.forEach((item, index) => {
+        list.push({ item, isHome: false, index, current: this.isCurrent(item) });
+      });
+      return list;
     },
   },
   methods: {
+    itemContext(entry) {
+      return { context: { item: entry.item, index: entry.index } };
+    },
+    labelOf(item) {
+      return typeof item.label === "function" ? item.label() : item.label;
+    },
+    toOf(item) {
+      const to = item.to ?? item.routerLink;
+      return typeof to === "object" && to !== null ? to.path : to;
+    },
+    hrefOf(item) {
+      return item.url || this.toOf(item) || "#";
+    },
     isVisible(item) {
       return typeof item.visible === "function" ? item.visible() : item.visible !== false;
     },
@@ -95,15 +142,20 @@ export default {
       return typeof item.disabled === "function" ? item.disabled() : !!item.disabled;
     },
     isCurrent(item) {
-      if (!item.url) return false;
-      return typeof window !== "undefined" && window.location.pathname === item.url;
+      if (typeof window === "undefined") return false;
+      const path = window.location.pathname;
+      return (!!item.url && item.url === path) || (!!this.toOf(item) && this.toOf(item) === path);
     },
     onClick(event, item) {
       if (this.isDisabled(item)) {
         event.preventDefault();
         return;
       }
-      if (!item.url) {
+      const to = this.toOf(item);
+      if (!item.url && to && this.$router) {
+        event.preventDefault();
+        this.$router.push(item.to ?? item.routerLink);
+      } else if (!item.url && !to) {
         event.preventDefault();
       }
       if (item.command) item.command({ originalEvent: event, item });
