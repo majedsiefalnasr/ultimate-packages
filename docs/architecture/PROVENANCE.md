@@ -548,3 +548,11 @@ Ticket #204 (spec #167) brings Tag towards parity against the pinned oracles Pri
 - **Angular `tag.ts` and `tag-style.ts` (source class COPY, sub-label `adapted`).** Compared with PrimeNG `tag.ts` and `tagstyle.ts`. A custom icon is projected with the `tagIcon` attribute instead of upstream's icon template; the host, icon and label sections take `pt`; `severity="warning"` maps to the `warn` variant. The style module imports the shared CSS.
 - **Vue `Tag.vue` and `tag-style.ts` (source class COPY, sub-label `adapted`).** Compared with PrimeVue `Tag.vue` and `TagStyle.js`. The root binds `ptmi('root')`, so consumer `class`, `style` and attributes reach it; an `icon` slot replaces the icon prop's markup; the icon and label sections take `pt`; `severity="warning"` maps to `warn`. The style module imports the shared CSS.
 - **React `tag.tsx` and `tag-style.ts` (source class COPY, sub-label `adapted`).** Compared with PrimeReact `Tag.js` and `TagBase.js`. The component adds root attributes and `style`, `severity="warning"`, and `pt`/`ptOptions` on the root, icon and label sections. `children` replace `value`, as in Angular and Vue (a recorded divergence from PrimeReact). The style module drops its hard-coded colours and imports the shared CSS.
+
+### L0b AnimateOnScroll source disclosure
+
+Ticket #247 (spec #167) closes the AnimateOnScroll option gaps against the pinned oracles PrimeNG 21.1.9 and PrimeVue 4.5.5. PrimeReact has no AnimateOnScroll. No Prime package is a dependency (ADR-004); the sources were read from the checksum-verified archives in `.vendor-cache` (ADR-064). No file is newly ported.
+
+- **Angular `animate-on-scroll.ts`.** An explicit `threshold` of `0` now reaches the observer. PrimeNG's `this.threshold || 0.5` replaces it with `0.5`, so this is a recorded divergence. `NaN` still falls back to `0.5`.
+- **Vue `animate-on-scroll.ts`.** An explicit `threshold` of `0` is kept, as in PrimeVue, and `NaN` falls back to `0.5`. The `.once` modifier is honored, as in PrimeVue; the `once` value option remains.
+- **`packages/vue-core/src/directive/base-directive.ts`.** `DirectiveBinding` now carries Vue's `modifiers` to directive hooks.

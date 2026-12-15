@@ -81,7 +81,13 @@ export class UAnimateOnScroll {
   }
 
   private get options(): IntersectionObserverInit {
-    return { root: this.root(), rootMargin: this.rootMargin(), threshold: this.threshold() || 0.5 };
+    // `numberAttribute` turns a bound `undefined` into NaN, which the observer rejects.
+    const threshold = this.threshold();
+    return {
+      root: this.root(),
+      rootMargin: this.rootMargin(),
+      threshold: Number.isNaN(threshold) ? 0.5 : threshold,
+    };
   }
 
   private bindIntersectionObserver(): void {
