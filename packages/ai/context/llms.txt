@@ -4,9 +4,17 @@ Badge (Misc): A small status or count label with severity and size modifiers; an
 Button (Primitive): A clickable button control with optional icon, loading state, and severity/size/style modifiers.
 Card (Container): A content container with optional header, title, subtitle, content and footer sections.
 Checkbox (Form): A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
+Chip (Misc): A compact element that shows a label, icon or image and can be removed.
 Dialog (Overlay): A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
+Divider (Misc): A separator line, horizontal or vertical, with optional inline content.
+Fieldset (Container): A grouping container with a legend that can optionally be collapsed.
 Menu (Navigation): A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
 Paginator (Data): A page-navigation control (first/prev/next/last plus numbered page links) driven by first/rows/totalRecords, used standalone or composed inside Table/DataView for paging.
+ProgressBar (Misc): A horizontal bar showing a determinate percentage or an indeterminate busy state.
+ProgressSpinner (Misc): A circular spinner that signals an indeterminate busy state.
 Scroller (Data): A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
+Skeleton (Misc): A placeholder shape shown while content loads, with an optional wave animation.
 Table (Data): Table renders tabular data with sorting, filtering, selection, pagination, virtualization, and row/cell editing.
+Tag (Misc): A small label with a severity color, an optional icon and an optional rounded shape.
+Toolbar (Container): A container that arranges content in start, center and end regions.
 Tooltip (Overlay): Shows advisory content next to a host/target element on hover or focus. An attribute directive in Angular and Vue; a target-based component in React.

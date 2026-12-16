@@ -32,10 +32,25 @@
     "react": ["packages/react/src/checkbox/checkbox.tsx"],
     "vue": ["packages/vue/src/checkbox/BaseCheckbox.ts", "packages/vue/src/checkbox/Checkbox.vue"]
   },
+  "Chip": {
+    "ng": ["packages/ng/src/chip/chip.ts"],
+    "react": ["packages/react/src/chip/chip.tsx"],
+    "vue": ["packages/vue/src/chip/BaseChip.ts", "packages/vue/src/chip/Chip.vue"]
+  },
   "Dialog": {
     "ng": ["packages/ng/src/dialog/dialog.ts"],
     "react": ["packages/react/src/dialog/dialog.tsx"],
     "vue": ["packages/vue/src/dialog/BaseDialog.ts", "packages/vue/src/dialog/Dialog.vue"]
+  },
+  "Divider": {
+    "ng": ["packages/ng/src/divider/divider.ts"],
+    "react": ["packages/react/src/divider/divider.tsx"],
+    "vue": ["packages/vue/src/divider/BaseDivider.ts", "packages/vue/src/divider/Divider.vue"]
+  },
+  "Fieldset": {
+    "ng": ["packages/ng/src/fieldset/fieldset.ts"],
+    "react": ["packages/react/src/fieldset/fieldset.tsx"],
+    "vue": ["packages/vue/src/fieldset/BaseFieldset.ts", "packages/vue/src/fieldset/Fieldset.vue"]
   },
   "Menu": {
     "ng": ["packages/ng/src/menu/menu.ts"],
@@ -50,15 +65,46 @@
       "packages/vue/src/paginator/Paginator.vue"
     ]
   },
+  "ProgressBar": {
+    "ng": ["packages/ng/src/progress-bar/progress-bar.ts"],
+    "react": ["packages/react/src/progress-bar/progress-bar.tsx"],
+    "vue": [
+      "packages/vue/src/progress-bar/BaseProgressBar.ts",
+      "packages/vue/src/progress-bar/ProgressBar.vue"
+    ]
+  },
+  "ProgressSpinner": {
+    "ng": ["packages/ng/src/progress-spinner/progress-spinner.ts"],
+    "react": ["packages/react/src/progress-spinner/progress-spinner.tsx"],
+    "vue": [
+      "packages/vue/src/progress-spinner/BaseProgressSpinner.ts",
+      "packages/vue/src/progress-spinner/ProgressSpinner.vue"
+    ]
+  },
   "Scroller": {
     "ng": ["packages/ng/src/scroller/scroller.ts"],
     "react": ["packages/react/src/scroller/scroller.tsx"],
     "vue": ["packages/vue/src/scroller/base-scroller.ts", "packages/vue/src/scroller/Scroller.vue"]
   },
+  "Skeleton": {
+    "ng": ["packages/ng/src/skeleton/skeleton.ts"],
+    "react": ["packages/react/src/skeleton/skeleton.tsx"],
+    "vue": ["packages/vue/src/skeleton/BaseSkeleton.ts", "packages/vue/src/skeleton/Skeleton.vue"]
+  },
   "Table": {
     "ng": ["packages/ng/src/table/table.ts"],
     "react": ["packages/react/src/table/table.tsx"],
     "vue": ["packages/vue/src/table/base-table.ts", "packages/vue/src/table/Table.vue"]
+  },
+  "Tag": {
+    "ng": ["packages/ng/src/tag/tag.ts"],
+    "react": ["packages/react/src/tag/tag.tsx"],
+    "vue": ["packages/vue/src/tag/BaseTag.ts", "packages/vue/src/tag/Tag.vue"]
+  },
+  "Toolbar": {
+    "ng": ["packages/ng/src/toolbar/toolbar.ts"],
+    "react": ["packages/react/src/toolbar/toolbar.tsx"],
+    "vue": ["packages/vue/src/toolbar/BaseToolbar.ts", "packages/vue/src/toolbar/Toolbar.vue"]
   },
   "Tooltip": {
     "ng": ["packages/ng/src/tooltip/tooltip.ts"],
