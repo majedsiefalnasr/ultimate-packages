@@ -324,6 +324,60 @@ A list that loads more rows as the user scrolls, in the page or in its own conta
 - `className`: string | undefined
 - event `onLazyLoad` (callback-prop)
 
+## DataView
+Category: Data
+A list or grid of items drawn with an item template, with optional paginator and lazy loading.
+### react API
+- `value`: T[]
+- `itemTemplate`: (item: T, layout: "list" | "grid") => React.ReactNode
+- `layout`: "list" | "grid" | undefined
+- `paginator`: boolean | undefined
+- `first`: number | undefined
+- `rows`: number | undefined
+- `totalRecords`: number | undefined
+- `rowsPerPageOptions`: number[] | undefined
+- `paginatorPosition`: "top" | "bottom" | "both" | undefined
+- `alwaysShowPaginator`: boolean | undefined
+- `currentPageReportTemplate`: string | undefined
+- `sortField`: string | undefined
+- `sortOrder`: 1 | -1 | undefined
+- `lazy`: boolean | undefined
+- `loading`: boolean | undefined
+- `loadingIcon`: React.ReactNode
+- `emptyMessage`: string | undefined
+- `dataKey`: string | undefined
+- `trackBy`: ((item: T, index: number) => React.Key) | undefined
+- `className`: string | undefined
+- event `onPageChange` (callback-prop)
+- event `onLazyLoad` (callback-prop)
+### Accessibility
+Roles: status, list, listitem
+
+## DatePicker
+Category: Form
+A date input with a calendar panel shown in an overlay.
+### react API
+- `value`: Date | null
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `minDate`: Date | undefined
+- `maxDate`: Date | undefined
+- `disabledDates`: Date[] | undefined
+- `showIcon`: boolean | undefined
+- `showClear`: boolean | undefined
+- `dayNames`: string[] | undefined
+- `monthNames`: string[] | undefined
+- `className`: string | undefined
+- `inputId`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onClear` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+Roles: dialog, grid, gridcell, button
+
 ## DeferredContent
 Category: Container
 A wrapper that renders its content only once it scrolls into view.
@@ -409,6 +463,35 @@ A grouping container with a legend that can optionally be collapsed.
 - event `onToggle` (callback-prop)
 ### Accessibility
 Roles: region
+
+## FileUpload
+Category: Form
+A file picker with a drop zone that lists chosen files and can upload them.
+### react API
+- `name`: string | undefined
+- `url`: string | undefined
+- `method`: "POST" | "PUT" | undefined
+- `multiple`: boolean | undefined
+- `accept`: string | undefined
+- `disabled`: boolean | undefined
+- `auto`: boolean | undefined
+- `withCredentials`: boolean | undefined
+- `maxFileSize`: number | undefined
+- `fileLimit`: number | undefined
+- `customUpload`: boolean | undefined
+- `chooseLabel`: string | undefined
+- `uploadLabel`: string | undefined
+- `cancelLabel`: string | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onSelect` (callback-prop)
+- event `onProgress` (callback-prop)
+- event `onUpload` (callback-prop)
+- event `onError` (callback-prop)
+- event `onClear` (callback-prop)
+- event `onRemove` (callback-prop)
+- event `onUploadHandler` (callback-prop)
+### Accessibility
 
 ## FloatLabel
 Category: Form
@@ -1188,6 +1271,18 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 ### Accessibility
 Roles: separator
 
+## Stepper
+Category: Navigation
+A step sequence in which one step at a time is active and shows its panel.
+### react API
+- `activeStep`: number | undefined
+- `linear`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onChangeStep` (callback-prop)
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
 ## Steps
 Category: Navigation
 A row of numbered steps that shows progress through a sequence of menu items.
@@ -1251,6 +1346,21 @@ Roles: table, rowgroup, row, columnheader
 Keyboard navigation (ArrowDown/ArrowUp/Home/End) only operates within the currently-rendered virtualized window, not the full logical dataset, when virtualScroll/virtualScrollerOptions is active — a row outside the window is not in the DOM to focus. This is a real, intentional, already-shipped limitation of Table's Scroller composition, documented inline at the row-keydown handler in all three frameworks' own source.
 ### Related components
 Paginator, Scroller
+
+## Tabs
+Category: Navigation
+A tabbed view in which one tab at a time shows its panel.
+### react API
+- `activeIndex`: number | undefined
+- `tabIndex`: number | undefined
+- `scrollable`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onTabClose` (callback-prop)
+- event `onTabChange` (callback-prop)
+- event `onBeforeTabClose` (callback-prop)
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
 
 ## Tag
 Category: Misc

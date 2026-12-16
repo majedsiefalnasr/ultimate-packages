@@ -257,6 +257,58 @@ Roles: menu, menuitem, separator
 Category: Data
 A list that loads more rows as the user scrolls, in the page or in its own container.
 
+## DataView
+Category: Data
+A list or grid of items drawn with an item template, with optional paginator and lazy loading.
+### ng API
+- `value`: T[]
+- `itemTemplate`: (item: T, layout: "list" | "grid") => string
+- `layout`: "list" | "grid"
+- `paginator`: boolean
+- `first`: number
+- `rows`: number
+- `totalRecords`: number | undefined
+- `pageLinkSize`: number
+- `rowsPerPageOptions`: number[]
+- `paginatorPosition`: "top" | "bottom" | "both"
+- `alwaysShowPaginator`: boolean
+- `currentPageReportTemplate`: string
+- `sortField`: string
+- `sortOrder`: 1 | -1
+- `lazy`: boolean
+- `loading`: boolean
+- `loadingIcon`: string
+- `emptyMessage`: string
+- `dataKey`: string
+- `trackBy`: (index: number, item: T) => unknown
+- `filterBy`: string
+- `filterLocale`: string | undefined
+- event `pageChange` (output)
+- event `onLazyLoad` (output)
+### Accessibility
+Roles: status, list, listitem
+
+## DatePicker
+Category: Form
+A date input with a calendar panel shown in an overlay.
+### ng API
+- `dateFormat`: string
+- `placeholder`: string | undefined
+- `inputId`: string | undefined
+- `minDate`: Date | undefined
+- `maxDate`: Date | undefined
+- `disabledDates`: Date[]
+- `showIcon`: boolean
+- `showClear`: boolean
+- `dayNames`: string[]
+- `monthNames`: string[]
+- event `onSelect` (output)
+- event `onClear` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+Roles: dialog, grid, gridcell, button
+
 ## DeferredContent
 Category: Container
 A wrapper that renders its content only once it scrolls into view.
@@ -326,6 +378,34 @@ A grouping container with a legend that can optionally be collapsed.
 - event `collapsedChange` (output)
 ### Accessibility
 Roles: region
+
+## FileUpload
+Category: Form
+A file picker with a drop zone that lists chosen files and can upload them.
+### ng API
+- `name`: string | undefined
+- `url`: string | undefined
+- `method`: "POST" | "PUT"
+- `multiple`: boolean
+- `accept`: string | undefined
+- `disabled`: boolean
+- `auto`: boolean
+- `withCredentials`: boolean
+- `maxFileSize`: number | undefined
+- `fileLimit`: number | undefined
+- `customUpload`: boolean
+- `chooseLabel`: string
+- `uploadLabel`: string
+- `cancelLabel`: string
+- `emptyMessage`: string
+- event `onSelect` (output)
+- event `onProgress` (output)
+- event `onUpload` (output)
+- event `onError` (output)
+- event `onClear` (output)
+- event `onRemove` (output)
+- event `uploadHandler` (output)
+### Accessibility
 
 ## FloatLabel
 Category: Form
@@ -966,6 +1046,15 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 ### Accessibility
 Roles: separator
 
+## Stepper
+Category: Navigation
+A step sequence in which one step at a time is active and shows its panel.
+### ng API
+- `value`: number | undefined
+- `linear`: boolean
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
 ## Steps
 Category: Navigation
 A row of numbered steps that shows progress through a sequence of menu items.
@@ -1039,6 +1128,17 @@ Roles: table, rowgroup, row, columnheader
 Keyboard navigation (ArrowDown/ArrowUp/Home/End) only operates within the currently-rendered virtualized window, not the full logical dataset, when virtualScroll/virtualScrollerOptions is active — a row outside the window is not in the DOM to focus. This is a real, intentional, already-shipped limitation of Table's Scroller composition, documented inline at the row-keydown handler in all three frameworks' own source.
 ### Related components
 Paginator, Scroller
+
+## Tabs
+Category: Navigation
+A tabbed view in which one tab at a time shows its panel.
+### ng API
+- `value`: string | number | undefined
+- `selectOnFocus`: boolean
+- `tabindex`: number
+- `showNavigators`: boolean
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
 
 ## Tag
 Category: Misc
