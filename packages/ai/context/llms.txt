@@ -19,6 +19,8 @@ ConfirmDialog (Overlay): A modal dialog that asks the user to confirm an action,
 ConfirmPopup (Overlay): A popup anchored to an element that asks the user to confirm an action, driven by the confirmation service.
 ContextMenu (Overlay): A menu shown at the pointer on right-click, on a target element or on the whole document
 DataScroller (Data): A list that loads more rows as the user scrolls, in the page or in its own container.
+DataView (Data): A list or grid of items drawn with an item template, with optional paginator and lazy loading.
+DatePicker (Form): A date input with a calendar panel shown in an overlay.
 DeferredContent (Container): A wrapper that renders its content only once it scrolls into view.
 Dialog (Overlay): A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
 Divider (Misc): A separator line, horizontal or vertical, with optional inline content.
@@ -26,6 +28,7 @@ Dock (Navigation): A bar of icon actions placed against one edge of the screen.
 Drawer (Overlay): A panel that slides in from an edge of the screen, optionally over a modal mask.
 DynamicDialog (Overlay): A host that renders dialogs opened at runtime through the dialog service.
 Fieldset (Container): A grouping container with a legend that can optionally be collapsed.
+FileUpload (Form): A file picker with a drop zone that lists chosen files and can upload them.
 FloatLabel (Form): A wrapper that floats a label over, in or on its input when the input has focus or a value.
 Fluid (Container): A wrapper that makes the form controls inside it fill the available width.
 Galleria (Media): An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
@@ -75,9 +78,11 @@ Slider (Form): A track with one handle, or two for a range, that selects a numbe
 SpeedDial (Navigation): A floating button that reveals a set of action items in a line or an arc.
 SplitButton (Primitive): A button with a default action and an attached dropdown of further actions.
 Splitter (Container): Resizable panels separated by draggable gutters, laid out horizontally or vertically.
+Stepper (Navigation): A step sequence in which one step at a time is active and shows its panel.
 Steps (Navigation): A row of numbered steps that shows progress through a sequence of menu items.
 StyleClass (Misc): A directive that toggles CSS classes on a target element when its host is clicked.
 Table (Data): Table renders tabular data with sorting, filtering, selection, pagination, virtualization, and row/cell editing.
+Tabs (Navigation): A tabbed view in which one tab at a time shows its panel.
 Tag (Misc): A small label with a severity color, an optional icon and an optional rounded shape.
 Terminal (Misc): A command-line style surface that shows a prompt and the responses to entered commands.
 Textarea (Form): A multi-line text input that can grow to fit its content.

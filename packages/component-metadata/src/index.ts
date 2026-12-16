@@ -20,6 +20,8 @@ import { CONFIRM_DIALOG_METADATA } from "./records/confirm-dialog";
 import { CONFIRM_POPUP_METADATA } from "./records/confirm-popup";
 import { CONTEXT_MENU_METADATA } from "./records/context-menu";
 import { DATA_SCROLLER_METADATA } from "./records/data-scroller";
+import { DATA_VIEW_METADATA } from "./records/data-view";
+import { DATE_PICKER_METADATA } from "./records/date-picker";
 import { DEFERRED_CONTENT_METADATA } from "./records/deferred-content";
 import { DIALOG_METADATA } from "./records/dialog";
 import { DIVIDER_METADATA } from "./records/divider";
@@ -27,6 +29,7 @@ import { DOCK_METADATA } from "./records/dock";
 import { DRAWER_METADATA } from "./records/drawer";
 import { DYNAMIC_DIALOG_METADATA } from "./records/dynamic-dialog";
 import { FIELDSET_METADATA } from "./records/fieldset";
+import { FILE_UPLOAD_METADATA } from "./records/file-upload";
 import { FLOAT_LABEL_METADATA } from "./records/float-label";
 import { FLUID_METADATA } from "./records/fluid";
 import { GALLERIA_METADATA } from "./records/galleria";
@@ -76,9 +79,11 @@ import { SLIDER_METADATA } from "./records/slider";
 import { SPEED_DIAL_METADATA } from "./records/speed-dial";
 import { SPLIT_BUTTON_METADATA } from "./records/split-button";
 import { SPLITTER_METADATA } from "./records/splitter";
+import { STEPPER_METADATA } from "./records/stepper";
 import { STEPS_METADATA } from "./records/steps";
 import { STYLE_CLASS_METADATA } from "./records/style-class";
 import { TABLE_METADATA } from "./records/table";
+import { TABS_METADATA } from "./records/tabs";
 import { TAG_METADATA } from "./records/tag";
 import { TERMINAL_METADATA } from "./records/terminal";
 import { TEXTAREA_METADATA } from "./records/textarea";
@@ -113,6 +118,8 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   CONFIRM_POPUP_METADATA,
   CONTEXT_MENU_METADATA,
   DATA_SCROLLER_METADATA,
+  DATA_VIEW_METADATA,
+  DATE_PICKER_METADATA,
   DEFERRED_CONTENT_METADATA,
   DIALOG_METADATA,
   DIVIDER_METADATA,
@@ -120,6 +127,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   DRAWER_METADATA,
   DYNAMIC_DIALOG_METADATA,
   FIELDSET_METADATA,
+  FILE_UPLOAD_METADATA,
   FLOAT_LABEL_METADATA,
   FLUID_METADATA,
   GALLERIA_METADATA,
@@ -169,9 +177,11 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   SPEED_DIAL_METADATA,
   SPLIT_BUTTON_METADATA,
   SPLITTER_METADATA,
+  STEPPER_METADATA,
   STEPS_METADATA,
   STYLE_CLASS_METADATA,
   TABLE_METADATA,
+  TABS_METADATA,
   TAG_METADATA,
   TERMINAL_METADATA,
   TEXTAREA_METADATA,

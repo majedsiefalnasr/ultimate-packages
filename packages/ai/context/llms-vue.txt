@@ -263,6 +263,58 @@ Roles: menu, menuitem, separator
 Category: Data
 A list that loads more rows as the user scrolls, in the page or in its own container.
 
+## DataView
+Category: Data
+A list or grid of items drawn with an item template, with optional paginator and lazy loading.
+### vue API
+- `value`: Array
+- `layout`: String
+- `paginator`: Boolean
+- `first`: Number
+- `rows`: Number
+- `totalRecords`: Number
+- `rowsPerPageOptions`: Array
+- `paginatorPosition`: String
+- `alwaysShowPaginator`: Boolean
+- `currentPageReportTemplate`: String
+- `sortField`: String
+- `sortOrder`: Number
+- `lazy`: Boolean
+- `loading`: Boolean
+- `loadingIcon`: String
+- `emptyMessage`: String
+- `dataKey`: String
+- `trackBy`: Function
+- `itemTemplate`: Function
+- event `page` (emit)
+- event `lazy-load` (emit)
+- event `update:first` (emit)
+- event `update:rows` (emit)
+### Accessibility
+Roles: status, list, listitem
+
+## DatePicker
+Category: Form
+A date input with a calendar panel shown in an overlay.
+### vue API
+- `placeholder`: String
+- `disabled`: Boolean
+- `inputId`: String
+- `minDate`: Date
+- `maxDate`: Date
+- `disabledDates`: Array
+- `showIcon`: Boolean
+- `showClear`: Boolean
+- `dayNames`: Array
+- `monthNames`: Array
+- `appendTo`: String | Object
+- event `select` (emit)
+- event `clear` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: dialog, grid, gridcell, button
+
 ## DeferredContent
 Category: Container
 A wrapper that renders its content only once it scrolls into view.
@@ -345,6 +397,34 @@ A grouping container with a legend that can optionally be collapsed.
 - event `toggle` (emit)
 ### Accessibility
 Roles: region
+
+## FileUpload
+Category: Form
+A file picker with a drop zone that lists chosen files and can upload them.
+### vue API
+- `name`: String
+- `url`: String
+- `method`: String
+- `multiple`: Boolean
+- `accept`: String
+- `disabled`: Boolean
+- `auto`: Boolean
+- `withCredentials`: Boolean
+- `maxFileSize`: Number
+- `fileLimit`: Number
+- `customUpload`: Boolean
+- `chooseLabel`: String
+- `uploadLabel`: String
+- `cancelLabel`: String
+- `emptyMessage`: String
+- event `select` (emit)
+- event `progress` (emit)
+- event `upload` (emit)
+- event `error` (emit)
+- event `clear` (emit)
+- event `remove` (emit)
+- event `upload-handler` (emit)
+### Accessibility
 
 ## FloatLabel
 Category: Form
@@ -1010,6 +1090,16 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 ### Accessibility
 Roles: separator
 
+## Stepper
+Category: Navigation
+A step sequence in which one step at a time is active and shows its panel.
+### vue API
+- `value`: String | Number
+- `linear`: Boolean
+- event `update:value` (emit)
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
 ## Steps
 Category: Navigation
 A row of numbered steps that shows progress through a sequence of menu items.
@@ -1069,6 +1159,20 @@ Roles: table, rowgroup, row, columnheader
 Keyboard navigation (ArrowDown/ArrowUp/Home/End) only operates within the currently-rendered virtualized window, not the full logical dataset, when virtualScroll/virtualScrollerOptions is active — a row outside the window is not in the DOM to focus. This is a real, intentional, already-shipped limitation of Table's Scroller composition, documented inline at the row-keydown handler in all three frameworks' own source.
 ### Related components
 Paginator, Scroller
+
+## Tabs
+Category: Navigation
+A tabbed view in which one tab at a time shows its panel.
+### vue API
+- `value`: String | Number
+- `lazy`: Boolean
+- `scrollable`: Boolean
+- `showNavigators`: Boolean
+- `tabindex`: Number
+- `selectOnFocus`: Boolean
+- event `update:value` (emit)
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
 
 ## Tag
 Category: Misc
