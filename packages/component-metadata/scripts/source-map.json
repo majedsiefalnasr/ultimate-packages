@@ -10,6 +10,9 @@
   "AnimateOnScroll": {
     "ng": ["packages/ng/src/animate-on-scroll/animate-on-scroll.ts"]
   },
+  "AutoFocus": {
+    "ng": ["packages/ng/src/autofocus/auto-focus.ts"]
+  },
   "Avatar": {
     "ng": ["packages/ng/src/avatar/avatar.ts"],
     "react": ["packages/react/src/avatar/avatar.tsx"],
@@ -68,6 +71,18 @@
     "ng": ["packages/ng/src/chip/chip.ts"],
     "react": ["packages/react/src/chip/chip.tsx"],
     "vue": ["packages/vue/src/chip/BaseChip.ts", "packages/vue/src/chip/Chip.vue"]
+  },
+  "ContextMenu": {
+    "ng": ["packages/ng/src/context-menu/context-menu.ts"],
+    "react": ["packages/react/src/context-menu/context-menu.tsx"],
+    "vue": [
+      "packages/vue/src/context-menu/BaseContextMenu.ts",
+      "packages/vue/src/context-menu/ContextMenu.vue"
+    ]
+  },
+  "DeferredContent": {
+    "react": ["packages/react/src/deferred-content/deferred-content.tsx"],
+    "vue": ["packages/vue/src/deferred-content/DeferredContent.vue"]
   },
   "Dialog": {
     "ng": ["packages/ng/src/dialog/dialog.ts"],
@@ -188,10 +203,20 @@
     "react": ["packages/react/src/knob/knob.tsx"],
     "vue": ["packages/vue/src/knob/BaseKnob.ts", "packages/vue/src/knob/Knob.vue"]
   },
+  "MegaMenu": {
+    "ng": ["packages/ng/src/mega-menu/mega-menu.ts"],
+    "react": ["packages/react/src/mega-menu/mega-menu.tsx"],
+    "vue": ["packages/vue/src/mega-menu/BaseMegaMenu.ts", "packages/vue/src/mega-menu/MegaMenu.vue"]
+  },
   "Menu": {
     "ng": ["packages/ng/src/menu/menu.ts"],
     "react": ["packages/react/src/menu/menu.tsx"],
     "vue": ["packages/vue/src/menu/BaseMenu.ts", "packages/vue/src/menu/Menu.vue"]
+  },
+  "Menubar": {
+    "ng": ["packages/ng/src/menubar/menubar.ts"],
+    "react": ["packages/react/src/menubar/menubar.tsx"],
+    "vue": ["packages/vue/src/menubar/BaseMenubar.ts", "packages/vue/src/menubar/Menubar.vue"]
   },
   "Message": {
     "ng": ["packages/ng/src/message/message.ts"],
@@ -228,6 +253,14 @@
     "ng": ["packages/ng/src/panel/panel.ts"],
     "react": ["packages/react/src/panel/panel.tsx"],
     "vue": ["packages/vue/src/panel/BasePanel.ts", "packages/vue/src/panel/Panel.vue"]
+  },
+  "PanelMenu": {
+    "ng": ["packages/ng/src/panel-menu/panel-menu.ts"],
+    "react": ["packages/react/src/panel-menu/panel-menu.tsx"],
+    "vue": [
+      "packages/vue/src/panel-menu/BasePanelMenu.ts",
+      "packages/vue/src/panel-menu/PanelMenu.vue"
+    ]
   },
   "Password": {
     "ng": ["packages/ng/src/password/password.ts"],
@@ -322,6 +355,14 @@
       "packages/vue/src/speed-dial/SpeedDial.vue"
     ]
   },
+  "SplitButton": {
+    "ng": ["packages/ng/src/split-button/split-button.ts"],
+    "react": ["packages/react/src/split-button/split-button.tsx"],
+    "vue": [
+      "packages/vue/src/split-button/BaseSplitButton.ts",
+      "packages/vue/src/split-button/SplitButton.vue"
+    ]
+  },
   "Splitter": {
     "ng": ["packages/ng/src/splitter/splitter.ts"],
     "react": ["packages/react/src/splitter/splitter.tsx"],
@@ -353,6 +394,14 @@
   "Textarea": {
     "ng": ["packages/ng/src/textarea/textarea.ts"],
     "vue": ["packages/vue/src/textarea/BaseTextarea.ts", "packages/vue/src/textarea/Textarea.vue"]
+  },
+  "TieredMenu": {
+    "ng": ["packages/ng/src/tiered-menu/tiered-menu.ts"],
+    "react": ["packages/react/src/tiered-menu/tiered-menu.tsx"],
+    "vue": [
+      "packages/vue/src/tiered-menu/BaseTieredMenu.ts",
+      "packages/vue/src/tiered-menu/TieredMenu.vue"
+    ]
   },
   "Timeline": {
     "ng": ["packages/ng/src/timeline/timeline.ts"],

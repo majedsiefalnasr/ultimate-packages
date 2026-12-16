@@ -1,6 +1,7 @@
 import type { ComponentMetadata } from "@ultimate/component-schema";
 import { ACCORDION_METADATA } from "./records/accordion";
 import { ANIMATE_ON_SCROLL_METADATA } from "./records/animate-on-scroll";
+import { AUTO_FOCUS_METADATA } from "./records/autofocus";
 import { AVATAR_METADATA } from "./records/avatar";
 import { AVATAR_GROUP_METADATA } from "./records/avatar-group";
 import { BADGE_METADATA } from "./records/badge";
@@ -11,6 +12,8 @@ import { BUTTON_GROUP_METADATA } from "./records/button-group";
 import { CARD_METADATA } from "./records/card";
 import { CHECKBOX_METADATA } from "./records/checkbox";
 import { CHIP_METADATA } from "./records/chip";
+import { CONTEXT_MENU_METADATA } from "./records/context-menu";
+import { DEFERRED_CONTENT_METADATA } from "./records/deferred-content";
 import { DIALOG_METADATA } from "./records/dialog";
 import { DIVIDER_METADATA } from "./records/divider";
 import { DOCK_METADATA } from "./records/dock";
@@ -31,13 +34,16 @@ import { INPUT_OTP_METADATA } from "./records/input-otp";
 import { INPUT_TEXT_METADATA } from "./records/input-text";
 import { KEY_FILTER_METADATA } from "./records/key-filter";
 import { KNOB_METADATA } from "./records/knob";
+import { MEGA_MENU_METADATA } from "./records/mega-menu";
 import { MENU_METADATA } from "./records/menu";
+import { MENUBAR_METADATA } from "./records/menubar";
 import { MESSAGE_METADATA } from "./records/message";
 import { METER_GROUP_METADATA } from "./records/meter-group";
 import { MULTI_STATE_CHECKBOX_METADATA } from "./records/multi-state-checkbox";
 import { OVERLAY_BADGE_METADATA } from "./records/overlay-badge";
 import { PAGINATOR_METADATA } from "./records/paginator";
 import { PANEL_METADATA } from "./records/panel";
+import { PANEL_MENU_METADATA } from "./records/panel-menu";
 import { PASSWORD_METADATA } from "./records/password";
 import { POPOVER_METADATA } from "./records/popover";
 import { PROGRESS_BAR_METADATA } from "./records/progress-bar";
@@ -52,6 +58,7 @@ import { SELECT_BUTTON_METADATA } from "./records/select-button";
 import { SKELETON_METADATA } from "./records/skeleton";
 import { SLIDER_METADATA } from "./records/slider";
 import { SPEED_DIAL_METADATA } from "./records/speed-dial";
+import { SPLIT_BUTTON_METADATA } from "./records/split-button";
 import { SPLITTER_METADATA } from "./records/splitter";
 import { STEPS_METADATA } from "./records/steps";
 import { STYLE_CLASS_METADATA } from "./records/style-class";
@@ -59,6 +66,7 @@ import { TABLE_METADATA } from "./records/table";
 import { TAG_METADATA } from "./records/tag";
 import { TERMINAL_METADATA } from "./records/terminal";
 import { TEXTAREA_METADATA } from "./records/textarea";
+import { TIERED_MENU_METADATA } from "./records/tiered-menu";
 import { TIMELINE_METADATA } from "./records/timeline";
 import { TOAST_METADATA } from "./records/toast";
 import { TOGGLE_BUTTON_METADATA } from "./records/toggle-button";
@@ -70,6 +78,7 @@ import { TRI_STATE_CHECKBOX_METADATA } from "./records/tri-state-checkbox";
 export const ALL_COMPONENTS: ComponentMetadata[] = [
   ACCORDION_METADATA,
   ANIMATE_ON_SCROLL_METADATA,
+  AUTO_FOCUS_METADATA,
   AVATAR_METADATA,
   AVATAR_GROUP_METADATA,
   BADGE_METADATA,
@@ -80,6 +89,8 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   CARD_METADATA,
   CHECKBOX_METADATA,
   CHIP_METADATA,
+  CONTEXT_MENU_METADATA,
+  DEFERRED_CONTENT_METADATA,
   DIALOG_METADATA,
   DIVIDER_METADATA,
   DOCK_METADATA,
@@ -100,13 +111,16 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   INPUT_TEXT_METADATA,
   KEY_FILTER_METADATA,
   KNOB_METADATA,
+  MEGA_MENU_METADATA,
   MENU_METADATA,
+  MENUBAR_METADATA,
   MESSAGE_METADATA,
   METER_GROUP_METADATA,
   MULTI_STATE_CHECKBOX_METADATA,
   OVERLAY_BADGE_METADATA,
   PAGINATOR_METADATA,
   PANEL_METADATA,
+  PANEL_MENU_METADATA,
   PASSWORD_METADATA,
   POPOVER_METADATA,
   PROGRESS_BAR_METADATA,
@@ -121,6 +135,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   SKELETON_METADATA,
   SLIDER_METADATA,
   SPEED_DIAL_METADATA,
+  SPLIT_BUTTON_METADATA,
   SPLITTER_METADATA,
   STEPS_METADATA,
   STYLE_CLASS_METADATA,
@@ -128,6 +143,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   TAG_METADATA,
   TERMINAL_METADATA,
   TEXTAREA_METADATA,
+  TIERED_MENU_METADATA,
   TIMELINE_METADATA,
   TOAST_METADATA,
   TOGGLE_BUTTON_METADATA,
