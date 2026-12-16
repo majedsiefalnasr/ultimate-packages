@@ -7,6 +7,24 @@
       "packages/vue/src/accordion/Accordion.vue"
     ]
   },
+  "AccordionContent": {
+    "vue": [
+      "packages/vue/src/accordion-content/BaseAccordionContent.ts",
+      "packages/vue/src/accordion-content/AccordionContent.vue"
+    ]
+  },
+  "AccordionHeader": {
+    "vue": [
+      "packages/vue/src/accordion-header/BaseAccordionHeader.ts",
+      "packages/vue/src/accordion-header/AccordionHeader.vue"
+    ]
+  },
+  "AccordionPanel": {
+    "vue": [
+      "packages/vue/src/accordion-panel/BaseAccordionPanel.ts",
+      "packages/vue/src/accordion-panel/AccordionPanel.vue"
+    ]
+  },
   "AnimateOnScroll": {
     "ng": ["packages/ng/src/animate-on-scroll/animate-on-scroll.ts"]
   },
@@ -87,6 +105,12 @@
     "ng": ["packages/ng/src/checkbox/checkbox.ts"],
     "react": ["packages/react/src/checkbox/checkbox.tsx"],
     "vue": ["packages/vue/src/checkbox/BaseCheckbox.ts", "packages/vue/src/checkbox/Checkbox.vue"]
+  },
+  "CheckboxGroup": {
+    "vue": [
+      "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+      "packages/vue/src/checkbox-group/CheckboxGroup.vue"
+    ]
   },
   "Chip": {
     "ng": ["packages/ng/src/chip/chip.ts"],
@@ -239,6 +263,13 @@
     "react": ["packages/react/src/inplace/inplace.tsx"],
     "vue": ["packages/vue/src/inplace/BaseInplace.ts", "packages/vue/src/inplace/Inplace.vue"]
   },
+  "InputChips": {
+    "react": ["packages/react/src/input-chips/input-chips.tsx"],
+    "vue": [
+      "packages/vue/src/input-chips/BaseInputChips.ts",
+      "packages/vue/src/input-chips/InputChips.vue"
+    ]
+  },
   "InputGroup": {
     "ng": ["packages/ng/src/input-group/input-group.ts"],
     "react": ["packages/react/src/input-group/input-group.tsx"],
@@ -268,6 +299,9 @@
     "react": ["packages/react/src/input-otp/input-otp.tsx"],
     "vue": ["packages/vue/src/input-otp/BaseInputOtp.ts", "packages/vue/src/input-otp/InputOtp.vue"]
   },
+  "InputSwitch": {
+    "react": ["packages/react/src/input-switch/input-switch.tsx"]
+  },
   "InputText": {
     "ng": ["packages/ng/src/input-text/input-text.ts"],
     "react": ["packages/react/src/input-text/input-text.tsx"],
@@ -275,6 +309,9 @@
       "packages/vue/src/input-text/BaseInputText.ts",
       "packages/vue/src/input-text/InputText.vue"
     ]
+  },
+  "InputTextarea": {
+    "react": ["packages/react/src/input-textarea/input-textarea.tsx"]
   },
   "KeyFilter": {
     "ng": ["packages/ng/src/key-filter/key-filter.ts"]

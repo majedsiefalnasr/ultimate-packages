@@ -1,5 +1,8 @@
 import type { ComponentMetadata } from "@ultimate/component-schema";
 import { ACCORDION_METADATA } from "./records/accordion";
+import { ACCORDION_CONTENT_METADATA } from "./records/accordion-content";
+import { ACCORDION_HEADER_METADATA } from "./records/accordion-header";
+import { ACCORDION_PANEL_METADATA } from "./records/accordion-panel";
 import { ANIMATE_ON_SCROLL_METADATA } from "./records/animate-on-scroll";
 import { AUTO_COMPLETE_METADATA } from "./records/autocomplete";
 import { AUTO_FOCUS_METADATA } from "./records/autofocus";
@@ -14,6 +17,7 @@ import { CARD_METADATA } from "./records/card";
 import { CAROUSEL_METADATA } from "./records/carousel";
 import { CASCADE_SELECT_METADATA } from "./records/cascade-select";
 import { CHECKBOX_METADATA } from "./records/checkbox";
+import { CHECKBOX_GROUP_METADATA } from "./records/checkbox-group";
 import { CHIP_METADATA } from "./records/chip";
 import { COLOR_PICKER_METADATA } from "./records/color-picker";
 import { CONFIRM_DIALOG_METADATA } from "./records/confirm-dialog";
@@ -39,11 +43,14 @@ import { IMAGE_METADATA } from "./records/image";
 import { IMAGE_COMPARE_METADATA } from "./records/image-compare";
 import { INLINE_MESSAGE_METADATA } from "./records/inline-message";
 import { INPLACE_METADATA } from "./records/inplace";
+import { INPUT_CHIPS_METADATA } from "./records/input-chips";
 import { INPUT_GROUP_METADATA } from "./records/input-group";
 import { INPUT_MASK_METADATA } from "./records/input-mask";
 import { INPUT_NUMBER_METADATA } from "./records/input-number";
 import { INPUT_OTP_METADATA } from "./records/input-otp";
+import { INPUT_SWITCH_METADATA } from "./records/input-switch";
 import { INPUT_TEXT_METADATA } from "./records/input-text";
+import { INPUT_TEXTAREA_METADATA } from "./records/input-textarea";
 import { KEY_FILTER_METADATA } from "./records/key-filter";
 import { KNOB_METADATA } from "./records/knob";
 import { LISTBOX_METADATA } from "./records/listbox";
@@ -98,6 +105,9 @@ import { TRI_STATE_CHECKBOX_METADATA } from "./records/tri-state-checkbox";
 
 export const ALL_COMPONENTS: ComponentMetadata[] = [
   ACCORDION_METADATA,
+  ACCORDION_CONTENT_METADATA,
+  ACCORDION_HEADER_METADATA,
+  ACCORDION_PANEL_METADATA,
   ANIMATE_ON_SCROLL_METADATA,
   AUTO_COMPLETE_METADATA,
   AUTO_FOCUS_METADATA,
@@ -112,6 +122,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   CAROUSEL_METADATA,
   CASCADE_SELECT_METADATA,
   CHECKBOX_METADATA,
+  CHECKBOX_GROUP_METADATA,
   CHIP_METADATA,
   COLOR_PICKER_METADATA,
   CONFIRM_DIALOG_METADATA,
@@ -137,11 +148,14 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   IMAGE_COMPARE_METADATA,
   INLINE_MESSAGE_METADATA,
   INPLACE_METADATA,
+  INPUT_CHIPS_METADATA,
   INPUT_GROUP_METADATA,
   INPUT_MASK_METADATA,
   INPUT_NUMBER_METADATA,
   INPUT_OTP_METADATA,
+  INPUT_SWITCH_METADATA,
   INPUT_TEXT_METADATA,
+  INPUT_TEXTAREA_METADATA,
   KEY_FILTER_METADATA,
   KNOB_METADATA,
   LISTBOX_METADATA,
