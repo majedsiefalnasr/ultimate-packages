@@ -1,5 +1,6 @@
 Accordion (Container): A stack of collapsible panels where one or several can be open at a time.
 AnimateOnScroll (Misc): A directive that adds or removes CSS classes when its host enters or leaves the viewport.
+AutoFocus (Misc): A directive that moves focus to its host element when it renders.
 Avatar (Misc): Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
 AvatarGroup (Misc): A layout wrapper that groups avatars with an overlapping arrangement.
 Badge (Misc): A small status or count label with severity and size modifiers; an empty value renders a dot.
@@ -10,6 +11,8 @@ ButtonGroup (Misc): A wrapper that visually joins adjacent buttons into one grou
 Card (Container): A content container with optional header, title, subtitle, content and footer sections.
 Checkbox (Form): A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
 Chip (Misc): A compact element that shows a label, icon or image and can be removed.
+ContextMenu (Overlay): A menu shown at the pointer on right-click, on a target element or on the whole document
+DeferredContent (Container): A wrapper that renders its content only once it scrolls into view.
 Dialog (Overlay): A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
 Divider (Misc): A separator line, horizontal or vertical, with optional inline content.
 Dock (Navigation): A bar of icon actions placed against one edge of the screen.
@@ -30,13 +33,16 @@ InputOtp (Form): A row of single-character inputs for entering a one-time code.
 InputText (Form): A single-line text input with variant, size, fluid and invalid styling.
 KeyFilter (Misc): A directive that limits which characters can be typed or pasted into an input.
 Knob (Form): A circular dial that selects a number in a range by dragging or with the keyboard.
+MegaMenu (Navigation): A horizontal menu whose root items open panels of grouped columns
 Menu (Navigation): A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
+Menubar (Navigation): A horizontal bar of menu items whose entries can open nested submenus
 Message (Misc): An inline message with a severity, an optional icon and an optional close button.
 MeterGroup (Data): A bar that shows several values as proportions of a total, horizontally or vertically.
 MultiStateCheckbox (Form): A checkbox that cycles through a list of options instead of two states.
 OverlayBadge (Misc): A wrapper that overlays a badge on the corner of its content.
 Paginator (Data): A page-navigation control (first/prev/next/last plus numbered page links) driven by first/rows/totalRecords, used standalone or composed inside Table/DataView for paging.
 Panel (Container): A titled content container that can optionally be collapsed.
+PanelMenu (Navigation): A vertical tree of menu items whose branches expand in place
 Password (Form): A password input with an optional strength meter and a show/hide toggle.
 Popover (Overlay): A floating dialog anchored to a trigger and shown or hidden imperatively.
 ProgressBar (Misc): A horizontal bar showing a determinate percentage or an indeterminate busy state.
@@ -51,6 +57,7 @@ SelectButton (Form): A group of toggle buttons that selects one option, or sever
 Skeleton (Misc): A placeholder shape shown while content loads, with an optional wave animation.
 Slider (Form): A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
 SpeedDial (Navigation): A floating button that reveals a set of action items in a line or an arc.
+SplitButton (Primitive): A button with a default action and an attached dropdown of further actions.
 Splitter (Container): Resizable panels separated by draggable gutters, laid out horizontally or vertically.
 Steps (Navigation): A row of numbered steps that shows progress through a sequence of menu items.
 StyleClass (Misc): A directive that toggles CSS classes on a target element when its host is clicked.
@@ -58,6 +65,7 @@ Table (Data): Table renders tabular data with sorting, filtering, selection, pag
 Tag (Misc): A small label with a severity color, an optional icon and an optional rounded shape.
 Terminal (Misc): A command-line style surface that shows a prompt and the responses to entered commands.
 Textarea (Form): A multi-line text input that can grow to fit its content.
+TieredMenu (Navigation): A vertical menu whose items open cascading submenus, inline or as a popup
 Timeline (Data): A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
 Toast (Overlay): Stacked notification messages that appear in a screen corner and close after a delay.
 ToggleButton (Form): A button that toggles between an on state and an off state, each with its own label.

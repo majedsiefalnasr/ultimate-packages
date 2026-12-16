@@ -17,6 +17,10 @@ Roles: button, region
 Category: Misc
 A directive that adds or removes CSS classes when its host enters or leaves the viewport.
 
+## AutoFocus
+Category: Misc
+A directive that moves focus to its host element when it renders.
+
 ## Avatar
 Category: Misc
 Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
@@ -177,6 +181,27 @@ A compact element that shows a label, icon or image and can be removed.
 - event `onImageError` (callback-prop)
 ### Accessibility
 Roles: button
+
+## ContextMenu
+Category: Overlay
+A menu shown at the pointer on right-click, on a target element or on the whole document
+### react API
+- `model`: UContextMenuItem[]
+- `global`: boolean | undefined
+- `children`: React.ReactNode
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+- event `onItemSelect` (callback-prop)
+### Accessibility
+Roles: menu, menuitem, separator
+
+## DeferredContent
+Category: Container
+A wrapper that renders its content only once it scrolls into view.
+### react API
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onLoad` (callback-prop)
 
 ## Dialog
 Category: Overlay
@@ -446,6 +471,17 @@ A circular dial that selects a number in a range by dragging or with the keyboar
 ### Accessibility
 Roles: slider
 
+## MegaMenu
+Category: Navigation
+A horizontal menu whose root items open panels of grouped columns
+### react API
+- `model`: UMegaMenuItem[] | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### Accessibility
+Roles: menubar, menu, menuitem, none, presentation
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -463,6 +499,17 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - `closeOnEscape`: boolean
 - event `onShow` (callback-prop)
 - event `onHide` (callback-prop)
+
+## Menubar
+Category: Navigation
+A horizontal bar of menu items whose entries can open nested submenus
+### react API
+- `model`: UMenuItem[] | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### Accessibility
+Roles: menubar, menu, menuitem, separator
 
 ## Message
 Category: Misc
@@ -546,6 +593,17 @@ A titled content container that can optionally be collapsed.
 - event `onToggle` (callback-prop)
 ### Accessibility
 Roles: region
+
+## PanelMenu
+Category: Navigation
+A vertical tree of menu items whose branches expand in place
+### react API
+- `model`: UMenuItem[] | undefined
+- `multiple`: boolean | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### Accessibility
+Roles: tree, treeitem
 
 ## Password
 Category: Form
@@ -768,6 +826,25 @@ A floating button that reveals a set of action items in a line or an arc.
 ### Accessibility
 Roles: menu, none, menuitem
 
+## SplitButton
+Category: Primitive
+A button with a default action and an attached dropdown of further actions.
+### react API
+- `model`: UMenuItem[] | undefined
+- `label`: string | undefined
+- `icon`: React.ReactNode
+- `iconPos`: "left" | "right" | "top" | "bottom" | undefined
+- `severity`: "secondary" | "success" | "info" | "warning" | "danger" | "help" | "contrast" | undefined
+- `text`: boolean | undefined
+- `outlined`: boolean | undefined
+- `size`: "small" | "large" | undefined
+- `disabled`: boolean | undefined
+- `className`: string | undefined
+- event `onClick` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+
 ## Splitter
 Category: Container
 Resizable panels separated by draggable gutters, laid out horizontally or vertically.
@@ -872,6 +949,19 @@ A command-line style surface that shows a prompt and the responses to entered co
 Category: Form
 A multi-line text input that can grow to fit its content.
 ### Accessibility
+
+## TieredMenu
+Category: Navigation
+A vertical menu whose items open cascading submenus, inline or as a popup
+### react API
+- `model`: UMenuItem[] | undefined
+- `popup`: boolean | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+Roles: menu, menuitem, separator
 
 ## Timeline
 Category: Data
