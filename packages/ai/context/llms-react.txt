@@ -102,6 +102,27 @@ A checkbox rendered as a native input and a styled box. It holds a single checke
 - event `onFocus` (callback-prop)
 - event `onBlur` (callback-prop)
 
+## Chip
+Category: Misc
+A compact element that shows a label, icon or image and can be removed.
+### react API
+- `label`: string | undefined
+- `icon`: string | undefined
+- `image`: string | undefined
+- `alt`: string | undefined
+- `disabled`: boolean | undefined
+- `removable`: boolean | undefined
+- `removeAriaLabel`: string | undefined
+- `removeIcon`: string | React.ReactNode | undefined
+- `template`: React.ReactNode | ((props: UChipProps) => React.ReactNode) | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onRemove` (callback-prop)
+- event `onImageError` (callback-prop)
+### Accessibility
+Roles: button
+
 ## Dialog
 Category: Overlay
 A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
@@ -123,6 +144,29 @@ A modal (or non-modal) overlay window that renders projected content above the p
 - `id`: string | undefined
 - `focusOnShow`: boolean
 - event `onHide` (callback-prop)
+
+## Divider
+Category: Misc
+A separator line, horizontal or vertical, with optional inline content.
+### react API
+- `layout`: "horizontal" | "vertical" | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+### Accessibility
+Roles: separator
+
+## Fieldset
+Category: Container
+A grouping container with a legend that can optionally be collapsed.
+### react API
+- `legend`: React.ReactNode
+- `toggleable`: boolean | undefined
+- `collapsed`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+### Accessibility
+Roles: region
 
 ## Menu
 Category: Navigation
@@ -152,6 +196,30 @@ A page-navigation control (first/prev/next/last plus numbered page links) driven
 - `pageLinkSize`: number
 - event `onPageChange` (callback-prop)
 
+## ProgressBar
+Category: Misc
+A horizontal bar showing a determinate percentage or an indeterminate busy state.
+### react API
+- `value`: number | undefined
+- `showValue`: boolean | undefined
+- `unit`: string | undefined
+- `mode`: "determinate" | "indeterminate" | undefined
+- `className`: string | undefined
+### Accessibility
+Roles: progressbar
+
+## ProgressSpinner
+Category: Misc
+A circular spinner that signals an indeterminate busy state.
+### react API
+- `strokeWidth`: string | undefined
+- `fill`: string | undefined
+- `animationDuration`: string | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+### Accessibility
+Roles: progressbar
+
 ## Scroller
 Category: Data
 A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
@@ -163,6 +231,19 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `lazy`: boolean
 - `loading`: boolean
 - event `onLazyLoad` (callback-prop)
+
+## Skeleton
+Category: Misc
+A placeholder shape shown while content loads, with an optional wave animation.
+### react API
+- `shape`: "rectangle" | "circle" | undefined
+- `animation`: "wave" | "none" | undefined
+- `borderRadius`: string | undefined
+- `size`: string | undefined
+- `width`: string | undefined
+- `height`: string | undefined
+- `className`: string | undefined
+### Accessibility
 
 ## Table
 Category: Data
@@ -212,6 +293,36 @@ Roles: table, rowgroup, row, columnheader
 Keyboard navigation (ArrowDown/ArrowUp/Home/End) only operates within the currently-rendered virtualized window, not the full logical dataset, when virtualScroll/virtualScrollerOptions is active — a row outside the window is not in the DOM to focus. This is a real, intentional, already-shipped limitation of Table's Scroller composition, documented inline at the row-keydown handler in all three frameworks' own source.
 ### Related components
 Paginator, Scroller
+
+## Tag
+Category: Misc
+A small label with a severity color, an optional icon and an optional rounded shape.
+### react API
+- `severity`: "success" | "secondary" | "info" | "warn" | "warning" | "danger" | "contrast" | undefined
+- `value`: string | undefined
+- `icon`: React.ReactNode
+- `rounded`: boolean | undefined
+- `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
+## Toolbar
+Category: Container
+A container that arranges content in start, center and end regions.
+### react API
+- `ariaLabelledBy`: string | undefined
+- `start`: UToolbarRegion | undefined
+- `center`: UToolbarRegion | undefined
+- `end`: UToolbarRegion | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- `style`: React.CSSProperties | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### Accessibility
+Roles: toolbar
 
 ## Tooltip
 Category: Overlay

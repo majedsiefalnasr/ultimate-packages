@@ -213,6 +213,49 @@ A checkbox rendered as a native input and a styled box. It holds a single checke
 - event `change` (emit)
 - event `update:indeterminate` (emit)
 
+## Chip
+Category: Misc
+A compact element that shows a label, icon or image and can be removed.
+### ng API
+- `label`: string | undefined
+- `icon`: string | undefined
+- `image`: string | undefined
+- `alt`: string | undefined
+- `disabled`: boolean
+- `removable`: boolean
+- `removeAriaLabel`: string
+- `removeIcon`: string | undefined
+- event `onRemove` (output)
+- event `onImageError` (output)
+### react API
+- `label`: string | undefined
+- `icon`: string | undefined
+- `image`: string | undefined
+- `alt`: string | undefined
+- `disabled`: boolean | undefined
+- `removable`: boolean | undefined
+- `removeAriaLabel`: string | undefined
+- `removeIcon`: string | React.ReactNode | undefined
+- `template`: React.ReactNode | ((props: UChipProps) => React.ReactNode) | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onRemove` (callback-prop)
+- event `onImageError` (callback-prop)
+### vue API
+- `label`: String | Number
+- `icon`: String
+- `image`: String
+- `alt`: String
+- `disabled`: Boolean
+- `removable`: Boolean
+- `removeAriaLabel`: String
+- `removeIcon`: String
+- event `remove` (emit)
+- event `imageError` (emit)
+### Accessibility
+Roles: button
+
 ## Dialog
 Category: Overlay
 A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
@@ -262,6 +305,44 @@ A modal (or non-modal) overlay window that renders projected content above the p
 - event `update:visible` (emit)
 - event `show` (emit)
 - event `hide` (emit)
+
+## Divider
+Category: Misc
+A separator line, horizontal or vertical, with optional inline content.
+### ng API
+- `layout`: "horizontal" | "vertical"
+### react API
+- `layout`: "horizontal" | "vertical" | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+### vue API
+- `layout`: String
+### Accessibility
+Roles: separator
+
+## Fieldset
+Category: Container
+A grouping container with a legend that can optionally be collapsed.
+### ng API
+- `legend`: string | undefined
+- `toggleable`: boolean
+- `collapsed`: boolean
+- event `collapsedChange` (output)
+### react API
+- `legend`: React.ReactNode
+- `toggleable`: boolean | undefined
+- `collapsed`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+### vue API
+- `legend`: String
+- `toggleable`: Boolean
+- `collapsed`: Boolean
+- event `update:collapsed` (emit)
+- event `toggle` (emit)
+### Accessibility
+Roles: region
 
 ## Menu
 Category: Navigation
@@ -324,6 +405,50 @@ A page-navigation control (first/prev/next/last plus numbered page links) driven
 - event `update:first` (emit)
 - event `update:rows` (emit)
 
+## ProgressBar
+Category: Misc
+A horizontal bar showing a determinate percentage or an indeterminate busy state.
+### ng API
+- `value`: number
+- `showValue`: boolean
+- `unit`: string
+- `mode`: "determinate" | "indeterminate"
+### react API
+- `value`: number | undefined
+- `showValue`: boolean | undefined
+- `unit`: string | undefined
+- `mode`: "determinate" | "indeterminate" | undefined
+- `className`: string | undefined
+### vue API
+- `value`: Number
+- `showValue`: Boolean
+- `unit`: String
+- `mode`: String
+### Accessibility
+Roles: progressbar
+
+## ProgressSpinner
+Category: Misc
+A circular spinner that signals an indeterminate busy state.
+### ng API
+- `strokeWidth`: string
+- `fill`: string
+- `animationDuration`: string
+- `ariaLabel`: string | undefined
+### react API
+- `strokeWidth`: string | undefined
+- `fill`: string | undefined
+- `animationDuration`: string | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+### vue API
+- `strokeWidth`: String
+- `fill`: String
+- `animationDuration`: String
+- `ariaLabel`: String
+### Accessibility
+Roles: progressbar
+
 ## Scroller
 Category: Data
 A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
@@ -351,6 +476,33 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `loading`: Boolean
 - `lazy`: Boolean
 - event `lazy-load` (emit)
+
+## Skeleton
+Category: Misc
+A placeholder shape shown while content loads, with an optional wave animation.
+### ng API
+- `shape`: "rectangle" | "circle"
+- `animation`: "wave" | "none"
+- `borderRadius`: string | undefined
+- `size`: string | undefined
+- `width`: string
+- `height`: string
+### react API
+- `shape`: "rectangle" | "circle" | undefined
+- `animation`: "wave" | "none" | undefined
+- `borderRadius`: string | undefined
+- `size`: string | undefined
+- `width`: string | undefined
+- `height`: string | undefined
+- `className`: string | undefined
+### vue API
+- `shape`: String
+- `animation`: String
+- `borderRadius`: String
+- `size`: String
+- `width`: String
+- `height`: String
+### Accessibility
 
 ## Table
 Category: Data
@@ -476,6 +628,50 @@ Roles: table, rowgroup, row, columnheader
 Keyboard navigation (ArrowDown/ArrowUp/Home/End) only operates within the currently-rendered virtualized window, not the full logical dataset, when virtualScroll/virtualScrollerOptions is active — a row outside the window is not in the DOM to focus. This is a real, intentional, already-shipped limitation of Table's Scroller composition, documented inline at the row-keydown handler in all three frameworks' own source.
 ### Related components
 Paginator, Scroller
+
+## Tag
+Category: Misc
+A small label with a severity color, an optional icon and an optional rounded shape.
+### ng API
+- `severity`: "success" | "secondary" | "info" | "warn" | "warning" | "danger" | "contrast" | undefined
+- `value`: string | undefined
+- `icon`: string | undefined
+- `rounded`: boolean
+### react API
+- `severity`: "success" | "secondary" | "info" | "warn" | "warning" | "danger" | "contrast" | undefined
+- `value`: string | undefined
+- `icon`: React.ReactNode
+- `rounded`: boolean | undefined
+- `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+- `severity`: String
+- `value`: String
+- `icon`: String
+- `rounded`: Boolean
+
+## Toolbar
+Category: Container
+A container that arranges content in start, center and end regions.
+### ng API
+- `ariaLabelledBy`: string | undefined
+### react API
+- `ariaLabelledBy`: string | undefined
+- `start`: UToolbarRegion | undefined
+- `center`: UToolbarRegion | undefined
+- `end`: UToolbarRegion | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- `style`: React.CSSProperties | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+- `ariaLabelledby`: String
+### Accessibility
+Roles: toolbar
 
 ## Tooltip
 Category: Overlay
