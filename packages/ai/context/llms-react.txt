@@ -278,10 +278,32 @@ A wrapper that positions an icon inside an input, on the left or the right.
 Category: Form
 A wrapper that places a label inside the top edge of its input.
 
+## Image
+Category: Media
+An image that can open in a full-screen preview with zoom and rotate controls.
+### react API
+- `src`: string | undefined
+- `alt`: string | undefined
+- `width`: string | undefined
+- `height`: string | undefined
+- `preview`: boolean | undefined
+- `className`: string | undefined
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+- event `onImageError` (callback-prop)
+### Accessibility
+Roles: dialog
+
 ## ImageCompare
 Category: Media
 Two images stacked with a slider that reveals more of one or the other.
 ### Accessibility
+
+## InlineMessage
+Category: Misc
+A compact message with a severity icon, shown next to the field it describes.
+### Accessibility
+Roles: alert
 
 ## Inplace
 Category: Misc
@@ -306,6 +328,76 @@ A wrapper that joins inputs, buttons and addons into one visual group.
 - `unstyled`: boolean | undefined
 - `pt`: PassThrough | undefined
 - `ptOptions`: PassThroughOptions | undefined
+
+## InputMask
+Category: Form
+A text input that formats what is typed according to a mask pattern.
+### react API
+- `value`: string | null | undefined
+- `mask`: string
+- `slotChar`: string | undefined
+- `autoClear`: boolean | undefined
+- `characterPattern`: string | undefined
+- `keepBuffer`: boolean | undefined
+- `unmask`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onComplete` (callback-prop)
+### Accessibility
+
+## InputNumber
+Category: Form
+A numeric input with locale-aware formatting, limits, steps and optional buttons.
+### react API
+- `value`: number | null | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `mode`: "decimal" | "currency" | "percent" | undefined
+- `currency`: string | undefined
+- `locale`: string | undefined
+- `useGrouping`: boolean | undefined
+- `minFractionDigits`: number | undefined
+- `maxFractionDigits`: number | undefined
+- `prefix`: string | undefined
+- `suffix`: string | undefined
+- `format`: boolean | undefined
+- `allowEmpty`: boolean | undefined
+- `showButtons`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `fluid`: boolean | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `placeholder`: string | undefined
+- `className`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- event `onValueChange` (callback-prop)
+### Accessibility
+Roles: spinbutton
+
+## InputOtp
+Category: Form
+A row of single-character inputs for entering a one-time code.
+### react API
+- `value`: string | undefined
+- `length`: number | undefined
+- `mask`: boolean | undefined
+- `integerOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### Accessibility
 
 ## InputText
 Category: Form
@@ -400,6 +492,32 @@ A bar that shows several values as proportions of a total, horizontally or verti
 ### Accessibility
 Roles: meter
 
+## MultiStateCheckbox
+Category: Form
+A checkbox that cycles through a list of options instead of two states.
+### react API
+- `value`: V | null
+- `options`: T[]
+- `optionValue`: string | undefined
+- `optionLabel`: string | undefined
+- `optionIcon`: ((option: T) => React.ReactNode) | undefined
+- `empty`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `name`: string | undefined
+- `autoFocus`: boolean | undefined
+- `nullLabel`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: checkbox
+
 ## OverlayBadge
 Category: Misc
 A wrapper that overlays a badge on the corner of its content.
@@ -428,6 +546,28 @@ A titled content container that can optionally be collapsed.
 - event `onToggle` (callback-prop)
 ### Accessibility
 Roles: region
+
+## Password
+Category: Form
+A password input with an optional strength meter and a show/hide toggle.
+### react API
+- `value`: string | undefined
+- `feedback`: boolean | undefined
+- `toggleMask`: boolean | undefined
+- `promptLabel`: string | undefined
+- `weakLabel`: string | undefined
+- `mediumLabel`: string | undefined
+- `strongLabel`: string | undefined
+- `mediumRegex`: string | undefined
+- `strongRegex`: string | undefined
+- `fluid`: boolean | undefined
+- `className`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: button, dialog
 
 ## Popover
 Category: Overlay
@@ -813,3 +953,28 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `baseZIndex`: number | undefined
 - `id`: string | undefined
 - `className`: string | undefined
+
+## TriStateCheckbox
+Category: Form
+A checkbox with three states: true, false and not selected.
+### react API
+- `value`: boolean | null
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `name`: string | undefined
+- `inputId`: string | undefined
+- `autoFocus`: boolean | undefined
+- `checkIcon`: React.ReactNode
+- `uncheckIcon`: React.ReactNode
+- `trueLabel`: string | undefined
+- `falseLabel`: string | undefined
+- `nullLabel`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility

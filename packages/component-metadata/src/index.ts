@@ -20,18 +20,25 @@ import { FLOAT_LABEL_METADATA } from "./records/float-label";
 import { FLUID_METADATA } from "./records/fluid";
 import { ICON_FIELD_METADATA } from "./records/icon-field";
 import { IFTA_LABEL_METADATA } from "./records/ifta-label";
+import { IMAGE_METADATA } from "./records/image";
 import { IMAGE_COMPARE_METADATA } from "./records/image-compare";
+import { INLINE_MESSAGE_METADATA } from "./records/inline-message";
 import { INPLACE_METADATA } from "./records/inplace";
 import { INPUT_GROUP_METADATA } from "./records/input-group";
+import { INPUT_MASK_METADATA } from "./records/input-mask";
+import { INPUT_NUMBER_METADATA } from "./records/input-number";
+import { INPUT_OTP_METADATA } from "./records/input-otp";
 import { INPUT_TEXT_METADATA } from "./records/input-text";
 import { KEY_FILTER_METADATA } from "./records/key-filter";
 import { KNOB_METADATA } from "./records/knob";
 import { MENU_METADATA } from "./records/menu";
 import { MESSAGE_METADATA } from "./records/message";
 import { METER_GROUP_METADATA } from "./records/meter-group";
+import { MULTI_STATE_CHECKBOX_METADATA } from "./records/multi-state-checkbox";
 import { OVERLAY_BADGE_METADATA } from "./records/overlay-badge";
 import { PAGINATOR_METADATA } from "./records/paginator";
 import { PANEL_METADATA } from "./records/panel";
+import { PASSWORD_METADATA } from "./records/password";
 import { POPOVER_METADATA } from "./records/popover";
 import { PROGRESS_BAR_METADATA } from "./records/progress-bar";
 import { PROGRESS_SPINNER_METADATA } from "./records/progress-spinner";
@@ -58,6 +65,7 @@ import { TOGGLE_BUTTON_METADATA } from "./records/toggle-button";
 import { TOGGLE_SWITCH_METADATA } from "./records/toggle-switch";
 import { TOOLBAR_METADATA } from "./records/toolbar";
 import { TOOLTIP_METADATA } from "./records/tooltip";
+import { TRI_STATE_CHECKBOX_METADATA } from "./records/tri-state-checkbox";
 
 export const ALL_COMPONENTS: ComponentMetadata[] = [
   ACCORDION_METADATA,
@@ -81,18 +89,25 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   FLUID_METADATA,
   ICON_FIELD_METADATA,
   IFTA_LABEL_METADATA,
+  IMAGE_METADATA,
   IMAGE_COMPARE_METADATA,
+  INLINE_MESSAGE_METADATA,
   INPLACE_METADATA,
   INPUT_GROUP_METADATA,
+  INPUT_MASK_METADATA,
+  INPUT_NUMBER_METADATA,
+  INPUT_OTP_METADATA,
   INPUT_TEXT_METADATA,
   KEY_FILTER_METADATA,
   KNOB_METADATA,
   MENU_METADATA,
   MESSAGE_METADATA,
   METER_GROUP_METADATA,
+  MULTI_STATE_CHECKBOX_METADATA,
   OVERLAY_BADGE_METADATA,
   PAGINATOR_METADATA,
   PANEL_METADATA,
+  PASSWORD_METADATA,
   POPOVER_METADATA,
   PROGRESS_BAR_METADATA,
   PROGRESS_SPINNER_METADATA,
@@ -119,4 +134,5 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   TOGGLE_SWITCH_METADATA,
   TOOLBAR_METADATA,
   TOOLTIP_METADATA,
+  TRI_STATE_CHECKBOX_METADATA,
 ];

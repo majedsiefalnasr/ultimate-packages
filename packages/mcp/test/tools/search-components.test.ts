@@ -39,8 +39,8 @@ describe("searchComponents", () => {
     const result = searchComponents({ query: "", framework: "ng" });
     expect("code" in result).toBe(false);
     if ("code" in result) return;
-    // All 8 real records have an ng entry (Pre-flight #4) — every match returned.
-    expect(result.matches.length).toBe(ALL_COMPONENTS.length);
+    // Records without an Angular implementation (React-only or Vue-only) are excluded.
+    expect(result.matches.length).toBe(ALL_COMPONENTS.filter((c) => c.packages.ng).length);
   });
 
   it("returns matches in ALL_COMPONENTS's own array order — unranked, no fuzzy scoring (spec §7.1/§10)", () => {

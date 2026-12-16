@@ -229,6 +229,21 @@ Category: Form
 A wrapper that places a label inside the top edge of its input.
 ### ng API
 
+## Image
+Category: Media
+An image that can open in a full-screen preview with zoom and rotate controls.
+### ng API
+- `src`: string | undefined
+- `alt`: string | undefined
+- `width`: string | undefined
+- `height`: string | undefined
+- `preview`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+- event `onImageError` (output)
+### Accessibility
+Roles: dialog
+
 ## ImageCompare
 Category: Media
 Two images stacked with a slider that reveals more of one or the other.
@@ -237,6 +252,12 @@ Two images stacked with a slider that reveals more of one or the other.
 - `ariaLabelledby`: string | undefined
 - `ariaLabel`: string | undefined
 ### Accessibility
+
+## InlineMessage
+Category: Misc
+A compact message with a severity icon, shown next to the field it describes.
+### Accessibility
+Roles: alert
 
 ## Inplace
 Category: Misc
@@ -255,6 +276,59 @@ Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
 ### ng API
 - `inlineStyle`: Record<string, unknown> | null | undefined
+
+## InputMask
+Category: Form
+A text input that formats what is typed according to a mask pattern.
+### ng API
+- `mask`: string | undefined
+- `uInputMask`: string | undefined
+- `slotChar`: string
+- `autoClear`: boolean
+- `characterPattern`: string
+- `keepBuffer`: boolean
+- `unmask`: boolean | undefined
+- `readonly`: boolean | undefined
+- `placeholder`: string | undefined
+- `invalid`: boolean | undefined
+- `showClear`: boolean
+- `type`: string
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `title`: string | undefined
+- `autocomplete`: string | undefined
+- `tabindex`: number | undefined
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `ariaRequired`: boolean | undefined
+- `required`: boolean
+- `autofocus`: boolean
+- event `onCompleteEvent` (output)
+- event `onUnmaskedChange` (output)
+- event `onKeydown` (output)
+- event `onInput` (output)
+- event `onClear` (output)
+- event `onComplete` (output)
+### Accessibility
+
+## InputNumber
+Category: Form
+A numeric input with locale-aware formatting, limits, steps and optional buttons.
+### ng API
+- `invalid`: boolean | undefined
+### Accessibility
+Roles: spinbutton
+
+## InputOtp
+Category: Form
+A row of single-character inputs for entering a one-time code.
+### ng API
+- `length`: number
+- `mask`: boolean
+- `integerOnly`: boolean
+- `readonly`: boolean | undefined
+- event `onChange` (output)
+### Accessibility
 
 ## InputText
 Category: Form
@@ -333,6 +407,12 @@ A bar that shows several values as proportions of a total, horizontally or verti
 ### Accessibility
 Roles: meter
 
+## MultiStateCheckbox
+Category: Form
+A checkbox that cycles through a list of options instead of two states.
+### Accessibility
+Roles: checkbox
+
 ## OverlayBadge
 Category: Misc
 A wrapper that overlays a badge on the corner of its content.
@@ -367,6 +447,24 @@ A titled content container that can optionally be collapsed.
 - event `onAfterToggle` (output)
 ### Accessibility
 Roles: region
+
+## Password
+Category: Form
+A password input with an optional strength meter and a show/hide toggle.
+### ng API
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `placeholder`: string | undefined
+- `feedback`: boolean
+- `toggleMask`: boolean
+- `promptLabel`: string
+- `weakLabel`: string
+- `mediumLabel`: string
+- `strongLabel`: string
+- `mediumRegex`: string
+- `strongRegex`: string
+### Accessibility
+Roles: button, dialog
 
 ## Popover
 Category: Overlay
@@ -717,3 +815,8 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `uTooltip`: string | undefined
 - `uTooltipPosition`: "top" | "bottom" | "left" | "right"
 - `uTooltipDisabled`: boolean
+
+## TriStateCheckbox
+Category: Form
+A checkbox with three states: true, false and not selected.
+### Accessibility
