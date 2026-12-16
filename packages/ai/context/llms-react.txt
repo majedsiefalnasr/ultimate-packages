@@ -17,6 +17,33 @@ Roles: button, region
 Category: Misc
 A directive that adds or removes CSS classes when its host enters or leaves the viewport.
 
+## AutoComplete
+Category: Form
+A text input that suggests matching options from a list supplied by the consumer.
+### react API
+- `value`: T | null
+- `suggestions`: T[] | undefined
+- `optionLabel`: string | ((item: T) => string) | undefined
+- `minLength`: number | undefined
+- `delay`: number | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `loading`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `showEmptyMessage`: boolean | undefined
+- `className`: string | undefined
+- `inputId`: string | undefined
+- `aria-label`: string | undefined
+- `completeMethod`: ((event: UAutoCompleteCompleteEvent) => void) | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### Accessibility
+Roles: combobox, listbox, option
+
 ## AutoFocus
 Category: Misc
 A directive that moves focus to its host element when it renders.
@@ -182,6 +209,50 @@ A compact element that shows a label, icon or image and can be removed.
 ### Accessibility
 Roles: button
 
+## ColorPicker
+Category: Form
+A color selector with a saturation field and hue slider, shown inline or in a popup.
+### react API
+- `value`: UColorPickerValue | null | undefined
+- `format`: "hex" | "rgb" | "hsb" | undefined
+- `defaultColor`: string | undefined
+- `disabled`: boolean | undefined
+- `inline`: boolean | undefined
+- `appendTo`: HTMLElement | "self" | (() => HTMLElement) | null | undefined
+- `autoFocus`: boolean | undefined
+- `name`: string | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `inputClassName`: string | undefined
+- `inputStyle`: React.CSSProperties | undefined
+- `panelClassName`: string | undefined
+- `panelStyle`: React.CSSProperties | undefined
+- `tabIndex`: number | undefined
+- `transitionOptions`: MotionOptions | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+
+## ConfirmDialog
+Category: Overlay
+A modal dialog that asks the user to confirm an action, driven by the confirmation service.
+### react API
+- `group`: string | undefined
+### Accessibility
+Roles: alertdialog
+
+## ConfirmPopup
+Category: Overlay
+A popup anchored to an element that asks the user to confirm an action, driven by the confirmation service.
+### react API
+- `group`: string | undefined
+### Accessibility
+Roles: alertdialog
+
 ## ContextMenu
 Category: Overlay
 A menu shown at the pointer on right-click, on a target element or on the whole document
@@ -194,6 +265,24 @@ A menu shown at the pointer on right-click, on a target element or on the whole 
 - event `onItemSelect` (callback-prop)
 ### Accessibility
 Roles: menu, menuitem, separator
+
+## DataScroller
+Category: Data
+A list that loads more rows as the user scrolls, in the page or in its own container.
+### react API
+- `value`: T[] | null | undefined
+- `rows`: number | undefined
+- `inline`: boolean | undefined
+- `lazy`: boolean | undefined
+- `loader`: boolean | undefined
+- `buffer`: number | undefined
+- `scrollHeight`: string | undefined
+- `header`: React.ReactNode
+- `footer`: React.ReactNode
+- `itemTemplate`: (item: T, index: number) => React.ReactNode
+- `emptyMessage`: React.ReactNode
+- `className`: string | undefined
+- event `onLazyLoad` (callback-prop)
 
 ## DeferredContent
 Category: Container
@@ -263,6 +352,10 @@ A panel that slides in from an edge of the screen, optionally over a modal mask.
 - event `onHide` (callback-prop)
 ### Accessibility
 Roles: complementary
+
+## DynamicDialog
+Category: Overlay
+A host that renders dialogs opened at runtime through the dialog service.
 
 ## Fieldset
 Category: Container
@@ -482,6 +575,41 @@ A horizontal menu whose root items open panels of grouped columns
 ### Accessibility
 Roles: menubar, menu, menuitem, none, presentation
 
+## Mention
+Category: Form
+A textarea that suggests items when the user types a trigger character such as @.
+### react API
+- `value`: string | undefined
+- `defaultValue`: string | undefined
+- `suggestions`: T[] | undefined
+- `field`: string | string[] | undefined
+- `trigger`: string | string[] | undefined
+- `delay`: number | undefined
+- `autoHighlight`: boolean | undefined
+- `scrollHeight`: string | undefined
+- `itemTemplate`: React.ReactNode | ((suggestion: T, options: UMentionItemTemplateOptions) => React.ReactNode) | undefined
+- `headerTemplate`: React.ReactNode | ((props: UMentionProps<T>) => React.ReactNode) | undefined
+- `footerTemplate`: React.ReactNode | ((props: UMentionProps<T>) => React.ReactNode) | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLTextAreaElement> | undefined
+- `inputClassName`: string | undefined
+- `inputStyle`: React.CSSProperties | undefined
+- `panelClassName`: string | undefined
+- `panelStyle`: React.CSSProperties | undefined
+- `transitionOptions`: MotionOptions | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onInput` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onSearch` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -564,6 +692,18 @@ A checkbox that cycles through a list of options instead of two states.
 - event `onBlur` (callback-prop)
 ### Accessibility
 Roles: checkbox
+
+## OrganizationChart
+Category: Data
+A tree diagram of nodes with optional selection and collapsible branches.
+### react API
+- `value`: OrganizationChartNodeData[]
+- `selectionMode`: SelectionMode | undefined
+- `selection`: OrganizationChartNodeData | OrganizationChartNodeData[] | null | undefined
+- `className`: string | undefined
+- event `onSelectionChange` (callback-prop)
+### Accessibility
+Roles: tree, treeitem, group
 
 ## OverlayBadge
 Category: Misc

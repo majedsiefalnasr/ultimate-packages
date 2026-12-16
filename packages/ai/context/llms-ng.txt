@@ -22,6 +22,26 @@ A directive that adds or removes CSS classes when its host enters or leaves the 
 - `threshold`: number
 - `once`: boolean
 
+## AutoComplete
+Category: Form
+A text input that suggests matching options from a list supplied by the consumer.
+### ng API
+- `suggestions`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `minLength`: number
+- `delay`: number
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `placeholder`: string | undefined
+- `loading`: boolean
+- `emptyMessage`: string
+- `showEmptyMessage`: boolean
+- event `completeMethod` (output)
+- event `onSelect` (output)
+- event `onClear` (output)
+### Accessibility
+Roles: combobox, listbox, option
+
 ## AutoFocus
 Category: Misc
 A directive that moves focus to its host element when it renders.
@@ -152,6 +172,43 @@ A compact element that shows a label, icon or image and can be removed.
 ### Accessibility
 Roles: button
 
+## ColorPicker
+Category: Form
+A color selector with a saturation field and hue slider, shown inline or in a popup.
+### ng API
+- `inline`: boolean
+- `format`: "hex" | "rgb" | "hsb"
+- `tabindex`: string | number | undefined
+- `inputId`: string | undefined
+- `autoZIndex`: boolean
+- `autofocus`: boolean
+- `defaultColor`: string
+- `appendTo`: UColorPickerAppendTo | null | undefined
+- `motionOptions`: MotionOptions | undefined
+- `invalid`: boolean
+- `required`: boolean
+- `name`: string | undefined
+- event `onChange` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+
+## ConfirmDialog
+Category: Overlay
+A modal dialog that asks the user to confirm an action, driven by the confirmation service.
+### ng API
+- `key`: string | undefined
+### Accessibility
+Roles: alertdialog
+
+## ConfirmPopup
+Category: Overlay
+A popup anchored to an element that asks the user to confirm an action, driven by the confirmation service.
+### ng API
+- `key`: string | undefined
+### Accessibility
+Roles: alertdialog
+
 ## ContextMenu
 Category: Overlay
 A menu shown at the pointer on right-click, on a target element or on the whole document
@@ -163,6 +220,10 @@ A menu shown at the pointer on right-click, on a target element or on the whole 
 - event `onItemSelect` (output)
 ### Accessibility
 Roles: menu, menuitem, separator
+
+## DataScroller
+Category: Data
+A list that loads more rows as the user scrolls, in the page or in its own container.
 
 ## DeferredContent
 Category: Container
@@ -217,6 +278,11 @@ A panel that slides in from an edge of the screen, optionally over a modal mask.
 - event `onHide` (output)
 ### Accessibility
 Roles: complementary
+
+## DynamicDialog
+Category: Overlay
+A host that renders dialogs opened at runtime through the dialog service.
+### ng API
 
 ## Fieldset
 Category: Container
@@ -402,6 +468,11 @@ A horizontal menu whose root items open panels of grouped columns
 ### Accessibility
 Roles: menubar, menu, menuitem, none, presentation
 
+## Mention
+Category: Form
+A textarea that suggests items when the user types a trigger character such as @.
+### Accessibility
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -454,6 +525,12 @@ Category: Form
 A checkbox that cycles through a list of options instead of two states.
 ### Accessibility
 Roles: checkbox
+
+## OrganizationChart
+Category: Data
+A tree diagram of nodes with optional selection and collapsible branches.
+### Accessibility
+Roles: tree, treeitem, group
 
 ## OverlayBadge
 Category: Misc
