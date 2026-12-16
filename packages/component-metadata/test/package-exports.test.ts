@@ -19,7 +19,7 @@ describe("whole-set validation (cross-record checks)", () => {
     }
   });
 
-  it("contains exactly the 8 proof-set components plus the Card family, no more, no fewer", () => {
+  it("contains exactly the 8 proof-set components plus the records added under #289, no more, no fewer", () => {
     const names = ALL_COMPONENTS.map((c) => c.name).sort();
     expect(names).toEqual([
       "Avatar",
@@ -28,11 +28,19 @@ describe("whole-set validation (cross-record checks)", () => {
       "Button",
       "Card",
       "Checkbox",
+      "Chip",
       "Dialog",
+      "Divider",
+      "Fieldset",
       "Menu",
       "Paginator",
+      "ProgressBar",
+      "ProgressSpinner",
       "Scroller",
+      "Skeleton",
       "Table",
+      "Tag",
+      "Toolbar",
       "Tooltip",
     ]);
   });
