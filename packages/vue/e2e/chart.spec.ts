@@ -26,7 +26,7 @@ for (const [story, label] of [
 ] as const) {
   test(`Vue/Chart ${story}: draws and is labelled`, async ({ page }) => {
     await page.goto(storyUrl(`${PREFIX}-chart--${story}`));
-    const canvas = page.locator(".p-chart canvas");
+    const canvas = page.locator(".u-chart canvas");
     await expect(canvas).toHaveCount(1);
     await expect(canvas).toHaveAttribute("role", "img");
     await expect(canvas).toHaveAttribute("aria-label", label);
@@ -36,7 +36,7 @@ for (const [story, label] of [
 
 test("Vue/Chart bar: a real click on a bar emits select", async ({ page }) => {
   await page.goto(storyUrl(`${PREFIX}-chart--bar`));
-  const canvas = page.locator(".p-chart canvas");
+  const canvas = page.locator(".u-chart canvas");
   await expect.poll(() => paintedPixels(page)).toBeGreaterThan(500);
   await expect(page.getByTestId("selected")).toHaveText("none");
   const box = (await canvas.boundingBox())!;
@@ -52,3 +52,15 @@ for (const story of ["line", "bar", "pie"] as const) {
     await runAccessibilityScan(page, testInfo, `${PREFIX}-chart--${story}`);
   });
 }
+
+test("Vue/Chart line: the canvas follows its container when the container is resized", async ({
+  page,
+}) => {
+  await page.goto(storyUrl(`${PREFIX}-chart--line`));
+  const canvas = page.locator(".u-chart canvas");
+  await expect.poll(() => paintedPixels(page)).toBeGreaterThan(500);
+  const wide = (await canvas.boundingBox())!.width;
+  await page.locator(".u-chart").evaluate((el) => ((el as HTMLElement).style.width = "240px"));
+  await expect.poll(async () => (await canvas.boundingBox())!.width).toBeLessThan(wide - 100);
+  await expect.poll(() => paintedPixels(page)).toBeGreaterThan(500);
+});
