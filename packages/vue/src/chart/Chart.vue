@@ -14,10 +14,10 @@
 </template>
 <script>
 // Ultimate-owned adaptation of PrimeVue's `Chart` (a Chart.js wrapper). Differences
-// from Prime, all approved in Spec A1: a default `role="img"` with `ariaLabel`/
+// from Prime, all recorded in ADR-109: a default `role="img"` with `ariaLabel`/
 // `ariaLabelledBy`; `type`/`data`/`options`/`plugins` all reinitialize; `options` is
 // cloned and never mutated; `loaded` only fires with a real instance; a late import
-// after unmount is ignored; no `generateLegend` (absent from Chart.js 4, ADR in Task 8).
+// after unmount is ignored; no `generateLegend` (absent from Chart.js 4, ADR-109).
 import { createBaseChart } from "./BaseChart";
 import { toRaw } from "vue";
 import { chartRootStyle } from "./chart-style";

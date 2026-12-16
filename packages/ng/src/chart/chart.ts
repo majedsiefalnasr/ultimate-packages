@@ -66,7 +66,7 @@ interface ChartInstance {
 
 /**
  * Ultimate-owned adaptation of PrimeNG's `UIChart` (a Chart.js wrapper).
- * Differences from Prime, approved in Spec A1: `chart.js` is imported lazily
+ * Differences from Prime, recorded in ADR-109: `chart.js` is imported lazily
  * (an optional peer) with an unmount race guard; the canvas has `role="img"`
  * plus `ariaLabel`/`ariaLabelledBy`; `type`/`data`/`options`/`plugins` all
  * reinitialize the chart; `options` is cloned and never mutated; no

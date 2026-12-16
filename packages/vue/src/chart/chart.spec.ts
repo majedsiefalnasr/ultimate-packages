@@ -55,9 +55,9 @@ beforeEach(() => {
 });
 
 describe("UChart rendering", () => {
-  it("renders a root with class p-chart and a canvas with role img", async () => {
+  it("renders a root with class u-chart and a canvas with role img", async () => {
     const w = await mountChart();
-    expect(w.classes()).toContain("p-chart");
+    expect(w.classes()).toContain("u-chart");
     expect(w.attributes("style")).toContain("position: relative");
     const canvas = w.find("canvas");
     expect(canvas.attributes("role")).toBe("img");

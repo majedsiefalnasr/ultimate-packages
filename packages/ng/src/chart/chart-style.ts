@@ -1,10 +1,10 @@
 /**
  * Prime ships no Chart CSS or design tokens, so the style module is only the
  * root class. The root's inline layout style lives on the host binding in
- * `chart.ts` (Spec A1-b).
+ * `chart.ts` (ADR-109).
  */
 const classes = {
-  root: "p-chart",
+  root: "u-chart u-component",
 };
 
 /** `UBaseComponent`-shaped style module for `UChart`. */

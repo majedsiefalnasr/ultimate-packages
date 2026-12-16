@@ -106,7 +106,7 @@ describe("UChart", () => {
     const canvas = root.querySelector("canvas") as HTMLCanvasElement;
     expect(canvas.getAttribute("role")).toBe("img");
     expect(canvas.getAttribute("aria-label")).toBe("Sales chart");
-    expect(root.classList.contains("p-chart")).toBe(true);
+    expect(root.classList.contains("u-chart")).toBe(true);
     expect(root.style.position).toBe("relative");
     expect(root.style.display).toBe("block");
     expect(root.style.width).toBe("30rem");

@@ -13,7 +13,7 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  *   `{ originalEvent, element, dataset }`; modeled as the "select" EventFact.
  * - Vue's `Chart.vue` declares `emits: ["select", "loaded"]`. `select` is the
  *   same concept as Angular's `onDataSelect`; `loaded` fires only with a real
- *   Chart.js instance (Spec A1-d) and is Vue-only.
+ *   Chart.js instance (ADR-109) and is Vue-only.
  * - React's `UChart` has no event prop: a click is read through the ref
  *   handle's `getChart()` (D-5, ADR-109), so no EventFact is recorded.
  *

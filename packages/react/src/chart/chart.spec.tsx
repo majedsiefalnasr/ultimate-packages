@@ -52,10 +52,10 @@ beforeEach(() => {
 });
 
 describe("UChart rendering", () => {
-  it("renders a p-chart root with a relative position and a canvas with role img", async () => {
+  it("renders a u-chart root with a relative position and a canvas with role img", async () => {
     const { container } = await renderChart();
     const root = container.firstElementChild as HTMLElement;
-    expect(root.classList.contains("p-chart")).toBe(true);
+    expect(root.classList.contains("u-chart")).toBe(true);
     expect(root.style.position).toBe("relative");
     expect(root.querySelector("canvas")!.getAttribute("role")).toBe("img");
   });
@@ -88,7 +88,7 @@ describe("UChart rendering", () => {
     const root = container.firstElementChild as HTMLElement;
     expect(root.id).toBe("c1");
     expect(root.classList.contains("mine")).toBe(true);
-    expect(root.classList.contains("p-chart")).toBe(true);
+    expect(root.classList.contains("u-chart")).toBe(true);
     expect(root.style.margin).toBe("4px");
     expect(root.style.position).toBe("relative");
     expect(root.getAttribute("data-x")).toBe("1");
@@ -96,7 +96,7 @@ describe("UChart rendering", () => {
 
   it("drops the component class when unstyled", async () => {
     const { container } = await renderChart({ unstyled: true });
-    expect((container.firstElementChild as HTMLElement).classList.contains("p-chart")).toBe(false);
+    expect((container.firstElementChild as HTMLElement).classList.contains("u-chart")).toBe(false);
   });
 });
 
@@ -240,7 +240,7 @@ describe("UChart pt", () => {
     const root = container.firstElementChild as HTMLElement;
     expect(root.id).toBe("r");
     expect(root.classList.contains("extra")).toBe(true);
-    expect(root.classList.contains("p-chart")).toBe(true);
+    expect(root.classList.contains("u-chart")).toBe(true);
     expect(container.querySelector("canvas")!.getAttribute("data-test")).toBe("c");
   });
 });

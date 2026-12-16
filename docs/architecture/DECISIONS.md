@@ -2577,10 +2577,10 @@ Standing rulings applied: `chart.js` and `quill` as optional peers (ADR-055); `p
 
 **Decision.**
 
-1. **Lazy optional peer.** `chart.js/auto` is imported on first mount through one function per framework (`load-chart.ts`). A missing package logs one clear error naming the peer and the install command.
+1. **Lazy optional peer.** `chart.js/auto` is imported on first mount through one function per framework (`load-chart.ts`). A missing package logs one clear error (`console.error`, nothing is thrown) naming the peer and the install command; the component stays empty.
 2. **Race guard.** A late import after unmount, or after a newer initialisation started, is ignored. Prime leaks the chart in Vue and has no guard in Angular.
 3. **`generateLegend` omitted (row 13).** None of the three components exposes it. Consumers use the Chart.js legend plugin through `options.plugins.legend`.
-4. **Styling (row 23).** The root keeps the `p-chart` class and an inline layout style (`position: relative`; Angular adds `display: block`, `width` and `height`). No stylesheet is added to `@ultimate/uix-styles`, and no Aura tokens are read.
+4. **Styling (row 23).** The root carries `u-chart u-component` (the repo-wide `u-*` convention of ADR-081 and ADR-082; Chart is new, so it has no earlier `p-*` class to preserve) and an inline layout style (`position: relative`; Angular and React also apply `width` and `height`, and Angular adds `display: block`). No stylesheet is added to `@ultimate/uix-styles`, and no Aura tokens are read.
 5. **Angular.** `UChart` takes `type`, `data`, `options`, `plugins`, string `width` and `height`, `responsive`, `ariaLabel` and `ariaLabelledBy`. `onDataSelect` carries `{ originalEvent, element, dataset }`. The public `chart` property and `getCanvas`, `getBase64Image`, `refresh` and `reinit` are exposed. `pt` sections are `host`, `root` and `canvas`. The loader is the injection token `U_CHART_LOADER`, so tests and consumers can replace it.
 6. **Vue.** `UChart` emits `select` and `loaded` and exposes `getCanvas`, `getChart`, `getBase64Image`, `refresh` and `reinit`. `width` and `height` are numbers (defaults 300 and 150).
 7. **React.** `UChart` is a `forwardRef` component with a handle (`getCanvas`, `getChart`, `getBase64Image`, `getElement`, `refresh`). It has no `select`, `loaded` or `reinit`; consumers read the chart through the ref.
@@ -2592,13 +2592,18 @@ Standing rulings applied: `chart.js` and `quill` as optional peers (ADR-055); `p
 3. The click handler uses `getElementsAtEventForMode(event, 'nearest', { intersect: true }, false)` for the element and `'dataset'` for the dataset, as Prime does.
 4. PrimeReact's script-tag global `Chart` fallback (PrimeReact #3059) is not ported.
 5. `cloneOptions` is copied in each framework package; there is no shared helper.
+6. Angular omits the canvas `width` and `height` attributes whenever `responsive` is on, even when `width` is set (Prime omits them only when `responsive` is on and `width` is unset); the root `width` and `height` styles still apply.
+7. The select event fires on a click that hits a data element. Angular tests `element.length > 0 || dataset.length > 0`, Vue tests `element[0]`; the two agree for real Chart.js clicks.
+8. React reinitialises the chart whenever the reference of `data`, `options` or `plugins` changes, so inline literals recreate it on every parent render; pass stable references.
 
 **Classification after this ticket (source re-read; not browser-verified for every row).**
 
 - Angular: C 17, P 1, I 1, N-A 1, N 3. Open P: row 20 `ptOptions` (ADR-080). I: row 13. N-A: row 23. N: rows 10, 17 and 18.
 - React: C 15, P 1, I 1, N-A 1, N 5. Open P: row 20. I: row 13. N-A: row 23. N: rows 9, 10, 12, 18 and 22.
 - Vue: C 18, P 1, I 1, N-A 1, N 2. Open P: row 20. I: row 13. N-A: row 23. N: rows 17 and 18.
-- All other rows were M (the component did not exist) and are now C. Rows 20 to 22 are inherited from the base component; the Angular and Vue chart specs do not test them (React's spec mentions them twice), so that evidence is weak.
+- All other rows were M (the component did not exist) and are now C. Rows 20 to 22 are inherited from the base component; the Angular and Vue chart specs do not test them (React's spec mentions them twice), so that evidence was weak until the `chart-gaps.spec.*` files added tests for `pt`, `ptOptions`, `unstyled` and `dt` (React has no `dt`).
 - Row 13 is I because the omission is a recorded intentional divergence (D-1). Row 23 is N-A because Prime ships no Chart CSS or tokens (A1-b). Both letters were ruled by the user.
 
-**Browser checks.** Real `chart.js` 4.6.3 in Chromium: the canvas is painted, labelled and `role="img"`, and a real click on a bar reaches the selection callback (Vue 4 of 4, React 12 of 12 over three repeats, Angular 7 of 7). Firefox and WebKit have not been run yet.
+**Browser checks.** Real `chart.js` 4.6.3 in Chromium, Firefox and WebKit: the canvas is painted, labelled and `role="img"`, it follows its container when the container is resized, a real click on a bar changes the story's selected value (Vue and Angular `select` event; React through the ref handle, since React has no select callback), and the axe scans show only the baselined Storybook shell findings. The last run passed 48 of 48 browser tests (six framework and engine projects: each framework in Chromium, plus Vue in Firefox, React and Angular in WebKit)..
+
+**Not covered.** There is no Prime rendered comparison for Chart (it draws into a canvas), so `PARITY_PLAYBOOK.md` has no Chart entry. The behaviour of `ptOptions` stays P (ADR-080). The full-suite size gate is red for reasons Chart does not cause (see the source disclosure in `PROVENANCE.md`).

@@ -369,7 +369,7 @@
     "originalPath": "components/lib/chip/package.json",
     "ultimateDestination": "packages/react/src/chip/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeReact 10.9.9 chip/ directory's entry is a package.json pointing at built chip files; this barrel shares only the exported component (UChip, plus its props type). Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeReact 10.9.9 chip/ directory's entry is a package.json pointing at built chip files; this barrel shares only the exported component (UChip, plus its props type). Added in c42f709d."
   },
   {
     "originalPath": "components/lib/tag/Tag.js",
@@ -399,7 +399,7 @@
     "originalPath": "components/lib/tag/package.json",
     "ultimateDestination": "packages/react/src/tag/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeReact 10.9.9 tag/ directory's entry is a package.json pointing at built tag files; this barrel shares only the exported component (UTag, plus its props type). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeReact 10.9.9 tag/ directory's entry is a package.json pointing at built tag files; this barrel shares only the exported component (UTag, plus its props type). Added in be9f35e4."
   },
   {
     "originalPath": "components/lib/divider/Divider.js",
@@ -411,7 +411,7 @@
     "originalPath": "components/lib/divider/package.json",
     "ultimateDestination": "packages/react/src/divider/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeReact 10.9.9 divider/ directory's entry is a package.json pointing at built divider files; this barrel shares only the exported component (UDivider, plus its props type). Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeReact 10.9.9 divider/ directory's entry is a package.json pointing at built divider files; this barrel shares only the exported component (UDivider, plus its props type). Added in c42f709d."
   },
   {
     "originalPath": "components/lib/toolbar/Toolbar.js",
@@ -423,7 +423,7 @@
     "originalPath": "components/lib/toolbar/package.json",
     "ultimateDestination": "packages/react/src/toolbar/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeReact 10.9.9 toolbar/ directory's entry is a package.json pointing at built toolbar files; this barrel shares only the exported component (UToolbar, plus its props type). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeReact 10.9.9 toolbar/ directory's entry is a package.json pointing at built toolbar files; this barrel shares only the exported component (UToolbar, plus its props type). Added in be9f35e4."
   },
   {
     "originalPath": "components/lib/divider/DividerBase.js",
@@ -789,13 +789,13 @@
     "originalPath": "components/lib/chart/Chart.js",
     "ultimateDestination": "packages/react/src/chart/chart.tsx",
     "modificationStatus": "adapted",
-    "modificationDescription": "Adapted from PrimeReact 10.9.9 Chart.js (Chart.js wrapper). Spec A1: reinit only when type/data/options/plugins change (Prime recreates the chart on every render), options cloned not mutated, late-import guard on unmount and on a newer init, one clear error when the chart.js peer is missing, no generateLegend (absent from Chart.js 4), ariaLabel falls back to options.plugins.title.text as Prime does. The script-tag global Chart fallback (PrimeReact #3059) is not ported."
+    "modificationDescription": "Adapted from PrimeReact 10.9.9 Chart.js (Chart.js wrapper). ADR-109: reinit only when type/data/options/plugins change (Prime recreates the chart on every render), options cloned not mutated, late-import guard on unmount and on a newer init, one clear error when the chart.js peer is missing, no generateLegend (absent from Chart.js 4), ariaLabel falls back to options.plugins.title.text as Prime does. The script-tag global Chart fallback (PrimeReact #3059) is not ported."
   },
   {
     "originalPath": "components/lib/chart/ChartBase.js",
     "ultimateDestination": "packages/react/src/chart/chart-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Adapted from PrimeReact 10.9.9 ChartBase css: root class p-chart; the position:relative rule is applied inline on the root. Prime ships no Chart tokens, so no uix-styles/chart exists (Spec A1-b)."
+    "modificationDescription": "Adapted from PrimeReact 10.9.9 ChartBase css: root class u-chart; the position:relative rule is applied inline on the root. Prime ships no Chart tokens, so no uix-styles/chart exists (ADR-109)."
   },
   {
     "originalPath": "n/a",

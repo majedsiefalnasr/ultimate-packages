@@ -66,7 +66,7 @@ const MISSING_PEER =
 /**
  * Ultimate-owned adaptation of PrimeReact's `Chart` (a Chart.js wrapper; real
  * source: `components/lib/chart/Chart.js`). Differences from Prime, approved in
- * Spec A1: `type`/`data`/`options`/`plugins` reinitialize only when one changes
+ * ADR-109: `type`/`data`/`options`/`plugins` reinitialize only when one changes
  * (Prime re-creates the chart on every render); `options` is cloned; a late
  * import after unmount or after a newer init is ignored; a missing `chart.js`
  * peer reports one clear error; no `generateLegend` (absent from Chart.js 4).

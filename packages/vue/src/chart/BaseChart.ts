@@ -2,7 +2,7 @@ import { defineComponent } from "vue";
 import { createBaseComponent } from "@ultimate/vue-core";
 import { chartStyleModule } from "./chart-style";
 // Props follow PrimeVue's BaseChart (type, data, options, plugins, width,
-// height, canvasProps) plus `ariaLabel`/`ariaLabelledBy` (Spec A1-a).
+// height, canvasProps) plus `ariaLabel`/`ariaLabelledBy` (ADR-109).
 export function createBaseChart() {
   return defineComponent({
     extends: createBaseComponent({ componentName: "chart", styleModule: chartStyleModule }),
