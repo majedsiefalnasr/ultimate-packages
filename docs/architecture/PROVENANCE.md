@@ -631,3 +631,43 @@ Ticket #250 (spec #167) closes the Card Phase 4 gap rows against the pinned orac
 - **React `card.tsx`.** Row 1–2: `header`, `title`, `subTitle` and `footer` accept a render function that receives the props. Row 5: `UCardProps` extends the div attributes (without `title`/`children`), so `id`, `style`, `aria-*`, `data-*` and events reach the root. Row 6: `.u-card-header img { width: 100% }` in `card-style.ts`; unit test checks the rule, no browser run. Rows 7–9: `pt` receives the full props, `ptOptions` is honoured, and `unstyled` is wired to `useComponentBase`. Row 11: `card-style.ts` reads the Aura `card` tokens through `dt()` (ADR-067), replacing the hard-coded `--u-card-*` values.
 - **Vue `Card.vue`.** Rows 5, 7–10 were already met by the inherited base and `ptmi('root')`; `card-gaps.spec.ts` adds the evidence for every `pt` section, root attributes, `unstyled` and `dt`. The `dt` and `ptOptions` evidence is weak in the same way as Angular. No source change.
 - **Browser checks.** `packages/react/e2e/card.spec.ts` (header image fills the header width, row 6) and `packages/ng/e2e/card.spec.ts` (a `UBlockUI` target mask covers the card, row 4; empty header and footer wrappers are not displayed, row 1) ran in Chromium and passed, against the new stories `HeaderImage`, `BlockedTarget` and `EmptyRegions`. Firefox and WebKit were not run, and no visual baselines were added. The hiding rule sits in the component `styles`, not in `card-style.ts`, because `packages/themes/test/g3b-upstream-fidelity.test.ts` pins that file to the audited upstream css. The `dt` and `ptOptions` unit evidence stays weak.
+
+### L0b Chart source disclosure
+
+Ticket #251 (spec #167) closes the Chart Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch7/chart.md` is unchanged; this section records the reclassification, and ADR-109 records the rulings. Row numbers follow the report. Evidence is unit tests (`chart.spec.*`) with a fake Chart.js, plus real-browser checks in Chromium (`packages/{ng,react,vue}/e2e/chart.spec.ts`) unless stated.
+
+- **Angular `chart.ts`.** New component. Rows 1 to 9, 11 to 16: canvas, `type`, `data`, `options`, `plugins`, string `width`/`height`, `responsive`, `ariaLabel`/`ariaLabelledBy` on a `role="img"` canvas, `onDataSelect` with `{ originalEvent, element, dataset }`, `refresh`, `reinit`, the public `chart` and `getCanvas`/`getBase64Image`. `chart.js/auto` is loaded lazily through `U_CHART_LOADER` (Prime imports it statically) with a guard for destroy and for a newer init. Rows 19 and 20: `pt` sections `host`, `root`, `canvas` through `UBind`.
+- **React `chart.tsx`.** New component. Rows 1 to 8, 11, 14 to 16: the same canvas, props and reinitialisation, with `ariaLabel` falling back to `options.plugins.title.text`. Row 17: `getElement` on the ref handle. The PrimeReact script-tag global fallback (#3059) is not ported.
+- **Vue `Chart.vue`.** New component. Rows 1 to 16: the same canvas, props, `select` and `loaded` (only with a real instance), and `getCanvas`, `getChart`, `getBase64Image`, `refresh`, `reinit`. Prime Vue leaks the chart when the import settles after unmount; this one does not.
+- **Options.** `options` is cloned and never mutated, in all three frameworks. `type`, `data`, `options` and `plugins` all reinitialise.
+- **Missing peer.** One tested error names the `chart.js` peer and the install command.
+
+  | Row | Item                | Ng  | React | Vue | Note                                                                             |
+  | --- | ------------------- | --- | ----- | --- | -------------------------------------------------------------------------------- |
+  | 01  | Canvas              | C   | C     | C   | Real Chromium: the canvas is painted                                             |
+  | 02  | `type`              | C   | C     | C   |                                                                                  |
+  | 03  | `data`              | C   | C     | C   | Reinitialises on change; Vue watches deeply                                      |
+  | 04  | `options`           | C   | C     | C   | Cloned, never mutated                                                            |
+  | 05  | `plugins`           | C   | C     | C   | Reinitialises on change                                                          |
+  | 06  | Width and height    | C   | C     | C   | Angular strings, Vue numbers (300 and 150)                                       |
+  | 07  | Responsive          | C   | C     | C   | Angular sets `maintainAspectRatio: false` on a copy when a size is set           |
+  | 08  | Accessibility       | C   | C     | C   | `role="img"` by default; Angular and Vue also `ariaLabelledBy`                   |
+  | 09  | Select callback     | C   | N     | C   | React has none (D-5); consumers read the chart through the ref                   |
+  | 10  | `loaded`            | N   | N     | C   | Angular and React have none in Prime or here                                     |
+  | 11  | `refresh`           | C   | C     | C   |                                                                                  |
+  | 12  | `reinit`            | C   | N     | C   | React reinitialises through prop changes                                         |
+  | 13  | `generateLegend`    | I   | I     | I   | Omitted: absent from Chart.js 4 (D-1, ADR-109)                                   |
+  | 14  | Chart instance      | C   | C     | C   | Angular `chart`; React and Vue `getChart`                                        |
+  | 15  | Canvas accessor     | C   | C     | C   |                                                                                  |
+  | 16  | `getBase64Image`    | C   | C     | C   |                                                                                  |
+  | 17  | `getElement`        | N   | C     | N   | React only                                                                       |
+  | 18  | Slots               | N   | N     | N   | Chart has no slots                                                               |
+  | 19  | `pt`                | C   | C     | C   | Sections `host`, `root`, `canvas` in Angular; `root`, `canvas` in React and Vue  |
+  | 20  | `ptOptions`         | P   | P     | P   | Stays P until the global `pt` source exists (ADR-080); no chart test             |
+  | 21  | `unstyled`          | C   | C     | C   | Inherited from the base. Weak evidence: only React's spec mentions it            |
+  | 22  | `dt`                | C   | N     | C   | Inherited from the base. Weak evidence: no chart test. PrimeReact has no `dt`    |
+  | 23  | Aura tokens and CSS | N-A | N-A   | N-A | Prime ships no Chart CSS or tokens; no `uix-styles/chart` module (A1-b, ADR-109) |
+
+- **Size.** The size gate measures the wrapper only (D-4). Built output: React 3.3 KB raw (1.3 KB gzip), Vue 5.1 KB (1.8 KB), Angular 11.8 KB (3.4 KB); none contains `chart.js` or `@kurkle/color`. The `chart.js/auto` cost (219 KB raw, 75 KB gzip, 65 KB brotli) is a consumer cost. `size:validate` is red on this branch for `ng-core`, `react-core`, `react`, `uix-styled` and `vue-core`, which is not attributed to Chart and was not measured before and after.
+- **Accessibility.** The axe scans of the line, bar and pie stories in all three frameworks show only the Storybook shell findings; 27 environmental rows were added to `ACCESSIBILITY_BASELINE.md` (`2f7b9aca`).
+- **Not run.** Firefox and WebKit browser checks. The full Angular unit suite. Row 20 to 22 behaviour (no tests for `ptOptions` or `dt` in Angular and Vue).
