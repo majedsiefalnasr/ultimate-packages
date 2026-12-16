@@ -1,4 +1,12 @@
 {
+  "Accordion": {
+    "ng": ["packages/ng/src/accordion/accordion.ts"],
+    "react": ["packages/react/src/accordion/accordion.tsx"],
+    "vue": [
+      "packages/vue/src/accordion/BaseAccordion.ts",
+      "packages/vue/src/accordion/Accordion.vue"
+    ]
+  },
   "AnimateOnScroll": {
     "ng": ["packages/ng/src/animate-on-scroll/animate-on-scroll.ts"]
   },
@@ -70,6 +78,16 @@
     "ng": ["packages/ng/src/divider/divider.ts"],
     "react": ["packages/react/src/divider/divider.tsx"],
     "vue": ["packages/vue/src/divider/BaseDivider.ts", "packages/vue/src/divider/Divider.vue"]
+  },
+  "Dock": {
+    "ng": ["packages/ng/src/dock/dock.ts"],
+    "react": ["packages/react/src/dock/dock.tsx"],
+    "vue": ["packages/vue/src/dock/BaseDock.ts", "packages/vue/src/dock/Dock.vue"]
+  },
+  "Drawer": {
+    "ng": ["packages/ng/src/drawer/drawer.ts"],
+    "react": ["packages/react/src/drawer/drawer.tsx"],
+    "vue": ["packages/vue/src/drawer/BaseDrawer.ts", "packages/vue/src/drawer/Drawer.vue"]
   },
   "Fieldset": {
     "ng": ["packages/ng/src/fieldset/fieldset.ts"],
@@ -171,6 +189,16 @@
       "packages/vue/src/paginator/Paginator.vue"
     ]
   },
+  "Panel": {
+    "ng": ["packages/ng/src/panel/panel.ts"],
+    "react": ["packages/react/src/panel/panel.tsx"],
+    "vue": ["packages/vue/src/panel/BasePanel.ts", "packages/vue/src/panel/Panel.vue"]
+  },
+  "Popover": {
+    "ng": ["packages/ng/src/popover/popover.ts"],
+    "react": ["packages/react/src/popover/popover.tsx"],
+    "vue": ["packages/vue/src/popover/BasePopover.ts", "packages/vue/src/popover/Popover.vue"]
+  },
   "ProgressBar": {
     "ng": ["packages/ng/src/progress-bar/progress-bar.ts"],
     "react": ["packages/react/src/progress-bar/progress-bar.tsx"],
@@ -245,6 +273,14 @@
     "ng": ["packages/ng/src/slider/slider.ts"],
     "react": ["packages/react/src/slider/slider.tsx"],
     "vue": ["packages/vue/src/slider/BaseSlider.ts", "packages/vue/src/slider/Slider.vue"]
+  },
+  "SpeedDial": {
+    "ng": ["packages/ng/src/speed-dial/speed-dial.ts"],
+    "react": ["packages/react/src/speed-dial/speed-dial.tsx"],
+    "vue": [
+      "packages/vue/src/speed-dial/BaseSpeedDial.ts",
+      "packages/vue/src/speed-dial/SpeedDial.vue"
+    ]
   },
   "Splitter": {
     "ng": ["packages/ng/src/splitter/splitter.ts"],
