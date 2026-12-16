@@ -24,6 +24,11 @@
       "import": "./dist/button/index.mjs",
       "default": "./dist/button/index.mjs"
     },
+    "./chart": {
+      "types": "./dist/chart/index.d.mts",
+      "import": "./dist/chart/index.mjs",
+      "default": "./dist/chart/index.mjs"
+    },
     "./checkbox": {
       "types": "./dist/checkbox/index.d.mts",
       "import": "./dist/checkbox/index.mjs",
@@ -499,9 +504,16 @@
     "@ultimate/vue-core": "workspace:*"
   },
   "peerDependencies": {
+    "chart.js": "^4.5",
     "vue": "^3.5.2"
   },
+  "peerDependenciesMeta": {
+    "chart.js": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "chart.js": "4.6.3",
     "@axe-core/playwright": "4.13.0",
     "@storybook/addon-a11y": "10.6.0",
     "@storybook/addon-docs": "10.6.0",

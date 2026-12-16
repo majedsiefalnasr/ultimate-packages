@@ -66,6 +66,9 @@ jobs:
       - name: Install-script policy check
         if: ${{ !cancelled() }}
         run: pnpm run install-script-policy:validate
+      - name: Runtime dependency approval check
+        if: ${{ !cancelled() }}
+        run: pnpm run runtime-dependency-approval:validate
 
       - name: Lint
         if: ${{ !cancelled() }}

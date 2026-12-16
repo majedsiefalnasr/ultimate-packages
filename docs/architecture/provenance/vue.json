@@ -921,7 +921,7 @@
     "originalPath": "packages/primevue/src/chip/package.json",
     "ultimateDestination": "packages/vue/src/chip/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeVue 4.5.5 chip/ directory's entry is a package.json pointing at Chip.vue; this barrel shares only the exported component (UChip, plus createBaseChip). Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeVue 4.5.5 chip/ directory's entry is a package.json pointing at Chip.vue; this barrel shares only the exported component (UChip, plus createBaseChip). Added in c42f709d."
   },
   {
     "originalPath": "packages/primevue/src/tag/Tag.vue",
@@ -939,7 +939,7 @@
     "originalPath": "packages/primevue/src/tag/package.json",
     "ultimateDestination": "packages/vue/src/tag/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeVue 4.5.5 tag/ directory's entry is a package.json pointing at Tag.vue; this barrel shares only the exported component (UTag, plus createBaseTag). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeVue 4.5.5 tag/ directory's entry is a package.json pointing at Tag.vue; this barrel shares only the exported component (UTag, plus createBaseTag). Added in be9f35e4."
   },
   {
     "originalPath": "packages/primevue/src/divider/Divider.vue",
@@ -957,7 +957,7 @@
     "originalPath": "packages/primevue/src/divider/package.json",
     "ultimateDestination": "packages/vue/src/divider/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeVue 4.5.5 divider/ directory's entry is a package.json pointing at Divider.vue; this barrel shares only the exported component (UDivider, plus createBaseDivider). Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeVue 4.5.5 divider/ directory's entry is a package.json pointing at Divider.vue; this barrel shares only the exported component (UDivider, plus createBaseDivider). Added in c42f709d."
   },
   {
     "originalPath": "packages/primevue/src/toolbar/Toolbar.vue",
@@ -975,7 +975,7 @@
     "originalPath": "packages/primevue/src/toolbar/package.json",
     "ultimateDestination": "packages/vue/src/toolbar/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeVue 4.5.5 toolbar/ directory's entry is a package.json pointing at Toolbar.vue; this barrel shares only the exported component (UToolbar, plus createBaseToolbar). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeVue 4.5.5 toolbar/ directory's entry is a package.json pointing at Toolbar.vue; this barrel shares only the exported component (UToolbar, plus createBaseToolbar). Added in be9f35e4."
   },
   {
     "originalPath": "packages/primevue/src/card/Card.vue",
@@ -1402,5 +1402,47 @@
     "ultimateDestination": "packages/vue/src/radio-button/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "packages/primevue/src/chart/Chart.vue",
+    "ultimateDestination": "packages/vue/src/chart/Chart.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 Chart.vue (Chart.js wrapper). ADR-109: default role=img with ariaLabel/ariaLabelledBy, type/data/options/plugins all reinitialize, options cloned not mutated, loaded only with a real instance, late-import-after-unmount guard, missing chart.js peer reports one clear error, no generateLegend (absent from Chart.js 4)."
+  },
+  {
+    "originalPath": "packages/primevue/src/chart/BaseChart.vue",
+    "ultimateDestination": "packages/vue/src/chart/BaseChart.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 BaseChart.vue props (type, data, options, plugins, width 300, height 150, canvasProps) on createBaseComponent, plus ariaLabel and ariaLabelledBy."
+  },
+  {
+    "originalPath": "packages/primevue/src/chart/style/ChartStyle.js",
+    "ultimateDestination": "packages/vue/src/chart/chart-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 ChartStyle: root class u-chart and inline position:relative. Prime ships no Chart CSS or Aura tokens, so no uix-styles/chart exists (ADR-109)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/load-chart.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored lazy loader for the optional chart.js peer."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/chart.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored tests."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/chart.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored stories (line, bar, pie)."
   }
 ]

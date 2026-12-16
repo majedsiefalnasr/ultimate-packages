@@ -915,7 +915,7 @@
     "originalPath": "packages/primeng/src/chip/public_api.ts",
     "ultimateDestination": "packages/ng/src/chip/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeNG 21.1.9 chip/ entry public_api.ts re-exports primeng/types/chip, ./chip and ./style/chipstyle with export *; this barrel shares only the component re-export (export { UChip } from ./chip), not upstream's re-export structure. Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeNG 21.1.9 chip/ entry public_api.ts re-exports primeng/types/chip, ./chip and ./style/chipstyle with export *; this barrel shares only the component re-export (export { UChip } from ./chip), not upstream's re-export structure. Added in c42f709d."
   },
   {
     "originalPath": "packages/primeng/src/tag/tag.ts",
@@ -927,7 +927,7 @@
     "originalPath": "packages/primeng/src/tag/public_api.ts",
     "ultimateDestination": "packages/ng/src/tag/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeNG 21.1.9 tag/ entry public_api.ts re-exports primeng/types/tag, ./tag and ./style/tagstyle with export *; this barrel shares only the component re-export (export { UTag } from ./tag). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeNG 21.1.9 tag/ entry public_api.ts re-exports primeng/types/tag, ./tag and ./style/tagstyle with export *; this barrel shares only the component re-export (export { UTag } from ./tag). Added in be9f35e4."
   },
   {
     "originalPath": "packages/primeng/src/divider/divider.ts",
@@ -939,7 +939,7 @@
     "originalPath": "packages/primeng/src/divider/public_api.ts",
     "ultimateDestination": "packages/ng/src/divider/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeNG 21.1.9 divider/ entry public_api.ts re-exports ./divider and ./style/dividerstyle with export *; this barrel shares only the component re-export (export { UDivider } from ./divider). Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeNG 21.1.9 divider/ entry public_api.ts re-exports ./divider and ./style/dividerstyle with export *; this barrel shares only the component re-export (export { UDivider } from ./divider). Added in c42f709d."
   },
   {
     "originalPath": "packages/primeng/src/toolbar/toolbar.ts",
@@ -951,7 +951,7 @@
     "originalPath": "packages/primeng/src/toolbar/public_api.ts",
     "ultimateDestination": "packages/ng/src/toolbar/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeNG 21.1.9 toolbar/ entry public_api.ts re-exports primeng/types/toolbar, ./toolbar and ./style/toolbarstyle with export *; this barrel shares only the component re-export (export { UToolbar } from ./toolbar). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeNG 21.1.9 toolbar/ entry public_api.ts re-exports primeng/types/toolbar, ./toolbar and ./style/toolbarstyle with export *; this barrel shares only the component re-export (export { UToolbar } from ./toolbar). Added in be9f35e4."
   },
   {
     "originalPath": "packages/primeng/src/card/card.ts",
@@ -1240,5 +1240,47 @@
     "ultimateDestination": "packages/ng/src/radio-button/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "packages/primeng/src/chart/chart.ts",
+    "ultimateDestination": "packages/ng/src/chart/chart.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeNG 21.1.9 chart.ts (UIChart, a Chart.js wrapper). ADR-109: chart.js is imported lazily through U_CHART_LOADER (Prime imports it statically) with a race guard on destroy and on a newer init; type/data/options/plugins/responsive all reinitialize (Prime reinitializes on data/options only); options is cloned, never mutated; canvas role=img with ariaLabel/ariaLabelledBy; onDataSelect carries {originalEvent, element, dataset}; one clear error when the chart.js peer is missing; no generateLegend (absent from Chart.js 4); no loaded output, getElement or templates (rows 10, 17, 18 stay N). Ultimate wires uBind pt sections host/root/canvas."
+  },
+  {
+    "originalPath": "packages/primeng/src/chart/style/chartstyle.ts",
+    "ultimateDestination": "packages/ng/src/chart/chart-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeNG 21.1.9 chartstyle.ts: root class u-chart only. Prime ships no Chart tokens, so no uix-styles/chart exists; the root layout (display:block, position:relative, width, height) is a host style binding in chart.ts (ADR-109)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/load-chart.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored lazy loader for the optional chart.js peer."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/chart.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored tests."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/chart.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored stories (line, bar, pie)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/chart/ng-package.json",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored secondary entry point for @ultimate/ng/chart."
   }
 ]
