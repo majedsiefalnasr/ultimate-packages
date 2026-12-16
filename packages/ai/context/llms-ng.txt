@@ -26,6 +26,29 @@ A small status or count label with severity and size modifiers; an empty value r
 - `value`: string | number | null
 - `badgeDisabled`: boolean
 
+## BlockUI
+Category: Misc
+A mask that blocks interaction with a region, or the whole screen, while it is busy.
+### ng API
+- `blocked`: boolean
+- `autoZIndex`: boolean
+- `baseZIndex`: number
+- `fullScreen`: boolean
+- event `onBlocked` (output)
+- event `onUnblocked` (output)
+### Accessibility
+
+## Breadcrumb
+Category: Navigation
+A trail of links that shows where the current page sits in a hierarchy.
+### ng API
+- `model`: UMenuItem[]
+- `home`: UMenuItem | undefined
+- `homeAriaLabel`: string | undefined
+- event `onItemClick` (output)
+### Accessibility
+Roles: separator
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -149,6 +172,18 @@ Category: Form
 A wrapper that places a label inside the top edge of its input.
 ### ng API
 
+## Inplace
+Category: Misc
+A region that shows display content and switches to edit content on activation.
+### ng API
+- `active`: boolean
+- `disabled`: boolean
+- `preventClick`: boolean
+- event `onActivate` (output)
+- event `onDeactivate` (output)
+### Accessibility
+Roles: button
+
 ## InputGroup
 Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
@@ -166,6 +201,31 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - `closeOnEscape`: boolean
 - event `onShow` (output)
 - event `onHide` (output)
+
+## Message
+Category: Misc
+An inline message with a severity, an optional icon and an optional close button.
+### ng API
+- `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast"
+- `closable`: boolean
+- `icon`: string | undefined
+- `closeIcon`: string | undefined
+- `life`: number | undefined
+- `closeAriaLabel`: string
+- event `onClose` (output)
+### Accessibility
+Roles: alert
+
+## MeterGroup
+Category: Data
+A bar that shows several values as proportions of a total, horizontally or vertically.
+### ng API
+- `value`: UMeterItem[]
+- `min`: number
+- `max`: number
+- `orientation`: "horizontal" | "vertical"
+### Accessibility
+Roles: meter
 
 ## OverlayBadge
 Category: Misc
@@ -310,6 +370,31 @@ A small label with a severity color, an optional icon and an optional rounded sh
 - `value`: string | undefined
 - `icon`: string | undefined
 - `rounded`: boolean
+
+## Terminal
+Category: Misc
+A command-line style surface that shows a prompt and the responses to entered commands.
+### ng API
+- `welcomeMessage`: string | undefined
+- `prompt`: string
+### Accessibility
+
+## Timeline
+Category: Data
+A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+### ng API
+- `value`: T[]
+- `align`: "left" | "right" | "top" | "bottom"
+- `layout`: "vertical" | "horizontal"
+
+## ToggleButton
+Category: Form
+A button that toggles between an on state and an off state, each with its own label.
+### ng API
+- `onLabel`: string
+- `offLabel`: string
+- `fluid`: boolean
+### Accessibility
 
 ## Toolbar
 Category: Container

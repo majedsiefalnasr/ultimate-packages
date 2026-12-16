@@ -1,6 +1,8 @@
 Avatar (Misc): Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
 AvatarGroup (Misc): A layout wrapper that groups avatars with an overlapping arrangement.
 Badge (Misc): A small status or count label with severity and size modifiers; an empty value renders a dot.
+BlockUI (Misc): A mask that blocks interaction with a region, or the whole screen, while it is busy.
+Breadcrumb (Navigation): A trail of links that shows where the current page sits in a hierarchy.
 Button (Primitive): A clickable button control with optional icon, loading state, and severity/size/style modifiers.
 ButtonGroup (Misc): A wrapper that visually joins adjacent buttons into one group.
 Card (Container): A content container with optional header, title, subtitle, content and footer sections.
@@ -12,8 +14,11 @@ Fieldset (Container): A grouping container with a legend that can optionally be 
 FloatLabel (Form): A wrapper that floats a label over, in or on its input when the input has focus or a value.
 IconField (Form): A wrapper that positions an icon inside an input, on the left or the right.
 IftaLabel (Form): A wrapper that places a label inside the top edge of its input.
+Inplace (Misc): A region that shows display content and switches to edit content on activation.
 InputGroup (Form): A wrapper that joins inputs, buttons and addons into one visual group.
 Menu (Navigation): A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
+Message (Misc): An inline message with a severity, an optional icon and an optional close button.
+MeterGroup (Data): A bar that shows several values as proportions of a total, horizontally or vertically.
 OverlayBadge (Misc): A wrapper that overlays a badge on the corner of its content.
 Paginator (Data): A page-navigation control (first/prev/next/last plus numbered page links) driven by first/rows/totalRecords, used standalone or composed inside Table/DataView for paging.
 ProgressBar (Misc): A horizontal bar showing a determinate percentage or an indeterminate busy state.
@@ -24,5 +29,8 @@ Scroller (Data): A virtual-scroll windowing primitive that renders only the item
 Skeleton (Misc): A placeholder shape shown while content loads, with an optional wave animation.
 Table (Data): Table renders tabular data with sorting, filtering, selection, pagination, virtualization, and row/cell editing.
 Tag (Misc): A small label with a severity color, an optional icon and an optional rounded shape.
+Terminal (Misc): A command-line style surface that shows a prompt and the responses to entered commands.
+Timeline (Data): A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+ToggleButton (Form): A button that toggles between an on state and an off state, each with its own label.
 Toolbar (Container): A container that arranges content in start, center and end regions.
 Tooltip (Overlay): Shows advisory content next to a host/target element on hover or focus. An attribute directive in Angular and Vue; a target-based component in React.

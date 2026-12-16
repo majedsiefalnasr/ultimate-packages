@@ -25,6 +25,29 @@ A small status or count label with severity and size modifiers; an empty value r
 - `severity`: String
 - `size`: String
 
+## BlockUI
+Category: Misc
+A mask that blocks interaction with a region, or the whole screen, while it is busy.
+### vue API
+- `blocked`: Boolean
+- `fullScreen`: Boolean
+- `baseZIndex`: Number
+- `autoZIndex`: Boolean
+- event `blocked` (emit)
+- event `unblocked` (emit)
+### Accessibility
+
+## Breadcrumb
+Category: Navigation
+A trail of links that shows where the current page sits in a hierarchy.
+### vue API
+- `model`: Array
+- `home`: Object
+- `homeAriaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: separator
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -164,6 +187,19 @@ Category: Form
 A wrapper that places a label inside the top edge of its input.
 ### vue API
 
+## Inplace
+Category: Misc
+A region that shows display content and switches to edit content on activation.
+### vue API
+- `active`: Boolean
+- `disabled`: Boolean
+- `preventClick`: Boolean
+- event `open` (emit)
+- event `close` (emit)
+- event `update:active` (emit)
+### Accessibility
+Roles: button
+
 ## InputGroup
 Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
@@ -183,6 +219,31 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - `ariaLabelledby`: String
 - event `show` (emit)
 - event `hide` (emit)
+
+## Message
+Category: Misc
+An inline message with a severity, an optional icon and an optional close button.
+### vue API
+- `severity`: String
+- `closable`: Boolean
+- `life`: Number
+- `icon`: String
+- `closeIcon`: String
+- `closeAriaLabel`: String
+- event `close` (emit)
+### Accessibility
+Roles: alert
+
+## MeterGroup
+Category: Data
+A bar that shows several values as proportions of a total, horizontally or vertically.
+### vue API
+- `value`: Array
+- `min`: Number
+- `max`: Number
+- `orientation`: String
+### Accessibility
+Roles: meter
 
 ## OverlayBadge
 Category: Misc
@@ -324,6 +385,40 @@ A small label with a severity color, an optional icon and an optional rounded sh
 - `value`: String
 - `icon`: String
 - `rounded`: Boolean
+
+## Terminal
+Category: Misc
+A command-line style surface that shows a prompt and the responses to entered commands.
+### vue API
+- `welcomeMessage`: String
+- `prompt`: String
+### Accessibility
+
+## Timeline
+Category: Data
+A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+### vue API
+- `value`: Array
+- `align`: String
+- `layout`: String
+
+## ToggleButton
+Category: Form
+A button that toggles between an on state and an off state, each with its own label.
+### vue API
+- `onIcon`: String
+- `offIcon`: String
+- `onLabel`: String
+- `offLabel`: String
+- `readonly`: Boolean
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `fluid`: Boolean
+- event `change` (emit)
+### Accessibility
 
 ## Toolbar
 Category: Container
