@@ -15,12 +15,12 @@ afterEach(() => {
 });
 
 describe("generateAllSkillFiles", () => {
-  it("writes exactly 75 Skill files, one per component in ALL_COMPONENTS, for an empty target directory", () => {
+  it("writes exactly 83 Skill files, one per component in ALL_COMPONENTS, for an empty target directory", () => {
     tempDir = mkdtempSync(join(tmpdir(), "ultimate-ai-test-"));
     const result = generateAllSkillFiles(tempDir);
 
     expect(result.errors).toEqual([]);
-    expect(result.written.length).toBe(75);
+    expect(result.written.length).toBe(83);
     for (const name of [
       "button",
       "checkbox",
