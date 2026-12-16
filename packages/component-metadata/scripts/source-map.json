@@ -1,8 +1,31 @@
 {
+  "Avatar": {
+    "ng": ["packages/ng/src/avatar/avatar.ts"],
+    "react": ["packages/react/src/avatar/avatar.tsx"],
+    "vue": ["packages/vue/src/avatar/BaseAvatar.ts", "packages/vue/src/avatar/Avatar.vue"]
+  },
+  "AvatarGroup": {
+    "ng": ["packages/ng/src/avatar-group/avatar-group.ts"],
+    "react": ["packages/react/src/avatar-group/avatar-group.tsx"],
+    "vue": [
+      "packages/vue/src/avatar-group/BaseAvatarGroup.ts",
+      "packages/vue/src/avatar-group/AvatarGroup.vue"
+    ]
+  },
+  "Badge": {
+    "ng": ["packages/ng/src/badge/badge.ts"],
+    "react": ["packages/react/src/badge/badge.tsx"],
+    "vue": ["packages/vue/src/badge/base-badge.ts"]
+  },
   "Button": {
     "ng": ["packages/ng/src/button/button.ts"],
     "react": ["packages/react/src/button/button.tsx"],
     "vue": ["packages/vue/src/button/base-button.ts"]
+  },
+  "Card": {
+    "ng": ["packages/ng/src/card/card.ts"],
+    "react": ["packages/react/src/card/card.tsx"],
+    "vue": ["packages/vue/src/card/BaseCard.ts", "packages/vue/src/card/Card.vue"]
   },
   "Checkbox": {
     "ng": ["packages/ng/src/checkbox/checkbox.ts"],

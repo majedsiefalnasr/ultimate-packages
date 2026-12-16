@@ -1,4 +1,8 @@
+Avatar (Misc): Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
+AvatarGroup (Misc): A layout wrapper that groups avatars with an overlapping arrangement.
+Badge (Misc): A small status or count label with severity and size modifiers; an empty value renders a dot.
 Button (Primitive): A clickable button control with optional icon, loading state, and severity/size/style modifiers.
+Card (Container): A content container with optional header, title, subtitle, content and footer sections.
 Checkbox (Form): A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
 Dialog (Overlay): A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
 Menu (Navigation): A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.

@@ -19,10 +19,14 @@ describe("whole-set validation (cross-record checks)", () => {
     }
   });
 
-  it("contains exactly the 8 proof-set components, no more, no fewer (this plan's own scope boundary)", () => {
+  it("contains exactly the 8 proof-set components plus the Card family, no more, no fewer", () => {
     const names = ALL_COMPONENTS.map((c) => c.name).sort();
     expect(names).toEqual([
+      "Avatar",
+      "AvatarGroup",
+      "Badge",
       "Button",
+      "Card",
       "Checkbox",
       "Dialog",
       "Menu",

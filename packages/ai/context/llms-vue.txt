@@ -1,3 +1,30 @@
+## Avatar
+Category: Misc
+Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
+### vue API
+- `label`: String
+- `icon`: String
+- `image`: String
+- `size`: String
+- `shape`: String
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `error` (emit)
+### Accessibility
+
+## AvatarGroup
+Category: Misc
+A layout wrapper that groups avatars with an overlapping arrangement.
+### vue API
+
+## Badge
+Category: Misc
+A small status or count label with severity and size modifiers; an empty value renders a dot.
+### vue API
+- `value`: String | Number
+- `severity`: String
+- `size`: String
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -26,6 +53,11 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `ariaLabel`: String
 - `tooltip`: String
 - `tooltipOptions`: Object
+
+## Card
+Category: Container
+A content container with optional header, title, subtitle, content and footer sections.
+### vue API
 
 ## Checkbox
 Category: Form
