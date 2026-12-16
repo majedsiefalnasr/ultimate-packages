@@ -4,6 +4,11 @@
     "react": ["packages/react/src/button/button.tsx"],
     "vue": ["packages/vue/src/button/base-button.ts"]
   },
+  "Chart": {
+    "ng": ["packages/ng/src/chart/chart.ts"],
+    "react": ["packages/react/src/chart/chart.tsx"],
+    "vue": ["packages/vue/src/chart/BaseChart.ts", "packages/vue/src/chart/Chart.vue"]
+  },
   "Checkbox": {
     "ng": ["packages/ng/src/checkbox/checkbox.ts"],
     "react": ["packages/react/src/checkbox/checkbox.tsx"],

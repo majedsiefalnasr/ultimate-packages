@@ -12,7 +12,7 @@ afterEach(() => vi.restoreAllMocks());
 describe("plannedPages", () => {
   it("plans one page per record per framework at packages/<fw>/src/<dir>/<dir>.api.mdx", () => {
     const pages = plannedPages(ALL_COMPONENTS, sourceMap);
-    expect(pages).toHaveLength(24);
+    expect(pages).toHaveLength(27);
     expect(pages[0].path).toBe(join(REPO_ROOT, "packages/ng/src/button/button.api.mdx"));
     expect(pages[0].contents).toContain('<Meta title="API/Button" />');
   });
@@ -22,7 +22,7 @@ describe("syncApiPages", () => {
   it("--check returns 0 for the committed API pages", () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     expect(syncApiPages(plannedPages(ALL_COMPONENTS, sourceMap), true)).toBe(0);
-    expect(log).toHaveBeenCalledWith("[docs] OK: 24 API page(s) up to date");
+    expect(log).toHaveBeenCalledWith("[docs] OK: 27 API page(s) up to date");
   });
 
   it("--check returns 1, names stale and absent pages, and writes nothing", () => {
