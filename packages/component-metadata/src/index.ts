@@ -1,4 +1,5 @@
 import type { ComponentMetadata } from "@ultimate/component-schema";
+import { ANIMATE_ON_SCROLL_METADATA } from "./records/animate-on-scroll";
 import { AVATAR_METADATA } from "./records/avatar";
 import { AVATAR_GROUP_METADATA } from "./records/avatar-group";
 import { BADGE_METADATA } from "./records/badge";
@@ -13,12 +14,14 @@ import { DIALOG_METADATA } from "./records/dialog";
 import { DIVIDER_METADATA } from "./records/divider";
 import { FIELDSET_METADATA } from "./records/fieldset";
 import { FLOAT_LABEL_METADATA } from "./records/float-label";
+import { FLUID_METADATA } from "./records/fluid";
 import { ICON_FIELD_METADATA } from "./records/icon-field";
 import { IFTA_LABEL_METADATA } from "./records/ifta-label";
 import { IMAGE_COMPARE_METADATA } from "./records/image-compare";
 import { INPLACE_METADATA } from "./records/inplace";
 import { INPUT_GROUP_METADATA } from "./records/input-group";
 import { INPUT_TEXT_METADATA } from "./records/input-text";
+import { KEY_FILTER_METADATA } from "./records/key-filter";
 import { KNOB_METADATA } from "./records/knob";
 import { MENU_METADATA } from "./records/menu";
 import { MESSAGE_METADATA } from "./records/message";
@@ -29,6 +32,7 @@ import { PROGRESS_BAR_METADATA } from "./records/progress-bar";
 import { PROGRESS_SPINNER_METADATA } from "./records/progress-spinner";
 import { RADIO_BUTTON_METADATA } from "./records/radio-button";
 import { RATING_METADATA } from "./records/rating";
+import { RIPPLE_METADATA } from "./records/ripple";
 import { SCROLL_PANEL_METADATA } from "./records/scroll-panel";
 import { SCROLL_TOP_METADATA } from "./records/scroll-top";
 import { SCROLLER_METADATA } from "./records/scroller";
@@ -37,6 +41,7 @@ import { SKELETON_METADATA } from "./records/skeleton";
 import { SLIDER_METADATA } from "./records/slider";
 import { SPLITTER_METADATA } from "./records/splitter";
 import { STEPS_METADATA } from "./records/steps";
+import { STYLE_CLASS_METADATA } from "./records/style-class";
 import { TABLE_METADATA } from "./records/table";
 import { TAG_METADATA } from "./records/tag";
 import { TERMINAL_METADATA } from "./records/terminal";
@@ -49,6 +54,7 @@ import { TOOLBAR_METADATA } from "./records/toolbar";
 import { TOOLTIP_METADATA } from "./records/tooltip";
 
 export const ALL_COMPONENTS: ComponentMetadata[] = [
+  ANIMATE_ON_SCROLL_METADATA,
   AVATAR_METADATA,
   AVATAR_GROUP_METADATA,
   BADGE_METADATA,
@@ -63,12 +69,14 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   DIVIDER_METADATA,
   FIELDSET_METADATA,
   FLOAT_LABEL_METADATA,
+  FLUID_METADATA,
   ICON_FIELD_METADATA,
   IFTA_LABEL_METADATA,
   IMAGE_COMPARE_METADATA,
   INPLACE_METADATA,
   INPUT_GROUP_METADATA,
   INPUT_TEXT_METADATA,
+  KEY_FILTER_METADATA,
   KNOB_METADATA,
   MENU_METADATA,
   MESSAGE_METADATA,
@@ -79,6 +87,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   PROGRESS_SPINNER_METADATA,
   RADIO_BUTTON_METADATA,
   RATING_METADATA,
+  RIPPLE_METADATA,
   SCROLL_PANEL_METADATA,
   SCROLL_TOP_METADATA,
   SCROLLER_METADATA,
@@ -87,6 +96,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   SLIDER_METADATA,
   SPLITTER_METADATA,
   STEPS_METADATA,
+  STYLE_CLASS_METADATA,
   TABLE_METADATA,
   TAG_METADATA,
   TERMINAL_METADATA,
