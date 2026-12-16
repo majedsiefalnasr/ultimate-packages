@@ -11,6 +11,8 @@ import { BREADCRUMB_METADATA } from "./records/breadcrumb";
 import { BUTTON_METADATA } from "./records/button";
 import { BUTTON_GROUP_METADATA } from "./records/button-group";
 import { CARD_METADATA } from "./records/card";
+import { CAROUSEL_METADATA } from "./records/carousel";
+import { CASCADE_SELECT_METADATA } from "./records/cascade-select";
 import { CHECKBOX_METADATA } from "./records/checkbox";
 import { CHIP_METADATA } from "./records/chip";
 import { COLOR_PICKER_METADATA } from "./records/color-picker";
@@ -27,6 +29,7 @@ import { DYNAMIC_DIALOG_METADATA } from "./records/dynamic-dialog";
 import { FIELDSET_METADATA } from "./records/fieldset";
 import { FLOAT_LABEL_METADATA } from "./records/float-label";
 import { FLUID_METADATA } from "./records/fluid";
+import { GALLERIA_METADATA } from "./records/galleria";
 import { ICON_FIELD_METADATA } from "./records/icon-field";
 import { IFTA_LABEL_METADATA } from "./records/ifta-label";
 import { IMAGE_METADATA } from "./records/image";
@@ -40,19 +43,23 @@ import { INPUT_OTP_METADATA } from "./records/input-otp";
 import { INPUT_TEXT_METADATA } from "./records/input-text";
 import { KEY_FILTER_METADATA } from "./records/key-filter";
 import { KNOB_METADATA } from "./records/knob";
+import { LISTBOX_METADATA } from "./records/listbox";
 import { MEGA_MENU_METADATA } from "./records/mega-menu";
 import { MENTION_METADATA } from "./records/mention";
 import { MENU_METADATA } from "./records/menu";
 import { MENUBAR_METADATA } from "./records/menubar";
 import { MESSAGE_METADATA } from "./records/message";
 import { METER_GROUP_METADATA } from "./records/meter-group";
+import { MULTI_SELECT_METADATA } from "./records/multi-select";
 import { MULTI_STATE_CHECKBOX_METADATA } from "./records/multi-state-checkbox";
+import { ORDER_LIST_METADATA } from "./records/order-list";
 import { ORGANIZATION_CHART_METADATA } from "./records/organization-chart";
 import { OVERLAY_BADGE_METADATA } from "./records/overlay-badge";
 import { PAGINATOR_METADATA } from "./records/paginator";
 import { PANEL_METADATA } from "./records/panel";
 import { PANEL_MENU_METADATA } from "./records/panel-menu";
 import { PASSWORD_METADATA } from "./records/password";
+import { PICK_LIST_METADATA } from "./records/pick-list";
 import { POPOVER_METADATA } from "./records/popover";
 import { PROGRESS_BAR_METADATA } from "./records/progress-bar";
 import { PROGRESS_SPINNER_METADATA } from "./records/progress-spinner";
@@ -62,6 +69,7 @@ import { RIPPLE_METADATA } from "./records/ripple";
 import { SCROLL_PANEL_METADATA } from "./records/scroll-panel";
 import { SCROLL_TOP_METADATA } from "./records/scroll-top";
 import { SCROLLER_METADATA } from "./records/scroller";
+import { SELECT_METADATA } from "./records/select";
 import { SELECT_BUTTON_METADATA } from "./records/select-button";
 import { SKELETON_METADATA } from "./records/skeleton";
 import { SLIDER_METADATA } from "./records/slider";
@@ -96,6 +104,8 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   BUTTON_METADATA,
   BUTTON_GROUP_METADATA,
   CARD_METADATA,
+  CAROUSEL_METADATA,
+  CASCADE_SELECT_METADATA,
   CHECKBOX_METADATA,
   CHIP_METADATA,
   COLOR_PICKER_METADATA,
@@ -112,6 +122,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   FIELDSET_METADATA,
   FLOAT_LABEL_METADATA,
   FLUID_METADATA,
+  GALLERIA_METADATA,
   ICON_FIELD_METADATA,
   IFTA_LABEL_METADATA,
   IMAGE_METADATA,
@@ -125,19 +136,23 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   INPUT_TEXT_METADATA,
   KEY_FILTER_METADATA,
   KNOB_METADATA,
+  LISTBOX_METADATA,
   MEGA_MENU_METADATA,
   MENTION_METADATA,
   MENU_METADATA,
   MENUBAR_METADATA,
   MESSAGE_METADATA,
   METER_GROUP_METADATA,
+  MULTI_SELECT_METADATA,
   MULTI_STATE_CHECKBOX_METADATA,
+  ORDER_LIST_METADATA,
   ORGANIZATION_CHART_METADATA,
   OVERLAY_BADGE_METADATA,
   PAGINATOR_METADATA,
   PANEL_METADATA,
   PANEL_MENU_METADATA,
   PASSWORD_METADATA,
+  PICK_LIST_METADATA,
   POPOVER_METADATA,
   PROGRESS_BAR_METADATA,
   PROGRESS_SPINNER_METADATA,
@@ -147,6 +162,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   SCROLL_PANEL_METADATA,
   SCROLL_TOP_METADATA,
   SCROLLER_METADATA,
+  SELECT_METADATA,
   SELECT_BUTTON_METADATA,
   SKELETON_METADATA,
   SLIDER_METADATA,

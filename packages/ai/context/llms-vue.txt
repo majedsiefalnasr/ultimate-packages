@@ -133,6 +133,42 @@ Category: Container
 A content container with optional header, title, subtitle, content and footer sections.
 ### vue API
 
+## Carousel
+Category: Media
+A region that shows a window of items with previous and next buttons, page indicators and optional autoplay.
+### vue API
+- `value`: Array
+- `page`: Number
+- `numVisible`: Number
+- `numScroll`: Number
+- `circular`: Boolean
+- `showIndicators`: Boolean
+- `showNavigators`: Boolean
+- `autoplayInterval`: Number
+- `orientation`: String
+- event `update:page` (emit)
+- event `page-change` (emit)
+### Accessibility
+Roles: region, group
+
+## CascadeSelect
+Category: Form
+A dropdown that picks one value from nested option groups shown as cascading lists.
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionGroupChildren`: String
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select` (emit)
+### Accessibility
+Roles: combobox, tree, treeitem, button
+
 ## Checkbox
 Category: Form
 A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
@@ -320,6 +356,23 @@ A wrapper that floats a label over, in or on its input when the input has focus 
 Category: Container
 A wrapper that makes the form controls inside it fill the available width.
 
+## Galleria
+Category: Media
+An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
+### vue API
+- `value`: Array
+- `activeIndex`: Number
+- `showItemNavigators`: Boolean
+- `showThumbnails`: Boolean
+- `circular`: Boolean
+- `autoplayInterval`: Number
+- `fullScreen`: Boolean
+- `fullScreenActive`: Boolean
+- event `update:activeIndex` (emit)
+- event `update:fullScreenActive` (emit)
+### Accessibility
+Roles: region, dialog, button
+
 ## IconField
 Category: Form
 A wrapper that positions an icon inside an input, on the left or the right.
@@ -479,6 +532,24 @@ A circular dial that selects a number in a range by dragging or with the keyboar
 ### Accessibility
 Roles: slider
 
+## Listbox
+Category: Form
+An always-visible list that selects one or several options, with an optional filter.
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `multiple`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `emptyMessage`: String
+- event `change` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
+
 ## MegaMenu
 Category: Navigation
 A horizontal menu whose root items open panels of grouped columns
@@ -544,11 +615,61 @@ A bar that shows several values as proportions of a total, horizontally or verti
 ### Accessibility
 Roles: meter
 
+## MultiSelect
+Category: Form
+A dropdown that picks several options from a list shown in an overlay, with an optional select-all toggle.
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `showClear`: Boolean
+- `showToggleAll`: Boolean
+- `maxSelectedLabels`: Number
+- `selectedItemsLabel`: String
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select-all-change` (emit)
+- event `clear` (emit)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
 ## MultiStateCheckbox
 Category: Form
 A checkbox that cycles through a list of options instead of two states.
 ### Accessibility
 Roles: checkbox
+
+## OrderList
+Category: Data
+A list whose items the user reorders with move buttons, keyboard or drag and drop.
+### vue API
+- `modelValue`: Array
+- `dataKey`: String
+- `metaKeySelection`: Boolean
+- `autoOptionFocus`: Boolean
+- `focusOnHover`: Boolean
+- `responsive`: Boolean
+- `breakpoint`: String
+- `striped`: Boolean
+- `scrollHeight`: String
+- `tabindex`: Number
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `buttonProps`: Object
+- `moveUpButtonProps`: Object
+- `moveTopButtonProps`: Object
+- `moveDownButtonProps`: Object
+- `moveBottomButtonProps`: Object
+- event `update:modelValue` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
 
 ## OrganizationChart
 Category: Data
@@ -629,6 +750,38 @@ A password input with an optional strength meter and a show/hide toggle.
 - event `change` (emit)
 ### Accessibility
 Roles: button, dialog
+
+## PickList
+Category: Data
+Two lists, source and target, between which the user moves items with buttons, keyboard or drag and drop.
+### vue API
+- `modelValue`: Array
+- `dataKey`: String
+- `metaKeySelection`: Boolean
+- `autoOptionFocus`: Boolean
+- `focusOnHover`: Boolean
+- `responsive`: Boolean
+- `breakpoint`: String
+- `striped`: Boolean
+- `scrollHeight`: String
+- `tabindex`: Number
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `showSourceControls`: Boolean
+- `showTargetControls`: Boolean
+- `buttonProps`: Object
+- `moveUpButtonProps`: Object
+- `moveTopButtonProps`: Object
+- `moveDownButtonProps`: Object
+- `moveBottomButtonProps`: Object
+- `moveToTargetButtonProps`: Object
+- `moveAllToTargetButtonProps`: Object
+- `moveToSourceButtonProps`: Object
+- `moveAllToSourceButtonProps`: Object
+- event `update:modelValue` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
 
 ## Popover
 Category: Overlay
@@ -734,6 +887,30 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `loading`: Boolean
 - `lazy`: Boolean
 - event `lazy-load` (emit)
+
+## Select
+Category: Form
+A single-choice dropdown that picks one option from a list shown in an overlay.
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `ariaFilterLabel`: String
+- `showClear`: Boolean
+- `inputId`: String
+- `ariaLabel`: String
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select` (emit)
+- event `clear` (emit)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
 
 ## SelectButton
 Category: Form

@@ -160,6 +160,46 @@ A content container with optional header, title, subtitle, content and footer se
 - `pt`: PassThrough | undefined
 - `ptOptions`: PassThroughOptions | undefined
 
+## Carousel
+Category: Media
+A region that shows a window of items with previous and next buttons, page indicators and optional autoplay.
+### react API
+- `value`: T[]
+- `itemTemplate`: (item: T, index: number) => React.ReactNode
+- `numVisible`: number | undefined
+- `numScroll`: number | undefined
+- `circular`: boolean | undefined
+- `showIndicators`: boolean | undefined
+- `showNavigators`: boolean | undefined
+- `autoplayInterval`: number | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `page`: number | undefined
+- `className`: string | undefined
+- event `onPageChange` (callback-prop)
+### Accessibility
+Roles: region, group
+
+## CascadeSelect
+Category: Form
+A dropdown that picks one value from nested option groups shown as cascading lists.
+### react API
+- `value`: T | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionGroupChildren`: string | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: combobox, tree, treeitem, button
+
 ## Checkbox
 Category: Form
 A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
@@ -383,6 +423,26 @@ A wrapper that floats a label over, in or on its input when the input has focus 
 Category: Container
 A wrapper that makes the form controls inside it fill the available width.
 
+## Galleria
+Category: Media
+An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
+### react API
+- `value`: T[]
+- `activeIndex`: number | undefined
+- `itemTemplate`: (item: T) => React.ReactNode
+- `thumbnailTemplate`: ((item: T) => React.ReactNode) | undefined
+- `showItemNavigators`: boolean | undefined
+- `showThumbnails`: boolean | undefined
+- `circular`: boolean | undefined
+- `autoplayInterval`: number | undefined
+- `fullScreen`: boolean | undefined
+- `fullScreenActive`: boolean | undefined
+- `className`: string | undefined
+- event `onActiveIndexChange` (callback-prop)
+- event `onFullScreenActiveChange` (callback-prop)
+### Accessibility
+Roles: region, dialog, button
+
 ## IconField
 Category: Form
 A wrapper that positions an icon inside an input, on the left or the right.
@@ -564,6 +624,29 @@ A circular dial that selects a number in a range by dragging or with the keyboar
 ### Accessibility
 Roles: slider
 
+## Listbox
+Category: Form
+An always-visible list that selects one or several options, with an optional filter.
+### react API
+- `value`: T | T[] | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `disabled`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- `aria-label`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelectionChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: listbox, option, searchbox
+
 ## MegaMenu
 Category: Navigation
 A horizontal menu whose root items open panels of grouped columns
@@ -667,6 +750,34 @@ A bar that shows several values as proportions of a total, horizontally or verti
 ### Accessibility
 Roles: meter
 
+## MultiSelect
+Category: Form
+A dropdown that picks several options from a list shown in an overlay, with an optional select-all toggle.
+### react API
+- `value`: T[]
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean | undefined
+- `showToggleAll`: boolean | undefined
+- `maxSelectedLabels`: number | undefined
+- `selectedItemsLabel`: string | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelectionChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
 ## MultiStateCheckbox
 Category: Form
 A checkbox that cycles through a list of options instead of two states.
@@ -692,6 +803,28 @@ A checkbox that cycles through a list of options instead of two states.
 - event `onBlur` (callback-prop)
 ### Accessibility
 Roles: checkbox
+
+## OrderList
+Category: Data
+A list whose items the user reorders with move buttons, keyboard or drag and drop.
+### react API
+- `value`: T[]
+- `autoOptionFocus`: boolean | undefined
+- `focusOnHover`: boolean | undefined
+- `tabIndex`: number | undefined
+- `listStyle`: React.CSSProperties | undefined
+- `itemTemplate`: (item: T) => React.ReactNode
+- `dataKey`: string | undefined
+- `filter`: boolean | undefined
+- `filterBy`: string | undefined
+- `filterMatchMode`: MatchMode | undefined
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean | undefined
+- `breakpoint`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+Roles: listbox, option, searchbox
 
 ## OrganizationChart
 Category: Data
@@ -766,6 +899,35 @@ A password input with an optional strength meter and a show/hide toggle.
 - event `onBlur` (callback-prop)
 ### Accessibility
 Roles: button, dialog
+
+## PickList
+Category: Data
+Two lists, source and target, between which the user moves items with buttons, keyboard or drag and drop.
+### react API
+- `source`: T[]
+- `target`: T[]
+- `itemTemplate`: (item: T) => React.ReactNode
+- `showSourceFilter`: boolean | undefined
+- `showTargetFilter`: boolean | undefined
+- `showSourceControls`: boolean | undefined
+- `showTargetControls`: boolean | undefined
+- `sourceHeader`: React.ReactNode
+- `targetHeader`: React.ReactNode
+- `sourceStyle`: React.CSSProperties | undefined
+- `targetStyle`: React.CSSProperties | undefined
+- `dataKey`: string | undefined
+- `filter`: boolean | undefined
+- `filterBy`: string | undefined
+- `filterMatchMode`: MatchMode | undefined
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean | undefined
+- `metaKeySelection`: boolean | undefined
+- `breakpoint`: string | undefined
+- `className`: string | undefined
+- event `onSourceChange` (callback-prop)
+- event `onTargetChange` (callback-prop)
+### Accessibility
+Roles: listbox, option, searchbox
 
 ## Popover
 Category: Overlay
@@ -890,6 +1052,33 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `lazy`: boolean
 - `loading`: boolean
 - event `onLazyLoad` (callback-prop)
+
+## Select
+Category: Form
+A single-choice dropdown that picks one option from a list shown in an overlay.
+### react API
+- `value`: T | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- `inputId`: string | undefined
+- `aria-label`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
 
 ## SelectButton
 Category: Form

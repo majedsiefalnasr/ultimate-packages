@@ -311,6 +311,90 @@ A content container with optional header, title, subtitle, content and footer se
 - `ptOptions`: PassThroughOptions | undefined
 ### vue API
 
+## Carousel
+Category: Media
+A region that shows a window of items with previous and next buttons, page indicators and optional autoplay.
+### ng API
+- `value`: T[]
+- `numVisible`: number
+- `numScroll`: number
+- `circular`: boolean
+- `showIndicators`: boolean
+- `showNavigators`: boolean
+- `autoplayInterval`: number
+- `orientation`: "horizontal" | "vertical"
+- event `onPage` (output)
+### react API
+- `value`: T[]
+- `itemTemplate`: (item: T, index: number) => React.ReactNode
+- `numVisible`: number | undefined
+- `numScroll`: number | undefined
+- `circular`: boolean | undefined
+- `showIndicators`: boolean | undefined
+- `showNavigators`: boolean | undefined
+- `autoplayInterval`: number | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `page`: number | undefined
+- `className`: string | undefined
+- event `onPageChange` (callback-prop)
+### vue API
+- `value`: Array
+- `page`: Number
+- `numVisible`: Number
+- `numScroll`: Number
+- `circular`: Boolean
+- `showIndicators`: Boolean
+- `showNavigators`: Boolean
+- `autoplayInterval`: Number
+- `orientation`: String
+- event `update:page` (emit)
+- event `page-change` (emit)
+### Accessibility
+Roles: region, group
+
+## CascadeSelect
+Category: Form
+A dropdown that picks one value from nested option groups shown as cascading lists.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionGroupChildren`: string
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+### react API
+- `value`: T | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionGroupChildren`: string | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionGroupChildren`: String
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select` (emit)
+### Accessibility
+Roles: combobox, tree, treeitem, button
+
 ## Checkbox
 Category: Form
 A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
@@ -735,6 +819,46 @@ Category: Container
 A wrapper that makes the form controls inside it fill the available width.
 ### ng API
 
+## Galleria
+Category: Media
+An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
+### ng API
+- `value`: T[]
+- `activeIndex`: number
+- `showItemNavigators`: boolean
+- `showThumbnails`: boolean
+- `circular`: boolean
+- `autoplayInterval`: number
+- `fullScreen`: boolean
+- event `activeIndexChange` (output)
+### react API
+- `value`: T[]
+- `activeIndex`: number | undefined
+- `itemTemplate`: (item: T) => React.ReactNode
+- `thumbnailTemplate`: ((item: T) => React.ReactNode) | undefined
+- `showItemNavigators`: boolean | undefined
+- `showThumbnails`: boolean | undefined
+- `circular`: boolean | undefined
+- `autoplayInterval`: number | undefined
+- `fullScreen`: boolean | undefined
+- `fullScreenActive`: boolean | undefined
+- `className`: string | undefined
+- event `onActiveIndexChange` (callback-prop)
+- event `onFullScreenActiveChange` (callback-prop)
+### vue API
+- `value`: Array
+- `activeIndex`: Number
+- `showItemNavigators`: Boolean
+- `showThumbnails`: Boolean
+- `circular`: Boolean
+- `autoplayInterval`: Number
+- `fullScreen`: Boolean
+- `fullScreenActive`: Boolean
+- event `update:activeIndex` (emit)
+- event `update:fullScreenActive` (emit)
+### Accessibility
+Roles: region, dialog, button
+
 ## IconField
 Category: Form
 A wrapper that positions an icon inside an input, on the left or the right.
@@ -1095,6 +1219,54 @@ A circular dial that selects a number in a range by dragging or with the keyboar
 ### Accessibility
 Roles: slider
 
+## Listbox
+Category: Form
+An always-visible list that selects one or several options, with an optional filter.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `trackBy`: ((index: number, option: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `ariaLabel`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+### react API
+- `value`: T | T[] | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `disabled`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- `aria-label`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelectionChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `multiple`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `emptyMessage`: String
+- event `change` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
+
 ## MegaMenu
 Category: Navigation
 A horizontal menu whose root items open panels of grouped columns
@@ -1259,6 +1431,70 @@ A bar that shows several values as proportions of a total, horizontally or verti
 ### Accessibility
 Roles: meter
 
+## MultiSelect
+Category: Form
+A dropdown that picks several options from a list shown in an overlay, with an optional select-all toggle.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean
+- `showToggleAll`: boolean
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `emptyMessage`: string
+- `maxSelectedLabels`: number
+- `selectedItemsLabel`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+- event `onClear` (output)
+### react API
+- `value`: T[]
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean | undefined
+- `showToggleAll`: boolean | undefined
+- `maxSelectedLabels`: number | undefined
+- `selectedItemsLabel`: string | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelectionChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `showClear`: Boolean
+- `showToggleAll`: Boolean
+- `maxSelectedLabels`: Number
+- `selectedItemsLabel`: String
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select-all-change` (emit)
+- event `clear` (emit)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
 ## MultiStateCheckbox
 Category: Form
 A checkbox that cycles through a list of options instead of two states.
@@ -1284,6 +1520,68 @@ A checkbox that cycles through a list of options instead of two states.
 - event `onBlur` (callback-prop)
 ### Accessibility
 Roles: checkbox
+
+## OrderList
+Category: Data
+A list whose items the user reorders with move buttons, keyboard or drag and drop.
+### ng API
+- `value`: unknown[]
+- `dataKey`: string
+- `filterBy`: string
+- `filterMatchMode`: MatchMode
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean
+- `metaKeySelection`: boolean
+- `breakpoint`: string
+- `scrollHeight`: string
+- `stripedRows`: boolean
+- `disabled`: boolean
+- `tabindex`: number
+- `ariaLabel`: string
+- `buttonProps`: UOrderListButtonProps
+- `moveUpButtonProps`: UOrderListButtonProps
+- `moveTopButtonProps`: UOrderListButtonProps
+- `moveDownButtonProps`: UOrderListButtonProps
+- `moveBottomButtonProps`: UOrderListButtonProps
+- event `valueChange` (output)
+### react API
+- `value`: T[]
+- `autoOptionFocus`: boolean | undefined
+- `focusOnHover`: boolean | undefined
+- `tabIndex`: number | undefined
+- `listStyle`: React.CSSProperties | undefined
+- `itemTemplate`: (item: T) => React.ReactNode
+- `dataKey`: string | undefined
+- `filter`: boolean | undefined
+- `filterBy`: string | undefined
+- `filterMatchMode`: MatchMode | undefined
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean | undefined
+- `breakpoint`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `modelValue`: Array
+- `dataKey`: String
+- `metaKeySelection`: Boolean
+- `autoOptionFocus`: Boolean
+- `focusOnHover`: Boolean
+- `responsive`: Boolean
+- `breakpoint`: String
+- `striped`: Boolean
+- `scrollHeight`: String
+- `tabindex`: Number
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `buttonProps`: Object
+- `moveUpButtonProps`: Object
+- `moveTopButtonProps`: Object
+- `moveDownButtonProps`: Object
+- `moveBottomButtonProps`: Object
+- event `update:modelValue` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
 
 ## OrganizationChart
 Category: Data
@@ -1443,6 +1741,86 @@ A password input with an optional strength meter and a show/hide toggle.
 - event `change` (emit)
 ### Accessibility
 Roles: button, dialog
+
+## PickList
+Category: Data
+Two lists, source and target, between which the user moves items with buttons, keyboard or drag and drop.
+### ng API
+- `source`: unknown[]
+- `target`: unknown[]
+- `dataKey`: string
+- `dragdrop`: boolean
+- `disabled`: boolean
+- `metaKeySelection`: boolean
+- `filterBy`: string
+- `filterMatchMode`: MatchMode
+- `filterLocale`: string | undefined
+- `showSourceFilter`: boolean
+- `showTargetFilter`: boolean
+- `showSourceControls`: boolean
+- `showTargetControls`: boolean
+- `sourceHeader`: string
+- `targetHeader`: string
+- `sourceOptionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `targetOptionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `sourceStyle`: Record<string, string | number>
+- `targetStyle`: Record<string, string | number>
+- `sourceTrackBy`: (index: number, item: unknown) => unknown
+- `targetTrackBy`: (index: number, item: unknown) => unknown
+- `breakpoint`: string
+- event `sourceChange` (output)
+- event `targetChange` (output)
+### react API
+- `source`: T[]
+- `target`: T[]
+- `itemTemplate`: (item: T) => React.ReactNode
+- `showSourceFilter`: boolean | undefined
+- `showTargetFilter`: boolean | undefined
+- `showSourceControls`: boolean | undefined
+- `showTargetControls`: boolean | undefined
+- `sourceHeader`: React.ReactNode
+- `targetHeader`: React.ReactNode
+- `sourceStyle`: React.CSSProperties | undefined
+- `targetStyle`: React.CSSProperties | undefined
+- `dataKey`: string | undefined
+- `filter`: boolean | undefined
+- `filterBy`: string | undefined
+- `filterMatchMode`: MatchMode | undefined
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean | undefined
+- `metaKeySelection`: boolean | undefined
+- `breakpoint`: string | undefined
+- `className`: string | undefined
+- event `onSourceChange` (callback-prop)
+- event `onTargetChange` (callback-prop)
+### vue API
+- `modelValue`: Array
+- `dataKey`: String
+- `metaKeySelection`: Boolean
+- `autoOptionFocus`: Boolean
+- `focusOnHover`: Boolean
+- `responsive`: Boolean
+- `breakpoint`: String
+- `striped`: Boolean
+- `scrollHeight`: String
+- `tabindex`: Number
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `showSourceControls`: Boolean
+- `showTargetControls`: Boolean
+- `buttonProps`: Object
+- `moveUpButtonProps`: Object
+- `moveTopButtonProps`: Object
+- `moveDownButtonProps`: Object
+- `moveBottomButtonProps`: Object
+- `moveToTargetButtonProps`: Object
+- `moveAllToTargetButtonProps`: Object
+- `moveToSourceButtonProps`: Object
+- `moveAllToSourceButtonProps`: Object
+- event `update:modelValue` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
 
 ## Popover
 Category: Overlay
@@ -1683,6 +2061,67 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `loading`: Boolean
 - `lazy`: Boolean
 - event `lazy-load` (emit)
+
+## Select
+Category: Form
+A single-choice dropdown that picks one option from a list shown in an overlay.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `ariaFilterLabel`: string | undefined
+- `showClear`: boolean
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+- event `onClear` (output)
+### react API
+- `value`: T | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- `inputId`: string | undefined
+- `aria-label`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `ariaFilterLabel`: String
+- `showClear`: Boolean
+- `inputId`: String
+- `ariaLabel`: String
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select` (emit)
+- event `clear` (emit)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
 
 ## SelectButton
 Category: Form
