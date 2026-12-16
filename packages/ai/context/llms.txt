@@ -1,4 +1,7 @@
 Accordion (Container): A stack of collapsible panels where one or several can be open at a time.
+AccordionContent (Container): The collapsible content region of an accordion panel.
+AccordionHeader (Container): The clickable header of an accordion panel that toggles its content.
+AccordionPanel (Container): One panel of an accordion, holding a header and its content.
 AnimateOnScroll (Misc): A directive that adds or removes CSS classes when its host enters or leaves the viewport.
 AutoComplete (Form): A text input that suggests matching options from a list supplied by the consumer.
 AutoFocus (Misc): A directive that moves focus to its host element when it renders.
@@ -13,6 +16,7 @@ Card (Container): A content container with optional header, title, subtitle, con
 Carousel (Media): A region that shows a window of items with previous and next buttons, page indicators and optional autoplay.
 CascadeSelect (Form): A dropdown that picks one value from nested option groups shown as cascading lists.
 Checkbox (Form): A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
+CheckboxGroup (Form): A group that shares a name and invalid state with the checkboxes inside it.
 Chip (Misc): A compact element that shows a label, icon or image and can be removed.
 ColorPicker (Form): A color selector with a saturation field and hue slider, shown inline or in a popup.
 ConfirmDialog (Overlay): A modal dialog that asks the user to confirm an action, driven by the confirmation service.
@@ -38,11 +42,14 @@ Image (Media): An image that can open in a full-screen preview with zoom and rot
 ImageCompare (Media): Two images stacked with a slider that reveals more of one or the other.
 InlineMessage (Misc): A compact message with a severity icon, shown next to the field it describes.
 Inplace (Misc): A region that shows display content and switches to edit content on activation.
+InputChips (Form): A text input that turns typed entries into removable chips.
 InputGroup (Form): A wrapper that joins inputs, buttons and addons into one visual group.
 InputMask (Form): A text input that formats what is typed according to a mask pattern.
 InputNumber (Form): A numeric input with locale-aware formatting, limits, steps and optional buttons.
 InputOtp (Form): A row of single-character inputs for entering a one-time code.
+InputSwitch (Form): A toggle switch for a true or false choice, backed by a checkbox input.
 InputText (Form): A single-line text input with variant, size, fluid and invalid styling.
+InputTextarea (Form): A multi-line text input.
 KeyFilter (Misc): A directive that limits which characters can be typed or pasted into an input.
 Knob (Form): A circular dial that selects a number in a range by dragging or with the keyboard.
 Listbox (Form): An always-visible list that selects one or several options, with an optional filter.

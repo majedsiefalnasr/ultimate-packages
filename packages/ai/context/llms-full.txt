@@ -27,6 +27,27 @@ A stack of collapsible panels where one or several can be open at a time.
 ### Accessibility
 Roles: button, region
 
+## AccordionContent
+Category: Container
+The collapsible content region of an accordion panel.
+### vue API
+### Accessibility
+Roles: region
+
+## AccordionHeader
+Category: Container
+The clickable header of an accordion panel that toggles its content.
+### vue API
+### Accessibility
+Roles: button
+
+## AccordionPanel
+Category: Container
+One panel of an accordion, holding a header and its content.
+### vue API
+- `value`: String | Number
+- `disabled`: Boolean
+
 ## AnimateOnScroll
 Category: Misc
 A directive that adds or removes CSS classes when its host enters or leaves the viewport.
@@ -462,6 +483,13 @@ A checkbox rendered as a native input and a styled box. It holds a single checke
 - `name`: String
 - event `change` (emit)
 - event `update:indeterminate` (emit)
+
+## CheckboxGroup
+Category: Form
+A group that shares a name and invalid state with the checkboxes inside it.
+### vue API
+- `name`: String
+- `invalid`: Boolean
 
 ## Chip
 Category: Misc
@@ -1171,6 +1199,47 @@ A region that shows display content and switches to edit content on activation.
 ### Accessibility
 Roles: button
 
+## InputChips
+Category: Form
+A text input that turns typed entries into removable chips.
+### react API
+- `value`: string[]
+- `max`: number | undefined
+- `separator`: string | undefined
+- `allowDuplicate`: boolean | undefined
+- `addOnBlur`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `placeholder`: string | undefined
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `aria-label`: string | undefined
+- `aria-labelledby`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onAdd` (callback-prop)
+- event `onRemove` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### vue API
+- `modelValue`: Array
+- `max`: Number
+- `separator`: String | Object
+- `addOnBlur`: Boolean
+- `allowDuplicate`: Boolean
+- `placeholder`: String
+- `invalid`: Boolean
+- `disabled`: Boolean
+- `inputId`: String
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `update:modelValue` (emit)
+- event `add` (emit)
+- event `remove` (emit)
+### Accessibility
+Roles: listbox, option
+
 ## InputGroup
 Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
@@ -1333,6 +1402,28 @@ A row of single-character inputs for entering a one-time code.
 - event `change` (emit)
 ### Accessibility
 
+## InputSwitch
+Category: Form
+A toggle switch for a true or false choice, backed by a checkbox input.
+### react API
+- `checked`: unknown
+- `trueValue`: unknown
+- `falseValue`: unknown
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `name`: string | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `autoFocus`: boolean | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: switch
+
 ## InputText
 Category: Form
 A single-line text input with variant, size, fluid and invalid styling.
@@ -1357,6 +1448,23 @@ A single-line text input with variant, size, fluid and invalid styling.
 - `invalid`: Boolean
 - `name`: String
 - `placeholder`: String
+### Accessibility
+
+## InputTextarea
+Category: Form
+A multi-line text input.
+### react API
+- `value`: string | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `autoResize`: boolean | undefined
+- `inputRef`: React.Ref<HTMLTextAreaElement> | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
 ### Accessibility
 
 ## KeyFilter

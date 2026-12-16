@@ -11,6 +11,22 @@ A stack of collapsible panels where one or several can be open at a time.
 ### Accessibility
 Roles: button, region
 
+## AccordionContent
+Category: Container
+The collapsible content region of an accordion panel.
+### Accessibility
+Roles: region
+
+## AccordionHeader
+Category: Container
+The clickable header of an accordion panel that toggles its content.
+### Accessibility
+Roles: button
+
+## AccordionPanel
+Category: Container
+One panel of an accordion, holding a header and its content.
+
 ## AnimateOnScroll
 Category: Misc
 A directive that adds or removes CSS classes when its host enters or leaves the viewport.
@@ -186,6 +202,10 @@ A checkbox rendered as a native input and a styled box. It holds a single checke
 - `size`: "small" | "large" | undefined
 - `checkboxIcon`: string | undefined
 - event `onChange` (output)
+
+## CheckboxGroup
+Category: Form
+A group that shares a name and invalid state with the checkboxes inside it.
 
 ## Chip
 Category: Misc
@@ -486,6 +506,12 @@ A region that shows display content and switches to edit content on activation.
 ### Accessibility
 Roles: button
 
+## InputChips
+Category: Form
+A text input that turns typed entries into removable chips.
+### Accessibility
+Roles: listbox, option
+
 ## InputGroup
 Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
@@ -545,6 +571,12 @@ A row of single-character inputs for entering a one-time code.
 - event `onChange` (output)
 ### Accessibility
 
+## InputSwitch
+Category: Form
+A toggle switch for a true or false choice, backed by a checkbox input.
+### Accessibility
+Roles: switch
+
 ## InputText
 Category: Form
 A single-line text input with variant, size, fluid and invalid styling.
@@ -553,6 +585,11 @@ A single-line text input with variant, size, fluid and invalid styling.
 - `uSize`: "small" | "large" | undefined
 - `fluid`: boolean | undefined
 - `invalid`: boolean | undefined
+### Accessibility
+
+## InputTextarea
+Category: Form
+A multi-line text input.
 ### Accessibility
 
 ## KeyFilter
