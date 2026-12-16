@@ -1,3 +1,31 @@
+## Avatar
+Category: Misc
+Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
+### ng API
+- `label`: string | undefined
+- `icon`: string | undefined
+- `image`: string | undefined
+- `size`: "normal" | "large" | "xlarge"
+- `shape`: "square" | "circle"
+- `ariaLabel`: string | undefined
+- event `onImageError` (output)
+### Accessibility
+
+## AvatarGroup
+Category: Misc
+A layout wrapper that groups avatars with an overlapping arrangement.
+### ng API
+
+## Badge
+Category: Misc
+A small status or count label with severity and size modifiers; an empty value renders a dot.
+### ng API
+- `badgeSize`: "small" | "large" | "xlarge" | null
+- `size`: "small" | "large" | "xlarge" | null
+- `severity`: "secondary" | "info" | "success" | "warn" | "danger" | "contrast" | null
+- `value`: string | number | null
+- `badgeDisabled`: boolean
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -14,6 +42,13 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `outlined`: boolean
 - `size`: "small" | "large" | undefined
 - `fluid`: boolean
+
+## Card
+Category: Container
+A content container with optional header, title, subtitle, content and footer sections.
+### ng API
+- `header`: string | undefined
+- `subheader`: string | undefined
 
 ## Checkbox
 Category: Form

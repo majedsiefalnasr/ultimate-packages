@@ -101,7 +101,6 @@ export const AVATAR_METADATA: ComponentMetadata = {
     },
   },
   accessibility: {
-    verifiedRoles: [],
     verifiedAriaAttributes: ["aria-label", "aria-labelledby"],
   },
   style: {

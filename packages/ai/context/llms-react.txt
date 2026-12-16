@@ -1,3 +1,42 @@
+## Avatar
+Category: Misc
+Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
+### react API
+- `label`: string | undefined
+- `icon`: string | React.ReactNode | undefined
+- `image`: string | undefined
+- `imageAlt`: string | undefined
+- `imageFallback`: string | undefined
+- `size`: "normal" | "large" | "xlarge" | undefined
+- `shape`: "square" | "circle" | undefined
+- `ariaLabel`: string | undefined
+- `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onImageError` (callback-prop)
+### Accessibility
+
+## AvatarGroup
+Category: Misc
+A layout wrapper that groups avatars with an overlapping arrangement.
+### react API
+- `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
+## Badge
+Category: Misc
+A small status or count label with severity and size modifiers; an empty value renders a dot.
+### react API
+- `value`: string | number | null | undefined
+- `severity`: BadgeSeverity | null | undefined
+- `size`: "small" | "large" | "xlarge" | null | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -21,6 +60,19 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `visible`: boolean
 - `tooltip`: string | undefined
 - `tooltipOptions`: Record<string, unknown> | undefined
+
+## Card
+Category: Container
+A content container with optional header, title, subtitle, content and footer sections.
+### react API
+- `header`: React.ReactNode
+- `title`: React.ReactNode
+- `subTitle`: React.ReactNode
+- `footer`: React.ReactNode
+- `children`: React.ReactNode
+- `className`: string | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ## Checkbox
 Category: Form
