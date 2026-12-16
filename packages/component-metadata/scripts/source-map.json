@@ -120,11 +120,22 @@
       "packages/vue/src/ifta-label/IftaLabel.vue"
     ]
   },
+  "Image": {
+    "ng": ["packages/ng/src/image/image.ts"],
+    "react": ["packages/react/src/image/image.tsx"],
+    "vue": ["packages/vue/src/image/BaseImage.ts", "packages/vue/src/image/Image.vue"]
+  },
   "ImageCompare": {
     "ng": ["packages/ng/src/image-compare/image-compare.ts"],
     "vue": [
       "packages/vue/src/image-compare/BaseImageCompare.ts",
       "packages/vue/src/image-compare/ImageCompare.vue"
+    ]
+  },
+  "InlineMessage": {
+    "vue": [
+      "packages/vue/src/inline-message/BaseInlineMessage.ts",
+      "packages/vue/src/inline-message/InlineMessage.vue"
     ]
   },
   "Inplace": {
@@ -139,6 +150,27 @@
       "packages/vue/src/input-group/BaseInputGroup.ts",
       "packages/vue/src/input-group/InputGroup.vue"
     ]
+  },
+  "InputMask": {
+    "ng": ["packages/ng/src/input-mask/input-mask.ts"],
+    "react": ["packages/react/src/input-mask/input-mask.tsx"],
+    "vue": [
+      "packages/vue/src/input-mask/BaseInputMask.ts",
+      "packages/vue/src/input-mask/InputMask.vue"
+    ]
+  },
+  "InputNumber": {
+    "ng": ["packages/ng/src/input-number/input-number.ts"],
+    "react": ["packages/react/src/input-number/input-number.tsx"],
+    "vue": [
+      "packages/vue/src/input-number/BaseInputNumber.ts",
+      "packages/vue/src/input-number/InputNumber.vue"
+    ]
+  },
+  "InputOtp": {
+    "ng": ["packages/ng/src/input-otp/input-otp.ts"],
+    "react": ["packages/react/src/input-otp/input-otp.tsx"],
+    "vue": ["packages/vue/src/input-otp/BaseInputOtp.ts", "packages/vue/src/input-otp/InputOtp.vue"]
   },
   "InputText": {
     "ng": ["packages/ng/src/input-text/input-text.ts"],
@@ -174,6 +206,9 @@
       "packages/vue/src/meter-group/MeterGroup.vue"
     ]
   },
+  "MultiStateCheckbox": {
+    "react": ["packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx"]
+  },
   "OverlayBadge": {
     "ng": ["packages/ng/src/overlay-badge/overlay-badge.ts"],
     "vue": [
@@ -193,6 +228,11 @@
     "ng": ["packages/ng/src/panel/panel.ts"],
     "react": ["packages/react/src/panel/panel.tsx"],
     "vue": ["packages/vue/src/panel/BasePanel.ts", "packages/vue/src/panel/Panel.vue"]
+  },
+  "Password": {
+    "ng": ["packages/ng/src/password/password.ts"],
+    "react": ["packages/react/src/password/password.tsx"],
+    "vue": ["packages/vue/src/password/BasePassword.ts", "packages/vue/src/password/Password.vue"]
   },
   "Popover": {
     "ng": ["packages/ng/src/popover/popover.ts"],
@@ -348,5 +388,8 @@
     "ng": ["packages/ng/src/tooltip/tooltip.ts"],
     "react": ["packages/react/src/tooltip/tooltip.tsx"],
     "vue": ["packages/vue/src/tooltip/tooltip.ts"]
+  },
+  "TriStateCheckbox": {
+    "react": ["packages/react/src/tri-state-checkbox/tri-state-checkbox.tsx"]
   }
 }
