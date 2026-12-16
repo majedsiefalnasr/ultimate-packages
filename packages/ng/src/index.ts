@@ -9,6 +9,7 @@ export * from "./button";
 export * from "@ultimate/ng/button-group";
 export * from "@ultimate/ng/card";
 export * from "@ultimate/ng/carousel";
+export * from "@ultimate/ng/chart";
 export * from "@ultimate/ng/accordion";
 export * from "@ultimate/ng/checkbox";
 export * from "@ultimate/ng/radio-button";

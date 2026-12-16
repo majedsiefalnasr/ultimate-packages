@@ -1240,5 +1240,47 @@
     "ultimateDestination": "packages/ng/src/radio-button/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "packages/primeng/src/chart/chart.ts",
+    "ultimateDestination": "packages/ng/src/chart/chart.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeNG 21.1.9 chart.ts (UIChart, a Chart.js wrapper). Spec A1: chart.js is imported lazily through U_CHART_LOADER (Prime imports it statically) with a race guard on destroy and on a newer init; type/data/options/plugins/responsive all reinitialize (Prime reinitializes on data/options only); options is cloned, never mutated; canvas role=img with ariaLabel/ariaLabelledBy; onDataSelect carries {originalEvent, element, dataset}; one clear error when the chart.js peer is missing; no generateLegend (absent from Chart.js 4); no loaded output, getElement or templates (rows 10, 17, 18 stay N). Ultimate wires uBind pt sections host/root/canvas."
+  },
+  {
+    "originalPath": "packages/primeng/src/chart/style/chartstyle.ts",
+    "ultimateDestination": "packages/ng/src/chart/chart-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeNG 21.1.9 chartstyle.ts: root class p-chart only. Prime ships no Chart tokens, so no uix-styles/chart exists; the root layout (display:block, position:relative, width, height) is a host style binding in chart.ts (Spec A1-b)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/load-chart.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored lazy loader for the optional chart.js peer."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/chart.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored tests."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/chart.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored stories (line, bar, pie)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/chart/ng-package.json",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored secondary entry point for @ultimate/ng/chart."
   }
 ]
