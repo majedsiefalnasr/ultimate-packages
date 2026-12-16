@@ -1,4 +1,7 @@
 {
+  "AnimateOnScroll": {
+    "ng": ["packages/ng/src/animate-on-scroll/animate-on-scroll.ts"]
+  },
   "Avatar": {
     "ng": ["packages/ng/src/avatar/avatar.ts"],
     "react": ["packages/react/src/avatar/avatar.tsx"],
@@ -81,6 +84,9 @@
       "packages/vue/src/float-label/FloatLabel.vue"
     ]
   },
+  "Fluid": {
+    "ng": ["packages/ng/src/fluid/fluid.ts"]
+  },
   "IconField": {
     "ng": ["packages/ng/src/icon-field/icon-field.ts"],
     "react": ["packages/react/src/icon-field/icon-field.tsx"],
@@ -123,6 +129,9 @@
       "packages/vue/src/input-text/BaseInputText.ts",
       "packages/vue/src/input-text/InputText.vue"
     ]
+  },
+  "KeyFilter": {
+    "ng": ["packages/ng/src/key-filter/key-filter.ts"]
   },
   "Knob": {
     "ng": ["packages/ng/src/knob/knob.ts"],
@@ -195,6 +204,9 @@
       "packages/vue/src/rating/rating-icons.ts"
     ]
   },
+  "Ripple": {
+    "ng": ["packages/ng/src/ripple/ripple.ts"]
+  },
   "ScrollPanel": {
     "ng": ["packages/ng/src/scroll-panel/scroll-panel.ts"],
     "react": ["packages/react/src/scroll-panel/scroll-panel.tsx"],
@@ -243,6 +255,9 @@
     "ng": ["packages/ng/src/steps/steps.ts"],
     "react": ["packages/react/src/steps/steps.tsx"],
     "vue": ["packages/vue/src/steps/BaseSteps.ts", "packages/vue/src/steps/Steps.vue"]
+  },
+  "StyleClass": {
+    "ng": ["packages/ng/src/style-class/style-class.ts"]
   },
   "Table": {
     "ng": ["packages/ng/src/table/table.ts"],

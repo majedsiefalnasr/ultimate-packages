@@ -1,3 +1,14 @@
+## AnimateOnScroll
+Category: Misc
+A directive that adds or removes CSS classes when its host enters or leaves the viewport.
+### ng API
+- `enterClass`: string | undefined
+- `leaveClass`: string | undefined
+- `root`: HTMLElement | null
+- `rootMargin`: string | undefined
+- `threshold`: number
+- `once`: boolean
+
 ## Avatar
 Category: Misc
 Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
@@ -419,6 +430,11 @@ A wrapper that floats a label over, in or on its input when the input has focus 
 ### vue API
 - `variant`: String
 
+## Fluid
+Category: Container
+A wrapper that makes the form controls inside it fill the available width.
+### ng API
+
 ## IconField
 Category: Form
 A wrapper that positions an icon inside an input, on the left or the right.
@@ -515,6 +531,13 @@ A single-line text input with variant, size, fluid and invalid styling.
 - `name`: String
 - `placeholder`: String
 ### Accessibility
+
+## KeyFilter
+Category: Misc
+A directive that limits which characters can be typed or pasted into an input.
+### ng API
+- `uKeyFilter`: RegExp | UKeyFilterPattern | undefined
+- `validateOnly`: boolean
 
 ## Knob
 Category: Form
@@ -854,6 +877,11 @@ A row of stars that selects a whole-number rating.
 ### Accessibility
 Roles: radio, group
 
+## Ripple
+Category: Misc
+A directive that adds a ripple effect to an element on pointer press.
+### ng API
+
 ## ScrollPanel
 Category: Container
 A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
@@ -1082,6 +1110,22 @@ A row of numbered steps that shows progress through a sequence of menu items.
 - `activeStep`: Number
 - event `select` (emit)
 ### Accessibility
+
+## StyleClass
+Category: Misc
+A directive that toggles CSS classes on a target element when its host is clicked.
+### ng API
+- `uStyleClass`: string | undefined
+- `enterFromClass`: string | undefined
+- `enterActiveClass`: string | undefined
+- `enterToClass`: string | undefined
+- `leaveFromClass`: string | undefined
+- `leaveActiveClass`: string | undefined
+- `leaveToClass`: string | undefined
+- `toggleClass`: string | undefined
+- `hideOnOutsideClick`: boolean
+- `hideOnEscape`: boolean
+- `hideOnResize`: boolean
 
 ## Table
 Category: Data
