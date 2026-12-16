@@ -1402,5 +1402,47 @@
     "ultimateDestination": "packages/vue/src/radio-button/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "packages/primevue/src/chart/Chart.vue",
+    "ultimateDestination": "packages/vue/src/chart/Chart.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 Chart.vue (Chart.js wrapper). Spec A1: default role=img with ariaLabel/ariaLabelledBy, type/data/options/plugins all reinitialize, options cloned not mutated, loaded only with a real instance, late-import-after-unmount guard, missing chart.js peer reports one clear error, no generateLegend (absent from Chart.js 4)."
+  },
+  {
+    "originalPath": "packages/primevue/src/chart/BaseChart.vue",
+    "ultimateDestination": "packages/vue/src/chart/BaseChart.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 BaseChart.vue props (type, data, options, plugins, width 300, height 150, canvasProps) on createBaseComponent, plus ariaLabel and ariaLabelledBy."
+  },
+  {
+    "originalPath": "packages/primevue/src/chart/style/ChartStyle.js",
+    "ultimateDestination": "packages/vue/src/chart/chart-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 ChartStyle: root class p-chart and inline position:relative. Prime ships no Chart CSS or Aura tokens, so no uix-styles/chart exists (Spec A1-b)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/load-chart.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored lazy loader for the optional chart.js peer."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/chart.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored tests."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/chart.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored stories (line, bar, pie)."
   }
 ]

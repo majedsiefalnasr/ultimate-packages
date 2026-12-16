@@ -6,6 +6,7 @@ export * from "./block-ui";
 export * from "./button";
 export * from "./button-group";
 export * from "./card";
+export * from "./chart";
 export * from "./carousel";
 export * from "./accordion";
 export * from "./accordion-panel";
