@@ -20,6 +20,7 @@ export default defineConfig({
     "breadcrumb/index": "src/breadcrumb/index.ts",
     "button-group/index": "src/button-group/index.ts",
     "card/index": "src/card/index.ts",
+    "chart/index": "src/chart/index.ts",
     "carousel/index": "src/carousel/index.ts",
     "cascade-select/index": "src/cascade-select/index.ts",
     "chip/index": "src/chip/index.ts",
