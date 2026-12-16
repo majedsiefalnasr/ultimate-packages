@@ -205,6 +205,40 @@ Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
 ### vue API
 
+## InputText
+Category: Form
+A single-line text input with variant, size, fluid and invalid styling.
+### vue API
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `placeholder`: String
+### Accessibility
+
+## Knob
+Category: Form
+A circular dial that selects a number in a range by dragging or with the keyboard.
+### vue API
+- `size`: Number
+- `readonly`: Boolean
+- `step`: Number
+- `min`: Number
+- `max`: Number
+- `valueColor`: String
+- `rangeColor`: String
+- `textColor`: String
+- `strokeWidth`: Number
+- `showValue`: Boolean
+- `valueTemplate`: String | Function
+- `tabindex`: Number
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `change` (emit)
+### Accessibility
+Roles: slider
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -287,6 +321,42 @@ A circular spinner that signals an indeterminate busy state.
 ### Accessibility
 Roles: progressbar
 
+## RadioButton
+Category: Form
+A single radio input that selects one value within a named group.
+### vue API
+- `value`: any
+- `binary`: Boolean
+- `readonly`: Boolean
+- `tabindex`: Number
+- `inputId`: String
+- `inputClass`: String | Object
+- `inputStyle`: Object
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `required`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `change` (emit)
+### Accessibility
+
+## Rating
+Category: Form
+A row of stars that selects a whole-number rating.
+### vue API
+- `stars`: Number
+- `readonly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `onIcon`: String
+- `offIcon`: String
+- `ariaLabelledby`: String
+- event `rate` (emit)
+### Accessibility
+Roles: radio, group
+
 ## ScrollPanel
 Category: Container
 A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
@@ -319,6 +389,22 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `lazy`: Boolean
 - event `lazy-load` (emit)
 
+## SelectButton
+Category: Form
+A group of toggle buttons that selects one option, or several.
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `multiple`: Boolean
+- `allowEmpty`: Boolean
+- `disabled`: Boolean
+- `ariaLabelledby`: String
+- event `change` (emit)
+### Accessibility
+Roles: group
+
 ## Skeleton
 Category: Misc
 A placeholder shape shown while content loads, with an optional wave animation.
@@ -330,6 +416,25 @@ A placeholder shape shown while content loads, with an optional wave animation.
 - `width`: String
 - `height`: String
 ### Accessibility
+
+## Slider
+Category: Form
+A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+### vue API
+- `min`: Number
+- `max`: Number
+- `orientation`: String
+- `step`: Number
+- `range`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `change` (emit)
+- event `slideend` (emit)
+### Accessibility
+Roles: slider
 
 ## Table
 Category: Data
@@ -394,6 +499,17 @@ A command-line style surface that shows a prompt and the responses to entered co
 - `prompt`: String
 ### Accessibility
 
+## Textarea
+Category: Form
+A multi-line text input that can grow to fit its content.
+### vue API
+- `autoResize`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `placeholder`: String
+### Accessibility
+
 ## Timeline
 Category: Data
 A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
@@ -419,6 +535,25 @@ A button that toggles between an on state and an off state, each with its own la
 - `fluid`: Boolean
 - event `change` (emit)
 ### Accessibility
+
+## ToggleSwitch
+Category: Form
+A switch that toggles between a true value and a false value.
+### vue API
+- `trueValue`: any
+- `falseValue`: any
+- `readonly`: Boolean
+- `tabindex`: Number
+- `inputId`: String
+- `inputClass`: String | Object
+- `inputStyle`: Object
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `invalid`: Boolean
+- event `change` (emit)
+### Accessibility
+Roles: switch
 
 ## Toolbar
 Category: Container

@@ -109,6 +109,19 @@
       "packages/vue/src/input-group/InputGroup.vue"
     ]
   },
+  "InputText": {
+    "ng": ["packages/ng/src/input-text/input-text.ts"],
+    "react": ["packages/react/src/input-text/input-text.tsx"],
+    "vue": [
+      "packages/vue/src/input-text/BaseInputText.ts",
+      "packages/vue/src/input-text/InputText.vue"
+    ]
+  },
+  "Knob": {
+    "ng": ["packages/ng/src/knob/knob.ts"],
+    "react": ["packages/react/src/knob/knob.tsx"],
+    "vue": ["packages/vue/src/knob/BaseKnob.ts", "packages/vue/src/knob/Knob.vue"]
+  },
   "Menu": {
     "ng": ["packages/ng/src/menu/menu.ts"],
     "react": ["packages/react/src/menu/menu.tsx"],
@@ -158,6 +171,23 @@
       "packages/vue/src/progress-spinner/ProgressSpinner.vue"
     ]
   },
+  "RadioButton": {
+    "ng": ["packages/ng/src/radio-button/radio-button.ts"],
+    "react": ["packages/react/src/radio-button/radio-button.tsx"],
+    "vue": [
+      "packages/vue/src/radio-button/BaseRadioButton.ts",
+      "packages/vue/src/radio-button/RadioButton.vue"
+    ]
+  },
+  "Rating": {
+    "ng": ["packages/ng/src/rating/rating.ts"],
+    "react": ["packages/react/src/rating/rating.tsx"],
+    "vue": [
+      "packages/vue/src/rating/BaseRating.ts",
+      "packages/vue/src/rating/Rating.vue",
+      "packages/vue/src/rating/rating-icons.ts"
+    ]
+  },
   "ScrollPanel": {
     "ng": ["packages/ng/src/scroll-panel/scroll-panel.ts"],
     "react": ["packages/react/src/scroll-panel/scroll-panel.tsx"],
@@ -179,10 +209,23 @@
     "react": ["packages/react/src/scroller/scroller.tsx"],
     "vue": ["packages/vue/src/scroller/base-scroller.ts", "packages/vue/src/scroller/Scroller.vue"]
   },
+  "SelectButton": {
+    "ng": ["packages/ng/src/select-button/select-button.ts"],
+    "react": ["packages/react/src/select-button/select-button.tsx"],
+    "vue": [
+      "packages/vue/src/select-button/BaseSelectButton.ts",
+      "packages/vue/src/select-button/SelectButton.vue"
+    ]
+  },
   "Skeleton": {
     "ng": ["packages/ng/src/skeleton/skeleton.ts"],
     "react": ["packages/react/src/skeleton/skeleton.tsx"],
     "vue": ["packages/vue/src/skeleton/BaseSkeleton.ts", "packages/vue/src/skeleton/Skeleton.vue"]
+  },
+  "Slider": {
+    "ng": ["packages/ng/src/slider/slider.ts"],
+    "react": ["packages/react/src/slider/slider.tsx"],
+    "vue": ["packages/vue/src/slider/BaseSlider.ts", "packages/vue/src/slider/Slider.vue"]
   },
   "Table": {
     "ng": ["packages/ng/src/table/table.ts"],
@@ -199,6 +242,10 @@
     "react": ["packages/react/src/terminal/terminal.tsx"],
     "vue": ["packages/vue/src/terminal/BaseTerminal.ts", "packages/vue/src/terminal/Terminal.vue"]
   },
+  "Textarea": {
+    "ng": ["packages/ng/src/textarea/textarea.ts"],
+    "vue": ["packages/vue/src/textarea/BaseTextarea.ts", "packages/vue/src/textarea/Textarea.vue"]
+  },
   "Timeline": {
     "ng": ["packages/ng/src/timeline/timeline.ts"],
     "react": ["packages/react/src/timeline/timeline.tsx"],
@@ -210,6 +257,13 @@
     "vue": [
       "packages/vue/src/toggle-button/BaseToggleButton.ts",
       "packages/vue/src/toggle-button/ToggleButton.vue"
+    ]
+  },
+  "ToggleSwitch": {
+    "ng": ["packages/ng/src/toggle-switch/toggle-switch.ts"],
+    "vue": [
+      "packages/vue/src/toggle-switch/BaseToggleSwitch.ts",
+      "packages/vue/src/toggle-switch/ToggleSwitch.vue"
     ]
   },
   "Toolbar": {

@@ -30,5 +30,21 @@
     "name": "onLabel",
     "rationale": "Not an event: `onLabel` is the string prop for the on-state label (default \"Yes\"). drift:check classifies every React `on*` member as a callback event, so the real prop cannot be recorded as a prop (that would be reported as missing-in-source) and is left out rather than mislabelled as an event.",
     "source": "packages/react/src/toggle-button/toggle-button.tsx:14"
+  },
+  {
+    "component": "Rating",
+    "framework": "react",
+    "apiKind": "event",
+    "name": "onIcon",
+    "rationale": "Not an event: `onIcon` is an icon prop. drift:check classifies every React `on*` member as a callback event, so the real prop cannot be recorded as a prop (that would be reported as missing-in-source) and is left out rather than mislabelled as an event.",
+    "source": "packages/react/src/rating/rating.tsx:52"
+  },
+  {
+    "component": "Rating",
+    "framework": "react",
+    "apiKind": "event",
+    "name": "onIconProps",
+    "rationale": "Not an event: `onIconProps` is an icon prop. drift:check classifies every React `on*` member as a callback event, so the real prop cannot be recorded as a prop (that would be reported as missing-in-source) and is left out rather than mislabelled as an event.",
+    "source": "packages/react/src/rating/rating.tsx:55"
   }
 ]
