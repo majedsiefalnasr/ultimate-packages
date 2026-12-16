@@ -238,6 +238,21 @@ Category: Form
 A wrapper that places a label inside the top edge of its input.
 ### vue API
 
+## Image
+Category: Media
+An image that can open in a full-screen preview with zoom and rotate controls.
+### vue API
+- `src`: String
+- `alt`: String
+- `width`: String
+- `height`: String
+- `preview`: Boolean
+- event `show` (emit)
+- event `hide` (emit)
+- event `imageError` (emit)
+### Accessibility
+Roles: dialog
+
 ## ImageCompare
 Category: Media
 Two images stacked with a slider that reveals more of one or the other.
@@ -246,6 +261,15 @@ Two images stacked with a slider that reveals more of one or the other.
 - `ariaLabelledby`: String
 - `ariaLabel`: String
 ### Accessibility
+
+## InlineMessage
+Category: Misc
+A compact message with a severity icon, shown next to the field it describes.
+### vue API
+- `severity`: String
+- `icon`: String
+### Accessibility
+Roles: alert
 
 ## Inplace
 Category: Misc
@@ -264,6 +288,66 @@ Roles: button
 Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
 ### vue API
+
+## InputMask
+Category: Form
+A text input that formats what is typed according to a mask pattern.
+### vue API
+- `slotChar`: String
+- `id`: String
+- `mask`: String
+- `placeholder`: String
+- `autoClear`: Boolean
+- `unmask`: Boolean
+- `readonly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `complete` (emit)
+- event `keydown` (emit)
+- event `keypress` (emit)
+- event `paste` (emit)
+### Accessibility
+
+## InputNumber
+Category: Form
+A numeric input with locale-aware formatting, limits, steps and optional buttons.
+### vue API
+- `locale`: String
+- `mode`: String
+- `currency`: String
+- `useGrouping`: Boolean
+- `minFractionDigits`: Number
+- `maxFractionDigits`: Number
+- `min`: Number
+- `max`: Number
+- `step`: Number
+- `allowEmpty`: Boolean
+- `prefix`: String
+- `suffix`: String
+- `placeholder`: String
+- `readonly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `input` (emit)
+### Accessibility
+Roles: spinbutton
+
+## InputOtp
+Category: Form
+A row of single-character inputs for entering a one-time code.
+### vue API
+- `readonly`: Boolean
+- `tabindex`: Number
+- `length`: Number
+- `mask`: Boolean
+- `integerOnly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `change` (emit)
+### Accessibility
 
 ## InputText
 Category: Form
@@ -343,6 +427,12 @@ A bar that shows several values as proportions of a total, horizontally or verti
 ### Accessibility
 Roles: meter
 
+## MultiStateCheckbox
+Category: Form
+A checkbox that cycles through a list of options instead of two states.
+### Accessibility
+Roles: checkbox
+
 ## OverlayBadge
 Category: Misc
 A wrapper that overlays a badge on the corner of its content.
@@ -376,6 +466,28 @@ A titled content container that can optionally be collapsed.
 - event `after-toggle` (emit)
 ### Accessibility
 Roles: region
+
+## Password
+Category: Form
+A password input with an optional strength meter and a show/hide toggle.
+### vue API
+- `feedback`: Boolean
+- `toggleMask`: Boolean
+- `promptLabel`: String
+- `weakLabel`: String
+- `mediumLabel`: String
+- `strongLabel`: String
+- `mediumRegex`: String
+- `strongRegex`: String
+- `placeholder`: String
+- `disabled`: Boolean
+- `inputId`: String
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+### Accessibility
+Roles: button, dialog
 
 ## Popover
 Category: Overlay
@@ -727,3 +839,8 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `showDelay`: number
 - `hideDelay`: number
 - `autoHide`: boolean
+
+## TriStateCheckbox
+Category: Form
+A checkbox with three states: true, false and not selected.
+### Accessibility

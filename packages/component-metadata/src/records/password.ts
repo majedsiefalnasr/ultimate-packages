@@ -8,7 +8,8 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * - Vue: packages/vue/src/password/BasePassword.ts, packages/vue/src/password/Password.vue
  *
  * All three frameworks declare `feedback` (default true), `toggleMask` (false), the four labels (`promptLabel`,
- * `weakLabel`, `mediumLabel`, `strongLabel`) and the two regexes (`mediumRegex`, `strongRegex`). Angular also
+ * `weakLabel`, `mediumLabel`, `strongLabel`) and the two regexes (`mediumRegex`, `strongRegex`; their default
+ * patterns are in the sources and are not repeated here). Angular also
  * declares `ariaLabel`, `inputId` and `placeholder`; React declares `value`, `fluid`, `className` and `inputRef`;
  * Vue declares `placeholder`, `disabled`, `inputId`, `ariaLabel`, `ariaLabelledby` and `appendTo` (default `body`).
  * React calls `onChange`, `onFocus` and `onBlur`; Vue emits `change`. The native `focus` and `blur` events are
@@ -46,19 +47,8 @@ export const PASSWORD_METADATA: ComponentMetadata = {
         { name: "weakLabel", type: "string", default: '"Weak"', required: false },
         { name: "mediumLabel", type: "string", default: '"Medium"', required: false },
         { name: "strongLabel", type: "string", default: '"Strong"', required: false },
-        {
-          name: "mediumRegex",
-          type: "string",
-          default:
-            '"^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})"',
-          required: false,
-        },
-        {
-          name: "strongRegex",
-          type: "string",
-          default: '"^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})"',
-          required: false,
-        },
+        { name: "mediumRegex", type: "string", required: false },
+        { name: "strongRegex", type: "string", required: false },
       ],
       events: [],
     },
@@ -111,19 +101,8 @@ export const PASSWORD_METADATA: ComponentMetadata = {
         { name: "weakLabel", type: "String", default: '"Weak"', required: false },
         { name: "mediumLabel", type: "String", default: '"Medium"', required: false },
         { name: "strongLabel", type: "String", default: '"Strong"', required: false },
-        {
-          name: "mediumRegex",
-          type: "String",
-          default:
-            '"^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})"',
-          required: false,
-        },
-        {
-          name: "strongRegex",
-          type: "String",
-          default: '"^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})"',
-          required: false,
-        },
+        { name: "mediumRegex", type: "String", required: false },
+        { name: "strongRegex", type: "String", required: false },
         { name: "placeholder", type: "String", default: "null", required: false },
         { name: "disabled", type: "Boolean", default: "false", required: false },
         { name: "inputId", type: "String", default: "null", required: false },
