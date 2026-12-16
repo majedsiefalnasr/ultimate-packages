@@ -189,6 +189,11 @@ A wrapper that floats a label over, in or on its input when the input has focus 
 ## IconField
 Category: Form
 A wrapper that positions an icon inside an input, on the left or the right.
+### react API
+- `iconPosition`: "left" | "right" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ## IftaLabel
 Category: Form
@@ -197,6 +202,10 @@ A wrapper that places a label inside the top edge of its input.
 ## InputGroup
 Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
+### react API
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ## Menu
 Category: Navigation

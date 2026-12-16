@@ -4,13 +4,12 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
 /**
  * Ground truth for every field below (ticket #289):
  * - Angular: packages/ng/src/input-group/input-group.ts
+ * - React: packages/react/src/input-group/input-group.tsx
  * - Vue: packages/vue/src/input-group/BaseInputGroup.ts, packages/vue/src/input-group/InputGroup.vue
  *
  * The Angular `UInputGroup` root declares no prop, but its file also declares `UInputGroupAddon`, whose
  * `inlineStyle` input is recorded here because `drift:check` reads the whole file. Vue declares no props. No framework declares an event or sets a role or
- * aria attribute. React (`packages/react/src/input-group/input-group.tsx`) is deliberately not recorded:
- * that file exports two `*Props` types (`UInputGroupProps`, `UInputGroupAddonProps`) and `drift:check`
- * accepts exactly one per file.
+ * aria attribute. React declares `unstyled`, `pt` and `ptOptions` on `UInputGroupProps`.
  * The InputGroupAddon sub-part (Angular `UInputGroupAddon` with the `inlineStyle` input; React
  * `UInputGroupAddon`; Vue `BaseInputGroupAddon.ts`, `InputGroupAddon.vue`) belongs to this family and is
  * not recorded separately.
@@ -26,6 +25,10 @@ export const INPUT_GROUP_METADATA: ComponentMetadata = {
   metadataVersion: 1,
   packages: {
     ng: { packageName: "@ultimate/ng", sourcePath: "packages/ng/src/input-group/input-group.ts" },
+    react: {
+      packageName: "@ultimate/react",
+      sourcePath: "packages/react/src/input-group/input-group.tsx",
+    },
     vue: {
       packageName: "@ultimate/vue",
       sourcePath: "packages/vue/src/input-group/BaseInputGroup.ts",
@@ -39,6 +42,14 @@ export const INPUT_GROUP_METADATA: ComponentMetadata = {
           type: "Record<string, unknown> | null | undefined",
           required: false,
         },
+      ],
+      events: [],
+    },
+    react: {
+      props: [
+        { name: "unstyled", type: "boolean | undefined", required: false },
+        { name: "pt", type: "PassThrough | undefined", required: false },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
       ],
       events: [],
     },
