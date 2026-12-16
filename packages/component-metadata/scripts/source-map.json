@@ -10,6 +10,14 @@
   "AnimateOnScroll": {
     "ng": ["packages/ng/src/animate-on-scroll/animate-on-scroll.ts"]
   },
+  "AutoComplete": {
+    "ng": ["packages/ng/src/autocomplete/autocomplete.ts"],
+    "react": ["packages/react/src/autocomplete/autocomplete.tsx"],
+    "vue": [
+      "packages/vue/src/autocomplete/BaseAutoComplete.ts",
+      "packages/vue/src/autocomplete/AutoComplete.vue"
+    ]
+  },
   "AutoFocus": {
     "ng": ["packages/ng/src/autofocus/auto-focus.ts"]
   },
@@ -72,6 +80,30 @@
     "react": ["packages/react/src/chip/chip.tsx"],
     "vue": ["packages/vue/src/chip/BaseChip.ts", "packages/vue/src/chip/Chip.vue"]
   },
+  "ColorPicker": {
+    "ng": ["packages/ng/src/color-picker/color-picker.ts"],
+    "react": ["packages/react/src/color-picker/color-picker.tsx"],
+    "vue": [
+      "packages/vue/src/color-picker/BaseColorPicker.ts",
+      "packages/vue/src/color-picker/ColorPicker.vue"
+    ]
+  },
+  "ConfirmDialog": {
+    "ng": ["packages/ng/src/confirm-dialog/confirm-dialog.ts"],
+    "react": ["packages/react/src/confirm-dialog/confirm-dialog.tsx"],
+    "vue": [
+      "packages/vue/src/confirm-dialog/BaseConfirmDialog.ts",
+      "packages/vue/src/confirm-dialog/ConfirmDialog.vue"
+    ]
+  },
+  "ConfirmPopup": {
+    "ng": ["packages/ng/src/confirm-popup/confirm-popup.ts"],
+    "react": ["packages/react/src/confirm-popup/confirm-popup.tsx"],
+    "vue": [
+      "packages/vue/src/confirm-popup/BaseConfirmPopup.ts",
+      "packages/vue/src/confirm-popup/ConfirmPopup.vue"
+    ]
+  },
   "ContextMenu": {
     "ng": ["packages/ng/src/context-menu/context-menu.ts"],
     "react": ["packages/react/src/context-menu/context-menu.tsx"],
@@ -79,6 +111,9 @@
       "packages/vue/src/context-menu/BaseContextMenu.ts",
       "packages/vue/src/context-menu/ContextMenu.vue"
     ]
+  },
+  "DataScroller": {
+    "react": ["packages/react/src/data-scroller/data-scroller.tsx"]
   },
   "DeferredContent": {
     "react": ["packages/react/src/deferred-content/deferred-content.tsx"],
@@ -103,6 +138,13 @@
     "ng": ["packages/ng/src/drawer/drawer.ts"],
     "react": ["packages/react/src/drawer/drawer.tsx"],
     "vue": ["packages/vue/src/drawer/BaseDrawer.ts", "packages/vue/src/drawer/Drawer.vue"]
+  },
+  "DynamicDialog": {
+    "ng": ["packages/ng/src/dynamic-dialog/dynamic-dialog.ts"],
+    "vue": [
+      "packages/vue/src/dynamic-dialog/BaseDynamicDialog.ts",
+      "packages/vue/src/dynamic-dialog/DynamicDialog.vue"
+    ]
   },
   "Fieldset": {
     "ng": ["packages/ng/src/fieldset/fieldset.ts"],
@@ -208,6 +250,9 @@
     "react": ["packages/react/src/mega-menu/mega-menu.tsx"],
     "vue": ["packages/vue/src/mega-menu/BaseMegaMenu.ts", "packages/vue/src/mega-menu/MegaMenu.vue"]
   },
+  "Mention": {
+    "react": ["packages/react/src/mention/mention.tsx"]
+  },
   "Menu": {
     "ng": ["packages/ng/src/menu/menu.ts"],
     "react": ["packages/react/src/menu/menu.tsx"],
@@ -233,6 +278,13 @@
   },
   "MultiStateCheckbox": {
     "react": ["packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx"]
+  },
+  "OrganizationChart": {
+    "react": ["packages/react/src/organization-chart/organization-chart.tsx"],
+    "vue": [
+      "packages/vue/src/organization-chart/BaseOrganizationChart.ts",
+      "packages/vue/src/organization-chart/OrganizationChart.vue"
+    ]
   },
   "OverlayBadge": {
     "ng": ["packages/ng/src/overlay-badge/overlay-badge.ts"],

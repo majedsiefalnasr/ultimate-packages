@@ -1,6 +1,7 @@
 import type { ComponentMetadata } from "@ultimate/component-schema";
 import { ACCORDION_METADATA } from "./records/accordion";
 import { ANIMATE_ON_SCROLL_METADATA } from "./records/animate-on-scroll";
+import { AUTO_COMPLETE_METADATA } from "./records/autocomplete";
 import { AUTO_FOCUS_METADATA } from "./records/autofocus";
 import { AVATAR_METADATA } from "./records/avatar";
 import { AVATAR_GROUP_METADATA } from "./records/avatar-group";
@@ -12,12 +13,17 @@ import { BUTTON_GROUP_METADATA } from "./records/button-group";
 import { CARD_METADATA } from "./records/card";
 import { CHECKBOX_METADATA } from "./records/checkbox";
 import { CHIP_METADATA } from "./records/chip";
+import { COLOR_PICKER_METADATA } from "./records/color-picker";
+import { CONFIRM_DIALOG_METADATA } from "./records/confirm-dialog";
+import { CONFIRM_POPUP_METADATA } from "./records/confirm-popup";
 import { CONTEXT_MENU_METADATA } from "./records/context-menu";
+import { DATA_SCROLLER_METADATA } from "./records/data-scroller";
 import { DEFERRED_CONTENT_METADATA } from "./records/deferred-content";
 import { DIALOG_METADATA } from "./records/dialog";
 import { DIVIDER_METADATA } from "./records/divider";
 import { DOCK_METADATA } from "./records/dock";
 import { DRAWER_METADATA } from "./records/drawer";
+import { DYNAMIC_DIALOG_METADATA } from "./records/dynamic-dialog";
 import { FIELDSET_METADATA } from "./records/fieldset";
 import { FLOAT_LABEL_METADATA } from "./records/float-label";
 import { FLUID_METADATA } from "./records/fluid";
@@ -35,11 +41,13 @@ import { INPUT_TEXT_METADATA } from "./records/input-text";
 import { KEY_FILTER_METADATA } from "./records/key-filter";
 import { KNOB_METADATA } from "./records/knob";
 import { MEGA_MENU_METADATA } from "./records/mega-menu";
+import { MENTION_METADATA } from "./records/mention";
 import { MENU_METADATA } from "./records/menu";
 import { MENUBAR_METADATA } from "./records/menubar";
 import { MESSAGE_METADATA } from "./records/message";
 import { METER_GROUP_METADATA } from "./records/meter-group";
 import { MULTI_STATE_CHECKBOX_METADATA } from "./records/multi-state-checkbox";
+import { ORGANIZATION_CHART_METADATA } from "./records/organization-chart";
 import { OVERLAY_BADGE_METADATA } from "./records/overlay-badge";
 import { PAGINATOR_METADATA } from "./records/paginator";
 import { PANEL_METADATA } from "./records/panel";
@@ -78,6 +86,7 @@ import { TRI_STATE_CHECKBOX_METADATA } from "./records/tri-state-checkbox";
 export const ALL_COMPONENTS: ComponentMetadata[] = [
   ACCORDION_METADATA,
   ANIMATE_ON_SCROLL_METADATA,
+  AUTO_COMPLETE_METADATA,
   AUTO_FOCUS_METADATA,
   AVATAR_METADATA,
   AVATAR_GROUP_METADATA,
@@ -89,12 +98,17 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   CARD_METADATA,
   CHECKBOX_METADATA,
   CHIP_METADATA,
+  COLOR_PICKER_METADATA,
+  CONFIRM_DIALOG_METADATA,
+  CONFIRM_POPUP_METADATA,
   CONTEXT_MENU_METADATA,
+  DATA_SCROLLER_METADATA,
   DEFERRED_CONTENT_METADATA,
   DIALOG_METADATA,
   DIVIDER_METADATA,
   DOCK_METADATA,
   DRAWER_METADATA,
+  DYNAMIC_DIALOG_METADATA,
   FIELDSET_METADATA,
   FLOAT_LABEL_METADATA,
   FLUID_METADATA,
@@ -112,11 +126,13 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   KEY_FILTER_METADATA,
   KNOB_METADATA,
   MEGA_MENU_METADATA,
+  MENTION_METADATA,
   MENU_METADATA,
   MENUBAR_METADATA,
   MESSAGE_METADATA,
   METER_GROUP_METADATA,
   MULTI_STATE_CHECKBOX_METADATA,
+  ORGANIZATION_CHART_METADATA,
   OVERLAY_BADGE_METADATA,
   PAGINATOR_METADATA,
   PANEL_METADATA,
