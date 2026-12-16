@@ -38,6 +38,12 @@ A directive that adds or removes CSS classes when its host enters or leaves the 
 - `threshold`: number
 - `once`: boolean
 
+## AutoFocus
+Category: Misc
+A directive that moves focus to its host element when it renders.
+### ng API
+- `uAutoFocus`: boolean
+
 ## Avatar
 Category: Misc
 Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
@@ -357,6 +363,41 @@ A compact element that shows a label, icon or image and can be removed.
 - event `imageError` (emit)
 ### Accessibility
 Roles: button
+
+## ContextMenu
+Category: Overlay
+A menu shown at the pointer on right-click, on a target element or on the whole document
+### ng API
+- `model`: UMenuItem[]
+- `global`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+- event `onItemSelect` (output)
+### react API
+- `model`: UContextMenuItem[]
+- `global`: boolean | undefined
+- `children`: React.ReactNode
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+- event `onItemSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `global`: Boolean
+- event `show` (emit)
+- event `hide` (emit)
+- event `item-select` (emit)
+### Accessibility
+Roles: menu, menuitem, separator
+
+## DeferredContent
+Category: Container
+A wrapper that renders its content only once it scrolls into view.
+### react API
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onLoad` (callback-prop)
+### vue API
+- event `load` (emit)
 
 ## Dialog
 Category: Overlay
@@ -887,6 +928,25 @@ A circular dial that selects a number in a range by dragging or with the keyboar
 ### Accessibility
 Roles: slider
 
+## MegaMenu
+Category: Navigation
+A horizontal menu whose root items open panels of grouped columns
+### ng API
+- `model`: UMegaMenuItem[]
+- `ariaLabel`: string | undefined
+- event `onItemSelect` (output)
+### react API
+- `model`: UMegaMenuItem[] | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `ariaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: menubar, menu, menuitem, none, presentation
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -923,6 +983,25 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - `ariaLabelledby`: String
 - event `show` (emit)
 - event `hide` (emit)
+
+## Menubar
+Category: Navigation
+A horizontal bar of menu items whose entries can open nested submenus
+### ng API
+- `model`: UMenuItem[]
+- `ariaLabel`: string | undefined
+- event `onItemSelect` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `ariaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: menubar, menu, menuitem, separator
 
 ## Message
 Category: Misc
@@ -1073,6 +1152,25 @@ A titled content container that can optionally be collapsed.
 - event `after-toggle` (emit)
 ### Accessibility
 Roles: region
+
+## PanelMenu
+Category: Navigation
+A vertical tree of menu items whose branches expand in place
+### ng API
+- `model`: UMenuItem[]
+- `multiple`: boolean
+- event `onItemSelect` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `multiple`: boolean | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `multiple`: Boolean
+- event `item-select` (emit)
+### Accessibility
+Roles: tree, treeitem
 
 ## Password
 Category: Form
@@ -1526,6 +1624,49 @@ A floating button that reveals a set of action items in a line or an arc.
 ### Accessibility
 Roles: menu, none, menuitem
 
+## SplitButton
+Category: Primitive
+A button with a default action and an attached dropdown of further actions.
+### ng API
+- `model`: UMenuItem[]
+- `label`: string | undefined
+- `icon`: string | undefined
+- `iconPos`: "left" | "right" | "top" | "bottom"
+- `severity`: string | undefined
+- `text`: boolean
+- `outlined`: boolean
+- `size`: "small" | "large" | undefined
+- `disabled`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `label`: string | undefined
+- `icon`: React.ReactNode
+- `iconPos`: "left" | "right" | "top" | "bottom" | undefined
+- `severity`: "secondary" | "success" | "info" | "warning" | "danger" | "help" | "contrast" | undefined
+- `text`: boolean | undefined
+- `outlined`: boolean | undefined
+- `size`: "small" | "large" | undefined
+- `disabled`: boolean | undefined
+- `className`: string | undefined
+- event `onClick` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### vue API
+- `model`: Array
+- `label`: String
+- `icon`: String
+- `iconPos`: String
+- `severity`: String
+- `text`: Boolean
+- `outlined`: Boolean
+- `size`: String
+- `disabled`: Boolean
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+
 ## Splitter
 Category: Container
 Resizable panels separated by draggable gutters, laid out horizontally or vertically.
@@ -1771,6 +1912,31 @@ A multi-line text input that can grow to fit its content.
 - `name`: String
 - `placeholder`: String
 ### Accessibility
+
+## TieredMenu
+Category: Navigation
+A vertical menu whose items open cascading submenus, inline or as a popup
+### ng API
+- `model`: UMenuItem[]
+- `popup`: boolean
+- event `onItemSelect` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `popup`: boolean | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### vue API
+- `model`: Array
+- `popup`: Boolean
+- event `item-select` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: menu, menuitem, separator
 
 ## Timeline
 Category: Data
