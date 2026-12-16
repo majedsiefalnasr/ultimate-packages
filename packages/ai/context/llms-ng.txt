@@ -130,6 +130,38 @@ A content container with optional header, title, subtitle, content and footer se
 - `header`: string | undefined
 - `subheader`: string | undefined
 
+## Carousel
+Category: Media
+A region that shows a window of items with previous and next buttons, page indicators and optional autoplay.
+### ng API
+- `value`: T[]
+- `numVisible`: number
+- `numScroll`: number
+- `circular`: boolean
+- `showIndicators`: boolean
+- `showNavigators`: boolean
+- `autoplayInterval`: number
+- `orientation`: "horizontal" | "vertical"
+- event `onPage` (output)
+### Accessibility
+Roles: region, group
+
+## CascadeSelect
+Category: Form
+A dropdown that picks one value from nested option groups shown as cascading lists.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionGroupChildren`: string
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+### Accessibility
+Roles: combobox, tree, treeitem, button
+
 ## Checkbox
 Category: Form
 A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
@@ -306,6 +338,21 @@ Category: Container
 A wrapper that makes the form controls inside it fill the available width.
 ### ng API
 
+## Galleria
+Category: Media
+An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
+### ng API
+- `value`: T[]
+- `activeIndex`: number
+- `showItemNavigators`: boolean
+- `showThumbnails`: boolean
+- `circular`: boolean
+- `autoplayInterval`: number
+- `fullScreen`: boolean
+- event `activeIndexChange` (output)
+### Accessibility
+Roles: region, dialog, button
+
 ## IconField
 Category: Form
 A wrapper that positions an icon inside an input, on the left or the right.
@@ -458,6 +505,25 @@ A circular dial that selects a number in a range by dragging or with the keyboar
 ### Accessibility
 Roles: slider
 
+## Listbox
+Category: Form
+An always-visible list that selects one or several options, with an optional filter.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `trackBy`: ((index: number, option: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `ariaLabel`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+### Accessibility
+Roles: listbox, option, searchbox
+
 ## MegaMenu
 Category: Navigation
 A horizontal menu whose root items open panels of grouped columns
@@ -520,11 +586,61 @@ A bar that shows several values as proportions of a total, horizontally or verti
 ### Accessibility
 Roles: meter
 
+## MultiSelect
+Category: Form
+A dropdown that picks several options from a list shown in an overlay, with an optional select-all toggle.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean
+- `showToggleAll`: boolean
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `emptyMessage`: string
+- `maxSelectedLabels`: number
+- `selectedItemsLabel`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+- event `onClear` (output)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
 ## MultiStateCheckbox
 Category: Form
 A checkbox that cycles through a list of options instead of two states.
 ### Accessibility
 Roles: checkbox
+
+## OrderList
+Category: Data
+A list whose items the user reorders with move buttons, keyboard or drag and drop.
+### ng API
+- `value`: unknown[]
+- `dataKey`: string
+- `filterBy`: string
+- `filterMatchMode`: MatchMode
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean
+- `metaKeySelection`: boolean
+- `breakpoint`: string
+- `scrollHeight`: string
+- `stripedRows`: boolean
+- `disabled`: boolean
+- `tabindex`: number
+- `ariaLabel`: string
+- `buttonProps`: UOrderListButtonProps
+- `moveUpButtonProps`: UOrderListButtonProps
+- `moveTopButtonProps`: UOrderListButtonProps
+- `moveDownButtonProps`: UOrderListButtonProps
+- `moveBottomButtonProps`: UOrderListButtonProps
+- event `valueChange` (output)
+### Accessibility
+Roles: listbox, option, searchbox
 
 ## OrganizationChart
 Category: Data
@@ -594,6 +710,37 @@ A password input with an optional strength meter and a show/hide toggle.
 - `strongRegex`: string
 ### Accessibility
 Roles: button, dialog
+
+## PickList
+Category: Data
+Two lists, source and target, between which the user moves items with buttons, keyboard or drag and drop.
+### ng API
+- `source`: unknown[]
+- `target`: unknown[]
+- `dataKey`: string
+- `dragdrop`: boolean
+- `disabled`: boolean
+- `metaKeySelection`: boolean
+- `filterBy`: string
+- `filterMatchMode`: MatchMode
+- `filterLocale`: string | undefined
+- `showSourceFilter`: boolean
+- `showTargetFilter`: boolean
+- `showSourceControls`: boolean
+- `showTargetControls`: boolean
+- `sourceHeader`: string
+- `targetHeader`: string
+- `sourceOptionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `targetOptionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `sourceStyle`: Record<string, string | number>
+- `targetStyle`: Record<string, string | number>
+- `sourceTrackBy`: (index: number, item: unknown) => unknown
+- `targetTrackBy`: (index: number, item: unknown) => unknown
+- `breakpoint`: string
+- event `sourceChange` (output)
+- event `targetChange` (output)
+### Accessibility
+Roles: listbox, option, searchbox
 
 ## Popover
 Category: Overlay
@@ -701,6 +848,28 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `disabled`: boolean
 - `lazy`: boolean
 - event `onLazyLoad` (output)
+
+## Select
+Category: Form
+A single-choice dropdown that picks one option from a list shown in an overlay.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `ariaFilterLabel`: string | undefined
+- `showClear`: boolean
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+- event `onClear` (output)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
 
 ## SelectButton
 Category: Form
