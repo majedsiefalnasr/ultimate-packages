@@ -17,6 +17,8 @@ import { ICON_FIELD_METADATA } from "./records/icon-field";
 import { IFTA_LABEL_METADATA } from "./records/ifta-label";
 import { INPLACE_METADATA } from "./records/inplace";
 import { INPUT_GROUP_METADATA } from "./records/input-group";
+import { INPUT_TEXT_METADATA } from "./records/input-text";
+import { KNOB_METADATA } from "./records/knob";
 import { MENU_METADATA } from "./records/menu";
 import { MESSAGE_METADATA } from "./records/message";
 import { METER_GROUP_METADATA } from "./records/meter-group";
@@ -24,15 +26,21 @@ import { OVERLAY_BADGE_METADATA } from "./records/overlay-badge";
 import { PAGINATOR_METADATA } from "./records/paginator";
 import { PROGRESS_BAR_METADATA } from "./records/progress-bar";
 import { PROGRESS_SPINNER_METADATA } from "./records/progress-spinner";
+import { RADIO_BUTTON_METADATA } from "./records/radio-button";
+import { RATING_METADATA } from "./records/rating";
 import { SCROLL_PANEL_METADATA } from "./records/scroll-panel";
 import { SCROLL_TOP_METADATA } from "./records/scroll-top";
 import { SCROLLER_METADATA } from "./records/scroller";
+import { SELECT_BUTTON_METADATA } from "./records/select-button";
 import { SKELETON_METADATA } from "./records/skeleton";
+import { SLIDER_METADATA } from "./records/slider";
 import { TABLE_METADATA } from "./records/table";
 import { TAG_METADATA } from "./records/tag";
 import { TERMINAL_METADATA } from "./records/terminal";
+import { TEXTAREA_METADATA } from "./records/textarea";
 import { TIMELINE_METADATA } from "./records/timeline";
 import { TOGGLE_BUTTON_METADATA } from "./records/toggle-button";
+import { TOGGLE_SWITCH_METADATA } from "./records/toggle-switch";
 import { TOOLBAR_METADATA } from "./records/toolbar";
 import { TOOLTIP_METADATA } from "./records/tooltip";
 
@@ -55,6 +63,8 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   IFTA_LABEL_METADATA,
   INPLACE_METADATA,
   INPUT_GROUP_METADATA,
+  INPUT_TEXT_METADATA,
+  KNOB_METADATA,
   MENU_METADATA,
   MESSAGE_METADATA,
   METER_GROUP_METADATA,
@@ -62,15 +72,21 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   PAGINATOR_METADATA,
   PROGRESS_BAR_METADATA,
   PROGRESS_SPINNER_METADATA,
+  RADIO_BUTTON_METADATA,
+  RATING_METADATA,
   SCROLL_PANEL_METADATA,
   SCROLL_TOP_METADATA,
   SCROLLER_METADATA,
+  SELECT_BUTTON_METADATA,
   SKELETON_METADATA,
+  SLIDER_METADATA,
   TABLE_METADATA,
   TAG_METADATA,
   TERMINAL_METADATA,
+  TEXTAREA_METADATA,
   TIMELINE_METADATA,
   TOGGLE_BUTTON_METADATA,
+  TOGGLE_SWITCH_METADATA,
   TOOLBAR_METADATA,
   TOOLTIP_METADATA,
 ];
