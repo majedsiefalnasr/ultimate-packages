@@ -27,6 +27,7 @@ frameworks: [ng, react, vue]
 ### react props
 
 - `checked`: boolean
+- `onLabel`: string | undefined (default: "Yes")
 - `offLabel`: string | undefined (default: "No")
 - `disabled`: boolean | undefined (default: false)
 - `readOnly`: boolean | undefined (default: false)

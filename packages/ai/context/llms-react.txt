@@ -414,8 +414,10 @@ A row of stars that selects a whole-number rating.
 - `invalid`: boolean | undefined
 - `cancel`: boolean | undefined
 - `name`: string | undefined
+- `onIcon`: URatingIcon | undefined
 - `offIcon`: URatingIcon | undefined
 - `cancelIcon`: URatingIcon | undefined
+- `onIconProps`: URatingIconProps | undefined
 - `offIconProps`: URatingIconProps | undefined
 - `cancelIconProps`: URatingIconProps | undefined
 - `unstyled`: boolean | undefined
@@ -606,6 +608,7 @@ Category: Form
 A button that toggles between an on state and an off state, each with its own label.
 ### react API
 - `checked`: boolean
+- `onLabel`: string | undefined
 - `offLabel`: string | undefined
 - `disabled`: boolean | undefined
 - `readOnly`: boolean | undefined
