@@ -190,6 +190,39 @@ A wrapper that joins inputs, buttons and addons into one visual group.
 ### ng API
 - `inlineStyle`: Record<string, unknown> | null | undefined
 
+## InputText
+Category: Form
+A single-line text input with variant, size, fluid and invalid styling.
+### ng API
+- `variant`: "filled" | "outlined" | undefined
+- `uSize`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `invalid`: boolean | undefined
+### Accessibility
+
+## Knob
+Category: Form
+A circular dial that selects a number in a range by dragging or with the keyboard.
+### ng API
+- `size`: number
+- `min`: number
+- `max`: number
+- `step`: number
+- `strokeWidth`: number
+- `showValue`: boolean
+- `readonly`: boolean
+- `invalid`: boolean
+- `tabindex`: number
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `valueTemplate`: UKnobValueTemplate
+- `valueColor`: string
+- `rangeColor`: string
+- `textColor`: string
+- event `onChange` (output)
+### Accessibility
+Roles: slider
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -270,6 +303,44 @@ A circular spinner that signals an indeterminate busy state.
 ### Accessibility
 Roles: progressbar
 
+## RadioButton
+Category: Form
+A single radio input that selects one value within a named group.
+### ng API
+- `value`: unknown
+- `binary`: boolean
+- `name`: string | undefined
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `inputId`: string | undefined
+- `required`: boolean
+- `tabindex`: number | undefined
+- `inputClass`: string | undefined
+- `inputStyle`: Record<string, string> | null | undefined
+- `invalid`: boolean
+- `autofocus`: boolean
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+### Accessibility
+
+## Rating
+Category: Form
+A row of stars that selects a whole-number rating.
+### ng API
+- `readonly`: boolean
+- `stars`: number
+- `name`: string | undefined
+- `required`: boolean
+- `invalid`: boolean
+- `autofocus`: boolean
+- `iconOnClass`: string | undefined
+- `iconOnStyle`: Record<string, string> | null | undefined
+- `iconOffClass`: string | undefined
+- `iconOffStyle`: Record<string, string> | null | undefined
+- event `onRate` (output)
+### Accessibility
+Roles: radio, group
+
 ## ScrollPanel
 Category: Container
 A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
@@ -302,6 +373,21 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `lazy`: boolean
 - event `onLazyLoad` (output)
 
+## SelectButton
+Category: Form
+A group of toggle buttons that selects one option, or several.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean
+- `allowEmpty`: boolean
+- `ariaLabelledBy`: string | undefined
+- event `onChange` (output)
+### Accessibility
+Roles: group
+
 ## Skeleton
 Category: Misc
 A placeholder shape shown while content loads, with an optional wave animation.
@@ -313,6 +399,24 @@ A placeholder shape shown while content loads, with an optional wave animation.
 - `width`: string
 - `height`: string
 ### Accessibility
+
+## Slider
+Category: Form
+A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+### ng API
+- `min`: number
+- `max`: number
+- `orientation`: "horizontal" | "vertical"
+- `step`: number | undefined
+- `range`: boolean
+- `invalid`: boolean
+- `tabindex`: number
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- event `onChange` (output)
+- event `onSlideEnd` (output)
+### Accessibility
+Roles: slider
 
 ## Table
 Category: Data
@@ -379,6 +483,18 @@ A command-line style surface that shows a prompt and the responses to entered co
 - `prompt`: string
 ### Accessibility
 
+## Textarea
+Category: Form
+A multi-line text input that can grow to fit its content.
+### ng API
+- `autoResize`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `uSize`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `invalid`: boolean | undefined
+- event `onResize` (output)
+### Accessibility
+
 ## Timeline
 Category: Data
 A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
@@ -395,6 +511,25 @@ A button that toggles between an on state and an off state, each with its own la
 - `offLabel`: string
 - `fluid`: boolean
 ### Accessibility
+
+## ToggleSwitch
+Category: Form
+A switch that toggles between a true value and a false value.
+### ng API
+- `trueValue`: unknown
+- `falseValue`: unknown
+- `tabindex`: number | undefined
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `required`: boolean
+- `readonly`: boolean
+- `invalid`: boolean
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `autofocus`: boolean
+- event `onChange` (output)
+### Accessibility
+Roles: switch
 
 ## Toolbar
 Category: Container

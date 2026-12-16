@@ -477,6 +477,94 @@ A wrapper that joins inputs, buttons and addons into one visual group.
 - `ptOptions`: PassThroughOptions | undefined
 ### vue API
 
+## InputText
+Category: Form
+A single-line text input with variant, size, fluid and invalid styling.
+### ng API
+- `variant`: "filled" | "outlined" | undefined
+- `uSize`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `invalid`: boolean | undefined
+### react API
+- `value`: string | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `placeholder`: String
+### Accessibility
+
+## Knob
+Category: Form
+A circular dial that selects a number in a range by dragging or with the keyboard.
+### ng API
+- `size`: number
+- `min`: number
+- `max`: number
+- `step`: number
+- `strokeWidth`: number
+- `showValue`: boolean
+- `readonly`: boolean
+- `invalid`: boolean
+- `tabindex`: number
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `valueTemplate`: UKnobValueTemplate
+- `valueColor`: string
+- `rangeColor`: string
+- `textColor`: string
+- event `onChange` (output)
+### react API
+- `value`: number
+- `size`: number | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `strokeWidth`: number | undefined
+- `showValue`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `tabIndex`: number | undefined
+- `valueTemplate`: UKnobValueTemplate | undefined
+- `valueColor`: string | undefined
+- `rangeColor`: string | undefined
+- `textColor`: string | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `size`: Number
+- `readonly`: Boolean
+- `step`: Number
+- `min`: Number
+- `max`: Number
+- `valueColor`: String
+- `rangeColor`: String
+- `textColor`: String
+- `strokeWidth`: Number
+- `showValue`: Boolean
+- `valueTemplate`: String | Function
+- `tabindex`: Number
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `change` (emit)
+### Accessibility
+Roles: slider
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -651,6 +739,106 @@ A circular spinner that signals an indeterminate busy state.
 ### Accessibility
 Roles: progressbar
 
+## RadioButton
+Category: Form
+A single radio input that selects one value within a named group.
+### ng API
+- `value`: unknown
+- `binary`: boolean
+- `name`: string | undefined
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `inputId`: string | undefined
+- `required`: boolean
+- `tabindex`: number | undefined
+- `inputClass`: string | undefined
+- `inputStyle`: Record<string, string> | null | undefined
+- `invalid`: boolean
+- `autofocus`: boolean
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+### react API
+- `checked`: boolean
+- `value`: unknown
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `required`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "outlined" | "filled" | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `tabIndex`: number | undefined
+- `autoFocus`: boolean | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### vue API
+- `value`: any
+- `binary`: Boolean
+- `readonly`: Boolean
+- `tabindex`: Number
+- `inputId`: String
+- `inputClass`: String | Object
+- `inputStyle`: Object
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `required`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `change` (emit)
+### Accessibility
+
+## Rating
+Category: Form
+A row of stars that selects a whole-number rating.
+### ng API
+- `readonly`: boolean
+- `stars`: number
+- `name`: string | undefined
+- `required`: boolean
+- `invalid`: boolean
+- `autofocus`: boolean
+- `iconOnClass`: string | undefined
+- `iconOnStyle`: Record<string, string> | null | undefined
+- `iconOffClass`: string | undefined
+- `iconOffStyle`: Record<string, string> | null | undefined
+- event `onRate` (output)
+### react API
+- `value`: number | null | undefined
+- `stars`: number | undefined
+- `readOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `cancel`: boolean | undefined
+- `name`: string | undefined
+- `offIcon`: URatingIcon | undefined
+- `cancelIcon`: URatingIcon | undefined
+- `offIconProps`: URatingIconProps | undefined
+- `cancelIconProps`: URatingIconProps | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `stars`: Number
+- `readonly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `onIcon`: String
+- `offIcon`: String
+- `ariaLabelledby`: String
+- event `rate` (emit)
+### Accessibility
+Roles: radio, group
+
 ## ScrollPanel
 Category: Container
 A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
@@ -720,6 +908,43 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `lazy`: Boolean
 - event `lazy-load` (emit)
 
+## SelectButton
+Category: Form
+A group of toggle buttons that selects one option, or several.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean
+- `allowEmpty`: boolean
+- `ariaLabelledBy`: string | undefined
+- event `onChange` (output)
+### react API
+- `value`: T
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean | undefined
+- `allowEmpty`: boolean | undefined
+- `disabled`: boolean | undefined
+- `className`: string | undefined
+- `aria-labelledby`: string | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `multiple`: Boolean
+- `allowEmpty`: Boolean
+- `disabled`: Boolean
+- `ariaLabelledby`: String
+- event `change` (emit)
+### Accessibility
+Roles: group
+
 ## Skeleton
 Category: Misc
 A placeholder shape shown while content loads, with an optional wave animation.
@@ -746,6 +971,53 @@ A placeholder shape shown while content loads, with an optional wave animation.
 - `width`: String
 - `height`: String
 ### Accessibility
+
+## Slider
+Category: Form
+A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+### ng API
+- `min`: number
+- `max`: number
+- `orientation`: "horizontal" | "vertical"
+- `step`: number | undefined
+- `range`: boolean
+- `invalid`: boolean
+- `tabindex`: number
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- event `onChange` (output)
+- event `onSlideEnd` (output)
+### react API
+- `value`: number | number[]
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `range`: boolean | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `tabIndex`: number | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onSlideEnd` (callback-prop)
+### vue API
+- `min`: Number
+- `max`: Number
+- `orientation`: String
+- `step`: Number
+- `range`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `change` (emit)
+- event `slideend` (emit)
+### Accessibility
+Roles: slider
 
 ## Table
 Category: Data
@@ -910,6 +1182,24 @@ A command-line style surface that shows a prompt and the responses to entered co
 - `prompt`: String
 ### Accessibility
 
+## Textarea
+Category: Form
+A multi-line text input that can grow to fit its content.
+### ng API
+- `autoResize`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `uSize`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `invalid`: boolean | undefined
+- event `onResize` (output)
+### vue API
+- `autoResize`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `placeholder`: String
+### Accessibility
+
 ## Timeline
 Category: Data
 A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
@@ -964,6 +1254,38 @@ A button that toggles between an on state and an off state, each with its own la
 - `fluid`: Boolean
 - event `change` (emit)
 ### Accessibility
+
+## ToggleSwitch
+Category: Form
+A switch that toggles between a true value and a false value.
+### ng API
+- `trueValue`: unknown
+- `falseValue`: unknown
+- `tabindex`: number | undefined
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `required`: boolean
+- `readonly`: boolean
+- `invalid`: boolean
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `autofocus`: boolean
+- event `onChange` (output)
+### vue API
+- `trueValue`: any
+- `falseValue`: any
+- `readonly`: Boolean
+- `tabindex`: Number
+- `inputId`: String
+- `inputClass`: String | Object
+- `inputStyle`: Object
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `invalid`: Boolean
+- event `change` (emit)
+### Accessibility
+Roles: switch
 
 ## Toolbar
 Category: Container

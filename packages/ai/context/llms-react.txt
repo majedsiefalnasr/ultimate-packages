@@ -250,6 +250,49 @@ A wrapper that joins inputs, buttons and addons into one visual group.
 - `pt`: PassThrough | undefined
 - `ptOptions`: PassThroughOptions | undefined
 
+## InputText
+Category: Form
+A single-line text input with variant, size, fluid and invalid styling.
+### react API
+- `value`: string | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+
+## Knob
+Category: Form
+A circular dial that selects a number in a range by dragging or with the keyboard.
+### react API
+- `value`: number
+- `size`: number | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `strokeWidth`: number | undefined
+- `showValue`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `tabIndex`: number | undefined
+- `valueTemplate`: UKnobValueTemplate | undefined
+- `valueColor`: string | undefined
+- `rangeColor`: string | undefined
+- `textColor`: string | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+Roles: slider
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -334,6 +377,54 @@ A circular spinner that signals an indeterminate busy state.
 ### Accessibility
 Roles: progressbar
 
+## RadioButton
+Category: Form
+A single radio input that selects one value within a named group.
+### react API
+- `checked`: boolean
+- `value`: unknown
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `required`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "outlined" | "filled" | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `tabIndex`: number | undefined
+- `autoFocus`: boolean | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+
+## Rating
+Category: Form
+A row of stars that selects a whole-number rating.
+### react API
+- `value`: number | null | undefined
+- `stars`: number | undefined
+- `readOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `cancel`: boolean | undefined
+- `name`: string | undefined
+- `offIcon`: URatingIcon | undefined
+- `cancelIcon`: URatingIcon | undefined
+- `offIconProps`: URatingIconProps | undefined
+- `cancelIconProps`: URatingIconProps | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+Roles: radio, group
+
 ## ScrollPanel
 Category: Container
 A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
@@ -369,6 +460,24 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `loading`: boolean
 - event `onLazyLoad` (callback-prop)
 
+## SelectButton
+Category: Form
+A group of toggle buttons that selects one option, or several.
+### react API
+- `value`: T
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean | undefined
+- `allowEmpty`: boolean | undefined
+- `disabled`: boolean | undefined
+- `className`: string | undefined
+- `aria-labelledby`: string | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+Roles: group
+
 ## Skeleton
 Category: Misc
 A placeholder shape shown while content loads, with an optional wave animation.
@@ -381,6 +490,28 @@ A placeholder shape shown while content loads, with an optional wave animation.
 - `height`: string | undefined
 - `className`: string | undefined
 ### Accessibility
+
+## Slider
+Category: Form
+A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+### react API
+- `value`: number | number[]
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `range`: boolean | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `tabIndex`: number | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onSlideEnd` (callback-prop)
+### Accessibility
+Roles: slider
 
 ## Table
 Category: Data
@@ -453,6 +584,11 @@ A command-line style surface that shows a prompt and the responses to entered co
 - `className`: string | undefined
 ### Accessibility
 
+## Textarea
+Category: Form
+A multi-line text input that can grow to fit its content.
+### Accessibility
+
 ## Timeline
 Category: Data
 A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
@@ -482,6 +618,12 @@ A button that toggles between an on state and an off state, each with its own la
 - `className`: string | undefined
 - event `onChange` (callback-prop)
 ### Accessibility
+
+## ToggleSwitch
+Category: Form
+A switch that toggles between a true value and a false value.
+### Accessibility
+Roles: switch
 
 ## Toolbar
 Category: Container
