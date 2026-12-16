@@ -14,6 +14,7 @@ Fieldset (Container): A grouping container with a legend that can optionally be 
 FloatLabel (Form): A wrapper that floats a label over, in or on its input when the input has focus or a value.
 IconField (Form): A wrapper that positions an icon inside an input, on the left or the right.
 IftaLabel (Form): A wrapper that places a label inside the top edge of its input.
+ImageCompare (Media): Two images stacked with a slider that reveals more of one or the other.
 Inplace (Misc): A region that shows display content and switches to edit content on activation.
 InputGroup (Form): A wrapper that joins inputs, buttons and addons into one visual group.
 InputText (Form): A single-line text input with variant, size, fluid and invalid styling.
@@ -33,11 +34,14 @@ Scroller (Data): A virtual-scroll windowing primitive that renders only the item
 SelectButton (Form): A group of toggle buttons that selects one option, or several.
 Skeleton (Misc): A placeholder shape shown while content loads, with an optional wave animation.
 Slider (Form): A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+Splitter (Container): Resizable panels separated by draggable gutters, laid out horizontally or vertically.
+Steps (Navigation): A row of numbered steps that shows progress through a sequence of menu items.
 Table (Data): Table renders tabular data with sorting, filtering, selection, pagination, virtualization, and row/cell editing.
 Tag (Misc): A small label with a severity color, an optional icon and an optional rounded shape.
 Terminal (Misc): A command-line style surface that shows a prompt and the responses to entered commands.
 Textarea (Form): A multi-line text input that can grow to fit its content.
 Timeline (Data): A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+Toast (Overlay): Stacked notification messages that appear in a screen corner and close after a delay.
 ToggleButton (Form): A button that toggles between an on state and an off state, each with its own label.
 ToggleSwitch (Form): A switch that toggles between a true value and a false value.
 Toolbar (Container): A container that arranges content in start, center and end regions.

@@ -437,6 +437,19 @@ A wrapper that places a label inside the top edge of its input.
 ### ng API
 ### vue API
 
+## ImageCompare
+Category: Media
+Two images stacked with a slider that reveals more of one or the other.
+### ng API
+- `tabindex`: number | undefined
+- `ariaLabelledby`: string | undefined
+- `ariaLabel`: string | undefined
+### vue API
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+### Accessibility
+
 ## Inplace
 Category: Misc
 A region that shows display content and switches to edit content on activation.
@@ -1021,6 +1034,55 @@ A track with one handle, or two for a range, that selects a number by dragging o
 ### Accessibility
 Roles: slider
 
+## Splitter
+Category: Container
+Resizable panels separated by draggable gutters, laid out horizontally or vertically.
+### ng API
+- `uSplitterPanelMinSize`: number
+- `layout`: "horizontal" | "vertical"
+- `gutterSize`: number
+- `step`: number
+- event `onResizeStart` (output)
+- event `onResizeEnd` (output)
+### react API
+- `panels`: USplitterPanelConfig[]
+- `layout`: "horizontal" | "vertical" | undefined
+- `gutterSize`: number | undefined
+- `step`: number | undefined
+- `className`: string | undefined
+- event `onResizeStart` (callback-prop)
+- event `onResizeEnd` (callback-prop)
+### vue API
+- `panels`: Array
+- `layout`: String
+- `gutterSize`: Number
+- `step`: Number
+- event `resizestart` (emit)
+- event `resizeend` (emit)
+### Accessibility
+Roles: separator
+
+## Steps
+Category: Navigation
+A row of numbered steps that shows progress through a sequence of menu items.
+### ng API
+- `model`: UMenuItem[]
+- `activeIndex`: number
+- `readonly`: boolean
+- event `onSelect` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `activeIndex`: number | undefined
+- `readonly`: boolean | undefined
+- `className`: string | undefined
+- event `onSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `readonly`: Boolean
+- `activeStep`: Number
+- event `select` (emit)
+### Accessibility
+
 ## Table
 Category: Data
 Table renders tabular data with sorting, filtering, selection, pagination, virtualization, and row/cell editing.
@@ -1221,6 +1283,24 @@ A list of events along a line, vertical or horizontal, with content, marker and 
 - `value`: Array
 - `align`: String
 - `layout`: String
+
+## Toast
+Category: Overlay
+Stacked notification messages that appear in a screen corner and close after a delay.
+### ng API
+- `key`: string | undefined
+- `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center"
+- `life`: number
+### react API
+- `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center" | undefined
+- `life`: number | undefined
+- `className`: string | undefined
+### vue API
+- `group`: String
+- `position`: String
+- `life`: Number
+### Accessibility
+Roles: alert
 
 ## ToggleButton
 Category: Form
