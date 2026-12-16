@@ -3,16 +3,24 @@ import { AVATAR_METADATA } from "./records/avatar";
 import { AVATAR_GROUP_METADATA } from "./records/avatar-group";
 import { BADGE_METADATA } from "./records/badge";
 import { BUTTON_METADATA } from "./records/button";
+import { BUTTON_GROUP_METADATA } from "./records/button-group";
 import { CARD_METADATA } from "./records/card";
 import { CHECKBOX_METADATA } from "./records/checkbox";
 import { CHIP_METADATA } from "./records/chip";
 import { DIALOG_METADATA } from "./records/dialog";
 import { DIVIDER_METADATA } from "./records/divider";
 import { FIELDSET_METADATA } from "./records/fieldset";
+import { FLOAT_LABEL_METADATA } from "./records/float-label";
+import { ICON_FIELD_METADATA } from "./records/icon-field";
+import { IFTA_LABEL_METADATA } from "./records/ifta-label";
+import { INPUT_GROUP_METADATA } from "./records/input-group";
 import { MENU_METADATA } from "./records/menu";
+import { OVERLAY_BADGE_METADATA } from "./records/overlay-badge";
 import { PAGINATOR_METADATA } from "./records/paginator";
 import { PROGRESS_BAR_METADATA } from "./records/progress-bar";
 import { PROGRESS_SPINNER_METADATA } from "./records/progress-spinner";
+import { SCROLL_PANEL_METADATA } from "./records/scroll-panel";
+import { SCROLL_TOP_METADATA } from "./records/scroll-top";
 import { SCROLLER_METADATA } from "./records/scroller";
 import { SKELETON_METADATA } from "./records/skeleton";
 import { TABLE_METADATA } from "./records/table";
@@ -25,16 +33,24 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   AVATAR_GROUP_METADATA,
   BADGE_METADATA,
   BUTTON_METADATA,
+  BUTTON_GROUP_METADATA,
   CARD_METADATA,
   CHECKBOX_METADATA,
   CHIP_METADATA,
   DIALOG_METADATA,
   DIVIDER_METADATA,
   FIELDSET_METADATA,
+  FLOAT_LABEL_METADATA,
+  ICON_FIELD_METADATA,
+  IFTA_LABEL_METADATA,
+  INPUT_GROUP_METADATA,
   MENU_METADATA,
+  OVERLAY_BADGE_METADATA,
   PAGINATOR_METADATA,
   PROGRESS_BAR_METADATA,
   PROGRESS_SPINNER_METADATA,
+  SCROLL_PANEL_METADATA,
+  SCROLL_TOP_METADATA,
   SCROLLER_METADATA,
   SKELETON_METADATA,
   TABLE_METADATA,

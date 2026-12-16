@@ -128,6 +128,17 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `tooltip`: String
 - `tooltipOptions`: Object
 
+## ButtonGroup
+Category: Misc
+A wrapper that visually joins adjacent buttons into one group.
+### ng API
+### react API
+- `children`: React.ReactNode
+- `className`: string | undefined
+### vue API
+### Accessibility
+Roles: group
+
 ## Card
 Category: Container
 A content container with optional header, title, subtitle, content and footer sections.
@@ -344,6 +355,39 @@ A grouping container with a legend that can optionally be collapsed.
 ### Accessibility
 Roles: region
 
+## FloatLabel
+Category: Form
+A wrapper that floats a label over, in or on its input when the input has focus or a value.
+### ng API
+- `variant`: "in" | "over" | "on"
+### react API
+- `variant`: "in" | "over" | "on" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+- `variant`: String
+
+## IconField
+Category: Form
+A wrapper that positions an icon inside an input, on the left or the right.
+### ng API
+- `iconPosition`: "left" | "right"
+### vue API
+
+## IftaLabel
+Category: Form
+A wrapper that places a label inside the top edge of its input.
+### ng API
+### vue API
+
+## InputGroup
+Category: Form
+A wrapper that joins inputs, buttons and addons into one visual group.
+### ng API
+- `inlineStyle`: Record<string, unknown> | null | undefined
+### vue API
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -380,6 +424,21 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - `ariaLabelledby`: String
 - event `show` (emit)
 - event `hide` (emit)
+
+## OverlayBadge
+Category: Misc
+A wrapper that overlays a badge on the corner of its content.
+### ng API
+- `value`: string | number | null | undefined
+- `severity`: "secondary" | "info" | "success" | "warn" | "danger" | "contrast" | null | undefined
+- `badgeSize`: "small" | "large" | "xlarge" | null | undefined
+- `badgeDisabled`: boolean
+- `badgeStyle`: Record<string, string | number> | null | undefined
+- `badgeStyleClass`: string | undefined
+### vue API
+- `value`: String | Number
+- `severity`: String
+- `size`: String
 
 ## Paginator
 Category: Data
@@ -448,6 +507,47 @@ A circular spinner that signals an indeterminate busy state.
 - `ariaLabel`: String
 ### Accessibility
 Roles: progressbar
+
+## ScrollPanel
+Category: Container
+A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
+### ng API
+- `step`: number
+### react API
+- `step`: number | undefined
+- `className`: string | undefined
+- `children`: React.ReactNode
+### vue API
+- `step`: Number
+### Accessibility
+Roles: scrollbar
+
+## ScrollTop
+Category: Misc
+A floating button that appears after the user scrolls and scrolls back to the top.
+### ng API
+- `target`: "window" | "parent"
+- `threshold`: number
+- `behavior`: "auto" | "smooth"
+- `buttonAriaLabel`: string
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `target`: "window" | "parent" | undefined
+- `threshold`: number | undefined
+- `behavior`: "auto" | "smooth" | undefined
+- `buttonAriaLabel`: string | undefined
+- `className`: string | undefined
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### vue API
+- `target`: String
+- `threshold`: Number
+- `behavior`: String
+- `buttonAriaLabel`: String
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
 
 ## Scroller
 Category: Data

@@ -61,6 +61,15 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `tooltip`: string | undefined
 - `tooltipOptions`: Record<string, unknown> | undefined
 
+## ButtonGroup
+Category: Misc
+A wrapper that visually joins adjacent buttons into one group.
+### react API
+- `children`: React.ReactNode
+- `className`: string | undefined
+### Accessibility
+Roles: group
+
 ## Card
 Category: Container
 A content container with optional header, title, subtitle, content and footer sections.
@@ -168,6 +177,27 @@ A grouping container with a legend that can optionally be collapsed.
 ### Accessibility
 Roles: region
 
+## FloatLabel
+Category: Form
+A wrapper that floats a label over, in or on its input when the input has focus or a value.
+### react API
+- `variant`: "in" | "over" | "on" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
+## IconField
+Category: Form
+A wrapper that positions an icon inside an input, on the left or the right.
+
+## IftaLabel
+Category: Form
+A wrapper that places a label inside the top edge of its input.
+
+## InputGroup
+Category: Form
+A wrapper that joins inputs, buttons and addons into one visual group.
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -185,6 +215,10 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - `closeOnEscape`: boolean
 - event `onShow` (callback-prop)
 - event `onHide` (callback-prop)
+
+## OverlayBadge
+Category: Misc
+A wrapper that overlays a badge on the corner of its content.
 
 ## Paginator
 Category: Data
@@ -219,6 +253,29 @@ A circular spinner that signals an indeterminate busy state.
 - `className`: string | undefined
 ### Accessibility
 Roles: progressbar
+
+## ScrollPanel
+Category: Container
+A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
+### react API
+- `step`: number | undefined
+- `className`: string | undefined
+- `children`: React.ReactNode
+### Accessibility
+Roles: scrollbar
+
+## ScrollTop
+Category: Misc
+A floating button that appears after the user scrolls and scrolls back to the top.
+### react API
+- `target`: "window" | "parent" | undefined
+- `threshold`: number | undefined
+- `behavior`: "auto" | "smooth" | undefined
+- `buttonAriaLabel`: string | undefined
+- `className`: string | undefined
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
 
 ## Scroller
 Category: Data

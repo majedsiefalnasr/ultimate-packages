@@ -54,6 +54,13 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `tooltip`: String
 - `tooltipOptions`: Object
 
+## ButtonGroup
+Category: Misc
+A wrapper that visually joins adjacent buttons into one group.
+### vue API
+### Accessibility
+Roles: group
+
 ## Card
 Category: Container
 A content container with optional header, title, subtitle, content and footer sections.
@@ -141,6 +148,27 @@ A grouping container with a legend that can optionally be collapsed.
 ### Accessibility
 Roles: region
 
+## FloatLabel
+Category: Form
+A wrapper that floats a label over, in or on its input when the input has focus or a value.
+### vue API
+- `variant`: String
+
+## IconField
+Category: Form
+A wrapper that positions an icon inside an input, on the left or the right.
+### vue API
+
+## IftaLabel
+Category: Form
+A wrapper that places a label inside the top edge of its input.
+### vue API
+
+## InputGroup
+Category: Form
+A wrapper that joins inputs, buttons and addons into one visual group.
+### vue API
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -155,6 +183,14 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - `ariaLabelledby`: String
 - event `show` (emit)
 - event `hide` (emit)
+
+## OverlayBadge
+Category: Misc
+A wrapper that overlays a badge on the corner of its content.
+### vue API
+- `value`: String | Number
+- `severity`: String
+- `size`: String
 
 ## Paginator
 Category: Data
@@ -189,6 +225,26 @@ A circular spinner that signals an indeterminate busy state.
 - `ariaLabel`: String
 ### Accessibility
 Roles: progressbar
+
+## ScrollPanel
+Category: Container
+A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
+### vue API
+- `step`: Number
+### Accessibility
+Roles: scrollbar
+
+## ScrollTop
+Category: Misc
+A floating button that appears after the user scrolls and scrolls back to the top.
+### vue API
+- `target`: String
+- `threshold`: Number
+- `behavior`: String
+- `buttonAriaLabel`: String
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
 
 ## Scroller
 Category: Data
