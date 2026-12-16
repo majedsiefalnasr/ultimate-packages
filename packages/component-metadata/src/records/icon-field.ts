@@ -4,12 +4,12 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
 /**
  * Ground truth for every field below (ticket #289):
  * - Angular: packages/ng/src/icon-field/icon-field.ts
+ * - React: packages/react/src/icon-field/icon-field.tsx
  * - Vue: packages/vue/src/icon-field/BaseIconField.ts, packages/vue/src/icon-field/IconField.vue
  *
- * Angular declares `iconPosition` (`left` or `right`, default `left`); Vue declares no props. No framework
- * declares an event. React (`packages/react/src/icon-field/icon-field.tsx`) is deliberately not recorded:
- * that file exports two `*Props` types (`UIconFieldProps`, `UInputIconProps`) and `drift:check` accepts
- * exactly one per file.
+ * Angular declares `iconPosition` (`left` or `right`, default `left`). React declares `iconPosition` and
+ * `unstyled`, `pt` and `ptOptions` on `UIconFieldProps`. Vue declares no props. No framework declares an
+ * event.
  * The companion InputIcon sub-part (`BaseInputIcon.ts`, `InputIcon.vue`) belongs to this family; it sets
  * `aria-hidden` on its own element, which is not recorded as an IconField root fact.
  *
@@ -24,6 +24,10 @@ export const ICON_FIELD_METADATA: ComponentMetadata = {
   metadataVersion: 1,
   packages: {
     ng: { packageName: "@ultimate/ng", sourcePath: "packages/ng/src/icon-field/icon-field.ts" },
+    react: {
+      packageName: "@ultimate/react",
+      sourcePath: "packages/react/src/icon-field/icon-field.tsx",
+    },
     vue: {
       packageName: "@ultimate/vue",
       sourcePath: "packages/vue/src/icon-field/BaseIconField.ts",
@@ -33,6 +37,20 @@ export const ICON_FIELD_METADATA: ComponentMetadata = {
     ng: {
       props: [
         { name: "iconPosition", type: '"left" | "right"', default: '"left"', required: false },
+      ],
+      events: [],
+    },
+    react: {
+      props: [
+        {
+          name: "iconPosition",
+          type: '"left" | "right" | undefined',
+          default: '"left"',
+          required: false,
+        },
+        { name: "unstyled", type: "boolean | undefined", required: false },
+        { name: "pt", type: "PassThrough | undefined", required: false },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
       ],
       events: [],
     },

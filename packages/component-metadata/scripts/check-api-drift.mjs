@@ -6,7 +6,7 @@
 // `api.<framework>.props[].name` and `api.<framework>.events[].frameworkName`.
 // Exits 1 when any record and its source disagree.
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, extname, resolve } from "node:path";
+import { basename, dirname, extname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 
@@ -137,9 +137,20 @@ function ownMemberNames(declaration, declarations) {
 
 function extractReact(sourceFile) {
   const declarations = localTypeDeclarations(sourceFile);
-  const propsTypes = [...declarations.values()].filter(
+  let propsTypes = [...declarations.values()].filter(
     (d) => isExported(d) && d.name.text.endsWith("Props")
   );
+  if (propsTypes.length > 1) {
+    // A file that also exports a sub-part (for example InputIcon next to IconField) has
+    // several *Props types; the component's own is named after the file, e.g. icon-field.tsx
+    // -> UIconFieldProps.
+    const stem = basename(sourceFile.fileName)
+      .replace(/\.[^.]+$/, "")
+      .replace(/-/g, "")
+      .toLowerCase();
+    const own = propsTypes.filter((d) => d.name.text.toLowerCase() === `u${stem}props`);
+    if (own.length === 1) propsTypes = own;
+  }
   if (propsTypes.length !== 1) {
     throw new Error(
       `[drift] expected exactly one exported *Props type in ${sourceFile.fileName}, found ${propsTypes.length}`

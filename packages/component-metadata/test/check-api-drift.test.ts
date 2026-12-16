@@ -99,6 +99,27 @@ describe("extractApi on seeded source fixtures", () => {
     });
   });
 
+  it("react: with several exported *Props types, reads the one named after the file and ignores sub-parts", () => {
+    const fixture = writeFixture(
+      "thing-field.tsx",
+      [
+        "export interface UThingFieldProps { label?: string }",
+        "export interface UThingIconProps { glyph?: string }",
+      ].join("\n")
+    );
+    expect(extractApi("react", fixture)).toEqual({ props: ["label"], events: [] });
+  });
+
+  it("react: still rejects several *Props types when none is named after the file", () => {
+    const fixture = writeFixture(
+      "thing.tsx",
+      ["export interface UAProps { a?: string }", "export interface UBProps { b?: string }"].join(
+        "\n"
+      )
+    );
+    expect(() => extractApi("react", fixture)).toThrow("expected exactly one exported *Props type");
+  });
+
   it("vue: reads props/emits keys from defineComponent and .vue default exports, dropping native passthrough emits", () => {
     const base = writeFixture(
       "base-thing.ts",

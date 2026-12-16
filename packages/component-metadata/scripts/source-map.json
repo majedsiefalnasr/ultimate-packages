@@ -70,6 +70,7 @@
   },
   "IconField": {
     "ng": ["packages/ng/src/icon-field/icon-field.ts"],
+    "react": ["packages/react/src/icon-field/icon-field.tsx"],
     "vue": [
       "packages/vue/src/icon-field/BaseIconField.ts",
       "packages/vue/src/icon-field/IconField.vue"
@@ -84,6 +85,7 @@
   },
   "InputGroup": {
     "ng": ["packages/ng/src/input-group/input-group.ts"],
+    "react": ["packages/react/src/input-group/input-group.tsx"],
     "vue": [
       "packages/vue/src/input-group/BaseInputGroup.ts",
       "packages/vue/src/input-group/InputGroup.vue"
