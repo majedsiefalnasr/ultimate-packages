@@ -99,6 +99,25 @@ describe("extractApi on seeded source fixtures", () => {
     });
   });
 
+  it("react: an on* member that is not callable is a prop, a callable one is an event", () => {
+    const fixture = writeFixture(
+      "thing.tsx",
+      [
+        "export interface UThingProps {",
+        "  onLabel?: string;",
+        "  onIcon?: UThingIcon;",
+        "  onChange?: (value: string) => void;",
+        "  onToggle?: ((value: boolean) => void) | undefined;",
+        "  onFocus?: React.FocusEventHandler<HTMLInputElement>;",
+        "}",
+      ].join("\n")
+    );
+    expect(extractApi("react", fixture)).toEqual({
+      props: ["onLabel", "onIcon"],
+      events: ["onChange", "onToggle", "onFocus"],
+    });
+  });
+
   it("react: with several exported *Props types, reads the one named after the file and ignores sub-parts", () => {
     const fixture = writeFixture(
       "thing-field.tsx",

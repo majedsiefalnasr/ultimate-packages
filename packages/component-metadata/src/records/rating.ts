@@ -10,9 +10,7 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * All three frameworks declare `stars` (default 5), `readonly` or `readOnly`, `invalid`, `name`, `onIcon` and
  * `offIcon`. The value comes from the base editable holder in Angular and Vue, which is not recorded; React
  * declares `value`. Angular emits `onRate` (also `onFocus` and `onBlur`, native passthrough outputs that are not
- * recorded), React calls the `onChange` callback prop, and Vue emits `rate` (`Rating.vue`). React's `onIcon`
- * and `onIconProps` props are not recorded: `drift:check` reads every React `on*` member as an event, so they
- * are listed in `scripts/drift-exclusions.json`.
+ * recorded), React calls the `onChange` callback prop, and Vue emits `rate` (`Rating.vue`).
  * Accessibility: Angular and React stars set `aria-label`, `aria-invalid` and `aria-hidden` on icons; React
  * stars also set `role="radio"` and `aria-checked`; Vue sets `role="group"`, `aria-labelledby`, per-star
  * `aria-label`, `aria-invalid` and `aria-hidden`.
@@ -67,8 +65,10 @@ export const RATING_METADATA: ComponentMetadata = {
         { name: "invalid", type: "boolean | undefined", default: "false", required: false },
         { name: "cancel", type: "boolean | undefined", default: "false", required: false },
         { name: "name", type: "string | undefined", required: false },
+        { name: "onIcon", type: "URatingIcon | undefined", required: false },
         { name: "offIcon", type: "URatingIcon | undefined", required: false },
         { name: "cancelIcon", type: "URatingIcon | undefined", required: false },
+        { name: "onIconProps", type: "URatingIconProps | undefined", required: false },
         { name: "offIconProps", type: "URatingIconProps | undefined", required: false },
         { name: "cancelIconProps", type: "URatingIconProps | undefined", required: false },
         { name: "unstyled", type: "boolean | undefined", required: false },

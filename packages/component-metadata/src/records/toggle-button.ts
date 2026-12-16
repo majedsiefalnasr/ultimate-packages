@@ -13,8 +13,6 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * `className`, and calls the `onChange` callback prop. Vue declares `onIcon`, `offIcon`, `onLabel`,
  * `offLabel`, `readonly`, `tabindex`, `ariaLabelledby`, `ariaLabel`, `disabled`, `invalid` and `fluid`,
  * and emits `change` (`ToggleButton.vue`; its `blur` emit is a native passthrough and is not recorded).
- * React's `onLabel` prop (default "Yes") is not recorded: `drift:check` reads every React `on*` member as
- * an event, so it is listed in `scripts/drift-exclusions.json` instead.
  * Accessibility: the Angular host and the Vue element set `aria-pressed` from the checked state.
  *
  * Deliberately not recorded: slots and projected templates, and the base-component inputs `pt`,
@@ -53,6 +51,7 @@ export const TOGGLE_BUTTON_METADATA: ComponentMetadata = {
     react: {
       props: [
         { name: "checked", type: "boolean", required: false },
+        { name: "onLabel", type: "string | undefined", default: '"Yes"', required: false },
         { name: "offLabel", type: "string | undefined", default: '"No"', required: false },
         { name: "disabled", type: "boolean | undefined", default: "false", required: false },
         { name: "readOnly", type: "boolean | undefined", default: "false", required: false },
