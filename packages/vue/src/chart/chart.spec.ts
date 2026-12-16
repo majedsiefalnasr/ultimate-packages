@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { mount, flushPromises } from "@vue/test-utils";
-import { nextTick } from "vue";
+import { nextTick, reactive } from "vue";
 
 const instances: FakeChart[] = [];
 let importGate: Promise<void> | null = null;
 let importFails = false;
+let gateEach: (() => Promise<void>) | null = null;
 
 class FakeChart {
   config: { type: string; data: unknown; options: Record<string, unknown>; plugins: unknown };
@@ -28,6 +29,7 @@ class FakeChart {
 
 vi.mock("./load-chart", () => ({
   loadChart: async () => {
+    if (gateEach) await gateEach();
     if (importGate) await importGate;
     if (importFails) throw new Error("Cannot find module");
     return { default: FakeChart };
@@ -48,6 +50,7 @@ beforeEach(() => {
   instances.length = 0;
   importGate = null;
   importFails = false;
+  gateEach = null;
   vi.restoreAllMocks();
 });
 
@@ -95,12 +98,45 @@ describe("UChart instance", () => {
 
   it("clones options and never mutates the caller's object (A1-c)", async () => {
     const cb = () => 1;
-    const options = { plugins: { legend: { onClick: cb } } };
+    const options: { plugins: { legend: { onClick: () => number; x?: number } }; y?: number } = {
+      plugins: { legend: { onClick: cb } },
+    };
     await mountChart({ options });
     const used = instances[0].config.options as typeof options;
-    expect(used).not.toBe(options);
-    expect(used.plugins).not.toBe(options.plugins);
     expect(used.plugins.legend.onClick).toBe(cb);
+    // Chart.js writes into the options it is given; the caller's object must stay untouched.
+    used.y = 1;
+    used.plugins.legend.x = 1;
+    expect(options.y).toBeUndefined();
+    expect(options.plugins.legend.x).toBeUndefined();
+  });
+
+  it("reinitializes when data is mutated in place (deep watch)", async () => {
+    const live = reactive({ labels: ["a"], datasets: [{ data: [1] }] });
+    await mountChart({ data: live });
+    expect(instances).toHaveLength(1);
+    live.datasets[0].data.push(2);
+    await nextTick();
+    await flushPromises();
+    expect(instances).toHaveLength(2);
+  });
+
+  it("ignores a stale import that resolves after a newer one (out of order)", async () => {
+    const gates: Array<() => void> = [];
+    gateEach = () => new Promise<void>((r) => gates.push(r));
+    const w = mount(UChart, { props: { type: "bar", data } });
+    await w.setProps({ type: "line" });
+    await flushPromises();
+    expect(gates).toHaveLength(2);
+    gates[1]();
+    await flushPromises();
+    gates[0]();
+    await flushPromises();
+    const live = instances.filter((i) => !i.destroyed);
+    expect(live).toHaveLength(1);
+    expect(live[0].config.type).toBe("line");
+    // Vue reads the props when the import settles, so a stale one would rebuild the live chart for nothing.
+    expect(instances).toHaveLength(1);
   });
 
   it("reinitializes when type, data, options or plugins change (A1-c)", async () => {
@@ -155,6 +191,20 @@ describe("UChart instance", () => {
     expect(String(err.mock.calls[0][0])).toMatch(/chart\.js/);
     expect(String(err.mock.calls[0][0])).toMatch(/peer/i);
     expect(w.emitted("loaded")).toBeUndefined();
+  });
+});
+
+describe("UChart missing peer after unmount", () => {
+  it("does not log when the failed import settles after unmount", async () => {
+    let release!: () => void;
+    importGate = new Promise((r) => (release = r));
+    importFails = true;
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const w = mount(UChart, { props: { type: "bar", data } });
+    w.unmount();
+    release();
+    await flushPromises();
+    expect(err).not.toHaveBeenCalled();
   });
 });
 

@@ -5,6 +5,7 @@ import { render, act } from "@testing-library/react";
 const instances: FakeChart[] = [];
 let importGate: Promise<void> | null = null;
 let importFails = false;
+let gateEach: (() => Promise<void>) | null = null;
 
 class FakeChart {
   destroyed = false;
@@ -23,6 +24,7 @@ class FakeChart {
 
 vi.mock("./load-chart", () => ({
   loadChart: async () => {
+    if (gateEach) await gateEach();
     if (importGate) await importGate;
     if (importFails) throw new Error("Cannot find module");
     return { default: FakeChart };
@@ -45,6 +47,7 @@ beforeEach(() => {
   instances.length = 0;
   importGate = null;
   importFails = false;
+  gateEach = null;
   vi.restoreAllMocks();
 });
 
@@ -118,24 +121,30 @@ describe("UChart instance", () => {
     expect(used.plugins.legend.onClick).toBe(cb);
   });
 
-  it("reinitializes when type, data, options or plugins change (A1-c)", async () => {
-    const options = {};
-    const plugins: unknown[] = [];
-    const { rerender } = await renderChart({ options, plugins });
-    expect(instances).toHaveLength(1);
-    const next = async (props: Partial<React.ComponentProps<typeof UChart>>) => {
-      rerender(<UChart type="bar" data={data} options={options} plugins={plugins} {...props} />);
-      await flush();
+  it("reinitializes when type, data, options or plugins change, one at a time (A1-c)", async () => {
+    let current: Partial<React.ComponentProps<typeof UChart>> = {
+      type: "bar",
+      data,
+      options: {},
+      plugins: [],
     };
-    await next({ type: "line" });
-    expect(instances).toHaveLength(2);
+    const { rerender } = await renderChart({ ...current });
+    expect(instances).toHaveLength(1);
+    // Each step changes exactly one prop, so a dropped dependency is detected.
+    const change = async (
+      patch: Partial<React.ComponentProps<typeof UChart>>,
+      expected: number
+    ) => {
+      current = { ...current, ...patch };
+      rerender(<UChart {...current} />);
+      await flush();
+      expect(instances).toHaveLength(expected);
+    };
+    await change({ type: "line" }, 2);
     expect(instances[0].destroyed).toBe(true);
-    await next({ type: "line", options: { a: 1 } });
-    expect(instances).toHaveLength(3);
-    await next({ type: "line", options, plugins: [{ id: "x" }] });
-    expect(instances).toHaveLength(4);
-    await next({ type: "line", options, plugins, data: { labels: [], datasets: [] } });
-    expect(instances).toHaveLength(5);
+    await change({ options: { a: 1 } }, 3);
+    await change({ plugins: [{ id: "x" }] }, 4);
+    await change({ data: { labels: [], datasets: [] } }, 5);
   });
 
   it("does not reinitialize on a re-render with the same props", async () => {
@@ -170,6 +179,22 @@ describe("UChart instance", () => {
     release();
     await flush();
     expect(instances.filter((i) => !i.destroyed)).toHaveLength(1);
+  });
+
+  it("ignores a stale import that resolves after a newer one (out of order)", async () => {
+    const gates: Array<() => void> = [];
+    gateEach = () => new Promise<void>((r) => gates.push(r));
+    const { rerender } = render(<UChart type="bar" data={data} />);
+    rerender(<UChart type="line" data={data} />);
+    await flush();
+    expect(gates).toHaveLength(2);
+    gates[1]();
+    await flush();
+    gates[0]();
+    await flush();
+    const live = instances.filter((i) => !i.destroyed);
+    expect(live).toHaveLength(1);
+    expect(live[0].config.type).toBe("line");
   });
 
   it("reports one clear error when chart.js is missing", async () => {

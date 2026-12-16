@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { storyUrl } from "./accessibility-envelope";
+import { runAccessibilityScan, storyUrl } from "./accessibility-envelope";
 
 /**
  * Real-browser checks for Chart (ticket #251). jsdom has no canvas, so these are
@@ -44,3 +44,11 @@ test("React/Chart bar: a real click on a bar is read through getChart", async ({
   await page.mouse.click(box.x + box.width * 0.62, box.y + box.height * 0.8);
   await expect(page.getByTestId("selected")).not.toHaveText("none");
 });
+
+for (const story of ["line", "bar", "pie"] as const) {
+  test(`React/Chart ${story}: accessibility scan`, async ({ page }, testInfo) => {
+    await page.goto(storyUrl(`${PREFIX}-chart--${story}`));
+    await expect.poll(() => paintedPixels(page)).toBeGreaterThan(500);
+    await runAccessibilityScan(page, testInfo, `${PREFIX}-chart--${story}`);
+  });
+}
