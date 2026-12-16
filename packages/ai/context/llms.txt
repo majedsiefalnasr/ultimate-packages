@@ -1,3 +1,4 @@
+Accordion (Container): A stack of collapsible panels where one or several can be open at a time.
 AnimateOnScroll (Misc): A directive that adds or removes CSS classes when its host enters or leaves the viewport.
 Avatar (Misc): Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
 AvatarGroup (Misc): A layout wrapper that groups avatars with an overlapping arrangement.
@@ -11,6 +12,8 @@ Checkbox (Form): A checkbox rendered as a native input and a styled box. It hold
 Chip (Misc): A compact element that shows a label, icon or image and can be removed.
 Dialog (Overlay): A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
 Divider (Misc): A separator line, horizontal or vertical, with optional inline content.
+Dock (Navigation): A bar of icon actions placed against one edge of the screen.
+Drawer (Overlay): A panel that slides in from an edge of the screen, optionally over a modal mask.
 Fieldset (Container): A grouping container with a legend that can optionally be collapsed.
 FloatLabel (Form): A wrapper that floats a label over, in or on its input when the input has focus or a value.
 Fluid (Container): A wrapper that makes the form controls inside it fill the available width.
@@ -27,6 +30,8 @@ Message (Misc): An inline message with a severity, an optional icon and an optio
 MeterGroup (Data): A bar that shows several values as proportions of a total, horizontally or vertically.
 OverlayBadge (Misc): A wrapper that overlays a badge on the corner of its content.
 Paginator (Data): A page-navigation control (first/prev/next/last plus numbered page links) driven by first/rows/totalRecords, used standalone or composed inside Table/DataView for paging.
+Panel (Container): A titled content container that can optionally be collapsed.
+Popover (Overlay): A floating dialog anchored to a trigger and shown or hidden imperatively.
 ProgressBar (Misc): A horizontal bar showing a determinate percentage or an indeterminate busy state.
 ProgressSpinner (Misc): A circular spinner that signals an indeterminate busy state.
 RadioButton (Form): A single radio input that selects one value within a named group.
@@ -38,6 +43,7 @@ Scroller (Data): A virtual-scroll windowing primitive that renders only the item
 SelectButton (Form): A group of toggle buttons that selects one option, or several.
 Skeleton (Misc): A placeholder shape shown while content loads, with an optional wave animation.
 Slider (Form): A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+SpeedDial (Navigation): A floating button that reveals a set of action items in a line or an arc.
 Splitter (Container): Resizable panels separated by draggable gutters, laid out horizontally or vertically.
 Steps (Navigation): A row of numbered steps that shows progress through a sequence of menu items.
 StyleClass (Misc): A directive that toggles CSS classes on a target element when its host is clicked.

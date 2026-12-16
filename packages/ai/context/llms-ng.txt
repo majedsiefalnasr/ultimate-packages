@@ -1,3 +1,16 @@
+## Accordion
+Category: Container
+A stack of collapsible panels where one or several can be open at a time.
+### ng API
+- `panels`: UAccordionPanel[]
+- `multiple`: boolean
+- `value`: string | number | (string | number)[] | undefined
+- event `valueChange` (output)
+- event `onOpen` (output)
+- event `onClose` (output)
+### Accessibility
+Roles: button, region
+
 ## AnimateOnScroll
 Category: Misc
 A directive that adds or removes CSS classes when its host enters or leaves the viewport.
@@ -154,6 +167,34 @@ A separator line, horizontal or vertical, with optional inline content.
 - `layout`: "horizontal" | "vertical"
 ### Accessibility
 Roles: separator
+
+## Dock
+Category: Navigation
+A bar of icon actions placed against one edge of the screen.
+### ng API
+- `model`: UMenuItem[]
+- `position`: "bottom" | "top" | "left" | "right"
+- `ariaLabel`: string | undefined
+- event `onItemSelect` (output)
+### Accessibility
+Roles: menu, none, menuitem
+
+## Drawer
+Category: Overlay
+A panel that slides in from an edge of the screen, optionally over a modal mask.
+### ng API
+- `visible`: boolean
+- `header`: string | undefined
+- `position`: "left" | "right" | "top" | "bottom" | "full"
+- `modal`: boolean
+- `dismissible`: boolean
+- `closable`: boolean
+- `closeOnEscape`: boolean
+- event `visibleChange` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+Roles: complementary
 
 ## Fieldset
 Category: Container
@@ -313,6 +354,30 @@ A page-navigation control (first/prev/next/last plus numbered page links) driven
 - `pageLinkSize`: number
 - event `onPageChange` (output)
 
+## Panel
+Category: Container
+A titled content container that can optionally be collapsed.
+### ng API
+- `header`: string | undefined
+- `toggleable`: boolean
+- `collapsed`: boolean
+- `showHeader`: boolean
+- event `collapsedChange` (output)
+- event `onBeforeToggle` (output)
+- event `onAfterToggle` (output)
+### Accessibility
+Roles: region
+
+## Popover
+Category: Overlay
+A floating dialog anchored to a trigger and shown or hidden imperatively.
+### ng API
+- `dismissable`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+Roles: dialog
+
 ## ProgressBar
 Category: Misc
 A horizontal bar showing a determinate percentage or an indeterminate busy state.
@@ -454,6 +519,26 @@ A track with one handle, or two for a range, that selects a number by dragging o
 - event `onSlideEnd` (output)
 ### Accessibility
 Roles: slider
+
+## SpeedDial
+Category: Navigation
+A floating button that reveals a set of action items in a line or an arc.
+### ng API
+- `model`: UMenuItem[]
+- `icon`: string | undefined
+- `direction`: SpeedDialDirection
+- `type`: SpeedDialType
+- `radius`: number
+- `transitionDelay`: number
+- `mask`: boolean
+- `disabled`: boolean
+- `closeOnEscape`: boolean
+- `ariaLabel`: string | undefined
+- event `onVisibleChange` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+Roles: menu, none, menuitem
 
 ## Splitter
 Category: Container

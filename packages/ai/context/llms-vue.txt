@@ -1,3 +1,16 @@
+## Accordion
+Category: Container
+A stack of collapsible panels where one or several can be open at a time.
+### vue API
+- `value`: String | Number | Array
+- `multiple`: Boolean
+- `selectOnFocus`: Boolean
+- event `update:value` (emit)
+- event `tab-open` (emit)
+- event `tab-close` (emit)
+### Accessibility
+Roles: button, region
+
 ## AnimateOnScroll
 Category: Misc
 A directive that adds or removes CSS classes when its host enters or leaves the viewport.
@@ -163,6 +176,36 @@ A separator line, horizontal or vertical, with optional inline content.
 ### Accessibility
 Roles: separator
 
+## Dock
+Category: Navigation
+A bar of icon actions placed against one edge of the screen.
+### vue API
+- `model`: Array
+- `position`: String
+- `ariaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: menu, none, menuitem
+
+## Drawer
+Category: Overlay
+A panel that slides in from an edge of the screen, optionally over a modal mask.
+### vue API
+- `visible`: Boolean
+- `header`: String
+- `position`: String
+- `modal`: Boolean
+- `dismissible`: Boolean
+- `closable`: Boolean
+- `closeOnEscape`: Boolean
+- `appendTo`: String | Object
+- `ariaCloseLabel`: String
+- event `update:visible` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: complementary
+
 ## Fieldset
 Category: Container
 A grouping container with a legend that can optionally be collapsed.
@@ -320,6 +363,31 @@ A page-navigation control (first/prev/next/last plus numbered page links) driven
 - event `update:first` (emit)
 - event `update:rows` (emit)
 
+## Panel
+Category: Container
+A titled content container that can optionally be collapsed.
+### vue API
+- `header`: String
+- `toggleable`: Boolean
+- `collapsed`: Boolean
+- `showHeader`: Boolean
+- event `update:collapsed` (emit)
+- event `before-toggle` (emit)
+- event `after-toggle` (emit)
+### Accessibility
+Roles: region
+
+## Popover
+Category: Overlay
+A floating dialog anchored to a trigger and shown or hidden imperatively.
+### vue API
+- `dismissable`: Boolean
+- `appendTo`: String | Object
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: dialog
+
 ## ProgressBar
 Category: Misc
 A horizontal bar showing a determinate percentage or an indeterminate busy state.
@@ -460,6 +528,27 @@ A track with one handle, or two for a range, that selects a number by dragging o
 - event `slideend` (emit)
 ### Accessibility
 Roles: slider
+
+## SpeedDial
+Category: Navigation
+A floating button that reveals a set of action items in a line or an arc.
+### vue API
+- `model`: Array
+- `visible`: Boolean
+- `icon`: String
+- `direction`: String
+- `type`: String
+- `radius`: Number
+- `transitionDelay`: Number
+- `mask`: Boolean
+- `disabled`: Boolean
+- `closeOnEscape`: Boolean
+- `ariaLabel`: String
+- event `update:visible` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: menu, none, menuitem
 
 ## Splitter
 Category: Container
