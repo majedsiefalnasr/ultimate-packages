@@ -22,6 +22,14 @@
     "react": ["packages/react/src/button/button.tsx"],
     "vue": ["packages/vue/src/button/base-button.ts"]
   },
+  "ButtonGroup": {
+    "ng": ["packages/ng/src/button-group/button-group.ts"],
+    "react": ["packages/react/src/button-group/button-group.tsx"],
+    "vue": [
+      "packages/vue/src/button-group/BaseButtonGroup.ts",
+      "packages/vue/src/button-group/ButtonGroup.vue"
+    ]
+  },
   "Card": {
     "ng": ["packages/ng/src/card/card.ts"],
     "react": ["packages/react/src/card/card.tsx"],
@@ -52,10 +60,46 @@
     "react": ["packages/react/src/fieldset/fieldset.tsx"],
     "vue": ["packages/vue/src/fieldset/BaseFieldset.ts", "packages/vue/src/fieldset/Fieldset.vue"]
   },
+  "FloatLabel": {
+    "ng": ["packages/ng/src/float-label/float-label.ts"],
+    "react": ["packages/react/src/float-label/float-label.tsx"],
+    "vue": [
+      "packages/vue/src/float-label/BaseFloatLabel.ts",
+      "packages/vue/src/float-label/FloatLabel.vue"
+    ]
+  },
+  "IconField": {
+    "ng": ["packages/ng/src/icon-field/icon-field.ts"],
+    "vue": [
+      "packages/vue/src/icon-field/BaseIconField.ts",
+      "packages/vue/src/icon-field/IconField.vue"
+    ]
+  },
+  "IftaLabel": {
+    "ng": ["packages/ng/src/ifta-label/ifta-label.ts"],
+    "vue": [
+      "packages/vue/src/ifta-label/BaseIftaLabel.ts",
+      "packages/vue/src/ifta-label/IftaLabel.vue"
+    ]
+  },
+  "InputGroup": {
+    "ng": ["packages/ng/src/input-group/input-group.ts"],
+    "vue": [
+      "packages/vue/src/input-group/BaseInputGroup.ts",
+      "packages/vue/src/input-group/InputGroup.vue"
+    ]
+  },
   "Menu": {
     "ng": ["packages/ng/src/menu/menu.ts"],
     "react": ["packages/react/src/menu/menu.tsx"],
     "vue": ["packages/vue/src/menu/BaseMenu.ts", "packages/vue/src/menu/Menu.vue"]
+  },
+  "OverlayBadge": {
+    "ng": ["packages/ng/src/overlay-badge/overlay-badge.ts"],
+    "vue": [
+      "packages/vue/src/overlay-badge/BaseOverlayBadge.ts",
+      "packages/vue/src/overlay-badge/OverlayBadge.vue"
+    ]
   },
   "Paginator": {
     "ng": ["packages/ng/src/paginator/paginator.ts"],
@@ -79,6 +123,22 @@
     "vue": [
       "packages/vue/src/progress-spinner/BaseProgressSpinner.ts",
       "packages/vue/src/progress-spinner/ProgressSpinner.vue"
+    ]
+  },
+  "ScrollPanel": {
+    "ng": ["packages/ng/src/scroll-panel/scroll-panel.ts"],
+    "react": ["packages/react/src/scroll-panel/scroll-panel.tsx"],
+    "vue": [
+      "packages/vue/src/scroll-panel/BaseScrollPanel.ts",
+      "packages/vue/src/scroll-panel/ScrollPanel.vue"
+    ]
+  },
+  "ScrollTop": {
+    "ng": ["packages/ng/src/scroll-top/scroll-top.ts"],
+    "react": ["packages/react/src/scroll-top/scroll-top.tsx"],
+    "vue": [
+      "packages/vue/src/scroll-top/BaseScrollTop.ts",
+      "packages/vue/src/scroll-top/ScrollTop.vue"
     ]
   },
   "Scroller": {
