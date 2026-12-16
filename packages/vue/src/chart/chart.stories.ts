@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { ref } from "vue";
 import { UChart } from "./index";
 
 const meta: Meta<typeof UChart> = {
@@ -23,8 +24,17 @@ export const Line: Story = {
 export const Bar: Story = {
   render: () => ({
     components: { UChart },
-    setup: () => ({ data: series([5, 9, 14, 7]), options: { animation: false } }),
-    template: `<UChart type="bar" :data="data" :options="options" aria-label="Monthly sales bar chart" style="width: 30rem" />`,
+    setup: () => {
+      const selected = ref("none");
+      const onSelect = (e: { element: { index: number } }) => {
+        selected.value = String(e.element.index);
+      };
+      return { data: series([5, 9, 14, 7]), options: { animation: false }, selected, onSelect };
+    },
+    template: `<div>
+      <UChart type="bar" :data="data" :options="options" aria-label="Monthly sales bar chart" style="width: 30rem" @select="onSelect" />
+      <p data-testid="selected">{{ selected }}</p>
+    </div>`,
   }),
 };
 
