@@ -15,6 +15,7 @@ import { FIELDSET_METADATA } from "./records/fieldset";
 import { FLOAT_LABEL_METADATA } from "./records/float-label";
 import { ICON_FIELD_METADATA } from "./records/icon-field";
 import { IFTA_LABEL_METADATA } from "./records/ifta-label";
+import { IMAGE_COMPARE_METADATA } from "./records/image-compare";
 import { INPLACE_METADATA } from "./records/inplace";
 import { INPUT_GROUP_METADATA } from "./records/input-group";
 import { INPUT_TEXT_METADATA } from "./records/input-text";
@@ -34,11 +35,14 @@ import { SCROLLER_METADATA } from "./records/scroller";
 import { SELECT_BUTTON_METADATA } from "./records/select-button";
 import { SKELETON_METADATA } from "./records/skeleton";
 import { SLIDER_METADATA } from "./records/slider";
+import { SPLITTER_METADATA } from "./records/splitter";
+import { STEPS_METADATA } from "./records/steps";
 import { TABLE_METADATA } from "./records/table";
 import { TAG_METADATA } from "./records/tag";
 import { TERMINAL_METADATA } from "./records/terminal";
 import { TEXTAREA_METADATA } from "./records/textarea";
 import { TIMELINE_METADATA } from "./records/timeline";
+import { TOAST_METADATA } from "./records/toast";
 import { TOGGLE_BUTTON_METADATA } from "./records/toggle-button";
 import { TOGGLE_SWITCH_METADATA } from "./records/toggle-switch";
 import { TOOLBAR_METADATA } from "./records/toolbar";
@@ -61,6 +65,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   FLOAT_LABEL_METADATA,
   ICON_FIELD_METADATA,
   IFTA_LABEL_METADATA,
+  IMAGE_COMPARE_METADATA,
   INPLACE_METADATA,
   INPUT_GROUP_METADATA,
   INPUT_TEXT_METADATA,
@@ -80,11 +85,14 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   SELECT_BUTTON_METADATA,
   SKELETON_METADATA,
   SLIDER_METADATA,
+  SPLITTER_METADATA,
+  STEPS_METADATA,
   TABLE_METADATA,
   TAG_METADATA,
   TERMINAL_METADATA,
   TEXTAREA_METADATA,
   TIMELINE_METADATA,
+  TOAST_METADATA,
   TOGGLE_BUTTON_METADATA,
   TOGGLE_SWITCH_METADATA,
   TOOLBAR_METADATA,
