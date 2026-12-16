@@ -226,6 +226,11 @@ A wrapper that positions an icon inside an input, on the left or the right.
 Category: Form
 A wrapper that places a label inside the top edge of its input.
 
+## ImageCompare
+Category: Media
+Two images stacked with a slider that reveals more of one or the other.
+### Accessibility
+
 ## Inplace
 Category: Misc
 A region that shows display content and switches to edit content on activation.
@@ -515,6 +520,31 @@ A track with one handle, or two for a range, that selects a number by dragging o
 ### Accessibility
 Roles: slider
 
+## Splitter
+Category: Container
+Resizable panels separated by draggable gutters, laid out horizontally or vertically.
+### react API
+- `panels`: USplitterPanelConfig[]
+- `layout`: "horizontal" | "vertical" | undefined
+- `gutterSize`: number | undefined
+- `step`: number | undefined
+- `className`: string | undefined
+- event `onResizeStart` (callback-prop)
+- event `onResizeEnd` (callback-prop)
+### Accessibility
+Roles: separator
+
+## Steps
+Category: Navigation
+A row of numbered steps that shows progress through a sequence of menu items.
+### react API
+- `model`: UMenuItem[] | undefined
+- `activeIndex`: number | undefined
+- `readonly`: boolean | undefined
+- `className`: string | undefined
+- event `onSelect` (callback-prop)
+### Accessibility
+
 ## Table
 Category: Data
 Table renders tabular data with sorting, filtering, selection, pagination, virtualization, and row/cell editing.
@@ -602,6 +632,16 @@ A list of events along a line, vertical or horizontal, with content, marker and 
 - `opposite`: ((item: T) => React.ReactNode) | undefined
 - `marker`: ((item: T) => React.ReactNode) | undefined
 - `className`: string | undefined
+
+## Toast
+Category: Overlay
+Stacked notification messages that appear in a screen corner and close after a delay.
+### react API
+- `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center" | undefined
+- `life`: number | undefined
+- `className`: string | undefined
+### Accessibility
+Roles: alert
 
 ## ToggleButton
 Category: Form

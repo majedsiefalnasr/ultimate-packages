@@ -187,6 +187,15 @@ Category: Form
 A wrapper that places a label inside the top edge of its input.
 ### vue API
 
+## ImageCompare
+Category: Media
+Two images stacked with a slider that reveals more of one or the other.
+### vue API
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+### Accessibility
+
 ## Inplace
 Category: Misc
 A region that shows display content and switches to edit content on activation.
@@ -436,6 +445,29 @@ A track with one handle, or two for a range, that selects a number by dragging o
 ### Accessibility
 Roles: slider
 
+## Splitter
+Category: Container
+Resizable panels separated by draggable gutters, laid out horizontally or vertically.
+### vue API
+- `panels`: Array
+- `layout`: String
+- `gutterSize`: Number
+- `step`: Number
+- event `resizestart` (emit)
+- event `resizeend` (emit)
+### Accessibility
+Roles: separator
+
+## Steps
+Category: Navigation
+A row of numbered steps that shows progress through a sequence of menu items.
+### vue API
+- `model`: Array
+- `readonly`: Boolean
+- `activeStep`: Number
+- event `select` (emit)
+### Accessibility
+
 ## Table
 Category: Data
 Table renders tabular data with sorting, filtering, selection, pagination, virtualization, and row/cell editing.
@@ -517,6 +549,16 @@ A list of events along a line, vertical or horizontal, with content, marker and 
 - `value`: Array
 - `align`: String
 - `layout`: String
+
+## Toast
+Category: Overlay
+Stacked notification messages that appear in a screen corner and close after a delay.
+### vue API
+- `group`: String
+- `position`: String
+- `life`: Number
+### Accessibility
+Roles: alert
 
 ## ToggleButton
 Category: Form

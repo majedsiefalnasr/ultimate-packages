@@ -96,6 +96,13 @@
       "packages/vue/src/ifta-label/IftaLabel.vue"
     ]
   },
+  "ImageCompare": {
+    "ng": ["packages/ng/src/image-compare/image-compare.ts"],
+    "vue": [
+      "packages/vue/src/image-compare/BaseImageCompare.ts",
+      "packages/vue/src/image-compare/ImageCompare.vue"
+    ]
+  },
   "Inplace": {
     "ng": ["packages/ng/src/inplace/inplace.ts"],
     "react": ["packages/react/src/inplace/inplace.tsx"],
@@ -227,6 +234,16 @@
     "react": ["packages/react/src/slider/slider.tsx"],
     "vue": ["packages/vue/src/slider/BaseSlider.ts", "packages/vue/src/slider/Slider.vue"]
   },
+  "Splitter": {
+    "ng": ["packages/ng/src/splitter/splitter.ts"],
+    "react": ["packages/react/src/splitter/splitter.tsx"],
+    "vue": ["packages/vue/src/splitter/BaseSplitter.ts", "packages/vue/src/splitter/Splitter.vue"]
+  },
+  "Steps": {
+    "ng": ["packages/ng/src/steps/steps.ts"],
+    "react": ["packages/react/src/steps/steps.tsx"],
+    "vue": ["packages/vue/src/steps/BaseSteps.ts", "packages/vue/src/steps/Steps.vue"]
+  },
   "Table": {
     "ng": ["packages/ng/src/table/table.ts"],
     "react": ["packages/react/src/table/table.tsx"],
@@ -250,6 +267,11 @@
     "ng": ["packages/ng/src/timeline/timeline.ts"],
     "react": ["packages/react/src/timeline/timeline.tsx"],
     "vue": ["packages/vue/src/timeline/BaseTimeline.ts", "packages/vue/src/timeline/Timeline.vue"]
+  },
+  "Toast": {
+    "ng": ["packages/ng/src/toast/toast.ts"],
+    "react": ["packages/react/src/toast/toast.tsx"],
+    "vue": ["packages/vue/src/toast/BaseToast.ts", "packages/vue/src/toast/Toast.vue"]
   },
   "ToggleButton": {
     "ng": ["packages/ng/src/toggle-button/toggle-button.ts"],
