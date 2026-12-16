@@ -66,6 +66,57 @@ A small status or count label with severity and size modifiers; an empty value r
 - `severity`: String
 - `size`: String
 
+## BlockUI
+Category: Misc
+A mask that blocks interaction with a region, or the whole screen, while it is busy.
+### ng API
+- `blocked`: boolean
+- `autoZIndex`: boolean
+- `baseZIndex`: number
+- `fullScreen`: boolean
+- event `onBlocked` (output)
+- event `onUnblocked` (output)
+### react API
+- `blocked`: boolean | undefined
+- `autoZIndex`: boolean | undefined
+- `baseZIndex`: number | undefined
+- `fullScreen`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- `style`: React.CSSProperties | undefined
+- event `onBlocked` (callback-prop)
+- event `onUnblocked` (callback-prop)
+### vue API
+- `blocked`: Boolean
+- `fullScreen`: Boolean
+- `baseZIndex`: Number
+- `autoZIndex`: Boolean
+- event `blocked` (emit)
+- event `unblocked` (emit)
+### Accessibility
+
+## Breadcrumb
+Category: Navigation
+A trail of links that shows where the current page sits in a hierarchy.
+### ng API
+- `model`: UMenuItem[]
+- `home`: UMenuItem | undefined
+- `homeAriaLabel`: string | undefined
+- event `onItemClick` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `home`: UMenuItem | undefined
+- `homeAriaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemClick` (callback-prop)
+### vue API
+- `model`: Array
+- `home`: Object
+- `homeAriaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: separator
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -386,6 +437,35 @@ A wrapper that places a label inside the top edge of its input.
 ### ng API
 ### vue API
 
+## Inplace
+Category: Misc
+A region that shows display content and switches to edit content on activation.
+### ng API
+- `active`: boolean
+- `disabled`: boolean
+- `preventClick`: boolean
+- event `onActivate` (output)
+- event `onDeactivate` (output)
+### react API
+- `active`: boolean | undefined
+- `disabled`: boolean | undefined
+- `preventClick`: boolean | undefined
+- `display`: React.ReactNode
+- `children`: (closeCallback: (event?: React.SyntheticEvent) => void) => React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+- event `onOpen` (callback-prop)
+- event `onClose` (callback-prop)
+### vue API
+- `active`: Boolean
+- `disabled`: Boolean
+- `preventClick`: Boolean
+- event `open` (emit)
+- event `close` (emit)
+- event `update:active` (emit)
+### Accessibility
+Roles: button
+
 ## InputGroup
 Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
@@ -433,6 +513,60 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - `ariaLabelledby`: String
 - event `show` (emit)
 - event `hide` (emit)
+
+## Message
+Category: Misc
+An inline message with a severity, an optional icon and an optional close button.
+### ng API
+- `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast"
+- `closable`: boolean
+- `icon`: string | undefined
+- `closeIcon`: string | undefined
+- `life`: number | undefined
+- `closeAriaLabel`: string
+- event `onClose` (output)
+### react API
+- `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast" | undefined
+- `closable`: boolean | undefined
+- `icon`: React.ReactNode
+- `closeIcon`: React.ReactNode
+- `life`: number | undefined
+- `closeAriaLabel`: string | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onClose` (callback-prop)
+### vue API
+- `severity`: String
+- `closable`: Boolean
+- `life`: Number
+- `icon`: String
+- `closeIcon`: String
+- `closeAriaLabel`: String
+- event `close` (emit)
+### Accessibility
+Roles: alert
+
+## MeterGroup
+Category: Data
+A bar that shows several values as proportions of a total, horizontally or vertically.
+### ng API
+- `value`: UMeterItem[]
+- `min`: number
+- `max`: number
+- `orientation`: "horizontal" | "vertical"
+### react API
+- `value`: UMeterItem[] | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `className`: string | undefined
+### vue API
+- `value`: Array
+- `min`: Number
+- `max`: Number
+- `orientation`: String
+### Accessibility
+Roles: meter
 
 ## OverlayBadge
 Category: Misc
@@ -760,6 +894,76 @@ A small label with a severity color, an optional icon and an optional rounded sh
 - `value`: String
 - `icon`: String
 - `rounded`: Boolean
+
+## Terminal
+Category: Misc
+A command-line style surface that shows a prompt and the responses to entered commands.
+### ng API
+- `welcomeMessage`: string | undefined
+- `prompt`: string
+### react API
+- `welcomeMessage`: string | undefined
+- `prompt`: string | undefined
+- `className`: string | undefined
+### vue API
+- `welcomeMessage`: String
+- `prompt`: String
+### Accessibility
+
+## Timeline
+Category: Data
+A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+### ng API
+- `value`: T[]
+- `align`: "left" | "right" | "top" | "bottom"
+- `layout`: "vertical" | "horizontal"
+### react API
+- `value`: T[]
+- `align`: "left" | "right" | "top" | "bottom" | undefined
+- `layout`: "vertical" | "horizontal" | undefined
+- `content`: ((item: T) => React.ReactNode) | undefined
+- `opposite`: ((item: T) => React.ReactNode) | undefined
+- `marker`: ((item: T) => React.ReactNode) | undefined
+- `className`: string | undefined
+### vue API
+- `value`: Array
+- `align`: String
+- `layout`: String
+
+## ToggleButton
+Category: Form
+A button that toggles between an on state and an off state, each with its own label.
+### ng API
+- `onLabel`: string
+- `offLabel`: string
+- `fluid`: boolean
+### react API
+- `checked`: boolean
+- `offLabel`: string | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `inputId`: string | undefined
+- `autoFocus`: boolean | undefined
+- `tabIndex`: number | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `onIcon`: String
+- `offIcon`: String
+- `onLabel`: String
+- `offLabel`: String
+- `readonly`: Boolean
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `fluid`: Boolean
+- event `change` (emit)
+### Accessibility
 
 ## Toolbar
 Category: Container

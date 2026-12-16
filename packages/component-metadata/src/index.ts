@@ -2,6 +2,8 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
 import { AVATAR_METADATA } from "./records/avatar";
 import { AVATAR_GROUP_METADATA } from "./records/avatar-group";
 import { BADGE_METADATA } from "./records/badge";
+import { BLOCK_UI_METADATA } from "./records/block-ui";
+import { BREADCRUMB_METADATA } from "./records/breadcrumb";
 import { BUTTON_METADATA } from "./records/button";
 import { BUTTON_GROUP_METADATA } from "./records/button-group";
 import { CARD_METADATA } from "./records/card";
@@ -13,8 +15,11 @@ import { FIELDSET_METADATA } from "./records/fieldset";
 import { FLOAT_LABEL_METADATA } from "./records/float-label";
 import { ICON_FIELD_METADATA } from "./records/icon-field";
 import { IFTA_LABEL_METADATA } from "./records/ifta-label";
+import { INPLACE_METADATA } from "./records/inplace";
 import { INPUT_GROUP_METADATA } from "./records/input-group";
 import { MENU_METADATA } from "./records/menu";
+import { MESSAGE_METADATA } from "./records/message";
+import { METER_GROUP_METADATA } from "./records/meter-group";
 import { OVERLAY_BADGE_METADATA } from "./records/overlay-badge";
 import { PAGINATOR_METADATA } from "./records/paginator";
 import { PROGRESS_BAR_METADATA } from "./records/progress-bar";
@@ -25,6 +30,9 @@ import { SCROLLER_METADATA } from "./records/scroller";
 import { SKELETON_METADATA } from "./records/skeleton";
 import { TABLE_METADATA } from "./records/table";
 import { TAG_METADATA } from "./records/tag";
+import { TERMINAL_METADATA } from "./records/terminal";
+import { TIMELINE_METADATA } from "./records/timeline";
+import { TOGGLE_BUTTON_METADATA } from "./records/toggle-button";
 import { TOOLBAR_METADATA } from "./records/toolbar";
 import { TOOLTIP_METADATA } from "./records/tooltip";
 
@@ -32,6 +40,8 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   AVATAR_METADATA,
   AVATAR_GROUP_METADATA,
   BADGE_METADATA,
+  BLOCK_UI_METADATA,
+  BREADCRUMB_METADATA,
   BUTTON_METADATA,
   BUTTON_GROUP_METADATA,
   CARD_METADATA,
@@ -43,8 +53,11 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   FLOAT_LABEL_METADATA,
   ICON_FIELD_METADATA,
   IFTA_LABEL_METADATA,
+  INPLACE_METADATA,
   INPUT_GROUP_METADATA,
   MENU_METADATA,
+  MESSAGE_METADATA,
+  METER_GROUP_METADATA,
   OVERLAY_BADGE_METADATA,
   PAGINATOR_METADATA,
   PROGRESS_BAR_METADATA,
@@ -55,6 +68,9 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   SKELETON_METADATA,
   TABLE_METADATA,
   TAG_METADATA,
+  TERMINAL_METADATA,
+  TIMELINE_METADATA,
+  TOGGLE_BUTTON_METADATA,
   TOOLBAR_METADATA,
   TOOLTIP_METADATA,
 ];

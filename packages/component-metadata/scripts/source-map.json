@@ -17,6 +17,19 @@
     "react": ["packages/react/src/badge/badge.tsx"],
     "vue": ["packages/vue/src/badge/base-badge.ts"]
   },
+  "BlockUI": {
+    "ng": ["packages/ng/src/block-ui/block-ui.ts"],
+    "react": ["packages/react/src/block-ui/block-ui.tsx"],
+    "vue": ["packages/vue/src/block-ui/BaseBlockUI.ts", "packages/vue/src/block-ui/BlockUI.vue"]
+  },
+  "Breadcrumb": {
+    "ng": ["packages/ng/src/breadcrumb/breadcrumb.ts"],
+    "react": ["packages/react/src/breadcrumb/breadcrumb.tsx"],
+    "vue": [
+      "packages/vue/src/breadcrumb/BaseBreadcrumb.ts",
+      "packages/vue/src/breadcrumb/Breadcrumb.vue"
+    ]
+  },
   "Button": {
     "ng": ["packages/ng/src/button/button.ts"],
     "react": ["packages/react/src/button/button.tsx"],
@@ -83,6 +96,11 @@
       "packages/vue/src/ifta-label/IftaLabel.vue"
     ]
   },
+  "Inplace": {
+    "ng": ["packages/ng/src/inplace/inplace.ts"],
+    "react": ["packages/react/src/inplace/inplace.tsx"],
+    "vue": ["packages/vue/src/inplace/BaseInplace.ts", "packages/vue/src/inplace/Inplace.vue"]
+  },
   "InputGroup": {
     "ng": ["packages/ng/src/input-group/input-group.ts"],
     "react": ["packages/react/src/input-group/input-group.tsx"],
@@ -95,6 +113,19 @@
     "ng": ["packages/ng/src/menu/menu.ts"],
     "react": ["packages/react/src/menu/menu.tsx"],
     "vue": ["packages/vue/src/menu/BaseMenu.ts", "packages/vue/src/menu/Menu.vue"]
+  },
+  "Message": {
+    "ng": ["packages/ng/src/message/message.ts"],
+    "react": ["packages/react/src/message/message.tsx"],
+    "vue": ["packages/vue/src/message/BaseMessage.ts", "packages/vue/src/message/Message.vue"]
+  },
+  "MeterGroup": {
+    "ng": ["packages/ng/src/meter-group/meter-group.ts"],
+    "react": ["packages/react/src/meter-group/meter-group.tsx"],
+    "vue": [
+      "packages/vue/src/meter-group/BaseMeterGroup.ts",
+      "packages/vue/src/meter-group/MeterGroup.vue"
+    ]
   },
   "OverlayBadge": {
     "ng": ["packages/ng/src/overlay-badge/overlay-badge.ts"],
@@ -162,6 +193,24 @@
     "ng": ["packages/ng/src/tag/tag.ts"],
     "react": ["packages/react/src/tag/tag.tsx"],
     "vue": ["packages/vue/src/tag/BaseTag.ts", "packages/vue/src/tag/Tag.vue"]
+  },
+  "Terminal": {
+    "ng": ["packages/ng/src/terminal/terminal.ts"],
+    "react": ["packages/react/src/terminal/terminal.tsx"],
+    "vue": ["packages/vue/src/terminal/BaseTerminal.ts", "packages/vue/src/terminal/Terminal.vue"]
+  },
+  "Timeline": {
+    "ng": ["packages/ng/src/timeline/timeline.ts"],
+    "react": ["packages/react/src/timeline/timeline.tsx"],
+    "vue": ["packages/vue/src/timeline/BaseTimeline.ts", "packages/vue/src/timeline/Timeline.vue"]
+  },
+  "ToggleButton": {
+    "ng": ["packages/ng/src/toggle-button/toggle-button.ts"],
+    "react": ["packages/react/src/toggle-button/toggle-button.tsx"],
+    "vue": [
+      "packages/vue/src/toggle-button/BaseToggleButton.ts",
+      "packages/vue/src/toggle-button/ToggleButton.vue"
+    ]
   },
   "Toolbar": {
     "ng": ["packages/ng/src/toolbar/toolbar.ts"],

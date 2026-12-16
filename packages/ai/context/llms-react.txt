@@ -37,6 +37,33 @@ A small status or count label with severity and size modifiers; an empty value r
 - `pt`: PassThrough | undefined
 - `ptOptions`: PassThroughOptions | undefined
 
+## BlockUI
+Category: Misc
+A mask that blocks interaction with a region, or the whole screen, while it is busy.
+### react API
+- `blocked`: boolean | undefined
+- `autoZIndex`: boolean | undefined
+- `baseZIndex`: number | undefined
+- `fullScreen`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- `style`: React.CSSProperties | undefined
+- event `onBlocked` (callback-prop)
+- event `onUnblocked` (callback-prop)
+### Accessibility
+
+## Breadcrumb
+Category: Navigation
+A trail of links that shows where the current page sits in a hierarchy.
+### react API
+- `model`: UMenuItem[] | undefined
+- `home`: UMenuItem | undefined
+- `homeAriaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemClick` (callback-prop)
+### Accessibility
+Roles: separator
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -199,6 +226,22 @@ A wrapper that positions an icon inside an input, on the left or the right.
 Category: Form
 A wrapper that places a label inside the top edge of its input.
 
+## Inplace
+Category: Misc
+A region that shows display content and switches to edit content on activation.
+### react API
+- `active`: boolean | undefined
+- `disabled`: boolean | undefined
+- `preventClick`: boolean | undefined
+- `display`: React.ReactNode
+- `children`: (closeCallback: (event?: React.SyntheticEvent) => void) => React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+- event `onOpen` (callback-prop)
+- event `onClose` (callback-prop)
+### Accessibility
+Roles: button
+
 ## InputGroup
 Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
@@ -224,6 +267,34 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - `closeOnEscape`: boolean
 - event `onShow` (callback-prop)
 - event `onHide` (callback-prop)
+
+## Message
+Category: Misc
+An inline message with a severity, an optional icon and an optional close button.
+### react API
+- `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast" | undefined
+- `closable`: boolean | undefined
+- `icon`: React.ReactNode
+- `closeIcon`: React.ReactNode
+- `life`: number | undefined
+- `closeAriaLabel`: string | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onClose` (callback-prop)
+### Accessibility
+Roles: alert
+
+## MeterGroup
+Category: Data
+A bar that shows several values as proportions of a total, horizontally or vertically.
+### react API
+- `value`: UMeterItem[] | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `className`: string | undefined
+### Accessibility
+Roles: meter
 
 ## OverlayBadge
 Category: Misc
@@ -372,6 +443,45 @@ A small label with a severity color, an optional icon and an optional rounded sh
 - `unstyled`: boolean | undefined
 - `pt`: PassThrough | undefined
 - `ptOptions`: PassThroughOptions | undefined
+
+## Terminal
+Category: Misc
+A command-line style surface that shows a prompt and the responses to entered commands.
+### react API
+- `welcomeMessage`: string | undefined
+- `prompt`: string | undefined
+- `className`: string | undefined
+### Accessibility
+
+## Timeline
+Category: Data
+A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+### react API
+- `value`: T[]
+- `align`: "left" | "right" | "top" | "bottom" | undefined
+- `layout`: "vertical" | "horizontal" | undefined
+- `content`: ((item: T) => React.ReactNode) | undefined
+- `opposite`: ((item: T) => React.ReactNode) | undefined
+- `marker`: ((item: T) => React.ReactNode) | undefined
+- `className`: string | undefined
+
+## ToggleButton
+Category: Form
+A button that toggles between an on state and an off state, each with its own label.
+### react API
+- `checked`: boolean
+- `offLabel`: string | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `inputId`: string | undefined
+- `autoFocus`: boolean | undefined
+- `tabIndex`: number | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### Accessibility
 
 ## Toolbar
 Category: Container
