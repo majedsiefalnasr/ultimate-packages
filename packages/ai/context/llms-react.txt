@@ -22,6 +22,24 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `tooltip`: string | undefined
 - `tooltipOptions`: Record<string, unknown> | undefined
 
+## Chart
+Category: Data
+A Chart.js wrapper that draws a chart into a labelled canvas. chart.js is an optional peer dependency imported lazily; the chart is recreated when type, data, options or plugins change.
+### react API
+- `type`: string | undefined
+- `data`: unknown
+- `options`: unknown
+- `plugins`: unknown[] | undefined
+- `width`: string | number | undefined
+- `height`: string | number | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### Accessibility
+Roles: img
+
 ## Checkbox
 Category: Form
 A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
