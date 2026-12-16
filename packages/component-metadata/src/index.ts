@@ -1,4 +1,5 @@
 import type { ComponentMetadata } from "@ultimate/component-schema";
+import { ACCORDION_METADATA } from "./records/accordion";
 import { ANIMATE_ON_SCROLL_METADATA } from "./records/animate-on-scroll";
 import { AVATAR_METADATA } from "./records/avatar";
 import { AVATAR_GROUP_METADATA } from "./records/avatar-group";
@@ -12,6 +13,8 @@ import { CHECKBOX_METADATA } from "./records/checkbox";
 import { CHIP_METADATA } from "./records/chip";
 import { DIALOG_METADATA } from "./records/dialog";
 import { DIVIDER_METADATA } from "./records/divider";
+import { DOCK_METADATA } from "./records/dock";
+import { DRAWER_METADATA } from "./records/drawer";
 import { FIELDSET_METADATA } from "./records/fieldset";
 import { FLOAT_LABEL_METADATA } from "./records/float-label";
 import { FLUID_METADATA } from "./records/fluid";
@@ -28,6 +31,8 @@ import { MESSAGE_METADATA } from "./records/message";
 import { METER_GROUP_METADATA } from "./records/meter-group";
 import { OVERLAY_BADGE_METADATA } from "./records/overlay-badge";
 import { PAGINATOR_METADATA } from "./records/paginator";
+import { PANEL_METADATA } from "./records/panel";
+import { POPOVER_METADATA } from "./records/popover";
 import { PROGRESS_BAR_METADATA } from "./records/progress-bar";
 import { PROGRESS_SPINNER_METADATA } from "./records/progress-spinner";
 import { RADIO_BUTTON_METADATA } from "./records/radio-button";
@@ -39,6 +44,7 @@ import { SCROLLER_METADATA } from "./records/scroller";
 import { SELECT_BUTTON_METADATA } from "./records/select-button";
 import { SKELETON_METADATA } from "./records/skeleton";
 import { SLIDER_METADATA } from "./records/slider";
+import { SPEED_DIAL_METADATA } from "./records/speed-dial";
 import { SPLITTER_METADATA } from "./records/splitter";
 import { STEPS_METADATA } from "./records/steps";
 import { STYLE_CLASS_METADATA } from "./records/style-class";
@@ -54,6 +60,7 @@ import { TOOLBAR_METADATA } from "./records/toolbar";
 import { TOOLTIP_METADATA } from "./records/tooltip";
 
 export const ALL_COMPONENTS: ComponentMetadata[] = [
+  ACCORDION_METADATA,
   ANIMATE_ON_SCROLL_METADATA,
   AVATAR_METADATA,
   AVATAR_GROUP_METADATA,
@@ -67,6 +74,8 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   CHIP_METADATA,
   DIALOG_METADATA,
   DIVIDER_METADATA,
+  DOCK_METADATA,
+  DRAWER_METADATA,
   FIELDSET_METADATA,
   FLOAT_LABEL_METADATA,
   FLUID_METADATA,
@@ -83,6 +92,8 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   METER_GROUP_METADATA,
   OVERLAY_BADGE_METADATA,
   PAGINATOR_METADATA,
+  PANEL_METADATA,
+  POPOVER_METADATA,
   PROGRESS_BAR_METADATA,
   PROGRESS_SPINNER_METADATA,
   RADIO_BUTTON_METADATA,
@@ -94,6 +105,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   SELECT_BUTTON_METADATA,
   SKELETON_METADATA,
   SLIDER_METADATA,
+  SPEED_DIAL_METADATA,
   SPLITTER_METADATA,
   STEPS_METADATA,
   STYLE_CLASS_METADATA,

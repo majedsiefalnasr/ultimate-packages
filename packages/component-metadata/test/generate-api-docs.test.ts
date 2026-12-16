@@ -12,11 +12,9 @@ afterEach(() => vi.restoreAllMocks());
 describe("plannedPages", () => {
   it("plans one page per record per framework at packages/<fw>/src/<dir>/<dir>.api.mdx", () => {
     const pages = plannedPages(ALL_COMPONENTS, sourceMap);
-    expect(pages).toHaveLength(144);
-    expect(pages[0].path).toBe(
-      join(REPO_ROOT, "packages/ng/src/animate-on-scroll/animate-on-scroll.api.mdx")
-    );
-    expect(pages[0].contents).toContain('<Meta title="API/AnimateOnScroll" />');
+    expect(pages).toHaveLength(162);
+    expect(pages[0].path).toBe(join(REPO_ROOT, "packages/ng/src/accordion/accordion.api.mdx"));
+    expect(pages[0].contents).toContain('<Meta title="API/Accordion" />');
   });
 });
 
@@ -24,7 +22,7 @@ describe("syncApiPages", () => {
   it("--check returns 0 for the committed API pages", () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     expect(syncApiPages(plannedPages(ALL_COMPONENTS, sourceMap), true)).toBe(0);
-    expect(log).toHaveBeenCalledWith("[docs] OK: 144 API page(s) up to date");
+    expect(log).toHaveBeenCalledWith("[docs] OK: 162 API page(s) up to date");
   });
 
   it("--check returns 1, names stale and absent pages, and writes nothing", () => {

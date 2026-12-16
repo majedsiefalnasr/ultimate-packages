@@ -22,6 +22,7 @@ describe("whole-set validation (cross-record checks)", () => {
   it("contains exactly the 8 proof-set components plus the records added under #289, no more, no fewer", () => {
     const names = ALL_COMPONENTS.map((c) => c.name).sort();
     expect(names).toEqual([
+      "Accordion",
       "AnimateOnScroll",
       "Avatar",
       "AvatarGroup",
@@ -35,6 +36,8 @@ describe("whole-set validation (cross-record checks)", () => {
       "Chip",
       "Dialog",
       "Divider",
+      "Dock",
+      "Drawer",
       "Fieldset",
       "FloatLabel",
       "Fluid",
@@ -51,6 +54,8 @@ describe("whole-set validation (cross-record checks)", () => {
       "MeterGroup",
       "OverlayBadge",
       "Paginator",
+      "Panel",
+      "Popover",
       "ProgressBar",
       "ProgressSpinner",
       "RadioButton",
@@ -62,6 +67,7 @@ describe("whole-set validation (cross-record checks)", () => {
       "SelectButton",
       "Skeleton",
       "Slider",
+      "SpeedDial",
       "Splitter",
       "Steps",
       "StyleClass",

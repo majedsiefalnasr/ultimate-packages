@@ -1,3 +1,18 @@
+## Accordion
+Category: Container
+A stack of collapsible panels where one or several can be open at a time.
+### react API
+- `panels`: UAccordionPanel[]
+- `multiple`: boolean | undefined
+- `value`: string | number | (string | number)[] | undefined
+- `defaultValue`: string | number | (string | number)[] | undefined
+- `className`: string | undefined
+- event `onValueChange` (callback-prop)
+- event `onTabOpen` (callback-prop)
+- event `onTabClose` (callback-prop)
+### Accessibility
+Roles: button, region
+
 ## AnimateOnScroll
 Category: Misc
 A directive that adds or removes CSS classes when its host enters or leaves the viewport.
@@ -195,6 +210,35 @@ A separator line, horizontal or vertical, with optional inline content.
 ### Accessibility
 Roles: separator
 
+## Dock
+Category: Navigation
+A bar of icon actions placed against one edge of the screen.
+### react API
+- `model`: UMenuItem[] | undefined
+- `position`: "bottom" | "top" | "left" | "right" | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### Accessibility
+Roles: menu, none, menuitem
+
+## Drawer
+Category: Overlay
+A panel that slides in from an edge of the screen, optionally over a modal mask.
+### react API
+- `visible`: boolean
+- `header`: React.ReactNode
+- `position`: "left" | "right" | "top" | "bottom" | "full" | undefined
+- `modal`: boolean | undefined
+- `dismissible`: boolean | undefined
+- `closable`: boolean | undefined
+- `closeOnEscape`: boolean | undefined
+- `baseZIndex`: number | undefined
+- `children`: React.ReactNode
+- event `onHide` (callback-prop)
+### Accessibility
+Roles: complementary
+
 ## Fieldset
 Category: Container
 A grouping container with a legend that can optionally be collapsed.
@@ -370,6 +414,32 @@ A page-navigation control (first/prev/next/last plus numbered page links) driven
 - `pageLinkSize`: number
 - event `onPageChange` (callback-prop)
 
+## Panel
+Category: Container
+A titled content container that can optionally be collapsed.
+### react API
+- `header`: React.ReactNode
+- `toggleable`: boolean | undefined
+- `collapsed`: boolean | undefined
+- `showHeader`: boolean | undefined
+- `footer`: React.ReactNode
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+### Accessibility
+Roles: region
+
+## Popover
+Category: Overlay
+A floating dialog anchored to a trigger and shown or hidden imperatively.
+### react API
+- `dismissable`: boolean | undefined
+- `children`: React.ReactNode
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+Roles: dialog
+
 ## ProgressBar
 Category: Misc
 A horizontal bar showing a determinate percentage or an indeterminate busy state.
@@ -535,6 +605,28 @@ A track with one handle, or two for a range, that selects a number by dragging o
 - event `onSlideEnd` (callback-prop)
 ### Accessibility
 Roles: slider
+
+## SpeedDial
+Category: Navigation
+A floating button that reveals a set of action items in a line or an arc.
+### react API
+- `model`: UMenuItem[] | undefined
+- `icon`: string | undefined
+- `direction`: USpeedDialDirection | undefined
+- `type`: USpeedDialType | undefined
+- `radius`: number | undefined
+- `transitionDelay`: number | undefined
+- `mask`: boolean | undefined
+- `disabled`: boolean | undefined
+- `closeOnEscape`: boolean | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onVisibleChange` (callback-prop)
+- event `onClick` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+Roles: menu, none, menuitem
 
 ## Splitter
 Category: Container
