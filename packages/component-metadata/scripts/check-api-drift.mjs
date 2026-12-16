@@ -108,28 +108,58 @@ function localTypeDeclarations(sourceFile) {
 // Members declared on a Props type itself, plus those of extended interfaces
 // declared in the same file (Ultimate-owned). Anything else it extends, such as
 // React's native attribute types, is not read.
-function ownMemberNames(declaration, declarations) {
+// A React `on*` member is an event only when its type can be called. A member such as
+// `onIcon?: URatingIcon` or `onLabel?: string` is an ordinary prop that happens to start
+// with "on". Untyped members, methods, function types, unions with a function type and
+// `*Handler`/`*Callback`/`*Listener` references count as callable.
+function isCallableMember(member) {
+  if (ts.isMethodSignature(member)) return true;
+  if (!ts.isPropertySignature(member) || !member.type) return true;
+  const callable = (node) => {
+    if (ts.isFunctionTypeNode(node) || ts.isConstructorTypeNode(node)) return true;
+    if (ts.isParenthesizedTypeNode(node)) return callable(node.type);
+    if (ts.isUnionTypeNode(node) || ts.isIntersectionTypeNode(node))
+      return node.types.some(callable);
+    if (ts.isTypeReferenceNode(node)) {
+      const name = ts.isQualifiedName(node.typeName)
+        ? node.typeName.right.text
+        : node.typeName.text;
+      return /(Handler|Callback|Listener|Function)$/.test(name);
+    }
+    return false;
+  };
+  return callable(member.type);
+}
+
+// `plainProps`, when given, collects the names of `on*` members that are not callable.
+function ownMemberNames(declaration, declarations, plainProps) {
   const names = [];
+  const add = (member) => {
+    const name = propertyName(member);
+    names.push(name);
+    if (plainProps && name && /^on[A-Z]/.test(name) && !isCallableMember(member))
+      plainProps.add(name);
+  };
   const fromTypeNode = (typeNode) => {
     if (ts.isTypeLiteralNode(typeNode)) {
-      for (const member of typeNode.members) names.push(propertyName(member));
+      for (const member of typeNode.members) add(member);
     } else if (ts.isIntersectionTypeNode(typeNode)) {
       typeNode.types.forEach(fromTypeNode);
     } else if (ts.isTypeReferenceNode(typeNode) && ts.isIdentifier(typeNode.typeName)) {
       const local = declarations.get(typeNode.typeName.text);
-      if (local) names.push(...ownMemberNames(local, declarations));
+      if (local) names.push(...ownMemberNames(local, declarations, plainProps));
     }
   };
   if (ts.isTypeAliasDeclaration(declaration)) {
     fromTypeNode(declaration.type);
     return names;
   }
-  for (const member of declaration.members) names.push(propertyName(member));
+  for (const member of declaration.members) add(member);
   for (const clause of declaration.heritageClauses ?? []) {
     for (const heritage of clause.types) {
       if (!ts.isIdentifier(heritage.expression)) continue;
       const local = declarations.get(heritage.expression.text);
-      if (local) names.push(...ownMemberNames(local, declarations));
+      if (local) names.push(...ownMemberNames(local, declarations, plainProps));
     }
   }
   return names;
@@ -158,8 +188,9 @@ function extractReact(sourceFile) {
   }
   const props = [];
   const events = [];
-  for (const name of ownMemberNames(propsTypes[0], declarations)) {
-    (/^on[A-Z]/.test(name) ? events : props).push(name);
+  const plainProps = new Set();
+  for (const name of ownMemberNames(propsTypes[0], declarations, plainProps)) {
+    (/^on[A-Z]/.test(name) && !plainProps.has(name) ? events : props).push(name);
   }
   return { props, events };
 }

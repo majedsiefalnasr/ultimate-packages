@@ -44,8 +44,10 @@ frameworks: [ng, react, vue]
 - `invalid`: boolean | undefined (default: false)
 - `cancel`: boolean | undefined (default: false)
 - `name`: string | undefined
+- `onIcon`: URatingIcon | undefined
 - `offIcon`: URatingIcon | undefined
 - `cancelIcon`: URatingIcon | undefined
+- `onIconProps`: URatingIconProps | undefined
 - `offIconProps`: URatingIconProps | undefined
 - `cancelIconProps`: URatingIconProps | undefined
 - `unstyled`: boolean | undefined
