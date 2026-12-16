@@ -70,6 +70,19 @@
     "react": ["packages/react/src/card/card.tsx"],
     "vue": ["packages/vue/src/card/BaseCard.ts", "packages/vue/src/card/Card.vue"]
   },
+  "Carousel": {
+    "ng": ["packages/ng/src/carousel/carousel.ts"],
+    "react": ["packages/react/src/carousel/carousel.tsx"],
+    "vue": ["packages/vue/src/carousel/BaseCarousel.ts", "packages/vue/src/carousel/Carousel.vue"]
+  },
+  "CascadeSelect": {
+    "ng": ["packages/ng/src/cascade-select/cascade-select.ts"],
+    "react": ["packages/react/src/cascade-select/cascade-select.tsx"],
+    "vue": [
+      "packages/vue/src/cascade-select/BaseCascadeSelect.ts",
+      "packages/vue/src/cascade-select/CascadeSelect.vue"
+    ]
+  },
   "Checkbox": {
     "ng": ["packages/ng/src/checkbox/checkbox.ts"],
     "react": ["packages/react/src/checkbox/checkbox.tsx"],
@@ -162,6 +175,11 @@
   "Fluid": {
     "ng": ["packages/ng/src/fluid/fluid.ts"]
   },
+  "Galleria": {
+    "ng": ["packages/ng/src/galleria/galleria.ts"],
+    "react": ["packages/react/src/galleria/galleria.tsx"],
+    "vue": ["packages/vue/src/galleria/BaseGalleria.ts", "packages/vue/src/galleria/Galleria.vue"]
+  },
   "IconField": {
     "ng": ["packages/ng/src/icon-field/icon-field.ts"],
     "react": ["packages/react/src/icon-field/icon-field.tsx"],
@@ -245,6 +263,11 @@
     "react": ["packages/react/src/knob/knob.tsx"],
     "vue": ["packages/vue/src/knob/BaseKnob.ts", "packages/vue/src/knob/Knob.vue"]
   },
+  "Listbox": {
+    "ng": ["packages/ng/src/listbox/listbox.ts"],
+    "react": ["packages/react/src/listbox/listbox.tsx"],
+    "vue": ["packages/vue/src/listbox/BaseListbox.ts", "packages/vue/src/listbox/Listbox.vue"]
+  },
   "MegaMenu": {
     "ng": ["packages/ng/src/mega-menu/mega-menu.ts"],
     "react": ["packages/react/src/mega-menu/mega-menu.tsx"],
@@ -276,8 +299,24 @@
       "packages/vue/src/meter-group/MeterGroup.vue"
     ]
   },
+  "MultiSelect": {
+    "ng": ["packages/ng/src/multi-select/multi-select.ts"],
+    "react": ["packages/react/src/multi-select/multi-select.tsx"],
+    "vue": [
+      "packages/vue/src/multi-select/BaseMultiSelect.ts",
+      "packages/vue/src/multi-select/MultiSelect.vue"
+    ]
+  },
   "MultiStateCheckbox": {
     "react": ["packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx"]
+  },
+  "OrderList": {
+    "ng": ["packages/ng/src/order-list/order-list.ts"],
+    "react": ["packages/react/src/order-list/order-list.tsx"],
+    "vue": [
+      "packages/vue/src/order-list/BaseOrderList.ts",
+      "packages/vue/src/order-list/OrderList.vue"
+    ]
   },
   "OrganizationChart": {
     "react": ["packages/react/src/organization-chart/organization-chart.tsx"],
@@ -318,6 +357,11 @@
     "ng": ["packages/ng/src/password/password.ts"],
     "react": ["packages/react/src/password/password.tsx"],
     "vue": ["packages/vue/src/password/BasePassword.ts", "packages/vue/src/password/Password.vue"]
+  },
+  "PickList": {
+    "ng": ["packages/ng/src/pick-list/pick-list.ts"],
+    "react": ["packages/react/src/pick-list/pick-list.tsx"],
+    "vue": ["packages/vue/src/pick-list/BasePickList.ts", "packages/vue/src/pick-list/PickList.vue"]
   },
   "Popover": {
     "ng": ["packages/ng/src/popover/popover.ts"],
@@ -380,6 +424,11 @@
     "ng": ["packages/ng/src/scroller/scroller.ts"],
     "react": ["packages/react/src/scroller/scroller.tsx"],
     "vue": ["packages/vue/src/scroller/base-scroller.ts", "packages/vue/src/scroller/Scroller.vue"]
+  },
+  "Select": {
+    "ng": ["packages/ng/src/select/select.ts"],
+    "react": ["packages/react/src/select/select.tsx"],
+    "vue": ["packages/vue/src/select/BaseSelect.ts", "packages/vue/src/select/Select.vue"]
   },
   "SelectButton": {
     "ng": ["packages/ng/src/select-button/select-button.ts"],
