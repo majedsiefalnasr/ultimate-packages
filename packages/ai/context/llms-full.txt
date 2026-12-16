@@ -373,6 +373,11 @@ Category: Form
 A wrapper that positions an icon inside an input, on the left or the right.
 ### ng API
 - `iconPosition`: "left" | "right"
+### react API
+- `iconPosition`: "left" | "right" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 
 ## IftaLabel
@@ -386,6 +391,10 @@ Category: Form
 A wrapper that joins inputs, buttons and addons into one visual group.
 ### ng API
 - `inlineStyle`: Record<string, unknown> | null | undefined
+### react API
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 
 ## Menu

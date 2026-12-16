@@ -1,7 +1,7 @@
 ---
 component: InputGroup
 metadataVersion: 1
-frameworks: [ng, vue]
+frameworks: [ng, react, vue]
 ---
 
 # InputGroup
@@ -21,6 +21,12 @@ frameworks: [ng, vue]
 ### ng props
 
 - `inlineStyle`: Record<string, unknown> | null | undefined
+
+### react props
+
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 <!-- ultimate:generated:end section="allowed-apis" -->
 

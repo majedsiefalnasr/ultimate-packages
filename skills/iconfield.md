@@ -1,7 +1,7 @@
 ---
 component: IconField
 metadataVersion: 1
-frameworks: [ng, vue]
+frameworks: [ng, react, vue]
 ---
 
 # IconField
@@ -21,6 +21,13 @@ frameworks: [ng, vue]
 ### ng props
 
 - `iconPosition`: "left" | "right" (default: "left")
+
+### react props
+
+- `iconPosition`: "left" | "right" | undefined (default: "left")
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 <!-- ultimate:generated:end section="allowed-apis" -->
 
