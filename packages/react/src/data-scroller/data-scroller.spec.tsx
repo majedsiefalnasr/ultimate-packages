@@ -120,21 +120,34 @@ describe("UDataScroller", () => {
   });
 
   it("uses the largest document height for the window threshold (row 5)", () => {
-    render(<UDataScroller value={items} rows={5} itemTemplate={tpl} buffer={0.5} />);
-    Object.defineProperty(document.body, "scrollHeight", { value: 2000, configurable: true });
-    Object.defineProperty(document.documentElement, "scrollHeight", {
-      value: 500,
-      configurable: true,
-    });
-    Object.defineProperty(window, "innerHeight", { value: 200, configurable: true });
-    Object.defineProperty(window, "scrollY", { value: 700, configurable: true });
-    fireEvent.scroll(window);
-    // body is the tallest: threshold is 2000 * 0.5 - 200 = 800, so 700 does not load
-    expect(screen.queryByText("Item 6")).not.toBeInTheDocument();
-    Object.defineProperty(window, "scrollY", { value: 900, configurable: true });
-    fireEvent.scroll(window);
-    expect(screen.getByText("Item 6")).toBeInTheDocument();
-    Object.defineProperty(document.body, "scrollHeight", { value: 0, configurable: true });
+    const targets: [object, string][] = [
+      [document.body, "scrollHeight"],
+      [document.documentElement, "scrollHeight"],
+      [window, "innerHeight"],
+      [window, "scrollY"],
+    ];
+    const saved = targets.map(([o, k]) => Object.getOwnPropertyDescriptor(o, k));
+    const set = (o: object, k: string, value: number) =>
+      Object.defineProperty(o, k, { value, configurable: true });
+    try {
+      render(<UDataScroller value={items} rows={5} itemTemplate={tpl} buffer={0.5} />);
+      set(document.body, "scrollHeight", 2000);
+      set(document.documentElement, "scrollHeight", 500);
+      set(window, "innerHeight", 200);
+      set(window, "scrollY", 700);
+      fireEvent.scroll(window);
+      // body is the tallest: threshold is 2000 * 0.5 - 200 = 800, so 700 does not load
+      expect(screen.queryByText("Item 6")).not.toBeInTheDocument();
+      set(window, "scrollY", 900);
+      fireEvent.scroll(window);
+      expect(screen.getByText("Item 6")).toBeInTheDocument();
+    } finally {
+      targets.forEach(([o, k], i) => {
+        const d = saved[i];
+        if (d) Object.defineProperty(o, k, d);
+        else delete (o as Record<string, unknown>)[k];
+      });
+    }
   });
 
   it("scrolls the content element, with header and footer outside it (rows 6, 12, 14)", () => {
@@ -234,18 +247,38 @@ describe("UDataScroller", () => {
     expect(container.querySelector('[class*="u-data-scroller"]')).toBeNull();
   });
 
-  it("pt receives the props and ptOptions is accepted (row 22)", () => {
+  it("pt receives the props (row 22)", () => {
     const { container } = render(
       <UDataScroller
         id="ds"
         value={items}
         rows={2}
         pt={{ root: ({ props }: { props: { id?: string } }) => ({ "data-id": props.id }) }}
-        ptOptions={{ mergeSections: true }}
       />
     );
     expect(container.firstElementChild?.getAttribute("data-id")).toBe("ds");
     expect(container.querySelector(".u-data-scroller")).not.toBeNull();
+  });
+
+  it("ptOptions.mergeProps replaces the merger and its result reaches the element (row 22)", () => {
+    const merger = vi.fn((...attributes: (Record<string, unknown> | undefined)[]) => ({
+      ...attributes[1],
+      ...attributes[2],
+      "data-merged": "yes",
+    }));
+
+    const { container } = render(
+      <UDataScroller
+        value={items}
+        rows={2}
+        pt={{ root: { "data-r": "1" } }}
+        ptOptions={{ mergeProps: merger }}
+      />
+    );
+    const root = container.firstElementChild as HTMLElement;
+    expect(merger).toHaveBeenCalled();
+    expect(root).toHaveAttribute("data-merged", "yes");
+    expect(root).toHaveAttribute("data-r", "1");
   });
 
   it("removes the scroll listener when loader turns on (no leak)", () => {
