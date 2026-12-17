@@ -1,59 +1,87 @@
 import * as React from "react";
+import {
+  createPassThrough,
+  useMergeProps,
+  type PassThrough,
+  type PassThroughOptions,
+} from "@ultimate/react-core";
 
-export interface UDeferredContentProps {
+export interface UDeferredContentProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "onLoad" | "children"
+> {
   children?: React.ReactNode;
-  onLoad?: () => void;
+  /** Runs once, when the content loads. `event` is the window scroll event, or `undefined` on mount. */
+  onLoad?: (event?: Event) => void;
   className?: string;
+  /** Attributes for the elements by section: root. */
+  pt?: PassThrough;
+  ptOptions?: PassThroughOptions;
+}
+
+export interface UDeferredContentRef {
+  props: UDeferredContentProps;
+  /** The mounted root element. */
+  getElement: () => HTMLDivElement | null;
 }
 
 /**
- * Ultimate-owned adaptation of PrimeReact's `DeferredContent` component
- * (real source: `components/lib/deferredcontent/DeferredContent.js`/
- * `DeferredContentBase.js`). Confirmed against real source: real
- * PrimeReact/PrimeVue's own mechanism is NOT an `IntersectionObserver` —
- * it's a plain `window` `scroll` event listener checking
- * `getBoundingClientRect().top <= document.documentElement.clientHeight`
- * on every scroll tick (verified this task, `DeferredContent.js` lines
- * ~14-41, `DeferredContent.vue`'s own `shouldLoad()`/`bindScrollListener()`
- * — the two real sources are functionally identical). This port
- * deliberately deviates from that exact mechanism and uses an
- * `IntersectionObserver` instead — a strictly-better-practice equivalent
- * of the identical "has this element scrolled into view" question,
- * matching this task's own explicit expectation/test-mocking guidance —
- * disclosed here as a genuine mechanism swap, not silently presented as
- * verbatim-matching upstream. Once loaded, children render once and the
- * observer disconnects (children are never un-rendered again), matching
- * real source's own one-way `loaded` flag.
+ * Ultimate-owned adaptation of PrimeReact's `DeferredContent` (real source:
+ * `components/lib/deferredcontent/DeferredContent.js`). Same trigger rule as
+ * Prime: on mount, and on each window `scroll` until it fires, the children
+ * load once the root's top edge is at or above the bottom of the viewport
+ * (`document.documentElement.clientHeight >= rect.top`). A root that is
+ * already above the viewport therefore loads at once, and a scroll inside a
+ * nested scroller never triggers it. Loading is one-way.
+ *
+ * Prime has no stylesheet for this component, so there is no `unstyled` or
+ * `dt` surface (Phase 4 rows 10 and 11 are N for React).
  */
-export function UDeferredContent({
-  children,
-  onLoad,
-  className,
-}: UDeferredContentProps): React.ReactNode {
-  const [loaded, setLoaded] = React.useState(false);
-  const elementRef = React.useRef<HTMLDivElement>(null);
+export const UDeferredContent = React.forwardRef<UDeferredContentRef, UDeferredContentProps>(
+  function UDeferredContent(props, ref) {
+    const { children, onLoad, className, pt, ptOptions, ...rest } = props;
+    const [loaded, setLoaded] = React.useState(false);
+    const elementRef = React.useRef<HTMLDivElement>(null);
+    const loadedRef = React.useRef(false);
+    const onLoadRef = React.useRef(onLoad);
+    onLoadRef.current = onLoad;
 
-  React.useEffect(() => {
-    if (loaded) return;
-    const el = elementRef.current;
-    if (!el) return;
+    const { ptm } = createPassThrough("deferred-content", { props: { ...props, pt, ptOptions } });
+    const mergeProps = useMergeProps();
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
+    React.useImperativeHandle(ref, () => ({ props, getElement: () => elementRef.current }));
+
+    React.useEffect(() => {
+      const shouldLoad = (): boolean => {
+        const el = elementRef.current;
+        if (loadedRef.current || !el) return false;
+        return document.documentElement.clientHeight >= el.getBoundingClientRect().top;
+      };
+      const load = (event?: Event): void => {
+        loadedRef.current = true;
         setLoaded(true);
-        onLoad?.();
-        observer.disconnect();
+        onLoadRef.current?.(event);
+      };
+      const onScroll = (event: Event): void => {
+        if (shouldLoad()) {
+          window.removeEventListener("scroll", onScroll);
+          load(event);
+        }
+      };
+
+      if (loadedRef.current) return;
+      if (shouldLoad()) {
+        load();
+        return;
       }
-    });
-    observer.observe(el);
+      window.addEventListener("scroll", onScroll);
+      return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
-    return () => observer.disconnect();
-    // onLoad intentionally not tracked; mirrors real source's mount-once binding
-  }, [loaded]);
-
-  return (
-    <div ref={elementRef} className={className}>
-      {loaded && children}
-    </div>
-  );
-}
+    return (
+      <div ref={elementRef} {...mergeProps({ className }, rest, ptm("root"))}>
+        {loaded && children}
+      </div>
+    );
+  }
+);
