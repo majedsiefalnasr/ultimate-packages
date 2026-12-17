@@ -396,6 +396,8 @@ Category: Misc
 A separator line, horizontal or vertical, with optional inline content.
 ### vue API
 - `layout`: String
+- `type`: String
+- `align`: String
 ### Accessibility
 Roles: separator
 

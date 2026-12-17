@@ -918,12 +918,21 @@ Category: Misc
 A separator line, horizontal or vertical, with optional inline content.
 ### ng API
 - `layout`: "horizontal" | "vertical"
+- `type`: "solid" | "dashed" | "dotted"
+- `align`: "left" | "center" | "right" | "top" | "bottom" | undefined
 ### react API
 - `layout`: "horizontal" | "vertical" | undefined
+- `type`: "solid" | "dashed" | "dotted"
+- `align`: "left" | "center" | "right" | "top" | "bottom" | undefined
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `layout`: String
+- `type`: String
+- `align`: String
 ### Accessibility
 Roles: separator
 

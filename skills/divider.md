@@ -1,6 +1,6 @@
 ---
 component: Divider
-metadataVersion: 1
+metadataVersion: 2
 frameworks: [ng, react, vue]
 ---
 
@@ -21,16 +21,25 @@ frameworks: [ng, react, vue]
 ### ng props
 
 - `layout`: "horizontal" | "vertical" (default: "horizontal")
+- `type`: "solid" | "dashed" | "dotted" (default: "solid")
+- `align`: "left" | "center" | "right" | "top" | "bottom" | undefined
 
 ### react props
 
 - `layout`: "horizontal" | "vertical" | undefined (default: "horizontal")
+- `type`: "solid" | "dashed" | "dotted" (default: "solid")
+- `align`: "left" | "center" | "right" | "top" | "bottom" | undefined
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### vue props
 
 - `layout`: String (default: "horizontal")
+- `type`: String (default: "solid")
+- `align`: String (default: null)
 
 <!-- ultimate:generated:end section="allowed-apis" -->
 
