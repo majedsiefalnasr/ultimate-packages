@@ -74,7 +74,7 @@ describe("G3-B upstream fixture and data model (Spec §5.9)", () => {
     }
   );
 
-  it("D2 tags are exactly FX-B1..FX-B7 (FX-B8 is D6, not a component group)", () => {
+  it("D2 tags are exactly FX-B1, B2, B5..B7 (FX-B3/B4 closed by #254; FX-B8 is D6, not a component group)", () => {
     const tags = new Set(
       (FRAMEWORKS as Fw[]).flatMap((fw) =>
         Object.values((OMITTED as Record<Fw, Record<string, Record<number, string>>>)[fw]).flatMap(
@@ -82,15 +82,7 @@ describe("G3-B upstream fixture and data model (Spec §5.9)", () => {
         )
       )
     );
-    expect([...tags].sort()).toEqual([
-      "FX-B1",
-      "FX-B2",
-      "FX-B3",
-      "FX-B4",
-      "FX-B5",
-      "FX-B6",
-      "FX-B7",
-    ]);
+    expect([...tags].sort()).toEqual(["FX-B1", "FX-B2", "FX-B5", "FX-B6", "FX-B7"]);
   });
 
   it("D1 is in upstream source order (strictly increasing group numbers)", () => {

@@ -466,8 +466,13 @@ Category: Misc
 A separator line, horizontal or vertical, with optional inline content.
 ### react API
 - `layout`: "horizontal" | "vertical" | undefined
+- `type`: "solid" | "dashed" | "dotted"
+- `align`: "left" | "center" | "right" | "top" | "bottom" | undefined
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### Accessibility
 Roles: separator
 

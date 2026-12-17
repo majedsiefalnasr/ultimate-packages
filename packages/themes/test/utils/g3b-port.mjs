@@ -112,15 +112,6 @@ export const MAPPING = {
 /** D2 — Spec §5.3: omitted upstream group numbers (1-based source order) with their FX tag. */
 const OMIT_SHARED = {
   accordion: { 15: "FX-B1" },
-  divider: {
-    8: "FX-B3",
-    9: "FX-B3",
-    10: "FX-B3",
-    11: "FX-B3",
-    12: "FX-B3",
-    13: "FX-B3",
-    14: "FX-B4",
-  },
   fieldset: { 11: "FX-B1" },
 };
 export const OMITTED = {
@@ -142,7 +133,7 @@ export const COUNTS = {
   accordion: [16, 15, 15],
   blockui: [4, 4, 4],
   card: [5, 4, 5],
-  divider: [14, 7, 7],
+  divider: [14, 14, 14],
   fieldset: [12, 11, 11],
   inplace: [4, 4, 4],
   panel: [8, 6, 7],
@@ -150,7 +141,7 @@ export const COUNTS = {
   splitter: [14, 13, 11],
   toolbar: [2, 2, 2],
 };
-export const TOTALS = { upstream: 89, ported: 76, omitted: 13 };
+export const TOTALS = { upstream: 89, ported: 83, omitted: 6 };
 
 const DISABLED_ROLE = (sel) => [
   `${sel}, ${sel} * { cursor: default; pointer-events: none; user-select: none; }`,
@@ -191,12 +182,7 @@ export const BASE_SOURCES = [
 ];
 
 /** D4 — Spec §5.5 PX-B6: inline-role rules, exact text, after the D1 groups. */
-export const INLINE_ROLE = {
-  divider: [
-    ".u-divider-horizontal { justify-content: center; }",
-    ".u-divider-vertical { align-items: center; }",
-  ],
-};
+export const INLINE_ROLE = {};
 
 /** D5 — Spec §5.5 PX-B9: the only retained Ultimate-only rules, exact text, last. */
 export const RETAINED = {

@@ -372,6 +372,8 @@ Category: Misc
 A separator line, horizontal or vertical, with optional inline content.
 ### ng API
 - `layout`: "horizontal" | "vertical"
+- `type`: "solid" | "dashed" | "dotted"
+- `align`: "left" | "center" | "right" | "top" | "bottom" | undefined
 ### Accessibility
 Roles: separator
 

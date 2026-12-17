@@ -405,7 +405,7 @@
     "originalPath": "components/lib/divider/Divider.js",
     "ultimateDestination": "packages/react/src/divider/divider.tsx",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064; GAP-094 backfill batch 3). Compared with PrimeReact 10.9.9 Divider.js: every statement is rewritten (no mergeProps, inline styles or imperative handle). Shared are only standard ARIA (role=\"separator\", aria-orientation bound to layout), the layout prop and its 'horizontal' default, and the equivalent root/content div output; the content div is rendered only when children exist, where upstream always renders it. Added in c42f709d (Phase C Batch 1, Divider row)."
+    "modificationDescription": "REFERENCE (ADR-064; GAP-094 backfill batch 3; updated by #254). Compared with PrimeReact 10.9.9 Divider.js: statements are rewritten. Shared are standard ARIA (role=\"separator\", aria-orientation bound to layout), the layout, type and align props with Prime's defaults, the root/content div output with the content div always rendered, and the use of mergeProps with ptm('root') and ptm('content') (ADR-077). The alignment inline style comes from dividerRootStyle (Prime's sx('root')); data-p is added for parity with PrimeNG and PrimeVue. The imperative handle is not kept (the ref is the root div)."
   },
   {
     "originalPath": "components/lib/divider/package.json",
@@ -429,13 +429,13 @@
     "originalPath": "components/lib/divider/DividerBase.js",
     "ultimateDestination": "packages/react/src/divider/divider-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 batch 3 follow-up). Keeps PrimeReact 10.9.9 DividerBase.js's style rules declaration by declaration under renamed selectors: vertical min-height: 100%, margin: 0 1rem and justify-content: center; the vertical ::before with content \"\", position: absolute, top: 0 and left: 50%; horizontal width: 100% and align-items: center; content z-index: 1. The class map is root (with layout) and content. Uncertainty stated: most declarations are common layout CSS; the rule-by-rule retention, including the literal margin: 0 1rem, is the evidence. Theme screening (ADR-064 clarification, 2026-10-16), on matching selectors: horizontal margin 1rem 0 in 29 of 56 themes (15 families), content padding 0 0.5rem in 56, content background #fff in 28 (15 families), and the #dee2e6 border (Bootstrap gray-300) in 7 themes across three families (saga, bootstrap4-light, nano). No combination of three or more occurs only within one family, so the screen is negative and no theme entry is added. Added in c42f709d."
+    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 batch 3 follow-up; superseded in part by #254). The style module no longer keeps DividerBase.js's literal rules: it now carries the same 14 @primeuix/styles groups as the Angular and Vue modules (see the @primeuix/styles entry), and the class map and dividerRootStyle follow DividerBase.js's classes and inlineStyles (type and align classes, inline justify-content and align-items). The vertical-dotted selector defect at DividerBase.js:103 is not copied. Added in c42f709d."
   },
   {
     "originalPath": "@primeuix/styles@2.0.3 divider",
     "ultimateDestination": "packages/react/src/divider/divider-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 batch 3 follow-up): second in-boundary source for this file. Compared with @primeuix/styles 2.0.3 divider on its own: the file keeps a subset of upstream's properties per rule, including five declarations not in DividerBase.js: a horizontal margin, a 1px solid border on the horizontal ::before (border-top), a 1px solid border on the vertical ::before (border-left), a content background, and content padding (on .p-divider-horizontal .p-divider-content upstream). Literal values replace dt() tokens and physical properties replace logical ones. Ultimate drops the rules' padding, the horizontal ::before's display/inset/width/height positioning (using flex: 1 1 0% instead), the vertical ::before's height: 100% (using bottom: 0), and the content color. Uncertainty stated: the declarations are common layout CSS and the selectors follow public class names."
+    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 batch 3 follow-up; updated by #254). The style module is now the same 14 @primeuix/styles 2.0.3 divider groups the Angular and Vue modules carry, with selectors adapted to .u-divider and the dt() tokens kept (the literal values, physical properties and the flex: 1 1 0% positioning are gone), including the dashed/dotted type rules and the :dir(rtl) rule."
   },
   {
     "originalPath": "components/lib/toolbar/ToolbarBase.js",
