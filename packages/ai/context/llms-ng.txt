@@ -1,3 +1,121 @@
+## Accordion
+Category: Container
+A stack of collapsible panels where one or several can be open at a time.
+### ng API
+- `panels`: UAccordionPanel[]
+- `multiple`: boolean
+- `value`: string | number | (string | number)[] | undefined
+- event `valueChange` (output)
+- event `onOpen` (output)
+- event `onClose` (output)
+### Accessibility
+Roles: button, region
+
+## AccordionContent
+Category: Container
+The collapsible content region of an accordion panel.
+### Accessibility
+Roles: region
+
+## AccordionHeader
+Category: Container
+The clickable header of an accordion panel that toggles its content.
+### Accessibility
+Roles: button
+
+## AccordionPanel
+Category: Container
+One panel of an accordion, holding a header and its content.
+
+## AnimateOnScroll
+Category: Misc
+A directive that adds or removes CSS classes when its host enters or leaves the viewport.
+### ng API
+- `enterClass`: string | undefined
+- `leaveClass`: string | undefined
+- `root`: HTMLElement | null
+- `rootMargin`: string | undefined
+- `threshold`: number
+- `once`: boolean
+
+## AutoComplete
+Category: Form
+A text input that suggests matching options from a list supplied by the consumer.
+### ng API
+- `suggestions`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `minLength`: number
+- `delay`: number
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `placeholder`: string | undefined
+- `loading`: boolean
+- `emptyMessage`: string
+- `showEmptyMessage`: boolean
+- event `completeMethod` (output)
+- event `onSelect` (output)
+- event `onClear` (output)
+### Accessibility
+Roles: combobox, listbox, option
+
+## AutoFocus
+Category: Misc
+A directive that moves focus to its host element when it renders.
+### ng API
+- `uAutoFocus`: boolean
+
+## Avatar
+Category: Misc
+Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
+### ng API
+- `label`: string | undefined
+- `icon`: string | undefined
+- `image`: string | undefined
+- `size`: "normal" | "large" | "xlarge"
+- `shape`: "square" | "circle"
+- `ariaLabel`: string | undefined
+- event `onImageError` (output)
+### Accessibility
+
+## AvatarGroup
+Category: Misc
+A layout wrapper that groups avatars with an overlapping arrangement.
+### ng API
+
+## Badge
+Category: Misc
+A small status or count label with severity and size modifiers; an empty value renders a dot.
+### ng API
+- `badgeSize`: "small" | "large" | "xlarge" | null
+- `size`: "small" | "large" | "xlarge" | null
+- `severity`: "secondary" | "info" | "success" | "warn" | "danger" | "contrast" | null
+- `value`: string | number | null
+- `badgeDisabled`: boolean
+
+## BlockUI
+Category: Misc
+A mask that blocks interaction with a region, or the whole screen, while it is busy.
+### ng API
+- `blocked`: boolean
+- `autoZIndex`: boolean
+- `baseZIndex`: number
+- `fullScreen`: boolean
+- `target`: UBlockableUI | null | undefined
+- event `onBlocked` (output)
+- event `onUnblocked` (output)
+### Accessibility
+
+## Breadcrumb
+Category: Navigation
+A trail of links that shows where the current page sits in a hierarchy.
+### ng API
+- `model`: UMenuItem[]
+- `home`: UMenuItem | undefined
+- `homeAriaLabel`: string | undefined
+- event `onItemClick` (output)
+### Accessibility
+Roles: separator
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -14,6 +132,69 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `outlined`: boolean
 - `size`: "small" | "large" | undefined
 - `fluid`: boolean
+
+## ButtonGroup
+Category: Misc
+A wrapper that visually joins adjacent buttons into one group.
+### ng API
+### Accessibility
+Roles: group
+
+## Card
+Category: Container
+A content container with optional header, title, subtitle, content and footer sections.
+### ng API
+- `header`: string | undefined
+- `subheader`: string | undefined
+
+## Carousel
+Category: Media
+A region that shows a window of items with previous and next buttons, page indicators and optional autoplay.
+### ng API
+- `value`: T[]
+- `numVisible`: number
+- `numScroll`: number
+- `circular`: boolean
+- `showIndicators`: boolean
+- `showNavigators`: boolean
+- `autoplayInterval`: number
+- `orientation`: "horizontal" | "vertical"
+- event `onPage` (output)
+### Accessibility
+Roles: region, group
+
+## CascadeSelect
+Category: Form
+A dropdown that picks one value from nested option groups shown as cascading lists.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionGroupChildren`: string
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+### Accessibility
+Roles: combobox, tree, treeitem, button
+
+## Chart
+Category: Data
+A Chart.js wrapper that draws a chart into a labelled canvas. chart.js is an optional peer dependency imported lazily; the chart is recreated when type, data, options or plugins change.
+### ng API
+- `type`: string | undefined
+- `data`: unknown
+- `options`: unknown
+- `plugins`: unknown[]
+- `width`: string | undefined
+- `height`: string | undefined
+- `responsive`: boolean
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- event `onDataSelect` (output)
+### Accessibility
+Roles: img
 
 ## Checkbox
 Category: Form
@@ -40,6 +221,136 @@ A checkbox rendered as a native input and a styled box. It holds a single checke
 - `checkboxIcon`: string | undefined
 - event `onChange` (output)
 
+## CheckboxGroup
+Category: Form
+A group that shares a name and invalid state with the checkboxes inside it.
+
+## Chip
+Category: Misc
+A compact element that shows a label, icon or image and can be removed.
+### ng API
+- `label`: string | undefined
+- `icon`: string | undefined
+- `image`: string | undefined
+- `alt`: string | undefined
+- `disabled`: boolean
+- `removable`: boolean
+- `removeAriaLabel`: string
+- `removeIcon`: string | undefined
+- event `onRemove` (output)
+- event `onImageError` (output)
+### Accessibility
+Roles: button
+
+## ColorPicker
+Category: Form
+A color selector with a saturation field and hue slider, shown inline or in a popup.
+### ng API
+- `inline`: boolean
+- `format`: "hex" | "rgb" | "hsb"
+- `tabindex`: string | number | undefined
+- `inputId`: string | undefined
+- `autoZIndex`: boolean
+- `autofocus`: boolean
+- `defaultColor`: string
+- `appendTo`: UColorPickerAppendTo | null | undefined
+- `motionOptions`: MotionOptions | undefined
+- `invalid`: boolean
+- `required`: boolean
+- `name`: string | undefined
+- event `onChange` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+
+## ConfirmDialog
+Category: Overlay
+A modal dialog that asks the user to confirm an action, driven by the confirmation service.
+### ng API
+- `key`: string | undefined
+### Accessibility
+Roles: alertdialog
+
+## ConfirmPopup
+Category: Overlay
+A popup anchored to an element that asks the user to confirm an action, driven by the confirmation service.
+### ng API
+- `key`: string | undefined
+### Accessibility
+Roles: alertdialog
+
+## ContextMenu
+Category: Overlay
+A menu shown at the pointer on right-click, on a target element or on the whole document
+### ng API
+- `model`: UMenuItem[]
+- `global`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+- event `onItemSelect` (output)
+### Accessibility
+Roles: menu, menuitem, separator
+
+## DataScroller
+Category: Data
+A list that loads more rows as the user scrolls, in the page or in its own container.
+
+## DataView
+Category: Data
+A list or grid of items drawn with an item template, with optional paginator and lazy loading.
+### ng API
+- `value`: T[]
+- `itemTemplate`: (item: T, layout: "list" | "grid") => string
+- `layout`: "list" | "grid"
+- `paginator`: boolean
+- `first`: number
+- `rows`: number
+- `totalRecords`: number | undefined
+- `pageLinkSize`: number
+- `rowsPerPageOptions`: number[]
+- `paginatorPosition`: "top" | "bottom" | "both"
+- `alwaysShowPaginator`: boolean
+- `currentPageReportTemplate`: string
+- `sortField`: string
+- `sortOrder`: 1 | -1
+- `lazy`: boolean
+- `loading`: boolean
+- `loadingIcon`: string
+- `emptyMessage`: string
+- `dataKey`: string
+- `trackBy`: (index: number, item: T) => unknown
+- `filterBy`: string
+- `filterLocale`: string | undefined
+- event `pageChange` (output)
+- event `onLazyLoad` (output)
+### Accessibility
+Roles: status, list, listitem
+
+## DatePicker
+Category: Form
+A date input with a calendar panel shown in an overlay.
+### ng API
+- `dateFormat`: string
+- `placeholder`: string | undefined
+- `inputId`: string | undefined
+- `minDate`: Date | undefined
+- `maxDate`: Date | undefined
+- `disabledDates`: Date[]
+- `showIcon`: boolean
+- `showClear`: boolean
+- `dayNames`: string[]
+- `monthNames`: string[]
+- event `onSelect` (output)
+- event `onClear` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+Roles: dialog, grid, gridcell, button
+
+## DeferredContent
+Category: Container
+A wrapper that renders its content only once it scrolls into view.
+
 ## Dialog
 Category: Overlay
 A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
@@ -54,6 +365,315 @@ A modal (or non-modal) overlay window that renders projected content above the p
 - event `onShow` (output)
 - event `onHide` (output)
 
+## Divider
+Category: Misc
+A separator line, horizontal or vertical, with optional inline content.
+### ng API
+- `layout`: "horizontal" | "vertical"
+### Accessibility
+Roles: separator
+
+## Dock
+Category: Navigation
+A bar of icon actions placed against one edge of the screen.
+### ng API
+- `model`: UMenuItem[]
+- `position`: "bottom" | "top" | "left" | "right"
+- `ariaLabel`: string | undefined
+- event `onItemSelect` (output)
+### Accessibility
+Roles: menu, none, menuitem
+
+## Drawer
+Category: Overlay
+A panel that slides in from an edge of the screen, optionally over a modal mask.
+### ng API
+- `visible`: boolean
+- `header`: string | undefined
+- `position`: "left" | "right" | "top" | "bottom" | "full"
+- `modal`: boolean
+- `dismissible`: boolean
+- `closable`: boolean
+- `closeOnEscape`: boolean
+- event `visibleChange` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+Roles: complementary
+
+## DynamicDialog
+Category: Overlay
+A host that renders dialogs opened at runtime through the dialog service.
+### ng API
+
+## Fieldset
+Category: Container
+A grouping container with a legend that can optionally be collapsed.
+### ng API
+- `legend`: string | undefined
+- `toggleable`: boolean
+- `collapsed`: boolean
+- event `collapsedChange` (output)
+### Accessibility
+Roles: region
+
+## FileUpload
+Category: Form
+A file picker with a drop zone that lists chosen files and can upload them.
+### ng API
+- `name`: string | undefined
+- `url`: string | undefined
+- `method`: "POST" | "PUT"
+- `multiple`: boolean
+- `accept`: string | undefined
+- `disabled`: boolean
+- `auto`: boolean
+- `withCredentials`: boolean
+- `maxFileSize`: number | undefined
+- `fileLimit`: number | undefined
+- `customUpload`: boolean
+- `chooseLabel`: string
+- `uploadLabel`: string
+- `cancelLabel`: string
+- `emptyMessage`: string
+- event `onSelect` (output)
+- event `onProgress` (output)
+- event `onUpload` (output)
+- event `onError` (output)
+- event `onClear` (output)
+- event `onRemove` (output)
+- event `uploadHandler` (output)
+### Accessibility
+
+## FloatLabel
+Category: Form
+A wrapper that floats a label over, in or on its input when the input has focus or a value.
+### ng API
+- `variant`: "in" | "over" | "on"
+
+## Fluid
+Category: Container
+A wrapper that makes the form controls inside it fill the available width.
+### ng API
+
+## Galleria
+Category: Media
+An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
+### ng API
+- `value`: T[]
+- `activeIndex`: number
+- `showItemNavigators`: boolean
+- `showThumbnails`: boolean
+- `circular`: boolean
+- `autoplayInterval`: number
+- `fullScreen`: boolean
+- event `activeIndexChange` (output)
+### Accessibility
+Roles: region, dialog, button
+
+## IconField
+Category: Form
+A wrapper that positions an icon inside an input, on the left or the right.
+### ng API
+- `iconPosition`: "left" | "right"
+
+## IftaLabel
+Category: Form
+A wrapper that places a label inside the top edge of its input.
+### ng API
+
+## Image
+Category: Media
+An image that can open in a full-screen preview with zoom and rotate controls.
+### ng API
+- `src`: string | undefined
+- `alt`: string | undefined
+- `width`: string | undefined
+- `height`: string | undefined
+- `preview`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+- event `onImageError` (output)
+### Accessibility
+Roles: dialog
+
+## ImageCompare
+Category: Media
+Two images stacked with a slider that reveals more of one or the other.
+### ng API
+- `tabindex`: number | undefined
+- `ariaLabelledby`: string | undefined
+- `ariaLabel`: string | undefined
+### Accessibility
+
+## InlineMessage
+Category: Misc
+A compact message with a severity icon, shown next to the field it describes.
+### Accessibility
+Roles: alert
+
+## Inplace
+Category: Misc
+A region that shows display content and switches to edit content on activation.
+### ng API
+- `active`: boolean
+- `disabled`: boolean
+- `preventClick`: boolean
+- event `onActivate` (output)
+- event `onDeactivate` (output)
+### Accessibility
+Roles: button
+
+## InputChips
+Category: Form
+A text input that turns typed entries into removable chips.
+### Accessibility
+Roles: listbox, option
+
+## InputGroup
+Category: Form
+A wrapper that joins inputs, buttons and addons into one visual group.
+### ng API
+- `inlineStyle`: Record<string, unknown> | null | undefined
+
+## InputMask
+Category: Form
+A text input that formats what is typed according to a mask pattern.
+### ng API
+- `mask`: string | undefined
+- `uInputMask`: string | undefined
+- `slotChar`: string
+- `autoClear`: boolean
+- `characterPattern`: string
+- `keepBuffer`: boolean
+- `unmask`: boolean | undefined
+- `readonly`: boolean | undefined
+- `placeholder`: string | undefined
+- `invalid`: boolean | undefined
+- `showClear`: boolean
+- `type`: string
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `title`: string | undefined
+- `autocomplete`: string | undefined
+- `tabindex`: number | undefined
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `ariaRequired`: boolean | undefined
+- `required`: boolean
+- `autofocus`: boolean
+- event `onCompleteEvent` (output)
+- event `onUnmaskedChange` (output)
+- event `onKeydown` (output)
+- event `onInput` (output)
+- event `onClear` (output)
+- event `onComplete` (output)
+### Accessibility
+
+## InputNumber
+Category: Form
+A numeric input with locale-aware formatting, limits, steps and optional buttons.
+### ng API
+- `invalid`: boolean | undefined
+### Accessibility
+Roles: spinbutton
+
+## InputOtp
+Category: Form
+A row of single-character inputs for entering a one-time code.
+### ng API
+- `length`: number
+- `mask`: boolean
+- `integerOnly`: boolean
+- `readonly`: boolean | undefined
+- event `onChange` (output)
+### Accessibility
+
+## InputSwitch
+Category: Form
+A toggle switch for a true or false choice, backed by a checkbox input.
+### Accessibility
+Roles: switch
+
+## InputText
+Category: Form
+A single-line text input with variant, size, fluid and invalid styling.
+### ng API
+- `variant`: "filled" | "outlined" | undefined
+- `uSize`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `invalid`: boolean | undefined
+### Accessibility
+
+## InputTextarea
+Category: Form
+A multi-line text input.
+### Accessibility
+
+## KeyFilter
+Category: Misc
+A directive that limits which characters can be typed or pasted into an input.
+### ng API
+- `uKeyFilter`: RegExp | UKeyFilterPattern | undefined
+- `validateOnly`: boolean
+
+## Knob
+Category: Form
+A circular dial that selects a number in a range by dragging or with the keyboard.
+### ng API
+- `size`: number
+- `min`: number
+- `max`: number
+- `step`: number
+- `strokeWidth`: number
+- `showValue`: boolean
+- `readonly`: boolean
+- `invalid`: boolean
+- `tabindex`: number
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `valueTemplate`: UKnobValueTemplate
+- `valueColor`: string
+- `rangeColor`: string
+- `textColor`: string
+- event `onChange` (output)
+### Accessibility
+Roles: slider
+
+## Listbox
+Category: Form
+An always-visible list that selects one or several options, with an optional filter.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `trackBy`: ((index: number, option: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `ariaLabel`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## MegaMenu
+Category: Navigation
+A horizontal menu whose root items open panels of grouped columns
+### ng API
+- `model`: UMegaMenuItem[]
+- `ariaLabel`: string | undefined
+- event `onItemSelect` (output)
+### Accessibility
+Roles: menubar, menu, menuitem, none, presentation
+
+## Mention
+Category: Form
+A textarea that suggests items when the user types a trigger character such as @.
+### Accessibility
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -66,6 +686,114 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - event `onShow` (output)
 - event `onHide` (output)
 
+## Menubar
+Category: Navigation
+A horizontal bar of menu items whose entries can open nested submenus
+### ng API
+- `model`: UMenuItem[]
+- `ariaLabel`: string | undefined
+- event `onItemSelect` (output)
+### Accessibility
+Roles: menubar, menu, menuitem, separator
+
+## Message
+Category: Misc
+An inline message with a severity, an optional icon and an optional close button.
+### ng API
+- `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast"
+- `closable`: boolean
+- `icon`: string | undefined
+- `closeIcon`: string | undefined
+- `life`: number | undefined
+- `closeAriaLabel`: string
+- event `onClose` (output)
+### Accessibility
+Roles: alert
+
+## MeterGroup
+Category: Data
+A bar that shows several values as proportions of a total, horizontally or vertically.
+### ng API
+- `value`: UMeterItem[]
+- `min`: number
+- `max`: number
+- `orientation`: "horizontal" | "vertical"
+### Accessibility
+Roles: meter
+
+## MultiSelect
+Category: Form
+A dropdown that picks several options from a list shown in an overlay, with an optional select-all toggle.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean
+- `showToggleAll`: boolean
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `emptyMessage`: string
+- `maxSelectedLabels`: number
+- `selectedItemsLabel`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+- event `onClear` (output)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
+## MultiStateCheckbox
+Category: Form
+A checkbox that cycles through a list of options instead of two states.
+### Accessibility
+Roles: checkbox
+
+## OrderList
+Category: Data
+A list whose items the user reorders with move buttons, keyboard or drag and drop.
+### ng API
+- `value`: unknown[]
+- `dataKey`: string
+- `filterBy`: string
+- `filterMatchMode`: MatchMode
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean
+- `metaKeySelection`: boolean
+- `breakpoint`: string
+- `scrollHeight`: string
+- `stripedRows`: boolean
+- `disabled`: boolean
+- `tabindex`: number
+- `ariaLabel`: string
+- `buttonProps`: UOrderListButtonProps
+- `moveUpButtonProps`: UOrderListButtonProps
+- `moveTopButtonProps`: UOrderListButtonProps
+- `moveDownButtonProps`: UOrderListButtonProps
+- `moveBottomButtonProps`: UOrderListButtonProps
+- event `valueChange` (output)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## OrganizationChart
+Category: Data
+A tree diagram of nodes with optional selection and collapsible branches.
+### Accessibility
+Roles: tree, treeitem, group
+
+## OverlayBadge
+Category: Misc
+A wrapper that overlays a badge on the corner of its content.
+### ng API
+- `value`: string | number | null | undefined
+- `severity`: "secondary" | "info" | "success" | "warn" | "danger" | "contrast" | null | undefined
+- `badgeSize`: "small" | "large" | "xlarge" | null | undefined
+- `badgeDisabled`: boolean
+- `badgeStyle`: Record<string, string | number> | null | undefined
+- `badgeStyleClass`: string | undefined
+
 ## Paginator
 Category: Data
 A page-navigation control (first/prev/next/last plus numbered page links) driven by first/rows/totalRecords, used standalone or composed inside Table/DataView for paging.
@@ -75,6 +803,174 @@ A page-navigation control (first/prev/next/last plus numbered page links) driven
 - `totalRecords`: number
 - `pageLinkSize`: number
 - event `onPageChange` (output)
+
+## Panel
+Category: Container
+A titled content container that can optionally be collapsed.
+### ng API
+- `header`: string | undefined
+- `toggleable`: boolean
+- `collapsed`: boolean
+- `showHeader`: boolean
+- event `collapsedChange` (output)
+- event `onBeforeToggle` (output)
+- event `onAfterToggle` (output)
+### Accessibility
+Roles: region
+
+## PanelMenu
+Category: Navigation
+A vertical tree of menu items whose branches expand in place
+### ng API
+- `model`: UMenuItem[]
+- `multiple`: boolean
+- event `onItemSelect` (output)
+### Accessibility
+Roles: tree, treeitem
+
+## Password
+Category: Form
+A password input with an optional strength meter and a show/hide toggle.
+### ng API
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `placeholder`: string | undefined
+- `feedback`: boolean
+- `toggleMask`: boolean
+- `promptLabel`: string
+- `weakLabel`: string
+- `mediumLabel`: string
+- `strongLabel`: string
+- `mediumRegex`: string
+- `strongRegex`: string
+### Accessibility
+Roles: button, dialog
+
+## PickList
+Category: Data
+Two lists, source and target, between which the user moves items with buttons, keyboard or drag and drop.
+### ng API
+- `source`: unknown[]
+- `target`: unknown[]
+- `dataKey`: string
+- `dragdrop`: boolean
+- `disabled`: boolean
+- `metaKeySelection`: boolean
+- `filterBy`: string
+- `filterMatchMode`: MatchMode
+- `filterLocale`: string | undefined
+- `showSourceFilter`: boolean
+- `showTargetFilter`: boolean
+- `showSourceControls`: boolean
+- `showTargetControls`: boolean
+- `sourceHeader`: string
+- `targetHeader`: string
+- `sourceOptionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `targetOptionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `sourceStyle`: Record<string, string | number>
+- `targetStyle`: Record<string, string | number>
+- `sourceTrackBy`: (index: number, item: unknown) => unknown
+- `targetTrackBy`: (index: number, item: unknown) => unknown
+- `breakpoint`: string
+- event `sourceChange` (output)
+- event `targetChange` (output)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## Popover
+Category: Overlay
+A floating dialog anchored to a trigger and shown or hidden imperatively.
+### ng API
+- `dismissable`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+Roles: dialog
+
+## ProgressBar
+Category: Misc
+A horizontal bar showing a determinate percentage or an indeterminate busy state.
+### ng API
+- `value`: number
+- `showValue`: boolean
+- `unit`: string
+- `mode`: "determinate" | "indeterminate"
+### Accessibility
+Roles: progressbar
+
+## ProgressSpinner
+Category: Misc
+A circular spinner that signals an indeterminate busy state.
+### ng API
+- `strokeWidth`: string
+- `fill`: string
+- `animationDuration`: string
+- `ariaLabel`: string | undefined
+### Accessibility
+Roles: progressbar
+
+## RadioButton
+Category: Form
+A single radio input that selects one value within a named group.
+### ng API
+- `value`: unknown
+- `binary`: boolean
+- `name`: string | undefined
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `inputId`: string | undefined
+- `required`: boolean
+- `tabindex`: number | undefined
+- `inputClass`: string | undefined
+- `inputStyle`: Record<string, string> | null | undefined
+- `invalid`: boolean
+- `autofocus`: boolean
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+### Accessibility
+
+## Rating
+Category: Form
+A row of stars that selects a whole-number rating.
+### ng API
+- `readonly`: boolean
+- `stars`: number
+- `name`: string | undefined
+- `required`: boolean
+- `invalid`: boolean
+- `autofocus`: boolean
+- `iconOnClass`: string | undefined
+- `iconOnStyle`: Record<string, string> | null | undefined
+- `iconOffClass`: string | undefined
+- `iconOffStyle`: Record<string, string> | null | undefined
+- event `onRate` (output)
+### Accessibility
+Roles: radio, group
+
+## Ripple
+Category: Misc
+A directive that adds a ripple effect to an element on pointer press.
+### ng API
+
+## ScrollPanel
+Category: Container
+A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
+### ng API
+- `step`: number
+### Accessibility
+Roles: scrollbar
+
+## ScrollTop
+Category: Misc
+A floating button that appears after the user scrolls and scrolls back to the top.
+### ng API
+- `target`: "window" | "parent"
+- `threshold`: number
+- `behavior`: "auto" | "smooth"
+- `buttonAriaLabel`: string
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
 
 ## Scroller
 Category: Data
@@ -87,6 +983,158 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `disabled`: boolean
 - `lazy`: boolean
 - event `onLazyLoad` (output)
+
+## Select
+Category: Form
+A single-choice dropdown that picks one option from a list shown in an overlay.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `ariaFilterLabel`: string | undefined
+- `showClear`: boolean
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+- event `onClear` (output)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
+## SelectButton
+Category: Form
+A group of toggle buttons that selects one option, or several.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean
+- `allowEmpty`: boolean
+- `ariaLabelledBy`: string | undefined
+- event `onChange` (output)
+### Accessibility
+Roles: group
+
+## Skeleton
+Category: Misc
+A placeholder shape shown while content loads, with an optional wave animation.
+### ng API
+- `shape`: "rectangle" | "circle"
+- `animation`: "wave" | "none"
+- `borderRadius`: string | undefined
+- `size`: string | undefined
+- `width`: string
+- `height`: string
+### Accessibility
+
+## Slider
+Category: Form
+A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+### ng API
+- `min`: number
+- `max`: number
+- `orientation`: "horizontal" | "vertical"
+- `step`: number | undefined
+- `range`: boolean
+- `invalid`: boolean
+- `tabindex`: number
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- event `onChange` (output)
+- event `onSlideEnd` (output)
+### Accessibility
+Roles: slider
+
+## SpeedDial
+Category: Navigation
+A floating button that reveals a set of action items in a line or an arc.
+### ng API
+- `model`: UMenuItem[]
+- `icon`: string | undefined
+- `direction`: SpeedDialDirection
+- `type`: SpeedDialType
+- `radius`: number
+- `transitionDelay`: number
+- `mask`: boolean
+- `disabled`: boolean
+- `closeOnEscape`: boolean
+- `ariaLabel`: string | undefined
+- event `onVisibleChange` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+Roles: menu, none, menuitem
+
+## SplitButton
+Category: Primitive
+A button with a default action and an attached dropdown of further actions.
+### ng API
+- `model`: UMenuItem[]
+- `label`: string | undefined
+- `icon`: string | undefined
+- `iconPos`: "left" | "right" | "top" | "bottom"
+- `severity`: string | undefined
+- `text`: boolean
+- `outlined`: boolean
+- `size`: "small" | "large" | undefined
+- `disabled`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+
+## Splitter
+Category: Container
+Resizable panels separated by draggable gutters, laid out horizontally or vertically.
+### ng API
+- `uSplitterPanelMinSize`: number
+- `layout`: "horizontal" | "vertical"
+- `gutterSize`: number
+- `step`: number
+- event `onResizeStart` (output)
+- event `onResizeEnd` (output)
+### Accessibility
+Roles: separator
+
+## Stepper
+Category: Navigation
+A step sequence in which one step at a time is active and shows its panel.
+### ng API
+- `value`: number | undefined
+- `linear`: boolean
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
+## Steps
+Category: Navigation
+A row of numbered steps that shows progress through a sequence of menu items.
+### ng API
+- `model`: UMenuItem[]
+- `activeIndex`: number
+- `readonly`: boolean
+- event `onSelect` (output)
+### Accessibility
+
+## StyleClass
+Category: Misc
+A directive that toggles CSS classes on a target element when its host is clicked.
+### ng API
+- `uStyleClass`: string | undefined
+- `enterFromClass`: string | undefined
+- `enterActiveClass`: string | undefined
+- `enterToClass`: string | undefined
+- `leaveFromClass`: string | undefined
+- `leaveActiveClass`: string | undefined
+- `leaveToClass`: string | undefined
+- `toggleClass`: string | undefined
+- `hideOnOutsideClick`: boolean
+- `hideOnEscape`: boolean
+- `hideOnResize`: boolean
 
 ## Table
 Category: Data
@@ -136,6 +1184,112 @@ Keyboard navigation (ArrowDown/ArrowUp/Home/End) only operates within the curren
 ### Related components
 Paginator, Scroller
 
+## Tabs
+Category: Navigation
+A tabbed view in which one tab at a time shows its panel.
+### ng API
+- `value`: string | number | undefined
+- `selectOnFocus`: boolean
+- `tabindex`: number
+- `showNavigators`: boolean
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
+## Tag
+Category: Misc
+A small label with a severity color, an optional icon and an optional rounded shape.
+### ng API
+- `severity`: "success" | "secondary" | "info" | "warn" | "warning" | "danger" | "contrast" | undefined
+- `value`: string | undefined
+- `icon`: string | undefined
+- `rounded`: boolean
+
+## Terminal
+Category: Misc
+A command-line style surface that shows a prompt and the responses to entered commands.
+### ng API
+- `welcomeMessage`: string | undefined
+- `prompt`: string
+### Accessibility
+
+## Textarea
+Category: Form
+A multi-line text input that can grow to fit its content.
+### ng API
+- `autoResize`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `uSize`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `invalid`: boolean | undefined
+- event `onResize` (output)
+### Accessibility
+
+## TieredMenu
+Category: Navigation
+A vertical menu whose items open cascading submenus, inline or as a popup
+### ng API
+- `model`: UMenuItem[]
+- `popup`: boolean
+- event `onItemSelect` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### Accessibility
+Roles: menu, menuitem, separator
+
+## Timeline
+Category: Data
+A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+### ng API
+- `value`: T[]
+- `align`: "left" | "right" | "top" | "bottom"
+- `layout`: "vertical" | "horizontal"
+
+## Toast
+Category: Overlay
+Stacked notification messages that appear in a screen corner and close after a delay.
+### ng API
+- `key`: string | undefined
+- `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center"
+- `life`: number
+### Accessibility
+Roles: alert
+
+## ToggleButton
+Category: Form
+A button that toggles between an on state and an off state, each with its own label.
+### ng API
+- `onLabel`: string
+- `offLabel`: string
+- `fluid`: boolean
+### Accessibility
+
+## ToggleSwitch
+Category: Form
+A switch that toggles between a true value and a false value.
+### ng API
+- `trueValue`: unknown
+- `falseValue`: unknown
+- `tabindex`: number | undefined
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `required`: boolean
+- `readonly`: boolean
+- `invalid`: boolean
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `autofocus`: boolean
+- event `onChange` (output)
+### Accessibility
+Roles: switch
+
+## Toolbar
+Category: Container
+A container that arranges content in start, center and end regions.
+### ng API
+- `ariaLabelledBy`: string | undefined
+### Accessibility
+Roles: toolbar
+
 ## Tooltip
 Category: Overlay
 Shows advisory content next to a host/target element on hover or focus. An attribute directive in Angular and Vue; a target-based component in React.
@@ -143,3 +1297,8 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `uTooltip`: string | undefined
 - `uTooltipPosition`: "top" | "bottom" | "left" | "right"
 - `uTooltipDisabled`: boolean
+
+## TriStateCheckbox
+Category: Form
+A checkbox with three states: true, false and not selected.
+### Accessibility

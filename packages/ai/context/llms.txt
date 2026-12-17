@@ -1,8 +1,104 @@
+Accordion (Container): A stack of collapsible panels where one or several can be open at a time.
+AccordionContent (Container): The collapsible content region of an accordion panel.
+AccordionHeader (Container): The clickable header of an accordion panel that toggles its content.
+AccordionPanel (Container): One panel of an accordion, holding a header and its content.
+AnimateOnScroll (Misc): A directive that adds or removes CSS classes when its host enters or leaves the viewport.
+AutoComplete (Form): A text input that suggests matching options from a list supplied by the consumer.
+AutoFocus (Misc): A directive that moves focus to its host element when it renders.
+Avatar (Misc): Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
+AvatarGroup (Misc): A layout wrapper that groups avatars with an overlapping arrangement.
+Badge (Misc): A small status or count label with severity and size modifiers; an empty value renders a dot.
+BlockUI (Misc): A mask that blocks interaction with a region, or the whole screen, while it is busy.
+Breadcrumb (Navigation): A trail of links that shows where the current page sits in a hierarchy.
 Button (Primitive): A clickable button control with optional icon, loading state, and severity/size/style modifiers.
+ButtonGroup (Misc): A wrapper that visually joins adjacent buttons into one group.
+Card (Container): A content container with optional header, title, subtitle, content and footer sections.
+Carousel (Media): A region that shows a window of items with previous and next buttons, page indicators and optional autoplay.
+CascadeSelect (Form): A dropdown that picks one value from nested option groups shown as cascading lists.
+Chart (Data): A Chart.js wrapper that draws a chart into a labelled canvas. chart.js is an optional peer dependency imported lazily; the chart is recreated when type, data, options or plugins change.
 Checkbox (Form): A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
+CheckboxGroup (Form): A group that shares a name and invalid state with the checkboxes inside it.
+Chip (Misc): A compact element that shows a label, icon or image and can be removed.
+ColorPicker (Form): A color selector with a saturation field and hue slider, shown inline or in a popup.
+ConfirmDialog (Overlay): A modal dialog that asks the user to confirm an action, driven by the confirmation service.
+ConfirmPopup (Overlay): A popup anchored to an element that asks the user to confirm an action, driven by the confirmation service.
+ContextMenu (Overlay): A menu shown at the pointer on right-click, on a target element or on the whole document
+DataScroller (Data): A list that loads more rows as the user scrolls, in the page or in its own container.
+DataView (Data): A list or grid of items drawn with an item template, with optional paginator and lazy loading.
+DatePicker (Form): A date input with a calendar panel shown in an overlay.
+DeferredContent (Container): A wrapper that renders its content only once it scrolls into view.
 Dialog (Overlay): A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
+Divider (Misc): A separator line, horizontal or vertical, with optional inline content.
+Dock (Navigation): A bar of icon actions placed against one edge of the screen.
+Drawer (Overlay): A panel that slides in from an edge of the screen, optionally over a modal mask.
+DynamicDialog (Overlay): A host that renders dialogs opened at runtime through the dialog service.
+Fieldset (Container): A grouping container with a legend that can optionally be collapsed.
+FileUpload (Form): A file picker with a drop zone that lists chosen files and can upload them.
+FloatLabel (Form): A wrapper that floats a label over, in or on its input when the input has focus or a value.
+Fluid (Container): A wrapper that makes the form controls inside it fill the available width.
+Galleria (Media): An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
+IconField (Form): A wrapper that positions an icon inside an input, on the left or the right.
+IftaLabel (Form): A wrapper that places a label inside the top edge of its input.
+Image (Media): An image that can open in a full-screen preview with zoom and rotate controls.
+ImageCompare (Media): Two images stacked with a slider that reveals more of one or the other.
+InlineMessage (Misc): A compact message with a severity icon, shown next to the field it describes.
+Inplace (Misc): A region that shows display content and switches to edit content on activation.
+InputChips (Form): A text input that turns typed entries into removable chips.
+InputGroup (Form): A wrapper that joins inputs, buttons and addons into one visual group.
+InputMask (Form): A text input that formats what is typed according to a mask pattern.
+InputNumber (Form): A numeric input with locale-aware formatting, limits, steps and optional buttons.
+InputOtp (Form): A row of single-character inputs for entering a one-time code.
+InputSwitch (Form): A toggle switch for a true or false choice, backed by a checkbox input.
+InputText (Form): A single-line text input with variant, size, fluid and invalid styling.
+InputTextarea (Form): A multi-line text input.
+KeyFilter (Misc): A directive that limits which characters can be typed or pasted into an input.
+Knob (Form): A circular dial that selects a number in a range by dragging or with the keyboard.
+Listbox (Form): An always-visible list that selects one or several options, with an optional filter.
+MegaMenu (Navigation): A horizontal menu whose root items open panels of grouped columns
+Mention (Form): A textarea that suggests items when the user types a trigger character such as @.
 Menu (Navigation): A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
+Menubar (Navigation): A horizontal bar of menu items whose entries can open nested submenus
+Message (Misc): An inline message with a severity, an optional icon and an optional close button.
+MeterGroup (Data): A bar that shows several values as proportions of a total, horizontally or vertically.
+MultiSelect (Form): A dropdown that picks several options from a list shown in an overlay, with an optional select-all toggle.
+MultiStateCheckbox (Form): A checkbox that cycles through a list of options instead of two states.
+OrderList (Data): A list whose items the user reorders with move buttons, keyboard or drag and drop.
+OrganizationChart (Data): A tree diagram of nodes with optional selection and collapsible branches.
+OverlayBadge (Misc): A wrapper that overlays a badge on the corner of its content.
 Paginator (Data): A page-navigation control (first/prev/next/last plus numbered page links) driven by first/rows/totalRecords, used standalone or composed inside Table/DataView for paging.
+Panel (Container): A titled content container that can optionally be collapsed.
+PanelMenu (Navigation): A vertical tree of menu items whose branches expand in place
+Password (Form): A password input with an optional strength meter and a show/hide toggle.
+PickList (Data): Two lists, source and target, between which the user moves items with buttons, keyboard or drag and drop.
+Popover (Overlay): A floating dialog anchored to a trigger and shown or hidden imperatively.
+ProgressBar (Misc): A horizontal bar showing a determinate percentage or an indeterminate busy state.
+ProgressSpinner (Misc): A circular spinner that signals an indeterminate busy state.
+RadioButton (Form): A single radio input that selects one value within a named group.
+Rating (Form): A row of stars that selects a whole-number rating.
+Ripple (Misc): A directive that adds a ripple effect to an element on pointer press.
+ScrollPanel (Container): A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
+ScrollTop (Misc): A floating button that appears after the user scrolls and scrolls back to the top.
 Scroller (Data): A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
+Select (Form): A single-choice dropdown that picks one option from a list shown in an overlay.
+SelectButton (Form): A group of toggle buttons that selects one option, or several.
+Skeleton (Misc): A placeholder shape shown while content loads, with an optional wave animation.
+Slider (Form): A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+SpeedDial (Navigation): A floating button that reveals a set of action items in a line or an arc.
+SplitButton (Primitive): A button with a default action and an attached dropdown of further actions.
+Splitter (Container): Resizable panels separated by draggable gutters, laid out horizontally or vertically.
+Stepper (Navigation): A step sequence in which one step at a time is active and shows its panel.
+Steps (Navigation): A row of numbered steps that shows progress through a sequence of menu items.
+StyleClass (Misc): A directive that toggles CSS classes on a target element when its host is clicked.
 Table (Data): Table renders tabular data with sorting, filtering, selection, pagination, virtualization, and row/cell editing.
+Tabs (Navigation): A tabbed view in which one tab at a time shows its panel.
+Tag (Misc): A small label with a severity color, an optional icon and an optional rounded shape.
+Terminal (Misc): A command-line style surface that shows a prompt and the responses to entered commands.
+Textarea (Form): A multi-line text input that can grow to fit its content.
+TieredMenu (Navigation): A vertical menu whose items open cascading submenus, inline or as a popup
+Timeline (Data): A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+Toast (Overlay): Stacked notification messages that appear in a screen corner and close after a delay.
+ToggleButton (Form): A button that toggles between an on state and an off state, each with its own label.
+ToggleSwitch (Form): A switch that toggles between a true value and a false value.
+Toolbar (Container): A container that arranges content in start, center and end regions.
 Tooltip (Overlay): Shows advisory content next to a host/target element on hover or focus. An attribute directive in Angular and Vue; a target-based component in React.
+TriStateCheckbox (Form): A checkbox with three states: true, false and not selected.

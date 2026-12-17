@@ -1,3 +1,254 @@
+## Accordion
+Category: Container
+A stack of collapsible panels where one or several can be open at a time.
+### ng API
+- `panels`: UAccordionPanel[]
+- `multiple`: boolean
+- `value`: string | number | (string | number)[] | undefined
+- event `valueChange` (output)
+- event `onOpen` (output)
+- event `onClose` (output)
+### react API
+- `panels`: UAccordionPanel[]
+- `multiple`: boolean | undefined
+- `value`: string | number | (string | number)[] | undefined
+- `defaultValue`: string | number | (string | number)[] | undefined
+- `className`: string | undefined
+- event `onValueChange` (callback-prop)
+- event `onTabOpen` (callback-prop)
+- event `onTabClose` (callback-prop)
+### vue API
+- `value`: String | Number | Array
+- `multiple`: Boolean
+- `selectOnFocus`: Boolean
+- event `update:value` (emit)
+- event `tab-open` (emit)
+- event `tab-close` (emit)
+### Accessibility
+Roles: button, region
+
+## AccordionContent
+Category: Container
+The collapsible content region of an accordion panel.
+### vue API
+### Accessibility
+Roles: region
+
+## AccordionHeader
+Category: Container
+The clickable header of an accordion panel that toggles its content.
+### vue API
+### Accessibility
+Roles: button
+
+## AccordionPanel
+Category: Container
+One panel of an accordion, holding a header and its content.
+### vue API
+- `value`: String | Number
+- `disabled`: Boolean
+
+## AnimateOnScroll
+Category: Misc
+A directive that adds or removes CSS classes when its host enters or leaves the viewport.
+### ng API
+- `enterClass`: string | undefined
+- `leaveClass`: string | undefined
+- `root`: HTMLElement | null
+- `rootMargin`: string | undefined
+- `threshold`: number
+- `once`: boolean
+
+## AutoComplete
+Category: Form
+A text input that suggests matching options from a list supplied by the consumer.
+### ng API
+- `suggestions`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `minLength`: number
+- `delay`: number
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `placeholder`: string | undefined
+- `loading`: boolean
+- `emptyMessage`: string
+- `showEmptyMessage`: boolean
+- event `completeMethod` (output)
+- event `onSelect` (output)
+- event `onClear` (output)
+### react API
+- `value`: T | null
+- `suggestions`: T[] | undefined
+- `optionLabel`: string | ((item: T) => string) | undefined
+- `minLength`: number | undefined
+- `delay`: number | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `loading`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `showEmptyMessage`: boolean | undefined
+- `className`: string | undefined
+- `inputId`: string | undefined
+- `aria-label`: string | undefined
+- `completeMethod`: ((event: UAutoCompleteCompleteEvent) => void) | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### vue API
+- `suggestions`: Array
+- `optionLabel`: String | Function
+- `minLength`: Number
+- `delay`: Number
+- `placeholder`: String
+- `disabled`: Boolean
+- `loading`: Boolean
+- `emptyMessage`: String
+- `showEmptyMessage`: Boolean
+- `inputId`: String
+- `ariaLabel`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `complete` (emit)
+- event `option-select` (emit)
+- event `clear` (emit)
+### Accessibility
+Roles: combobox, listbox, option
+
+## AutoFocus
+Category: Misc
+A directive that moves focus to its host element when it renders.
+### ng API
+- `uAutoFocus`: boolean
+
+## Avatar
+Category: Misc
+Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
+### ng API
+- `label`: string | undefined
+- `icon`: string | undefined
+- `image`: string | undefined
+- `size`: "normal" | "large" | "xlarge"
+- `shape`: "square" | "circle"
+- `ariaLabel`: string | undefined
+- event `onImageError` (output)
+### react API
+- `label`: string | undefined
+- `icon`: string | React.ReactNode | undefined
+- `image`: string | undefined
+- `imageAlt`: string | undefined
+- `imageFallback`: string | undefined
+- `size`: "normal" | "large" | "xlarge" | undefined
+- `shape`: "square" | "circle" | undefined
+- `ariaLabel`: string | undefined
+- `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onImageError` (callback-prop)
+### vue API
+- `label`: String
+- `icon`: String
+- `image`: String
+- `size`: String
+- `shape`: String
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `error` (emit)
+### Accessibility
+
+## AvatarGroup
+Category: Misc
+A layout wrapper that groups avatars with an overlapping arrangement.
+### ng API
+### react API
+- `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+
+## Badge
+Category: Misc
+A small status or count label with severity and size modifiers; an empty value renders a dot.
+### ng API
+- `badgeSize`: "small" | "large" | "xlarge" | null
+- `size`: "small" | "large" | "xlarge" | null
+- `severity`: "secondary" | "info" | "success" | "warn" | "danger" | "contrast" | null
+- `value`: string | number | null
+- `badgeDisabled`: boolean
+### react API
+- `value`: string | number | null | undefined
+- `severity`: BadgeSeverity | null | undefined
+- `size`: "small" | "large" | "xlarge" | null | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+- `value`: String | Number
+- `severity`: String
+- `size`: String
+
+## BlockUI
+Category: Misc
+A mask that blocks interaction with a region, or the whole screen, while it is busy.
+### ng API
+- `blocked`: boolean
+- `autoZIndex`: boolean
+- `baseZIndex`: number
+- `fullScreen`: boolean
+- `target`: UBlockableUI | null | undefined
+- event `onBlocked` (output)
+- event `onUnblocked` (output)
+### react API
+- `blocked`: boolean | undefined
+- `autoZIndex`: boolean | undefined
+- `baseZIndex`: number | undefined
+- `fullScreen`: boolean | undefined
+- `children`: React.ReactNode
+- `template`: React.ReactNode | ((props: UBlockUIProps) => React.ReactNode) | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onBlocked` (callback-prop)
+- event `onUnblocked` (callback-prop)
+### vue API
+- `blocked`: Boolean
+- `fullScreen`: Boolean
+- `baseZIndex`: Number
+- `autoZIndex`: Boolean
+- event `blocked` (emit)
+- event `unblocked` (emit)
+### Accessibility
+
+## Breadcrumb
+Category: Navigation
+A trail of links that shows where the current page sits in a hierarchy.
+### ng API
+- `model`: UMenuItem[]
+- `home`: UMenuItem | undefined
+- `homeAriaLabel`: string | undefined
+- event `onItemClick` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `home`: UMenuItem | undefined
+- `homeAriaLabel`: string | undefined
+- `className`: string | undefined
+- `separatorIcon`: React.ReactNode | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onItemClick` (callback-prop)
+### vue API
+- `model`: Array
+- `home`: Object
+- `homeAriaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: separator
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -59,6 +310,160 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `ariaLabel`: String
 - `tooltip`: String
 - `tooltipOptions`: Object
+
+## ButtonGroup
+Category: Misc
+A wrapper that visually joins adjacent buttons into one group.
+### ng API
+### react API
+- `children`: React.ReactNode
+- `className`: string | undefined
+### vue API
+### Accessibility
+Roles: group
+
+## Card
+Category: Container
+A content container with optional header, title, subtitle, content and footer sections.
+### ng API
+- `header`: string | undefined
+- `subheader`: string | undefined
+### react API
+- `header`: React.ReactNode
+- `title`: React.ReactNode
+- `subTitle`: React.ReactNode
+- `footer`: React.ReactNode
+- `children`: React.ReactNode
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+
+## Carousel
+Category: Media
+A region that shows a window of items with previous and next buttons, page indicators and optional autoplay.
+### ng API
+- `value`: T[]
+- `numVisible`: number
+- `numScroll`: number
+- `circular`: boolean
+- `showIndicators`: boolean
+- `showNavigators`: boolean
+- `autoplayInterval`: number
+- `orientation`: "horizontal" | "vertical"
+- event `onPage` (output)
+### react API
+- `value`: T[]
+- `itemTemplate`: (item: T, index: number) => React.ReactNode
+- `numVisible`: number | undefined
+- `numScroll`: number | undefined
+- `circular`: boolean | undefined
+- `showIndicators`: boolean | undefined
+- `showNavigators`: boolean | undefined
+- `autoplayInterval`: number | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `page`: number | undefined
+- `className`: string | undefined
+- event `onPageChange` (callback-prop)
+### vue API
+- `value`: Array
+- `page`: Number
+- `numVisible`: Number
+- `numScroll`: Number
+- `circular`: Boolean
+- `showIndicators`: Boolean
+- `showNavigators`: Boolean
+- `autoplayInterval`: Number
+- `orientation`: String
+- event `update:page` (emit)
+- event `page-change` (emit)
+### Accessibility
+Roles: region, group
+
+## CascadeSelect
+Category: Form
+A dropdown that picks one value from nested option groups shown as cascading lists.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionGroupChildren`: string
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+### react API
+- `value`: T | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionGroupChildren`: string | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionGroupChildren`: String
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select` (emit)
+### Accessibility
+Roles: combobox, tree, treeitem, button
+
+## Chart
+Category: Data
+A Chart.js wrapper that draws a chart into a labelled canvas. chart.js is an optional peer dependency imported lazily; the chart is recreated when type, data, options or plugins change.
+### ng API
+- `type`: string | undefined
+- `data`: unknown
+- `options`: unknown
+- `plugins`: unknown[]
+- `width`: string | undefined
+- `height`: string | undefined
+- `responsive`: boolean
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- event `onDataSelect` (output)
+### react API
+- `type`: string | undefined
+- `data`: unknown
+- `options`: unknown
+- `plugins`: unknown[] | undefined
+- `width`: string | number | undefined
+- `height`: string | number | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+- `type`: String
+- `data`: null
+- `options`: null
+- `plugins`: null
+- `width`: Number
+- `height`: Number
+- `canvasProps`: null
+- `ariaLabel`: String
+- `ariaLabelledBy`: String
+- event `select` (emit)
+- event `loaded` (emit)
+### Accessibility
+Roles: img
 
 ## Checkbox
 Category: Form
@@ -128,6 +533,328 @@ A checkbox rendered as a native input and a styled box. It holds a single checke
 - event `change` (emit)
 - event `update:indeterminate` (emit)
 
+## CheckboxGroup
+Category: Form
+A group that shares a name and invalid state with the checkboxes inside it.
+### vue API
+- `name`: String
+- `invalid`: Boolean
+
+## Chip
+Category: Misc
+A compact element that shows a label, icon or image and can be removed.
+### ng API
+- `label`: string | undefined
+- `icon`: string | undefined
+- `image`: string | undefined
+- `alt`: string | undefined
+- `disabled`: boolean
+- `removable`: boolean
+- `removeAriaLabel`: string
+- `removeIcon`: string | undefined
+- event `onRemove` (output)
+- event `onImageError` (output)
+### react API
+- `label`: string | undefined
+- `icon`: string | undefined
+- `image`: string | undefined
+- `alt`: string | undefined
+- `disabled`: boolean | undefined
+- `removable`: boolean | undefined
+- `removeAriaLabel`: string | undefined
+- `removeIcon`: string | React.ReactNode | undefined
+- `template`: React.ReactNode | ((props: UChipProps) => React.ReactNode) | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onRemove` (callback-prop)
+- event `onImageError` (callback-prop)
+### vue API
+- `label`: String | Number
+- `icon`: String
+- `image`: String
+- `alt`: String
+- `disabled`: Boolean
+- `removable`: Boolean
+- `removeAriaLabel`: String
+- `removeIcon`: String
+- event `remove` (emit)
+- event `imageError` (emit)
+### Accessibility
+Roles: button
+
+## ColorPicker
+Category: Form
+A color selector with a saturation field and hue slider, shown inline or in a popup.
+### ng API
+- `inline`: boolean
+- `format`: "hex" | "rgb" | "hsb"
+- `tabindex`: string | number | undefined
+- `inputId`: string | undefined
+- `autoZIndex`: boolean
+- `autofocus`: boolean
+- `defaultColor`: string
+- `appendTo`: UColorPickerAppendTo | null | undefined
+- `motionOptions`: MotionOptions | undefined
+- `invalid`: boolean
+- `required`: boolean
+- `name`: string | undefined
+- event `onChange` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `value`: UColorPickerValue | null | undefined
+- `format`: "hex" | "rgb" | "hsb" | undefined
+- `defaultColor`: string | undefined
+- `disabled`: boolean | undefined
+- `inline`: boolean | undefined
+- `appendTo`: HTMLElement | "self" | (() => HTMLElement) | null | undefined
+- `autoFocus`: boolean | undefined
+- `name`: string | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `inputClassName`: string | undefined
+- `inputStyle`: React.CSSProperties | undefined
+- `panelClassName`: string | undefined
+- `panelStyle`: React.CSSProperties | undefined
+- `tabIndex`: number | undefined
+- `transitionOptions`: MotionOptions | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### vue API
+- `defaultColor`: null
+- `inline`: Boolean
+- `format`: String
+- `tabindex`: String
+- `autoZIndex`: Boolean
+- `baseZIndex`: Number
+- `appendTo`: String | Object
+- `inputId`: String
+- `overlayClass`: null
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- event `change` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+
+## ConfirmDialog
+Category: Overlay
+A modal dialog that asks the user to confirm an action, driven by the confirmation service.
+### ng API
+- `key`: string | undefined
+### react API
+- `group`: string | undefined
+### vue API
+- `group`: String
+### Accessibility
+Roles: alertdialog
+
+## ConfirmPopup
+Category: Overlay
+A popup anchored to an element that asks the user to confirm an action, driven by the confirmation service.
+### ng API
+- `key`: string | undefined
+### react API
+- `group`: string | undefined
+### vue API
+- `group`: String
+### Accessibility
+Roles: alertdialog
+
+## ContextMenu
+Category: Overlay
+A menu shown at the pointer on right-click, on a target element or on the whole document
+### ng API
+- `model`: UMenuItem[]
+- `global`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+- event `onItemSelect` (output)
+### react API
+- `model`: UContextMenuItem[]
+- `global`: boolean | undefined
+- `children`: React.ReactNode
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+- event `onItemSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `global`: Boolean
+- event `show` (emit)
+- event `hide` (emit)
+- event `item-select` (emit)
+### Accessibility
+Roles: menu, menuitem, separator
+
+## DataScroller
+Category: Data
+A list that loads more rows as the user scrolls, in the page or in its own container.
+### react API
+- `value`: T[] | null | undefined
+- `rows`: number | undefined
+- `inline`: boolean | undefined
+- `lazy`: boolean | undefined
+- `loader`: boolean | undefined
+- `buffer`: number | undefined
+- `scrollHeight`: string | undefined
+- `header`: React.ReactNode
+- `footer`: React.ReactNode
+- `itemTemplate`: (item: T, index: number) => React.ReactNode
+- `emptyMessage`: React.ReactNode
+- `className`: string | undefined
+- event `onLazyLoad` (callback-prop)
+
+## DataView
+Category: Data
+A list or grid of items drawn with an item template, with optional paginator and lazy loading.
+### ng API
+- `value`: T[]
+- `itemTemplate`: (item: T, layout: "list" | "grid") => string
+- `layout`: "list" | "grid"
+- `paginator`: boolean
+- `first`: number
+- `rows`: number
+- `totalRecords`: number | undefined
+- `pageLinkSize`: number
+- `rowsPerPageOptions`: number[]
+- `paginatorPosition`: "top" | "bottom" | "both"
+- `alwaysShowPaginator`: boolean
+- `currentPageReportTemplate`: string
+- `sortField`: string
+- `sortOrder`: 1 | -1
+- `lazy`: boolean
+- `loading`: boolean
+- `loadingIcon`: string
+- `emptyMessage`: string
+- `dataKey`: string
+- `trackBy`: (index: number, item: T) => unknown
+- `filterBy`: string
+- `filterLocale`: string | undefined
+- event `pageChange` (output)
+- event `onLazyLoad` (output)
+### react API
+- `value`: T[]
+- `itemTemplate`: (item: T, layout: "list" | "grid") => React.ReactNode
+- `layout`: "list" | "grid" | undefined
+- `paginator`: boolean | undefined
+- `first`: number | undefined
+- `rows`: number | undefined
+- `totalRecords`: number | undefined
+- `rowsPerPageOptions`: number[] | undefined
+- `paginatorPosition`: "top" | "bottom" | "both" | undefined
+- `alwaysShowPaginator`: boolean | undefined
+- `currentPageReportTemplate`: string | undefined
+- `sortField`: string | undefined
+- `sortOrder`: 1 | -1 | undefined
+- `lazy`: boolean | undefined
+- `loading`: boolean | undefined
+- `loadingIcon`: React.ReactNode
+- `emptyMessage`: string | undefined
+- `dataKey`: string | undefined
+- `trackBy`: ((item: T, index: number) => React.Key) | undefined
+- `className`: string | undefined
+- event `onPageChange` (callback-prop)
+- event `onLazyLoad` (callback-prop)
+### vue API
+- `value`: Array
+- `layout`: String
+- `paginator`: Boolean
+- `first`: Number
+- `rows`: Number
+- `totalRecords`: Number
+- `rowsPerPageOptions`: Array
+- `paginatorPosition`: String
+- `alwaysShowPaginator`: Boolean
+- `currentPageReportTemplate`: String
+- `sortField`: String
+- `sortOrder`: Number
+- `lazy`: Boolean
+- `loading`: Boolean
+- `loadingIcon`: String
+- `emptyMessage`: String
+- `dataKey`: String
+- `trackBy`: Function
+- `itemTemplate`: Function
+- event `page` (emit)
+- event `lazy-load` (emit)
+- event `update:first` (emit)
+- event `update:rows` (emit)
+### Accessibility
+Roles: status, list, listitem
+
+## DatePicker
+Category: Form
+A date input with a calendar panel shown in an overlay.
+### ng API
+- `dateFormat`: string
+- `placeholder`: string | undefined
+- `inputId`: string | undefined
+- `minDate`: Date | undefined
+- `maxDate`: Date | undefined
+- `disabledDates`: Date[]
+- `showIcon`: boolean
+- `showClear`: boolean
+- `dayNames`: string[]
+- `monthNames`: string[]
+- event `onSelect` (output)
+- event `onClear` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `value`: Date | null
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `minDate`: Date | undefined
+- `maxDate`: Date | undefined
+- `disabledDates`: Date[] | undefined
+- `showIcon`: boolean | undefined
+- `showClear`: boolean | undefined
+- `dayNames`: string[] | undefined
+- `monthNames`: string[] | undefined
+- `className`: string | undefined
+- `inputId`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onClear` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### vue API
+- `placeholder`: String
+- `disabled`: Boolean
+- `inputId`: String
+- `minDate`: Date
+- `maxDate`: Date
+- `disabledDates`: Array
+- `showIcon`: Boolean
+- `showClear`: Boolean
+- `dayNames`: Array
+- `monthNames`: Array
+- `appendTo`: String | Object
+- event `select` (emit)
+- event `clear` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: dialog, grid, gridcell, button
+
+## DeferredContent
+Category: Container
+A wrapper that renders its content only once it scrolls into view.
+### react API
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onLoad` (callback-prop)
+### vue API
+- event `load` (emit)
+
 ## Dialog
 Category: Overlay
 A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
@@ -178,6 +905,788 @@ A modal (or non-modal) overlay window that renders projected content above the p
 - event `show` (emit)
 - event `hide` (emit)
 
+## Divider
+Category: Misc
+A separator line, horizontal or vertical, with optional inline content.
+### ng API
+- `layout`: "horizontal" | "vertical"
+### react API
+- `layout`: "horizontal" | "vertical" | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+### vue API
+- `layout`: String
+### Accessibility
+Roles: separator
+
+## Dock
+Category: Navigation
+A bar of icon actions placed against one edge of the screen.
+### ng API
+- `model`: UMenuItem[]
+- `position`: "bottom" | "top" | "left" | "right"
+- `ariaLabel`: string | undefined
+- event `onItemSelect` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `position`: "bottom" | "top" | "left" | "right" | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `position`: String
+- `ariaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: menu, none, menuitem
+
+## Drawer
+Category: Overlay
+A panel that slides in from an edge of the screen, optionally over a modal mask.
+### ng API
+- `visible`: boolean
+- `header`: string | undefined
+- `position`: "left" | "right" | "top" | "bottom" | "full"
+- `modal`: boolean
+- `dismissible`: boolean
+- `closable`: boolean
+- `closeOnEscape`: boolean
+- event `visibleChange` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `visible`: boolean
+- `header`: React.ReactNode
+- `position`: "left" | "right" | "top" | "bottom" | "full" | undefined
+- `modal`: boolean | undefined
+- `dismissible`: boolean | undefined
+- `closable`: boolean | undefined
+- `closeOnEscape`: boolean | undefined
+- `baseZIndex`: number | undefined
+- `children`: React.ReactNode
+- event `onHide` (callback-prop)
+### vue API
+- `visible`: Boolean
+- `header`: String
+- `position`: String
+- `modal`: Boolean
+- `dismissible`: Boolean
+- `closable`: Boolean
+- `closeOnEscape`: Boolean
+- `appendTo`: String | Object
+- `ariaCloseLabel`: String
+- event `update:visible` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: complementary
+
+## DynamicDialog
+Category: Overlay
+A host that renders dialogs opened at runtime through the dialog service.
+### ng API
+### vue API
+
+## Fieldset
+Category: Container
+A grouping container with a legend that can optionally be collapsed.
+### ng API
+- `legend`: string | undefined
+- `toggleable`: boolean
+- `collapsed`: boolean
+- event `collapsedChange` (output)
+### react API
+- `legend`: React.ReactNode
+- `toggleable`: boolean | undefined
+- `collapsed`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+### vue API
+- `legend`: String
+- `toggleable`: Boolean
+- `collapsed`: Boolean
+- event `update:collapsed` (emit)
+- event `toggle` (emit)
+### Accessibility
+Roles: region
+
+## FileUpload
+Category: Form
+A file picker with a drop zone that lists chosen files and can upload them.
+### ng API
+- `name`: string | undefined
+- `url`: string | undefined
+- `method`: "POST" | "PUT"
+- `multiple`: boolean
+- `accept`: string | undefined
+- `disabled`: boolean
+- `auto`: boolean
+- `withCredentials`: boolean
+- `maxFileSize`: number | undefined
+- `fileLimit`: number | undefined
+- `customUpload`: boolean
+- `chooseLabel`: string
+- `uploadLabel`: string
+- `cancelLabel`: string
+- `emptyMessage`: string
+- event `onSelect` (output)
+- event `onProgress` (output)
+- event `onUpload` (output)
+- event `onError` (output)
+- event `onClear` (output)
+- event `onRemove` (output)
+- event `uploadHandler` (output)
+### react API
+- `name`: string | undefined
+- `url`: string | undefined
+- `method`: "POST" | "PUT" | undefined
+- `multiple`: boolean | undefined
+- `accept`: string | undefined
+- `disabled`: boolean | undefined
+- `auto`: boolean | undefined
+- `withCredentials`: boolean | undefined
+- `maxFileSize`: number | undefined
+- `fileLimit`: number | undefined
+- `customUpload`: boolean | undefined
+- `chooseLabel`: string | undefined
+- `uploadLabel`: string | undefined
+- `cancelLabel`: string | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onSelect` (callback-prop)
+- event `onProgress` (callback-prop)
+- event `onUpload` (callback-prop)
+- event `onError` (callback-prop)
+- event `onClear` (callback-prop)
+- event `onRemove` (callback-prop)
+- event `onUploadHandler` (callback-prop)
+### vue API
+- `name`: String
+- `url`: String
+- `method`: String
+- `multiple`: Boolean
+- `accept`: String
+- `disabled`: Boolean
+- `auto`: Boolean
+- `withCredentials`: Boolean
+- `maxFileSize`: Number
+- `fileLimit`: Number
+- `customUpload`: Boolean
+- `chooseLabel`: String
+- `uploadLabel`: String
+- `cancelLabel`: String
+- `emptyMessage`: String
+- event `select` (emit)
+- event `progress` (emit)
+- event `upload` (emit)
+- event `error` (emit)
+- event `clear` (emit)
+- event `remove` (emit)
+- event `upload-handler` (emit)
+### Accessibility
+
+## FloatLabel
+Category: Form
+A wrapper that floats a label over, in or on its input when the input has focus or a value.
+### ng API
+- `variant`: "in" | "over" | "on"
+### react API
+- `variant`: "in" | "over" | "on" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+- `variant`: String
+
+## Fluid
+Category: Container
+A wrapper that makes the form controls inside it fill the available width.
+### ng API
+
+## Galleria
+Category: Media
+An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
+### ng API
+- `value`: T[]
+- `activeIndex`: number
+- `showItemNavigators`: boolean
+- `showThumbnails`: boolean
+- `circular`: boolean
+- `autoplayInterval`: number
+- `fullScreen`: boolean
+- event `activeIndexChange` (output)
+### react API
+- `value`: T[]
+- `activeIndex`: number | undefined
+- `itemTemplate`: (item: T) => React.ReactNode
+- `thumbnailTemplate`: ((item: T) => React.ReactNode) | undefined
+- `showItemNavigators`: boolean | undefined
+- `showThumbnails`: boolean | undefined
+- `circular`: boolean | undefined
+- `autoplayInterval`: number | undefined
+- `fullScreen`: boolean | undefined
+- `fullScreenActive`: boolean | undefined
+- `className`: string | undefined
+- event `onActiveIndexChange` (callback-prop)
+- event `onFullScreenActiveChange` (callback-prop)
+### vue API
+- `value`: Array
+- `activeIndex`: Number
+- `showItemNavigators`: Boolean
+- `showThumbnails`: Boolean
+- `circular`: Boolean
+- `autoplayInterval`: Number
+- `fullScreen`: Boolean
+- `fullScreenActive`: Boolean
+- event `update:activeIndex` (emit)
+- event `update:fullScreenActive` (emit)
+### Accessibility
+Roles: region, dialog, button
+
+## IconField
+Category: Form
+A wrapper that positions an icon inside an input, on the left or the right.
+### ng API
+- `iconPosition`: "left" | "right"
+### react API
+- `iconPosition`: "left" | "right" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+
+## IftaLabel
+Category: Form
+A wrapper that places a label inside the top edge of its input.
+### ng API
+### vue API
+
+## Image
+Category: Media
+An image that can open in a full-screen preview with zoom and rotate controls.
+### ng API
+- `src`: string | undefined
+- `alt`: string | undefined
+- `width`: string | undefined
+- `height`: string | undefined
+- `preview`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+- event `onImageError` (output)
+### react API
+- `src`: string | undefined
+- `alt`: string | undefined
+- `width`: string | undefined
+- `height`: string | undefined
+- `preview`: boolean | undefined
+- `className`: string | undefined
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+- event `onImageError` (callback-prop)
+### vue API
+- `src`: String
+- `alt`: String
+- `width`: String
+- `height`: String
+- `preview`: Boolean
+- event `show` (emit)
+- event `hide` (emit)
+- event `imageError` (emit)
+### Accessibility
+Roles: dialog
+
+## ImageCompare
+Category: Media
+Two images stacked with a slider that reveals more of one or the other.
+### ng API
+- `tabindex`: number | undefined
+- `ariaLabelledby`: string | undefined
+- `ariaLabel`: string | undefined
+### vue API
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+### Accessibility
+
+## InlineMessage
+Category: Misc
+A compact message with a severity icon, shown next to the field it describes.
+### vue API
+- `severity`: String
+- `icon`: String
+### Accessibility
+Roles: alert
+
+## Inplace
+Category: Misc
+A region that shows display content and switches to edit content on activation.
+### ng API
+- `active`: boolean
+- `disabled`: boolean
+- `preventClick`: boolean
+- event `onActivate` (output)
+- event `onDeactivate` (output)
+### react API
+- `active`: boolean | undefined
+- `disabled`: boolean | undefined
+- `preventClick`: boolean | undefined
+- `display`: React.ReactNode
+- `children`: (closeCallback: (event?: React.SyntheticEvent) => void) => React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+- event `onOpen` (callback-prop)
+- event `onClose` (callback-prop)
+### vue API
+- `active`: Boolean
+- `disabled`: Boolean
+- `preventClick`: Boolean
+- event `open` (emit)
+- event `close` (emit)
+- event `update:active` (emit)
+### Accessibility
+Roles: button
+
+## InputChips
+Category: Form
+A text input that turns typed entries into removable chips.
+### react API
+- `value`: string[]
+- `max`: number | undefined
+- `separator`: string | undefined
+- `allowDuplicate`: boolean | undefined
+- `addOnBlur`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `placeholder`: string | undefined
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `aria-label`: string | undefined
+- `aria-labelledby`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onAdd` (callback-prop)
+- event `onRemove` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### vue API
+- `modelValue`: Array
+- `max`: Number
+- `separator`: String | Object
+- `addOnBlur`: Boolean
+- `allowDuplicate`: Boolean
+- `placeholder`: String
+- `invalid`: Boolean
+- `disabled`: Boolean
+- `inputId`: String
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `update:modelValue` (emit)
+- event `add` (emit)
+- event `remove` (emit)
+### Accessibility
+Roles: listbox, option
+
+## InputGroup
+Category: Form
+A wrapper that joins inputs, buttons and addons into one visual group.
+### ng API
+- `inlineStyle`: Record<string, unknown> | null | undefined
+### react API
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+
+## InputMask
+Category: Form
+A text input that formats what is typed according to a mask pattern.
+### ng API
+- `mask`: string | undefined
+- `uInputMask`: string | undefined
+- `slotChar`: string
+- `autoClear`: boolean
+- `characterPattern`: string
+- `keepBuffer`: boolean
+- `unmask`: boolean | undefined
+- `readonly`: boolean | undefined
+- `placeholder`: string | undefined
+- `invalid`: boolean | undefined
+- `showClear`: boolean
+- `type`: string
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `title`: string | undefined
+- `autocomplete`: string | undefined
+- `tabindex`: number | undefined
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `ariaRequired`: boolean | undefined
+- `required`: boolean
+- `autofocus`: boolean
+- event `onCompleteEvent` (output)
+- event `onUnmaskedChange` (output)
+- event `onKeydown` (output)
+- event `onInput` (output)
+- event `onClear` (output)
+- event `onComplete` (output)
+### react API
+- `value`: string | null | undefined
+- `mask`: string
+- `slotChar`: string | undefined
+- `autoClear`: boolean | undefined
+- `characterPattern`: string | undefined
+- `keepBuffer`: boolean | undefined
+- `unmask`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onComplete` (callback-prop)
+### vue API
+- `slotChar`: String
+- `id`: String
+- `mask`: String
+- `placeholder`: String
+- `autoClear`: Boolean
+- `unmask`: Boolean
+- `readonly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `complete` (emit)
+- event `keydown` (emit)
+- event `keypress` (emit)
+- event `paste` (emit)
+### Accessibility
+
+## InputNumber
+Category: Form
+A numeric input with locale-aware formatting, limits, steps and optional buttons.
+### ng API
+- `invalid`: boolean | undefined
+### react API
+- `value`: number | null | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `mode`: "decimal" | "currency" | "percent" | undefined
+- `currency`: string | undefined
+- `locale`: string | undefined
+- `useGrouping`: boolean | undefined
+- `minFractionDigits`: number | undefined
+- `maxFractionDigits`: number | undefined
+- `prefix`: string | undefined
+- `suffix`: string | undefined
+- `format`: boolean | undefined
+- `allowEmpty`: boolean | undefined
+- `showButtons`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `fluid`: boolean | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `placeholder`: string | undefined
+- `className`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- event `onValueChange` (callback-prop)
+### vue API
+- `locale`: String
+- `mode`: String
+- `currency`: String
+- `useGrouping`: Boolean
+- `minFractionDigits`: Number
+- `maxFractionDigits`: Number
+- `min`: Number
+- `max`: Number
+- `step`: Number
+- `allowEmpty`: Boolean
+- `prefix`: String
+- `suffix`: String
+- `placeholder`: String
+- `readonly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `input` (emit)
+### Accessibility
+Roles: spinbutton
+
+## InputOtp
+Category: Form
+A row of single-character inputs for entering a one-time code.
+### ng API
+- `length`: number
+- `mask`: boolean
+- `integerOnly`: boolean
+- `readonly`: boolean | undefined
+- event `onChange` (output)
+### react API
+- `value`: string | undefined
+- `length`: number | undefined
+- `mask`: boolean | undefined
+- `integerOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `readonly`: Boolean
+- `tabindex`: Number
+- `length`: Number
+- `mask`: Boolean
+- `integerOnly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `change` (emit)
+### Accessibility
+
+## InputSwitch
+Category: Form
+A toggle switch for a true or false choice, backed by a checkbox input.
+### react API
+- `checked`: unknown
+- `trueValue`: unknown
+- `falseValue`: unknown
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `name`: string | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `autoFocus`: boolean | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: switch
+
+## InputText
+Category: Form
+A single-line text input with variant, size, fluid and invalid styling.
+### ng API
+- `variant`: "filled" | "outlined" | undefined
+- `uSize`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `invalid`: boolean | undefined
+### react API
+- `value`: string | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `placeholder`: String
+### Accessibility
+
+## InputTextarea
+Category: Form
+A multi-line text input.
+### react API
+- `value`: string | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `autoResize`: boolean | undefined
+- `inputRef`: React.Ref<HTMLTextAreaElement> | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+
+## KeyFilter
+Category: Misc
+A directive that limits which characters can be typed or pasted into an input.
+### ng API
+- `uKeyFilter`: RegExp | UKeyFilterPattern | undefined
+- `validateOnly`: boolean
+
+## Knob
+Category: Form
+A circular dial that selects a number in a range by dragging or with the keyboard.
+### ng API
+- `size`: number
+- `min`: number
+- `max`: number
+- `step`: number
+- `strokeWidth`: number
+- `showValue`: boolean
+- `readonly`: boolean
+- `invalid`: boolean
+- `tabindex`: number
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `valueTemplate`: UKnobValueTemplate
+- `valueColor`: string
+- `rangeColor`: string
+- `textColor`: string
+- event `onChange` (output)
+### react API
+- `value`: number
+- `size`: number | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `strokeWidth`: number | undefined
+- `showValue`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `tabIndex`: number | undefined
+- `valueTemplate`: UKnobValueTemplate | undefined
+- `valueColor`: string | undefined
+- `rangeColor`: string | undefined
+- `textColor`: string | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `size`: Number
+- `readonly`: Boolean
+- `step`: Number
+- `min`: Number
+- `max`: Number
+- `valueColor`: String
+- `rangeColor`: String
+- `textColor`: String
+- `strokeWidth`: Number
+- `showValue`: Boolean
+- `valueTemplate`: String | Function
+- `tabindex`: Number
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `change` (emit)
+### Accessibility
+Roles: slider
+
+## Listbox
+Category: Form
+An always-visible list that selects one or several options, with an optional filter.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `trackBy`: ((index: number, option: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `ariaLabel`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+### react API
+- `value`: T | T[] | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `disabled`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- `aria-label`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelectionChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `multiple`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `emptyMessage`: String
+- event `change` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## MegaMenu
+Category: Navigation
+A horizontal menu whose root items open panels of grouped columns
+### ng API
+- `model`: UMegaMenuItem[]
+- `ariaLabel`: string | undefined
+- event `onItemSelect` (output)
+### react API
+- `model`: UMegaMenuItem[] | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `ariaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: menubar, menu, menuitem, none, presentation
+
+## Mention
+Category: Form
+A textarea that suggests items when the user types a trigger character such as @.
+### react API
+- `value`: string | undefined
+- `defaultValue`: string | undefined
+- `suggestions`: T[] | undefined
+- `field`: string | string[] | undefined
+- `trigger`: string | string[] | undefined
+- `delay`: number | undefined
+- `autoHighlight`: boolean | undefined
+- `scrollHeight`: string | undefined
+- `itemTemplate`: React.ReactNode | ((suggestion: T, options: UMentionItemTemplateOptions) => React.ReactNode) | undefined
+- `headerTemplate`: React.ReactNode | ((props: UMentionProps<T>) => React.ReactNode) | undefined
+- `footerTemplate`: React.ReactNode | ((props: UMentionProps<T>) => React.ReactNode) | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLTextAreaElement> | undefined
+- `inputClassName`: string | undefined
+- `inputStyle`: React.CSSProperties | undefined
+- `panelClassName`: string | undefined
+- `panelStyle`: React.CSSProperties | undefined
+- `transitionOptions`: MotionOptions | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onInput` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onSearch` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -215,6 +1724,266 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - event `show` (emit)
 - event `hide` (emit)
 
+## Menubar
+Category: Navigation
+A horizontal bar of menu items whose entries can open nested submenus
+### ng API
+- `model`: UMenuItem[]
+- `ariaLabel`: string | undefined
+- event `onItemSelect` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `ariaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: menubar, menu, menuitem, separator
+
+## Message
+Category: Misc
+An inline message with a severity, an optional icon and an optional close button.
+### ng API
+- `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast"
+- `closable`: boolean
+- `icon`: string | undefined
+- `closeIcon`: string | undefined
+- `life`: number | undefined
+- `closeAriaLabel`: string
+- event `onClose` (output)
+### react API
+- `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast" | undefined
+- `closable`: boolean | undefined
+- `icon`: React.ReactNode
+- `closeIcon`: React.ReactNode
+- `life`: number | undefined
+- `closeAriaLabel`: string | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onClose` (callback-prop)
+### vue API
+- `severity`: String
+- `closable`: Boolean
+- `life`: Number
+- `icon`: String
+- `closeIcon`: String
+- `closeAriaLabel`: String
+- event `close` (emit)
+### Accessibility
+Roles: alert
+
+## MeterGroup
+Category: Data
+A bar that shows several values as proportions of a total, horizontally or vertically.
+### ng API
+- `value`: UMeterItem[]
+- `min`: number
+- `max`: number
+- `orientation`: "horizontal" | "vertical"
+### react API
+- `value`: UMeterItem[] | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `className`: string | undefined
+### vue API
+- `value`: Array
+- `min`: Number
+- `max`: Number
+- `orientation`: String
+### Accessibility
+Roles: meter
+
+## MultiSelect
+Category: Form
+A dropdown that picks several options from a list shown in an overlay, with an optional select-all toggle.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean
+- `showToggleAll`: boolean
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `emptyMessage`: string
+- `maxSelectedLabels`: number
+- `selectedItemsLabel`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+- event `onClear` (output)
+### react API
+- `value`: T[]
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean | undefined
+- `showToggleAll`: boolean | undefined
+- `maxSelectedLabels`: number | undefined
+- `selectedItemsLabel`: string | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelectionChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `showClear`: Boolean
+- `showToggleAll`: Boolean
+- `maxSelectedLabels`: Number
+- `selectedItemsLabel`: String
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select-all-change` (emit)
+- event `clear` (emit)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
+## MultiStateCheckbox
+Category: Form
+A checkbox that cycles through a list of options instead of two states.
+### react API
+- `value`: V | null
+- `options`: T[]
+- `optionValue`: string | undefined
+- `optionLabel`: string | undefined
+- `optionIcon`: ((option: T) => React.ReactNode) | undefined
+- `empty`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `name`: string | undefined
+- `autoFocus`: boolean | undefined
+- `nullLabel`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: checkbox
+
+## OrderList
+Category: Data
+A list whose items the user reorders with move buttons, keyboard or drag and drop.
+### ng API
+- `value`: unknown[]
+- `dataKey`: string
+- `filterBy`: string
+- `filterMatchMode`: MatchMode
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean
+- `metaKeySelection`: boolean
+- `breakpoint`: string
+- `scrollHeight`: string
+- `stripedRows`: boolean
+- `disabled`: boolean
+- `tabindex`: number
+- `ariaLabel`: string
+- `buttonProps`: UOrderListButtonProps
+- `moveUpButtonProps`: UOrderListButtonProps
+- `moveTopButtonProps`: UOrderListButtonProps
+- `moveDownButtonProps`: UOrderListButtonProps
+- `moveBottomButtonProps`: UOrderListButtonProps
+- event `valueChange` (output)
+### react API
+- `value`: T[]
+- `autoOptionFocus`: boolean | undefined
+- `focusOnHover`: boolean | undefined
+- `tabIndex`: number | undefined
+- `listStyle`: React.CSSProperties | undefined
+- `itemTemplate`: (item: T) => React.ReactNode
+- `dataKey`: string | undefined
+- `filter`: boolean | undefined
+- `filterBy`: string | undefined
+- `filterMatchMode`: MatchMode | undefined
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean | undefined
+- `breakpoint`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `modelValue`: Array
+- `dataKey`: String
+- `metaKeySelection`: Boolean
+- `autoOptionFocus`: Boolean
+- `focusOnHover`: Boolean
+- `responsive`: Boolean
+- `breakpoint`: String
+- `striped`: Boolean
+- `scrollHeight`: String
+- `tabindex`: Number
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `buttonProps`: Object
+- `moveUpButtonProps`: Object
+- `moveTopButtonProps`: Object
+- `moveDownButtonProps`: Object
+- `moveBottomButtonProps`: Object
+- event `update:modelValue` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## OrganizationChart
+Category: Data
+A tree diagram of nodes with optional selection and collapsible branches.
+### react API
+- `value`: OrganizationChartNodeData[]
+- `selectionMode`: SelectionMode | undefined
+- `selection`: OrganizationChartNodeData | OrganizationChartNodeData[] | null | undefined
+- `className`: string | undefined
+- event `onSelectionChange` (callback-prop)
+### vue API
+- `value`: null
+- `selectionKeys`: Object
+- `selectionMode`: String
+- `collapsible`: Boolean
+- `collapsedKeys`: Object
+- event `update:selectionKeys` (emit)
+- event `update:collapsedKeys` (emit)
+### Accessibility
+Roles: tree, treeitem, group
+
+## OverlayBadge
+Category: Misc
+A wrapper that overlays a badge on the corner of its content.
+### ng API
+- `value`: string | number | null | undefined
+- `severity`: "secondary" | "info" | "success" | "warn" | "danger" | "contrast" | null | undefined
+- `badgeSize`: "small" | "large" | "xlarge" | null | undefined
+- `badgeDisabled`: boolean
+- `badgeStyle`: Record<string, string | number> | null | undefined
+- `badgeStyleClass`: string | undefined
+### vue API
+- `value`: String | Number
+- `severity`: String
+- `size`: String
+
 ## Paginator
 Category: Data
 A page-navigation control (first/prev/next/last plus numbered page links) driven by first/rows/totalRecords, used standalone or composed inside Table/DataView for paging.
@@ -238,6 +2007,398 @@ A page-navigation control (first/prev/next/last plus numbered page links) driven
 - event `page` (emit)
 - event `update:first` (emit)
 - event `update:rows` (emit)
+
+## Panel
+Category: Container
+A titled content container that can optionally be collapsed.
+### ng API
+- `header`: string | undefined
+- `toggleable`: boolean
+- `collapsed`: boolean
+- `showHeader`: boolean
+- event `collapsedChange` (output)
+- event `onBeforeToggle` (output)
+- event `onAfterToggle` (output)
+### react API
+- `header`: React.ReactNode
+- `toggleable`: boolean | undefined
+- `collapsed`: boolean | undefined
+- `showHeader`: boolean | undefined
+- `footer`: React.ReactNode
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+### vue API
+- `header`: String
+- `toggleable`: Boolean
+- `collapsed`: Boolean
+- `showHeader`: Boolean
+- event `update:collapsed` (emit)
+- event `before-toggle` (emit)
+- event `after-toggle` (emit)
+### Accessibility
+Roles: region
+
+## PanelMenu
+Category: Navigation
+A vertical tree of menu items whose branches expand in place
+### ng API
+- `model`: UMenuItem[]
+- `multiple`: boolean
+- event `onItemSelect` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `multiple`: boolean | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `multiple`: Boolean
+- event `item-select` (emit)
+### Accessibility
+Roles: tree, treeitem
+
+## Password
+Category: Form
+A password input with an optional strength meter and a show/hide toggle.
+### ng API
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `placeholder`: string | undefined
+- `feedback`: boolean
+- `toggleMask`: boolean
+- `promptLabel`: string
+- `weakLabel`: string
+- `mediumLabel`: string
+- `strongLabel`: string
+- `mediumRegex`: string
+- `strongRegex`: string
+### react API
+- `value`: string | undefined
+- `feedback`: boolean | undefined
+- `toggleMask`: boolean | undefined
+- `promptLabel`: string | undefined
+- `weakLabel`: string | undefined
+- `mediumLabel`: string | undefined
+- `strongLabel`: string | undefined
+- `mediumRegex`: string | undefined
+- `strongRegex`: string | undefined
+- `fluid`: boolean | undefined
+- `className`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### vue API
+- `feedback`: Boolean
+- `toggleMask`: Boolean
+- `promptLabel`: String
+- `weakLabel`: String
+- `mediumLabel`: String
+- `strongLabel`: String
+- `mediumRegex`: String
+- `strongRegex`: String
+- `placeholder`: String
+- `disabled`: Boolean
+- `inputId`: String
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+### Accessibility
+Roles: button, dialog
+
+## PickList
+Category: Data
+Two lists, source and target, between which the user moves items with buttons, keyboard or drag and drop.
+### ng API
+- `source`: unknown[]
+- `target`: unknown[]
+- `dataKey`: string
+- `dragdrop`: boolean
+- `disabled`: boolean
+- `metaKeySelection`: boolean
+- `filterBy`: string
+- `filterMatchMode`: MatchMode
+- `filterLocale`: string | undefined
+- `showSourceFilter`: boolean
+- `showTargetFilter`: boolean
+- `showSourceControls`: boolean
+- `showTargetControls`: boolean
+- `sourceHeader`: string
+- `targetHeader`: string
+- `sourceOptionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `targetOptionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `sourceStyle`: Record<string, string | number>
+- `targetStyle`: Record<string, string | number>
+- `sourceTrackBy`: (index: number, item: unknown) => unknown
+- `targetTrackBy`: (index: number, item: unknown) => unknown
+- `breakpoint`: string
+- event `sourceChange` (output)
+- event `targetChange` (output)
+### react API
+- `source`: T[]
+- `target`: T[]
+- `itemTemplate`: (item: T) => React.ReactNode
+- `showSourceFilter`: boolean | undefined
+- `showTargetFilter`: boolean | undefined
+- `showSourceControls`: boolean | undefined
+- `showTargetControls`: boolean | undefined
+- `sourceHeader`: React.ReactNode
+- `targetHeader`: React.ReactNode
+- `sourceStyle`: React.CSSProperties | undefined
+- `targetStyle`: React.CSSProperties | undefined
+- `dataKey`: string | undefined
+- `filter`: boolean | undefined
+- `filterBy`: string | undefined
+- `filterMatchMode`: MatchMode | undefined
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean | undefined
+- `metaKeySelection`: boolean | undefined
+- `breakpoint`: string | undefined
+- `className`: string | undefined
+- event `onSourceChange` (callback-prop)
+- event `onTargetChange` (callback-prop)
+### vue API
+- `modelValue`: Array
+- `dataKey`: String
+- `metaKeySelection`: Boolean
+- `autoOptionFocus`: Boolean
+- `focusOnHover`: Boolean
+- `responsive`: Boolean
+- `breakpoint`: String
+- `striped`: Boolean
+- `scrollHeight`: String
+- `tabindex`: Number
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `showSourceControls`: Boolean
+- `showTargetControls`: Boolean
+- `buttonProps`: Object
+- `moveUpButtonProps`: Object
+- `moveTopButtonProps`: Object
+- `moveDownButtonProps`: Object
+- `moveBottomButtonProps`: Object
+- `moveToTargetButtonProps`: Object
+- `moveAllToTargetButtonProps`: Object
+- `moveToSourceButtonProps`: Object
+- `moveAllToSourceButtonProps`: Object
+- event `update:modelValue` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## Popover
+Category: Overlay
+A floating dialog anchored to a trigger and shown or hidden imperatively.
+### ng API
+- `dismissable`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `dismissable`: boolean | undefined
+- `children`: React.ReactNode
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### vue API
+- `dismissable`: Boolean
+- `appendTo`: String | Object
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: dialog
+
+## ProgressBar
+Category: Misc
+A horizontal bar showing a determinate percentage or an indeterminate busy state.
+### ng API
+- `value`: number
+- `showValue`: boolean
+- `unit`: string
+- `mode`: "determinate" | "indeterminate"
+### react API
+- `value`: number | undefined
+- `showValue`: boolean | undefined
+- `unit`: string | undefined
+- `mode`: "determinate" | "indeterminate" | undefined
+- `className`: string | undefined
+### vue API
+- `value`: Number
+- `showValue`: Boolean
+- `unit`: String
+- `mode`: String
+### Accessibility
+Roles: progressbar
+
+## ProgressSpinner
+Category: Misc
+A circular spinner that signals an indeterminate busy state.
+### ng API
+- `strokeWidth`: string
+- `fill`: string
+- `animationDuration`: string
+- `ariaLabel`: string | undefined
+### react API
+- `strokeWidth`: string | undefined
+- `fill`: string | undefined
+- `animationDuration`: string | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+### vue API
+- `strokeWidth`: String
+- `fill`: String
+- `animationDuration`: String
+- `ariaLabel`: String
+### Accessibility
+Roles: progressbar
+
+## RadioButton
+Category: Form
+A single radio input that selects one value within a named group.
+### ng API
+- `value`: unknown
+- `binary`: boolean
+- `name`: string | undefined
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `inputId`: string | undefined
+- `required`: boolean
+- `tabindex`: number | undefined
+- `inputClass`: string | undefined
+- `inputStyle`: Record<string, string> | null | undefined
+- `invalid`: boolean
+- `autofocus`: boolean
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+### react API
+- `checked`: boolean
+- `value`: unknown
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `required`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "outlined" | "filled" | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `tabIndex`: number | undefined
+- `autoFocus`: boolean | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### vue API
+- `value`: any
+- `binary`: Boolean
+- `readonly`: Boolean
+- `tabindex`: Number
+- `inputId`: String
+- `inputClass`: String | Object
+- `inputStyle`: Object
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `required`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `change` (emit)
+### Accessibility
+
+## Rating
+Category: Form
+A row of stars that selects a whole-number rating.
+### ng API
+- `readonly`: boolean
+- `stars`: number
+- `name`: string | undefined
+- `required`: boolean
+- `invalid`: boolean
+- `autofocus`: boolean
+- `iconOnClass`: string | undefined
+- `iconOnStyle`: Record<string, string> | null | undefined
+- `iconOffClass`: string | undefined
+- `iconOffStyle`: Record<string, string> | null | undefined
+- event `onRate` (output)
+### react API
+- `value`: number | null | undefined
+- `stars`: number | undefined
+- `readOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `cancel`: boolean | undefined
+- `name`: string | undefined
+- `onIcon`: URatingIcon | undefined
+- `offIcon`: URatingIcon | undefined
+- `cancelIcon`: URatingIcon | undefined
+- `onIconProps`: URatingIconProps | undefined
+- `offIconProps`: URatingIconProps | undefined
+- `cancelIconProps`: URatingIconProps | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `stars`: Number
+- `readonly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `onIcon`: String
+- `offIcon`: String
+- `ariaLabelledby`: String
+- event `rate` (emit)
+### Accessibility
+Roles: radio, group
+
+## Ripple
+Category: Misc
+A directive that adds a ripple effect to an element on pointer press.
+### ng API
+
+## ScrollPanel
+Category: Container
+A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
+### ng API
+- `step`: number
+### react API
+- `step`: number | undefined
+- `className`: string | undefined
+- `children`: React.ReactNode
+### vue API
+- `step`: Number
+### Accessibility
+Roles: scrollbar
+
+## ScrollTop
+Category: Misc
+A floating button that appears after the user scrolls and scrolls back to the top.
+### ng API
+- `target`: "window" | "parent"
+- `threshold`: number
+- `behavior`: "auto" | "smooth"
+- `buttonAriaLabel`: string
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `target`: "window" | "parent" | undefined
+- `threshold`: number | undefined
+- `behavior`: "auto" | "smooth" | undefined
+- `buttonAriaLabel`: string | undefined
+- `className`: string | undefined
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### vue API
+- `target`: String
+- `threshold`: Number
+- `behavior`: String
+- `buttonAriaLabel`: String
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
 
 ## Scroller
 Category: Data
@@ -266,6 +2427,356 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `loading`: Boolean
 - `lazy`: Boolean
 - event `lazy-load` (emit)
+
+## Select
+Category: Form
+A single-choice dropdown that picks one option from a list shown in an overlay.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `filter`: boolean
+- `filterPlaceholder`: string | undefined
+- `ariaFilterLabel`: string | undefined
+- `showClear`: boolean
+- `ariaLabel`: string | undefined
+- `inputId`: string | undefined
+- `emptyMessage`: string
+- event `onChange` (output)
+- event `onBlurEmit` (output)
+- event `onClear` (output)
+### react API
+- `value`: T | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- `inputId`: string | undefined
+- `aria-label`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `ariaFilterLabel`: String
+- `showClear`: Boolean
+- `inputId`: String
+- `ariaLabel`: String
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select` (emit)
+- event `clear` (emit)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
+## SelectButton
+Category: Form
+A group of toggle buttons that selects one option, or several.
+### ng API
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean
+- `allowEmpty`: boolean
+- `ariaLabelledBy`: string | undefined
+- event `onChange` (output)
+### react API
+- `value`: T
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean | undefined
+- `allowEmpty`: boolean | undefined
+- `disabled`: boolean | undefined
+- `className`: string | undefined
+- `aria-labelledby`: string | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `multiple`: Boolean
+- `allowEmpty`: Boolean
+- `disabled`: Boolean
+- `ariaLabelledby`: String
+- event `change` (emit)
+### Accessibility
+Roles: group
+
+## Skeleton
+Category: Misc
+A placeholder shape shown while content loads, with an optional wave animation.
+### ng API
+- `shape`: "rectangle" | "circle"
+- `animation`: "wave" | "none"
+- `borderRadius`: string | undefined
+- `size`: string | undefined
+- `width`: string
+- `height`: string
+### react API
+- `shape`: "rectangle" | "circle" | undefined
+- `animation`: "wave" | "none" | undefined
+- `borderRadius`: string | undefined
+- `size`: string | undefined
+- `width`: string | undefined
+- `height`: string | undefined
+- `className`: string | undefined
+### vue API
+- `shape`: String
+- `animation`: String
+- `borderRadius`: String
+- `size`: String
+- `width`: String
+- `height`: String
+### Accessibility
+
+## Slider
+Category: Form
+A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+### ng API
+- `min`: number
+- `max`: number
+- `orientation`: "horizontal" | "vertical"
+- `step`: number | undefined
+- `range`: boolean
+- `invalid`: boolean
+- `tabindex`: number
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- event `onChange` (output)
+- event `onSlideEnd` (output)
+### react API
+- `value`: number | number[]
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `range`: boolean | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `tabIndex`: number | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onSlideEnd` (callback-prop)
+### vue API
+- `min`: Number
+- `max`: Number
+- `orientation`: String
+- `step`: Number
+- `range`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `change` (emit)
+- event `slideend` (emit)
+### Accessibility
+Roles: slider
+
+## SpeedDial
+Category: Navigation
+A floating button that reveals a set of action items in a line or an arc.
+### ng API
+- `model`: UMenuItem[]
+- `icon`: string | undefined
+- `direction`: SpeedDialDirection
+- `type`: SpeedDialType
+- `radius`: number
+- `transitionDelay`: number
+- `mask`: boolean
+- `disabled`: boolean
+- `closeOnEscape`: boolean
+- `ariaLabel`: string | undefined
+- event `onVisibleChange` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `icon`: string | undefined
+- `direction`: USpeedDialDirection | undefined
+- `type`: USpeedDialType | undefined
+- `radius`: number | undefined
+- `transitionDelay`: number | undefined
+- `mask`: boolean | undefined
+- `disabled`: boolean | undefined
+- `closeOnEscape`: boolean | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onVisibleChange` (callback-prop)
+- event `onClick` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### vue API
+- `model`: Array
+- `visible`: Boolean
+- `icon`: String
+- `direction`: String
+- `type`: String
+- `radius`: Number
+- `transitionDelay`: Number
+- `mask`: Boolean
+- `disabled`: Boolean
+- `closeOnEscape`: Boolean
+- `ariaLabel`: String
+- event `update:visible` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: menu, none, menuitem
+
+## SplitButton
+Category: Primitive
+A button with a default action and an attached dropdown of further actions.
+### ng API
+- `model`: UMenuItem[]
+- `label`: string | undefined
+- `icon`: string | undefined
+- `iconPos`: "left" | "right" | "top" | "bottom"
+- `severity`: string | undefined
+- `text`: boolean
+- `outlined`: boolean
+- `size`: "small" | "large" | undefined
+- `disabled`: boolean
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `label`: string | undefined
+- `icon`: React.ReactNode
+- `iconPos`: "left" | "right" | "top" | "bottom" | undefined
+- `severity`: "secondary" | "success" | "info" | "warning" | "danger" | "help" | "contrast" | undefined
+- `text`: boolean | undefined
+- `outlined`: boolean | undefined
+- `size`: "small" | "large" | undefined
+- `disabled`: boolean | undefined
+- `className`: string | undefined
+- event `onClick` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### vue API
+- `model`: Array
+- `label`: String
+- `icon`: String
+- `iconPos`: String
+- `severity`: String
+- `text`: Boolean
+- `outlined`: Boolean
+- `size`: String
+- `disabled`: Boolean
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+
+## Splitter
+Category: Container
+Resizable panels separated by draggable gutters, laid out horizontally or vertically.
+### ng API
+- `uSplitterPanelMinSize`: number
+- `layout`: "horizontal" | "vertical"
+- `gutterSize`: number
+- `step`: number
+- event `onResizeStart` (output)
+- event `onResizeEnd` (output)
+### react API
+- `panels`: USplitterPanelConfig[]
+- `layout`: "horizontal" | "vertical" | undefined
+- `gutterSize`: number | undefined
+- `step`: number | undefined
+- `className`: string | undefined
+- event `onResizeStart` (callback-prop)
+- event `onResizeEnd` (callback-prop)
+### vue API
+- `panels`: Array
+- `layout`: String
+- `gutterSize`: Number
+- `step`: Number
+- event `resizestart` (emit)
+- event `resizeend` (emit)
+### Accessibility
+Roles: separator
+
+## Stepper
+Category: Navigation
+A step sequence in which one step at a time is active and shows its panel.
+### ng API
+- `value`: number | undefined
+- `linear`: boolean
+### react API
+- `activeStep`: number | undefined
+- `linear`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onChangeStep` (callback-prop)
+### vue API
+- `value`: String | Number
+- `linear`: Boolean
+- event `update:value` (emit)
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
+## Steps
+Category: Navigation
+A row of numbered steps that shows progress through a sequence of menu items.
+### ng API
+- `model`: UMenuItem[]
+- `activeIndex`: number
+- `readonly`: boolean
+- event `onSelect` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `activeIndex`: number | undefined
+- `readonly`: boolean | undefined
+- `className`: string | undefined
+- event `onSelect` (callback-prop)
+### vue API
+- `model`: Array
+- `readonly`: Boolean
+- `activeStep`: Number
+- event `select` (emit)
+### Accessibility
+
+## StyleClass
+Category: Misc
+A directive that toggles CSS classes on a target element when its host is clicked.
+### ng API
+- `uStyleClass`: string | undefined
+- `enterFromClass`: string | undefined
+- `enterActiveClass`: string | undefined
+- `enterToClass`: string | undefined
+- `leaveFromClass`: string | undefined
+- `leaveActiveClass`: string | undefined
+- `leaveToClass`: string | undefined
+- `toggleClass`: string | undefined
+- `hideOnOutsideClick`: boolean
+- `hideOnEscape`: boolean
+- `hideOnResize`: boolean
 
 ## Table
 Category: Data
@@ -392,6 +2903,242 @@ Keyboard navigation (ArrowDown/ArrowUp/Home/End) only operates within the curren
 ### Related components
 Paginator, Scroller
 
+## Tabs
+Category: Navigation
+A tabbed view in which one tab at a time shows its panel.
+### ng API
+- `value`: string | number | undefined
+- `selectOnFocus`: boolean
+- `tabindex`: number
+- `showNavigators`: boolean
+### react API
+- `activeIndex`: number | undefined
+- `tabIndex`: number | undefined
+- `scrollable`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onTabClose` (callback-prop)
+- event `onTabChange` (callback-prop)
+- event `onBeforeTabClose` (callback-prop)
+### vue API
+- `value`: String | Number
+- `lazy`: Boolean
+- `scrollable`: Boolean
+- `showNavigators`: Boolean
+- `tabindex`: Number
+- `selectOnFocus`: Boolean
+- event `update:value` (emit)
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
+## Tag
+Category: Misc
+A small label with a severity color, an optional icon and an optional rounded shape.
+### ng API
+- `severity`: "success" | "secondary" | "info" | "warn" | "warning" | "danger" | "contrast" | undefined
+- `value`: string | undefined
+- `icon`: string | undefined
+- `rounded`: boolean
+### react API
+- `severity`: "success" | "secondary" | "info" | "warn" | "warning" | "danger" | "contrast" | undefined
+- `value`: string | undefined
+- `icon`: React.ReactNode
+- `rounded`: boolean | undefined
+- `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+- `severity`: String
+- `value`: String
+- `icon`: String
+- `rounded`: Boolean
+
+## Terminal
+Category: Misc
+A command-line style surface that shows a prompt and the responses to entered commands.
+### ng API
+- `welcomeMessage`: string | undefined
+- `prompt`: string
+### react API
+- `welcomeMessage`: string | undefined
+- `prompt`: string | undefined
+- `className`: string | undefined
+### vue API
+- `welcomeMessage`: String
+- `prompt`: String
+### Accessibility
+
+## Textarea
+Category: Form
+A multi-line text input that can grow to fit its content.
+### ng API
+- `autoResize`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `uSize`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `invalid`: boolean | undefined
+- event `onResize` (output)
+### vue API
+- `autoResize`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `placeholder`: String
+### Accessibility
+
+## TieredMenu
+Category: Navigation
+A vertical menu whose items open cascading submenus, inline or as a popup
+### ng API
+- `model`: UMenuItem[]
+- `popup`: boolean
+- event `onItemSelect` (output)
+- event `onShow` (output)
+- event `onHide` (output)
+### react API
+- `model`: UMenuItem[] | undefined
+- `popup`: boolean | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### vue API
+- `model`: Array
+- `popup`: Boolean
+- event `item-select` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: menu, menuitem, separator
+
+## Timeline
+Category: Data
+A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+### ng API
+- `value`: T[]
+- `align`: "left" | "right" | "top" | "bottom"
+- `layout`: "vertical" | "horizontal"
+### react API
+- `value`: T[]
+- `align`: "left" | "right" | "top" | "bottom" | undefined
+- `layout`: "vertical" | "horizontal" | undefined
+- `content`: ((item: T) => React.ReactNode) | undefined
+- `opposite`: ((item: T) => React.ReactNode) | undefined
+- `marker`: ((item: T) => React.ReactNode) | undefined
+- `className`: string | undefined
+### vue API
+- `value`: Array
+- `align`: String
+- `layout`: String
+
+## Toast
+Category: Overlay
+Stacked notification messages that appear in a screen corner and close after a delay.
+### ng API
+- `key`: string | undefined
+- `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center"
+- `life`: number
+### react API
+- `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center" | undefined
+- `life`: number | undefined
+- `className`: string | undefined
+### vue API
+- `group`: String
+- `position`: String
+- `life`: Number
+### Accessibility
+Roles: alert
+
+## ToggleButton
+Category: Form
+A button that toggles between an on state and an off state, each with its own label.
+### ng API
+- `onLabel`: string
+- `offLabel`: string
+- `fluid`: boolean
+### react API
+- `checked`: boolean
+- `onLabel`: string | undefined
+- `offLabel`: string | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `inputId`: string | undefined
+- `autoFocus`: boolean | undefined
+- `tabIndex`: number | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### vue API
+- `onIcon`: String
+- `offIcon`: String
+- `onLabel`: String
+- `offLabel`: String
+- `readonly`: Boolean
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `fluid`: Boolean
+- event `change` (emit)
+### Accessibility
+
+## ToggleSwitch
+Category: Form
+A switch that toggles between a true value and a false value.
+### ng API
+- `trueValue`: unknown
+- `falseValue`: unknown
+- `tabindex`: number | undefined
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `required`: boolean
+- `readonly`: boolean
+- `invalid`: boolean
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- `autofocus`: boolean
+- event `onChange` (output)
+### vue API
+- `trueValue`: any
+- `falseValue`: any
+- `readonly`: Boolean
+- `tabindex`: Number
+- `inputId`: String
+- `inputClass`: String | Object
+- `inputStyle`: Object
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `invalid`: Boolean
+- event `change` (emit)
+### Accessibility
+Roles: switch
+
+## Toolbar
+Category: Container
+A container that arranges content in start, center and end regions.
+### ng API
+- `ariaLabelledBy`: string | undefined
+### react API
+- `ariaLabelledBy`: string | undefined
+- `start`: UToolbarRegion | undefined
+- `center`: UToolbarRegion | undefined
+- `end`: UToolbarRegion | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- `style`: React.CSSProperties | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+- `ariaLabelledby`: String
+### Accessibility
+Roles: toolbar
+
 ## Tooltip
 Category: Overlay
 Shows advisory content next to a host/target element on hover or focus. An attribute directive in Angular and Vue; a target-based component in React.
@@ -422,3 +3169,28 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `showDelay`: number
 - `hideDelay`: number
 - `autoHide`: boolean
+
+## TriStateCheckbox
+Category: Form
+A checkbox with three states: true, false and not selected.
+### react API
+- `value`: boolean | null
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `name`: string | undefined
+- `inputId`: string | undefined
+- `autoFocus`: boolean | undefined
+- `checkIcon`: React.ReactNode
+- `uncheckIcon`: React.ReactNode
+- `trueLabel`: string | undefined
+- `falseLabel`: string | undefined
+- `nullLabel`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
