@@ -434,6 +434,7 @@ A wrapper that renders its content only once it scrolls into view.
 ### react API
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
 - `pt`: PassThrough | undefined
 - `ptOptions`: PassThroughOptions | undefined
 - event `onLoad` (callback-prop)

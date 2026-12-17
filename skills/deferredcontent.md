@@ -22,6 +22,7 @@ frameworks: [react, vue]
 
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
 - `pt`: PassThrough | undefined
 - `ptOptions`: PassThroughOptions | undefined
 

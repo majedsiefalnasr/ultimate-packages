@@ -174,6 +174,11 @@ describe("UDeferredContent", () => {
     expect(pt.mock.calls.some(([options]) => options?.state?.loaded === true)).toBe(true);
   });
 
+  it("accepts unstyled without leaking it to the DOM", () => {
+    const { container } = renderAt(VIEWPORT_HEIGHT + 1, <UDeferredContent unstyled />);
+    expect(container.firstElementChild?.hasAttribute("unstyled")).toBe(false);
+  });
+
   it("does not use IntersectionObserver", () => {
     const observer = vi.fn();
     (globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver = observer;
