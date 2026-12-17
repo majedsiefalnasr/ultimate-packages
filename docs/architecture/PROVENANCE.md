@@ -640,7 +640,8 @@ Ticket #252 (spec #167) closes the React DataScroller Phase 4 gap rows against t
 - **Reference defect not copied.** PrimeReact leaves the window scroll listener attached when `loader` turns on; the effect here removes it (unit test counts add and remove calls).
 - **Style.** `data-scroller-style.ts` loses the `u-data-scroller-inline` root modifier; `u-data-scroller-content` carries the overflow. The empty-message colour keeps the pre-existing `--u-data-scroller-empty-color` fallback; moving it to Aura tokens is not part of this ticket.
 - **Browser checks.** `packages/react/e2e/data-scroller.spec.ts` ran in Chromium and passed: the inline content scrolls while header and footer keep their position (rows 6, 12), and scrolling the window to the bottom loads the next window (row 5, behaviour only). Row 5's geometry difference between body and documentElement is covered by the jsdom test, not a browser test. Firefox and WebKit were not run, and no visual baselines were added.
-- **Not done here.** The `@ultimate/component-metadata` record is left to #289, which adds records for components closed without one; `develop` already has `data-scroller.ts` and it needs a refresh for the new React surface when this branch meets `develop`. The component has no file-level manifest entry in `docs/architecture/provenance/react.json` (existing GAP-094 gap).
+- **Metadata.** The record added by #289 is refreshed for the new React surface, including `pt`, `ptOptions`, `unstyled`, the empty-message render function and semantic list roles. Its generated API page, Skill and LLM context are updated; the record count is unchanged.
+- **Not done here.** The component has no file-level manifest entry in `docs/architecture/provenance/react.json` (existing GAP-094 gap).
 
 ### L0b Chart source disclosure
 

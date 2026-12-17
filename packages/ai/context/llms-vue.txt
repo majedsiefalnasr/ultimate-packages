@@ -308,6 +308,8 @@ Roles: menu, menuitem, separator
 ## DataScroller
 Category: Data
 A list that loads more rows as the user scrolls, in the page or in its own container.
+### Accessibility
+Roles: list, listitem
 
 ## DataView
 Category: Data

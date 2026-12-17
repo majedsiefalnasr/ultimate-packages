@@ -1,6 +1,6 @@
 ---
 component: DataScroller
-metadataVersion: 1
+metadataVersion: 2
 frameworks: [react]
 ---
 
@@ -30,8 +30,11 @@ frameworks: [react]
 - `header`: React.ReactNode
 - `footer`: React.ReactNode
 - `itemTemplate`: (item: T, index: number) => React.ReactNode
-- `emptyMessage`: React.ReactNode
+- `emptyMessage`: React.ReactNode | ((props: UDataScrollerProps<T>) => React.ReactNode) (default: "No records found")
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### react events
 
@@ -48,6 +51,8 @@ frameworks: [react]
 ## Accessibility guidance
 
 <!-- ultimate:generated:start section="accessibility-guidance" -->
+
+Roles: list, listitem
 
 <!-- ultimate:generated:end section="accessibility-guidance" -->
 
