@@ -26,11 +26,26 @@ export const Default: Story = {
 export const Inline: Story = {
   args: {
     value: items,
-    rows: 5,
+    rows: 10,
     inline: true,
-    scrollHeight: "250px",
+    scrollHeight: "200px",
+    header: "Items",
+    footer: "End of list",
     itemTemplate: (item) => (
       <div key={item as string} style={{ padding: "0.5rem" }}>
+        {item as string}
+      </div>
+    ),
+  },
+};
+
+/** The window scrolls: the page is taller than the viewport, so loading follows window scroll. */
+export const WindowScroll: Story = {
+  args: {
+    value: items,
+    rows: 10,
+    itemTemplate: (item) => (
+      <div key={item as string} style={{ padding: "3rem" }}>
         {item as string}
       </div>
     ),

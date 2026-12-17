@@ -365,9 +365,14 @@ A list that loads more rows as the user scrolls, in the page or in its own conta
 - `header`: React.ReactNode
 - `footer`: React.ReactNode
 - `itemTemplate`: (item: T, index: number) => React.ReactNode
-- `emptyMessage`: React.ReactNode
+- `emptyMessage`: React.ReactNode | ((props: UDataScrollerProps<T>) => React.ReactNode)
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onLazyLoad` (callback-prop)
+### Accessibility
+Roles: list, listitem
 
 ## DataView
 Category: Data

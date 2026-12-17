@@ -2,15 +2,16 @@ import { SCHEMA_VERSION } from "@ultimate/component-schema";
 import type { ComponentMetadata } from "@ultimate/component-schema";
 
 /**
- * Ground truth for every field below (ticket #289):
+ * Ground truth for every field below (tickets #289 and #252):
  * - React: packages/react/src/data-scroller/data-scroller.tsx
  *
- * DataScroller exists only in React. It declares `value`, `rows` (default 0), `inline`, `lazy` and `loader`
- * (each default false), `buffer` (0.9), `scrollHeight`, `header`, `footer`, `itemTemplate`, `emptyMessage` and
- * `className`, and calls `onLazyLoad`. The source sets no role or aria attribute.
+ * DataScroller exists only in React. It renders a semantic list of items, with optional
+ * header and footer. `itemTemplate` is optional; without it the item itself renders.
+ * `emptyMessage` accepts a node or a function of the props. Native div attributes reach
+ * the root; `unstyled`, `pt` and `ptOptions` are declared component props.
  *
- * Deliberately not recorded: slots and projected templates, and the base-component inputs `pt`,
- * `ptOptions`, `unstyled` and `dt` that Angular and Vue inherit.
+ * Deliberately not recorded: inherited HTML attributes and the imperative ref handle
+ * (`load`, `reset`, `getElement`, `getContent`, `props`), which are outside the schema's API model.
  */
 export const DATA_SCROLLER_METADATA: ComponentMetadata = {
   name: "DataScroller",
@@ -18,7 +19,7 @@ export const DATA_SCROLLER_METADATA: ComponentMetadata = {
   description:
     "A list that loads more rows as the user scrolls, in the page or in its own container.",
   schemaVersion: SCHEMA_VERSION,
-  metadataVersion: 1,
+  metadataVersion: 2,
   packages: {
     react: {
       packageName: "@ultimate/react",
@@ -42,8 +43,16 @@ export const DATA_SCROLLER_METADATA: ComponentMetadata = {
           type: "(item: T, index: number) => React.ReactNode",
           required: false,
         },
-        { name: "emptyMessage", type: "React.ReactNode", required: false },
+        {
+          name: "emptyMessage",
+          type: "React.ReactNode | ((props: UDataScrollerProps<T>) => React.ReactNode)",
+          default: '"No records found"',
+          required: false,
+        },
         { name: "className", type: "string | undefined", required: false },
+        { name: "unstyled", type: "boolean | undefined", required: false },
+        { name: "pt", type: "PassThrough | undefined", required: false },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
       ],
       events: [
         {
@@ -55,5 +64,6 @@ export const DATA_SCROLLER_METADATA: ComponentMetadata = {
       ],
     },
   },
-  style: { componentName: "datascroller" },
+  accessibility: { verifiedRoles: ["list", "listitem"] },
+  style: { componentName: "data-scroller" },
 };
