@@ -62,3 +62,45 @@ export const WithContentVertical: Story = {
     `,
   }),
 };
+
+/** Solid, dashed and dotted rules with a label. */
+export const Types: Story = {
+  render: () => ({
+    components: { UDivider },
+    template: `
+      <div>
+        <UDivider type="solid"><b>solid</b></UDivider>
+        <UDivider type="dashed"><b>dashed</b></UDivider>
+        <UDivider type="dotted"><b>dotted</b></UDivider>
+      </div>
+    `,
+  }),
+};
+
+/** Label at the start, center and end of a horizontal rule. */
+export const AlignHorizontal: Story = {
+  render: () => ({
+    components: { UDivider },
+    template: `
+      <div>
+        <UDivider align="left"><b>left</b></UDivider>
+        <UDivider align="center"><b>center</b></UDivider>
+        <UDivider align="right"><b>right</b></UDivider>
+      </div>
+    `,
+  }),
+};
+
+/** Label at the top, center and bottom of a vertical rule. */
+export const AlignVertical: Story = {
+  render: () => ({
+    components: { UDivider },
+    template: `
+      <div style="display: flex; height: 8rem;">
+        <UDivider layout="vertical" align="top"><b>top</b></UDivider>
+        <UDivider layout="vertical" align="center"><b>center</b></UDivider>
+        <UDivider layout="vertical" align="bottom"><b>bottom</b></UDivider>
+      </div>
+    `,
+  }),
+};
