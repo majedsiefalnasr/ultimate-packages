@@ -1,34 +1,26 @@
 <template>
-  <div ref="container">
+  <div ref="container" v-bind="ptmi('root')">
     <slot v-if="loaded"></slot>
   </div>
 </template>
 
 <script>
 // Ultimate-owned adaptation of PrimeVue's `DeferredContent` component (see
-// .vendor-extracted/vue/deferredcontent/DeferredContent.vue). Confirmed
-// against real source: real PrimeVue/PrimeReact's own mechanism is NOT an
-// IntersectionObserver — it's a plain `window` `scroll` event listener
-// checking `getBoundingClientRect().top <= document.documentElement
-// .clientHeight` on every scroll tick (verified this task,
-// DeferredContent.vue's own `shouldLoad()`/`bindScrollListener()`). This
-// port deliberately deviates from that exact mechanism and uses an
-// IntersectionObserver instead — a strictly-better-practice equivalent of
-// the identical "has this element scrolled into view" question, matching
-// this task's own explicit expectation/test-mocking guidance — disclosed
-// here as a genuine mechanism swap, not silently presented as
-// verbatim-matching upstream. Once loaded, children render once and the
-// observer disconnects (children are never un-rendered again), matching
-// real source's own one-way `loaded` flag.
+// PrimeVue `deferredcontent/DeferredContent.vue`). Same trigger rule as
+// Prime: on mount, and on each window `scroll` until it fires, the slot
+// loads once the root's top edge is at or above the bottom of the viewport
+// (`document.documentElement.clientHeight >= rect.top`). A root already
+// above the viewport therefore loads at once, and a scroll inside a nested
+// scroller never triggers it. Loading is one-way.
 //
-// Deliberately excludes real source's `BaseComponent` tier extension —
-// DeferredContent is a pure structural wrapper with no styling surface of
-// its own in real source either (no dt()-backed style module), so this
-// port does not compose `createBaseComponent` for it, same "no CVA, no
-// style module" shape as real source's own minimal `BaseComponent`
-// extension (which itself carries no DeferredContent-specific styling).
+// Extends the base component, so `pt`, `ptOptions`, `unstyled` and `dt` are
+// inherited. Prime ships no stylesheet for this component, so the style
+// module is empty and `unstyled`/`dt` have no classes or tokens to act on.
+import { createBaseDeferredContent } from "./BaseDeferredContent";
+
 export default {
   name: "UDeferredContent",
+  extends: createBaseDeferredContent(),
   inheritAttrs: false,
   emits: ["load"],
   data() {
@@ -37,18 +29,39 @@ export default {
     };
   },
   mounted() {
-    if (this.loaded) return;
-    this.observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        this.loaded = true;
-        this.$emit("load");
-        this.observer.disconnect();
-      }
-    });
-    this.observer.observe(this.$refs.container);
+    if (!this.loaded) {
+      if (this.shouldLoad()) this.load();
+      else this.bindScrollListener();
+    }
   },
   beforeUnmount() {
-    this.observer?.disconnect();
+    this.unbindScrollListener();
+  },
+  methods: {
+    bindScrollListener() {
+      this.documentScrollListener = () => {
+        if (this.shouldLoad()) {
+          this.load();
+          this.unbindScrollListener();
+        }
+      };
+      window.addEventListener("scroll", this.documentScrollListener);
+    },
+    unbindScrollListener() {
+      if (this.documentScrollListener) {
+        window.removeEventListener("scroll", this.documentScrollListener);
+        this.documentScrollListener = null;
+      }
+    },
+    shouldLoad() {
+      if (this.loaded) return false;
+      const rect = this.$refs.container.getBoundingClientRect();
+      return document.documentElement.clientHeight >= rect.top;
+    },
+    load() {
+      this.loaded = true;
+      this.$emit("load");
+    },
   },
 };
 </script>

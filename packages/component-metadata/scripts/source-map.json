@@ -172,7 +172,10 @@
   },
   "DeferredContent": {
     "react": ["packages/react/src/deferred-content/deferred-content.tsx"],
-    "vue": ["packages/vue/src/deferred-content/DeferredContent.vue"]
+    "vue": [
+      "packages/vue/src/deferred-content/BaseDeferredContent.ts",
+      "packages/vue/src/deferred-content/DeferredContent.vue"
+    ]
   },
   "Dialog": {
     "ng": ["packages/ng/src/dialog/dialog.ts"],
