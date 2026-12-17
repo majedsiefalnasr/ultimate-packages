@@ -8,9 +8,8 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  *
  * DeferredContent exists in React and Vue only. It loads once, on mount or on a window scroll, when the
  * root's top edge is at or above the bottom of the viewport (the PrimeReact and PrimeVue rule). React
- * declares `children`, `className`, `pt` and `ptOptions` and calls `onLoad` with the scroll event, or
- * `undefined` on mount; native div attributes reach the root. Vue declares no props of its own (it inherits `pt`, `ptOptions`,
- * `unstyled` and `dt` from the base component) and emits `load` with the same payload. Prime ships no
+ * declares `children`, `className`, `pt` and `ptOptions` and calls `onLoad` with no argument; native div attributes reach the root. Vue declares no props of its own (it inherits `pt`, `ptOptions`,
+ * `unstyled` and `dt` from the base component) and emits `load` with no payload. Prime ships no
  * stylesheet for this component, so React has no `unstyled` or `dt`. Neither source sets a role or
  * aria attribute.
  *

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { storyUrl } from "./accessibility-envelope";
 
 /**
- * Real-browser checks for DeferredContent (ticket #253, React row 2). jsdom has
+ * Real-browser checks for DeferredContent (ticket #253). jsdom has
  * no layout, so these check Prime's trigger rule against real geometry.
  */
 test("React/DeferredContent: loads on window scroll once the root reaches the viewport", async ({

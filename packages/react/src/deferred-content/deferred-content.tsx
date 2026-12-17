@@ -11,8 +11,8 @@ export interface UDeferredContentProps extends Omit<
   "onLoad" | "children"
 > {
   children?: React.ReactNode;
-  /** Runs once, when the content loads. `event` is the window scroll event, or `undefined` on mount. */
-  onLoad?: (event?: Event) => void;
+  /** Runs once, when the content loads. */
+  onLoad?: () => void;
   className?: string;
   /** Attributes for the elements by section: root. */
   pt?: PassThrough;
@@ -35,7 +35,7 @@ export interface UDeferredContentRef {
  * nested scroller never triggers it. Loading is one-way.
  *
  * Prime has no stylesheet for this component, so there is no `unstyled` or
- * `dt` surface (Phase 4 rows 10 and 11 are N for React).
+ * `dt` surface.
  */
 export const UDeferredContent = React.forwardRef<UDeferredContentRef, UDeferredContentProps>(
   function UDeferredContent(props, ref) {
@@ -46,7 +46,10 @@ export const UDeferredContent = React.forwardRef<UDeferredContentRef, UDeferredC
     const onLoadRef = React.useRef(onLoad);
     onLoadRef.current = onLoad;
 
-    const { ptm } = createPassThrough("deferred-content", { props: { ...props, pt, ptOptions } });
+    const { ptm } = createPassThrough("deferred-content", {
+      props: { ...props, pt, ptOptions },
+      state: { loaded },
+    });
     const mergeProps = useMergeProps();
 
     React.useImperativeHandle(ref, () => ({ props, getElement: () => elementRef.current }));
@@ -57,15 +60,15 @@ export const UDeferredContent = React.forwardRef<UDeferredContentRef, UDeferredC
         if (loadedRef.current || !el) return false;
         return document.documentElement.clientHeight >= el.getBoundingClientRect().top;
       };
-      const load = (event?: Event): void => {
+      const load = (): void => {
         loadedRef.current = true;
         setLoaded(true);
-        onLoadRef.current?.(event);
+        onLoadRef.current?.();
       };
-      const onScroll = (event: Event): void => {
+      const onScroll = (): void => {
         if (shouldLoad()) {
           window.removeEventListener("scroll", onScroll);
-          load(event);
+          load();
         }
       };
 

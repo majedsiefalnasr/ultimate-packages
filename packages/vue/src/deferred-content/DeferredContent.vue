@@ -39,9 +39,9 @@ export default {
   },
   methods: {
     bindScrollListener() {
-      this.documentScrollListener = (event) => {
+      this.documentScrollListener = () => {
         if (this.shouldLoad()) {
-          this.load(event);
+          this.load();
           this.unbindScrollListener();
         }
       };
@@ -58,9 +58,9 @@ export default {
       const rect = this.$refs.container.getBoundingClientRect();
       return document.documentElement.clientHeight >= rect.top;
     },
-    load(event) {
+    load() {
       this.loaded = true;
-      this.$emit("load", event);
+      this.$emit("load");
     },
   },
 };

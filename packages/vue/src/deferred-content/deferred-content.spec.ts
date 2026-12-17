@@ -48,7 +48,7 @@ describe("UDeferredContent", () => {
     await wrapper.vm.$nextTick();
     expect(wrapper.find("span").text()).toBe("Loaded");
     expect(wrapper.emitted("load")).toHaveLength(1);
-    expect(wrapper.emitted("load")?.[0]).toEqual([undefined]);
+    expect(wrapper.emitted("load")?.[0]).toEqual([]);
     wrapper.unmount();
   });
 
@@ -59,7 +59,7 @@ describe("UDeferredContent", () => {
     wrapper.unmount();
   });
 
-  it("loads on a window scroll once the root enters the viewport, emitting the scroll event", async () => {
+  it("loads on a window scroll once the root enters the viewport", async () => {
     const wrapper = mountAt(VIEWPORT_HEIGHT + 500);
     placeAt(wrapper.element, VIEWPORT_HEIGHT + 500);
 
@@ -73,7 +73,7 @@ describe("UDeferredContent", () => {
     await wrapper.vm.$nextTick();
     expect(wrapper.find("span").exists()).toBe(true);
     expect(wrapper.emitted("load")).toHaveLength(1);
-    expect((wrapper.emitted("load")?.[0]?.[0] as Event).type).toBe("scroll");
+    expect(wrapper.emitted("load")?.[0]).toEqual([]);
     wrapper.unmount();
   });
 

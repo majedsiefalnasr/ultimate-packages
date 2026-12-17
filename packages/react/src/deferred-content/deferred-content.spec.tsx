@@ -54,8 +54,7 @@ describe("UDeferredContent", () => {
     );
     expect(container.querySelector("span")?.textContent).toBe("Loaded");
     expect(onLoad).toHaveBeenCalledTimes(1);
-    // Prime passes no event on the mount path.
-    expect(onLoad).toHaveBeenCalledWith(undefined);
+    expect(onLoad).toHaveBeenCalledWith();
   });
 
   it("loads on mount when the root is already above the viewport", () => {
@@ -68,7 +67,7 @@ describe("UDeferredContent", () => {
     expect(container.querySelector("span")?.textContent).toBe("Loaded");
   });
 
-  it("loads on a window scroll once the root enters the viewport, with the scroll event", () => {
+  it("loads on a window scroll once the root enters the viewport", () => {
     const onLoad = vi.fn();
     const { container } = renderAt(
       VIEWPORT_HEIGHT + 500,
@@ -91,7 +90,7 @@ describe("UDeferredContent", () => {
     });
     expect(container.querySelector("span")?.textContent).toBe("Loaded");
     expect(onLoad).toHaveBeenCalledTimes(1);
-    expect((onLoad.mock.calls[0]?.[0] as Event).type).toBe("scroll");
+    expect(onLoad).toHaveBeenCalledWith();
   });
 
   it("does not load from a scroll inside a nested scroller", () => {
@@ -144,6 +143,35 @@ describe("UDeferredContent", () => {
     expect(added).toBeDefined();
     unmount();
     expect(remove).toHaveBeenCalledWith("scroll", added?.[1]);
+  });
+
+  it("calls onLoad once under StrictMode", () => {
+    const onLoad = vi.fn();
+    const proto = HTMLDivElement.prototype;
+    const original = proto.getBoundingClientRect;
+    proto.getBoundingClientRect = () => ({ top: 10 }) as DOMRect;
+    try {
+      const { container } = render(
+        <React.StrictMode>
+          <UDeferredContent onLoad={onLoad}>
+            <span>Loaded</span>
+          </UDeferredContent>
+        </React.StrictMode>
+      );
+      expect(container.querySelector("span")).not.toBeNull();
+    } finally {
+      proto.getBoundingClientRect = original;
+    }
+    expect(onLoad).toHaveBeenCalledTimes(1);
+  });
+
+  it("passes the loaded state to pt functions", () => {
+    const pt = vi.fn((options?: { state?: { loaded?: boolean } }) => {
+      void options;
+      return {};
+    });
+    renderAt(10, <UDeferredContent pt={{ root: pt }} />);
+    expect(pt.mock.calls.some(([options]) => options?.state?.loaded === true)).toBe(true);
   });
 
   it("does not use IntersectionObserver", () => {
