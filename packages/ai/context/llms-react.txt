@@ -1,3 +1,141 @@
+## Accordion
+Category: Container
+A stack of collapsible panels where one or several can be open at a time.
+### react API
+- `panels`: UAccordionPanel[]
+- `multiple`: boolean | undefined
+- `value`: string | number | (string | number)[] | undefined
+- `defaultValue`: string | number | (string | number)[] | undefined
+- `className`: string | undefined
+- event `onValueChange` (callback-prop)
+- event `onTabOpen` (callback-prop)
+- event `onTabClose` (callback-prop)
+### Accessibility
+Roles: button, region
+
+## AccordionContent
+Category: Container
+The collapsible content region of an accordion panel.
+### Accessibility
+Roles: region
+
+## AccordionHeader
+Category: Container
+The clickable header of an accordion panel that toggles its content.
+### Accessibility
+Roles: button
+
+## AccordionPanel
+Category: Container
+One panel of an accordion, holding a header and its content.
+
+## AnimateOnScroll
+Category: Misc
+A directive that adds or removes CSS classes when its host enters or leaves the viewport.
+
+## AutoComplete
+Category: Form
+A text input that suggests matching options from a list supplied by the consumer.
+### react API
+- `value`: T | null
+- `suggestions`: T[] | undefined
+- `optionLabel`: string | ((item: T) => string) | undefined
+- `minLength`: number | undefined
+- `delay`: number | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `loading`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `showEmptyMessage`: boolean | undefined
+- `className`: string | undefined
+- `inputId`: string | undefined
+- `aria-label`: string | undefined
+- `completeMethod`: ((event: UAutoCompleteCompleteEvent) => void) | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### Accessibility
+Roles: combobox, listbox, option
+
+## AutoFocus
+Category: Misc
+A directive that moves focus to its host element when it renders.
+
+## Avatar
+Category: Misc
+Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
+### react API
+- `label`: string | undefined
+- `icon`: string | React.ReactNode | undefined
+- `image`: string | undefined
+- `imageAlt`: string | undefined
+- `imageFallback`: string | undefined
+- `size`: "normal" | "large" | "xlarge" | undefined
+- `shape`: "square" | "circle" | undefined
+- `ariaLabel`: string | undefined
+- `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onImageError` (callback-prop)
+### Accessibility
+
+## AvatarGroup
+Category: Misc
+A layout wrapper that groups avatars with an overlapping arrangement.
+### react API
+- `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
+## Badge
+Category: Misc
+A small status or count label with severity and size modifiers; an empty value renders a dot.
+### react API
+- `value`: string | number | null | undefined
+- `severity`: BadgeSeverity | null | undefined
+- `size`: "small" | "large" | "xlarge" | null | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
+## BlockUI
+Category: Misc
+A mask that blocks interaction with a region, or the whole screen, while it is busy.
+### react API
+- `blocked`: boolean | undefined
+- `autoZIndex`: boolean | undefined
+- `baseZIndex`: number | undefined
+- `fullScreen`: boolean | undefined
+- `children`: React.ReactNode
+- `template`: React.ReactNode | ((props: UBlockUIProps) => React.ReactNode) | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onBlocked` (callback-prop)
+- event `onUnblocked` (callback-prop)
+### Accessibility
+
+## Breadcrumb
+Category: Navigation
+A trail of links that shows where the current page sits in a hierarchy.
+### react API
+- `model`: UMenuItem[] | undefined
+- `home`: UMenuItem | undefined
+- `homeAriaLabel`: string | undefined
+- `className`: string | undefined
+- `separatorIcon`: React.ReactNode | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onItemClick` (callback-prop)
+### Accessibility
+Roles: separator
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -21,6 +159,69 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `visible`: boolean
 - `tooltip`: string | undefined
 - `tooltipOptions`: Record<string, unknown> | undefined
+
+## ButtonGroup
+Category: Misc
+A wrapper that visually joins adjacent buttons into one group.
+### react API
+- `children`: React.ReactNode
+- `className`: string | undefined
+### Accessibility
+Roles: group
+
+## Card
+Category: Container
+A content container with optional header, title, subtitle, content and footer sections.
+### react API
+- `header`: React.ReactNode
+- `title`: React.ReactNode
+- `subTitle`: React.ReactNode
+- `footer`: React.ReactNode
+- `children`: React.ReactNode
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
+## Carousel
+Category: Media
+A region that shows a window of items with previous and next buttons, page indicators and optional autoplay.
+### react API
+- `value`: T[]
+- `itemTemplate`: (item: T, index: number) => React.ReactNode
+- `numVisible`: number | undefined
+- `numScroll`: number | undefined
+- `circular`: boolean | undefined
+- `showIndicators`: boolean | undefined
+- `showNavigators`: boolean | undefined
+- `autoplayInterval`: number | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `page`: number | undefined
+- `className`: string | undefined
+- event `onPageChange` (callback-prop)
+### Accessibility
+Roles: region, group
+
+## CascadeSelect
+Category: Form
+A dropdown that picks one value from nested option groups shown as cascading lists.
+### react API
+- `value`: T | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionGroupChildren`: string | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: combobox, tree, treeitem, button
 
 ## Chart
 Category: Data
@@ -68,6 +269,168 @@ A checkbox rendered as a native input and a styled box. It holds a single checke
 - event `onFocus` (callback-prop)
 - event `onBlur` (callback-prop)
 
+## CheckboxGroup
+Category: Form
+A group that shares a name and invalid state with the checkboxes inside it.
+
+## Chip
+Category: Misc
+A compact element that shows a label, icon or image and can be removed.
+### react API
+- `label`: string | undefined
+- `icon`: string | undefined
+- `image`: string | undefined
+- `alt`: string | undefined
+- `disabled`: boolean | undefined
+- `removable`: boolean | undefined
+- `removeAriaLabel`: string | undefined
+- `removeIcon`: string | React.ReactNode | undefined
+- `template`: React.ReactNode | ((props: UChipProps) => React.ReactNode) | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onRemove` (callback-prop)
+- event `onImageError` (callback-prop)
+### Accessibility
+Roles: button
+
+## ColorPicker
+Category: Form
+A color selector with a saturation field and hue slider, shown inline or in a popup.
+### react API
+- `value`: UColorPickerValue | null | undefined
+- `format`: "hex" | "rgb" | "hsb" | undefined
+- `defaultColor`: string | undefined
+- `disabled`: boolean | undefined
+- `inline`: boolean | undefined
+- `appendTo`: HTMLElement | "self" | (() => HTMLElement) | null | undefined
+- `autoFocus`: boolean | undefined
+- `name`: string | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `inputClassName`: string | undefined
+- `inputStyle`: React.CSSProperties | undefined
+- `panelClassName`: string | undefined
+- `panelStyle`: React.CSSProperties | undefined
+- `tabIndex`: number | undefined
+- `transitionOptions`: MotionOptions | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+
+## ConfirmDialog
+Category: Overlay
+A modal dialog that asks the user to confirm an action, driven by the confirmation service.
+### react API
+- `group`: string | undefined
+### Accessibility
+Roles: alertdialog
+
+## ConfirmPopup
+Category: Overlay
+A popup anchored to an element that asks the user to confirm an action, driven by the confirmation service.
+### react API
+- `group`: string | undefined
+### Accessibility
+Roles: alertdialog
+
+## ContextMenu
+Category: Overlay
+A menu shown at the pointer on right-click, on a target element or on the whole document
+### react API
+- `model`: UContextMenuItem[]
+- `global`: boolean | undefined
+- `children`: React.ReactNode
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+- event `onItemSelect` (callback-prop)
+### Accessibility
+Roles: menu, menuitem, separator
+
+## DataScroller
+Category: Data
+A list that loads more rows as the user scrolls, in the page or in its own container.
+### react API
+- `value`: T[] | null | undefined
+- `rows`: number | undefined
+- `inline`: boolean | undefined
+- `lazy`: boolean | undefined
+- `loader`: boolean | undefined
+- `buffer`: number | undefined
+- `scrollHeight`: string | undefined
+- `header`: React.ReactNode
+- `footer`: React.ReactNode
+- `itemTemplate`: (item: T, index: number) => React.ReactNode
+- `emptyMessage`: React.ReactNode
+- `className`: string | undefined
+- event `onLazyLoad` (callback-prop)
+
+## DataView
+Category: Data
+A list or grid of items drawn with an item template, with optional paginator and lazy loading.
+### react API
+- `value`: T[]
+- `itemTemplate`: (item: T, layout: "list" | "grid") => React.ReactNode
+- `layout`: "list" | "grid" | undefined
+- `paginator`: boolean | undefined
+- `first`: number | undefined
+- `rows`: number | undefined
+- `totalRecords`: number | undefined
+- `rowsPerPageOptions`: number[] | undefined
+- `paginatorPosition`: "top" | "bottom" | "both" | undefined
+- `alwaysShowPaginator`: boolean | undefined
+- `currentPageReportTemplate`: string | undefined
+- `sortField`: string | undefined
+- `sortOrder`: 1 | -1 | undefined
+- `lazy`: boolean | undefined
+- `loading`: boolean | undefined
+- `loadingIcon`: React.ReactNode
+- `emptyMessage`: string | undefined
+- `dataKey`: string | undefined
+- `trackBy`: ((item: T, index: number) => React.Key) | undefined
+- `className`: string | undefined
+- event `onPageChange` (callback-prop)
+- event `onLazyLoad` (callback-prop)
+### Accessibility
+Roles: status, list, listitem
+
+## DatePicker
+Category: Form
+A date input with a calendar panel shown in an overlay.
+### react API
+- `value`: Date | null
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `minDate`: Date | undefined
+- `maxDate`: Date | undefined
+- `disabledDates`: Date[] | undefined
+- `showIcon`: boolean | undefined
+- `showClear`: boolean | undefined
+- `dayNames`: string[] | undefined
+- `monthNames`: string[] | undefined
+- `className`: string | undefined
+- `inputId`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onClear` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+Roles: dialog, grid, gridcell, button
+
+## DeferredContent
+Category: Container
+A wrapper that renders its content only once it scrolls into view.
+### react API
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onLoad` (callback-prop)
+
 ## Dialog
 Category: Overlay
 A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
@@ -90,6 +453,439 @@ A modal (or non-modal) overlay window that renders projected content above the p
 - `focusOnShow`: boolean
 - event `onHide` (callback-prop)
 
+## Divider
+Category: Misc
+A separator line, horizontal or vertical, with optional inline content.
+### react API
+- `layout`: "horizontal" | "vertical" | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+### Accessibility
+Roles: separator
+
+## Dock
+Category: Navigation
+A bar of icon actions placed against one edge of the screen.
+### react API
+- `model`: UMenuItem[] | undefined
+- `position`: "bottom" | "top" | "left" | "right" | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### Accessibility
+Roles: menu, none, menuitem
+
+## Drawer
+Category: Overlay
+A panel that slides in from an edge of the screen, optionally over a modal mask.
+### react API
+- `visible`: boolean
+- `header`: React.ReactNode
+- `position`: "left" | "right" | "top" | "bottom" | "full" | undefined
+- `modal`: boolean | undefined
+- `dismissible`: boolean | undefined
+- `closable`: boolean | undefined
+- `closeOnEscape`: boolean | undefined
+- `baseZIndex`: number | undefined
+- `children`: React.ReactNode
+- event `onHide` (callback-prop)
+### Accessibility
+Roles: complementary
+
+## DynamicDialog
+Category: Overlay
+A host that renders dialogs opened at runtime through the dialog service.
+
+## Fieldset
+Category: Container
+A grouping container with a legend that can optionally be collapsed.
+### react API
+- `legend`: React.ReactNode
+- `toggleable`: boolean | undefined
+- `collapsed`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+### Accessibility
+Roles: region
+
+## FileUpload
+Category: Form
+A file picker with a drop zone that lists chosen files and can upload them.
+### react API
+- `name`: string | undefined
+- `url`: string | undefined
+- `method`: "POST" | "PUT" | undefined
+- `multiple`: boolean | undefined
+- `accept`: string | undefined
+- `disabled`: boolean | undefined
+- `auto`: boolean | undefined
+- `withCredentials`: boolean | undefined
+- `maxFileSize`: number | undefined
+- `fileLimit`: number | undefined
+- `customUpload`: boolean | undefined
+- `chooseLabel`: string | undefined
+- `uploadLabel`: string | undefined
+- `cancelLabel`: string | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onSelect` (callback-prop)
+- event `onProgress` (callback-prop)
+- event `onUpload` (callback-prop)
+- event `onError` (callback-prop)
+- event `onClear` (callback-prop)
+- event `onRemove` (callback-prop)
+- event `onUploadHandler` (callback-prop)
+### Accessibility
+
+## FloatLabel
+Category: Form
+A wrapper that floats a label over, in or on its input when the input has focus or a value.
+### react API
+- `variant`: "in" | "over" | "on" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
+## Fluid
+Category: Container
+A wrapper that makes the form controls inside it fill the available width.
+
+## Galleria
+Category: Media
+An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
+### react API
+- `value`: T[]
+- `activeIndex`: number | undefined
+- `itemTemplate`: (item: T) => React.ReactNode
+- `thumbnailTemplate`: ((item: T) => React.ReactNode) | undefined
+- `showItemNavigators`: boolean | undefined
+- `showThumbnails`: boolean | undefined
+- `circular`: boolean | undefined
+- `autoplayInterval`: number | undefined
+- `fullScreen`: boolean | undefined
+- `fullScreenActive`: boolean | undefined
+- `className`: string | undefined
+- event `onActiveIndexChange` (callback-prop)
+- event `onFullScreenActiveChange` (callback-prop)
+### Accessibility
+Roles: region, dialog, button
+
+## IconField
+Category: Form
+A wrapper that positions an icon inside an input, on the left or the right.
+### react API
+- `iconPosition`: "left" | "right" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
+## IftaLabel
+Category: Form
+A wrapper that places a label inside the top edge of its input.
+
+## Image
+Category: Media
+An image that can open in a full-screen preview with zoom and rotate controls.
+### react API
+- `src`: string | undefined
+- `alt`: string | undefined
+- `width`: string | undefined
+- `height`: string | undefined
+- `preview`: boolean | undefined
+- `className`: string | undefined
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+- event `onImageError` (callback-prop)
+### Accessibility
+Roles: dialog
+
+## ImageCompare
+Category: Media
+Two images stacked with a slider that reveals more of one or the other.
+### Accessibility
+
+## InlineMessage
+Category: Misc
+A compact message with a severity icon, shown next to the field it describes.
+### Accessibility
+Roles: alert
+
+## Inplace
+Category: Misc
+A region that shows display content and switches to edit content on activation.
+### react API
+- `active`: boolean | undefined
+- `disabled`: boolean | undefined
+- `preventClick`: boolean | undefined
+- `display`: React.ReactNode
+- `children`: (closeCallback: (event?: React.SyntheticEvent) => void) => React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+- event `onOpen` (callback-prop)
+- event `onClose` (callback-prop)
+### Accessibility
+Roles: button
+
+## InputChips
+Category: Form
+A text input that turns typed entries into removable chips.
+### react API
+- `value`: string[]
+- `max`: number | undefined
+- `separator`: string | undefined
+- `allowDuplicate`: boolean | undefined
+- `addOnBlur`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `placeholder`: string | undefined
+- `inputId`: string | undefined
+- `name`: string | undefined
+- `aria-label`: string | undefined
+- `aria-labelledby`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onAdd` (callback-prop)
+- event `onRemove` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: listbox, option
+
+## InputGroup
+Category: Form
+A wrapper that joins inputs, buttons and addons into one visual group.
+### react API
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
+## InputMask
+Category: Form
+A text input that formats what is typed according to a mask pattern.
+### react API
+- `value`: string | null | undefined
+- `mask`: string
+- `slotChar`: string | undefined
+- `autoClear`: boolean | undefined
+- `characterPattern`: string | undefined
+- `keepBuffer`: boolean | undefined
+- `unmask`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onComplete` (callback-prop)
+### Accessibility
+
+## InputNumber
+Category: Form
+A numeric input with locale-aware formatting, limits, steps and optional buttons.
+### react API
+- `value`: number | null | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `mode`: "decimal" | "currency" | "percent" | undefined
+- `currency`: string | undefined
+- `locale`: string | undefined
+- `useGrouping`: boolean | undefined
+- `minFractionDigits`: number | undefined
+- `maxFractionDigits`: number | undefined
+- `prefix`: string | undefined
+- `suffix`: string | undefined
+- `format`: boolean | undefined
+- `allowEmpty`: boolean | undefined
+- `showButtons`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `fluid`: boolean | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `placeholder`: string | undefined
+- `className`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- event `onValueChange` (callback-prop)
+### Accessibility
+Roles: spinbutton
+
+## InputOtp
+Category: Form
+A row of single-character inputs for entering a one-time code.
+### react API
+- `value`: string | undefined
+- `length`: number | undefined
+- `mask`: boolean | undefined
+- `integerOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+
+## InputSwitch
+Category: Form
+A toggle switch for a true or false choice, backed by a checkbox input.
+### react API
+- `checked`: unknown
+- `trueValue`: unknown
+- `falseValue`: unknown
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `name`: string | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `autoFocus`: boolean | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: switch
+
+## InputText
+Category: Form
+A single-line text input with variant, size, fluid and invalid styling.
+### react API
+- `value`: string | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+
+## InputTextarea
+Category: Form
+A multi-line text input.
+### react API
+- `value`: string | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `size`: "small" | "large" | undefined
+- `fluid`: boolean | undefined
+- `autoResize`: boolean | undefined
+- `inputRef`: React.Ref<HTMLTextAreaElement> | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+
+## KeyFilter
+Category: Misc
+A directive that limits which characters can be typed or pasted into an input.
+
+## Knob
+Category: Form
+A circular dial that selects a number in a range by dragging or with the keyboard.
+### react API
+- `value`: number
+- `size`: number | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `strokeWidth`: number | undefined
+- `showValue`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `tabIndex`: number | undefined
+- `valueTemplate`: UKnobValueTemplate | undefined
+- `valueColor`: string | undefined
+- `rangeColor`: string | undefined
+- `textColor`: string | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+Roles: slider
+
+## Listbox
+Category: Form
+An always-visible list that selects one or several options, with an optional filter.
+### react API
+- `value`: T | T[] | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `disabled`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- `aria-label`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelectionChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## MegaMenu
+Category: Navigation
+A horizontal menu whose root items open panels of grouped columns
+### react API
+- `model`: UMegaMenuItem[] | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### Accessibility
+Roles: menubar, menu, menuitem, none, presentation
+
+## Mention
+Category: Form
+A textarea that suggests items when the user types a trigger character such as @.
+### react API
+- `value`: string | undefined
+- `defaultValue`: string | undefined
+- `suggestions`: T[] | undefined
+- `field`: string | string[] | undefined
+- `trigger`: string | string[] | undefined
+- `delay`: number | undefined
+- `autoHighlight`: boolean | undefined
+- `scrollHeight`: string | undefined
+- `itemTemplate`: React.ReactNode | ((suggestion: T, options: UMentionItemTemplateOptions) => React.ReactNode) | undefined
+- `headerTemplate`: React.ReactNode | ((props: UMentionProps<T>) => React.ReactNode) | undefined
+- `footerTemplate`: React.ReactNode | ((props: UMentionProps<T>) => React.ReactNode) | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLTextAreaElement> | undefined
+- `inputClassName`: string | undefined
+- `inputStyle`: React.CSSProperties | undefined
+- `panelClassName`: string | undefined
+- `panelStyle`: React.CSSProperties | undefined
+- `transitionOptions`: MotionOptions | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onInput` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onSearch` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -108,6 +904,137 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - event `onShow` (callback-prop)
 - event `onHide` (callback-prop)
 
+## Menubar
+Category: Navigation
+A horizontal bar of menu items whose entries can open nested submenus
+### react API
+- `model`: UMenuItem[] | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### Accessibility
+Roles: menubar, menu, menuitem, separator
+
+## Message
+Category: Misc
+An inline message with a severity, an optional icon and an optional close button.
+### react API
+- `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast" | undefined
+- `closable`: boolean | undefined
+- `icon`: React.ReactNode
+- `closeIcon`: React.ReactNode
+- `life`: number | undefined
+- `closeAriaLabel`: string | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onClose` (callback-prop)
+### Accessibility
+Roles: alert
+
+## MeterGroup
+Category: Data
+A bar that shows several values as proportions of a total, horizontally or vertically.
+### react API
+- `value`: UMeterItem[] | undefined
+- `min`: number | undefined
+- `max`: number | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `className`: string | undefined
+### Accessibility
+Roles: meter
+
+## MultiSelect
+Category: Form
+A dropdown that picks several options from a list shown in an overlay, with an optional select-all toggle.
+### react API
+- `value`: T[]
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean | undefined
+- `showToggleAll`: boolean | undefined
+- `maxSelectedLabels`: number | undefined
+- `selectedItemsLabel`: string | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelectionChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
+## MultiStateCheckbox
+Category: Form
+A checkbox that cycles through a list of options instead of two states.
+### react API
+- `value`: V | null
+- `options`: T[]
+- `optionValue`: string | undefined
+- `optionLabel`: string | undefined
+- `optionIcon`: ((option: T) => React.ReactNode) | undefined
+- `empty`: boolean | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `name`: string | undefined
+- `autoFocus`: boolean | undefined
+- `nullLabel`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: checkbox
+
+## OrderList
+Category: Data
+A list whose items the user reorders with move buttons, keyboard or drag and drop.
+### react API
+- `value`: T[]
+- `autoOptionFocus`: boolean | undefined
+- `focusOnHover`: boolean | undefined
+- `tabIndex`: number | undefined
+- `listStyle`: React.CSSProperties | undefined
+- `itemTemplate`: (item: T) => React.ReactNode
+- `dataKey`: string | undefined
+- `filter`: boolean | undefined
+- `filterBy`: string | undefined
+- `filterMatchMode`: MatchMode | undefined
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean | undefined
+- `breakpoint`: string | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## OrganizationChart
+Category: Data
+A tree diagram of nodes with optional selection and collapsible branches.
+### react API
+- `value`: OrganizationChartNodeData[]
+- `selectionMode`: SelectionMode | undefined
+- `selection`: OrganizationChartNodeData | OrganizationChartNodeData[] | null | undefined
+- `className`: string | undefined
+- event `onSelectionChange` (callback-prop)
+### Accessibility
+Roles: tree, treeitem, group
+
+## OverlayBadge
+Category: Misc
+A wrapper that overlays a badge on the corner of its content.
+
 ## Paginator
 Category: Data
 A page-navigation control (first/prev/next/last plus numbered page links) driven by first/rows/totalRecords, used standalone or composed inside Table/DataView for paging.
@@ -117,6 +1044,195 @@ A page-navigation control (first/prev/next/last plus numbered page links) driven
 - `totalRecords`: number
 - `pageLinkSize`: number
 - event `onPageChange` (callback-prop)
+
+## Panel
+Category: Container
+A titled content container that can optionally be collapsed.
+### react API
+- `header`: React.ReactNode
+- `toggleable`: boolean | undefined
+- `collapsed`: boolean | undefined
+- `showHeader`: boolean | undefined
+- `footer`: React.ReactNode
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onToggle` (callback-prop)
+### Accessibility
+Roles: region
+
+## PanelMenu
+Category: Navigation
+A vertical tree of menu items whose branches expand in place
+### react API
+- `model`: UMenuItem[] | undefined
+- `multiple`: boolean | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+### Accessibility
+Roles: tree, treeitem
+
+## Password
+Category: Form
+A password input with an optional strength meter and a show/hide toggle.
+### react API
+- `value`: string | undefined
+- `feedback`: boolean | undefined
+- `toggleMask`: boolean | undefined
+- `promptLabel`: string | undefined
+- `weakLabel`: string | undefined
+- `mediumLabel`: string | undefined
+- `strongLabel`: string | undefined
+- `mediumRegex`: string | undefined
+- `strongRegex`: string | undefined
+- `fluid`: boolean | undefined
+- `className`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: button, dialog
+
+## PickList
+Category: Data
+Two lists, source and target, between which the user moves items with buttons, keyboard or drag and drop.
+### react API
+- `source`: T[]
+- `target`: T[]
+- `itemTemplate`: (item: T) => React.ReactNode
+- `showSourceFilter`: boolean | undefined
+- `showTargetFilter`: boolean | undefined
+- `showSourceControls`: boolean | undefined
+- `showTargetControls`: boolean | undefined
+- `sourceHeader`: React.ReactNode
+- `targetHeader`: React.ReactNode
+- `sourceStyle`: React.CSSProperties | undefined
+- `targetStyle`: React.CSSProperties | undefined
+- `dataKey`: string | undefined
+- `filter`: boolean | undefined
+- `filterBy`: string | undefined
+- `filterMatchMode`: MatchMode | undefined
+- `filterLocale`: string | undefined
+- `dragdrop`: boolean | undefined
+- `metaKeySelection`: boolean | undefined
+- `breakpoint`: string | undefined
+- `className`: string | undefined
+- event `onSourceChange` (callback-prop)
+- event `onTargetChange` (callback-prop)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## Popover
+Category: Overlay
+A floating dialog anchored to a trigger and shown or hidden imperatively.
+### react API
+- `dismissable`: boolean | undefined
+- `children`: React.ReactNode
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+Roles: dialog
+
+## ProgressBar
+Category: Misc
+A horizontal bar showing a determinate percentage or an indeterminate busy state.
+### react API
+- `value`: number | undefined
+- `showValue`: boolean | undefined
+- `unit`: string | undefined
+- `mode`: "determinate" | "indeterminate" | undefined
+- `className`: string | undefined
+### Accessibility
+Roles: progressbar
+
+## ProgressSpinner
+Category: Misc
+A circular spinner that signals an indeterminate busy state.
+### react API
+- `strokeWidth`: string | undefined
+- `fill`: string | undefined
+- `animationDuration`: string | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+### Accessibility
+Roles: progressbar
+
+## RadioButton
+Category: Form
+A single radio input that selects one value within a named group.
+### react API
+- `checked`: boolean
+- `value`: unknown
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `required`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "outlined" | "filled" | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `inputId`: string | undefined
+- `inputRef`: React.Ref<HTMLInputElement> | undefined
+- `tabIndex`: number | undefined
+- `autoFocus`: boolean | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+
+## Rating
+Category: Form
+A row of stars that selects a whole-number rating.
+### react API
+- `value`: number | null | undefined
+- `stars`: number | undefined
+- `readOnly`: boolean | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `cancel`: boolean | undefined
+- `name`: string | undefined
+- `onIcon`: URatingIcon | undefined
+- `offIcon`: URatingIcon | undefined
+- `cancelIcon`: URatingIcon | undefined
+- `onIconProps`: URatingIconProps | undefined
+- `offIconProps`: URatingIconProps | undefined
+- `cancelIconProps`: URatingIconProps | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+Roles: radio, group
+
+## Ripple
+Category: Misc
+A directive that adds a ripple effect to an element on pointer press.
+
+## ScrollPanel
+Category: Container
+A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
+### react API
+- `step`: number | undefined
+- `className`: string | undefined
+- `children`: React.ReactNode
+### Accessibility
+Roles: scrollbar
+
+## ScrollTop
+Category: Misc
+A floating button that appears after the user scrolls and scrolls back to the top.
+### react API
+- `target`: "window" | "parent" | undefined
+- `threshold`: number | undefined
+- `behavior`: "auto" | "smooth" | undefined
+- `buttonAriaLabel`: string | undefined
+- `className`: string | undefined
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
 
 ## Scroller
 Category: Data
@@ -129,6 +1245,168 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `lazy`: boolean
 - `loading`: boolean
 - event `onLazyLoad` (callback-prop)
+
+## Select
+Category: Form
+A single-choice dropdown that picks one option from a list shown in an overlay.
+### react API
+- `value`: T | null
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `placeholder`: string | undefined
+- `disabled`: boolean | undefined
+- `fluid`: boolean | undefined
+- `filter`: boolean | undefined
+- `filterPlaceholder`: string | undefined
+- `showClear`: boolean | undefined
+- `emptyMessage`: string | undefined
+- `className`: string | undefined
+- `inputId`: string | undefined
+- `aria-label`: string | undefined
+- event `onChange` (callback-prop)
+- event `onSelect` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+- event `onClear` (callback-prop)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
+## SelectButton
+Category: Form
+A group of toggle buttons that selects one option, or several.
+### react API
+- `value`: T
+- `options`: unknown[]
+- `optionLabel`: string | ((item: unknown) => string) | undefined
+- `optionValue`: string | ((item: unknown) => unknown) | undefined
+- `optionDisabled`: string | ((item: unknown) => boolean) | undefined
+- `multiple`: boolean | undefined
+- `allowEmpty`: boolean | undefined
+- `disabled`: boolean | undefined
+- `className`: string | undefined
+- `aria-labelledby`: string | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+Roles: group
+
+## Skeleton
+Category: Misc
+A placeholder shape shown while content loads, with an optional wave animation.
+### react API
+- `shape`: "rectangle" | "circle" | undefined
+- `animation`: "wave" | "none" | undefined
+- `borderRadius`: string | undefined
+- `size`: string | undefined
+- `width`: string | undefined
+- `height`: string | undefined
+- `className`: string | undefined
+### Accessibility
+
+## Slider
+Category: Form
+A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+### react API
+- `value`: number | number[]
+- `min`: number | undefined
+- `max`: number | undefined
+- `step`: number | undefined
+- `range`: boolean | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `disabled`: boolean | undefined
+- `invalid`: boolean | undefined
+- `tabIndex`: number | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onSlideEnd` (callback-prop)
+### Accessibility
+Roles: slider
+
+## SpeedDial
+Category: Navigation
+A floating button that reveals a set of action items in a line or an arc.
+### react API
+- `model`: UMenuItem[] | undefined
+- `icon`: string | undefined
+- `direction`: USpeedDialDirection | undefined
+- `type`: USpeedDialType | undefined
+- `radius`: number | undefined
+- `transitionDelay`: number | undefined
+- `mask`: boolean | undefined
+- `disabled`: boolean | undefined
+- `closeOnEscape`: boolean | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- event `onVisibleChange` (callback-prop)
+- event `onClick` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+Roles: menu, none, menuitem
+
+## SplitButton
+Category: Primitive
+A button with a default action and an attached dropdown of further actions.
+### react API
+- `model`: UMenuItem[] | undefined
+- `label`: string | undefined
+- `icon`: React.ReactNode
+- `iconPos`: "left" | "right" | "top" | "bottom" | undefined
+- `severity`: "secondary" | "success" | "info" | "warning" | "danger" | "help" | "contrast" | undefined
+- `text`: boolean | undefined
+- `outlined`: boolean | undefined
+- `size`: "small" | "large" | undefined
+- `disabled`: boolean | undefined
+- `className`: string | undefined
+- event `onClick` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+
+## Splitter
+Category: Container
+Resizable panels separated by draggable gutters, laid out horizontally or vertically.
+### react API
+- `panels`: USplitterPanelConfig[]
+- `layout`: "horizontal" | "vertical" | undefined
+- `gutterSize`: number | undefined
+- `step`: number | undefined
+- `className`: string | undefined
+- event `onResizeStart` (callback-prop)
+- event `onResizeEnd` (callback-prop)
+### Accessibility
+Roles: separator
+
+## Stepper
+Category: Navigation
+A step sequence in which one step at a time is active and shows its panel.
+### react API
+- `activeStep`: number | undefined
+- `linear`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onChangeStep` (callback-prop)
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
+## Steps
+Category: Navigation
+A row of numbered steps that shows progress through a sequence of menu items.
+### react API
+- `model`: UMenuItem[] | undefined
+- `activeIndex`: number | undefined
+- `readonly`: boolean | undefined
+- `className`: string | undefined
+- event `onSelect` (callback-prop)
+### Accessibility
+
+## StyleClass
+Category: Misc
+A directive that toggles CSS classes on a target element when its host is clicked.
 
 ## Table
 Category: Data
@@ -179,6 +1457,125 @@ Keyboard navigation (ArrowDown/ArrowUp/Home/End) only operates within the curren
 ### Related components
 Paginator, Scroller
 
+## Tabs
+Category: Navigation
+A tabbed view in which one tab at a time shows its panel.
+### react API
+- `activeIndex`: number | undefined
+- `tabIndex`: number | undefined
+- `scrollable`: boolean | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- event `onTabClose` (callback-prop)
+- event `onTabChange` (callback-prop)
+- event `onBeforeTabClose` (callback-prop)
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
+## Tag
+Category: Misc
+A small label with a severity color, an optional icon and an optional rounded shape.
+### react API
+- `severity`: "success" | "secondary" | "info" | "warn" | "warning" | "danger" | "contrast" | undefined
+- `value`: string | undefined
+- `icon`: React.ReactNode
+- `rounded`: boolean | undefined
+- `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+
+## Terminal
+Category: Misc
+A command-line style surface that shows a prompt and the responses to entered commands.
+### react API
+- `welcomeMessage`: string | undefined
+- `prompt`: string | undefined
+- `className`: string | undefined
+### Accessibility
+
+## Textarea
+Category: Form
+A multi-line text input that can grow to fit its content.
+### Accessibility
+
+## TieredMenu
+Category: Navigation
+A vertical menu whose items open cascading submenus, inline or as a popup
+### react API
+- `model`: UMenuItem[] | undefined
+- `popup`: boolean | undefined
+- `className`: string | undefined
+- event `onItemSelect` (callback-prop)
+- event `onShow` (callback-prop)
+- event `onHide` (callback-prop)
+### Accessibility
+Roles: menu, menuitem, separator
+
+## Timeline
+Category: Data
+A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+### react API
+- `value`: T[]
+- `align`: "left" | "right" | "top" | "bottom" | undefined
+- `layout`: "vertical" | "horizontal" | undefined
+- `content`: ((item: T) => React.ReactNode) | undefined
+- `opposite`: ((item: T) => React.ReactNode) | undefined
+- `marker`: ((item: T) => React.ReactNode) | undefined
+- `className`: string | undefined
+
+## Toast
+Category: Overlay
+Stacked notification messages that appear in a screen corner and close after a delay.
+### react API
+- `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center" | undefined
+- `life`: number | undefined
+- `className`: string | undefined
+### Accessibility
+Roles: alert
+
+## ToggleButton
+Category: Form
+A button that toggles between an on state and an off state, each with its own label.
+### react API
+- `checked`: boolean
+- `onLabel`: string | undefined
+- `offLabel`: string | undefined
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `name`: string | undefined
+- `id`: string | undefined
+- `inputId`: string | undefined
+- `autoFocus`: boolean | undefined
+- `tabIndex`: number | undefined
+- `className`: string | undefined
+- event `onChange` (callback-prop)
+### Accessibility
+
+## ToggleSwitch
+Category: Form
+A switch that toggles between a true value and a false value.
+### Accessibility
+Roles: switch
+
+## Toolbar
+Category: Container
+A container that arranges content in start, center and end regions.
+### react API
+- `ariaLabelledBy`: string | undefined
+- `start`: UToolbarRegion | undefined
+- `center`: UToolbarRegion | undefined
+- `end`: UToolbarRegion | undefined
+- `children`: React.ReactNode
+- `className`: string | undefined
+- `style`: React.CSSProperties | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### Accessibility
+Roles: toolbar
+
 ## Tooltip
 Category: Overlay
 Shows advisory content next to a host/target element on hover or focus. An attribute directive in Angular and Vue; a target-based component in React.
@@ -195,3 +1592,28 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `baseZIndex`: number | undefined
 - `id`: string | undefined
 - `className`: string | undefined
+
+## TriStateCheckbox
+Category: Form
+A checkbox with three states: true, false and not selected.
+### react API
+- `value`: boolean | null
+- `disabled`: boolean | undefined
+- `readOnly`: boolean | undefined
+- `invalid`: boolean | undefined
+- `variant`: "filled" | "outlined" | undefined
+- `name`: string | undefined
+- `inputId`: string | undefined
+- `autoFocus`: boolean | undefined
+- `checkIcon`: React.ReactNode
+- `uncheckIcon`: React.ReactNode
+- `trueLabel`: string | undefined
+- `falseLabel`: string | undefined
+- `nullLabel`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
