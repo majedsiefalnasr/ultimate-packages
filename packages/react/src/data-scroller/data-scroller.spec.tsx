@@ -41,7 +41,7 @@ describe("UDataScroller", () => {
         itemTemplate={(item) => <div key={item as string}>{item as string}</div>}
       />
     );
-    const root = container.querySelector(".u-data-scroller") as HTMLElement;
+    const root = container.querySelector(".u-data-scroller-content") as HTMLElement;
     Object.defineProperty(root, "scrollHeight", { value: 1000, configurable: true });
     Object.defineProperty(root, "clientHeight", { value: 100, configurable: true });
     Object.defineProperty(root, "scrollTop", { value: 850, configurable: true });
@@ -101,5 +101,133 @@ describe("UDataScroller", () => {
     });
     expect(screen.queryByText("Item 6")).not.toBeInTheDocument();
     expect(screen.getByText("Item 1")).toBeInTheDocument();
+  });
+
+  const tpl = (item: unknown) => <span>{item as string}</span>;
+
+  it("restarts at the first window when value is replaced (row 3)", () => {
+    const ref = React.createRef<UDataScrollerRef>();
+    const { rerender } = render(
+      <UDataScroller ref={ref} value={items} rows={5} itemTemplate={tpl} />
+    );
+    act(() => ref.current?.load());
+    expect(screen.getByText("Item 10")).toBeInTheDocument();
+    rerender(<UDataScroller ref={ref} value={[...items].reverse()} rows={5} itemTemplate={tpl} />);
+    expect(screen.getByText("Item 20")).toBeInTheDocument();
+    expect(screen.queryByText("Item 10")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(5);
+  });
+
+  it("uses the largest document height for the window threshold (row 5)", () => {
+    render(<UDataScroller value={items} rows={5} itemTemplate={tpl} buffer={0.5} />);
+    Object.defineProperty(document.body, "scrollHeight", { value: 2000, configurable: true });
+    Object.defineProperty(document.documentElement, "scrollHeight", {
+      value: 500,
+      configurable: true,
+    });
+    Object.defineProperty(window, "innerHeight", { value: 200, configurable: true });
+    Object.defineProperty(window, "scrollY", { value: 700, configurable: true });
+    fireEvent.scroll(window);
+    // body is the tallest: threshold is 2000 * 0.5 - 200 = 800, so 700 does not load
+    expect(screen.queryByText("Item 6")).not.toBeInTheDocument();
+    Object.defineProperty(window, "scrollY", { value: 900, configurable: true });
+    fireEvent.scroll(window);
+    expect(screen.getByText("Item 6")).toBeInTheDocument();
+    Object.defineProperty(document.body, "scrollHeight", { value: 0, configurable: true });
+  });
+
+  it("scrolls the content element, with header and footer outside it (rows 6, 12, 14)", () => {
+    const { container } = render(
+      <UDataScroller
+        value={items}
+        rows={5}
+        inline
+        scrollHeight="120px"
+        header="Head"
+        footer="Foot"
+        itemTemplate={tpl}
+      />
+    );
+    const content = container.querySelector(".u-data-scroller-content") as HTMLElement;
+    expect(content.style.maxHeight).toBe("120px");
+    expect(content.querySelector("ul")).not.toBeNull();
+    expect(content).not.toContainElement(screen.getByText("Head"));
+    expect(content).not.toContainElement(screen.getByText("Foot"));
+    expect(screen.getAllByRole("listitem")).toHaveLength(5);
+  });
+
+  it("exposes DOM access and props on the ref (row 10)", () => {
+    const ref = React.createRef<UDataScrollerRef>();
+    render(<UDataScroller ref={ref} value={items} rows={5} id="ds" itemTemplate={tpl} />);
+    expect(ref.current?.getElement()).toBe(document.getElementById("ds"));
+    expect(ref.current?.getContent()?.className).toContain("u-data-scroller-content");
+    expect(ref.current?.props.rows).toBe(5);
+  });
+
+  it("renders the raw item without a template; a template wins when given (row 11)", () => {
+    const { rerender } = render(<UDataScroller value={["a", "b"]} rows={2} />);
+    expect(screen.getByText("a")).toBeInTheDocument();
+    rerender(
+      <UDataScroller value={["a", "b"]} rows={2} itemTemplate={(i) => <b>T-{i as string}</b>} />
+    );
+    expect(screen.getByText("T-a")).toBeInTheDocument();
+  });
+
+  it("accepts a function empty message inside a list item (rows 13, 14)", () => {
+    render(<UDataScroller value={[]} rows={2} emptyMessage={() => "Custom empty"} />);
+    expect(screen.getByRole("listitem")).toHaveTextContent("Custom empty");
+  });
+
+  it("forwards root attributes (row 15)", () => {
+    render(
+      <UDataScroller
+        value={items}
+        rows={2}
+        id="x"
+        aria-label="Feed"
+        data-foo="1"
+        style={{ color: "red" }}
+      />
+    );
+    const root = document.getElementById("x") as HTMLElement;
+    expect(root).toHaveAttribute("aria-label", "Feed");
+    expect(root).toHaveAttribute("data-foo", "1");
+    expect(root.style.color).toBe("red");
+  });
+
+  it("applies pt sections and drops classes when unstyled (rows 16, 17)", () => {
+    const { container } = render(
+      <UDataScroller
+        value={items}
+        rows={2}
+        header="H"
+        footer="F"
+        pt={{
+          root: { "data-r": "1" },
+          list: { "data-l": "1" },
+          item: { "data-i": "1" },
+          header: { "data-h": "1" },
+          footer: { "data-f": "1" },
+          content: { "data-c": "1" },
+        }}
+      />
+    );
+    for (const k of ["r", "l", "i", "h", "f", "c"]) {
+      expect(container.querySelector(`[data-${k}="1"]`)).not.toBeNull();
+    }
+    const { container: bare } = render(<UDataScroller value={items} rows={2} unstyled />);
+    expect(bare.querySelector(".u-data-scroller")).toBeNull();
+  });
+
+  it("removes the scroll listener when loader turns on (no leak)", () => {
+    const add = vi.spyOn(window, "addEventListener");
+    const remove = vi.spyOn(window, "removeEventListener");
+    const { rerender } = render(<UDataScroller value={items} rows={5} />);
+    rerender(<UDataScroller value={items} rows={5} loader />);
+    const added = add.mock.calls.filter((c) => c[0] === "scroll").length;
+    const removed = remove.mock.calls.filter((c) => c[0] === "scroll").length;
+    expect(removed).toBe(added);
+    add.mockRestore();
+    remove.mockRestore();
   });
 });

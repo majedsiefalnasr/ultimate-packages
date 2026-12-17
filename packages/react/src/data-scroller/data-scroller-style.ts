@@ -7,18 +7,19 @@
  */
 const css = /*css*/ `
 .u-data-scroller { display: block; }
-.u-data-scroller-inline { overflow-y: auto; }
-.u-data-scroller-content { display: flex; flex-direction: column; }
+.u-data-scroller-content { overflow: auto; }
+.u-data-scroller-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .u-data-scroller-empty-message { padding: 0.75rem; text-align: center; color: var(--u-data-scroller-empty-color, #6b7280); }
 `;
 
 const classes = {
-  root: (params?: Record<string, unknown>) =>
-    ["u-data-scroller u-component", params?.["inline"] ? "u-data-scroller-inline" : ""]
-      .filter(Boolean)
-      .join(" "),
+  root: () => ["u-data-scroller u-component"],
+  header: "u-data-scroller-header",
   content: "u-data-scroller-content",
+  list: "u-data-scroller-list",
+  item: "u-data-scroller-item",
   emptyMessage: "u-data-scroller-empty-message",
+  footer: "u-data-scroller-footer",
 };
 
 /** `useComponentBase`-shaped style module for `UDataScroller`. */

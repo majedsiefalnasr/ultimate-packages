@@ -29,6 +29,8 @@ export const Inline: Story = {
     rows: 5,
     inline: true,
     scrollHeight: "250px",
+    header: "Items",
+    footer: "End of list",
     itemTemplate: (item) => (
       <div key={item as string} style={{ padding: "0.5rem" }}>
         {item as string}
