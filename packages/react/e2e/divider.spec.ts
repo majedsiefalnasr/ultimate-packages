@@ -60,3 +60,17 @@ test("React/Divider: the default label is centered over the rule", async ({ page
   expect(Math.abs(c.x + c.width / 2 - (r.x + r.width / 2))).toBeLessThanOrEqual(2);
   expect(Math.abs(c.y + c.height / 2 - (r.y + r.height / 2))).toBeLessThanOrEqual(2);
 });
+
+test("React/Divider: the separator role and orientation are exposed, and a vertical rule takes the type", async ({
+  page,
+}) => {
+  await page.goto(storyUrl("react-divider--align-vertical"));
+  const roots = page.locator(".u-divider");
+  await expect(roots.first()).toHaveAttribute("role", "separator");
+  await expect(roots.first()).toHaveAttribute("aria-orientation", "vertical");
+  await roots.first().evaluate((el) => el.classList.add("u-divider-dotted"));
+  const style = await roots
+    .first()
+    .evaluate((el) => getComputedStyle(el, "::before").borderInlineStartStyle);
+  expect(style).toBe("dotted");
+});

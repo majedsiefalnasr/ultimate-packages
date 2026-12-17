@@ -15,7 +15,6 @@ import { dividerRootStyle, dividerStyleModule } from "./divider-style";
  * horizontal or vertical rule, with an optional projected label centered
  * on the rule — matching real source's own `layout`/`type`/`align`
  * structural shape.
- *
  */
 @Component({
   standalone: true,

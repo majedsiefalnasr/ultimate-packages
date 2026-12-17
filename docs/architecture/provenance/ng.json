@@ -537,7 +537,7 @@
     "originalPath": "src/divider/index.ts",
     "ultimateDestination": "packages/ng/src/divider/divider-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 divider, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B6, FX-B3, FX-B4."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 divider, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); all 14 upstream groups are ported, including the dashed/dotted type rules and the :dir(rtl) rule (FX-B3 and FX-B4 closed by #254). Also holds the class map and dividerRootStyle (Prime's inlineStyles.root), which replaces the former PX-B6 inline-role rules."
   },
   {
     "originalPath": "src/fieldset/index.ts",
@@ -933,7 +933,7 @@
     "originalPath": "packages/primeng/src/divider/divider.ts",
     "ultimateDestination": "packages/ng/src/divider/divider.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 3). Keeps PrimeNG 21.1.9 Divider's template (a content div with cx('content') wrapping ng-content), its host role=\"separator\" and aria-orientation bound to layout, and the layout input's doc text verbatim (\"Specifies the orientation.\") with default 'horizontal'. Rewritten as a signal input on UBaseComponent; drops the type and align inputs, styleClass, pt/Bind, dataP and DividerModule. Added in c42f709d (Phase C Batch 1, Divider row)."
+    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 3; updated by #254). Keeps PrimeNG 21.1.9 Divider's template (a content div with cx('content') wrapping ng-content), its host role=\"separator\", aria-orientation bound to layout, the host style and data-p bindings, and the layout input's doc text verbatim (\"Specifies the orientation.\") with default 'horizontal'. Rewritten as signal inputs on UBaseComponent: layout, type (default 'solid') and align are ported; pt is wired through the UBind host directive (ADR-077); drops styleClass (the native class attribute replaces it) and DividerModule."
   },
   {
     "originalPath": "packages/primeng/src/divider/public_api.ts",

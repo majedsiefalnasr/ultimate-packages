@@ -549,7 +549,7 @@
     "originalPath": "src/divider/index.ts",
     "ultimateDestination": "packages/vue/src/divider/divider-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 divider, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B6, FX-B3, FX-B4."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 divider, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); all 14 upstream groups are ported, including the dashed/dotted type rules and the :dir(rtl) rule (FX-B3 and FX-B4 closed by #254). Also holds the class map and dividerRootStyle (Prime's inlineStyles.root), which replaces the former PX-B6 inline-role rules."
   },
   {
     "originalPath": "src/fieldset/index.ts",
@@ -945,13 +945,13 @@
     "originalPath": "packages/primevue/src/divider/Divider.vue",
     "ultimateDestination": "packages/vue/src/divider/Divider.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 3). Keeps PrimeVue 4.5.5 Divider.vue's template: the root div with role=\"separator\" and aria-orientation bound to layout, and the content wrapper <div v-if=\"$slots.default\" :class=\"cx('content')\"> around the default slot. Drops sx, dataP, pt and the align/type props; the root passes layout to cx(). Added in c42f709d (Phase C Batch 1, Divider row)."
+    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 3; updated by #254). Keeps PrimeVue 4.5.5 Divider.vue's template: the root div with role=\"separator\", aria-orientation bound to layout, the inline alignment style, data-p, ptmi('root'), and the content wrapper <div v-if=\"$slots.default\" :class=\"cx('content')\" v-bind=\"ptm('content')\"> around the default slot. The inline style comes from dividerRootStyle (Prime's sx('root')) and data-p from a computed property."
   },
   {
     "originalPath": "packages/primevue/src/divider/BaseDivider.vue",
     "ultimateDestination": "packages/vue/src/divider/BaseDivider.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064; GAP-094 backfill batch 3). Compared with PrimeVue 4.5.5 BaseDivider.vue: shares only the public layout prop (String, default 'horizontal'), in upstream's literal form; a single prop's name, type and default is treated as an interface fact, in a defineComponent factory extending createBaseComponent; the align and type props and provide are not kept. Added in c42f709d; f146ea8c (GAP-082) only added Vue typing."
+    "modificationDescription": "REFERENCE (ADR-064; GAP-094 backfill batch 3; updated by #254). Compared with PrimeVue 4.5.5 BaseDivider.vue: shares the public layout (default 'horizontal'), type (default 'solid') and align (default null) props, in upstream's literal form; a prop's name, type and default is treated as an interface fact, in a defineComponent factory extending createBaseComponent; provide is not kept. f146ea8c (GAP-082) added Vue typing."
   },
   {
     "originalPath": "packages/primevue/src/divider/package.json",
