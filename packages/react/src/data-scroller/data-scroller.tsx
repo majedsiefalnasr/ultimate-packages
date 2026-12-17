@@ -106,7 +106,11 @@ export const UDataScroller = React.forwardRef<UDataScrollerRef, UDataScrollerPro
     const { ptm } = createPassThrough("data-scroller", { props: { ...props, pt, ptOptions } });
     const mergeProps = useMergeProps();
 
-    const [windowEnd, setWindowEnd] = React.useState(0);
+    // Eager mode starts with the first window already rendered, so the first
+    // paint (and server output) shows the items rather than the empty message.
+    const [windowEnd, setWindowEnd] = React.useState(() =>
+      lazy ? 0 : Math.min(rows, value?.length ?? 0)
+    );
     const hasLoadedInitial = React.useRef(false);
     const rootRef = React.useRef<HTMLDivElement>(null);
     const contentRef = React.useRef<HTMLDivElement>(null);

@@ -1,5 +1,6 @@
 import * as React from "react";
 import { render, screen, fireEvent, act } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { UDataScroller, type UDataScrollerRef } from "./data-scroller";
 
@@ -217,6 +218,34 @@ describe("UDataScroller", () => {
     }
     const { container: bare } = render(<UDataScroller value={items} rows={2} unstyled />);
     expect(bare.querySelector(".u-data-scroller")).toBeNull();
+  });
+
+  it("renders the first window on the first render, with no empty message flash", () => {
+    const html = renderToString(<UDataScroller value={items} rows={5} itemTemplate={tpl} />);
+    expect(html).toContain("Item 5");
+    expect(html).not.toContain("No records found");
+  });
+
+  it("styles the empty message section and honours unstyled on every section (rows 16, 17)", () => {
+    const { container } = render(
+      <UDataScroller value={[]} rows={2} unstyled pt={{ emptyMessage: { "data-e": "1" } }} />
+    );
+    expect(container.querySelector('[data-e="1"]')).not.toBeNull();
+    expect(container.querySelector('[class*="u-data-scroller"]')).toBeNull();
+  });
+
+  it("pt receives the props and ptOptions is accepted (row 22)", () => {
+    const { container } = render(
+      <UDataScroller
+        id="ds"
+        value={items}
+        rows={2}
+        pt={{ root: ({ props }: { props: { id?: string } }) => ({ "data-id": props.id }) }}
+        ptOptions={{ mergeSections: true }}
+      />
+    );
+    expect(container.firstElementChild?.getAttribute("data-id")).toBe("ds");
+    expect(container.querySelector(".u-data-scroller")).not.toBeNull();
   });
 
   it("removes the scroll listener when loader turns on (no leak)", () => {

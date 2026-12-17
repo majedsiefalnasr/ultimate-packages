@@ -2,9 +2,8 @@ import { expect, test } from "@playwright/test";
 import { storyUrl } from "./accessibility-envelope";
 
 /**
- * Real-browser check for DataScroller (ticket #252, React rows 6 and 12).
- * jsdom has no layout, so this is the only check that inline mode scrolls the
- * content element while the header and footer stay put.
+ * Real-browser checks for DataScroller (ticket #252, React rows 5, 6 and 12).
+ * jsdom has no layout, so these are the only checks of real scroll geometry.
  */
 test("React/DataScroller: inline content scrolls on its own, header and footer stay outside", async ({
   page,
@@ -16,20 +15,35 @@ test("React/DataScroller: inline content scrolls on its own, header and footer s
   const footer = page.locator(".u-data-scroller-footer");
   await expect(content).toBeVisible();
 
-  const overflow = await content.evaluate((el) => ({
-    scrolls: el.scrollHeight > el.clientHeight,
-    client: el.clientHeight,
-    scrollable: getComputedStyle(el).overflowY,
+  const metrics = await content.evaluate((el) => ({
+    overflows: el.scrollHeight > el.clientHeight,
+    clientHeight: el.clientHeight,
+    overflowY: getComputedStyle(el).overflowY,
   }));
-  expect(overflow.client).toBeLessThanOrEqual(250);
-  expect(["auto", "scroll"]).toContain(overflow.scrollable);
+  expect(metrics.overflows).toBe(true);
+  expect(metrics.clientHeight).toBeLessThanOrEqual(200);
+  expect(["auto", "scroll"]).toContain(metrics.overflowY);
 
-  const before = (await header.boundingBox())!;
+  const headerBefore = (await header.boundingBox())!;
+  const footerBefore = (await footer.boundingBox())!;
   await content.evaluate((el) => el.scrollTo(0, el.scrollHeight));
-  const after = (await header.boundingBox())!;
-  expect(after.y).toBe(before.y);
+  await expect.poll(() => content.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
   expect(await root.evaluate((el) => el.scrollTop)).toBe(0);
-  const c = (await content.boundingBox())!;
-  const f = (await footer.boundingBox())!;
-  expect(f.y).toBeGreaterThanOrEqual(c.y + c.height - 1);
+  expect((await header.boundingBox())!.y).toBe(headerBefore.y);
+  expect((await footer.boundingBox())!.y).toBe(footerBefore.y);
+
+  const contentBox = (await content.boundingBox())!;
+  const headerBox = (await header.boundingBox())!;
+  expect(headerBox.y + headerBox.height).toBeLessThanOrEqual(contentBox.y + 1);
+  expect(footerBefore.y).toBeGreaterThanOrEqual(contentBox.y + contentBox.height - 1);
+});
+
+test("React/DataScroller: scrolling the window to the bottom loads the next window", async ({
+  page,
+}) => {
+  await page.goto(storyUrl("react-datascroller--window-scroll"));
+  const items = page.locator(".u-data-scroller-item");
+  await expect(items).toHaveCount(10);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => items.count()).toBeGreaterThan(10);
 });
