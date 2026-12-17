@@ -123,7 +123,7 @@ describe("UDataScroller", () => {
     const targets: [object, string][] = [
       [document.body, "scrollHeight"],
       [document.documentElement, "scrollHeight"],
-      [window, "innerHeight"],
+      [document.documentElement, "clientHeight"],
       [window, "scrollY"],
     ];
     const saved = targets.map(([o, k]) => Object.getOwnPropertyDescriptor(o, k));
@@ -133,7 +133,7 @@ describe("UDataScroller", () => {
       render(<UDataScroller value={items} rows={5} itemTemplate={tpl} buffer={0.5} />);
       set(document.body, "scrollHeight", 2000);
       set(document.documentElement, "scrollHeight", 500);
-      set(window, "innerHeight", 200);
+      set(document.documentElement, "clientHeight", 200);
       set(window, "scrollY", 700);
       fireEvent.scroll(window);
       // body is the tallest: threshold is 2000 * 0.5 - 200 = 800, so 700 does not load

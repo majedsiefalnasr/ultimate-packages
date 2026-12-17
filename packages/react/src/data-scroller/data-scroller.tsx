@@ -169,11 +169,14 @@ export const UDataScroller = React.forwardRef<UDataScrollerRef, UDataScrollerPro
       const target: HTMLElement | Window | null = inline ? contentRef.current : window;
       if (!target) return;
       const handleScroll = () => {
-        // Same threshold as PrimeReact: `scrollTop >= scrollHeight * buffer - viewportHeight`.
+        // Same threshold as PrimeReact: scroll offset >= height * buffer - viewport height (documentElement.clientHeight for the window).
         if (inline && contentRef.current) {
           const el = contentRef.current;
           if (el.scrollTop >= el.scrollHeight * buffer - el.clientHeight) load();
-        } else if (window.scrollY >= getDocumentHeight() * buffer - window.innerHeight) {
+        } else if (
+          window.scrollY >=
+          getDocumentHeight() * buffer - document.documentElement.clientHeight
+        ) {
           load();
         }
       };
@@ -211,7 +214,7 @@ export const UDataScroller = React.forwardRef<UDataScrollerRef, UDataScrollerPro
             ))}
             {dataToRender.length === 0 && (
               <li {...mergeProps({ className: cx("emptyMessage") }, ptm("emptyMessage"))}>
-                {resolvedEmpty ?? "No records found"}
+                {resolvedEmpty || "No records found"}
               </li>
             )}
           </ul>
