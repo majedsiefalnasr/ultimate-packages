@@ -1,38 +1,80 @@
 import * as React from "react";
-import { useComponentBase } from "@ultimate/react-core";
-import { dividerStyleModule } from "./divider-style";
+import {
+  createPassThrough,
+  useComponentBase,
+  useMergeProps,
+  type PassThrough,
+  type PassThroughOptions,
+} from "@ultimate/react-core";
+import { dividerRootStyle, dividerStyleModule } from "./divider-style";
 
-export interface UDividerProps {
+export interface UDividerProps extends React.HTMLAttributes<HTMLDivElement> {
   layout?: "horizontal" | "vertical";
+  /** Border style of the rule. */
+  type?: "solid" | "dashed" | "dotted";
+  /** Position of the content along the rule: left/center/right when horizontal, top/center/bottom when vertical. */
+  align?: "left" | "center" | "right" | "top" | "bottom";
   children?: React.ReactNode;
   className?: string;
+  /** Drops the component classes. */
+  unstyled?: boolean;
+  /** Attributes for the elements by section: root, content. */
+  pt?: PassThrough;
+  ptOptions?: PassThroughOptions;
 }
 
 /**
  * Ultimate-owned adaptation of PrimeReact's `Divider` component (real
  * source: `components/lib/divider/Divider.js`). Separates content with a
- * horizontal or vertical rule, with an optional projected label centered
- * on the rule — matching real source's own `layout` structural shape.
- *
- * Deliberately excludes real source's `type` (`solid`/`dashed`/`dotted`)
- * and `align` props — this port renders a solid rule only, centered
- * content only, same "smaller surface than upstream" precedent as every
- * sibling component.
+ * horizontal or vertical rule, with an optional label on the rule — matching
+ * real source's own `layout`/`type`/`align` shape. `type` picks a solid,
+ * dashed or dotted rule and `align` positions the label (`left`/`center`/
+ * `right` horizontally, `top`/`center`/`bottom` vertically). Like Prime, the
+ * content wrapper is always rendered, even without children. Remaining props
+ * (`id`, `style`, `aria-*`, `data-*`, events) go to the root element.
  */
-export const UDivider = React.forwardRef<HTMLDivElement, UDividerProps>(function UDivider(
-  { layout = "horizontal", children, className },
-  ref
-) {
-  const { cx } = useComponentBase({ componentName: "divider", styleModule: dividerStyleModule });
+export const UDivider = React.forwardRef<HTMLDivElement, UDividerProps>(
+  function UDivider(props, ref) {
+    const {
+      layout = "horizontal",
+      type = "solid",
+      align,
+      children,
+      className,
+      unstyled,
+      pt,
+      ptOptions,
+      style,
+      ...rest
+    } = props;
+    const { cx } = useComponentBase({
+      componentName: "divider",
+      styleModule: dividerStyleModule,
+      unstyled,
+    });
+    const { ptm } = createPassThrough("divider", { props: { ...props, pt, ptOptions } });
+    const mergeProps = useMergeProps();
+    const dataP = [align, layout, type].filter(Boolean).join(" ");
 
-  return (
-    <div
-      ref={ref}
-      className={[cx("root", { layout }), className].filter(Boolean).join(" ")}
-      aria-orientation={layout}
-      role="separator"
-    >
-      {children != null && <div className={cx("content")}>{children}</div>}
-    </div>
-  );
-});
+    return (
+      <div
+        ref={ref}
+        {...mergeProps(
+          {
+            style: { ...dividerRootStyle(layout, align), ...style },
+            className: [cx("root", { layout, type, align }), className].filter(Boolean).join(" "),
+            "aria-orientation": layout,
+            role: "separator",
+            "data-p": dataP,
+          },
+          rest,
+          ptm("root")
+        )}
+      >
+        <div {...mergeProps({ className: cx("content"), "data-p": dataP }, ptm("content"))}>
+          {children}
+        </div>
+      </div>
+    );
+  }
+);
