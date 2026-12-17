@@ -1,3 +1,118 @@
+## Accordion
+Category: Container
+A stack of collapsible panels where one or several can be open at a time.
+### vue API
+- `value`: String | Number | Array
+- `multiple`: Boolean
+- `selectOnFocus`: Boolean
+- event `update:value` (emit)
+- event `tab-open` (emit)
+- event `tab-close` (emit)
+### Accessibility
+Roles: button, region
+
+## AccordionContent
+Category: Container
+The collapsible content region of an accordion panel.
+### vue API
+### Accessibility
+Roles: region
+
+## AccordionHeader
+Category: Container
+The clickable header of an accordion panel that toggles its content.
+### vue API
+### Accessibility
+Roles: button
+
+## AccordionPanel
+Category: Container
+One panel of an accordion, holding a header and its content.
+### vue API
+- `value`: String | Number
+- `disabled`: Boolean
+
+## AnimateOnScroll
+Category: Misc
+A directive that adds or removes CSS classes when its host enters or leaves the viewport.
+
+## AutoComplete
+Category: Form
+A text input that suggests matching options from a list supplied by the consumer.
+### vue API
+- `suggestions`: Array
+- `optionLabel`: String | Function
+- `minLength`: Number
+- `delay`: Number
+- `placeholder`: String
+- `disabled`: Boolean
+- `loading`: Boolean
+- `emptyMessage`: String
+- `showEmptyMessage`: Boolean
+- `inputId`: String
+- `ariaLabel`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `complete` (emit)
+- event `option-select` (emit)
+- event `clear` (emit)
+### Accessibility
+Roles: combobox, listbox, option
+
+## AutoFocus
+Category: Misc
+A directive that moves focus to its host element when it renders.
+
+## Avatar
+Category: Misc
+Represents a person or entity with a text label, an icon or an image; a failed image load is reported through an error event.
+### vue API
+- `label`: String
+- `icon`: String
+- `image`: String
+- `size`: String
+- `shape`: String
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `error` (emit)
+### Accessibility
+
+## AvatarGroup
+Category: Misc
+A layout wrapper that groups avatars with an overlapping arrangement.
+### vue API
+
+## Badge
+Category: Misc
+A small status or count label with severity and size modifiers; an empty value renders a dot.
+### vue API
+- `value`: String | Number
+- `severity`: String
+- `size`: String
+
+## BlockUI
+Category: Misc
+A mask that blocks interaction with a region, or the whole screen, while it is busy.
+### vue API
+- `blocked`: Boolean
+- `fullScreen`: Boolean
+- `baseZIndex`: Number
+- `autoZIndex`: Boolean
+- event `blocked` (emit)
+- event `unblocked` (emit)
+### Accessibility
+
+## Breadcrumb
+Category: Navigation
+A trail of links that shows where the current page sits in a hierarchy.
+### vue API
+- `model`: Array
+- `home`: Object
+- `homeAriaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: separator
+
 ## Button
 Category: Primitive
 A clickable button control with optional icon, loading state, and severity/size/style modifiers.
@@ -26,6 +141,54 @@ A clickable button control with optional icon, loading state, and severity/size/
 - `ariaLabel`: String
 - `tooltip`: String
 - `tooltipOptions`: Object
+
+## ButtonGroup
+Category: Misc
+A wrapper that visually joins adjacent buttons into one group.
+### vue API
+### Accessibility
+Roles: group
+
+## Card
+Category: Container
+A content container with optional header, title, subtitle, content and footer sections.
+### vue API
+
+## Carousel
+Category: Media
+A region that shows a window of items with previous and next buttons, page indicators and optional autoplay.
+### vue API
+- `value`: Array
+- `page`: Number
+- `numVisible`: Number
+- `numScroll`: Number
+- `circular`: Boolean
+- `showIndicators`: Boolean
+- `showNavigators`: Boolean
+- `autoplayInterval`: Number
+- `orientation`: String
+- event `update:page` (emit)
+- event `page-change` (emit)
+### Accessibility
+Roles: region, group
+
+## CascadeSelect
+Category: Form
+A dropdown that picks one value from nested option groups shown as cascading lists.
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionGroupChildren`: String
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select` (emit)
+### Accessibility
+Roles: combobox, tree, treeitem, button
 
 ## Chart
 Category: Data
@@ -68,6 +231,142 @@ A checkbox rendered as a native input and a styled box. It holds a single checke
 - event `change` (emit)
 - event `update:indeterminate` (emit)
 
+## CheckboxGroup
+Category: Form
+A group that shares a name and invalid state with the checkboxes inside it.
+### vue API
+- `name`: String
+- `invalid`: Boolean
+
+## Chip
+Category: Misc
+A compact element that shows a label, icon or image and can be removed.
+### vue API
+- `label`: String | Number
+- `icon`: String
+- `image`: String
+- `alt`: String
+- `disabled`: Boolean
+- `removable`: Boolean
+- `removeAriaLabel`: String
+- `removeIcon`: String
+- event `remove` (emit)
+- event `imageError` (emit)
+### Accessibility
+Roles: button
+
+## ColorPicker
+Category: Form
+A color selector with a saturation field and hue slider, shown inline or in a popup.
+### vue API
+- `defaultColor`: null
+- `inline`: Boolean
+- `format`: String
+- `tabindex`: String
+- `autoZIndex`: Boolean
+- `baseZIndex`: Number
+- `appendTo`: String | Object
+- `inputId`: String
+- `overlayClass`: null
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- event `change` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+
+## ConfirmDialog
+Category: Overlay
+A modal dialog that asks the user to confirm an action, driven by the confirmation service.
+### vue API
+- `group`: String
+### Accessibility
+Roles: alertdialog
+
+## ConfirmPopup
+Category: Overlay
+A popup anchored to an element that asks the user to confirm an action, driven by the confirmation service.
+### vue API
+- `group`: String
+### Accessibility
+Roles: alertdialog
+
+## ContextMenu
+Category: Overlay
+A menu shown at the pointer on right-click, on a target element or on the whole document
+### vue API
+- `model`: Array
+- `global`: Boolean
+- event `show` (emit)
+- event `hide` (emit)
+- event `item-select` (emit)
+### Accessibility
+Roles: menu, menuitem, separator
+
+## DataScroller
+Category: Data
+A list that loads more rows as the user scrolls, in the page or in its own container.
+
+## DataView
+Category: Data
+A list or grid of items drawn with an item template, with optional paginator and lazy loading.
+### vue API
+- `value`: Array
+- `layout`: String
+- `paginator`: Boolean
+- `first`: Number
+- `rows`: Number
+- `totalRecords`: Number
+- `rowsPerPageOptions`: Array
+- `paginatorPosition`: String
+- `alwaysShowPaginator`: Boolean
+- `currentPageReportTemplate`: String
+- `sortField`: String
+- `sortOrder`: Number
+- `lazy`: Boolean
+- `loading`: Boolean
+- `loadingIcon`: String
+- `emptyMessage`: String
+- `dataKey`: String
+- `trackBy`: Function
+- `itemTemplate`: Function
+- event `page` (emit)
+- event `lazy-load` (emit)
+- event `update:first` (emit)
+- event `update:rows` (emit)
+### Accessibility
+Roles: status, list, listitem
+
+## DatePicker
+Category: Form
+A date input with a calendar panel shown in an overlay.
+### vue API
+- `placeholder`: String
+- `disabled`: Boolean
+- `inputId`: String
+- `minDate`: Date
+- `maxDate`: Date
+- `disabledDates`: Array
+- `showIcon`: Boolean
+- `showClear`: Boolean
+- `dayNames`: Array
+- `monthNames`: Array
+- `appendTo`: String | Object
+- event `select` (emit)
+- event `clear` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: dialog, grid, gridcell, button
+
+## DeferredContent
+Category: Container
+A wrapper that renders its content only once it scrolls into view.
+### vue API
+- event `load` (emit)
+
 ## Dialog
 Category: Overlay
 A modal (or non-modal) overlay window that renders projected content above the page, with focus trapping and Escape-key dismissal.
@@ -90,6 +389,340 @@ A modal (or non-modal) overlay window that renders projected content above the p
 - event `show` (emit)
 - event `hide` (emit)
 
+## Divider
+Category: Misc
+A separator line, horizontal or vertical, with optional inline content.
+### vue API
+- `layout`: String
+### Accessibility
+Roles: separator
+
+## Dock
+Category: Navigation
+A bar of icon actions placed against one edge of the screen.
+### vue API
+- `model`: Array
+- `position`: String
+- `ariaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: menu, none, menuitem
+
+## Drawer
+Category: Overlay
+A panel that slides in from an edge of the screen, optionally over a modal mask.
+### vue API
+- `visible`: Boolean
+- `header`: String
+- `position`: String
+- `modal`: Boolean
+- `dismissible`: Boolean
+- `closable`: Boolean
+- `closeOnEscape`: Boolean
+- `appendTo`: String | Object
+- `ariaCloseLabel`: String
+- event `update:visible` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: complementary
+
+## DynamicDialog
+Category: Overlay
+A host that renders dialogs opened at runtime through the dialog service.
+### vue API
+
+## Fieldset
+Category: Container
+A grouping container with a legend that can optionally be collapsed.
+### vue API
+- `legend`: String
+- `toggleable`: Boolean
+- `collapsed`: Boolean
+- event `update:collapsed` (emit)
+- event `toggle` (emit)
+### Accessibility
+Roles: region
+
+## FileUpload
+Category: Form
+A file picker with a drop zone that lists chosen files and can upload them.
+### vue API
+- `name`: String
+- `url`: String
+- `method`: String
+- `multiple`: Boolean
+- `accept`: String
+- `disabled`: Boolean
+- `auto`: Boolean
+- `withCredentials`: Boolean
+- `maxFileSize`: Number
+- `fileLimit`: Number
+- `customUpload`: Boolean
+- `chooseLabel`: String
+- `uploadLabel`: String
+- `cancelLabel`: String
+- `emptyMessage`: String
+- event `select` (emit)
+- event `progress` (emit)
+- event `upload` (emit)
+- event `error` (emit)
+- event `clear` (emit)
+- event `remove` (emit)
+- event `upload-handler` (emit)
+### Accessibility
+
+## FloatLabel
+Category: Form
+A wrapper that floats a label over, in or on its input when the input has focus or a value.
+### vue API
+- `variant`: String
+
+## Fluid
+Category: Container
+A wrapper that makes the form controls inside it fill the available width.
+
+## Galleria
+Category: Media
+An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
+### vue API
+- `value`: Array
+- `activeIndex`: Number
+- `showItemNavigators`: Boolean
+- `showThumbnails`: Boolean
+- `circular`: Boolean
+- `autoplayInterval`: Number
+- `fullScreen`: Boolean
+- `fullScreenActive`: Boolean
+- event `update:activeIndex` (emit)
+- event `update:fullScreenActive` (emit)
+### Accessibility
+Roles: region, dialog, button
+
+## IconField
+Category: Form
+A wrapper that positions an icon inside an input, on the left or the right.
+### vue API
+
+## IftaLabel
+Category: Form
+A wrapper that places a label inside the top edge of its input.
+### vue API
+
+## Image
+Category: Media
+An image that can open in a full-screen preview with zoom and rotate controls.
+### vue API
+- `src`: String
+- `alt`: String
+- `width`: String
+- `height`: String
+- `preview`: Boolean
+- event `show` (emit)
+- event `hide` (emit)
+- event `imageError` (emit)
+### Accessibility
+Roles: dialog
+
+## ImageCompare
+Category: Media
+Two images stacked with a slider that reveals more of one or the other.
+### vue API
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+### Accessibility
+
+## InlineMessage
+Category: Misc
+A compact message with a severity icon, shown next to the field it describes.
+### vue API
+- `severity`: String
+- `icon`: String
+### Accessibility
+Roles: alert
+
+## Inplace
+Category: Misc
+A region that shows display content and switches to edit content on activation.
+### vue API
+- `active`: Boolean
+- `disabled`: Boolean
+- `preventClick`: Boolean
+- event `open` (emit)
+- event `close` (emit)
+- event `update:active` (emit)
+### Accessibility
+Roles: button
+
+## InputChips
+Category: Form
+A text input that turns typed entries into removable chips.
+### vue API
+- `modelValue`: Array
+- `max`: Number
+- `separator`: String | Object
+- `addOnBlur`: Boolean
+- `allowDuplicate`: Boolean
+- `placeholder`: String
+- `invalid`: Boolean
+- `disabled`: Boolean
+- `inputId`: String
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `update:modelValue` (emit)
+- event `add` (emit)
+- event `remove` (emit)
+### Accessibility
+Roles: listbox, option
+
+## InputGroup
+Category: Form
+A wrapper that joins inputs, buttons and addons into one visual group.
+### vue API
+
+## InputMask
+Category: Form
+A text input that formats what is typed according to a mask pattern.
+### vue API
+- `slotChar`: String
+- `id`: String
+- `mask`: String
+- `placeholder`: String
+- `autoClear`: Boolean
+- `unmask`: Boolean
+- `readonly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `complete` (emit)
+- event `keydown` (emit)
+- event `keypress` (emit)
+- event `paste` (emit)
+### Accessibility
+
+## InputNumber
+Category: Form
+A numeric input with locale-aware formatting, limits, steps and optional buttons.
+### vue API
+- `locale`: String
+- `mode`: String
+- `currency`: String
+- `useGrouping`: Boolean
+- `minFractionDigits`: Number
+- `maxFractionDigits`: Number
+- `min`: Number
+- `max`: Number
+- `step`: Number
+- `allowEmpty`: Boolean
+- `prefix`: String
+- `suffix`: String
+- `placeholder`: String
+- `readonly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `input` (emit)
+### Accessibility
+Roles: spinbutton
+
+## InputOtp
+Category: Form
+A row of single-character inputs for entering a one-time code.
+### vue API
+- `readonly`: Boolean
+- `tabindex`: Number
+- `length`: Number
+- `mask`: Boolean
+- `integerOnly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `change` (emit)
+### Accessibility
+
+## InputSwitch
+Category: Form
+A toggle switch for a true or false choice, backed by a checkbox input.
+### Accessibility
+Roles: switch
+
+## InputText
+Category: Form
+A single-line text input with variant, size, fluid and invalid styling.
+### vue API
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `placeholder`: String
+### Accessibility
+
+## InputTextarea
+Category: Form
+A multi-line text input.
+### Accessibility
+
+## KeyFilter
+Category: Misc
+A directive that limits which characters can be typed or pasted into an input.
+
+## Knob
+Category: Form
+A circular dial that selects a number in a range by dragging or with the keyboard.
+### vue API
+- `size`: Number
+- `readonly`: Boolean
+- `step`: Number
+- `min`: Number
+- `max`: Number
+- `valueColor`: String
+- `rangeColor`: String
+- `textColor`: String
+- `strokeWidth`: Number
+- `showValue`: Boolean
+- `valueTemplate`: String | Function
+- `tabindex`: Number
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `change` (emit)
+### Accessibility
+Roles: slider
+
+## Listbox
+Category: Form
+An always-visible list that selects one or several options, with an optional filter.
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `multiple`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `emptyMessage`: String
+- event `change` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## MegaMenu
+Category: Navigation
+A horizontal menu whose root items open panels of grouped columns
+### vue API
+- `model`: Array
+- `ariaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: menubar, menu, menuitem, none, presentation
+
+## Mention
+Category: Form
+A textarea that suggests items when the user types a trigger character such as @.
+### Accessibility
+
 ## Menu
 Category: Navigation
 A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
@@ -105,6 +738,119 @@ A flat navigation/command list rendered as an ARIA menu, either inline or as a p
 - event `show` (emit)
 - event `hide` (emit)
 
+## Menubar
+Category: Navigation
+A horizontal bar of menu items whose entries can open nested submenus
+### vue API
+- `model`: Array
+- `ariaLabel`: String
+- event `item-select` (emit)
+### Accessibility
+Roles: menubar, menu, menuitem, separator
+
+## Message
+Category: Misc
+An inline message with a severity, an optional icon and an optional close button.
+### vue API
+- `severity`: String
+- `closable`: Boolean
+- `life`: Number
+- `icon`: String
+- `closeIcon`: String
+- `closeAriaLabel`: String
+- event `close` (emit)
+### Accessibility
+Roles: alert
+
+## MeterGroup
+Category: Data
+A bar that shows several values as proportions of a total, horizontally or vertically.
+### vue API
+- `value`: Array
+- `min`: Number
+- `max`: Number
+- `orientation`: String
+### Accessibility
+Roles: meter
+
+## MultiSelect
+Category: Form
+A dropdown that picks several options from a list shown in an overlay, with an optional select-all toggle.
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `showClear`: Boolean
+- `showToggleAll`: Boolean
+- `maxSelectedLabels`: Number
+- `selectedItemsLabel`: String
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select-all-change` (emit)
+- event `clear` (emit)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
+## MultiStateCheckbox
+Category: Form
+A checkbox that cycles through a list of options instead of two states.
+### Accessibility
+Roles: checkbox
+
+## OrderList
+Category: Data
+A list whose items the user reorders with move buttons, keyboard or drag and drop.
+### vue API
+- `modelValue`: Array
+- `dataKey`: String
+- `metaKeySelection`: Boolean
+- `autoOptionFocus`: Boolean
+- `focusOnHover`: Boolean
+- `responsive`: Boolean
+- `breakpoint`: String
+- `striped`: Boolean
+- `scrollHeight`: String
+- `tabindex`: Number
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `buttonProps`: Object
+- `moveUpButtonProps`: Object
+- `moveTopButtonProps`: Object
+- `moveDownButtonProps`: Object
+- `moveBottomButtonProps`: Object
+- event `update:modelValue` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## OrganizationChart
+Category: Data
+A tree diagram of nodes with optional selection and collapsible branches.
+### vue API
+- `value`: null
+- `selectionKeys`: Object
+- `selectionMode`: String
+- `collapsible`: Boolean
+- `collapsedKeys`: Object
+- event `update:selectionKeys` (emit)
+- event `update:collapsedKeys` (emit)
+### Accessibility
+Roles: tree, treeitem, group
+
+## OverlayBadge
+Category: Misc
+A wrapper that overlays a badge on the corner of its content.
+### vue API
+- `value`: String | Number
+- `severity`: String
+- `size`: String
+
 ## Paginator
 Category: Data
 A page-navigation control (first/prev/next/last plus numbered page links) driven by first/rows/totalRecords, used standalone or composed inside Table/DataView for paging.
@@ -117,6 +863,177 @@ A page-navigation control (first/prev/next/last plus numbered page links) driven
 - event `update:first` (emit)
 - event `update:rows` (emit)
 
+## Panel
+Category: Container
+A titled content container that can optionally be collapsed.
+### vue API
+- `header`: String
+- `toggleable`: Boolean
+- `collapsed`: Boolean
+- `showHeader`: Boolean
+- event `update:collapsed` (emit)
+- event `before-toggle` (emit)
+- event `after-toggle` (emit)
+### Accessibility
+Roles: region
+
+## PanelMenu
+Category: Navigation
+A vertical tree of menu items whose branches expand in place
+### vue API
+- `model`: Array
+- `multiple`: Boolean
+- event `item-select` (emit)
+### Accessibility
+Roles: tree, treeitem
+
+## Password
+Category: Form
+A password input with an optional strength meter and a show/hide toggle.
+### vue API
+- `feedback`: Boolean
+- `toggleMask`: Boolean
+- `promptLabel`: String
+- `weakLabel`: String
+- `mediumLabel`: String
+- `strongLabel`: String
+- `mediumRegex`: String
+- `strongRegex`: String
+- `placeholder`: String
+- `disabled`: Boolean
+- `inputId`: String
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+### Accessibility
+Roles: button, dialog
+
+## PickList
+Category: Data
+Two lists, source and target, between which the user moves items with buttons, keyboard or drag and drop.
+### vue API
+- `modelValue`: Array
+- `dataKey`: String
+- `metaKeySelection`: Boolean
+- `autoOptionFocus`: Boolean
+- `focusOnHover`: Boolean
+- `responsive`: Boolean
+- `breakpoint`: String
+- `striped`: Boolean
+- `scrollHeight`: String
+- `tabindex`: Number
+- `disabled`: Boolean
+- `ariaLabel`: String
+- `ariaLabelledby`: String
+- `showSourceControls`: Boolean
+- `showTargetControls`: Boolean
+- `buttonProps`: Object
+- `moveUpButtonProps`: Object
+- `moveTopButtonProps`: Object
+- `moveDownButtonProps`: Object
+- `moveBottomButtonProps`: Object
+- `moveToTargetButtonProps`: Object
+- `moveAllToTargetButtonProps`: Object
+- `moveToSourceButtonProps`: Object
+- `moveAllToSourceButtonProps`: Object
+- event `update:modelValue` (emit)
+### Accessibility
+Roles: listbox, option, searchbox
+
+## Popover
+Category: Overlay
+A floating dialog anchored to a trigger and shown or hidden imperatively.
+### vue API
+- `dismissable`: Boolean
+- `appendTo`: String | Object
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: dialog
+
+## ProgressBar
+Category: Misc
+A horizontal bar showing a determinate percentage or an indeterminate busy state.
+### vue API
+- `value`: Number
+- `showValue`: Boolean
+- `unit`: String
+- `mode`: String
+### Accessibility
+Roles: progressbar
+
+## ProgressSpinner
+Category: Misc
+A circular spinner that signals an indeterminate busy state.
+### vue API
+- `strokeWidth`: String
+- `fill`: String
+- `animationDuration`: String
+- `ariaLabel`: String
+### Accessibility
+Roles: progressbar
+
+## RadioButton
+Category: Form
+A single radio input that selects one value within a named group.
+### vue API
+- `value`: any
+- `binary`: Boolean
+- `readonly`: Boolean
+- `tabindex`: Number
+- `inputId`: String
+- `inputClass`: String | Object
+- `inputStyle`: Object
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `required`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- event `change` (emit)
+### Accessibility
+
+## Rating
+Category: Form
+A row of stars that selects a whole-number rating.
+### vue API
+- `stars`: Number
+- `readonly`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `onIcon`: String
+- `offIcon`: String
+- `ariaLabelledby`: String
+- event `rate` (emit)
+### Accessibility
+Roles: radio, group
+
+## Ripple
+Category: Misc
+A directive that adds a ripple effect to an element on pointer press.
+
+## ScrollPanel
+Category: Container
+A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
+### vue API
+- `step`: Number
+### Accessibility
+Roles: scrollbar
+
+## ScrollTop
+Category: Misc
+A floating button that appears after the user scrolls and scrolls back to the top.
+### vue API
+- `target`: String
+- `threshold`: Number
+- `behavior`: String
+- `buttonAriaLabel`: String
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+
 ## Scroller
 Category: Data
 A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
@@ -128,6 +1045,152 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `loading`: Boolean
 - `lazy`: Boolean
 - event `lazy-load` (emit)
+
+## Select
+Category: Form
+A single-choice dropdown that picks one option from a list shown in an overlay.
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `placeholder`: String
+- `disabled`: Boolean
+- `filter`: Boolean
+- `filterPlaceholder`: String
+- `ariaFilterLabel`: String
+- `showClear`: Boolean
+- `inputId`: String
+- `ariaLabel`: String
+- `emptyMessage`: String
+- `appendTo`: String | Object
+- event `change` (emit)
+- event `select` (emit)
+- event `clear` (emit)
+### Accessibility
+Roles: combobox, listbox, option, searchbox, button
+
+## SelectButton
+Category: Form
+A group of toggle buttons that selects one option, or several.
+### vue API
+- `options`: Array
+- `optionLabel`: String | Function
+- `optionValue`: String | Function
+- `optionDisabled`: String | Function
+- `multiple`: Boolean
+- `allowEmpty`: Boolean
+- `disabled`: Boolean
+- `ariaLabelledby`: String
+- event `change` (emit)
+### Accessibility
+Roles: group
+
+## Skeleton
+Category: Misc
+A placeholder shape shown while content loads, with an optional wave animation.
+### vue API
+- `shape`: String
+- `animation`: String
+- `borderRadius`: String
+- `size`: String
+- `width`: String
+- `height`: String
+### Accessibility
+
+## Slider
+Category: Form
+A track with one handle, or two for a range, that selects a number by dragging or with the keyboard.
+### vue API
+- `min`: Number
+- `max`: Number
+- `orientation`: String
+- `step`: Number
+- `range`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- event `change` (emit)
+- event `slideend` (emit)
+### Accessibility
+Roles: slider
+
+## SpeedDial
+Category: Navigation
+A floating button that reveals a set of action items in a line or an arc.
+### vue API
+- `model`: Array
+- `visible`: Boolean
+- `icon`: String
+- `direction`: String
+- `type`: String
+- `radius`: Number
+- `transitionDelay`: Number
+- `mask`: Boolean
+- `disabled`: Boolean
+- `closeOnEscape`: Boolean
+- `ariaLabel`: String
+- event `update:visible` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: menu, none, menuitem
+
+## SplitButton
+Category: Primitive
+A button with a default action and an attached dropdown of further actions.
+### vue API
+- `model`: Array
+- `label`: String
+- `icon`: String
+- `iconPos`: String
+- `severity`: String
+- `text`: Boolean
+- `outlined`: Boolean
+- `size`: String
+- `disabled`: Boolean
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+
+## Splitter
+Category: Container
+Resizable panels separated by draggable gutters, laid out horizontally or vertically.
+### vue API
+- `panels`: Array
+- `layout`: String
+- `gutterSize`: Number
+- `step`: Number
+- event `resizestart` (emit)
+- event `resizeend` (emit)
+### Accessibility
+Roles: separator
+
+## Stepper
+Category: Navigation
+A step sequence in which one step at a time is active and shows its panel.
+### vue API
+- `value`: String | Number
+- `linear`: Boolean
+- event `update:value` (emit)
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
+## Steps
+Category: Navigation
+A row of numbered steps that shows progress through a sequence of menu items.
+### vue API
+- `model`: Array
+- `readonly`: Boolean
+- `activeStep`: Number
+- event `select` (emit)
+### Accessibility
+
+## StyleClass
+Category: Misc
+A directive that toggles CSS classes on a target element when its host is clicked.
 
 ## Table
 Category: Data
@@ -175,6 +1238,123 @@ Keyboard navigation (ArrowDown/ArrowUp/Home/End) only operates within the curren
 ### Related components
 Paginator, Scroller
 
+## Tabs
+Category: Navigation
+A tabbed view in which one tab at a time shows its panel.
+### vue API
+- `value`: String | Number
+- `lazy`: Boolean
+- `scrollable`: Boolean
+- `showNavigators`: Boolean
+- `tabindex`: Number
+- `selectOnFocus`: Boolean
+- event `update:value` (emit)
+### Accessibility
+Roles: tablist, tab, tabpanel, presentation
+
+## Tag
+Category: Misc
+A small label with a severity color, an optional icon and an optional rounded shape.
+### vue API
+- `severity`: String
+- `value`: String
+- `icon`: String
+- `rounded`: Boolean
+
+## Terminal
+Category: Misc
+A command-line style surface that shows a prompt and the responses to entered commands.
+### vue API
+- `welcomeMessage`: String
+- `prompt`: String
+### Accessibility
+
+## Textarea
+Category: Form
+A multi-line text input that can grow to fit its content.
+### vue API
+- `autoResize`: Boolean
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `name`: String
+- `placeholder`: String
+### Accessibility
+
+## TieredMenu
+Category: Navigation
+A vertical menu whose items open cascading submenus, inline or as a popup
+### vue API
+- `model`: Array
+- `popup`: Boolean
+- event `item-select` (emit)
+- event `show` (emit)
+- event `hide` (emit)
+### Accessibility
+Roles: menu, menuitem, separator
+
+## Timeline
+Category: Data
+A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
+### vue API
+- `value`: Array
+- `align`: String
+- `layout`: String
+
+## Toast
+Category: Overlay
+Stacked notification messages that appear in a screen corner and close after a delay.
+### vue API
+- `group`: String
+- `position`: String
+- `life`: Number
+### Accessibility
+Roles: alert
+
+## ToggleButton
+Category: Form
+A button that toggles between an on state and an off state, each with its own label.
+### vue API
+- `onIcon`: String
+- `offIcon`: String
+- `onLabel`: String
+- `offLabel`: String
+- `readonly`: Boolean
+- `tabindex`: Number
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `invalid`: Boolean
+- `fluid`: Boolean
+- event `change` (emit)
+### Accessibility
+
+## ToggleSwitch
+Category: Form
+A switch that toggles between a true value and a false value.
+### vue API
+- `trueValue`: any
+- `falseValue`: any
+- `readonly`: Boolean
+- `tabindex`: Number
+- `inputId`: String
+- `inputClass`: String | Object
+- `inputStyle`: Object
+- `ariaLabelledby`: String
+- `ariaLabel`: String
+- `disabled`: Boolean
+- `invalid`: Boolean
+- event `change` (emit)
+### Accessibility
+Roles: switch
+
+## Toolbar
+Category: Container
+A container that arranges content in start, center and end regions.
+### vue API
+- `ariaLabelledby`: String
+### Accessibility
+Roles: toolbar
+
 ## Tooltip
 Category: Overlay
 Shows advisory content next to a host/target element on hover or focus. An attribute directive in Angular and Vue; a target-based component in React.
@@ -188,3 +1368,8 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `showDelay`: number
 - `hideDelay`: number
 - `autoHide`: boolean
+
+## TriStateCheckbox
+Category: Form
+A checkbox with three states: true, false and not selected.
+### Accessibility

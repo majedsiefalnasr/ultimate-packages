@@ -79,18 +79,18 @@ export interface DoctorResult {
   exitCode: number;
   framework: Framework | null;
   components: DoctorComponentReport[];
-  /** Always "9 of 9 known components reported" for the current ALL_COMPONENTS set - never a broader, inventory-wide count. */
+  /** Always "N of N known components reported" for the current ALL_COMPONENTS set - never a broader, inventory-wide count. */
   summaryLine: string;
   message: string;
 }
 
 /**
  * Implements `ultimate doctor` per spec §7.2: reads the real, currently
- * 9-record `ALL_COMPONENTS` export from `@ultimate/component-metadata`
+ * proof-set `ALL_COMPONENTS` export from `@ultimate/component-metadata`
  * (no fabrication), detects the target framework, and for each record
  * reports whether that framework's `packages.<key>.packageName` is present
  * in the target's `package.json` dependencies plus a `matchCompatibility`
- * status line. Always closes with an exact "9 of 9 known components
+ * status line. Always closes with an exact "N of N known components
  * reported" line — never implying coverage beyond the real proof set.
  */
 export function runDoctor(projectDir: string): DoctorResult {
