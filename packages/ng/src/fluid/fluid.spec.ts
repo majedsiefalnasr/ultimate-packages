@@ -73,6 +73,17 @@ describe("UFluid", () => {
     expect(host.id).toBe("f1");
   });
 
+  it("row 4: pt preserves the styled root class while adding root attributes", () => {
+    const fixture = TestBed.createComponent(UFluid);
+    fixture.componentRef.setInput("pt", { root: { "data-r": "1", class: "extra" } });
+    fixture.detectChanges();
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.dataset.r).toBe("1");
+    expect(host.classList.contains("u-fluid")).toBe(true);
+    expect(host.classList.contains("extra")).toBe(true);
+  });
+
   it("row 7: dt variables are scoped to the instance and follow changes", () => {
     Theme.setTheme({
       preset: {},

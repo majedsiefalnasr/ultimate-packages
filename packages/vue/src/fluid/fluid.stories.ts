@@ -17,7 +17,7 @@ export const Default: Story = {
     template: `
       <div style="width: 24rem;">
         <UFluid>
-          <div style="display: grid; gap: 0.75rem;">
+          <div style="display: grid; justify-items: start; gap: 0.75rem;">
             <UInputText id="fluid-input" aria-label="Inside fluid wrapper" />
             <UButton id="fluid-button" label="Inside fluid wrapper" />
           </div>
