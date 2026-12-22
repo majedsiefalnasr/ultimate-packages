@@ -1444,5 +1444,11 @@
     "ultimateDestination": "packages/vue/src/chart/chart.stories.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored stories (line, bar, pie)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/deferred-content/BaseDeferredContent.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored base-component factory for DeferredContent; keeps the shared createBaseComponent configuration separate from the component SFC."
   }
 ]
