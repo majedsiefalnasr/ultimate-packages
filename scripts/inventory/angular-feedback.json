@@ -228,6 +228,58 @@
     {
       "path": "packages/ng/src/animate-on-scroll/animate-on-scroll.stories.ts",
       "reason": "Supporting Storybook examples; not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/animate-on-scroll/animate-on-scroll.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/autofocus/autofocus.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/fluid/fluid.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/inplace/inplace.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/key-filter/key-filter.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/meter-group/meter-group.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/progress-bar/progress-bar.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/progress-spinner/progress-spinner.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/ripple/ripple.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/scroll-top/scroll-top.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/skeleton/skeleton.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/style-class/style-class.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/terminal/terminal.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
     }
   ],
   "pending": [
@@ -1083,14 +1135,14 @@
       "name": "Angular UFluid",
       "framework": "angular",
       "purpose": "Marks a projected subtree as a fluid ancestor for participating inputs.",
-      "surface": "UFluid; Selector u-fluid; standalone OnPush component with ViewEncapsulation.None, ng-content and host class u-fluid. Provides U_FLUID_ANCESTOR with useValue:true from ng-core/base-input. No inputs, outputs, base component or local style module. This provider relationship lets participating controls derive fluid context; the component has no own CSS establishing arbitrary descendant width. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UFluid; selector u-fluid; standalone OnPush component extending UBaseComponent with UBind host directive, ng-content and root class resolved through fluidStyleModule (u-fluid). Provides U_FLUID_ANCESTOR=true and U_PARENT_INSTANCE=UFluid. Inherits pt, ptOptions, unstyled and per-instance dt; forwards host/root pass-through through UBind. No local CSS rule sets arbitrary descendant width; participating controls apply their own fluid classes. No dedicated Aura component key is registered. Fluid is present in Angular and Vue metadata; PrimeReact has no Fluid. Consumer availability is the root and matching secondary manifest entry.",
       "files": ["packages/ng/src/fluid/index.ts", "packages/ng/src/fluid/fluid.ts"],
       "availability": "public",
       "exports": ["@ultimate/ng#UFluid", "@ultimate/ng/fluid#UFluid"],
       "evidence": [
         {
           "path": "packages/ng/src/fluid/fluid.ts",
-          "contains": "export class UFluid"
+          "contains": "export class UFluid extends UBaseComponent"
         },
         {
           "path": "packages/ng/src/fluid/index.ts",
@@ -1106,11 +1158,11 @@
         },
         {
           "path": "packages/ng/src/fluid/fluid.spec.ts",
-          "contains": "UFluid"
+          "contains": "row 2: ambient fluid applies within the wrapper's injection scope"
         },
         {
           "path": ".github/workflows/ci.yml",
-          "contains": "pnpm run test"
+          "contains": "run: pnpm run test"
         },
         {
           "path": "packages/ng/package.json",

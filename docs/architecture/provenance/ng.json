@@ -39,13 +39,13 @@
     "originalPath": "packages/primeng/src/fluid/fluid.ts",
     "ultimateDestination": "packages/ng/src/fluid/fluid.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Fluid\u2192UFluid, selector p-fluid\u2192u-fluid, host class .p-fluid\u2192.u-fluid. Real upstream Fluid is a component with an <ng-content> template and a `p-fluid` element selector, NOT an attribute directive with a [pFluid] selector as this task's brief illustratively described \u2014 no [pFluid] selector exists anywhere in upstream source; adapted to match the real mechanism per the brief's own instruction to verify against extracted source. Deliberately excludes upstream's Bind/passthrough hostDirectives wiring and FLUID_INSTANCE/PARENT_INSTANCE injection-token parent lookup \u2014 see UBaseComponent's doc comment for the same Option B architectural exclusion pattern."
+    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Fluid->UFluid, selector p-fluid->u-fluid, host class .p-fluid->.u-fluid. Updated by #256: extends UBaseComponent with UBind host directive, binds [class]=\"cx('root')\", forwards ptms([\"host\", \"root\"]) in ngAfterViewChecked(), and provides U_FLUID_ANCESTOR (useValue: true) and U_PARENT_INSTANCE (useExisting: UFluid). Closes Phase 4 rows 4-7 (pt, ptOptions, unstyled, per-instance dt)."
   },
   {
     "originalPath": "packages/ng/src/fluid/fluid.spec.ts",
     "ultimateDestination": "packages/ng/src/fluid/fluid.spec.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored test, not derived from upstream's fluid.spec.ts. Tests UFluid as a component (TestBed.createComponent(UFluid)) rather than as an attribute directive, matching the real upstream mechanism."
+    "modificationDescription": "Ultimate-authored tests for UFluid: root class, content projection, ambient fluid injection inside/outside, parent-instance provider, pt/ptOptions/unstyled/native attributes, and scoped per-instance dt updates."
   },
   {
     "originalPath": "n/a",
@@ -345,7 +345,7 @@
     "originalPath": "packages/primeng/src/fluid/fluid.ts",
     "ultimateDestination": "packages/ng/src/fluid/fluid.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Fluid\u2192UFluid, selector p-fluid\u2192u-fluid, host class .p-fluid\u2192.u-fluid. Real upstream Fluid is a component with an <ng-content> template and a `p-fluid` element selector, NOT an attribute directive with a [pFluid] selector as this task's brief illustratively described \u2014 no [pFluid] selector exists anywhere in upstream source; adapted to match the real mechanism per the brief's own instruction to verify against extracted source. Deliberately excludes upstream's Bind/passthrough hostDirectives wiring and FLUID_INSTANCE/PARENT_INSTANCE injection-token parent lookup \u2014 see UBaseComponent's doc comment for the same Option B architectural exclusion pattern. Provides U_FLUID_ANCESTOR token on itself (providers: [{provide: U_FLUID_ANCESTOR, useValue: true}]) so ng-core-tier classes (e.g. UBaseInput) can detect an ancestor <u-fluid> wrapper via DI injection without ng-core depending on ng (avoids circular workspace dependency)."
+    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Fluid->UFluid, selector p-fluid->u-fluid, host class .p-fluid->.u-fluid. Updated by #256: extends UBaseComponent with UBind host directive, binds [class]=\"cx('root')\", forwards ptms([\"host\", \"root\"]) in ngAfterViewChecked(), and provides U_FLUID_ANCESTOR (useValue: true) and U_PARENT_INSTANCE (useExisting: UFluid). Closes Phase 4 rows 4-7 (pt, ptOptions, unstyled, per-instance dt)."
   },
   {
     "originalPath": "packages/primeng/src/orderlist/orderlist.ts",

@@ -1450,5 +1450,47 @@
     "ultimateDestination": "packages/vue/src/deferred-content/BaseDeferredContent.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored base-component factory for DeferredContent; keeps the shared createBaseComponent configuration separate from the component SFC."
+  },
+  {
+    "originalPath": "packages/primevue/src/fluid/style/FluidStyle.js",
+    "ultimateDestination": "packages/vue/src/fluid/fluid-style.ts",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "Ported (Option B, #256) from PrimeVue 4.5.5 FluidStyle.js: root class hook u-fluid with empty CSS (neither PrimeNG nor PrimeVue ships a .p-fluid CSS rule)."
+  },
+  {
+    "originalPath": "packages/primevue/src/fluid/BaseFluid.vue",
+    "ultimateDestination": "packages/vue/src/fluid/BaseFluid.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, #256). Compared with PrimeVue 4.5.5 BaseFluid.vue: defineComponent factory extending createBaseComponent({ componentName: \"fluid\", styleModule: fluidStyleModule }) and providing pcFluid: this to match Ultimate Vue consumers (instead of upstream );  is provided by @ultimate/vue-core."
+  },
+  {
+    "originalPath": "packages/primevue/src/fluid/Fluid.vue",
+    "ultimateDestination": "packages/vue/src/fluid/Fluid.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, #256). Keeps PrimeVue 4.5.5 Fluid.vue template: <div :class=\"cx('root')\" v-bind=\"ptmi('root')\"><slot /></div> with inheritAttrs: false, extending createBaseFluid()."
+  },
+  {
+    "originalPath": "packages/primevue/src/fluid/package.json",
+    "ultimateDestination": "packages/vue/src/fluid/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, ADR-109 barrel rule, #256). Shares only the component and base factory re-exports (UFluid, createBaseFluid)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/fluid/fluid.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored unit tests for Vue UFluid covering Phase 4 rows 1-7 (wrapper root, ambient fluid, attr forwarding, pt/ptOptions, parent instance, unstyled, scoped dt)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/fluid/fluid.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Storybook verification story for Vue UFluid, showing fluid InputText and Button descendants alongside a non-fluid outside InputText."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/e2e/fluid.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Playwright Chromium browser check for actual descendant fluid widths and non-fluid controls outside UFluid."
   }
 ]
