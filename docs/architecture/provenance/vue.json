@@ -1461,7 +1461,7 @@
     "originalPath": "packages/primevue/src/fluid/BaseFluid.vue",
     "ultimateDestination": "packages/vue/src/fluid/BaseFluid.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, #256). Compared with PrimeVue 4.5.5 BaseFluid.vue: defineComponent factory extending createBaseComponent({ componentName: \"fluid\", styleModule: fluidStyleModule }) and providing pcFluid: this to match Ultimate Vue consumers (instead of upstream );  is provided by @ultimate/vue-core."
+    "modificationDescription": "REFERENCE (ADR-064, #256). Compared with PrimeVue 4.5.5 BaseFluid.vue: defineComponent factory extending createBaseComponent({ componentName: \"fluid\", styleModule: fluidStyleModule }) and providing pcFluid: this to match Ultimate Vue consumers (instead of upstream $pcFluid); $parentInstance is provided by @ultimate/vue-core."
   },
   {
     "originalPath": "packages/primevue/src/fluid/Fluid.vue",
@@ -1473,7 +1473,7 @@
     "originalPath": "packages/primevue/src/fluid/package.json",
     "ultimateDestination": "packages/vue/src/fluid/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, ADR-109 barrel rule, #256). Shares only the component and base factory re-exports (UFluid, createBaseFluid)."
+    "modificationDescription": "REFERENCE (ADR-064 barrel rule, #256). Shares only the component and base factory re-exports (UFluid, createBaseFluid)."
   },
   {
     "originalPath": "n/a",

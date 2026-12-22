@@ -342,12 +342,6 @@
     "modificationDescription": "Ultimate-authored barrel re-export, no upstream equivalent file. Exports UInputNumber via secondary entry point @ultimate/ng/input-number."
   },
   {
-    "originalPath": "packages/primeng/src/fluid/fluid.ts",
-    "ultimateDestination": "packages/ng/src/fluid/fluid.ts",
-    "modificationStatus": "adapted",
-    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Fluid->UFluid, selector p-fluid->u-fluid, host class .p-fluid->.u-fluid. Updated by #256: extends UBaseComponent with UBind host directive, binds [class]=\"cx('root')\", forwards ptms([\"host\", \"root\"]) in ngAfterViewChecked(), and provides U_FLUID_ANCESTOR (useValue: true) and U_PARENT_INSTANCE (useExisting: UFluid). Closes Phase 4 rows 4-7 (pt, ptOptions, unstyled, per-instance dt)."
-  },
-  {
     "originalPath": "packages/primeng/src/orderlist/orderlist.ts",
     "ultimateDestination": "packages/ng/src/order-list/order-list.ts",
     "modificationStatus": "reimplemented-with-reference",
