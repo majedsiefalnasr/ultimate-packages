@@ -70,6 +70,17 @@ Verification evidence lives in different places depending on its durability: CI 
 - Create work branches and worktrees with `--no-track`, and push with an explicit `src:dst` refspec. With `push.default=upstream`, a branch tracking `origin/develop` or `origin/main` pushes straight to it.
 - Run `pnpm install` under Node 24.15.0 in each checkout or worktree before committing. Git hooks live in `.husky/_` (`core.hooksPath`), which husky creates per checkout. Without it git runs no hooks and gives no warning.
 
+### 5.1.1 Ticket workflow
+
+- At the start of each ticket cycle, identify the active integration branch from the task context and verify it against the live repository. Treat that branch as the base for tickets in the cycle; do not assume a previous integration branch is still active in later work.
+- Before creating a ticket branch, run `git fetch origin` and verify that the integration branch has no uncommitted tracked changes and matches its remote branch. If it is behind or has diverged, stop and resolve the integration branch first; do not branch from a stale local copy.
+- Create one worktree per ticket and create its branch from the latest integration branch. Use the repository's ticket branch format `type/<ticket-id>-<short-kebab-description>` (for example, `feat/234-expand-collapse`). Use `--no-track` when creating the branch so `push.default=upstream` cannot accidentally target `main` or `develop`.
+- Keep each ticket's changes isolated in its own worktree. Do not develop ticket work in the integration worktree.
+- Before the first push of a ticket branch, use an explicit source-to-destination refspec and set its upstream: `git push -u origin <ticket-branch>:<ticket-branch>`. After verifying the upstream is the matching `origin/<ticket-branch>`, ordinary `git push` is safe for later pushes. Never rely on `push.default` to choose the first push destination.
+- When the ticket is complete, open a pull request from its ticket branch into the current integration branch. Include the ticket number in the PR title and follow the repository's Conventional Commit format (for example, `test(motion): assert gated Toast cue utilities (#232)`).
+- After confirming that the pull request has merged successfully, remove the ticket worktree and delete its local ticket branch with the safe merged-branch deletion command. Do not delete a branch or worktree with unmerged or uncommitted changes.
+- At ticket closeout, report the integration branch, worktree path, ticket branch, base commit, verification performed, pull request, merge result, and cleanup result.
+
 ### 5.2 Git commits
 
 - This repository's commits follow Conventional Commits shape — `type(scope): short description` (see `git log` for real, current examples).
