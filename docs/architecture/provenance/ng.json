@@ -843,7 +843,25 @@
     "originalPath": "packages/primeng/src/imagecompare/imagecompare.ts",
     "ultimateDestination": "packages/ng/src/image-compare/image-compare.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Adapted from PrimeNG ImageCompare (ImageCompare\u2192UImageCompare), adapted to Ultimate's DOM. Version: the PrimeNG 21.1.9 source baseline recorded in docs/architecture/PROVENANCE.md; the local vendor extract this file cites carries no version stamp. GAP-064 G3-E E-1: style key renamed to the Aura key (ADR-051)"
+    "modificationDescription": "Adapted from PrimeNG ImageCompare (ImageCompare\u2192UImageCompare), adapted to Ultimate's DOM. Version: the PrimeNG 21.1.9 source baseline recorded in docs/architecture/PROVENANCE.md; the local vendor extract this file cites carries no version stamp. GAP-064 G3-E E-1: style key renamed to the Aura key (ADR-051). GAP-064 #258 adapts reveal input to write --u-imagecompare-scope-x so CSS :dir(rtl) updates during dragging and after ancestor direction changes; wires host/root/slider PT through the Angular base APIs (ADR-077/079). The reveal depends on component CSS and does not clip in unstyled mode."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/image-compare/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel re-export, exporting UImageCompare from ./image-compare (ticket #258)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/image-compare/image-compare.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored component tests for projected content, the range value, direction-aware reveal state, aria inputs, and host/root/slider PT with ptOptions (ticket #258)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/e2e/image-compare.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Chromium tests for RTL reveal during pointer and keyboard interaction, direction changes after mount, focus order, and slider accessible name (ticket #258)."
   },
   {
     "originalPath": "n/a",

@@ -10,7 +10,7 @@ Two slotted images compared with a range-controlled clipping boundary.
 
 ## Framework surface
 
-UImageCompare and createBaseImageCompare are public; source-only imageCompareStyleModule. Props tabindex (0), ariaLabelledby and ariaLabel (null). Slots left and right; no own emits or model binding. A range input from 0 to 100 starts at 50. onSlide writes right.style.clipPath directly with a left-to-right polygon. The local stylesheet starts from imagecompare.scope.x (fallback 50%) and includes an RTL selector; user input applies an inline clip path. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.
+UImageCompare and createBaseImageCompare are public; source-only imageCompareStyleModule. Props tabindex (0), ariaLabelledby and ariaLabel (null). Slots left and right; no own emits or model binding. A range input from 0 to 100 starts at 50 and binds v-bind="ptm('slider')". onSlide writes the --u-imagecompare-scope-x custom property on the right-region span so the local stylesheet's LTR and :dir(rtl) rules compute the clip-path, including after mounted direction changes. The SFC has inheritAttrs:false, binds v-bind="ptmi('root')" on the root element (forwarding consumer attributes and pt.root), and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core (inheriting pt, ptOptions, unstyled and dt per ADR-077 and ADR-085). Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. A component-metadata record exists at packages/component-metadata/src/records/image-compare.ts; no @ultimate/uix-styles entry exists for this family. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.
 
 ## Public exports
 
@@ -37,7 +37,9 @@ packages/vue/tsup.config.ts: "image-compare/index"
 packages/themes/src/presets/aura/index.ts: imagecompare: imageCompare,
 .github/workflows/ci.yml: run: pnpm run test
 package.json: "test:scripts": "node --test scripts/provenance/*.test.mjs"
-packages/vue/src/image-compare/ImageCompare.vue: this.$refs.right.style.clipPath
+packages/vue/src/image-compare/ImageCompare.vue: this.$refs.right.style.setProperty("--u-imagecompare-scope-x", `${value}%`);
+packages/vue/src/image-compare/ImageCompare.vue: v-bind="ptmi('root')"
+packages/vue/src/image-compare/ImageCompare.vue: v-bind="ptm('slider')"
 ```
 
 ## Relationships

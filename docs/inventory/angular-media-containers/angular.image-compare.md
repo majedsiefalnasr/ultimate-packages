@@ -10,7 +10,7 @@ Projected before/after content comparison controlled by a native range slider.
 
 ## Framework surface
 
-UImageCompare inputs tabindex?:number, ariaLabelledby?:string, ariaLabel?:string; no outputs. Two projected content regions select [left] and [right]. Native range input min=0, max=100, value=50 binds ariaLabel/ariaLabelledby; the host binds tabindex and both label attributes. Its input handler writes a polygon clipPath on the right-region span using the range value. No public composition class or template directive. The source-only imageCompareStyleModule exports css/classes; CSS supplies an initial 50% clip and :dir(rtl) variant, while the handler writes the same left-to-right inline polygon in both directions. Selector u-image-compare; standalone OnPush component with ViewEncapsulation.None, componentName "imagecompare", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers imagecompare: imageCompare; no scoped record is registered in packages/component-metadata/src/index.ts.
+UImageCompare inputs tabindex?:number, ariaLabelledby?:string, ariaLabel?:string; no outputs. Two projected content regions select [left] and [right]. Native range input min=0, max=100, value=50 binds [uBind]="ptm('slider')"; the host binds tabindex, both label attributes and UBind host directive attrs from ptms(["host", "root"]), providing U_PARENT_INSTANCE (ADR-077, ADR-079). Its input handler writes the --u-imagecompare-scope-x custom property on the right-region span so the stylesheet's LTR and :dir(rtl) rules compute the clip-path, including after mounted direction changes. No public composition class or template directive. The source-only imageCompareStyleModule exports css/classes; CSS supplies the initial 50% clip and :dir(rtl) variant. Selector u-image-compare; standalone OnPush component with ViewEncapsulation.None, componentName "imagecompare", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs per ADR-077 and ADR-085). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers imagecompare: imageCompare; a component-metadata record exists at packages/component-metadata/src/records/image-compare.ts.
 
 ## Public exports
 
@@ -32,7 +32,9 @@ packages/ng/src/image-compare/image-compare-style.ts: export const imageCompareS
 packages/ng-core/src/basecomponent/base-component.ts: registerThemeVariables(sheet, this.componentName);
 packages/themes/src/presets/aura/index.ts: imagecompare: imageCompare,
 packages/component-metadata/src/index.ts: export const ALL_COMPONENTS: ComponentMetadata[] = [
-packages/ng/src/image-compare/image-compare.ts: this.rightRef.nativeElement.style.clipPath = `polygon(0 0, ${value}% 0, ${value}% 100%, 0 100%)`;
+packages/ng/src/image-compare/image-compare.ts: this.rightRef.nativeElement.style.setProperty("--u-imagecompare-scope-x", `${value}%`);
+packages/ng/src/image-compare/image-compare.ts: this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+packages/ng/src/image-compare/image-compare.ts: [uBind]="ptm('slider')"
 ```
 
 ## Relationships

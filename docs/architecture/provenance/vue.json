@@ -840,6 +840,30 @@
     "modificationDescription": "Adapted from PrimeVue BaseImageCompare. BaseImageCompare: the shared options base for UImageCompare, composed with createBaseComponent. Version: the PrimeVue 4.5.5 source baseline recorded in docs/architecture/PROVENANCE.md; the vendor extract this file cites is not present locally. GAP-064 G3-E E-1: style key renamed to the Aura key (ADR-051)"
   },
   {
+    "originalPath": "packages/primevue/src/imagecompare/ImageCompare.vue",
+    "ultimateDestination": "packages/vue/src/image-compare/ImageCompare.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 ImageCompare (ImageCompare\u2192UImageCompare), retaining the named slots and native range. GAP-064 #258 writes the scoped reveal custom property so the existing :dir(rtl) style computes the clipping polygon and follows mounted ancestor direction changes; forwards root attributes and maps root/slider PT (ADR-077). This reveal depends on component CSS and does not clip in unstyled mode."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/image-compare/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel re-export, exporting UImageCompare and createBaseImageCompare (ticket #258)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/image-compare/image-compare.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored component tests for slots, the range value, direction-aware reveal state, aria inputs, root attribute forwarding, and root/slider PT with ptOptions (ticket #258)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/e2e/image-compare.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Chromium tests for RTL reveal during pointer and keyboard interaction, direction changes after mount, focus order, and the root-only accessible name (ticket #258)."
+  },
+  {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/image-compare/image-compare.stories.ts",
     "modificationStatus": "authored",

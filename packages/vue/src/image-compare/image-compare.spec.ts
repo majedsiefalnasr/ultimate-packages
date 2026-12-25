@@ -23,7 +23,7 @@ describe("UImageCompare", () => {
     expect((slider.element as HTMLInputElement).value).toBe("50");
   });
 
-  it("updates the right wrapper's clip-path when the slider moves", async () => {
+  it("writes the slider value to the scope property and leaves clipping to the stylesheet", async () => {
     const wrapper = mount(UImageCompare, {
       slots: {
         left: '<img src="left.png" />',
@@ -34,9 +34,11 @@ describe("UImageCompare", () => {
     (slider.element as HTMLInputElement).value = "30";
     await slider.trigger("input");
     const rightWrapper = wrapper.find("span");
-    expect(rightWrapper.attributes("style")).toContain(
-      "clip-path: polygon(0 0, 30% 0, 30% 100%, 0 100%)"
-    );
+    expect(
+      (rightWrapper.element as HTMLElement).style.getPropertyValue("--u-imagecompare-scope-x")
+    ).toBe("30%");
+    // An inline clip-path would override the `:dir(rtl)` rule.
+    expect((rightWrapper.element as HTMLElement).style.clipPath).toBe("");
   });
 
   it("sets aria attributes from props", () => {
@@ -44,5 +46,25 @@ describe("UImageCompare", () => {
     const root = wrapper.find(".u-image-compare");
     expect(root.attributes("aria-label")).toBe("Compare");
     expect(root.attributes("tabindex")).toBe("0");
+  });
+
+  it("forwards consumer attributes to the root element", () => {
+    const wrapper = mount(UImageCompare, {
+      attrs: { id: "comparison", title: "Image comparison" },
+    });
+    const root = wrapper.find(".u-image-compare");
+    expect(root.attributes("id")).toBe("comparison");
+    expect(root.attributes("title")).toBe("Image comparison");
+  });
+
+  it("applies the root and slider pt sections using ptOptions", () => {
+    const wrapper = mount(UImageCompare, {
+      props: {
+        pt: { root: { "data-pt": "root" }, slider: { "data-pt": "slider" } },
+        ptOptions: { mergeSections: true },
+      },
+    });
+    expect(wrapper.find(".u-image-compare").attributes("data-pt")).toBe("root");
+    expect(wrapper.find(".u-image-compare-slider").attributes("data-pt")).toBe("slider");
   });
 });

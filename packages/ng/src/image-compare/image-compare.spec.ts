@@ -38,7 +38,7 @@ describe("UImageCompare", () => {
     expect(slider.value).toBe("50");
   });
 
-  it("updates the right wrapper's clip-path when the slider moves", () => {
+  it("writes the slider value to the scope property and leaves clipping to the stylesheet", () => {
     @Component({
       standalone: true,
       imports: [UImageCompare],
@@ -56,8 +56,10 @@ describe("UImageCompare", () => {
     slider.value = "30";
     slider.dispatchEvent(new Event("input"));
     fixture.detectChanges();
-    const rightWrapper = fixture.nativeElement.querySelectorAll("span")[0] as HTMLElement;
-    expect(rightWrapper.style.clipPath).toBe("polygon(0 0, 30% 0, 30% 100%, 0 100%)");
+    const rightWrapper = fixture.nativeElement.querySelector("span") as HTMLElement;
+    expect(rightWrapper.style.getPropertyValue("--u-imagecompare-scope-x")).toBe("30%");
+    // An inline clip-path would override the `:dir(rtl)` rule.
+    expect(rightWrapper.style.clipPath).toBe("");
   });
 
   it("sets aria attributes from inputs", () => {
@@ -72,5 +74,22 @@ describe("UImageCompare", () => {
     const root = fixture.nativeElement.querySelector(".u-image-compare") as HTMLElement;
     expect(root.getAttribute("aria-label")).toBe("Compare");
     expect(root.getAttribute("tabindex")).toBe("0");
+  });
+
+  it("applies host, root and slider pt sections using ptOptions", () => {
+    const fixture = TestBed.createComponent(UImageCompare);
+    fixture.componentRef.setInput("pt", {
+      host: { "data-pt-host": "host" },
+      root: { "data-pt-root": "root" },
+      slider: { "data-pt-slider": "slider" },
+    });
+    fixture.componentRef.setInput("ptOptions", { mergeSections: true });
+    fixture.detectChanges();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const slider = root.querySelector("input[type='range']") as HTMLInputElement;
+    expect(root.getAttribute("data-pt-host")).toBe("host");
+    expect(root.getAttribute("data-pt-root")).toBe("root");
+    expect(slider.getAttribute("data-pt-slider")).toBe("slider");
   });
 });
