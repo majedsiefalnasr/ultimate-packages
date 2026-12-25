@@ -30,14 +30,14 @@ afterEach(() => {
 });
 
 describe("runDoctor", () => {
-  it("reads the real ALL_COMPONENTS export and always closes with the exact 104-of-104 summary line", async () => {
+  it("reads the real ALL_COMPONENTS export and always closes with the exact 105-of-105 summary line", async () => {
     const { runDoctor } = await import("../../src/commands/doctor.js");
     const dir = copyFixture("react-partial");
 
     const result = runDoctor(dir);
 
-    expect(result.components).toHaveLength(104);
-    expect(result.summaryLine).toBe("104 of 104 known components reported");
+    expect(result.components).toHaveLength(105);
+    expect(result.summaryLine).toBe("105 of 105 known components reported");
   });
 
   it("reports 3 installed / 5 missing for a fixture with 3 of 8 component packages present, using a mocked 8-record ALL_COMPONENTS", async () => {
@@ -93,7 +93,7 @@ describe("runDoctor", () => {
     const result = runDoctor(dir);
 
     expect(result.framework).toBeNull();
-    expect(result.components).toHaveLength(104);
+    expect(result.components).toHaveLength(105);
     expect(result.components.every((component) => component.compatibility === "unknown")).toBe(
       true
     );
@@ -123,7 +123,7 @@ describe("runDoctor", () => {
 
     expect(result.exitCode).toBe(0);
     expect(result.framework).toBe("react");
-    expect(result.components).toHaveLength(104);
+    expect(result.components).toHaveLength(105);
     for (const component of result.components) {
       expect(component.compatibility).toBe("incompatible");
       expect(component.compatibilityReason).toEqual(expect.any(String));
@@ -146,7 +146,7 @@ describe("runDoctor", () => {
 
     expect(result.exitCode).toBe(1);
     expect(result.message).toBe(
-      "doctor: no supported framework detected (Angular/React/Vue). 104 of 104 known components reported."
+      "doctor: no supported framework detected (Angular/React/Vue). 105 of 105 known components reported."
     );
   });
 });
