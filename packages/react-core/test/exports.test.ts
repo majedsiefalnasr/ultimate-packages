@@ -23,8 +23,9 @@ describe("package exports", () => {
     expect(mod.useDisplayOrder).toBeTypeOf("function");
     expect(mod.useGlobalEscapeKey).toBeTypeOf("function");
 
-    // focus-trap
-    expect(mod.FocusTrap).toBeTypeOf("function");
+    // focus-trap (React.forwardRef exotic component object)
+    expect(mod.FocusTrap).toBeTypeOf("object");
+    expect(mod.FocusTrap.$$typeof).toBe(Symbol.for("react.forward_ref"));
 
     // hooks
     expect(mod.useMergeProps).toBeTypeOf("function");
