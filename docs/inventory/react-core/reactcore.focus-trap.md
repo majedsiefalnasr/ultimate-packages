@@ -6,16 +6,17 @@ Framework: react; availability: public
 
 ## Authored interpretation
 
-Component that wraps children with hidden sentinel elements to keep tab focus inside and optionally auto-focuses on mount.
+Component that wraps children with hidden sentinel elements to wrap keyboard focus at configured boundaries, supports outside-entry redirection, and optionally auto-focuses on mount.
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). Root exports FocusTrap and the type FocusTrapProps (children, autoFocus, disabled, autoFocusSelector, firstFocusableSelector). Hidden focusable elements are excluded through the u-hidden-focusable selector.
+See [authored signatures and interpretation](README.md). Root exports FocusTrap, FocusTrapProps and FocusTrapHandle (props, getInk, getTarget). FocusTrapProps includes children, autoFocus, disabled, autoFocusSelector, firstFocusableSelector, lastFocusableSelector and tabIndex. Hidden focusable elements are excluded through the u-hidden-focusable selector.
 
 ## Public exports
 
 @ultimate/react-core#FocusTrap
 @ultimate/react-core#FocusTrapProps
+@ultimate/react-core#FocusTrapHandle
 
 ## Owned source and evidence
 
@@ -23,7 +24,8 @@ packages/react-core/src/focus-trap/index.ts
 packages/react-core/src/focus-trap/focus-trap.tsx
 
 ```text
-packages/react-core/src/focus-trap/focus-trap.tsx: export function FocusTrap({
+packages/react-core/src/focus-trap/focus-trap.tsx: export const FocusTrap = React.forwardRef<FocusTrapHandle, FocusTrapProps>(
+packages/react-core/src/focus-trap/focus-trap.tsx: export interface FocusTrapHandle {
 packages/react-core/src/focus-trap/focus-trap.tsx: export interface FocusTrapProps {
 ```
 

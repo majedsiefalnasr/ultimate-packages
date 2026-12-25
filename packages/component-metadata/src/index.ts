@@ -37,6 +37,7 @@ import { FIELDSET_METADATA } from "./records/fieldset";
 import { FILE_UPLOAD_METADATA } from "./records/file-upload";
 import { FLOAT_LABEL_METADATA } from "./records/float-label";
 import { FLUID_METADATA } from "./records/fluid";
+import { FOCUS_TRAP_METADATA } from "./records/focus-trap";
 import { GALLERIA_METADATA } from "./records/galleria";
 import { ICON_FIELD_METADATA } from "./records/icon-field";
 import { IFTA_LABEL_METADATA } from "./records/ifta-label";
@@ -143,6 +144,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   FILE_UPLOAD_METADATA,
   FLOAT_LABEL_METADATA,
   FLUID_METADATA,
+  FOCUS_TRAP_METADATA,
   GALLERIA_METADATA,
   ICON_FIELD_METADATA,
   IFTA_LABEL_METADATA,
