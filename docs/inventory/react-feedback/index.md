@@ -8,6 +8,7 @@ Scoped sample only; not platform completeness.
 - [UMeterGroup](react.meter-group.md)
 - [UProgressBar](react.progress-bar.md)
 - [UProgressSpinner](react.progress-spinner.md)
+- [URipple](react.ripple.md)
 - [UScrollTop](react.scroll-top.md)
 - [USkeleton](react.skeleton.md)
 - [useStyleClass](react.style-class.md)

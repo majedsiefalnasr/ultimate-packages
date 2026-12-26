@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { UltimateConfig, ngCoreStyleSheetFor } from "@ultimate/ng-core";
 import { URipple } from "./ripple";
 
@@ -11,10 +11,14 @@ import { URipple } from "./ripple";
 })
 class TestHostComponent {}
 
+beforeEach(() => {
+  TestBed.inject(UltimateConfig).ripple.set(true);
+});
+
 afterEach(() => {
   vi.useRealTimers();
   ngCoreStyleSheetFor(document).clear();
-  TestBed.inject(UltimateConfig).ripple.set(true);
+  TestBed.inject(UltimateConfig).unstyled.set(false);
 });
 
 describe("URipple", () => {
@@ -80,5 +84,14 @@ describe("URipple", () => {
     config.ripple.set(true);
     fixture.detectChanges();
     expect(button.querySelector(".u-ink")).not.toBeNull();
+  });
+
+  it("registers no component CSS when UltimateConfig.unstyled is true", () => {
+    TestBed.inject(UltimateConfig).unstyled.set(true);
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector(".u-ink")).not.toBeNull();
+    expect(ngCoreStyleSheetFor(document).has("ripple")).toBe(false);
   });
 });

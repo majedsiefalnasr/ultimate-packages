@@ -195,6 +195,12 @@
     "originalPath": "package/dist/ripple/index.mjs",
     "ultimateDestination": "packages/uix-styles/src/ripple/index.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Source class COPY (ADR-064). Adapts @primeuix/styles 2.0.3 ripple rules and PrimeNG ripplestyle.ts host/disabled extras to u-* prefixes and @keyframes u-ripple (#267, ADR-074, ADR-082)."
+    "modificationDescription": "COPY (ADR-064). Adapts @primeuix/styles 2.0.3 ripple rules to u-* selectors and shared animation name, retaining pointer-events none (#267, ADR-074, ADR-082). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/ripple/style/ripplestyle.ts",
+    "ultimateDestination": "packages/uix-styles/src/ripple/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Retains PrimeNG 21.1.9 host overflow/positioning, disabled ink rule and keyframe declarations with renamed selectors and animation (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   }
 ]

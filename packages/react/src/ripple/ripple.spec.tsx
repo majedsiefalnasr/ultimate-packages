@@ -1,6 +1,6 @@
 import * as React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render } from "@testing-library/react";
+import { fireEvent, render, waitFor } from "@testing-library/react";
 import { UltimateConfigProvider, reactCoreStyleSheet } from "@ultimate/react-core";
 import { URipple, type URippleRef } from "./ripple";
 
@@ -10,10 +10,17 @@ afterEach(() => {
   document.head.querySelectorAll("style").forEach((el) => el.remove());
 });
 
+const renderEnabled = (ui: React.ReactElement) =>
+  render(ui, {
+    wrapper: ({ children }: { children: React.ReactNode }) => (
+      <UltimateConfigProvider value={{ ripple: true }}>{children}</UltimateConfigProvider>
+    ),
+  });
+
 describe("URipple", () => {
   it("renders an idle ink span with host/ink markers and registers structural CSS by default", () => {
     const ref = React.createRef<URippleRef>();
-    const { container } = render(
+    const { container } = renderEnabled(
       <button type="button">
         Click
         <URipple ref={ref} />
@@ -37,7 +44,7 @@ describe("URipple", () => {
   });
 
   it("sizes, positions, and activates the ink on pointerdown and clears on animationend", () => {
-    const { container } = render(
+    const { container } = renderEnabled(
       <button type="button">
         Click
         <URipple />
@@ -74,7 +81,7 @@ describe("URipple", () => {
 
   it("clears active ink after 401ms timeout fallback", () => {
     vi.useFakeTimers();
-    const { container } = render(
+    const { container } = renderEnabled(
       <button type="button">
         Click
         <URipple />
@@ -122,7 +129,7 @@ describe("URipple", () => {
   });
 
   it("removes host class and active timer on unmount", () => {
-    const { container, unmount } = render(
+    const { container, unmount } = renderEnabled(
       <button type="button">
         Click
         <URipple />
@@ -134,5 +141,47 @@ describe("URipple", () => {
 
     unmount();
     expect(button.classList.contains("u-ripple")).toBe(false);
+  });
+
+  it("keeps the u-ripple host class when the host className changes", async () => {
+    const host = (className: string) => (
+      <button type="button" className={className}>
+        <URipple />
+      </button>
+    );
+    const { container, rerender } = renderEnabled(host("a"));
+    const button = container.querySelector("button")!;
+
+    rerender(host("b"));
+    await waitFor(() => expect(button.classList.contains("u-ripple")).toBe(true));
+    expect(button.classList.contains("b")).toBe(true);
+  });
+
+  it("applies pt root attributes and merges their className onto the ink", () => {
+    const { container } = renderEnabled(
+      <button type="button">
+        <URipple className="own" pt={{ root: { className: "from-pt", title: "t" } }} />
+      </button>
+    );
+    const ink = container.querySelector(".u-ink")!;
+
+    expect(ink.className.split(" ")).toEqual(expect.arrayContaining(["u-ink", "own", "from-pt"]));
+    expect(ink.getAttribute("title")).toBe("t");
+    expect(ink.getAttribute("data-pc-name")).toBe("ripple");
+    expect(ink.getAttribute("data-pc-section")).toBe("root");
+  });
+
+  it("hands ptOptions to the pass-through resolver", () => {
+    const merger = vi.fn((...all: (Record<string, unknown> | undefined)[]) =>
+      Object.assign({ "data-merged": "yes" }, ...all)
+    );
+    const { container } = renderEnabled(
+      <button type="button">
+        <URipple pt={{ root: { title: "t" } }} ptOptions={{ mergeProps: merger }} />
+      </button>
+    );
+
+    expect(merger).toHaveBeenCalled();
+    expect(container.querySelector(".u-ink")!.getAttribute("data-merged")).toBe("yes");
   });
 });

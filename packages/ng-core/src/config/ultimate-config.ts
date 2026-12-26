@@ -12,6 +12,6 @@ export class UltimateConfig {
   /** Whether to render components in unstyled (CSS-free) mode. */
   unstyled = signal(false);
 
-  /** Whether to enable ripple effect on interactive components. */
-  ripple = signal(true);
+  /** Whether to enable ripple effect on interactive components. Off by default, as in Prime. */
+  ripple = signal(false);
 }

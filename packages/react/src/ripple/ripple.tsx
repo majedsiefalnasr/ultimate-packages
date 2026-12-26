@@ -8,17 +8,30 @@ import {
   getWidth,
   removeClass,
 } from "@ultimate/uix-utils";
-import { useComponentStyle, useUltimateConfig } from "@ultimate/react-core";
+import {
+  createPassThrough,
+  useComponentStyle,
+  useMergeProps,
+  useUltimateConfig,
+  type PassThrough,
+  type PassThroughOptions,
+} from "@ultimate/react-core";
 import { rippleStyleModule } from "./ripple-style";
 
+export interface URipplePassThroughOptions {
+  /** Attributes for the ink span. */
+  root?: React.HTMLAttributes<HTMLSpanElement> | string;
+}
+
 /**
- * Props for `URipple`. `pt`, `ptOptions`, `unstyled`, and `dt` are excluded
- * per ticket #267 rulings (recorded in
- * `docs/architecture/research/phase4/batch7/ripple-267-source-classification.md`).
+ * Props for `URipple`. `unstyled` and `dt` are excluded per ticket #267.
  */
 export interface URippleProps {
   /** Optional class name merged onto the ink span. */
   className?: string;
+  /** Pass-through attributes for the ink span (#167 R4). */
+  pt?: PassThrough<URipplePassThroughOptions>;
+  ptOptions?: PassThroughOptions;
 }
 
 export interface URippleRef {
@@ -37,7 +50,9 @@ export interface URippleRef {
  */
 export const URipple = React.memo(
   React.forwardRef<URippleRef, URippleProps>(function URipple(props, ref) {
-    const { className } = props;
+    const { className, pt, ptOptions } = props;
+    const { ptm } = createPassThrough("ripple", { props: { pt, ptOptions } });
+    const mergeProps = useMergeProps();
     const { ripple } = useUltimateConfig();
     const inkRef = React.useRef<HTMLSpanElement | null>(null);
     const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -62,6 +77,15 @@ export const URipple = React.memo(
         addClass(target, "u-ripple");
         addedHostClass = true;
       }
+
+      // React rewrites the whole class attribute when the host's className changes.
+      const classObserver = new MutationObserver(() => {
+        if (!target.classList.contains("u-ripple")) {
+          addClass(target, "u-ripple");
+          addedHostClass = true;
+        }
+      });
+      classObserver.observe(target, { attributeFilter: ["class"] });
 
       const clearActive = () => {
         if (timeoutRef.current !== undefined) {
@@ -110,6 +134,7 @@ export const URipple = React.memo(
       ink.addEventListener("animationend", onAnimationEnd);
 
       return () => {
+        classObserver.disconnect();
         clearActive();
         target.removeEventListener("pointerdown", onPointerDown);
         ink.removeEventListener("animationend", onAnimationEnd);
@@ -126,11 +151,16 @@ export const URipple = React.memo(
     return (
       <span
         ref={inkRef}
-        role="presentation"
-        aria-hidden="true"
-        className={className ? `u-ink ${className}` : "u-ink"}
-        data-u-ink="true"
-        data-u-ink-active="false"
+        {...mergeProps(
+          {
+            role: "presentation",
+            "aria-hidden": true,
+            className: className ? `u-ink ${className}` : "u-ink",
+            "data-u-ink": "true",
+            "data-u-ink-active": "false",
+          },
+          ptm("root")
+        )}
       />
     );
   })

@@ -4,12 +4,12 @@ import { renderHook } from "@testing-library/react";
 import { UltimateConfigProvider, useUltimateConfig } from "./ultimate-config";
 
 describe("UltimateConfig (React)", () => {
-  it("defaults ripple to true without a provider", () => {
+  it("defaults ripple to false without a provider", () => {
     const { result } = renderHook(() => useUltimateConfig());
-    expect(result.current.ripple).toBe(true);
+    expect(result.current.ripple).toBe(false);
   });
 
-  it("allows disabling and re-enabling ripple via UltimateConfigProvider", () => {
+  it("allows enabling ripple via UltimateConfigProvider", () => {
     let ripple = false;
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <UltimateConfigProvider value={{ ripple }}>{children}</UltimateConfigProvider>

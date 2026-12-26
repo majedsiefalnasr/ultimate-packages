@@ -18,7 +18,13 @@ import {
   removeClass,
   remove as removeElement,
 } from "@ultimate/uix-utils/dom";
-import { registerComponentCss, registerThemeVariables } from "@ultimate/uix-styled";
+import {
+  registerBoxModel,
+  registerComponentCss,
+  registerHiddenAccessible,
+  registerSharedBase,
+  registerThemeVariables,
+} from "@ultimate/uix-styled";
 import { style as rippleCss } from "@ultimate/uix-styles/ripple";
 import { UltimateConfig, ngCoreStyleSheetFor } from "@ultimate/ng-core";
 
@@ -76,7 +82,13 @@ export class URipple {
 
   private registerStyles(): void {
     const sheet = ngCoreStyleSheetFor(this.document);
+    registerHiddenAccessible(sheet);
+    // PrimeNG's ripple keeps its effect when unstyled; only the CSS is skipped.
+    if (this.config.unstyled()) return;
+
     registerThemeVariables(sheet, "ripple");
+    registerSharedBase(sheet);
+    registerBoxModel(sheet, "ripple", ["u-ink"]);
     registerComponentCss(sheet, "ripple", rippleCss);
   }
 

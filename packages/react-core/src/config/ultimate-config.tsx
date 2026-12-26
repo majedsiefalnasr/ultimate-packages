@@ -1,12 +1,12 @@
 import * as React from "react";
 
 export interface UltimateConfig {
-  /** Whether to enable the ripple effect on interactive components. Defaults to `true`. */
+  /** Whether to enable the ripple effect on interactive components. Defaults to `false`, as in Prime. */
   ripple: boolean;
 }
 
 const DEFAULT_CONFIG: UltimateConfig = {
-  ripple: true,
+  ripple: false,
 };
 
 const UltimateConfigContext = React.createContext<UltimateConfig>(DEFAULT_CONFIG);
@@ -19,7 +19,7 @@ export interface UltimateConfigProviderProps {
 /**
  * Provides minimal global configuration for Ultimate React components.
  * Currently carries the `ripple` flag (matching Angular's `UltimateConfig`
- * default of `true`).
+ * default of `false`).
  */
 export function UltimateConfigProvider({
   value,

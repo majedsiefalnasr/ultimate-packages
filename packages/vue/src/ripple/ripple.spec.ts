@@ -1,12 +1,16 @@
 import { nextTick } from "vue";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { setUltimateRipple, vueCoreStyleSheet } from "@ultimate/vue-core";
 import { rippleDirective } from "./ripple";
 
+beforeEach(() => {
+  setUltimateRipple(true);
+});
+
 afterEach(() => {
   vi.useRealTimers();
-  setUltimateRipple(true);
+  setUltimateRipple(false);
   vueCoreStyleSheet.clear();
   document.head.querySelectorAll("style").forEach((el) => el.remove());
 });
@@ -91,5 +95,66 @@ describe("v-ripple", () => {
     );
     wrapper.unmount();
     expect(document.querySelector(".u-ink")).toBeNull();
+  });
+
+  it("keeps the u-ripple host class when a bound class changes", async () => {
+    const wrapper = mount(
+      {
+        props: ["kind"],
+        template: `<div :class="kind" v-ripple>Default</div>`,
+      },
+      { props: { kind: "a" }, global: { directives: { ripple: rippleDirective } } }
+    );
+
+    await wrapper.setProps({ kind: "b" });
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(["b", "u-ripple"]));
+  });
+
+  it("applies pt root attributes from the binding value to the ink", () => {
+    const wrapper = mount(
+      {
+        template: `<div v-ripple="{ pt: { root: { class: 'from-pt', title: 't' } } }">Default</div>`,
+      },
+      { global: { directives: { ripple: rippleDirective } } }
+    );
+    const ink = wrapper.find(".u-ink");
+
+    expect(ink.classes()).toEqual(expect.arrayContaining(["u-ink", "from-pt"]));
+    expect(ink.attributes("title")).toBe("t");
+    expect(ink.attributes("data-pc-name")).toBe("ripple");
+    expect(ink.attributes("data-pc-section")).toBe("root");
+  });
+
+  it("uses the latest binding when ripple is enabled after an update", async () => {
+    setUltimateRipple(false);
+    const wrapper = mount(
+      {
+        props: ["title"],
+        template: `<div v-ripple="{ pt: { root: { title } } }">Default</div>`,
+      },
+      { props: { title: "old" }, global: { directives: { ripple: rippleDirective } } }
+    );
+
+    await wrapper.setProps({ title: "new" });
+    setUltimateRipple(true);
+    await nextTick();
+    expect(wrapper.find(".u-ink").attributes("title")).toBe("new");
+    wrapper.unmount();
+  });
+
+  it("hands ptOptions to the pass-through resolver", () => {
+    const merger = vi.fn((...all: (Record<string, unknown> | undefined)[]) =>
+      Object.assign({ "data-merged": "yes" }, ...all)
+    );
+    const wrapper = mount(
+      {
+        data: () => ({ options: { pt: { root: {} }, ptOptions: { mergeProps: merger } } }),
+        template: `<div v-ripple="options">Default</div>`,
+      },
+      { global: { directives: { ripple: rippleDirective } } }
+    );
+
+    expect(merger).toHaveBeenCalled();
+    expect(wrapper.find(".u-ink").attributes("data-merged")).toBe("yes");
   });
 });

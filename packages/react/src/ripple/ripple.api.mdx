@@ -6,7 +6,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Ripple API
 
-A directive or primitive that adds a ripple effect to an element on pointer press.
+A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
 
 - Package: @ultimate/react
 - Source: packages/react/src/ripple/ripple.tsx
@@ -15,6 +15,8 @@ A directive or primitive that adds a ripple effect to an element on pointer pres
 ## Props
 
 - **className** (type string, optional): Optional class name merged onto the ink span.
+- **pt** (type PassThrough&#60;URipplePassThroughOptions&#62;, optional): Pass-through attributes for the ink span (root).
+- **ptOptions** (type PassThroughOptions, optional)
 
 ## Events
 

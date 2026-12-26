@@ -114,10 +114,10 @@
     "modificationDescription": "Ultimate-authored barrel re-export, no upstream equivalent file."
   },
   {
-    "originalPath": "n/a",
+    "originalPath": "packages/primeng/src/config/primeng.ts",
     "ultimateDestination": "packages/ng-core/src/config/ultimate-config.ts",
-    "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored minimal global configuration service (unstyled, ripple signals only). Not a port of PrimeNG's much larger PrimeNG config service — full config surface is explicitly deferred (spec: Needs Architecture Decision)."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, conservative ambiguity rule), PrimeNG 21.1.9. The ripple signal initializer now matches upstream except generic annotation; retains Ultimate minimal root-provided singleton with unstyled and ripple signals only, both false by default (#267). Full PrimeNG config API remains deferred. Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   },
   {
     "originalPath": "n/a",

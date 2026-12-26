@@ -1259,7 +1259,11 @@ Roles: radio, group
 
 ## Ripple
 Category: Misc
-A directive that adds a ripple effect to an element on pointer press.
+A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
+### react API
+- `className`: string
+- `pt`: PassThrough<URipplePassThroughOptions>
+- `ptOptions`: PassThroughOptions
 
 ## ScrollPanel
 Category: Container

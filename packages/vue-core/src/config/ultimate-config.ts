@@ -1,16 +1,16 @@
 import { reactive } from "vue";
 
 export interface UltimateConfig {
-  /** Whether to enable the ripple effect on interactive components. Defaults to `true`. */
+  /** Whether to enable the ripple effect on interactive components. Defaults to `false`, as in Prime. */
   ripple: boolean;
 }
 
 /**
  * Minimal reactive global configuration for Ultimate Vue components and
- * directives (matching Angular's `UltimateConfig` default of `true`).
+ * directives (matching Angular's `UltimateConfig` default of `false`).
  */
 export const ultimateConfig: UltimateConfig = reactive({
-  ripple: true,
+  ripple: false,
 });
 
 export function setUltimateRipple(enabled: boolean): void {

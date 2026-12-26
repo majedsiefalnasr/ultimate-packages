@@ -1,4 +1,4 @@
-import { watch } from "vue";
+import { mergeProps, watch } from "vue";
 import {
   addClass,
   createElement,
@@ -9,10 +9,24 @@ import {
   getWidth,
   removeClass,
 } from "@ultimate/uix-utils/dom";
-import { createDirective, registerComponentStyle, ultimateConfig } from "@ultimate/vue-core";
+import {
+  createDirective,
+  getPassThroughValue,
+  registerComponentStyle,
+  ultimateConfig,
+  type PassThrough,
+  type PassThroughOptions,
+} from "@ultimate/vue-core";
 import { rippleStyleModule } from "./ripple-style";
 
+/** Value of `v-ripple="{ pt, ptOptions }"`, applied when the ink is created. */
+export interface RippleBindingValue {
+  pt?: PassThrough<{ root?: Record<string, unknown> | string }>;
+  ptOptions?: PassThroughOptions;
+}
+
 interface RippleState {
+  options?: RippleBindingValue;
   ink?: HTMLElement;
   addedHostClass: boolean;
   addedHostAttr: boolean;
@@ -24,15 +38,27 @@ interface RippleState {
 
 const stateByElement = new WeakMap<HTMLElement, RippleState>();
 
-function createInk(): HTMLElement {
-  const ink = createElement("span", {
-    class: "u-ink",
-    role: "presentation",
-    "aria-hidden": true,
-    "data-u-ink": "true",
-    "data-u-ink-active": "false",
-    "data-uc-name": "ripple",
-  });
+function createInk(options: RippleBindingValue | undefined): HTMLElement {
+  const root = getPassThroughValue(
+    options?.pt,
+    "root",
+    {},
+    { name: "ripple", options: options?.ptOptions }
+  );
+  const ink = createElement(
+    "span",
+    mergeProps(
+      {
+        class: "u-ink",
+        role: "presentation",
+        "aria-hidden": true,
+        "data-u-ink": "true",
+        "data-u-ink-active": "false",
+        "data-uc-name": "ripple",
+      },
+      root
+    )
+  );
   if (!ink) {
     throw new Error("Failed to create ripple ink element");
   }
@@ -111,7 +137,7 @@ function mountRipple(el: HTMLElement, state: RippleState): void {
     state.addedHostAttr = true;
   }
 
-  const ink = createInk();
+  const ink = createInk(state.options);
   el.appendChild(ink);
   state.ink = ink;
 
@@ -156,11 +182,12 @@ function unmountRipple(el: HTMLElement, state: RippleState): void {
  * `@ultimate/uix-styles/ripple` (ADR-074, ADR-082). Gated by the reactive
  * global `ultimateConfig.ripple` flag.
  */
-export const rippleDirective = createDirective<void>({
+export const rippleDirective = createDirective<RippleBindingValue | undefined>({
   name: "ripple",
   hooks: {
-    mounted(el) {
+    mounted(el, binding) {
       const state: RippleState = {
+        options: binding.value,
         addedHostClass: false,
         addedHostAttr: false,
         stopWatch: () => {},
@@ -179,6 +206,16 @@ export const rippleDirective = createDirective<void>({
       );
 
       stateByElement.set(el, state);
+    },
+    updated(el, binding) {
+      const state = stateByElement.get(el);
+      if (!state) return;
+      state.options = binding.value;
+      // Vue rewrites the whole class attribute when the host's bound class changes.
+      if (state.ink && !el.classList.contains("u-ripple")) {
+        addClass(el, "u-ripple");
+        state.addedHostClass = true;
+      }
     },
     unmounted(el) {
       const state = stateByElement.get(el);

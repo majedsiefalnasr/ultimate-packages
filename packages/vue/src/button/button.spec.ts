@@ -1,3 +1,4 @@
+import { setUltimateRipple } from "@ultimate/vue-core";
 import { describe, it, expect } from "vitest";
 import { mount } from "@vue/test-utils";
 import { UButton } from "./index";
@@ -41,8 +42,11 @@ describe("UButton", () => {
   });
 
   it("has the v-ripple directive applied to the root element", () => {
+    setUltimateRipple(true);
     const wrapper = mount(UButton, { props: { label: "Ripple Test" } });
     expect(wrapper.find(".u-ink").exists()).toBe(true);
+    wrapper.unmount();
+    setUltimateRipple(false);
   });
 
   it("renders a tooltip on hover when the tooltip prop is set (sugar over v-tooltip)", async () => {

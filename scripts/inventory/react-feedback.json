@@ -15,7 +15,8 @@
         "packages/react/src/scroll-top",
         "packages/react/src/deferred-content",
         "packages/react/src/key-filter",
-        "packages/react/src/style-class"
+        "packages/react/src/style-class",
+        "packages/react/src/ripple"
       ],
       "entries": [
         {
@@ -97,6 +98,14 @@
         {
           "subpath": "./style-class",
           "source": "packages/react/src/style-class/index.ts"
+        },
+        {
+          "subpath": ".",
+          "source": "packages/react/src/ripple/index.ts"
+        },
+        {
+          "subpath": "./ripple",
+          "source": "packages/react/src/ripple/index.ts"
         }
       ]
     }
@@ -181,6 +190,18 @@
     {
       "path": "packages/react/src/terminal/terminal.stories.tsx",
       "reason": "Supporting spec or story; not an independent runtime product or public type. Presence alone is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/ripple/ripple.spec.tsx",
+      "reason": "Unit spec for URipple."
+    },
+    {
+      "path": "packages/react/src/ripple/ripple.stories.tsx",
+      "reason": "Storybook story for URipple."
+    },
+    {
+      "path": "packages/react/src/ripple/ripple.api.mdx",
+      "reason": "Generated API page for URipple."
     }
   ],
   "pending": [
@@ -855,6 +876,50 @@
           "run": "docs/inventory/react-feedback/product-run.json",
           "output": "Vitest 2.1.9, Node v24.15.0: 10 test files passed, 59 tests passed (progress-bar 5, progress-spinner 4, meter-group 5, skeleton 7, terminal 6, inplace 7, scroll-top 5, deferred-content 5, key-filter 8, style-class 7). Terminal emitted React act(...) warnings.",
           "limitations": "Local jsdom unit tests only, with css.postcss.plugins=[]; PostCSS plugin processing, real browser layout, accessibility, visual, Storybook, publication and remote CI are not established. Deferred-content uses a mocked IntersectionObserver; style-class uses offsetParent stubs and synthetic animationend. Terminal emitted React act(...) warnings."
+        }
+      ]
+    },
+    {
+      "id": "react.ripple",
+      "name": "URipple",
+      "framework": "react",
+      "purpose": "Adds a ripple ink effect to its parent element.",
+      "surface": "URipple is a memo and forwardRef component; URippleProps className, pt, ptOptions; URippleRef props, getInk, getTarget; URipplePassThroughOptions root. Renders nothing unless UltimateConfig.ripple is true (off by default). Adds u-ripple to the parent and keeps it when the parent className changes, listens for pointerdown, clears on animationend or after 401ms.",
+      "files": [
+        "packages/react/src/ripple/index.ts",
+        "packages/react/src/ripple/ripple-style.ts",
+        "packages/react/src/ripple/ripple.tsx"
+      ],
+      "availability": "public",
+      "exports": [
+        "@ultimate/react#URipple",
+        "@ultimate/react/ripple#URipple",
+        "@ultimate/react#URippleProps",
+        "@ultimate/react/ripple#URippleProps",
+        "@ultimate/react#URippleRef",
+        "@ultimate/react/ripple#URippleRef",
+        "@ultimate/react#URipplePassThroughOptions",
+        "@ultimate/react/ripple#URipplePassThroughOptions"
+      ],
+      "evidence": [
+        {
+          "path": "packages/react/src/ripple/ripple.tsx",
+          "contains": "export const URipple"
+        },
+        {
+          "path": "packages/react/src/ripple/index.ts",
+          "contains": "URipple"
+        },
+        {
+          "path": "packages/react/src/ripple/ripple.spec.tsx",
+          "contains": "describe("
+        }
+      ],
+      "relationships": ["package.ultimate.react-core.base", "package.ultimate.themes.presets"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implements the described surface."
         }
       ]
     }
