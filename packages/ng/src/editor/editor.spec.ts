@@ -288,3 +288,87 @@ describe("UEditor (Angular) review regressions", () => {
     fixture.destroy();
   });
 });
+
+describe("UEditor (Angular) second review regressions", () => {
+  const LINKED = '<p><a href="https://old.example">docs</a></p>';
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: U_EDITOR_LOADER, useValue: realMods }],
+    });
+  });
+
+  async function mount(content: string, inputs: Record<string, unknown> = {}) {
+    const fixture = TestBed.createComponent(UEditor);
+    for (const [name, value] of Object.entries(inputs)) fixture.componentRef.setInput(name, value);
+    fixture.componentInstance.writeValue(content);
+    const onChange = vi.fn();
+    fixture.componentInstance.registerOnChange(onChange);
+    fixture.detectChanges();
+    await flush();
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const byLabel = <T extends HTMLElement = HTMLElement>(label: string) =>
+      host.querySelector<T>(`[aria-label="${label}"]`)!;
+    const click = (label: string) => {
+      byLabel(label).click();
+      fixture.detectChanges();
+    };
+    const type = (label: string, value: string) => {
+      const input = byLabel<HTMLInputElement>(label);
+      input.value = value;
+      input.dispatchEvent(new Event("input"));
+      fixture.detectChanges();
+    };
+    const editor = fixture.componentInstance.getEditor()!;
+    return { fixture, host, byLabel, click, type, editor, onChange };
+  }
+
+  it("does not let the toolbar edit a read-only editor", async () => {
+    const { fixture, host, byLabel, editor } = await mount("<p>a</p>", { readonly: true });
+    const controls = host.querySelectorAll<HTMLButtonElement>(
+      '[role="toolbar"] button, [role="toolbar"] select, [role="toolbar"] input'
+    );
+    expect(controls.length).toBeGreaterThan(0);
+    controls.forEach((control) => expect(control.disabled).toBe(true));
+    const heading = byLabel<HTMLSelectElement>("Heading level");
+    heading.value = "1";
+    heading.dispatchEvent(new Event("change"));
+    expect(editor.getHTML()).toBe("<p>a</p>");
+    fixture.destroy();
+  });
+
+  it("reports no change when readonly or the form's disabled state is toggled", async () => {
+    const { fixture, onChange } = await mount("<p>a</p>");
+    fixture.componentRef.setInput("readonly", true);
+    fixture.detectChanges();
+    fixture.componentRef.setInput("readonly", false);
+    fixture.detectChanges();
+    fixture.componentInstance.setDisabledState(true);
+    fixture.componentInstance.setDisabledState(false);
+    expect(onChange).not.toHaveBeenCalled();
+    fixture.destroy();
+  });
+
+  it("changes the URL of the link under the caret", async () => {
+    const { fixture, click, type, editor } = await mount(LINKED);
+    editor.commands.setTextSelection(3);
+    click("Link");
+    type("Link URL", "https://new.example");
+    click("Apply URL");
+    expect(editor.getHTML()).toContain('href="https://new.example"');
+    expect(editor.getHTML()).not.toContain("old.example");
+    fixture.destroy();
+  });
+
+  it("asks for a selection instead of silently applying a link to nothing", async () => {
+    const { fixture, host, click, type, editor } = await mount("<p>plain</p>");
+    editor.commands.setTextSelection(3);
+    click("Link");
+    type("Link URL", "https://new.example");
+    click("Apply URL");
+    expect(host.querySelector('[role="alert"]')!.textContent!.trim()).toBe(
+      "Select the text to link."
+    );
+    fixture.destroy();
+  });
+});

@@ -111,6 +111,7 @@ export interface UEditorFocusEvent {
           <span [class]="cx('formats')" [uBind]="ptm('formats')">
             <select
               [class]="cx('select')"
+              [disabled]="isReadOnly()"
               aria-label="Heading level"
               [value]="activeHeading()"
               [uBind]="ptm('header')"
@@ -122,6 +123,7 @@ export interface UEditorFocusEvent {
             </select>
             <select
               [class]="cx('select')"
+              [disabled]="isReadOnly()"
               aria-label="Font family"
               [value]="activeFont()"
               [uBind]="ptm('font')"
@@ -137,6 +139,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
+              [disabled]="isReadOnly()"
               aria-label="Bold"
               [attr.aria-pressed]="isFormatActive('bold')"
               [uBind]="ptm('bold')"
@@ -147,6 +150,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
+              [disabled]="isReadOnly()"
               aria-label="Italic"
               [attr.aria-pressed]="isFormatActive('italic')"
               [uBind]="ptm('italic')"
@@ -157,6 +161,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
+              [disabled]="isReadOnly()"
               aria-label="Underline"
               [attr.aria-pressed]="isFormatActive('underline')"
               [uBind]="ptm('underline')"
@@ -170,6 +175,7 @@ export interface UEditorFocusEvent {
             <input
               type="color"
               [class]="cx('colorInput')"
+              [disabled]="isReadOnly()"
               aria-label="Text color"
               [uBind]="ptm('color')"
               (input)="onColorChange($event)"
@@ -177,6 +183,7 @@ export interface UEditorFocusEvent {
             <input
               type="color"
               [class]="cx('colorInput')"
+              [disabled]="isReadOnly()"
               aria-label="Background color"
               [uBind]="ptm('background')"
               (input)="onBackgroundChange($event)"
@@ -187,6 +194,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
+              [disabled]="isReadOnly()"
               aria-label="Ordered list"
               [attr.aria-pressed]="isFormatActive('orderedList')"
               [uBind]="ptm('list')"
@@ -197,6 +205,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
+              [disabled]="isReadOnly()"
               aria-label="Bullet list"
               [attr.aria-pressed]="isFormatActive('bulletList')"
               [uBind]="ptm('list')"
@@ -208,6 +217,7 @@ export interface UEditorFocusEvent {
               <button
                 type="button"
                 [class]="cx('button')"
+                [disabled]="isReadOnly()"
                 [attr.aria-label]="option.label"
                 [attr.aria-pressed]="activeAlign() === option.value"
                 [uBind]="ptm('align')"
@@ -222,6 +232,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
+              [disabled]="isReadOnly()"
               aria-label="Link"
               [attr.aria-pressed]="isFormatActive('link')"
               [uBind]="ptm('link')"
@@ -232,6 +243,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
+              [disabled]="isReadOnly()"
               aria-label="Image"
               [uBind]="ptm('image')"
               (click)="openInputBar('image')"
@@ -241,6 +253,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
+              [disabled]="isReadOnly()"
               aria-label="Code block"
               [attr.aria-pressed]="isFormatActive('codeBlock')"
               [uBind]="ptm('codeBlock')"
@@ -254,6 +267,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
+              [disabled]="isReadOnly()"
               aria-label="Clear formatting"
               [uBind]="ptm('clean')"
               (click)="runCommand('clean')"
@@ -262,7 +276,7 @@ export interface UEditorFocusEvent {
             </button>
           </span>
 
-          @if (inputBarMode()) {
+          @if (inputBarMode() && !isReadOnly()) {
             <div [class]="cx('inputBar')">
               <input
                 type="url"
@@ -391,7 +405,7 @@ export class UEditor
       untracked(() => {
         const editor = this.editorInstance;
         if (!editor || editor.isDestroyed) return;
-        editor.setEditable(!this.isReadOnly());
+        editor.setEditable(!this.isReadOnly(), false);
         this.syncSurfaceAttributes();
       });
     });
@@ -404,7 +418,7 @@ export class UEditor
       : base;
   }
 
-  private isReadOnly(): boolean {
+  protected isReadOnly(): boolean {
     return this.readonly() || this.formDisabled;
   }
 
@@ -456,7 +470,7 @@ export class UEditor
     this.formDisabled = isDisabled;
     const editor = this.editorInstance;
     if (editor && !editor.isDestroyed) {
-      editor.setEditable(!this.isReadOnly());
+      editor.setEditable(!this.isReadOnly(), false);
       this.syncSurfaceAttributes();
     }
     this.cdr.markForCheck();
@@ -612,7 +626,7 @@ export class UEditor
 
   protected runCommand(name: UEditorCommand): void {
     const editor = this.editorInstance;
-    if (!editor) return;
+    if (!editor?.isEditable) return;
     const chain = editor.chain().focus();
     switch (name) {
       case "bold":
@@ -642,7 +656,7 @@ export class UEditor
 
   protected onHeadingChange(event: Event): void {
     const editor = this.editorInstance;
-    if (!editor) return;
+    if (!editor?.isEditable) return;
     const value = (event.target as HTMLSelectElement).value;
     if (value === "paragraph") {
       editor.chain().focus().setParagraph().run();
@@ -650,7 +664,7 @@ export class UEditor
       editor
         .chain()
         .focus()
-        .toggleHeading({ level: Number(value) as 1 | 2 })
+        .setHeading({ level: Number(value) as 1 | 2 })
         .run();
     }
     this.toolbarTick.update((t) => t + 1);
@@ -658,7 +672,7 @@ export class UEditor
 
   protected onFontChange(event: Event): void {
     const editor = this.editorInstance;
-    if (!editor) return;
+    if (!editor?.isEditable) return;
     const value = (event.target as HTMLSelectElement).value;
     if (!value) {
       editor.chain().focus().unsetFontFamily().run();
@@ -670,7 +684,7 @@ export class UEditor
 
   protected onColorChange(event: Event): void {
     const editor = this.editorInstance;
-    if (!editor) return;
+    if (!editor?.isEditable) return;
     editor
       .chain()
       .focus()
@@ -681,7 +695,7 @@ export class UEditor
 
   protected onBackgroundChange(event: Event): void {
     const editor = this.editorInstance;
-    if (!editor) return;
+    if (!editor?.isEditable) return;
     editor
       .chain()
       .focus()
@@ -692,7 +706,7 @@ export class UEditor
 
   protected setAlign(align: string): void {
     const editor = this.editorInstance;
-    if (!editor) return;
+    if (!editor?.isEditable) return;
     editor.chain().focus().setTextAlign(align).run();
     this.toolbarTick.update((t) => t + 1);
   }
@@ -721,12 +735,21 @@ export class UEditor
   protected applyInputBar(): void {
     const editor = this.editorInstance;
     const mode = this.inputBarMode();
-    if (!editor || !mode) return;
+    if (!editor?.isEditable || !mode) return;
     const safe = sanitizeEditorUrl(this.inputBarUrl(), mode, allowsDataImages(editor));
+    if (
+      safe !== null &&
+      mode === "link" &&
+      editor.state.selection.empty &&
+      !editor.isActive("link")
+    ) {
+      this.inputBarError.set("Select the text to link.");
+      return;
+    }
     const applied =
       safe !== null &&
       (mode === "link"
-        ? editor.chain().focus().setLink({ href: safe }).run()
+        ? editor.chain().focus().extendMarkRange("link").setLink({ href: safe }).run()
         : editor.chain().focus().setImage({ src: safe }).run());
     if (!applied) {
       this.inputBarError.set("Enter a valid, safe URL (http, https, mailto, or relative path).");
@@ -738,7 +761,7 @@ export class UEditor
 
   protected removeLink(): void {
     const editor = this.editorInstance;
-    if (!editor) return;
+    if (!editor?.isEditable) return;
     editor.chain().focus().unsetLink().run();
     this.closeInputBar();
     this.toolbarTick.update((t) => t + 1);
