@@ -834,6 +834,30 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives are the pinned extracts under 
 | `packages/react/src/organization-chart/organization-chart.tsx`      | COPY         | Behaviour follows PrimeReact 10.9.9; chevron paths copied from PrimeVue icons.                         |
 | `packages/vue/src/organization-chart/OrganizationChart.vue`         | COPY         | Behaviour follows PrimeVue 4.5.5; chevron paths copied from PrimeVue icons.                            |
 
+### L0b ProgressSpinner source disclosure
+
+Ticket #266 (spec #167) updates Angular, React, and Vue `UProgressSpinner` against PrimeNG 21.1.9, PrimeReact 10.9.9, and PrimeVue 4.5.5. The frozen report `docs/architecture/research/phase4/batch5/progressspinner.md` is unchanged. The current row-by-row reclassification and Chromium verification notes are in `docs/architecture/research/phase4/batch5/progressspinner-ticket-266.md`.
+
+- Pass-through and attributes: Angular wires `UBind` for `host`/`root`/`spin`/`circle`; Vue wires `ptmi('root')`, `ptm('spin')`, and `ptm('circle')`; React wires `createPassThrough("progress-spinner", ...)` and `useMergeProps()` across `root`, `spin`, and `circle`, forwards native root attributes with `ariaLabel` precedence, and exposes `UProgressSpinnerRef` (`{ props, getElement }`). All three `ptOptions` rows remain P under ADR-080 until a global `pt` source exists. Inherited `unstyled` and `dt` (Angular, Vue) are reclassified against ADR-085.
+- React styling (rows 8–10): `packages/react/src/progress-spinner/progress-spinner-style.ts` replaces its local `2rem` / hardcoded-hex CSS with the `@primeuix/styles` 2.0.3 structural rules (`100px` geometry) and `dt('progressspinner.colorOne')`–`dt('progressspinner.colorFour')` (ADR-067, ADR-078), matching Angular and Vue. Rendered CSS is byte-identical across all three frameworks.
+- Provenance manifests: entries added in `docs/architecture/provenance/{ng,react,vue}.json` and removed from `docs/architecture/provenance/known-missing.json`. `packages/ng/src/progress-spinner/progress-spinner-style.ts` and `packages/vue/src/progress-spinner/progress-spinner-style.ts` were already recorded. No Prime runtime dependency is added.
+- Shared styles (ADR-082): `@ultimate/uix-styles/progressspinner` consolidates the `@primeuix/styles@2.0.3` progressspinner rules with `u-` selectors and camelCase Aura `dt()` keys. Angular, React, and Vue all import `{ style as css }` from `@ultimate/uix-styles/progressspinner`.
+
+#### Source comparison (ADR-064)
+
+| Ultimate file                                                            | Source class | Status                         | Comparison                                                                                                                                                |
+| ------------------------------------------------------------------------ | ------------ | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/uix-styles/src/progressspinner/index.ts`                       | COPY         | `adapted`                      | `@primeuix/styles@2.0.3` `src/progressspinner/index.ts` structural CSS with `u-` selectors and camelCase Aura `dt()` token wiring (ADR-082).              |
+| `packages/ng/src/progress-spinner/progress-spinner.ts`                   | COPY         | `adapted`                      | PrimeNG 21.1.9 `src/progressspinner/progressspinner.ts`: doc comments, template and pass-through statements retained; `UBaseComponent`/`UBind` wiring.    |
+| `packages/react/src/progress-spinner/progress-spinner.tsx`               | COPY         | `adapted`                      | PrimeReact 10.9.9 `components/lib/progressspinner/ProgressSpinner.js`: imperative handle and circle prop structure retained; typed `forwardRef`.          |
+| `packages/vue/src/progress-spinner/ProgressSpinner.vue`                  | COPY         | `adapted`                      | PrimeVue 4.5.5 `src/progressspinner/ProgressSpinner.vue`: template structure retained.                                                                    |
+| `packages/vue/src/progress-spinner/BaseProgressSpinner.ts`               | COPY         | `adapted`                      | PrimeVue 4.5.5 `src/progressspinner/BaseProgressSpinner.vue`: prop declarations retained.                                                                 |
+| `packages/{ng,react,vue}/src/progress-spinner/progress-spinner-style.ts` | COPY         | `adapted`                      | Thin adapters importing `@ultimate/uix-styles/progressspinner` (ADR-082) alongside each `classes` map.                                                    |
+| `packages/{ng,react,vue}/src/progress-spinner/*.spec.*`                  | REFERENCE    | `reimplemented-with-reference` | Compared with `progressspinner.spec.ts` (PrimeNG) and `ProgressSpinner.spec.js` (PrimeReact, PrimeVue); only test-harness boilerplate in common.          |
+| `packages/ng/src/progress-spinner/index.ts`                              | REFERENCE    | `reimplemented-with-reference` | Compared with PrimeNG `src/progressspinner/public_api.ts`; only the barrel form in common.                                                                |
+| `packages/{react,vue}/src/progress-spinner/index.ts`                     | ORIGINAL     | `authored`                     | No index module in PrimeReact `components/lib/progressspinner/` or PrimeVue `packages/primevue/src/progressspinner/` (searched both, including `style/`). |
+| `packages/react/src/progress-spinner/progress-spinner.stories.tsx`       | ORIGINAL     | `authored`                     | No story file in PrimeReact `components/lib/progressspinner/`, `components/doc/progressspinner/` or `pages/progressspinner/`.                             |
+
 ### Inplace (#259)
 
 Ticket #259 (spec #167) closes the Inplace gap rows (ADR-112). The frozen report `docs/architecture/research/phase4/batch2/inplace.md` is unchanged.
