@@ -668,9 +668,16 @@ A region that shows display content and switches to edit content on activation.
 - `active`: boolean | undefined
 - `disabled`: boolean | undefined
 - `preventClick`: boolean | undefined
+- `closable`: boolean | undefined
+- `closeIcon`: UIconSource | undefined
+- `closeAriaLabel`: string | undefined
+- `tabIndex`: number | undefined
+- `ariaLabel`: string | undefined
 - `display`: React.ReactNode
 - `children`: (closeCallback: (event?: React.SyntheticEvent) => void) => React.ReactNode
-- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onToggle` (callback-prop)
 - event `onOpen` (callback-prop)
 - event `onClose` (callback-prop)

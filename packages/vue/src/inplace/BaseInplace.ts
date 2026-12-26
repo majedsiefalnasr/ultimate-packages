@@ -1,4 +1,4 @@
-import { defineComponent } from "vue";
+import { defineComponent, type PropType } from "vue";
 import { createBaseComponent } from "@ultimate/vue-core";
 import { inplaceStyleModule } from "./inplace-style";
 
@@ -13,6 +13,7 @@ export function createBaseInplace() {
       active: { type: Boolean, default: false },
       disabled: { type: Boolean, default: false },
       preventClick: { type: Boolean, default: false },
+      displayProps: { type: Object as PropType<Record<string, unknown>>, default: undefined },
     },
   });
 }
