@@ -276,7 +276,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
   React.useEffect(() => {
     const editor = editorRef.current;
     if (!editor || editor.isDestroyed) return;
-    editor.setEditable(!readOnly);
+    editor.setEditable(!readOnly, false);
     syncSurfaceAttributes(editor, readOnly, placeholder);
   }, [readOnly, placeholder, syncSurfaceAttributes]);
 
@@ -314,7 +314,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
   const runCommand = (name: UEditorCommand) => {
     const instance = editorRef.current;
-    if (!instance) return;
+    if (!instance?.isEditable) return;
     const chain = instance.chain().focus();
     switch (name) {
       case "bold":
@@ -344,7 +344,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
   const onHeadingChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const instance = editorRef.current;
-    if (!instance) return;
+    if (!instance?.isEditable) return;
     const val = event.target.value;
     if (val === "paragraph") {
       instance.chain().focus().setParagraph().run();
@@ -352,7 +352,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
       instance
         .chain()
         .focus()
-        .toggleHeading({ level: Number(val) as 1 | 2 })
+        .setHeading({ level: Number(val) as 1 | 2 })
         .run();
     }
     bumpToolbar();
@@ -360,7 +360,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
   const onFontChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const instance = editorRef.current;
-    if (!instance) return;
+    if (!instance?.isEditable) return;
     const val = event.target.value;
     if (!val) {
       instance.chain().focus().unsetFontFamily().run();
@@ -372,21 +372,21 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
   const onColorChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const instance = editorRef.current;
-    if (!instance) return;
+    if (!instance?.isEditable) return;
     instance.chain().focus().setColor(event.target.value).run();
     bumpToolbar();
   };
 
   const onBackgroundChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const instance = editorRef.current;
-    if (!instance) return;
+    if (!instance?.isEditable) return;
     instance.chain().focus().setBackgroundColor(event.target.value).run();
     bumpToolbar();
   };
 
   const setAlign = (align: string) => {
     const instance = editorRef.current;
-    if (!instance) return;
+    if (!instance?.isEditable) return;
     instance.chain().focus().setTextAlign(align).run();
     bumpToolbar();
   };
@@ -409,12 +409,21 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
   const applyInputBar = () => {
     const instance = editorRef.current;
-    if (!instance || !inputBarMode) return;
+    if (!instance?.isEditable || !inputBarMode) return;
     const safe = sanitizeEditorUrl(inputBarUrl, inputBarMode, allowsDataImages(instance));
+    if (
+      safe !== null &&
+      inputBarMode === "link" &&
+      instance.state.selection.empty &&
+      !instance.isActive("link")
+    ) {
+      setInputBarError("Select the text to link.");
+      return;
+    }
     const applied =
       safe !== null &&
       (inputBarMode === "link"
-        ? instance.chain().focus().setLink({ href: safe }).run()
+        ? instance.chain().focus().extendMarkRange("link").setLink({ href: safe }).run()
         : instance.chain().focus().setImage({ src: safe }).run());
     if (!applied) {
       setInputBarError("Enter a valid, safe URL (http, https, mailto, or relative path).");
@@ -426,7 +435,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
   const removeLink = () => {
     const instance = editorRef.current;
-    if (!instance) return;
+    if (!instance?.isEditable) return;
     instance.chain().focus().unsetLink().run();
     closeInputBar();
     bumpToolbar();
@@ -449,22 +458,32 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
             <>
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <select
-                  className={cx("select")}
-                  aria-label="Heading level"
-                  value={activeHeading}
-                  onChange={onHeadingChange}
-                  {...ptm("header")}
+                  {...mergeProps(
+                    {
+                      className: cx("select"),
+                      disabled: readOnly,
+                      "aria-label": "Heading level",
+                      value: activeHeading,
+                      onChange: onHeadingChange,
+                    },
+                    ptm("header")
+                  )}
                 >
                   <option value="paragraph">Normal</option>
                   <option value="1">Heading</option>
                   <option value="2">Subheading</option>
                 </select>
                 <select
-                  className={cx("select")}
-                  aria-label="Font family"
-                  value={activeFont}
-                  onChange={onFontChange}
-                  {...ptm("font")}
+                  {...mergeProps(
+                    {
+                      className: cx("select"),
+                      disabled: readOnly,
+                      "aria-label": "Font family",
+                      value: activeFont,
+                      onChange: onFontChange,
+                    },
+                    ptm("font")
+                  )}
                 >
                   <option value="">Sans Serif</option>
                   <option value="Georgia, serif">Serif</option>
@@ -474,32 +493,47 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <button
-                  type="button"
-                  className={cx("button")}
-                  aria-label="Bold"
-                  aria-pressed={isFormatActive("bold")}
-                  onClick={() => runCommand("bold")}
-                  {...ptm("bold")}
+                  {...mergeProps(
+                    {
+                      type: "button",
+                      className: cx("button"),
+                      disabled: readOnly,
+                      "aria-label": "Bold",
+                      "aria-pressed": isFormatActive("bold"),
+                      onClick: () => runCommand("bold"),
+                    },
+                    ptm("bold")
+                  )}
                 >
                   B
                 </button>
                 <button
-                  type="button"
-                  className={cx("button")}
-                  aria-label="Italic"
-                  aria-pressed={isFormatActive("italic")}
-                  onClick={() => runCommand("italic")}
-                  {...ptm("italic")}
+                  {...mergeProps(
+                    {
+                      type: "button",
+                      className: cx("button"),
+                      disabled: readOnly,
+                      "aria-label": "Italic",
+                      "aria-pressed": isFormatActive("italic"),
+                      onClick: () => runCommand("italic"),
+                    },
+                    ptm("italic")
+                  )}
                 >
                   I
                 </button>
                 <button
-                  type="button"
-                  className={cx("button")}
-                  aria-label="Underline"
-                  aria-pressed={isFormatActive("underline")}
-                  onClick={() => runCommand("underline")}
-                  {...ptm("underline")}
+                  {...mergeProps(
+                    {
+                      type: "button",
+                      className: cx("button"),
+                      disabled: readOnly,
+                      "aria-label": "Underline",
+                      "aria-pressed": isFormatActive("underline"),
+                      onClick: () => runCommand("underline"),
+                    },
+                    ptm("underline")
+                  )}
                 >
                   U
                 </button>
@@ -507,51 +541,76 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <input
-                  type="color"
-                  className={cx("colorInput")}
-                  aria-label="Text color"
-                  onChange={onColorChange}
-                  {...ptm("color")}
+                  {...mergeProps(
+                    {
+                      type: "color",
+                      className: cx("colorInput"),
+                      disabled: readOnly,
+                      "aria-label": "Text color",
+                      onChange: onColorChange,
+                    },
+                    ptm("color")
+                  )}
                 />
                 <input
-                  type="color"
-                  className={cx("colorInput")}
-                  aria-label="Background color"
-                  onChange={onBackgroundChange}
-                  {...ptm("background")}
+                  {...mergeProps(
+                    {
+                      type: "color",
+                      className: cx("colorInput"),
+                      disabled: readOnly,
+                      "aria-label": "Background color",
+                      onChange: onBackgroundChange,
+                    },
+                    ptm("background")
+                  )}
                 />
               </span>
 
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <button
-                  type="button"
-                  className={cx("button")}
-                  aria-label="Ordered list"
-                  aria-pressed={isFormatActive("orderedList")}
-                  onClick={() => runCommand("orderedList")}
-                  {...ptm("list")}
+                  {...mergeProps(
+                    {
+                      type: "button",
+                      className: cx("button"),
+                      disabled: readOnly,
+                      "aria-label": "Ordered list",
+                      "aria-pressed": isFormatActive("orderedList"),
+                      onClick: () => runCommand("orderedList"),
+                    },
+                    ptm("list")
+                  )}
                 >
                   1.
                 </button>
                 <button
-                  type="button"
-                  className={cx("button")}
-                  aria-label="Bullet list"
-                  aria-pressed={isFormatActive("bulletList")}
-                  onClick={() => runCommand("bulletList")}
-                  {...ptm("list")}
+                  {...mergeProps(
+                    {
+                      type: "button",
+                      className: cx("button"),
+                      disabled: readOnly,
+                      "aria-label": "Bullet list",
+                      "aria-pressed": isFormatActive("bulletList"),
+                      onClick: () => runCommand("bulletList"),
+                    },
+                    ptm("list")
+                  )}
                 >
                   •
                 </button>
                 {ALIGNMENTS.map((option) => (
                   <button
                     key={option.value}
-                    type="button"
-                    className={cx("button")}
-                    aria-label={option.label}
-                    aria-pressed={activeAlign === option.value}
-                    onClick={() => setAlign(option.value)}
-                    {...ptm("align")}
+                    {...mergeProps(
+                      {
+                        type: "button",
+                        className: cx("button"),
+                        disabled: readOnly,
+                        "aria-label": option.label,
+                        "aria-pressed": activeAlign === option.value,
+                        onClick: () => setAlign(option.value),
+                      },
+                      ptm("align")
+                    )}
                   >
                     {option.text}
                   </button>
@@ -560,31 +619,46 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <button
-                  type="button"
-                  className={cx("button")}
-                  aria-label="Link"
-                  aria-pressed={isFormatActive("link")}
-                  onClick={() => openInputBar("link")}
-                  {...ptm("link")}
+                  {...mergeProps(
+                    {
+                      type: "button",
+                      className: cx("button"),
+                      disabled: readOnly,
+                      "aria-label": "Link",
+                      "aria-pressed": isFormatActive("link"),
+                      onClick: () => openInputBar("link"),
+                    },
+                    ptm("link")
+                  )}
                 >
                   Link
                 </button>
                 <button
-                  type="button"
-                  className={cx("button")}
-                  aria-label="Image"
-                  onClick={() => openInputBar("image")}
-                  {...ptm("image")}
+                  {...mergeProps(
+                    {
+                      type: "button",
+                      className: cx("button"),
+                      disabled: readOnly,
+                      "aria-label": "Image",
+                      onClick: () => openInputBar("image"),
+                    },
+                    ptm("image")
+                  )}
                 >
                   Img
                 </button>
                 <button
-                  type="button"
-                  className={cx("button")}
-                  aria-label="Code block"
-                  aria-pressed={isFormatActive("codeBlock")}
-                  onClick={() => runCommand("codeBlock")}
-                  {...ptm("codeBlock")}
+                  {...mergeProps(
+                    {
+                      type: "button",
+                      className: cx("button"),
+                      disabled: readOnly,
+                      "aria-label": "Code block",
+                      "aria-pressed": isFormatActive("codeBlock"),
+                      onClick: () => runCommand("codeBlock"),
+                    },
+                    ptm("codeBlock")
+                  )}
                 >
                   &lt;/&gt;
                 </button>
@@ -592,17 +666,22 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <button
-                  type="button"
-                  className={cx("button")}
-                  aria-label="Clear formatting"
-                  onClick={() => runCommand("clean")}
-                  {...ptm("clean")}
+                  {...mergeProps(
+                    {
+                      type: "button",
+                      className: cx("button"),
+                      disabled: readOnly,
+                      "aria-label": "Clear formatting",
+                      onClick: () => runCommand("clean"),
+                    },
+                    ptm("clean")
+                  )}
                 >
                   Tx
                 </button>
               </span>
 
-              {inputBarMode && (
+              {inputBarMode && !readOnly && (
                 <div className={cx("inputBar")}>
                   <input
                     type="url"

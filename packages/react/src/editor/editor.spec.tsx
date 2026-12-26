@@ -293,3 +293,81 @@ describe("UEditor (React) review regressions", () => {
     unmount();
   });
 });
+
+describe("UEditor (React) second review regressions", () => {
+  const LINKED = '<p><a href="https://old.example">docs</a></p>';
+  const mountWithRef = async (props: React.ComponentProps<typeof UEditor> = {}) => {
+    const ref = React.createRef<UEditorHandle>();
+    const utils = await renderEditor(props, ref);
+    return { ...utils, ref, editor: ref.current!.getEditor()! };
+  };
+
+  it("does not let the toolbar edit a read-only editor", async () => {
+    const { editor, container, getByLabelText, unmount } = await mountWithRef({
+      defaultValue: "<p>a</p>",
+      readOnly: true,
+    });
+    const controls = container.querySelectorAll<HTMLButtonElement>(
+      '[role="toolbar"] button, [role="toolbar"] select, [role="toolbar"] input'
+    );
+    expect(controls.length).toBeGreaterThan(0);
+    controls.forEach((control) => expect(control.disabled).toBe(true));
+    fireEvent.change(getByLabelText("Heading level"), { target: { value: "1" } });
+    expect(editor.getHTML()).toBe("<p>a</p>");
+    unmount();
+  });
+
+  it("emits no change when readOnly is toggled", async () => {
+    const onTextChange = vi.fn();
+    const { rerender, unmount } = await mountWithRef({ defaultValue: "<p>a</p>", onTextChange });
+    rerender(<UEditor defaultValue="<p>a</p>" onTextChange={onTextChange} readOnly />);
+    rerender(<UEditor defaultValue="<p>a</p>" onTextChange={onTextChange} />);
+    expect(onTextChange).not.toHaveBeenCalled();
+    unmount();
+  });
+
+  it("changes the URL of the link under the caret", async () => {
+    const { editor, getByLabelText, unmount } = await mountWithRef({ defaultValue: LINKED });
+    act(() => {
+      editor.commands.setTextSelection(3);
+    });
+    fireEvent.click(getByLabelText("Link"));
+    fireEvent.change(getByLabelText("Link URL"), { target: { value: "https://new.example" } });
+    fireEvent.click(getByLabelText("Apply URL"));
+    expect(editor.getHTML()).toContain('href="https://new.example"');
+    expect(editor.getHTML()).not.toContain("old.example");
+    unmount();
+  });
+
+  it("asks for a selection instead of silently applying a link to nothing", async () => {
+    const { editor, getByLabelText, getByRole, unmount } = await mountWithRef({
+      defaultValue: "<p>plain</p>",
+    });
+    act(() => {
+      editor.commands.setTextSelection(3);
+    });
+    fireEvent.click(getByLabelText("Link"));
+    fireEvent.change(getByLabelText("Link URL"), { target: { value: "https://new.example" } });
+    fireEvent.click(getByLabelText("Apply URL"));
+    expect(getByRole("alert").textContent).toBe("Select the text to link.");
+    unmount();
+  });
+
+  it("merges pass-through classes and handlers with the toolbar control's own", async () => {
+    const onClick = vi.fn();
+    const { editor, getByLabelText, unmount } = await mountWithRef({
+      defaultValue: "<p>a</p>",
+      pt: { bold: { className: "mine", onClick } },
+    });
+    act(() => {
+      editor.commands.selectAll();
+    });
+    const bold = getByLabelText("Bold");
+    expect(bold.className).toContain("u-editor-toolbar-button");
+    expect(bold.className).toContain("mine");
+    fireEvent.click(bold);
+    expect(onClick).toHaveBeenCalled();
+    expect(editor.getHTML()).toContain("<strong>a</strong>");
+    unmount();
+  });
+});
