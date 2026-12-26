@@ -2676,7 +2676,7 @@ Status: Accepted (user ruling, 2026-12-26)
 
 ## ADR-112 — KeyFilter: Prime-parity behaviour with recorded divergences (L0b, ticket #260)
 
-Status: Proposed (awaiting user ruling)
+Status: Accepted (user ruling, 2026-12-26)
 
 **Context.** Ticket #260 closes the KeyFilter Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise. Prime's three implementations differ from each other (whole value plus key in PrimeNG, one key in PrimeReact and PrimeVue), and each framework keeps its own oracle.
 
