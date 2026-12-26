@@ -9,17 +9,22 @@ export interface LoadedEditorModules {
   Image: typeof import("@tiptap/extension-image").default;
 }
 
+// Bundlers only tolerate an uninstalled optional peer when the `import()` carries its own `.catch()`.
+function rethrow(error: unknown): never {
+  throw error;
+}
+
 /**
  * Lazy loader for the optional Tiptap 3 peers; isolated so tests can control
  * timing and failure without bundling Tiptap into consumers who do not use `UEditor`.
  */
 export async function loadEditor(): Promise<LoadedEditorModules> {
   const [core, starterKit, textStyle, textAlign, image] = await Promise.all([
-    import("@tiptap/core"),
-    import("@tiptap/starter-kit"),
-    import("@tiptap/extension-text-style"),
-    import("@tiptap/extension-text-align"),
-    import("@tiptap/extension-image"),
+    import("@tiptap/core").catch(rethrow),
+    import("@tiptap/starter-kit").catch(rethrow),
+    import("@tiptap/extension-text-style").catch(rethrow),
+    import("@tiptap/extension-text-align").catch(rethrow),
+    import("@tiptap/extension-image").catch(rethrow),
   ]);
   return {
     Editor: core.Editor,
