@@ -39,6 +39,12 @@ export const EDITOR_METADATA: ComponentMetadata = {
           default: '"Editor toolbar"',
           required: false,
         },
+        {
+          name: "editorLabel",
+          type: "string",
+          default: '"Rich text editor"',
+          required: false,
+        },
         { name: "extensions", type: "AnyExtension[] | undefined", required: false },
         {
           name: "editorStyle",
@@ -81,6 +87,12 @@ export const EDITOR_METADATA: ComponentMetadata = {
           name: "toolbarLabel",
           type: "string",
           default: '"Editor toolbar"',
+          required: false,
+        },
+        {
+          name: "editorLabel",
+          type: "string",
+          default: '"Rich text editor"',
           required: false,
         },
         { name: "extensions", type: "AnyExtension[] | undefined", required: false },
@@ -137,6 +149,12 @@ export const EDITOR_METADATA: ComponentMetadata = {
           name: "toolbarLabel",
           type: "String",
           default: '"Editor toolbar"',
+          required: false,
+        },
+        {
+          name: "editorLabel",
+          type: "String",
+          default: '"Rich text editor"',
           required: false,
         },
       ],

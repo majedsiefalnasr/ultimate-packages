@@ -24,6 +24,7 @@ frameworks: [ng, react, vue]
 - `placeholder`: string | undefined
 - `showHeader`: boolean (default: true)
 - `toolbarLabel`: string (default: "Editor toolbar")
+- `editorLabel`: string (default: "Rich text editor")
 - `extensions`: AnyExtension[] | undefined
 - `editorStyle`: Record<string, string | number> | null | undefined
 
@@ -42,6 +43,7 @@ frameworks: [ng, react, vue]
 - `showHeader`: boolean (default: true)
 - `headerTemplate`: React.ReactNode
 - `toolbarLabel`: string (default: "Editor toolbar")
+- `editorLabel`: string (default: "Rich text editor")
 - `extensions`: AnyExtension[] | undefined
 - `editorStyle`: React.CSSProperties | undefined
 - `unstyled`: boolean | undefined
@@ -66,6 +68,7 @@ frameworks: [ng, react, vue]
 - `editorStyle`: String | Object
 - `showHeader`: Boolean (default: true)
 - `toolbarLabel`: String (default: "Editor toolbar")
+- `editorLabel`: String (default: "Rich text editor")
 
 ### vue events
 

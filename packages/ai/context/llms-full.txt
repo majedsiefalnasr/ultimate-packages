@@ -1013,6 +1013,7 @@ A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline 
 - `placeholder`: string | undefined
 - `showHeader`: boolean
 - `toolbarLabel`: string
+- `editorLabel`: string
 - `extensions`: AnyExtension[] | undefined
 - `editorStyle`: Record<string, string | number> | null | undefined
 - event `onInit` (output)
@@ -1026,6 +1027,7 @@ A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline 
 - `showHeader`: boolean
 - `headerTemplate`: React.ReactNode
 - `toolbarLabel`: string
+- `editorLabel`: string
 - `extensions`: AnyExtension[] | undefined
 - `editorStyle`: React.CSSProperties | undefined
 - `unstyled`: boolean | undefined
@@ -1045,6 +1047,7 @@ A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline 
 - `editorStyle`: String | Object
 - `showHeader`: Boolean
 - `toolbarLabel`: String
+- `editorLabel`: String
 - event `update:modelValue` (emit)
 - event `value-change` (emit)
 - event `load` (emit)

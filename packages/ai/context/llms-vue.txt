@@ -448,6 +448,7 @@ A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline 
 - `editorStyle`: String | Object
 - `showHeader`: Boolean
 - `toolbarLabel`: String
+- `editorLabel`: String
 - event `update:modelValue` (emit)
 - event `value-change` (emit)
 - event `load` (emit)

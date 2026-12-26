@@ -315,6 +315,9 @@ export default {
     placeholder() {
       this.syncSurfaceAttributes();
     },
+    editorLabel() {
+      this.syncSurfaceAttributes();
+    },
   },
   mounted() {
     this.initEditor();
@@ -338,6 +341,7 @@ export default {
       if (!el) return;
       el.setAttribute("role", "textbox");
       el.setAttribute("aria-multiline", "true");
+      el.setAttribute("aria-label", this.editorLabel);
       if (this.readonly) {
         el.setAttribute("aria-readonly", "true");
       } else {
@@ -373,6 +377,7 @@ export default {
               attributes: {
                 role: "textbox",
                 "aria-multiline": "true",
+                "aria-label": this.editorLabel,
                 ...(this.readonly ? { "aria-readonly": "true" } : {}),
                 ...(this.placeholder ? { "data-placeholder": this.placeholder } : {}),
               },

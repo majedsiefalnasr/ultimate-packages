@@ -418,6 +418,7 @@ A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline 
 - `placeholder`: string | undefined
 - `showHeader`: boolean
 - `toolbarLabel`: string
+- `editorLabel`: string
 - `extensions`: AnyExtension[] | undefined
 - `editorStyle`: Record<string, string | number> | null | undefined
 - event `onInit` (output)

@@ -117,6 +117,9 @@ describe("UEditor (React, Tiptap 3)", () => {
     const editor = ref.current!.getEditor()!;
     expect(editor.isEditable).toBe(false);
     expect(container.querySelector(".ProseMirror")?.getAttribute("aria-readonly")).toBe("true");
+    expect(container.querySelector(".ProseMirror")?.getAttribute("aria-label")).toBe(
+      "Rich text editor"
+    );
 
     rerender(
       <UEditor ref={ref} value="<p>Hello</p>" onTextChange={onTextChange} readOnly={false} />

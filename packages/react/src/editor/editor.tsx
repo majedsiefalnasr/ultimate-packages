@@ -51,6 +51,8 @@ export interface UEditorProps extends Omit<
   headerTemplate?: React.ReactNode;
   /** Accessible name for the toolbar landmark. */
   toolbarLabel?: string;
+  /** Accessible name of the editing surface. */
+  editorLabel?: string;
   /** Tiptap extensions merged with the defaults; a same-named extension replaces the default. */
   extensions?: AnyExtension[];
   /** Inline styles applied to the content surface. */
@@ -111,6 +113,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
     showHeader = true,
     headerTemplate,
     toolbarLabel = "Editor toolbar",
+    editorLabel = "Rich text editor",
     extensions,
     className,
     style,
@@ -162,6 +165,9 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
     setToolbarTick((t) => t + 1);
   }, []);
 
+  const labelRef = React.useRef(editorLabel);
+  labelRef.current = editorLabel;
+
   const syncSurfaceAttributes = React.useCallback(
     (editor: Editor | null, ro: boolean, ph?: string) => {
       if (!editor || editor.isDestroyed) return;
@@ -169,6 +175,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
       if (!el) return;
       el.setAttribute("role", "textbox");
       el.setAttribute("aria-multiline", "true");
+      el.setAttribute("aria-label", labelRef.current);
       if (ro) {
         el.setAttribute("aria-readonly", "true");
       } else {
@@ -207,6 +214,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
             attributes: {
               role: "textbox",
               "aria-multiline": "true",
+              "aria-label": labelRef.current,
               ...(init.readOnly ? { "aria-readonly": "true" } : {}),
               ...(init.placeholder ? { "data-placeholder": init.placeholder } : {}),
             },
@@ -278,7 +286,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
     if (!editor || editor.isDestroyed) return;
     editor.setEditable(!readOnly, false);
     syncSurfaceAttributes(editor, readOnly, placeholder);
-  }, [readOnly, placeholder, syncSurfaceAttributes]);
+  }, [readOnly, placeholder, editorLabel, syncSurfaceAttributes]);
 
   React.useImperativeHandle(ref, () => ({
     getEditor: () => editorRef.current,

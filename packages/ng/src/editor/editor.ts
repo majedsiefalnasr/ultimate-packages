@@ -361,6 +361,8 @@ export class UEditor
   readonly showHeader = input(true, { transform: booleanAttribute });
   /** Accessible name for the toolbar landmark. */
   readonly toolbarLabel = input("Editor toolbar");
+  /** Accessible name of the editing surface. */
+  readonly editorLabel = input("Rich text editor");
   /** Tiptap extensions merged with the defaults; a same-named extension replaces the default. */
   readonly extensions = input<AnyExtension[] | undefined>(undefined);
   /** Inline styles applied to the content surface. */
@@ -402,6 +404,7 @@ export class UEditor
     effect(() => {
       this.readonly();
       this.placeholder();
+      this.editorLabel();
       untracked(() => {
         const editor = this.editorInstance;
         if (!editor || editor.isDestroyed) return;
@@ -483,6 +486,7 @@ export class UEditor
     if (!el) return;
     el.setAttribute("role", "textbox");
     el.setAttribute("aria-multiline", "true");
+    el.setAttribute("aria-label", this.editorLabel());
     if (this.isReadOnly()) {
       el.setAttribute("aria-readonly", "true");
     } else {
@@ -527,6 +531,7 @@ export class UEditor
               attributes: {
                 role: "textbox",
                 "aria-multiline": "true",
+                "aria-label": this.editorLabel(),
                 ...(this.isReadOnly() ? { "aria-readonly": "true" } : {}),
                 ...(this.placeholder() ? { "data-placeholder": this.placeholder()! } : {}),
               },

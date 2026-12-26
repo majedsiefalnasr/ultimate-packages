@@ -15,6 +15,7 @@ export function createBaseEditor() {
       editorStyle: { type: [String, Object], default: undefined },
       showHeader: { type: Boolean, default: true },
       toolbarLabel: { type: String, default: "Editor toolbar" },
+      editorLabel: { type: String, default: "Rich text editor" },
     },
   });
 }

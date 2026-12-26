@@ -119,6 +119,7 @@ describe("UEditor (Angular, Tiptap 3)", () => {
 
     const editorEl = fixture.nativeElement.querySelector(".ProseMirror") as HTMLElement;
     expect(editorEl.innerHTML).toContain("Initial");
+    expect(editorEl.getAttribute("aria-label")).toBe("Rich text editor");
 
     fixture.componentInstance.ctrl.setValue("<p>Updated</p>");
     fixture.detectChanges();

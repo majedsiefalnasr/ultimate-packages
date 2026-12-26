@@ -520,6 +520,7 @@ A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline 
 - `showHeader`: boolean
 - `headerTemplate`: React.ReactNode
 - `toolbarLabel`: string
+- `editorLabel`: string
 - `extensions`: AnyExtension[] | undefined
 - `editorStyle`: React.CSSProperties | undefined
 - `unstyled`: boolean | undefined

@@ -138,6 +138,9 @@ describe("UEditor (Vue, Tiptap 3)", () => {
     expect(boldBtn.attributes("aria-pressed")).toBe("false");
     expect(wrapper.find(".ProseMirror").attributes("role")).toBe("textbox");
     expect(wrapper.find(".ProseMirror").attributes("aria-multiline")).toBe("true");
+    expect(wrapper.find(".ProseMirror").attributes("aria-label")).toBe("Rich text editor");
+    await wrapper.setProps({ editorLabel: "Notes" });
+    expect(wrapper.find(".ProseMirror").attributes("aria-label")).toBe("Notes");
     wrapper.unmount();
   });
 

@@ -766,5 +766,5 @@ Ticket #255 (spec #167) adds `UEditor` for Angular, React and Vue on Tiptap 3 (M
 - Components: Ultimate-authored. Prime's Editor is Quill-based and its code is not ported.
 - Copied upstream material: the Aura `editor` tokens (`@primeuix/themes` 2.0.3) and the toolbar/content token declarations in `@ultimate/uix-styles/editor` (`@primeuix/styles` 2.0.3). The ADR-064 classification is in `docs/architecture/research/phase4/batch7/editor-255-source-classification.md`.
 - Manifests: `docs/architecture/provenance/{ng,react,vue,themes,uix-styles}.json`.
-- Differences from the spec capability matrix: `pt.hooks` (row 13, React and Vue) is not built (ADR-080). `defaultValue` (React, Vue) and `editorStyle` (all three) are additions the matrix does not list.
+- Differences from the spec capability matrix: `pt.hooks` (row 13, React and Vue) is not built (ADR-080). `defaultValue` (React, Vue) and `editorStyle` (all three) are additions the matrix does not list. `editorLabel` (all three, default "Rich text editor") is also added: it names the editing surface, which axe reports as an unnamed `textbox` otherwise.
 - Optional peers: each Tiptap `import()` carries its own `.catch()`, so an application without the packages still bundles (checked with esbuild on the built output).
