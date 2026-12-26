@@ -13,4 +13,10 @@ describe("package exports", () => {
     expect(style).toContain(".u-image-compare");
     expect(existsSync(join(__dirname, "..", "dist", "imagecompare", "index.d.mts"))).toBe(true);
   });
+
+  it("exports divider as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/divider");
+    expect(style).toContain(".u-divider-horizontal");
+    expect(existsSync(join(__dirname, "..", "dist", "divider", "index.d.mts"))).toBe(true);
+  });
 });

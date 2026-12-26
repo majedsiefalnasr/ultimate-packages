@@ -73,6 +73,7 @@ describe("component style modules alongside base", () => {
         "chip",
         "colorpicker",
         "dialog",
+        "divider",
         "floatlabel",
         "iconfield",
         "iftalabel",
