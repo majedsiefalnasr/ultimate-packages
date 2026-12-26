@@ -922,5 +922,11 @@
     "ultimateDestination": "packages/react/src/messages/messages.spec.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored unit tests for UMessages (React). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/messages/messages.stories.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored Storybook stories for UMessages (React). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
   }
 ]

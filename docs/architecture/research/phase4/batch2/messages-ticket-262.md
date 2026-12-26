@@ -2,7 +2,7 @@
 
 This record supplements the frozen Phase 4 report at `messages.md`, which remains unchanged. Classifications describe the React source after ticket #262. Angular and Vue stay `n/a`.
 
-Upstream source: PrimeReact 10.9.9 `components/lib/messages/` (`Messages.js`, `MessagesBase.js`, `UIMessage.js`, `messages.d.ts`). Unit evidence: `packages/react/src/messages/messages.spec.tsx`. No browser, screen reader or axe run was made.
+Upstream source: PrimeReact 10.9.9 `components/lib/messages/` (`Messages.js`, `MessagesBase.js`, `UIMessage.js`, `messages.d.ts`). Unit evidence: `packages/react/src/messages/messages.spec.tsx`. Browser check: see the section below. No screen reader run was made.
 
 ## Current classifications (React)
 
@@ -26,3 +26,9 @@ Row 4 (custom and severity icons) was historically `complete` for `UMessage`. `U
 
 - `closeAriaLabel` and `data-severity` follow Ultimate's `UMessage`.
 - `onClick` receives the message, as `messages.d.ts` types it; `UIMessage.js` passes its internal wrapper.
+
+## Browser check
+
+Chromium, Storybook stories `React/Messages`, light and dark colour schemes, with axe on the story root. Keyboard activation of a close button removed one message. The one non-contrast finding (`svg-img-alt` on the success icon) is fixed.
+
+axe still reports `color-contrast` on severity text. The light values come from the Aura `message` tokens (for example success `#16a34a` on `#f1fdf5`, 3.15:1), which this ticket does not change. The dark-scheme numbers are computed against a white Storybook canvas and are not reliable.

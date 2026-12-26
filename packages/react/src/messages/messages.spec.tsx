@@ -414,7 +414,7 @@ describe("UMessages review follow-ups", () => {
     (severity) => {
       const { show, container } = renderWithRef();
       show({ severity, sticky: true });
-      expect(container.querySelector("svg.u-message-icon")).not.toBeNull();
+      expect(container.querySelector("svg.u-message-icon")).toHaveAttribute("aria-hidden", "true");
     }
   );
 

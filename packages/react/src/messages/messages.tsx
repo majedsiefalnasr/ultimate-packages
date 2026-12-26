@@ -291,7 +291,7 @@ const UIMessageItem = React.memo(function UIMessageItem({
   };
 
   const iconProps = mergeProps(
-    { className: cx("uimessage.icon") },
+    { className: cx("uimessage.icon"), "aria-hidden": true },
     getPTOptions("icon"),
     messagePtmo(msgPt, "icon", { ...params, hostName })
   );
