@@ -83,6 +83,7 @@ export default defineConfig({
     "drawer/index": "src/drawer/index.ts",
     "dynamic-dialog/index": "src/dynamic-dialog/index.ts",
     "fieldset/index": "src/fieldset/index.ts",
+    "fluid/index": "src/fluid/index.ts",
     "file-upload/index": "src/file-upload/index.ts",
     "float-label/index": "src/float-label/index.ts",
     "galleria/index": "src/galleria/index.ts",

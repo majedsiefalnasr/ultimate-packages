@@ -37,9 +37,9 @@ test("Angular feedback reconciles tracked scope and actual manifest availability
     .split("\n")
     .sort();
   assert.deepEqual(result.facts.files, tracked);
-  assert.equal(result.facts.files.length, 59);
+  assert.equal(result.facts.files.length, 72);
   assert.equal(input.records.flatMap((r) => r.files).length, 33);
-  assert.equal(input.dispositions.length, 26);
+  assert.equal(input.dispositions.length, 39);
   assert.equal(result.facts.exports.length, 31);
   const manifest = JSON.parse(readFileSync("packages/ng/package.json", "utf8"));
   const root = readFileSync("packages/ng/src/index.ts", "utf8");
