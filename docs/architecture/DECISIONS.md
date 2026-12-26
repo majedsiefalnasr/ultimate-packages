@@ -2692,3 +2692,24 @@ Status: Accepted (maintainer-approved decision recorded in ticket #259, 2026-12-
 - Angular consumers migrating from PrimeNG's deprecated `closable` API must supply a button inside `#content` wired to `closeCallback`.
 - Angular avoids an unnecessary `UButton` dependency inside `UInplace`.
 - The frozen Phase 4 report (`docs/architecture/research/phase4/batch2/inplace.md`) remains unchanged; current classifications are recorded here and in ticket #259.
+
+## ADR-113 — KeyFilter: Prime-parity behaviour with recorded divergences (L0b, ticket #260)
+
+Status: Accepted (user ruling, 2026-12-26)
+
+**Context.** Ticket #260 closes the KeyFilter Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise. Prime's three implementations differ from each other (whole value plus key in PrimeNG, one key in PrimeReact and PrimeVue), and each framework keeps its own oracle.
+
+**Decision.**
+
+1. **Angular `ngModelChange`.** `UKeyFilter` declares no `ngModelChange` output. An output of that name on a second directive splits `[(ngModel)]` and fails template compilation (NG8007). When the directive reverts an Android input it updates the host's `NgControl` (`setValue`, which also runs the view-to-model update), so `NgModel` itself emits `ngModelChange`. The control is looked up lazily because it depends on the directive through `NG_VALIDATORS`. Without a forms directive on the host, nothing emits.
+2. **Angular key codes.** Control keys and the legacy Safari key codes 63232-63277 are let through without testing. PrimeNG's Opera branch is not ported.
+3. **React host integration.** There is no `keyfilter` prop on `UInputText` or `UInputTextarea`. `useKeyFilter` composes with their forwarded ref (ADR-086, ADR-097). `UChips` belongs to the Chips family and is not wired here.
+4. **React `onValidate`.** `useKeyFilter` reports the whole value's validity through an `onValidate(valid, event)` option, because a hook has no input props to extend.
+5. **Vue `email` mask.** The hyphen is escaped. PrimeVue's `.-@` is a character range, which is a reference defect.
+6. **Vue `validateOnly` input.** The value is never rewritten on `input` or after composition when `validateOnly` is set.
+7. **Vue `v-model`.** After the directive removes a rejected character it dispatches one `input` event, so `v-model` matches the field.
+8. **Vue `pt` and `ptOptions`.** Not added. PrimeVue's directive base provides them, but the KeyFilter directive renders nothing for them to target.
+9. **Vue `Enter`.** `Enter` and `Tab` are never tested, so a filtered field still submits its form. PrimeVue exempts only `Tab`.
+10. **Angular Android revert target.** The value to restore is read on `beforeinput`. PrimeNG starts from an empty string, so a first invalid keystroke in a pre-filled field clears it, which is a reference defect.
+
+**Consequences.** `useKeyFilter` and `v-key-filter` now test a single typed key, as their oracles do, so an anchored whole-value regular expression such as `/^\d{3}$/` no longer works as a key filter there. Vue `validateOnly` now blocks keys and paste that would produce an invalid value.

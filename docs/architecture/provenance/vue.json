@@ -1596,6 +1596,12 @@
     "modificationDescription": "REFERENCE (ADR-064). Compared with upstream ProgressSpinner.spec.js; no upstream expression retained. Ultimate-authored unit tests for UProgressSpinner (Vue), including #266 rows 5, 6, 11-14. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
   },
   {
+    "originalPath": "packages/primevue/src/keyfilter/KeyFilter.js",
+    "ultimateDestination": "packages/vue/src/key-filter/key-filter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeVue 4.5.5 KeyFilter.js: single-character masks, modifier presets and keypress, paste, input and composition handling. ADR-113: escaped email hyphen, no rewrite with validateOnly, v-model resync, Enter bypass, no pt/ptOptions."
+  },
+  {
     "originalPath": "packages/primevue/src/progressbar/ProgressBar.vue",
     "ultimateDestination": "packages/vue/src/progress-bar/ProgressBar.vue",
     "modificationStatus": "adapted",
