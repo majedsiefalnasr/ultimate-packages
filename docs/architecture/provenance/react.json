@@ -879,12 +879,12 @@
     "originalPath": "components/lib/progressbar/ProgressBar.js",
     "ultimateDestination": "packages/react/src/progress-bar/progress-bar.tsx",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064, conservative; #265). Keeps PrimeReact 10.9.9 ProgressBar's label condition, displayValueTemplate and color props, 2% minimum fill width with transparent falsy value, and indeterminate container; rewritten in TypeScript on useComponentBase and createPassThrough. The invalid-mode throw is not ported. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+    "modificationDescription": "COPY (ADR-064, conservative; #265). Keeps PrimeReact 10.9.9 ProgressBar's label condition, displayValueTemplate and color props, inline fill width, and indeterminate container; rewritten in TypeScript on useComponentBase and createPassThrough. The invalid-mode throw is not ported. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
   },
   {
-    "originalPath": "src/progressbar/index.ts",
+    "originalPath": "components/lib/progressbar/ProgressBarBase.js",
     "ultimateDestination": "packages/react/src/progress-bar/progress-bar-style.ts",
-    "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064; #265). Class map for useComponentBase's styleModule contract. The CSS ported from @primeuix/styles 2.0.3 progressbar now lives in @ultimate/uix-styles/progressbar (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; #265). Keeps the class map of PrimeReact 10.9.9 ProgressBarBase with renamed classes; the CSS comes from @ultimate/uix-styles/progressbar (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
   }
 ]

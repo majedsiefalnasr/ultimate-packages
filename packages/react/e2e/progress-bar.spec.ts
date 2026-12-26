@@ -24,9 +24,9 @@ test("React/ProgressBar: the fill covers the value share and the label sits in i
 test("React/ProgressBar: value 0", async ({ page }) => {
   await page.goto(storyUrl("react-progressbar--zero"));
   const root = page.locator(".u-progress-bar");
-  const fill = (await root.locator(".u-progress-bar-value").boundingBox())!;
-  const box = (await root.boundingBox())!;
-  expect(Math.abs(fill.width - box.width * 0.02)).toBeLessThanOrEqual(1);
+  await expect
+    .poll(async () => (await root.locator(".u-progress-bar-value").boundingBox())?.width ?? 0)
+    .toBe(0);
   await expect(root.locator(".u-progress-bar-label")).toHaveText("0%");
 });
 

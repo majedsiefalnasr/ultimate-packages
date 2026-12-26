@@ -29,8 +29,8 @@ export interface UProgressBarProps extends React.HTMLAttributes<HTMLDivElement> 
  * Ultimate-owned adaptation of PrimeReact's `ProgressBar` component (real
  * source: `components/lib/progressbar/ProgressBar.js`): a process-status
  * indicator with `determinate` (numeric `value` + label) and `indeterminate`
- * (animated) modes. As in Prime, the label is hidden without a value, and the
- * fill keeps a 2% minimum width that is transparent for a falsy value.
+ * (animated) modes. As in Prime, the label is hidden without a value and the
+ * fill is `value` percent wide.
  * Remaining props (`id`, `style`, `aria-*`, `data-*`, events) go to the root.
  */
 export const UProgressBar = React.forwardRef<HTMLDivElement, UProgressBarProps>(
@@ -84,8 +84,8 @@ export const UProgressBar = React.forwardRef<HTMLDivElement, UProgressBarProps>(
               {
                 className: cx("value"),
                 style: {
-                  width: `${Math.max(value ?? 0, 2)}%`,
-                  backgroundColor: value ? color : "transparent",
+                  width: value != null ? `${value}%` : undefined,
+                  backgroundColor: color,
                 },
               },
               ptm("value")

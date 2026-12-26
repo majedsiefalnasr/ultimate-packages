@@ -72,7 +72,7 @@ describe("UProgressBar Prime parity", () => {
     expect(el.getAttribute("aria-label")).toBe("Upload");
   });
 
-  it("applies pt sections and ptOptions", () => {
+  it("applies pt sections, also with ptOptions set", () => {
     const wrapper = mount(UProgressBar, {
       props: {
         value: 50,

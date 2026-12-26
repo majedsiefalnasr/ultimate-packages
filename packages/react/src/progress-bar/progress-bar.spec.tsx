@@ -54,11 +54,11 @@ describe("UProgressBar Prime parity", () => {
   });
 
   it.each([
-    [undefined, "2%", "transparent"],
-    [0, "2%", "transparent"],
-    [1, "2%", "rgb(255, 0, 0)"],
+    [undefined, "", "rgb(255, 0, 0)"],
+    [0, "0%", "rgb(255, 0, 0)"],
+    [1, "1%", "rgb(255, 0, 0)"],
     [40, "40%", "rgb(255, 0, 0)"],
-  ])("keeps a minimum fill width for value %s", (value, width, background) => {
+  ])("sizes and colors the fill from value %s", (value, width, background) => {
     render(<UProgressBar value={value} color="rgb(255, 0, 0)" />);
     expect(part("value")?.style.width).toBe(width);
     expect(part("value")?.style.backgroundColor).toBe(background);
@@ -97,7 +97,7 @@ describe("UProgressBar Prime parity", () => {
     expect(root().getAttribute("aria-label")).toBe("Upload");
   });
 
-  it("merges pt sections and honours ptOptions", () => {
+  it("merges pt sections", () => {
     render(
       <UProgressBar
         value={50}
@@ -116,7 +116,7 @@ describe("UProgressBar Prime parity", () => {
     );
   });
 
-  it("accepts ptOptions without dropping pt classes", () => {
+  it("keeps pt classes when ptOptions is set", () => {
     render(
       <UProgressBar
         value={50}

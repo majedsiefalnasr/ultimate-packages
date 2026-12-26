@@ -155,7 +155,7 @@ describe("UProgressBar Prime parity", () => {
     expect(root.getAttribute("aria-label")).toBe("Upload");
   });
 
-  it("applies pt sections and ptOptions", () => {
+  it("applies pt sections, also with ptOptions set", () => {
     const { root, part } = render({
       value: 50,
       pt: { root: { "data-r": "1" }, value: { "data-v": "1" }, label: { class: "lbl" } },
