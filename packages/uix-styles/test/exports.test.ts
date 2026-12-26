@@ -24,4 +24,10 @@ describe("package exports", () => {
     expect(style).toContain(".u-divider-horizontal");
     expect(existsSync(join(__dirname, "..", "dist", "divider", "index.d.mts"))).toBe(true);
   });
+
+  it("exports inplace as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/inplace");
+    expect(style).toContain(".u-inplace-display");
+    expect(existsSync(join(__dirname, "..", "dist", "inplace", "index.d.mts"))).toBe(true);
+  });
 });
