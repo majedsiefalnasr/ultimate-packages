@@ -1570,5 +1570,11 @@
     "ultimateDestination": "packages/vue/src/editor/editor.stories.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (Vue)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/ripple/ripple-style.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored style module wrapper importing shared CSS from @ultimate/uix-styles/ripple (#267, ADR-074, ADR-082)."
   }
 ]

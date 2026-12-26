@@ -87,6 +87,7 @@ describe("component style modules alongside base", () => {
         "paginator",
         "radiobutton",
         "rating",
+        "ripple",
         "slider",
         "table",
         "tag",

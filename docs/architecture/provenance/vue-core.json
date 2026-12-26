@@ -322,5 +322,17 @@
     "ultimateDestination": "packages/vue-core/src/styling/layer-order.spec.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored test, not derived from upstream. Verifies that registerComponentStyle registers the layer-order statement first in document.head when cssLayer is on, registers none when it is off, and follows a cssLayer switched on after registration (F6, #173)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue-core/src/config/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel export for Vue ultimateConfig singleton (#267)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue-core/src/config/ultimate-config.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored minimal reactive global config singleton carrying the ripple boolean flag (default true, matching ng-core UltimateConfig) (#267)."
   }
 ]

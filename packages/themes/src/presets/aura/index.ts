@@ -60,6 +60,7 @@ import { progressBar } from "./progress-bar";
 import { progressSpinner } from "./progress-spinner";
 import { radioButton } from "./radio-button";
 import { rating } from "./rating";
+import { ripple } from "./ripple";
 import { scrollPanel } from "./scroll-panel";
 import { select } from "./select";
 import { selectButton } from "./select-button";
@@ -167,6 +168,7 @@ export const auraPreset = definePreset({
     progressspinner: progressSpinner,
     radiobutton: radioButton,
     rating,
+    ripple,
     scrollpanel: scrollPanel,
     select,
     selectbutton: selectButton,

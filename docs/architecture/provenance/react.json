@@ -874,5 +874,23 @@
     "ultimateDestination": "packages/react/src/editor/editor.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (React)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/ripple/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel export for React URipple (#267, ADR-074)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/ripple/ripple-style.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored style module wrapper importing shared CSS from @ultimate/uix-styles/ripple (#267, ADR-074, ADR-082)."
+  },
+  {
+    "originalPath": "components/lib/ripple/Ripple.js",
+    "ultimateDestination": "packages/react/src/ripple/ripple.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Source class REFERENCE (ADR-064). Standalone React.memo(React.forwardRef) URipple primitive adapted from PrimeReact 10.9.9 Ripple.js behavior (pointerdown sizing/positioning, animationend + 401ms timeout cleanup, imperative ref handle), gated by UltimateConfigProvider and using shared @ultimate/uix-styles/ripple CSS (#267, ADR-074). Excludes pt/ptOptions/unstyled/dt per #267 rulings."
   }
 ]

@@ -328,5 +328,17 @@
     "ultimateDestination": "packages/react-core/src/icons/render-icon.tsx",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "Source class REFERENCE (ADR-064). Covers what Checkbox and Rating need from PrimeReact 10.9.9 `IconUtils.getJSXIcon`: a class string becomes a `span`, a function receives the icon props, and an element is cloned with them. Moved from the React Rating component for #195 (ADR-106)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react-core/src/config/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel export for React UltimateConfig context (#267)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react-core/src/config/ultimate-config.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored minimal global config context carrying the ripple boolean flag (default true, matching ng-core UltimateConfig) (#267)."
   }
 ]
