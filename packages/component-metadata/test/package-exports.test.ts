@@ -60,6 +60,7 @@ describe("whole-set validation (cross-record checks)", () => {
       "FileUpload",
       "FloatLabel",
       "Fluid",
+      "FocusTrap",
       "Galleria",
       "IconField",
       "IftaLabel",

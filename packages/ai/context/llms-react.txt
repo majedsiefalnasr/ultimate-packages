@@ -564,6 +564,18 @@ A wrapper that floats a label over, in or on its input when the input has focus 
 Category: Container
 A wrapper that makes the form controls inside it fill the available width.
 
+## FocusTrap
+Category: Misc
+Keeps keyboard focus inside a container by wrapping Tab navigation at its boundaries and redirecting outside focus back in. An attribute directive in Angular and Vue; a wrapper component in React.
+### react API
+- `children`: React.ReactNode
+- `autoFocus`: boolean
+- `disabled`: boolean
+- `autoFocusSelector`: string
+- `firstFocusableSelector`: string
+- `lastFocusableSelector`: string
+- `tabIndex`: number
+
 ## Galleria
 Category: Media
 An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.

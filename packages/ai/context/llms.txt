@@ -36,6 +36,7 @@ Fieldset (Container): A grouping container with a legend that can optionally be 
 FileUpload (Form): A file picker with a drop zone that lists chosen files and can upload them.
 FloatLabel (Form): A wrapper that floats a label over, in or on its input when the input has focus or a value.
 Fluid (Container): A wrapper that makes the form controls inside it fill the available width.
+FocusTrap (Misc): Keeps keyboard focus inside a container by wrapping Tab navigation at its boundaries and redirecting outside focus back in. An attribute directive in Angular and Vue; a wrapper component in React.
 Galleria (Media): An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
 IconField (Form): A wrapper that positions an icon inside an input, on the left or the right.
 IftaLabel (Form): A wrapper that places a label inside the top edge of its input.

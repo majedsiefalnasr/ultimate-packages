@@ -319,18 +319,26 @@
       "id": "reactcore.focus-trap",
       "name": "Focus trap component",
       "framework": "react",
-      "purpose": "Component that wraps children with hidden sentinel elements to keep tab focus inside and optionally auto-focuses on mount.",
-      "surface": "See [authored signatures and interpretation](README.md). Root exports FocusTrap and the type FocusTrapProps (children, autoFocus, disabled, autoFocusSelector, firstFocusableSelector). Hidden focusable elements are excluded through the u-hidden-focusable selector.",
+      "purpose": "Component that wraps children with hidden sentinel elements to wrap keyboard focus at configured boundaries, supports outside-entry redirection, and optionally auto-focuses on mount.",
+      "surface": "See [authored signatures and interpretation](README.md). Root exports FocusTrap, FocusTrapProps and FocusTrapHandle (props, getInk, getTarget). FocusTrapProps includes children, autoFocus, disabled, autoFocusSelector, firstFocusableSelector, lastFocusableSelector and tabIndex. Hidden focusable elements are excluded through the u-hidden-focusable selector.",
       "files": [
         "packages/react-core/src/focus-trap/index.ts",
         "packages/react-core/src/focus-trap/focus-trap.tsx"
       ],
       "availability": "public",
-      "exports": ["@ultimate/react-core#FocusTrap", "@ultimate/react-core#FocusTrapProps"],
+      "exports": [
+        "@ultimate/react-core#FocusTrap",
+        "@ultimate/react-core#FocusTrapProps",
+        "@ultimate/react-core#FocusTrapHandle"
+      ],
       "evidence": [
         {
           "path": "packages/react-core/src/focus-trap/focus-trap.tsx",
-          "contains": "export function FocusTrap({"
+          "contains": "export const FocusTrap = React.forwardRef<FocusTrapHandle, FocusTrapProps>("
+        },
+        {
+          "path": "packages/react-core/src/focus-trap/focus-trap.tsx",
+          "contains": "export interface FocusTrapHandle {"
         },
         {
           "path": "packages/react-core/src/focus-trap/focus-trap.tsx",

@@ -25,6 +25,7 @@ export { default as getCSSVariableByRegex } from "./methods/getCSSVariableByRege
 export { default as getCursorOffset } from "./methods/getCursorOffset";
 export { default as getFirstFocusableElement } from "./methods/getFirstFocusableElement";
 export { default as getFocusableElements } from "./methods/getFocusableElements";
+export { default as getFocusTrapBoundary } from "./methods/getFocusTrapBoundary";
 export { default as getHeight } from "./methods/getHeight";
 export { default as getHiddenElementDimensions } from "./methods/getHiddenElementDimensions";
 export { default as getHiddenElementOuterHeight } from "./methods/getHiddenElementOuterHeight";

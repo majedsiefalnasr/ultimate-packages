@@ -6,16 +6,18 @@ Framework: vue; availability: public
 
 ## Authored interpretation
 
-Directive that inserts hidden sentinel elements and keeps tab focus inside the host element.
+Directive that inserts hidden sentinels, keeps tab focus inside the host, and restores focus after removal of the focused child.
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). Root exports focusTrapDirective and the type FocusTrapBindingValue (disabled, autoFocus, autoFocusSelector, firstFocusableSelector, lastFocusableSelector). Per-element state is kept in a WeakMap; a MutationObserver is part of the state.
+See [authored signatures and interpretation](README.md). Root exports focusTrapDirective and the types FocusTrapBindingValue (disabled, autoFocus, autoFocusSelector, firstFocusableSelector, lastFocusableSelector, tabIndex, onFocusIn, onFocusOut), FocusTrapElement and FocusTrapPublicApi (autoFocus). Per-element observer and listener state is kept in a WeakMap.
 
 ## Public exports
 
 @ultimate/vue-core#focusTrapDirective
 @ultimate/vue-core#FocusTrapBindingValue
+@ultimate/vue-core#FocusTrapElement
+@ultimate/vue-core#FocusTrapPublicApi
 
 ## Owned source and evidence
 
