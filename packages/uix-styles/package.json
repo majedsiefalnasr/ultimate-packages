@@ -163,6 +163,11 @@
       "types": "./dist/editor/index.d.mts",
       "import": "./dist/editor/index.mjs",
       "default": "./dist/editor/index.mjs"
+    },
+    "./progressspinner": {
+      "types": "./dist/progressspinner/index.d.mts",
+      "import": "./dist/progressspinner/index.mjs",
+      "default": "./dist/progressspinner/index.mjs"
     }
   },
   "files": [

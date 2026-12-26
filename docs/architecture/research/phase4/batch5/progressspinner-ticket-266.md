@@ -45,7 +45,9 @@ This ticket-specific record supplements the frozen Phase 4 report at `progresssp
 
 ## Notes and follow-ups
 
-- **ADR-082**: No `@ultimate/uix-styles/progressspinner` package entry exists yet, so structural CSS remains duplicated locally across Angular, React, and Vue. Creating that shared package entry is outside this ticket's file scope.
+- **ADR-082 (resolved in review)**: Created `@ultimate/uix-styles/progressspinner` (`packages/uix-styles/src/progressspinner/index.ts`) and updated Angular, React, and Vue `progress-spinner-style.ts` modules to import `{ style as css }` from it.
+- **Style merging in React (resolved in review)**: Because `useMergeProps` only merges `className` and `on*` handlers (overwriting other keys), `UProgressSpinner` now merges `root` `style` with `pt.root.style` and `svg` `{ animationDuration }` with `pt.spin.style` explicitly.
+- **React SVG PT key**: Uses `ptm("spin")` to match Ultimate's `classes.spin` and Angular/Vue (PrimeReact's upstream key is `spinner`).
 - **Reduced motion**: Adding `@media (prefers-reduced-motion: reduce)` handling is not part of the pinned Prime baseline or existing Ultimate `progress-spinner-style.ts` files and is noted above as a behavioral observation.
 - **Breaking type change (React)**: `UProgressSpinner` ref type changed from `HTMLDivElement` to `UProgressSpinnerRef` (`{ props, getElement }`) to satisfy row 7.
 

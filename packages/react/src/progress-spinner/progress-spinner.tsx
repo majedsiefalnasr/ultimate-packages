@@ -61,10 +61,19 @@ export const UProgressSpinner = React.forwardRef<UProgressSpinnerRef, UProgressS
       styleModule: progressSpinnerStyleModule,
       unstyled,
     });
-    const { ptm } = createPassThrough("progress-spinner", {
-      props: { ...props, pt, ptOptions },
-    });
+    const { ptm } = createPassThrough("progress-spinner", { props: { ...props, pt, ptOptions } });
     const mergeProps = useMergeProps();
+    const rootPt = ptm("root");
+    const spinPt = ptm("spin");
+    const circlePt = ptm("circle");
+    const mergedRootStyle: React.CSSProperties | undefined =
+      rest.style || rootPt.style
+        ? { ...rest.style, ...(rootPt.style as React.CSSProperties | undefined) }
+        : undefined;
+    const mergedSpinStyle: React.CSSProperties = {
+      animationDuration,
+      ...(spinPt.style as React.CSSProperties | undefined),
+    };
 
     React.useImperativeHandle(ref, () => ({
       props,
@@ -82,7 +91,8 @@ export const UProgressSpinner = React.forwardRef<UProgressSpinnerRef, UProgressS
             "aria-label": ariaLabel ?? nativeAriaLabel,
           },
           rest,
-          ptm("root")
+          rootPt,
+          mergedRootStyle ? { style: mergedRootStyle } : undefined
         )}
       >
         <svg
@@ -90,9 +100,9 @@ export const UProgressSpinner = React.forwardRef<UProgressSpinnerRef, UProgressS
             {
               className: cx("spin"),
               viewBox: "25 25 50 50",
-              style: { animationDuration },
             },
-            ptm("spin")
+            spinPt,
+            { style: mergedSpinStyle }
           )}
         >
           <circle
@@ -106,7 +116,7 @@ export const UProgressSpinner = React.forwardRef<UProgressSpinnerRef, UProgressS
                 strokeWidth,
                 strokeMiterlimit: "10",
               },
-              ptm("circle")
+              circlePt
             )}
           />
         </svg>

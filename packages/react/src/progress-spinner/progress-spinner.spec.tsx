@@ -104,9 +104,11 @@ describe("UProgressSpinner", () => {
     const { container } = render(
       <UProgressSpinner
         className="consumer"
+        animationDuration="4s"
+        style={{ width: "4rem" }}
         pt={{
-          root: { className: "pt-root", "data-r": "1" },
-          spin: { className: "pt-spin", "data-s": "1" },
+          root: { className: "pt-root", "data-r": "1", style: { opacity: 0.5 } },
+          spin: { className: "pt-spin", "data-s": "1", style: { display: "block" } },
           circle: { className: "pt-circle", "data-c": "1" },
         }}
         ptOptions={{ mergeProps: true }}
@@ -117,8 +119,12 @@ describe("UProgressSpinner", () => {
     const circle = container.querySelector("circle") as SVGCircleElement;
     expect(root).toHaveClass("u-progress-spinner", "consumer", "pt-root");
     expect(root).toHaveAttribute("data-r", "1");
+    expect(root.style.width).toBe("4rem");
+    expect(root.style.opacity).toBe("0.5");
     expect(spin).toHaveClass("u-progress-spinner-spin", "pt-spin");
     expect(spin).toHaveAttribute("data-s", "1");
+    expect(spin.style.animationDuration).toBe("4s");
+    expect(spin.style.display).toBe("block");
     expect(circle).toHaveClass("u-progress-spinner-circle", "pt-circle");
     expect(circle).toHaveAttribute("data-c", "1");
   });
