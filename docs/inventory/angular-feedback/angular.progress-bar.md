@@ -10,7 +10,7 @@ Determinate or indeterminate progress indicator.
 
 ## Framework surface
 
-UProgressBar; Inputs value:number=0, showValue:boolean=true, unit:string="%", mode:"determinate"|"indeterminate"="determinate". Numeric and boolean attributes are transformed. Determinate mode binds value directly to width and aria-valuenow (no clamping), with min=0/max=100 and optional label; indeterminate mode omits aria-valuenow. No outputs. Standalone OnPush component, selector u-progress-bar, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only progressBarStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName "progressbar" selects the Aura components key progressbar; base initialization registers theme variables and styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.
+UProgressBar; Inputs value:number|null|undefined (no default), showValue:boolean=true, unit:string="%", mode:"determinate"|"indeterminate"="determinate", color:string, valueStyleClass:string, plus pt, ptOptions, unstyled and dt inherited from UBaseComponent. A #content template replaces the label text. The default label text is hidden without a value and at 0; aria-valuenow is set whenever value is set, with min=0/max=100. No outputs. Standalone OnPush component, selector u-progress-bar. CSS comes from @ultimate/uix-styles/progressbar; componentName "progressbar".
 
 ## Public exports
 

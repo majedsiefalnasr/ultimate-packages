@@ -475,6 +475,7 @@ const REACH: ReadonlyArray<{ key: string; runs: ReadonlyArray<readonly [string, 
         ["panel-organizationchart--single-selection", "rest", ".u-organization-chart"],
         ["panel-organizationchart--multiple-selection", "rest", ".u-organization-chart"],
         ["panel-organizationchart--collapsible", "rest", ".u-organization-chart"],
+        ["panel-organizationchart--single-child-custom-toggle", "rest", ".u-organization-chart"],
       ],
     },
   ];

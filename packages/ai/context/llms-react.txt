@@ -1085,11 +1085,18 @@ Roles: listbox, option, searchbox
 Category: Data
 A tree diagram of nodes with optional selection and collapsible branches.
 ### react API
-- `value`: OrganizationChartNodeData[]
+- `value`: OrganizationChartNodeData[] | null | undefined
 - `selectionMode`: SelectionMode | undefined
 - `selection`: OrganizationChartNodeData | OrganizationChartNodeData[] | null | undefined
+- `nodeTemplate`: ((node: OrganizationChartNodeData) => React.ReactNode) | undefined
+- `togglerIcon`: React.ReactNode | ((options: UOrganizationChartTogglerIconOptions) => React.ReactNode) | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onSelectionChange` (callback-prop)
+- event `onNodeSelect` (callback-prop)
+- event `onNodeUnselect` (callback-prop)
 ### Accessibility
 Roles: tree, treeitem, group
 
@@ -1199,11 +1206,16 @@ Roles: dialog
 Category: Misc
 A horizontal bar showing a determinate percentage or an indeterminate busy state.
 ### react API
-- `value`: number | undefined
+- `value`: number | null | undefined
 - `showValue`: boolean | undefined
 - `unit`: string | undefined
 - `mode`: "determinate" | "indeterminate" | undefined
+- `displayValueTemplate`: ((value: number) => React.ReactNode) | undefined
+- `color`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### Accessibility
 Roles: progressbar
 

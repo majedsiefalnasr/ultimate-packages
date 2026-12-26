@@ -12,7 +12,7 @@ export function createBaseProgressBar() {
       styleModule: progressBarStyleModule,
     }),
     props: {
-      value: { type: Number, default: 0 },
+      value: { type: Number, default: null },
       showValue: { type: Boolean, default: true },
       unit: { type: String, default: "%" },
       mode: { type: String, default: "determinate" },

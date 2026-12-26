@@ -125,7 +125,7 @@
       "name": "Vue UProgressBar",
       "framework": "vue",
       "purpose": "Displays determinate or indeterminate progress.",
-      "surface": "Props: value (number, default 0), showValue (boolean, default true), unit (string, default \"%\"), mode (string, default \"determinate\"). Emits: none. Slots: none.",
+      "surface": "Props: value (number, default null), showValue (boolean, default true), unit (string, default \"%\"), mode (string, default \"determinate\"), plus pt, ptOptions, unstyled and dt from the base component. Emits: none. Slots: default (replaces the label text). The label is hidden without a value and at 0; aria-valuenow is set whenever value is set. Native attributes reach the root; pt sections are root, value and label.",
       "files": [
         "packages/vue/src/progress-bar/BaseProgressBar.ts",
         "packages/vue/src/progress-bar/ProgressBar.vue",
@@ -618,7 +618,7 @@
       "name": "Vue key-filter",
       "framework": "vue",
       "purpose": "Filters keyboard input through a Vue directive.",
-      "surface": "Directive value: RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined; UKeyFilterOptions has optional pattern (RegExp | UKeyFilterPattern) and validateOnly (boolean). Component props/emits/slots: not applicable; this is a directive.",
+      "surface": "Directive value: RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined; UKeyFilterOptions has optional pattern (RegExp | UKeyFilterPattern) and validateOnly (boolean). A preset may also be chosen by modifier (v-key-filter.int). The host is an input or textarea, or the first one inside the bound element. Only the typed key is tested, and paste per character; with validateOnly both are tested as the value they would produce. Without validateOnly, input and composition end drop a rejected last character and resync v-model (ADR-113). Component props/emits/slots: not applicable; this is a directive.",
       "files": [
         "packages/vue/src/key-filter/index.ts",
         "packages/vue/src/key-filter/key-filter.ts"

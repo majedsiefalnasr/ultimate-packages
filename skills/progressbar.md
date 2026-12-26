@@ -1,6 +1,6 @@
 ---
 component: ProgressBar
-metadataVersion: 1
+metadataVersion: 2
 frameworks: [ng, react, vue]
 ---
 
@@ -20,22 +20,29 @@ frameworks: [ng, react, vue]
 
 ### ng props
 
-- `value`: number (default: 0)
+- `value`: number | null | undefined
 - `showValue`: boolean (default: true)
 - `unit`: string (default: "%")
 - `mode`: "determinate" | "indeterminate" (default: "determinate")
+- `color`: string | undefined
+- `valueStyleClass`: string | undefined
 
 ### react props
 
-- `value`: number | undefined (default: 0)
+- `value`: number | null | undefined
 - `showValue`: boolean | undefined (default: true)
 - `unit`: string | undefined (default: "%")
 - `mode`: "determinate" | "indeterminate" | undefined (default: "determinate")
+- `displayValueTemplate`: ((value: number) => React.ReactNode) | undefined
+- `color`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### vue props
 
-- `value`: Number (default: 0)
+- `value`: Number
 - `showValue`: Boolean (default: true)
 - `unit`: String (default: "%")
 - `mode`: String (default: "determinate")
