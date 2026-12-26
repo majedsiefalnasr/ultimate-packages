@@ -35,3 +35,15 @@ export const CustomHeader: Story = {
     `,
   }),
 };
+
+export const NoHeader: Story = {
+  render: () => ({
+    template: `<u-editor [showHeader]="false" />`,
+  }),
+};
+
+export const Unstyled: Story = {
+  render: () => ({
+    template: `<u-editor [unstyled]="true" />`,
+  }),
+};

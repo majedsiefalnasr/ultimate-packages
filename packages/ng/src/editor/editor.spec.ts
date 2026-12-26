@@ -7,7 +7,8 @@ import StarterKit from "@tiptap/starter-kit";
 import { TextStyleKit } from "@tiptap/extension-text-style";
 import TextAlign from "@tiptap/extension-text-align";
 import Image from "@tiptap/extension-image";
-import { UEditor, U_EDITOR_LOADER, sanitizeEditorUrl } from "./index";
+import { UEditor, U_EDITOR_LOADER } from "./index";
+import { sanitizeEditorUrl } from "./load-editor";
 
 const realMods = async () => ({
   Editor,
@@ -27,9 +28,11 @@ describe("sanitizeEditorUrl (Angular)", () => {
     expect(sanitizeEditorUrl("javascript:alert(1)", "link")).toBeNull();
     expect(sanitizeEditorUrl("vbscript:msgbox(1)", "link")).toBeNull();
     expect(sanitizeEditorUrl("data:text/html,<script>alert(1)</script>", "image")).toBeNull();
-    expect(sanitizeEditorUrl("data:image/png;base64,AAAA", "image")).toBe(
+    expect(sanitizeEditorUrl("data:image/png;base64,AAAA", "image")).toBeNull();
+    expect(sanitizeEditorUrl("data:image/png;base64,AAAA", "image", true)).toBe(
       "data:image/png;base64,AAAA"
     );
+    expect(sanitizeEditorUrl("java\tscript:alert(1)", "link")).toBeNull();
   });
 });
 
@@ -195,6 +198,93 @@ describe("UEditor (Angular, Tiptap 3)", () => {
         expect(/^\s*javascript:/i.test(v)).toBe(false);
       }
     }
+    fixture.destroy();
+  });
+});
+
+describe("UEditor (Angular) review regressions", () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: U_EDITOR_LOADER, useValue: realMods }],
+    });
+  });
+
+  async function mount(inputs: Record<string, unknown> = {}) {
+    const fixture = TestBed.createComponent(UEditor);
+    for (const [name, value] of Object.entries(inputs)) fixture.componentRef.setInput(name, value);
+    fixture.detectChanges();
+    await flush();
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const byLabel = (label: string) => host.querySelector<HTMLElement>(`[aria-label="${label}"]`)!;
+    return { fixture, host, byLabel, editor: fixture.componentInstance.getEditor()! };
+  }
+
+  it("lets consumer extensions override the defaults", async () => {
+    const { fixture, editor } = await mount({
+      extensions: [StarterKit.configure({ heading: false }), Image.configure({ inline: true })],
+    });
+    expect(editor.extensionManager.extensions.filter((e) => e.name === "image")).toHaveLength(1);
+    expect(editor.schema.nodes["heading"]).toBeUndefined();
+    expect(editor.schema.nodes["image"]!.spec.inline).toBe(true);
+    fixture.destroy();
+  });
+
+  it("reflects stored marks in aria-pressed and labels the toolbar", async () => {
+    const { fixture, byLabel, editor, host } = await mount();
+    editor.commands.toggleBold();
+    fixture.detectChanges();
+    expect(byLabel("Bold").getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector('[role="toolbar"]')!.getAttribute("aria-label")).toBe(
+      "Editor toolbar"
+    );
+    fixture.destroy();
+  });
+
+  it("exposes alignment as toggle buttons", async () => {
+    const { fixture, byLabel, editor } = await mount();
+    byLabel("Align center").click();
+    fixture.detectChanges();
+    expect(byLabel("Align center").getAttribute("aria-pressed")).toBe("true");
+    expect(editor.getHTML()).toContain("text-align: center");
+    fixture.destroy();
+  });
+
+  it.each([
+    [undefined, false],
+    [[Image.configure({ allowBase64: true })], true],
+  ])("accepts data images only when Image allows base64", async (extensions, accepted) => {
+    const { fixture, host, byLabel, editor } = await mount({ extensions });
+    byLabel("Image").click();
+    fixture.detectChanges();
+    const field = host.querySelector<HTMLInputElement>('input[type="url"]')!;
+    field.value = "data:image/png;base64,iVBORw0KGgo=";
+    field.dispatchEvent(new Event("input"));
+    byLabel("Apply URL").click();
+    fixture.detectChanges();
+    expect(editor.getHTML().includes("data:image")).toBe(accepted);
+    expect(host.querySelector('[role="alert"]') !== null).toBe(!accepted);
+    fixture.destroy();
+  });
+
+  it("renders no component classes anywhere when unstyled", async () => {
+    const { fixture, host, byLabel } = await mount({ unstyled: true });
+    byLabel("Link").click();
+    fixture.detectChanges();
+    expect(host.outerHTML).not.toMatch(/class="[^"]*u-editor/);
+    fixture.destroy();
+  });
+
+  it("keeps pasted hostile HTML inert", async () => {
+    const { fixture, editor } = await mount();
+    editor.view.pasteHTML(
+      `<p>a<img src=x onerror="alert(1)"><a href="javascript:alert(1)">l</a></p><script>alert(1)</script>`,
+      new Event("paste") as ClipboardEvent
+    );
+    const tpl = document.createElement("template");
+    tpl.innerHTML = editor.getHTML();
+    expect(tpl.content.querySelectorAll("script,[onerror]")).toHaveLength(0);
+    expect(tpl.content.querySelectorAll('[href^="javascript:"]')).toHaveLength(0);
     fixture.destroy();
   });
 });

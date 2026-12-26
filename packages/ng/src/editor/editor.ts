@@ -25,7 +25,23 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
 import type { AnyExtension, Editor } from "@tiptap/core";
 import { UBaseComponent, UBind } from "@ultimate/ng-core";
 import { editorStyleModule } from "./editor-style";
-import { loadEditor, sanitizeEditorUrl, type LoadedEditorModules } from "./load-editor";
+import {
+  allowsDataImages,
+  buildEditorExtensions,
+  loadEditor,
+  sanitizeEditorUrl,
+  type LoadedEditorModules,
+} from "./load-editor";
+
+const ALIGNMENTS = [
+  { value: "left", label: "Align left", text: "L" },
+  { value: "center", label: "Align center", text: "C" },
+  { value: "right", label: "Align right", text: "R" },
+  { value: "justify", label: "Justify", text: "J" },
+] as const;
+
+type UEditorCommand =
+  "bold" | "italic" | "underline" | "orderedList" | "bulletList" | "codeBlock" | "clean";
 
 const INSTALL_HINT =
   "npm install @tiptap/core @tiptap/pm @tiptap/starter-kit @tiptap/extension-text-style @tiptap/extension-text-align @tiptap/extension-image";
@@ -94,7 +110,7 @@ export interface UEditorFocusEvent {
         } @else {
           <span [class]="cx('formats')" [uBind]="ptm('formats')">
             <select
-              class="u-editor-toolbar-select"
+              [class]="cx('select')"
               aria-label="Heading level"
               [value]="activeHeading()"
               [uBind]="ptm('header')"
@@ -105,7 +121,7 @@ export interface UEditorFocusEvent {
               <option value="2">Subheading</option>
             </select>
             <select
-              class="u-editor-toolbar-select"
+              [class]="cx('select')"
               aria-label="Font family"
               [value]="activeFont()"
               [uBind]="ptm('font')"
@@ -120,7 +136,7 @@ export interface UEditorFocusEvent {
           <span [class]="cx('formats')" [uBind]="ptm('formats')">
             <button
               type="button"
-              class="u-editor-toolbar-button"
+              [class]="cx('button')"
               aria-label="Bold"
               [attr.aria-pressed]="isFormatActive('bold')"
               [uBind]="ptm('bold')"
@@ -130,7 +146,7 @@ export interface UEditorFocusEvent {
             </button>
             <button
               type="button"
-              class="u-editor-toolbar-button"
+              [class]="cx('button')"
               aria-label="Italic"
               [attr.aria-pressed]="isFormatActive('italic')"
               [uBind]="ptm('italic')"
@@ -140,7 +156,7 @@ export interface UEditorFocusEvent {
             </button>
             <button
               type="button"
-              class="u-editor-toolbar-button"
+              [class]="cx('button')"
               aria-label="Underline"
               [attr.aria-pressed]="isFormatActive('underline')"
               [uBind]="ptm('underline')"
@@ -153,14 +169,14 @@ export interface UEditorFocusEvent {
           <span [class]="cx('formats')" [uBind]="ptm('formats')">
             <input
               type="color"
-              class="u-editor-toolbar-color"
+              [class]="cx('colorInput')"
               aria-label="Text color"
               [uBind]="ptm('color')"
               (input)="onColorChange($event)"
             />
             <input
               type="color"
-              class="u-editor-toolbar-color"
+              [class]="cx('colorInput')"
               aria-label="Background color"
               [uBind]="ptm('background')"
               (input)="onBackgroundChange($event)"
@@ -170,7 +186,7 @@ export interface UEditorFocusEvent {
           <span [class]="cx('formats')" [uBind]="ptm('formats')">
             <button
               type="button"
-              class="u-editor-toolbar-button"
+              [class]="cx('button')"
               aria-label="Ordered list"
               [attr.aria-pressed]="isFormatActive('orderedList')"
               [uBind]="ptm('list')"
@@ -180,7 +196,7 @@ export interface UEditorFocusEvent {
             </button>
             <button
               type="button"
-              class="u-editor-toolbar-button"
+              [class]="cx('button')"
               aria-label="Bullet list"
               [attr.aria-pressed]="isFormatActive('bulletList')"
               [uBind]="ptm('list')"
@@ -188,24 +204,24 @@ export interface UEditorFocusEvent {
             >
               •
             </button>
-            <select
-              class="u-editor-toolbar-select"
-              aria-label="Text alignment"
-              [value]="activeAlign()"
-              [uBind]="ptm('align')"
-              (change)="onAlignChange($event)"
-            >
-              <option value="left">Left</option>
-              <option value="center">Center</option>
-              <option value="right">Right</option>
-              <option value="justify">Justify</option>
-            </select>
+            @for (option of alignments; track option.value) {
+              <button
+                type="button"
+                [class]="cx('button')"
+                [attr.aria-label]="option.label"
+                [attr.aria-pressed]="activeAlign() === option.value"
+                [uBind]="ptm('align')"
+                (click)="setAlign(option.value)"
+              >
+                {{ option.text }}
+              </button>
+            }
           </span>
 
           <span [class]="cx('formats')" [uBind]="ptm('formats')">
             <button
               type="button"
-              class="u-editor-toolbar-button"
+              [class]="cx('button')"
               aria-label="Link"
               [attr.aria-pressed]="isFormatActive('link')"
               [uBind]="ptm('link')"
@@ -215,7 +231,7 @@ export interface UEditorFocusEvent {
             </button>
             <button
               type="button"
-              class="u-editor-toolbar-button"
+              [class]="cx('button')"
               aria-label="Image"
               [uBind]="ptm('image')"
               (click)="openInputBar('image')"
@@ -224,7 +240,7 @@ export interface UEditorFocusEvent {
             </button>
             <button
               type="button"
-              class="u-editor-toolbar-button"
+              [class]="cx('button')"
               aria-label="Code block"
               [attr.aria-pressed]="isFormatActive('codeBlock')"
               [uBind]="ptm('codeBlock')"
@@ -237,7 +253,7 @@ export interface UEditorFocusEvent {
           <span [class]="cx('formats')" [uBind]="ptm('formats')">
             <button
               type="button"
-              class="u-editor-toolbar-button"
+              [class]="cx('button')"
               aria-label="Clear formatting"
               [uBind]="ptm('clean')"
               (click)="runCommand('clean')"
@@ -247,10 +263,10 @@ export interface UEditorFocusEvent {
           </span>
 
           @if (inputBarMode()) {
-            <div class="u-editor-input-bar">
+            <div [class]="cx('inputBar')">
               <input
                 type="url"
-                class="u-editor-input-field"
+                [class]="cx('inputField')"
                 [attr.aria-label]="inputBarMode() === 'link' ? 'Link URL' : 'Image URL'"
                 [attr.placeholder]="
                   inputBarMode() === 'link'
@@ -264,16 +280,16 @@ export interface UEditorFocusEvent {
               />
               <button
                 type="button"
-                class="u-editor-toolbar-button"
+                [class]="cx('button')"
                 aria-label="Apply URL"
                 (click)="applyInputBar()"
               >
                 Apply
               </button>
-              @if (inputBarMode() === "link" && isFormatActive("link") === "true") {
+              @if (inputBarMode() === "link" && isFormatActive("link")) {
                 <button
                   type="button"
-                  class="u-editor-toolbar-button"
+                  [class]="cx('button')"
                   aria-label="Remove link"
                   (click)="removeLink()"
                 >
@@ -282,7 +298,7 @@ export interface UEditorFocusEvent {
               }
               <button
                 type="button"
-                class="u-editor-toolbar-button"
+                [class]="cx('button')"
                 aria-label="Cancel"
                 (click)="closeInputBar()"
               >
@@ -330,8 +346,8 @@ export class UEditor
   /** Show or hide the toolbar header. Defaults to `true`. */
   readonly showHeader = input(true, { transform: booleanAttribute });
   /** Accessible name for the toolbar landmark. */
-  readonly toolbarLabel = input("Formatting options");
-  /** Additional Tiptap extensions appended to the default set. */
+  readonly toolbarLabel = input("Editor toolbar");
+  /** Tiptap extensions merged with the defaults; a same-named extension replaces the default. */
   readonly extensions = input<AnyExtension[] | undefined>(undefined);
   /** Inline styles applied to the content surface. */
   readonly editorStyle = input<Record<string, string | number> | null | undefined>(undefined);
@@ -360,6 +376,7 @@ export class UEditor
   private onModelChange: (value: string | null) => void = () => {};
   private onModelTouched: () => void = () => {};
 
+  protected readonly alignments = ALIGNMENTS;
   protected readonly isEmpty = signal(true);
   protected readonly toolbarTick = signal(0);
   protected readonly inputBarMode = signal<"link" | "image" | null>(null);
@@ -481,19 +498,7 @@ export class UEditor
         const container = this.contentEl()?.nativeElement;
         if (!container) return;
         this.destroyEditor();
-        const baseExtensions: AnyExtension[] = [
-          mods.StarterKit.configure({
-            link: {
-              openOnClick: false,
-              validate: (href: string) => sanitizeEditorUrl(href, "link") !== null,
-            },
-          }),
-          mods.TextStyleKit,
-          mods.TextAlign.configure({ types: ["heading", "paragraph"] }),
-          mods.Image,
-        ];
-        const extra = this.extensions();
-        const allExtensions = extra ? [...baseExtensions, ...extra] : baseExtensions;
+        const extensions = buildEditorExtensions(mods, this.extensions());
         const initialContent = this.pendingValue ?? "";
         this.pendingValue = undefined;
 
@@ -501,7 +506,7 @@ export class UEditor
         this.zone.runOutsideAngular(() => {
           editor = new mods.Editor({
             element: container,
-            extensions: allExtensions,
+            extensions,
             content: initialContent,
             editable: !this.isReadOnly(),
             editorProps: {
@@ -526,6 +531,13 @@ export class UEditor
                   source: "user",
                   instance,
                 });
+                this.cdr.markForCheck();
+              });
+            },
+            // Every transaction, so stored marks (Mod-B on a caret) reach aria-pressed.
+            onTransaction: () => {
+              this.zone.run(() => {
+                this.toolbarTick.update((t) => t + 1);
                 this.cdr.markForCheck();
               });
             },
@@ -593,12 +605,12 @@ export class UEditor
     return "left";
   }
 
-  protected isFormatActive(name: string): string {
+  protected isFormatActive(name: UEditorCommand | "link"): boolean {
     this.toolbarTick();
-    return this.editorInstance ? String(this.editorInstance.isActive(name)) : "false";
+    return this.editorInstance?.isActive(name) ?? false;
   }
 
-  protected runCommand(name: string): void {
+  protected runCommand(name: UEditorCommand): void {
     const editor = this.editorInstance;
     if (!editor) return;
     const chain = editor.chain().focus();
@@ -678,14 +690,10 @@ export class UEditor
     this.toolbarTick.update((t) => t + 1);
   }
 
-  protected onAlignChange(event: Event): void {
+  protected setAlign(align: string): void {
     const editor = this.editorInstance;
     if (!editor) return;
-    editor
-      .chain()
-      .focus()
-      .setTextAlign((event.target as HTMLSelectElement).value)
-      .run();
+    editor.chain().focus().setTextAlign(align).run();
     this.toolbarTick.update((t) => t + 1);
   }
 
@@ -714,15 +722,15 @@ export class UEditor
     const editor = this.editorInstance;
     const mode = this.inputBarMode();
     if (!editor || !mode) return;
-    const safe = sanitizeEditorUrl(this.inputBarUrl(), mode);
-    if (!safe) {
+    const safe = sanitizeEditorUrl(this.inputBarUrl(), mode, allowsDataImages(editor));
+    const applied =
+      safe !== null &&
+      (mode === "link"
+        ? editor.chain().focus().setLink({ href: safe }).run()
+        : editor.chain().focus().setImage({ src: safe }).run());
+    if (!applied) {
       this.inputBarError.set("Enter a valid, safe URL (http, https, mailto, or relative path).");
       return;
-    }
-    if (mode === "link") {
-      editor.chain().focus().setLink({ href: safe }).run();
-    } else {
-      editor.chain().focus().setImage({ src: safe }).run();
     }
     this.closeInputBar();
     this.toolbarTick.update((t) => t + 1);

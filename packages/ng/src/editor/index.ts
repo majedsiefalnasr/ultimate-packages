@@ -1,5 +1,4 @@
 export { UEditor, U_EDITOR_LOADER } from "./editor";
-export { loadEditor, sanitizeEditorUrl } from "./load-editor";
 export type {
   UEditorInitEvent,
   UEditorTextChangeEvent,
