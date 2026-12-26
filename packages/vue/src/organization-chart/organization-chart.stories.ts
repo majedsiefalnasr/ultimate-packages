@@ -38,3 +38,18 @@ export const MultipleSelection: Story = {
 };
 /** GAP-064 G3-E verification story: collapsible nodes. */
 export const Collapsible: Story = { args: { value: tree, collapsible: true } };
+
+/** Exercises the single-child connectors and custom toggle icon. */
+export const SingleChildCustomToggle: Story = {
+  args: {
+    value: { label: "CEO", key: "0", children: [{ label: "CTO", key: "0_0" }] },
+    collapsible: true,
+  },
+  render: (args) => ({
+    components: { UOrganizationChart },
+    setup: () => ({ args }),
+    template: `<UOrganizationChart v-bind="args">
+      <template #toggleicon="{ expanded }">{{ expanded ? '−' : '+' }}</template>
+    </UOrganizationChart>`,
+  }),
+};
