@@ -204,6 +204,11 @@
       "packages/vue/src/dynamic-dialog/DynamicDialog.vue"
     ]
   },
+  "Editor": {
+    "ng": ["packages/ng/src/editor/editor.ts"],
+    "react": ["packages/react/src/editor/editor.tsx"],
+    "vue": ["packages/vue/src/editor/BaseEditor.ts", "packages/vue/src/editor/Editor.vue"]
+  },
   "Fieldset": {
     "ng": ["packages/ng/src/fieldset/fieldset.ts"],
     "react": ["packages/react/src/fieldset/fieldset.tsx"],

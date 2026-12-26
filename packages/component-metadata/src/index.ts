@@ -33,6 +33,7 @@ import { DIVIDER_METADATA } from "./records/divider";
 import { DOCK_METADATA } from "./records/dock";
 import { DRAWER_METADATA } from "./records/drawer";
 import { DYNAMIC_DIALOG_METADATA } from "./records/dynamic-dialog";
+import { EDITOR_METADATA } from "./records/editor";
 import { FIELDSET_METADATA } from "./records/fieldset";
 import { FILE_UPLOAD_METADATA } from "./records/file-upload";
 import { FLOAT_LABEL_METADATA } from "./records/float-label";
@@ -140,6 +141,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   DOCK_METADATA,
   DRAWER_METADATA,
   DYNAMIC_DIALOG_METADATA,
+  EDITOR_METADATA,
   FIELDSET_METADATA,
   FILE_UPLOAD_METADATA,
   FLOAT_LABEL_METADATA,

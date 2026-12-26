@@ -35,6 +35,7 @@ export default defineConfig({
     "divider/index": "src/divider/index.ts",
     "dock/index": "src/dock/index.ts",
     "drawer/index": "src/drawer/index.ts",
+    "editor/index": "src/editor/index.ts",
     "fieldset/index": "src/fieldset/index.ts",
     "file-upload/index": "src/file-upload/index.ts",
     "float-label/index": "src/float-label/index.ts",
