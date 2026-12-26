@@ -791,3 +791,11 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values i
 | `packages/react/src/deferred-content/index.ts`             | authored     | The pinned directory has no index module.                                                                                 |
 | `packages/vue/src/deferred-content/BaseDeferredContent.ts` | authored     | `packages/primevue/src/deferredcontent/` holds no base module; searched that directory and its `style/` folder.           |
 | `packages/uix-styles/src/divider/index.ts`                 | COPY         | `@primeuix/styles` 2.0.3 divider rules with adapted selectors.                                                            |
+
+### Messages (#262, React only)
+
+Ticket #262 (spec #167) adds `UMessages` for React (`@ultimate/react/messages`), closing all 11 historical Phase 4 `partial`/`missing` rows in the frozen report `docs/architecture/research/phase4/batch2/messages.md`. Angular and Vue remain `n/a` (PrimeNG removed plural `Messages` in v20 and PrimeVue does not ship it).
+
+- **Source class (ADR-064):** `packages/react/src/messages/messages.tsx` (`adapted` from `primereact-10.9.9:components/lib/messages/Messages.js` and `UIMessage.js`; uses `@ultimate/uix-motion`'s `createMotion` instead of `react-transition-group`, and `@ultimate/react-core`'s `createPassThrough` / `useComponentBase` per ADR-077 and ADR-085), `packages/react/src/messages/messages-style.ts` (`adapted` from `MessagesBase.js`), `packages/react/src/messages/index.ts` and `packages/react/src/messages/messages.spec.tsx` (`authored`).
+- **Manifest:** `docs/architecture/provenance/react.json`.
+- **Reference defects not reproduced:** PrimeReact types `buttonIcon` while reading `buttonicon` (`createPassThrough` matches case-insensitively, so both work); `closeButtonProps` is absent from the API; class names emit `u-message*` matching `UMessage`.

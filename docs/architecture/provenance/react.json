@@ -874,5 +874,29 @@
     "ultimateDestination": "packages/react/src/editor/editor.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (React)."
+  },
+  {
+    "originalPath": "components/lib/messages/Messages.js",
+    "ultimateDestination": "packages/react/src/messages/messages.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Ultimate-owned TypeScript React adaptation of PrimeReact 10.9.9 Messages and UIMessage using @ultimate/uix-motion createMotion instead of react-transition-group and @ultimate/react-core createPassThrough / useComponentBase (ADR-077, ADR-085)."
+  },
+  {
+    "originalPath": "components/lib/messages/MessagesBase.js",
+    "ultimateDestination": "packages/react/src/messages/messages-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Ultimate-owned style module adapting PrimeReact 10.9.9 MessagesBase CSS and class map to u-message* classes and --u-message-* custom properties."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/messages/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel for @ultimate/react/messages."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/messages/messages.spec.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored unit tests covering all 11 historical Phase 4 gap rows for UMessages (React)."
   }
 ]
