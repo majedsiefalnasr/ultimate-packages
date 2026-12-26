@@ -874,5 +874,17 @@
     "ultimateDestination": "packages/react/src/editor/editor.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (React)."
+  },
+  {
+    "originalPath": "components/lib/progressbar/ProgressBar.js",
+    "ultimateDestination": "packages/react/src/progress-bar/progress-bar.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, conservative; #265). Keeps PrimeReact 10.9.9 ProgressBar's label condition, displayValueTemplate and color props, 2% minimum fill width with transparent falsy value, and indeterminate container; rewritten in TypeScript on useComponentBase and createPassThrough. The invalid-mode throw is not ported. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressbar/index.ts",
+    "ultimateDestination": "packages/react/src/progress-bar/progress-bar-style.ts",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "Class map. The CSS ported from @primeuix/styles 2.0.3 progressbar now lives in @ultimate/uix-styles/progressbar (ADR-082; updated by #265)."
   }
 ]

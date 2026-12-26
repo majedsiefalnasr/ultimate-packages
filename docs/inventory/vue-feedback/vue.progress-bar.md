@@ -10,7 +10,7 @@ Displays determinate or indeterminate progress.
 
 ## Framework surface
 
-Props: value (number, default 0), showValue (boolean, default true), unit (string, default "%"), mode (string, default "determinate"). Emits: none. Slots: none.
+Props: value (number, default null), showValue (boolean, default true), unit (string, default "%"), mode (string, default "determinate"), plus pt, ptOptions, unstyled and dt from the base component. Emits: none. Slots: default (replaces the label text). The label is hidden without a value and at 0; aria-valuenow is set whenever value is set. Native attributes reach the root; pt sections are root, value and label.
 
 ## Public exports
 

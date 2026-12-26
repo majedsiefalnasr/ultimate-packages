@@ -24,3 +24,22 @@ export const Indeterminate: Story = {
     template: `<u-progress-bar [mode]="mode"></u-progress-bar>`,
   }),
 };
+
+export const Zero: Story = {
+  render: () => ({ template: `<u-progress-bar [value]="0"></u-progress-bar>` }),
+};
+
+export const Color: Story = {
+  render: () => ({
+    template: `<u-progress-bar [value]="60" color="rgb(200, 0, 0)"></u-progress-bar>
+      <u-progress-bar mode="indeterminate" color="rgb(200, 0, 0)"></u-progress-bar>`,
+  }),
+};
+
+export const CustomLabel: Story = {
+  render: () => ({
+    template: `<u-progress-bar [value]="60">
+      <ng-template #content let-value>{{ value }} of 100 files</ng-template>
+    </u-progress-bar>`,
+  }),
+};
