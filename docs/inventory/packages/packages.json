@@ -6776,6 +6776,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/inplace.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/inputgroup.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -14926,6 +14930,20 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.inplace",
+      "package": "package.ultimate.uix-styles",
+      "name": "inplace",
+      "files": [
+        "packages/uix-styles/src/inplace/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.inplace",
+        "tickets": [
+          259
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.inputgroup",
       "package": "package.ultimate.uix-styles",
       "name": "inputgroup",
@@ -19770,6 +19788,18 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./inplace",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./inplace",
+      "source": "packages/uix-styles/src/inplace/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/inplace/index.d.mts",
+        "import": "./dist/inplace/index.mjs",
+        "default": "./dist/inplace/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-utils:.",
       "package": "package.ultimate.uix-utils",
       "subpath": ".",
@@ -22450,6 +22480,11 @@
     {
       "id": "package.ultimate.uix-styles.root",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.inplace",
+      "batch": "#259",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

@@ -792,6 +792,13 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values i
 | `packages/vue/src/deferred-content/BaseDeferredContent.ts` | authored     | `packages/primevue/src/deferredcontent/` holds no base module; searched that directory and its `style/` folder.           |
 | `packages/uix-styles/src/divider/index.ts`                 | COPY         | `@primeuix/styles` 2.0.3 divider rules with adapted selectors.                                                            |
 
+### Inplace (#259)
+
+Ticket #259 (spec #167) closes the Inplace gap rows (ADR-112). The frozen report `docs/architecture/research/phase4/batch2/inplace.md` is unchanged.
+
+- The structural CSS moved from the Angular and Vue style modules to `@ultimate/uix-styles/inplace` (ADR-082), and React now uses it too. ADR-064 class: COPY of the `@primeuix/styles` 2.0.3 inplace rules with selectors adapted to Ultimate's DOM.
+- The React close-button rules appended in `packages/react/src/inplace/inplace-style.ts` and the added component behavior are Ultimate-authored, with PrimeReact 10.9.9 and PrimeVue 4.5.5 as behavior references.
+
 ### Messages (#262, React only)
 
 Ticket #262 (spec #167) adds `UMessages` for React (`@ultimate/react/messages`), leaving 10 of the 11 historical Phase 4 `partial`/`missing` rows `complete` and row 10 (`ptOptions`) `partial` under ADR-080. The row-by-row record is `docs/architecture/research/phase4/batch2/messages-ticket-262.md`; the frozen report `messages.md` is unchanged. Angular and Vue remain `n/a` (PrimeNG removed plural `Messages` in v20 and PrimeVue does not ship it).

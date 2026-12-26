@@ -562,6 +562,7 @@ Coverage: #146
 - package.ultimate.uix-styles.iftalabel: #146 (pending)
 - package.ultimate.uix-styles.imagecompare: #258 (pending)
 - package.ultimate.uix-styles.root: #146 (pending)
+- package.ultimate.uix-styles.inplace: #259 (pending)
 - package.ultimate.uix-styles.inputgroup: #146 (pending)
 - package.ultimate.uix-styles.inputnumber: #146 (pending)
 - package.ultimate.uix-styles.inputtext: #146 (pending)
@@ -609,6 +610,7 @@ Coverage: #146
 - Entry ./virtualscroller: packages/uix-styles/src/virtualscroller/index.ts (manifest)
 - Entry ./divider: packages/uix-styles/src/divider/index.ts (manifest)
 - Entry ./editor: packages/uix-styles/src/editor/index.ts (manifest)
+- Entry ./inplace: packages/uix-styles/src/inplace/index.ts (manifest)
 
 ## @ultimate/uix-utils
 

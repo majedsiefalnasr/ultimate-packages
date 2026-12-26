@@ -229,6 +229,10 @@
       "title": "12 ImageCompare: close the Phase 4 gap rows"
     },
     {
+      "number": 259,
+      "title": "13 InPlace: close the Phase 4 gap rows"
+    },
+    {
       "number": 262,
       "title": "16 Messages: close the Phase 4 gap rows"
     }
@@ -1325,6 +1329,10 @@
     {
       "id": "package.ultimate.uix-styles.imagecompare",
       "tickets": [258]
+    },
+    {
+      "id": "package.ultimate.uix-styles.inplace",
+      "tickets": [259]
     },
     {
       "id": "package.ultimate.uix-styles.inputgroup",

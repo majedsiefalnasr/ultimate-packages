@@ -1,6 +1,6 @@
 ---
 component: Inplace
-metadataVersion: 1
+metadataVersion: 2
 frameworks: [ng, react, vue]
 ---
 
@@ -34,9 +34,16 @@ frameworks: [ng, react, vue]
 - `active`: boolean | undefined (default: false)
 - `disabled`: boolean | undefined (default: false)
 - `preventClick`: boolean | undefined (default: false)
+- `closable`: boolean | undefined (default: false)
+- `closeIcon`: UIconSource | undefined
+- `closeAriaLabel`: string | undefined (default: "Close")
+- `tabIndex`: number | undefined (default: 0)
+- `ariaLabel`: string | undefined
 - `display`: React.ReactNode
 - `children`: (closeCallback: (event?: React.SyntheticEvent) => void) => React.ReactNode
-- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### react events
 
@@ -49,6 +56,7 @@ frameworks: [ng, react, vue]
 - `active`: Boolean (default: false)
 - `disabled`: Boolean (default: false)
 - `preventClick`: Boolean (default: false)
+- `displayProps`: Record<string, unknown>
 
 ### vue events
 
