@@ -479,6 +479,8 @@ Status: Accepted (user decision, 2026-10-11, K-8 Architecture Discussion). Does 
 - An Angular Chart must load Chart.js lazily, although PrimeNG imports it statically.
 - Chart and Editor still need their own Specs and Plans.
 
+**Amended by ADR-110 (2026-12-26, Editor dependency replacement):** `quill` `^2.0.3` is withdrawn from the approved optional-peer list for Editor and replaced by the six Tiptap 3 packages at `^3.35.3` (`@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-text-style`, `@tiptap/extension-text-align`, `@tiptap/extension-image`). `quill` 2.0.3 fails the ADR-055 clean-audit requirement due to `GHSA-v3m3-f69x-jf25` (`CVE-2025-15056`, patched version `null`). All other ADR-055 policy requirements (license allowlist, clean `pnpm audit --prod`, install-script review, recorded bundle cost, optional peer with lazy loading, and CI validation via `runtime-dependency-approval:validate`) remain unchanged. `chart.js` `^4.5` is unchanged.
+
 ## ADR-056 — No `config`, `passthrough` or shared `api` surface is needed for the approved component scope; icons are need-driven
 
 Status: Accepted (user decision, 2026-10-11, K-9 Architecture Discussion).
@@ -2607,3 +2609,57 @@ Standing rulings applied: `chart.js` and `quill` as optional peers (ADR-055); `p
 **Browser checks.** Real `chart.js` 4.6.3 in Chromium, Firefox and WebKit: the canvas is painted, labelled and `role="img"`, it follows its container when the container is resized, a real click on a bar changes the story's selected value (Vue and Angular `select` event; React through the ref handle, since React has no select callback), and the axe scans show only the baselined Storybook shell findings. The last run passed 48 of 48 browser tests (six framework and engine projects: each framework in Chromium, plus Vue in Firefox, React and Angular in WebKit)..
 
 **Not covered.** There is no Prime rendered comparison for Chart (it draws into a canvas), so `PARITY_PLAYBOOK.md` has no Chart entry. The behaviour of `ptOptions` stays P (ADR-080). The full-suite size gate is red for reasons Chart does not cause (see the source disclosure in `PROVENANCE.md`).
+
+## ADR-110 — Editor: replace Quill with Tiptap 3 as optional lazy peers in all three frameworks, shared core engine, Prime-parity trade-offs, and recorded exclusions (L0b, ticket #255)
+
+Status: Proposed (for user review in the PR; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0b, ticket [#255](https://github.com/majedsiefalnasr/ultimate-packages/issues/255)). Amends ADR-055.
+
+User rulings for this ticket (2026-12-26):
+
+- **D-1, ADR-110 approval.** Amend ADR-055 to replace `quill` `^2.0.3` with the six `@tiptap/*` packages at `^3.35.3` (`peerDependenciesMeta.optional: true`). The earlier 2026-12-22 deferral ruling (waiting for a patched Quill release) is superseded.
+- **D-2, peer list.** Exact 6-package peer set: `@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-text-style`, `@tiptap/extension-text-align`, `@tiptap/extension-image`. No extra placeholder peer and no framework-specific Tiptap bindings (`@tiptap/react`, `@tiptap/vue-3`, `ngx-tiptap`).
+- **D-3, Quill-specific API replacement.** Replace `modules`/`formats` with `extensions` (row 5), `getQuill()` with `getEditor()` (row 11), and omit Quill `delta` from event payloads (rows 9–10).
+- **D-4, Link & Image input.** Use a small inline input bar inside the toolbar (no `window.prompt`, no extra overlay dependency) for setting/unsetting Link URLs (rejecting `javascript:` and `data:text/html`) and inserting Image URLs.
+- **D-5, legacy Quill embeds.** `formula` and `video` embeds are out of scope for v1 (not bundled; recorded as intentional omission).
+- **D-6, size gate.** Following Chart ADR-109 D-4, measure the wrapper only; record the ~130 KB gzip / ~111 KB brotli Tiptap bundle as a lazy consumer cost in `docs/architecture/DEPENDENCIES.md`.
+- **Deprecated prop exclusion.** PrimeNG's `styleClass` (deprecated since v20) is not ported; use `class` / `className` and `pt`.
+
+Standing rulings applied: external runtime dependency approval policy and optional lazy peers (ADR-055); `ptOptions` stays P until the global `pt` source exists (ADR-080); shared structural CSS lives in `@ultimate/uix-styles` when a CSS source exists (ADR-082); `u-*` class prefix convention (ADR-081/ADR-082).
+
+**Context.**
+
+- ADR-055 originally listed `quill` `^2.0.3` as an approved optional peer for Editor, subject to policy checks being recorded.
+- On 2026-12-22 and re-verified on 2026-12-26, `quill@2.0.3` is the only installable version in `^2.0.3` (published 2024-11-30; last push to `slab/quill` 2025-07-25) and is affected by `GHSA-v3m3-f69x-jf25` / `CVE-2025-15056` (low, CVSS 6.1, patched version `null`). Upstream PR `slab/quill#4771` was closed without merge on 2026-01-26.
+- Because `quill@2.0.3` cannot satisfy ADR-055's clean `pnpm audit --prod` requirement and upstream maintenance appears dormant, the user evaluated actively maintained MIT-licensed alternatives (Tiptap 3.35.3 and Lexical 0.54.0) against ADR-055 criteria on 2026-12-26.
+- Tiptap 3.35.3 passed every ADR-055 check:
+  - `pnpm audit --prod`: clean (`0` vulnerabilities across 45 packages in closure).
+  - Licenses: 45 of 45 packages are `MIT` (on the CI license allowlist).
+  - Install scripts: none (`preinstall`, `install`, `postinstall`).
+  - Bundle cost (esbuild 0.28.2, minified ESM, browser): `StarterKit + TextStyleKit + TextAlign + Image` = 413,030 B raw / 130,031 B gzip / 111,389 B brotli (`StarterKit` alone = 396,257 B raw / 125,877 B gzip / 107,962 B brotli). Loaded lazily; paid only by consumers who use Editor.
+  - Hostile HTML probe (jsdom 25.0.1, 9 cases): `0` live active-content hits on exported HTML (real-browser paste testing is required during verification).
+- Lexical 0.54.0 also passed ADR-055 checks (17 packages, MIT, 0 scripts, 93 KB gzip without image node or toolbar), but dropped inline text color on import in the probe, lacks a built-in image node, and ships breaking changes in recent minor releases (`0.51`–`0.54`).
+- ProseMirror (Tiptap's foundation) is actively maintained; its repositories moved from GitHub to `code.haverbeke.berlin/prosemirror/*` and continue publishing to npm (e.g., `prosemirror-view@1.45.0` published 2026-12-22).
+
+**Decision.**
+
+1. **Approved optional peers (amends ADR-055).** Remove `quill` `^2.0.3` from `APPROVED` in `scripts/provenance/validate-runtime-dependency-approval.mjs` and mark it withdrawn in `docs/architecture/DEPENDENCIES.md`. Add the six Tiptap packages at exact peer range `^3.35.3` (`peerDependenciesMeta.<pkg>.optional = true`) and pin `3.35.3` as `devDependencies` in `@ultimate/ng`, `@ultimate/react`, and `@ultimate/vue`.
+2. **Lazy loading & race guard.** Each framework isolates the dynamic imports in `load-editor.ts` (and an injection token `U_EDITOR_LOADER` in Angular, following Chart ADR-109). If a peer package is missing, log one clear `console.error` naming the missing packages and the install command; do not throw; leave the surface empty. Ignore late resolutions after unmount or after a newer init started.
+3. **HTML value contract & security note.** Editor accepts and emits HTML strings (`getHTML()`). Empty-document normalization follows Prime per framework: Angular and React emit `null` for an empty document; Vue emits `''`. Tiptap escapes active content in the tested cases, **but Editor is not an HTML sanitizer**: consuming applications MUST sanitize untrusted HTML before persisting or rendering it outside the editor.
+4. **Intentional divergences from Prime (Quill-specific APIs).**
+   - Row 5 (`modules` and `formats`): replaced with Tiptap `extensions`.
+   - Row 11 (`getQuill`): replaced with `getEditor()` returning the `@tiptap/core` `Editor` instance.
+   - Events (rows 8–10): retain Prime event names where applicable with `{ htmlValue, textValue, source, instance }` payloads (no Quill `delta`).
+   - Legacy Quill embeds (`formula`, `video`): omitted in v1.
+5. **Size gate.** Wrapper only; ~130 KB gzip / ~111 KB brotli recorded as a lazy consumer cost.
+6. **Styling.** Aura `editor` design tokens in `packages/themes` and shared structural styles in `@ultimate/uix-styles/editor` (ADR-082), adapted for `u-editor`, `u-editor-toolbar`, and `u-editor-content`.
+7. **Ongoing security maintenance.** Tiptap and `prosemirror-view` had historical high-severity advisories fixed in 2026 (`GHSA-j95f-988m-3j2f`, `GHSA-c8x8-7fp4-3x9w`), both patched in `3.35.3` / `1.45.0`. Keep them covered by `audit:validate` and periodic upgrades.
+
+**Not established.**
+
+- Whether company policy requires a legal review for the Tiptap packages (Blueprint §8) is not established from the repository; no legal review is claimed.
+
+**Consequences.**
+
+- Ultimate gains an actively maintained, MIT-licensed, shared rich-text engine across Angular, React, and Vue without a vulnerable dormant dependency.
+- Consumers who use `UEditor` install 6 optional peer packages (~130 KB gzip) instead of 1 (`quill`, ~60 KB gzip).
+- Direct drop-in migration from Prime's Quill-specific props (`modules`, `formats`, `getQuill()`, `delta` event payloads) is intentionally broken and must be documented in `@ultimate/component-metadata` and migration notes.
