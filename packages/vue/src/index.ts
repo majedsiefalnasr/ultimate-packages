@@ -71,6 +71,7 @@ export * from "./scroller";
 export * from "./table";
 export * from "./chip";
 export * from "./divider";
+export * from "./editor";
 export * from "./fieldset";
 export * from "./fluid";
 export * from "./galleria";

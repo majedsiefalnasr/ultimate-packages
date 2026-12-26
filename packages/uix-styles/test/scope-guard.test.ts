@@ -74,6 +74,7 @@ describe("component style modules alongside base", () => {
         "colorpicker",
         "dialog",
         "divider",
+        "editor",
         "floatlabel",
         "iconfield",
         "iftalabel",

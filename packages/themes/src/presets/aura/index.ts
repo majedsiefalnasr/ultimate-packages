@@ -23,6 +23,7 @@ import { dialog } from "./dialog";
 import { divider } from "./divider";
 import { dock } from "./dock";
 import { drawer } from "./drawer";
+import { editor } from "./editor";
 import { fieldset } from "./fieldset";
 import { fileUpload } from "./file-upload";
 import { floatLabel } from "./float-label";
@@ -129,6 +130,7 @@ export const auraPreset = definePreset({
     divider,
     dock,
     drawer,
+    editor,
     fieldset,
     fileupload: fileUpload,
     floatlabel: floatLabel,

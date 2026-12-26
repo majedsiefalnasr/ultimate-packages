@@ -8,6 +8,11 @@ describe("package exports", () => {
     expect(existsSync(join(__dirname, "..", "dist", "base", "index.mjs"))).toBe(true);
     expect(existsSync(join(__dirname, "..", "dist", "badge", "index.mjs"))).toBe(true);
   });
+  it("exports editor as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/editor");
+    expect(style).toContain(".u-editor-toolbar");
+    expect(existsSync(join(__dirname, "..", "dist", "editor", "index.d.mts"))).toBe(true);
+  });
   it("exports imagecompare as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/imagecompare");
     expect(style).toContain(".u-image-compare");
