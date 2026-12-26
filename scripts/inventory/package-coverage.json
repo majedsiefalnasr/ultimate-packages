@@ -237,6 +237,14 @@
       "title": "16 Messages: close the Phase 4 gap rows"
     },
     {
+      "number": 264,
+      "title": "18 OrganizationChart: close the Phase 4 gap rows"
+    },
+    {
+      "number": 265,
+      "title": "19 ProgressBar: close the Phase 4 gap rows"
+    },
+    {
       "number": 266,
       "title": "20 ProgressSpinner: close the Phase 4 gap rows"
     }
@@ -1387,8 +1395,16 @@
       "tickets": [146]
     },
     {
+      "id": "package.ultimate.uix-styles.organizationchart",
+      "tickets": [264]
+    },
+    {
       "id": "package.ultimate.uix-styles.paginator",
       "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressbar",
+      "tickets": [265]
     },
     {
       "id": "package.ultimate.uix-styles.progressspinner",

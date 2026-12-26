@@ -2829,6 +2829,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/e2e/progress-bar.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/e2e/ripple.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4739,6 +4743,10 @@
         },
         {
           "path": "packages/react/e2e/paginator.spec.tsx-snapshots/React-Paginator-Middle-Page-story-visual-regression-1-react-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/progress-bar.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6800,7 +6808,15 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/organizationchart.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/paginator.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/progressbar.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9108,6 +9124,10 @@
         },
         {
           "path": "packages/vue/e2e/paginator.spec.ts-snapshots/Vue-Paginator-Middle-Page-story-visual-regression-1-vue-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/e2e/progress-bar.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -15018,6 +15038,20 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.organizationchart",
+      "package": "package.ultimate.uix-styles",
+      "name": "organizationchart",
+      "files": [
+        "packages/uix-styles/src/organizationchart/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.organizationchart",
+        "tickets": [
+          264
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.paginator",
       "package": "package.ultimate.uix-styles",
       "name": "paginator",
@@ -15028,6 +15062,20 @@
         "id": "package.ultimate.uix-styles.paginator",
         "tickets": [
           146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressbar",
+      "package": "package.ultimate.uix-styles",
+      "name": "progressbar",
+      "files": [
+        "packages/uix-styles/src/progressbar/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.progressbar",
+        "tickets": [
+          265
         ]
       }
     },
@@ -19782,6 +19830,18 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./progressbar",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./progressbar",
+      "source": "packages/uix-styles/src/progressbar/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/progressbar/index.d.mts",
+        "import": "./dist/progressbar/index.mjs",
+        "default": "./dist/progressbar/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./divider",
       "package": "package.ultimate.uix-styles",
       "subpath": "./divider",
@@ -19803,6 +19863,18 @@
         "types": "./dist/editor/index.d.mts",
         "import": "./dist/editor/index.mjs",
         "default": "./dist/editor/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./organizationchart",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./organizationchart",
+      "source": "packages/uix-styles/src/organizationchart/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/organizationchart/index.d.mts",
+        "import": "./dist/organizationchart/index.mjs",
+        "default": "./dist/organizationchart/index.mjs"
       }
     },
     {
@@ -22543,8 +22615,18 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.uix-styles.organizationchart",
+      "batch": "#264",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.uix-styles.paginator",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressbar",
+      "batch": "#265",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

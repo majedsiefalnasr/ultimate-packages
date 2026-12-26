@@ -2066,11 +2066,18 @@ Roles: listbox, option, searchbox
 Category: Data
 A tree diagram of nodes with optional selection and collapsible branches.
 ### react API
-- `value`: OrganizationChartNodeData[]
+- `value`: OrganizationChartNodeData[] | null | undefined
 - `selectionMode`: SelectionMode | undefined
 - `selection`: OrganizationChartNodeData | OrganizationChartNodeData[] | null | undefined
+- `nodeTemplate`: ((node: OrganizationChartNodeData) => React.ReactNode) | undefined
+- `togglerIcon`: React.ReactNode | ((options: UOrganizationChartTogglerIconOptions) => React.ReactNode) | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onSelectionChange` (callback-prop)
+- event `onNodeSelect` (callback-prop)
+- event `onNodeUnselect` (callback-prop)
 ### vue API
 - `value`: null
 - `selectionKeys`: Object
@@ -2079,6 +2086,10 @@ A tree diagram of nodes with optional selection and collapsible branches.
 - `collapsedKeys`: Object
 - event `update:selectionKeys` (emit)
 - event `update:collapsedKeys` (emit)
+- event `node-select` (emit)
+- event `node-unselect` (emit)
+- event `node-expand` (emit)
+- event `node-collapse` (emit)
 ### Accessibility
 Roles: tree, treeitem, group
 
@@ -2325,16 +2336,23 @@ Roles: dialog
 Category: Misc
 A horizontal bar showing a determinate percentage or an indeterminate busy state.
 ### ng API
-- `value`: number
+- `value`: number | null | undefined
 - `showValue`: boolean
 - `unit`: string
 - `mode`: "determinate" | "indeterminate"
+- `color`: string | undefined
+- `valueStyleClass`: string | undefined
 ### react API
-- `value`: number | undefined
+- `value`: number | null | undefined
 - `showValue`: boolean | undefined
 - `unit`: string | undefined
 - `mode`: "determinate" | "indeterminate" | undefined
+- `displayValueTemplate`: ((value: number) => React.ReactNode) | undefined
+- `color`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `value`: Number
 - `showValue`: Boolean

@@ -19,6 +19,13 @@ export function createBaseOrganizationChart() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- preserves the existing inferred public type (GAP-082)
       collapsedKeys: { type: Object as PropType<Record<string, any> | null>, default: null },
     },
-    emits: ["update:selectionKeys", "update:collapsedKeys"],
+    emits: [
+      "update:selectionKeys",
+      "update:collapsedKeys",
+      "node-select",
+      "node-unselect",
+      "node-expand",
+      "node-collapse",
+    ],
   });
 }

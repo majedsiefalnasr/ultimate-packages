@@ -924,10 +924,12 @@ Roles: dialog
 Category: Misc
 A horizontal bar showing a determinate percentage or an indeterminate busy state.
 ### ng API
-- `value`: number
+- `value`: number | null | undefined
 - `showValue`: boolean
 - `unit`: string
 - `mode`: "determinate" | "indeterminate"
+- `color`: string | undefined
+- `valueStyleClass`: string | undefined
 ### Accessibility
 Roles: progressbar
 

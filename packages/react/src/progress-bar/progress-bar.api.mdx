@@ -14,11 +14,16 @@ A horizontal bar showing a determinate percentage or an indeterminate busy state
 
 ## Props
 
-- **value** (type number &#124; undefined, optional, default 0)
+- **value** (type number &#124; null &#124; undefined, optional)
 - **showValue** (type boolean &#124; undefined, optional, default true)
 - **unit** (type string &#124; undefined, optional, default "%")
 - **mode** (type "determinate" &#124; "indeterminate" &#124; undefined, optional, default "determinate")
+- **displayValueTemplate** (type ((value: number) =&#62; React.ReactNode) &#124; undefined, optional)
+- **color** (type string &#124; undefined, optional)
 - **className** (type string &#124; undefined, optional)
+- **unstyled** (type boolean &#124; undefined, optional)
+- **pt** (type PassThrough &#124; undefined, optional)
+- **ptOptions** (type PassThroughOptions &#124; undefined, optional)
 
 ## Events
 

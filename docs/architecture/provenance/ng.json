@@ -471,7 +471,7 @@
     "originalPath": "src/progressbar/index.ts",
     "ultimateDestination": "packages/ng/src/progress-bar/progress-bar-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 progressbar, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A1."
+    "modificationDescription": "Class map. The CSS ported from @primeuix/styles 2.0.3 progressbar now lives in @ultimate/uix-styles/progressbar (ADR-082; updated by #265)."
   },
   {
     "originalPath": "src/progressspinner/index.ts",
@@ -1366,5 +1366,11 @@
     "ultimateDestination": "packages/ng/src/key-filter/key-filter.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeNG 21.1.9 keyfilter.ts: masks, keypress, paste, Android input, Safari key codes and validator logic, renamed to uKeyFilter. ADR-113: no ngModelChange output (the host NgControl is updated instead) and no Opera branch."
+  },
+  {
+    "originalPath": "packages/primeng/src/progressbar/progressbar.ts",
+    "ultimateDestination": "packages/ng/src/progress-bar/progress-bar.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, conservative; #265). Keeps PrimeNG 21.1.9 ProgressBar's template structure (value div with label div, content template context $implicit, indeterminate value div), host ARIA bindings, unit default and the color and valueStyleClass inputs; rewritten as signal inputs on UBaseComponent with UBind pt wiring. aria-level and the deprecated styleClass are not ported. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
   }
 ]
