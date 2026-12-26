@@ -814,3 +814,11 @@ Ticket #260 (spec #167) closes the KeyFilter Phase 4 gap rows against the pinned
   | 13  | `ngModelChange` output           | C (ADR-112) | —                             | —           |
   | 16  | `pt`                             | —           | —                             | N (ADR-112) |
   | 17  | `ptOptions`                      | —           | —                             | N (ADR-112) |
+
+#### KeyFilter source comparison (ADR-064)
+
+| Ultimate file                                 | Source class | Comparison                                                                                                                                                           |
+| --------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/key-filter/key-filter.ts`    | COPY         | Retains the preset masks, `findDelta`, the Android `input` revert flow and the `keypress` and `paste` control flow of `packages/primeng/src/keyfilter/keyfilter.ts`. |
+| `packages/react/src/key-filter/key-filter.ts` | COPY         | Retains the preset masks and the `beforeinput`, `keypress` and `paste` checks of `components/lib/keyfilter/KeyFilter.js`, written again as a hook.                   |
+| `packages/vue/src/key-filter/key-filter.ts`   | COPY         | Retains the preset masks, modifier selection and the `keypress`, `paste`, `input` and composition handlers of `packages/primevue/src/keyfilter/KeyFilter.js`.        |

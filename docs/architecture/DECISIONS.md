@@ -2682,7 +2682,7 @@ Status: Accepted (user ruling, 2026-12-26)
 
 **Decision.**
 
-1. **Angular `ngModelChange`.** `UKeyFilter` declares no `ngModelChange` output. An output of that name on a second directive splits `[(ngModel)]` and fails template compilation (NG8007). When the directive reverts an Android input it updates the host's `NgControl` (`setValue` and `viewToModelUpdate`), so `NgModel` itself emits `ngModelChange`. The control is looked up lazily because it depends on the directive through `NG_VALIDATORS`. Without a forms directive on the host, nothing emits.
+1. **Angular `ngModelChange`.** `UKeyFilter` declares no `ngModelChange` output. An output of that name on a second directive splits `[(ngModel)]` and fails template compilation (NG8007). When the directive reverts an Android input it updates the host's `NgControl` (`setValue`, which also runs the view-to-model update), so `NgModel` itself emits `ngModelChange`. The control is looked up lazily because it depends on the directive through `NG_VALIDATORS`. Without a forms directive on the host, nothing emits.
 2. **Angular key codes.** Control keys and the legacy Safari key codes 63232-63277 are let through without testing. PrimeNG's Opera branch is not ported.
 3. **React host integration.** There is no `keyfilter` prop on `UInputText` or `UInputTextarea`. `useKeyFilter` composes with their forwarded ref (ADR-086, ADR-097). `UChips` belongs to the Chips family and is not wired here.
 4. **React `onValidate`.** `useKeyFilter` reports the whole value's validity through an `onValidate(valid, event)` option, because a hook has no input props to extend.

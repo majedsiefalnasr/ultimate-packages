@@ -95,7 +95,6 @@ export class UKeyFilter implements Validator {
     this.el.nativeElement.value = value;
     const control = this.injector.get(NgControl, null, { self: true, optional: true });
     control?.control?.setValue(value);
-    control?.viewToModelUpdate(value);
   }
 
   @HostListener("input")

@@ -183,9 +183,12 @@ describe("UKeyFilter pinned behavior", () => {
     const { input, host } = await renderModel();
     expect(keypress(input, "a")).toBe(false);
     type(input, "1");
+    host.changes.length = 0;
     type(input, "1a");
     expect(input.value).toBe("1");
     expect(host.value).toBe("1");
+    // One emission from the revert and one from DefaultValueAccessor, as the pin does.
+    expect(host.changes).toEqual(["1", "1"]);
   });
 
   it("on Android reverts an invalid multi-character insertion", async () => {
