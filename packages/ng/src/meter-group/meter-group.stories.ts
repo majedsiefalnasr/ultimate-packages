@@ -35,3 +35,39 @@ export const Vertical: Story = {
     template: `<div style="display: flex; height: 12rem"><u-meter-group [value]="value" orientation="vertical" style="display: flex"></u-meter-group></div>`,
   }),
 };
+
+export const VerticalNoHeight: Story = {
+  render: () => ({
+    props: {
+      value: [
+        { label: "Apps", value: 25, color: "#3b82f6" },
+        { label: "Photos", value: 15, color: "#22c55e" },
+      ],
+    },
+    template: `<u-meter-group [value]="value" orientation="vertical"></u-meter-group>`,
+  }),
+};
+
+export const LabelStart: Story = {
+  render: () => ({
+    props: {
+      value: [
+        { label: "Apps", value: 25, color: "#3b82f6" },
+        { label: "Photos", value: 15, color: "#22c55e" },
+      ],
+    },
+    template: `<u-meter-group [value]="value" labelPosition="start"></u-meter-group>`,
+  }),
+};
+
+export const LabelOrientationVertical: Story = {
+  render: () => ({
+    props: {
+      value: [
+        { label: "Apps", value: 25, color: "#3b82f6" },
+        { label: "Photos", value: 15, color: "#22c55e" },
+      ],
+    },
+    template: `<u-meter-group [value]="value" labelOrientation="vertical"></u-meter-group>`,
+  }),
+};

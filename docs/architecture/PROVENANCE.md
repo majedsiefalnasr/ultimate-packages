@@ -791,3 +791,11 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values i
 | `packages/react/src/deferred-content/index.ts`             | authored     | The pinned directory has no index module.                                                                                 |
 | `packages/vue/src/deferred-content/BaseDeferredContent.ts` | authored     | `packages/primevue/src/deferredcontent/` holds no base module; searched that directory and its `style/` folder.           |
 | `packages/uix-styles/src/divider/index.ts`                 | COPY         | `@primeuix/styles` 2.0.3 divider rules with adapted selectors.                                                            |
+
+### L0b MeterGroup source disclosure
+
+Ticket #263 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. The frozen report `docs/architecture/research/phase4/batch1/metergroup.md` is unchanged; the row-by-row record and browser measurements are in `docs/architecture/research/phase4/batch1/metergroup-ticket-263.md`.
+
+- Angular and Vue pass `percentages` as cumulative raw sums and call the meter template or slot for every item, as their Prime baselines do.
+- Angular fixes the host height after the first render of a vertical meter, as PrimeNG does.
+- React registers the `metergroup` style key with structural CSS derived from `@primeuix/styles` 2.0.3 and exposes `aria-valuenow` as the raw sum, as PrimeReact does. Its `start`/`end` context differs from PrimeReact's; the record states how.

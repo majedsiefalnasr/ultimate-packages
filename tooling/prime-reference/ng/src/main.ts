@@ -4,6 +4,7 @@ import Aura from "@primeuix/themes/aura";
 import { providePrimeNG } from "primeng/config";
 import { DrawerModule } from "primeng/drawer";
 import { MessageModule } from "primeng/message";
+import { MeterGroupModule } from "primeng/metergroup";
 import { TagModule } from "primeng/tag";
 import { G3ECases } from "./g3e";
 
@@ -42,7 +43,7 @@ const DRAWERS: Record<
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [DrawerModule, MessageModule, TagModule, G3ECases],
+  imports: [DrawerModule, MessageModule, MeterGroupModule, TagModule, G3ECases],
   template: `
     @if (g3e) {
       <app-g3e [id]="g3e" />
@@ -84,6 +85,20 @@ const DRAWERS: Record<
           <p-message severity="info" size="small">Small message</p-message>
           <p-message severity="info" size="large">Large message</p-message>
         }
+        @case ("metergroup/vertical") {
+          <p-metergroup [value]="meterItems" orientation="vertical" />
+        }
+        @case ("metergroup/vertical-host-height") {
+          <div style="display: flex; height: 12rem">
+            <p-metergroup style="display: flex" [value]="meterItems" orientation="vertical" />
+          </div>
+        }
+        @case ("metergroup/label-position-start") {
+          <p-metergroup [value]="meterItems" labelPosition="start" />
+        }
+        @case ("metergroup/label-orientation-vertical") {
+          <p-metergroup [value]="meterItems" labelOrientation="vertical" />
+        }
         @default {
           @if (drawer) {
             <!-- One-way binding, as in the @ultimate/ng Drawer stories. -->
@@ -97,6 +112,10 @@ const DRAWERS: Record<
   `,
 })
 class App {
+  readonly meterItems = [
+    { label: "Apps", value: 25, color: "#3b82f6" },
+    { label: "Photos", value: 15, color: "#22c55e" },
+  ];
   // G3-E routes are `g3e/<key>/<case>`; the smoke route `g3e/tag/default` reuses the pilot Tag case.
   readonly id = location.hash.replace(/^#\//, "").replace(/^g3e\/(?=tag\/)/, "");
   readonly g3e = this.id.startsWith("g3e/") ? this.id.slice(4) : "";

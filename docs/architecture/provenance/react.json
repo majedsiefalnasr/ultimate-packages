@@ -874,5 +874,11 @@
     "ultimateDestination": "packages/react/src/editor/editor.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (React)."
+  },
+  {
+    "originalPath": "src/metergroup/index.ts",
+    "ultimateDestination": "packages/react/src/meter-group/meter-group-style.ts",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 metergroup, matching the Angular and Vue style modules (ticket #263)."
   }
 ]

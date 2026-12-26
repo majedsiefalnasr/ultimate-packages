@@ -127,6 +127,10 @@
       "reason": "Supporting spec or story; not an independent runtime product or public type. Presence alone is not executed passing evidence."
     },
     {
+      "path": "packages/react/src/meter-group/meter-group-gaps.spec.tsx",
+      "reason": "Supporting spec or story; not an independent runtime product or public type. Presence alone is not executed passing evidence."
+    },
+    {
       "path": "packages/react/src/meter-group/meter-group.spec.tsx",
       "reason": "Supporting spec or story; not an independent runtime product or public type. Presence alone is not executed passing evidence."
     },
@@ -372,7 +376,7 @@
       "name": "UMeterGroup",
       "framework": "react",
       "purpose": "Displays meter segments and labels.",
-      "surface": "UMeterGroup is forwardRef<HTMLDivElement>; UMeterGroupProps value: UMeterItem[] defaults [], min=0, max=100, orientation=\"horizontal\" or \"vertical\", className. UMeterItem has optional label, color, icon and numeric value. Each percentage is rounded and clamped using min/max; max===min returns 100. Positive values create segments; all items create legends. aria-valuenow is the normalized sum whereas aria-valuemin/max are raw bounds. meterGroupStyleModule is source-only. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt.",
+      "surface": "UMeterGroup is forwardRef<HTMLDivElement>; props value=[], min=0, max=100, orientation, labelPosition (default end), labelOrientation (default horizontal), labelList, meter, start, end, unstyled, pt, ptOptions, className and native div attributes. UMeterItem has optional label, color, icon, meterTemplate and numeric value. role=meter; aria-valuenow is the raw sum. Every item renders a segment. componentName \"metergroup\" selects the Aura key metergroup.",
       "files": [
         "packages/react/src/meter-group/index.ts",
         "packages/react/src/meter-group/meter-group-style.ts",
@@ -385,7 +389,13 @@
         "@ultimate/react#UMeterGroupProps",
         "@ultimate/react/meter-group#UMeterGroupProps",
         "@ultimate/react#UMeterItem",
-        "@ultimate/react/meter-group#UMeterItem"
+        "@ultimate/react/meter-group#UMeterItem",
+        "@ultimate/react#UMeterGroupContentOptions",
+        "@ultimate/react/meter-group#UMeterGroupContentOptions",
+        "@ultimate/react#UMeterGroupLabelListOptions",
+        "@ultimate/react/meter-group#UMeterGroupLabelListOptions",
+        "@ultimate/react#UMeterItemTemplateOptions",
+        "@ultimate/react/meter-group#UMeterItemTemplateOptions"
       ],
       "evidence": [
         {
