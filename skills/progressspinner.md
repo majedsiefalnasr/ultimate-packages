@@ -1,6 +1,6 @@
 ---
 component: ProgressSpinner
-metadataVersion: 1
+metadataVersion: 2
 frameworks: [ng, react, vue]
 ---
 
@@ -32,6 +32,9 @@ frameworks: [ng, react, vue]
 - `animationDuration`: string | undefined (default: "2s")
 - `ariaLabel`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### vue props
 

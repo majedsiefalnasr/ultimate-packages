@@ -1,5 +1,12 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from "@angular/core";
-import { UBaseComponent } from "@ultimate/ng-core";
+import {
+  AfterViewChecked,
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  inject,
+  input,
+} from "@angular/core";
+import { UBaseComponent, UBind } from "@ultimate/ng-core";
 import { progressSpinnerStyleModule } from "./progress-spinner-style";
 
 /**
@@ -10,17 +17,23 @@ import { progressSpinnerStyleModule } from "./progress-spinner-style";
  * configurable stroke width, fill, and animation duration. No
  * determinate/indeterminate mode distinction exists in real source (unlike
  * `ProgressBar`) — it is always an indeterminate busy indicator.
+ *
+ * `pt`, `ptOptions`, `unstyled` and `dt` come from `UBaseComponent` (ADR-077,
+ * ADR-080, ADR-085). The `host`/`root` sections are bound through the `UBind`
+ * host directive, and `spin` and `circle` bind their own sections via `uBind`.
  */
 @Component({
   standalone: true,
   selector: "u-progress-spinner",
   template: `
     <svg
+      [uBind]="ptm('spin')"
       [class]="cx('spin')"
       viewBox="25 25 50 50"
       [style.animation-duration]="animationDuration()"
     >
       <circle
+        [uBind]="ptm('circle')"
         [class]="cx('circle')"
         cx="50"
         cy="50"
@@ -31,6 +44,8 @@ import { progressSpinnerStyleModule } from "./progress-spinner-style";
       />
     </svg>
   `,
+  imports: [UBind],
+  hostDirectives: [UBind],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -40,7 +55,9 @@ import { progressSpinnerStyleModule } from "./progress-spinner-style";
     "[class]": "cx('root')",
   },
 })
-export class UProgressSpinner extends UBaseComponent {
+export class UProgressSpinner extends UBaseComponent implements AfterViewChecked {
+  private readonly bindDirective = inject(UBind, { self: true });
+
   protected override readonly componentName = "progressspinner";
   protected override readonly styleModule = progressSpinnerStyleModule;
 
@@ -52,4 +69,8 @@ export class UProgressSpinner extends UBaseComponent {
   animationDuration = input("2s");
   /** Accessible label for the current element. */
   ariaLabel = input<string>();
+
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
 }

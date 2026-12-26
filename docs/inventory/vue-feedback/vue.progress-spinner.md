@@ -10,7 +10,7 @@ Displays circular progress indication.
 
 ## Framework surface
 
-Props: strokeWidth (string, default "2"), fill (string, default "none"), animationDuration (string, default "2s"), ariaLabel (string, default null). Emits: none. Slots: none.
+Props: strokeWidth (string, default "2"), fill (string, default "none"), animationDuration (string, default "2s"), ariaLabel (string, default null), plus inherited pt, ptOptions, unstyled and dt. pt covers root, spin and circle. CSS comes from @ultimate/uix-styles/progressspinner. Emits: none. Slots: none.
 
 ## Public exports
 
