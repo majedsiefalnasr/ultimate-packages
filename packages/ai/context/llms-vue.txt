@@ -879,6 +879,10 @@ A tree diagram of nodes with optional selection and collapsible branches.
 - `collapsedKeys`: Object
 - event `update:selectionKeys` (emit)
 - event `update:collapsedKeys` (emit)
+- event `node-select` (emit)
+- event `node-unselect` (emit)
+- event `node-expand` (emit)
+- event `node-collapse` (emit)
 ### Accessibility
 Roles: tree, treeitem, group
 

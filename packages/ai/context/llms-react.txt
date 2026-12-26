@@ -1073,11 +1073,18 @@ Roles: listbox, option, searchbox
 Category: Data
 A tree diagram of nodes with optional selection and collapsible branches.
 ### react API
-- `value`: OrganizationChartNodeData[]
+- `value`: OrganizationChartNodeData[] | null | undefined
 - `selectionMode`: SelectionMode | undefined
 - `selection`: OrganizationChartNodeData | OrganizationChartNodeData[] | null | undefined
+- `nodeTemplate`: ((node: OrganizationChartNodeData) => React.ReactNode) | undefined
+- `togglerIcon`: React.ReactNode | ((options: UOrganizationChartTogglerIconOptions) => React.ReactNode) | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onSelectionChange` (callback-prop)
+- event `onNodeSelect` (callback-prop)
+- event `onNodeUnselect` (callback-prop)
 ### Accessibility
 Roles: tree, treeitem, group
 

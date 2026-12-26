@@ -791,3 +791,33 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values i
 | `packages/react/src/deferred-content/index.ts`             | authored     | The pinned directory has no index module.                                                                                 |
 | `packages/vue/src/deferred-content/BaseDeferredContent.ts` | authored     | `packages/primevue/src/deferredcontent/` holds no base module; searched that directory and its `style/` folder.           |
 | `packages/uix-styles/src/divider/index.ts`                 | COPY         | `@primeuix/styles` 2.0.3 divider rules with adapted selectors.                                                            |
+
+### L0b OrganizationChart source disclosure
+
+Ticket #264 (spec #167) closes the React and Vue Phase 4 gap rows for `UOrganizationChart`. Angular remains held under ADR-054 (own Spec/Plan after Tree/TreeSelect/TreeTable). The frozen report `docs/architecture/research/phase4/batch4/organizationchart.md` is unchanged.
+
+- **React (`packages/react/src/organization-chart/`):**
+  - Row 3 (layout/connectors): keeps semantic `tree`/`treeitem`/`group` flex markup, chunks children in rows of 10 (`MAX_CHILDREN_PER_ROW = 10`, matching PrimeReact), and replaces hard-coded connectors with `dt('organizationchart.connector.*')` and `dt('organizationchart.gutter')` pseudo-element connectors supporting LTR and RTL.
+  - Row 8 (`onNodeSelect`/`onNodeUnselect`): emits `{ originalEvent, node }` while keeping `onSelectionChange`.
+  - Row 10 (expand/collapse): **reclassified complete** — Ultimate already toggles child visibility without replicating PrimeReact's defect (never rendering children when `node.expanded === false`).
+  - Row 13 (explicit `leaf: false`): renders toggle button and `aria-expanded` when `node.leaf === false` even without `children`.
+  - Row 15 (collapsed descendants): keeps descendants mounted and hides them with `visibility: hidden` so layout space is retained.
+  - Row 16 (`nodeTemplate`): renders custom node content when provided, falling back to `node.label`.
+  - Row 17 (`togglerIcon` & state-reflecting icons): defaults to chevron-down/chevron-up SVGs (ADR-056 need-driven) and supports `togglerIcon` node or render function. The prior `expectTypeOf` exclusion test was removed to match ticket #264.
+  - Row 18 (`node.className`/`node.style`): applied to the node content element.
+  - Row 20 (root attrs & ref): `forwardRef` handle exposing `{ props, getElement }` and forwarding `id`, `style`, and rest attributes to root.
+  - Rows 21–23 (`pt`, `ptOptions`, `unstyled`): wired through `useComponentBase`, `createPassThrough`, and `useMergeProps`.
+  - Row 25 (Aura tokens): consumes Aura `organizationchart` tokens via `dt()` (resolved through ADR-078 hyphen-stripping lookup).
+- **Vue (`packages/vue/src/organization-chart/`):**
+  - Row 3 (layout/connectors, GAP-127): replaces hard-coded connectors with `dt('organizationchart.connector.*')` and `dt('organizationchart.gutter')` pseudo-element connectors. `packages/themes/test/utils/g3e-port.mjs` updated accordingly (including `> span, > svg` for the toggle icon selector).
+  - Row 8 (`node-select`/`node-unselect`): emits the node alongside `update:selectionKeys`.
+  - Row 9 (initial expansion): expanded state determined by key presence (`!(node.key in localCollapsedKeys)`), deviating intentionally from PrimeVue's truthiness quirk so `{ key: false }` also collapses predictably.
+  - Rows 11–12 (`collapsible` / `node.collapsible: false`): global `collapsible` controls toggle visibility and clickability only; `collapsedKeys` still governs expansion. Per-node `collapsible: false` hides the toggle and ignores toggling.
+  - Row 13 (explicit `leaf: false`): renders toggle button and `aria-expanded` when `node.leaf === false` even without `children`.
+  - Row 14 (`node-expand`/`node-collapse`): emits the toggled node alongside `update:collapsedKeys`.
+  - Row 15 (collapsed descendants): keeps descendants mounted and hides them with `visibility: hidden`.
+  - Row 16 (slots): supports typed slot (`$slots[node.type]`) and `default` slot receiving `{ node }`.
+  - Row 17 (toggle icon slots & glyph, GAP-128): defaults to chevron-down/chevron-up SVGs inside `<button type="button">` and supports `toggleicon` and `togglericon` slots receiving `{ expanded, node }`.
+  - Row 18 (`node.styleClass`/`node.style`): applied to node content (retaining `node.className` as extra).
+  - Rows 21–25 (`pt`, `ptOptions`, `unstyled`, `dt`, Aura tokens): `inheritAttrs: false`, `ptmi('root')`, `ptm` on `node`, `nodeContent`, `nodeToggleButton`, `nodeToggleButtonIcon`, and `nodeChildren`, plus token-driven connector CSS.
+- **Chevron SVG geometry:** inline 14×14 chevron-up/chevron-down SVGs derived from Prime's icon path shape (`aria-hidden="true"`), keeping the change local to OrganizationChart without expanding `@ultimate/*-core` icon exports.
