@@ -2,25 +2,28 @@ import { SCHEMA_VERSION } from "@ultimate/component-schema";
 import type { ComponentMetadata } from "@ultimate/component-schema";
 
 /**
- * Ground truth for every field below (ticket #289):
+ * Ground truth for every field below (tickets #289 and #266):
  * - Angular: packages/ng/src/progress-spinner/progress-spinner.ts
  * - React: packages/react/src/progress-spinner/progress-spinner.tsx
  * - Vue: packages/vue/src/progress-spinner/BaseProgressSpinner.ts, packages/vue/src/progress-spinner/ProgressSpinner.vue
  *
  * All three frameworks declare `strokeWidth`, `fill`, `animationDuration` and `ariaLabel`; React also
- * declares `className`. No framework declares an event.
+ * declares `className`, `unstyled`, `pt` and `ptOptions`, forwards native div attributes to its root, and
+ * exposes `{ props, getElement }` through `UProgressSpinnerRef`. Vue forwards native attributes to its root
+ * via `ptmi('root')` and inherits `pt`, `ptOptions`, `unstyled` and `dt` from the base component, as Angular
+ * does. No framework declares an event.
  * Accessibility: the root sets `role="progressbar"`, `aria-busy="true"` and `aria-label` from `ariaLabel`
  * in all three sources.
  *
- * Deliberately not recorded: slots and projected templates, and the base-component inputs `pt`,
- * `ptOptions`, `unstyled` and `dt` that Angular and Vue inherit.
+ * Deliberately not recorded: slots and projected templates, the base-component inputs `pt`,
+ * `ptOptions`, `unstyled` and `dt` that Angular and Vue inherit, and inherited HTML attributes.
  */
 export const PROGRESS_SPINNER_METADATA: ComponentMetadata = {
   name: "ProgressSpinner",
   category: "Misc",
   description: "A circular spinner that signals an indeterminate busy state.",
   schemaVersion: SCHEMA_VERSION,
-  metadataVersion: 1,
+  metadataVersion: 2,
   packages: {
     ng: {
       packageName: "@ultimate/ng",
@@ -52,6 +55,9 @@ export const PROGRESS_SPINNER_METADATA: ComponentMetadata = {
         { name: "animationDuration", type: "string | undefined", default: '"2s"', required: false },
         { name: "ariaLabel", type: "string | undefined", required: false },
         { name: "className", type: "string | undefined", required: false },
+        { name: "unstyled", type: "boolean | undefined", required: false },
+        { name: "pt", type: "PassThrough | undefined", required: false },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
       ],
       events: [],
     },

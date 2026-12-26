@@ -186,6 +186,12 @@
     "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 divider rules with selectors adapted to Ultimate's DOM (GAP-064 G3-B mapping, packages/themes/test/utils/g3b-port.mjs). Shared by the three divider style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\"."
   },
   {
+    "originalPath": "src/inplace/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/inplace/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 inplace rules with selectors adapted to Ultimate's DOM (GAP-064 G3-B mapping, packages/themes/test/utils/g3b-port.mjs). Shared by the three inplace style modules (ADR-082, ADR-112). Evidence: docs/architecture/PROVENANCE.md, \"Inplace (#259)\"."
+  },
+  {
     "originalPath": "package/dist/editor/index.mjs",
     "ultimateDestination": "packages/uix-styles/src/editor/index.ts",
     "modificationStatus": "adapted",
@@ -196,5 +202,11 @@
     "ultimateDestination": "packages/uix-styles/src/message/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 message rules with selectors and keyframes adapted to Ultimate's u- prefix, including content-wrapper, close-icon, and enter/leave transitions. Shared by Angular, React, and Vue message style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "src/progressspinner/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/progressspinner/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles@2.0.3 progressspinner rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping) and camelCase Aura dt() keys. Shared by the Angular, React and Vue progress-spinner style modules (ADR-082, #266). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
   }
 ]

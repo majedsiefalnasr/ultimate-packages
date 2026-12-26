@@ -1324,9 +1324,16 @@ A region that shows display content and switches to edit content on activation.
 - `active`: boolean | undefined
 - `disabled`: boolean | undefined
 - `preventClick`: boolean | undefined
+- `closable`: boolean | undefined
+- `closeIcon`: UIconSource | undefined
+- `closeAriaLabel`: string | undefined
+- `tabIndex`: number | undefined
+- `ariaLabel`: string | undefined
 - `display`: React.ReactNode
 - `children`: (closeCallback: (event?: React.SyntheticEvent) => void) => React.ReactNode
-- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onToggle` (callback-prop)
 - event `onOpen` (callback-prop)
 - event `onClose` (callback-prop)
@@ -1334,6 +1341,7 @@ A region that shows display content and switches to edit content on activation.
 - `active`: Boolean
 - `disabled`: Boolean
 - `preventClick`: Boolean
+- `displayProps`: Record<string, unknown>
 - event `open` (emit)
 - event `close` (emit)
 - event `update:active` (emit)
@@ -2343,6 +2351,9 @@ A circular spinner that signals an indeterminate busy state.
 - `animationDuration`: string | undefined
 - `ariaLabel`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `strokeWidth`: String
 - `fill`: String
