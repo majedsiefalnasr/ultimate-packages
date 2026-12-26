@@ -1,17 +1,18 @@
 import {
+  AfterViewChecked,
   ChangeDetectionStrategy,
   Component,
   ContentChild,
   TemplateRef,
   ViewEncapsulation,
   booleanAttribute,
-  computed,
+  inject,
   input,
+  linkedSignal,
   output,
-  signal,
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UBaseComponent } from "@ultimate/ng-core";
+import { UBaseComponent, UBind } from "@ultimate/ng-core";
 import { inplaceStyleModule } from "./inplace-style";
 
 /** Template context handed to the `#content` template — matches real source's own `closeCallback` context shape. */
@@ -24,27 +25,26 @@ export interface UInplaceContentContext {
  * `.vendor-extracted/ng/inplace/inplace.ts`). Provides easy editing/display
  * at the same time: clicking the display content activates and swaps in
  * the edit content — matching real source's own `active`/`disabled`/
- * `preventClick` structural shape and its `#content` template
- * `closeCallback` context.
+ * `preventClick` structural shape, public `activate()`/`deactivate()`
+ * methods, and its `#content` template `closeCallback` context.
  *
- * Deliberately excludes real source's deprecated `closable`/`closeIcon`
- * inputs and its built-in `p-button` close control — this port exposes
- * only the `closeCallback` context on the `#content` template (real
- * source's own documented replacement for `closable`, per its own
- * `@deprecated since v20.0.0, use closeCallback within content template`
- * doc comment), letting the consumer render their own close affordance.
+ * Deliberately excludes real source's deprecated `closable`/`closeIcon`/
+ * `closeAriaLabel` inputs, `closeicon` template, and built-in `p-button`
+ * close control — recorded as intentional in ADR-112. Consumers render
+ * their own close affordance inside `#content` using `closeCallback`.
  * Also excludes the separate `InplaceDisplay`/`InplaceContent` marker
  * components — this port uses plain `ng-content select` for the display
- * slot and a named `#content` template for the edit slot, same "smaller
- * surface than upstream" precedent as every sibling component.
+ * slot and a named `#content` template for the edit slot.
  */
 @Component({
   standalone: true,
   selector: "u-inplace",
-  imports: [CommonModule],
+  imports: [CommonModule, UBind],
+  hostDirectives: [UBind],
   template: `
     @if (!isActive()) {
       <div
+        [uBind]="ptm('display')"
         [class]="cx('display')"
         tabindex="0"
         role="button"
@@ -55,7 +55,7 @@ export interface UInplaceContentContext {
         <ng-content select="[displayContent]"></ng-content>
       </div>
     } @else {
-      <div [class]="cx('content')">
+      <div [uBind]="ptm('content')" [class]="cx('content')">
         <ng-container
           *ngTemplateOutlet="
             contentTemplate ?? null;
@@ -72,7 +72,9 @@ export interface UInplaceContentContext {
     "[attr.aria-live]": "'polite'",
   },
 })
-export class UInplace extends UBaseComponent {
+export class UInplace extends UBaseComponent implements AfterViewChecked {
+  private readonly bindDirective = inject(UBind, { self: true });
+
   protected override readonly componentName = "inplace";
   protected override readonly styleModule = inplaceStyleModule;
 
@@ -91,9 +93,12 @@ export class UInplace extends UBaseComponent {
   @ContentChild("content", { descendants: false })
   protected contentTemplate?: TemplateRef<UInplaceContentContext>;
 
-  private readonly internalActive = signal<boolean | null>(null);
+  /** Tracks active state locally while re-syncing whenever the `active` input changes. */
+  protected readonly isActive = linkedSignal(() => this.active());
 
-  protected readonly isActive = computed(() => this.internalActive() ?? this.active());
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
 
   protected onActivateClick(event: Event): void {
     if (!this.preventClick()) this.activate(event);
@@ -110,15 +115,17 @@ export class UInplace extends UBaseComponent {
     }
   }
 
-  private activate(event?: Event): void {
+  /** Activates the edit content view. */
+  activate(event?: Event): void {
     if (this.disabled()) return;
-    this.internalActive.set(true);
+    this.isActive.set(true);
     this.onActivate.emit(event);
   }
 
-  private deactivate(event?: Event): void {
+  /** Deactivates the edit content view and returns to display mode. */
+  deactivate(event?: Event): void {
     if (this.disabled()) return;
-    this.internalActive.set(false);
+    this.isActive.set(false);
     this.onDeactivate.emit(event);
   }
 }

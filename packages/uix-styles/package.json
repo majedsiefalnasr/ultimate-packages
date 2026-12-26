@@ -168,6 +168,11 @@
       "types": "./dist/organizationchart/index.d.mts",
       "import": "./dist/organizationchart/index.mjs",
       "default": "./dist/organizationchart/index.mjs"
+    },
+    "./inplace": {
+      "types": "./dist/inplace/index.d.mts",
+      "import": "./dist/inplace/index.mjs",
+      "default": "./dist/inplace/index.mjs"
     }
   },
   "files": [

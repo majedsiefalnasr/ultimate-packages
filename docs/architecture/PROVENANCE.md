@@ -833,3 +833,10 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives are the pinned extracts under 
 | `packages/react/src/organization-chart/organization-chart-style.ts` | COPY         | Composes the shared CSS.                                                                               |
 | `packages/react/src/organization-chart/organization-chart.tsx`      | COPY         | Behaviour follows PrimeReact 10.9.9; chevron paths copied from PrimeVue icons.                         |
 | `packages/vue/src/organization-chart/OrganizationChart.vue`         | COPY         | Behaviour follows PrimeVue 4.5.5; chevron paths copied from PrimeVue icons.                            |
+
+### Inplace (#259)
+
+Ticket #259 (spec #167) closes the Inplace gap rows (ADR-112). The frozen report `docs/architecture/research/phase4/batch2/inplace.md` is unchanged.
+
+- The structural CSS moved from the Angular and Vue style modules to `@ultimate/uix-styles/inplace` (ADR-082), and React now uses it too. ADR-064 class: COPY of the `@primeuix/styles` 2.0.3 inplace rules with selectors adapted to Ultimate's DOM.
+- The React close-button rules appended in `packages/react/src/inplace/inplace-style.ts` and the added component behavior are Ultimate-authored, with PrimeReact 10.9.9 and PrimeVue 4.5.5 as behavior references.

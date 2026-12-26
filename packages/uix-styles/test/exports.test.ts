@@ -32,4 +32,10 @@ describe("package exports", () => {
       true
     );
   });
+
+  it("exports inplace as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/inplace");
+    expect(style).toContain(".u-inplace-display");
+    expect(existsSync(join(__dirname, "..", "dist", "inplace", "index.d.mts"))).toBe(true);
+  });
 });
