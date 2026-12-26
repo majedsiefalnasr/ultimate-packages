@@ -6,10 +6,15 @@ import {
   createPassThrough,
   useComponentBase,
   useMergeProps,
+  renderIcon,
+  UCheckIcon,
   UTimesIcon,
   type PassThrough,
   type PassThroughOptions,
+  type UIconSlotProps,
+  type UIconSource,
 } from "@ultimate/react-core";
+import { UExclamationTriangleIcon, UInfoCircleIcon, UTimesCircleIcon } from "./messages-icons";
 import { messagesStyleModule } from "./messages-style";
 
 export type UMessagesSeverity = "success" | "info" | "warn" | "error" | "secondary" | "contrast";
@@ -36,7 +41,7 @@ export interface UMessagesPassThroughOptions {
   button?: UMessagesPassThroughSection;
   buttonIcon?: UMessagesPassThroughSection;
   buttonicon?: UMessagesPassThroughSection;
-  transition?: MotionOptions;
+  transition?: MotionOptions | ((options: UMessagesPassThroughMethodOptions) => MotionOptions);
 }
 
 export interface UMessagesMessage {
@@ -52,16 +57,16 @@ export interface UMessagesMessage {
   content?: React.ReactNode;
   /** Whether the message shows a manual close button (default `true`). */
   closable?: boolean;
-  /** Custom close button icon node. */
-  closeIcon?: React.ReactNode;
+  /** Custom close button icon: a class string, an element, or a function of the icon props. */
+  closeIcon?: UIconSource;
   /** Accessible label for the close button (default `"Close"`). */
   closeAriaLabel?: string;
   /** When true, the message does not auto-dismiss. */
   sticky?: boolean;
   /** Delay in milliseconds before auto-dismissal when not sticky (default `3000`). */
   life?: number;
-  /** Custom icon node replacing the default severity icon. */
-  icon?: React.ReactNode;
+  /** Icon replacing the default severity icon: a class string, an element, or a function. */
+  icon?: UIconSource;
   /** Additional class name for the message root element. */
   className?: string;
   /** Inline style for the message root element. */
@@ -120,11 +125,11 @@ export interface UMessagesProps extends Omit<React.HTMLAttributes<HTMLDivElement
 
 let messageIdx = 0;
 
-const DEFAULT_ICON_CLASS: Record<string, string> = {
-  info: "pi pi-info-circle",
-  success: "pi pi-check",
-  warn: "pi pi-exclamation-triangle",
-  error: "pi pi-times-circle",
+const DEFAULT_ICON: Record<string, React.ReactElement> = {
+  info: <UInfoCircleIcon />,
+  success: <UCheckIcon />,
+  warn: <UExclamationTriangleIcon />,
+  error: <UTimesCircleIcon />,
 };
 
 interface UIMessageItemProps {
@@ -135,7 +140,6 @@ interface UIMessageItemProps {
   cx: (key: string, params?: Record<string, unknown>) => string | undefined;
   ptm: (key?: string, params?: Record<string, unknown>) => Record<string, unknown>;
   ptmo: (obj?: unknown, key?: string, params?: Record<string, unknown>) => Record<string, unknown>;
-  parentMetaData: { props: UMessagesProps; state: UMessagesState };
   onClick?: (message: UMessagesMessage) => void;
   onRequestClose: (entry: UMessagesEntry) => void;
   onExited: (pId: number) => void;
@@ -159,7 +163,6 @@ const UIMessageItem = React.memo(function UIMessageItem({
   cx: parentCx,
   ptm,
   ptmo,
-  parentMetaData,
   onClick,
   onRequestClose,
   onExited,
@@ -193,8 +196,13 @@ const UIMessageItem = React.memo(function UIMessageItem({
     closeIcon: msgCloseIcon,
     closeAriaLabel = "Close",
     pt: msgPt,
+    ptOptions: msgPtOptions,
     unstyled: msgUnstyled,
   } = msg;
+  // The message's own pt merges with the message's own ptOptions.
+  const messagePtmo = msgPtOptions
+    ? createPassThrough("messages", { props: { ptOptions: msgPtOptions } }).ptmo
+    : ptmo;
 
   const isMessageUnstyled = msgUnstyled === true;
   const cx = (key: string, params?: Record<string, unknown>) =>
@@ -212,7 +220,7 @@ const UIMessageItem = React.memo(function UIMessageItem({
       clearTimer();
       return;
     }
-    const delay = life ?? 3000;
+    const delay = life || 3000;
     timerRef.current = setTimeout(() => {
       onRequestCloseRef.current(entry);
     }, delay);
@@ -224,6 +232,8 @@ const UIMessageItem = React.memo(function UIMessageItem({
     if (!element) return;
 
     const opts = transitionOptionsRef.current;
+    // `createMotion` throws when both directions are off.
+    if (opts?.enter === false && opts.leave === false) return;
     const motion = createMotion(element, {
       name: "u-message",
       ...opts,
@@ -265,7 +275,7 @@ const UIMessageItem = React.memo(function UIMessageItem({
   }, [clearTimer, entry._pId, entry.leaving]);
 
   const params = { index };
-  const parentParams = { ...parentMetaData, ...params, hostName };
+  const parentParams = { ...params, hostName };
 
   const getPTOptions = (key: string) => ptm(key, parentParams);
 
@@ -283,31 +293,27 @@ const UIMessageItem = React.memo(function UIMessageItem({
   const iconProps = mergeProps(
     { className: cx("uimessage.icon") },
     getPTOptions("icon"),
-    ptmo(msgPt, "icon", { ...params, hostName })
+    messagePtmo(msgPt, "icon", { ...params, hostName })
   );
 
-  const resolvedIcon =
-    msgIcon ??
-    (severity && DEFAULT_ICON_CLASS[severity] ? (
-      <i className={DEFAULT_ICON_CLASS[severity]} aria-hidden="true" />
-    ) : null);
+  const iconSource = msgIcon ?? (severity ? DEFAULT_ICON[severity] : undefined);
 
   const summaryProps = mergeProps(
     { className: cx("uimessage.summary") },
     getPTOptions("summary"),
-    ptmo(msgPt, "summary", { ...params, hostName })
+    messagePtmo(msgPt, "summary", { ...params, hostName })
   );
 
   const detailProps = mergeProps(
     { className: cx("uimessage.detail") },
     getPTOptions("detail"),
-    ptmo(msgPt, "detail", { ...params, hostName })
+    messagePtmo(msgPt, "detail", { ...params, hostName })
   );
 
   const buttonIconProps = mergeProps(
     { className: cx("uimessage.buttonIcon"), "aria-hidden": true },
     getPTOptions("buttonIcon"),
-    ptmo(msgPt, "buttonIcon", { ...params, hostName })
+    messagePtmo(msgPt, "buttonIcon", { ...params, hostName })
   );
 
   const buttonProps = mergeProps(
@@ -318,7 +324,7 @@ const UIMessageItem = React.memo(function UIMessageItem({
       onClick: handleClose,
     },
     getPTOptions("button"),
-    ptmo(msgPt, "button", { ...params, hostName })
+    messagePtmo(msgPt, "button", { ...params, hostName })
   );
 
   const wrapperProps = mergeProps(
@@ -327,7 +333,7 @@ const UIMessageItem = React.memo(function UIMessageItem({
       style: contentStyle,
     },
     getPTOptions("wrapper"),
-    ptmo(msgPt, "wrapper", { ...params, hostName })
+    messagePtmo(msgPt, "wrapper", { ...params, hostName })
   );
 
   const rootProps = mergeProps(
@@ -341,7 +347,7 @@ const UIMessageItem = React.memo(function UIMessageItem({
       onClick: handleClick,
     },
     getPTOptions("root"),
-    ptmo(msgPt, "root", { ...params, hostName })
+    messagePtmo(msgPt, "root", { ...params, hostName })
   );
 
   return (
@@ -349,14 +355,14 @@ const UIMessageItem = React.memo(function UIMessageItem({
       <div {...wrapperProps}>
         {content ?? (
           <>
-            {resolvedIcon && <span {...iconProps}>{resolvedIcon}</span>}
-            {summary !== undefined && <span {...summaryProps}>{summary}</span>}
-            {detail !== undefined && <span {...detailProps}>{detail}</span>}
+            {iconSource && renderIcon(iconSource, iconProps as UIconSlotProps)}
+            <span {...summaryProps}>{summary}</span>
+            <span {...detailProps}>{detail}</span>
           </>
         )}
         {closable !== false && (
           <button {...buttonProps}>
-            <span {...buttonIconProps}>{msgCloseIcon ?? <UTimesIcon />}</span>
+            {renderIcon(msgCloseIcon ?? <UTimesIcon />, buttonIconProps as UIconSlotProps)}
           </button>
         )}
       </div>
@@ -392,6 +398,7 @@ export const UMessages = React.memo(
       componentName: "messages",
       styleModule: messagesStyleModule,
       unstyled,
+      additionalPresetKeys: ["message"],
     });
     const [messagesState, setMessagesState] = React.useState<UMessagesEntry[]>([]);
     const messagesRef = React.useRef<UMessagesEntry[]>(messagesState);
@@ -471,8 +478,9 @@ export const UMessages = React.memo(
 
         for (const entry of current) {
           const isMatch = targets.some((target) => {
+            // As in PrimeReact, an entry names one message by its `_pId`.
             if (isMessageEntry(target)) {
-              return entry._pId === target._pId || deepEquals(entry.message, target.message);
+              return entry._pId === target._pId;
             }
             if (isNotEmpty(target.id) && isNotEmpty(entry.message.id)) {
               return entry.message.id === target.id;
@@ -547,7 +555,6 @@ export const UMessages = React.memo(
             cx={cx}
             ptm={ptm}
             ptmo={ptmo}
-            parentMetaData={metaData}
             onClick={onClick}
             onRequestClose={handleRequestClose}
             onExited={handleExited}

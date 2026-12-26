@@ -215,6 +215,10 @@
     {
       "number": 256,
       "title": "10 Fluid: close the Phase 4 gap rows"
+    },
+    {
+      "number": 262,
+      "title": "16 Messages: close the Phase 4 gap rows"
     }
   ],
   "ownership": [
@@ -953,6 +957,10 @@
     {
       "id": "package.ultimate.react.message",
       "tickets": [123]
+    },
+    {
+      "id": "package.ultimate.react.messages",
+      "tickets": [262]
     },
     {
       "id": "package.ultimate.react.meter-group",

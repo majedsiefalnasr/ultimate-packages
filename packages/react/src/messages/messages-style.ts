@@ -1,8 +1,10 @@
 /**
  * Ultimate-owned adaptation of PrimeReact's `MessagesBase` CSS and class map
  * (source: `primereact-10.9.9:components/lib/messages/MessagesBase.js`).
- * Uses `u-message*` classes and `--u-message-*` custom properties matching
- * `UMessage` (`packages/react/src/message/message-style.ts`).
+ * Consumes the Aura `message` tokens (ADR-067). Rules are scoped under
+ * `.u-messages` so that they do not restyle `UMessage`, which shares the
+ * `u-message*` class names. Framework-local under ADR-082: only React ships a
+ * Messages family, so there is no stylesheet to share.
  */
 const css = /*css*/ `
 .u-messages {
@@ -10,62 +12,65 @@ const css = /*css*/ `
   flex-direction: column;
   gap: 0.5rem;
 }
-.u-message {
+.u-messages .u-message {
   display: block;
-  border-radius: 6px;
+  border-radius: dt('message.border.radius');
 }
-.u-message-wrapper {
+.u-messages .u-message-wrapper {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
+  gap: dt('message.content.gap');
+  padding: dt('message.content.padding');
 }
-.u-message-icon {
+.u-messages .u-message-icon {
   flex-shrink: 0;
 }
-.u-message-summary {
-  font-weight: 600;
-  font-size: 0.875rem;
+.u-messages .u-message-summary {
+  font-weight: dt('message.text.font.weight');
+  font-size: dt('message.text.sm.font.size');
 }
-.u-message-detail {
-  font-size: 0.875rem;
+.u-messages .u-message-detail {
+  font-size: dt('message.text.sm.font.size');
 }
-.u-message-close {
+.u-messages .u-message-close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0.25rem;
+  width: dt('message.close.button.width');
+  height: dt('message.close.button.height');
+  border-radius: dt('message.close.button.border.radius');
+  padding: 0;
   margin-inline-start: auto;
   overflow: hidden;
   position: relative;
   color: inherit;
 }
-.u-message-info {
-  background: var(--u-message-info-bg, #dbeafe);
-  color: var(--u-message-info-color, #1e3a8a);
+.u-messages .u-message-info {
+  background: dt('message.info.background');
+  color: dt('message.info.color');
 }
-.u-message-success {
-  background: var(--u-message-success-bg, #dcfce7);
-  color: var(--u-message-success-color, #14532d);
+.u-messages .u-message-success {
+  background: dt('message.success.background');
+  color: dt('message.success.color');
 }
-.u-message-warn {
-  background: var(--u-message-warn-bg, #fef9c3);
-  color: var(--u-message-warn-color, #713f12);
+.u-messages .u-message-warn {
+  background: dt('message.warn.background');
+  color: dt('message.warn.color');
 }
-.u-message-error {
-  background: var(--u-message-error-bg, #fee2e2);
-  color: var(--u-message-error-color, #7f1d1d);
+.u-messages .u-message-error {
+  background: dt('message.error.background');
+  color: dt('message.error.color');
 }
-.u-message-secondary {
-  background: var(--u-message-secondary-bg, #e5e7eb);
-  color: var(--u-message-secondary-color, #1f2937);
+.u-messages .u-message-secondary {
+  background: dt('message.secondary.background');
+  color: dt('message.secondary.color');
 }
-.u-message-contrast {
-  background: var(--u-message-contrast-bg, #18181b);
-  color: var(--u-message-contrast-color, #fafafa);
+.u-messages .u-message-contrast {
+  background: dt('message.contrast.background');
+  color: dt('message.contrast.color');
 }
 .u-message-enter-from {
   opacity: 0;

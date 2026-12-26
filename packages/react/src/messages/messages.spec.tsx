@@ -1,7 +1,13 @@
 import * as React from "react";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
-import { UMessages, type UMessagesHandle, type UMessagesMessage } from "./messages";
+import {
+  UMessages,
+  type UMessagesEntry,
+  type UMessagesHandle,
+  type UMessagesMessage,
+  type UMessagesPassThroughMethodOptions,
+} from "./messages";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -125,10 +131,7 @@ describe("UMessages", () => {
     expect(alerts[3].className).toContain("u-message-error");
     expect(alerts[4].className).toContain("u-message-secondary");
     expect(alerts[5].className).toContain("u-message-contrast");
-    expect(container.querySelector(".pi-check")).toBeInTheDocument();
-    expect(container.querySelector(".pi-info-circle")).toBeInTheDocument();
-    expect(container.querySelector(".pi-exclamation-triangle")).toBeInTheDocument();
-    expect(container.querySelector(".pi-times-circle")).toBeInTheDocument();
+    expect(container.querySelectorAll("svg.u-message-icon")).toHaveLength(4);
     expect(screen.getByTestId("custom-content")).toBeInTheDocument();
     expect(screen.getByTestId("custom-icon")).toBeInTheDocument();
     expect(screen.getByTestId("custom-close")).toBeInTheDocument();
@@ -337,5 +340,106 @@ describe("UMessages", () => {
     fireEvent.click(screen.getByRole("alert"));
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(onClick).toHaveBeenCalledWith(msg);
+  });
+});
+
+describe("UMessages review follow-ups", () => {
+  function renderWithRef(props: React.ComponentProps<typeof UMessages> = {}) {
+    const ref = React.createRef<UMessagesHandle>();
+    const view = render(<UMessages ref={ref} {...props} />);
+    const show = (messages: UMessagesMessage | UMessagesMessage[]) =>
+      act(() => ref.current!.show(messages));
+    return { ref, show, ...view };
+  }
+
+  it("removes only the matching entry when two messages have equal content", () => {
+    let entries: UMessagesEntry[] = [];
+    const onRemove = vi.fn();
+    const { ref, show, container } = renderWithRef({
+      onRemove,
+      transitionOptions: { enter: false, leave: false },
+      pt: {
+        root: (options: UMessagesPassThroughMethodOptions) => {
+          entries = options.state?.messages ?? [];
+          return {};
+        },
+      },
+    });
+    const message: UMessagesMessage = { detail: "same", sticky: true };
+    show([message, { ...message }]);
+    act(() => ref.current!.remove(entries[0]!));
+    expect(container.querySelectorAll(".u-message")).toHaveLength(1);
+    expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+
+  it("treats life 0 as the default delay", () => {
+    vi.useFakeTimers();
+    try {
+      const onRemove = vi.fn();
+      const { show } = renderWithRef({ onRemove });
+      show({ detail: "zero", life: 0 });
+      act(() => vi.advanceTimersByTime(2999));
+      expect(onRemove).not.toHaveBeenCalled();
+      act(() => vi.advanceTimersByTime(1));
+      expect(onRemove).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("renders summary and detail spans even when the fields are omitted", () => {
+    const { show, container } = renderWithRef();
+    show({ sticky: true });
+    expect(container.querySelector(".u-message-summary")).not.toBeNull();
+    expect(container.querySelector(".u-message-detail")).not.toBeNull();
+  });
+
+  it("applies the message's ptOptions to its own pt", () => {
+    const mergeProps = vi.fn((_global, self, datasets) => ({
+      ...self,
+      ...datasets,
+      "data-merged": "yes",
+    }));
+    const { show, container } = renderWithRef();
+    show({
+      sticky: true,
+      pt: { summary: { title: "x" } },
+      ptOptions: { mergeSections: true, mergeProps },
+    });
+    expect(container.querySelector(".u-message-summary")).toHaveAttribute("data-merged", "yes");
+  });
+
+  it.each(["info", "success", "warn", "error"] as const)(
+    "renders an svg default icon for %s",
+    (severity) => {
+      const { show, container } = renderWithRef();
+      show({ severity, sticky: true });
+      expect(container.querySelector("svg.u-message-icon")).not.toBeNull();
+    }
+  );
+
+  it("accepts class-string and callback icons", () => {
+    const { show, container } = renderWithRef();
+    show({
+      sticky: true,
+      icon: "my-icon",
+      closeIcon: (props) => <b {...props}>x</b>,
+    });
+    expect(container.querySelector("span.u-message-icon.my-icon")).not.toBeNull();
+    expect(container.querySelector("button > b.u-message-close-icon")).not.toBeNull();
+  });
+
+  it("puts buttonIcon pass-through on the close icon element", () => {
+    const { show, container } = renderWithRef({ pt: { buttonIcon: { "data-x": "1" } } });
+    show({ sticky: true });
+    expect(container.querySelector("button > svg[data-x='1']")).not.toBeNull();
+  });
+
+  it("accepts a function for pt.transition", () => {
+    const onAfterEnter = vi.fn();
+    const transition = vi.fn(() => ({ enter: false, onAfterEnter }));
+    const { show } = renderWithRef({ pt: { transition } });
+    show({ sticky: true });
+    expect(transition).toHaveBeenCalled();
   });
 });
