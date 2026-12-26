@@ -79,6 +79,7 @@ export * from "./meter-group";
 export * from "./panel";
 export * from "./progress-bar";
 export * from "./progress-spinner";
+export * from "./ripple";
 export * from "./scroll-panel";
 export * from "./scroll-top";
 export * from "./skeleton";

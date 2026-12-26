@@ -73,6 +73,7 @@ export default defineConfig({
     "progress-spinner/index": "src/progress-spinner/index.ts",
     "radio-button/index": "src/radio-button/index.ts",
     "rating/index": "src/rating/index.ts",
+    "ripple/index": "src/ripple/index.ts",
     "scroll-panel/index": "src/scroll-panel/index.ts",
     "scroll-top/index": "src/scroll-top/index.ts",
     "select/index": "src/select/index.ts",

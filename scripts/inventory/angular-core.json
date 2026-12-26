@@ -173,7 +173,8 @@
         "@ultimate/ng-core#PassThroughAttributes",
         "@ultimate/ng-core#PassThroughContext",
         "@ultimate/ng-core#PassThroughOptions",
-        "@ultimate/ng-core#PassThroughParams"
+        "@ultimate/ng-core#PassThroughParams",
+        "@ultimate/ng-core#ngCoreStyleSheetFor"
       ],
       "evidence": [
         {

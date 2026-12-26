@@ -482,7 +482,9 @@
     ]
   },
   "Ripple": {
-    "ng": ["packages/ng/src/ripple/ripple.ts"]
+    "ng": ["packages/ng/src/ripple/ripple.ts"],
+    "react": ["packages/react/src/ripple/ripple.tsx"],
+    "vue": ["packages/vue/src/ripple/ripple.ts"]
   },
   "ScrollPanel": {
     "ng": ["packages/ng/src/scroll-panel/scroll-panel.ts"],

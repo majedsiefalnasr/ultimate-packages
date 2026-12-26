@@ -1896,17 +1896,30 @@ A bar that shows several values as proportions of a total, horizontally or verti
 - `min`: number
 - `max`: number
 - `orientation`: "horizontal" | "vertical"
+- `labelPosition`: "start" | "end"
+- `labelOrientation`: "horizontal" | "vertical"
 ### react API
 - `value`: UMeterItem[] | undefined
 - `min`: number | undefined
 - `max`: number | undefined
 - `orientation`: "horizontal" | "vertical" | undefined
+- `labelPosition`: "start" | "end" | undefined
+- `labelOrientation`: "horizontal" | "vertical" | undefined
+- `labelList`: React.ReactNode | ((options: UMeterGroupLabelListOptions) => React.ReactNode)
+- `meter`: ((options: UMeterItemTemplateOptions) => React.ReactNode) | undefined
+- `start`: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode)
+- `end`: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode)
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `value`: Array
 - `min`: Number
 - `max`: Number
 - `orientation`: String
+- `labelPosition`: String
+- `labelOrientation`: String
 ### Accessibility
 Roles: meter
 
@@ -2490,8 +2503,15 @@ Roles: radio, group
 
 ## Ripple
 Category: Misc
-A directive that adds a ripple effect to an element on pointer press.
+A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
 ### ng API
+### react API
+- `className`: string
+- `pt`: PassThrough<URipplePassThroughOptions>
+- `ptOptions`: PassThroughOptions
+### vue API
+- `pt`: PassThrough<{ root?: Record<string, unknown> | string }>
+- `ptOptions`: PassThroughOptions
 
 ## ScrollPanel
 Category: Container

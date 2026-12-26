@@ -10,7 +10,7 @@ Displays meter segments and labels.
 
 ## Framework surface
 
-UMeterGroup is forwardRef<HTMLDivElement>; UMeterGroupProps value: UMeterItem[] defaults [], min=0, max=100, orientation="horizontal" or "vertical", className. UMeterItem has optional label, color, icon and numeric value. Each percentage is rounded and clamped using min/max; max===min returns 100. Positive values create segments; all items create legends. aria-valuenow is the normalized sum whereas aria-valuemin/max are raw bounds. meterGroupStyleModule is source-only. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt.
+UMeterGroup is forwardRef<HTMLDivElement>; props value=[], min=0, max=100, orientation, labelPosition (default end), labelOrientation (default horizontal), labelList, meter, start, end, unstyled, pt, ptOptions, className and native div attributes. UMeterItem has optional label, color, icon, meterTemplate and numeric value. role=meter; aria-valuenow is the raw sum. Every item renders a segment. componentName "metergroup" selects the Aura key metergroup.
 
 ## Public exports
 
@@ -20,6 +20,12 @@ UMeterGroup is forwardRef<HTMLDivElement>; UMeterGroupProps value: UMeterItem[] 
 @ultimate/react/meter-group#UMeterGroupProps
 @ultimate/react#UMeterItem
 @ultimate/react/meter-group#UMeterItem
+@ultimate/react#UMeterGroupContentOptions
+@ultimate/react/meter-group#UMeterGroupContentOptions
+@ultimate/react#UMeterGroupLabelListOptions
+@ultimate/react/meter-group#UMeterGroupLabelListOptions
+@ultimate/react#UMeterItemTemplateOptions
+@ultimate/react/meter-group#UMeterItemTemplateOptions
 
 ## Owned source and evidence
 

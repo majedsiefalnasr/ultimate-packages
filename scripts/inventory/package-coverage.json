@@ -237,6 +237,10 @@
       "title": "16 Messages: close the Phase 4 gap rows"
     },
     {
+      "number": 263,
+      "title": "17 MeterGroup: close the Phase 4 gap rows"
+    },
+    {
       "number": 264,
       "title": "18 OrganizationChart: close the Phase 4 gap rows"
     },
@@ -247,6 +251,10 @@
     {
       "number": 266,
       "title": "20 ProgressSpinner: close the Phase 4 gap rows"
+    },
+    {
+      "number": 267,
+      "title": "21 Ripple: close the Phase 4 gap rows"
     }
   ],
   "ownership": [
@@ -1059,6 +1067,10 @@
       "tickets": [114]
     },
     {
+      "id": "package.ultimate.react.ripple",
+      "tickets": [267]
+    },
+    {
       "id": "package.ultimate.react.scroll-panel",
       "tickets": [138]
     },
@@ -1157,6 +1169,10 @@
     {
       "id": "package.ultimate.react-core.base",
       "tickets": [149]
+    },
+    {
+      "id": "package.ultimate.react-core.config",
+      "tickets": [267]
     },
     {
       "id": "package.ultimate.react-core.confirmation",
@@ -1373,6 +1389,10 @@
     {
       "id": "package.ultimate.uix-styles.rating",
       "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.ripple",
+      "tickets": [267]
     },
     {
       "id": "package.ultimate.uix-styles.knob",
@@ -1861,6 +1881,10 @@
     {
       "id": "package.ultimate.vue-core.base",
       "tickets": [150]
+    },
+    {
+      "id": "package.ultimate.vue-core.config",
+      "tickets": [267]
     },
     {
       "id": "package.ultimate.vue-core.directive",

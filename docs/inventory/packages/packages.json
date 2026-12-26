@@ -3797,6 +3797,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/meter-group/meter-group-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/meter-group/meter-group.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4750,6 +4754,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/e2e/ripple.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/e2e/scroller.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -5582,6 +5590,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/meter-group/meter-group-gaps.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/meter-group/meter-group.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -5763,6 +5775,18 @@
         },
         {
           "path": "packages/react/src/rating/rating.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/ripple/ripple.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/ripple/ripple.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/ripple/ripple.stories.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6123,6 +6147,14 @@
         },
         {
           "path": "packages/react-core/src/base/unstyled.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react-core/src/config/ultimate-config.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react-core/src/config/ultimate-config.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6829,6 +6861,10 @@
         },
         {
           "path": "packages/uix-styles/test/rating.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/ripple.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9983,6 +10019,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/meter-group/meter-group-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/meter-group/meter-group.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -10160,6 +10200,10 @@
         },
         {
           "path": "packages/vue/src/rating/rating.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/ripple/ripple.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -10564,6 +10608,14 @@
         },
         {
           "path": "packages/vue-core/src/base/unstyled-and-dt.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue-core/src/config/ultimate-config.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue-core/src/config/ultimate-config.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -13758,6 +13810,22 @@
       }
     },
     {
+      "id": "package.ultimate.react.ripple",
+      "package": "package.ultimate.react",
+      "name": "ripple",
+      "files": [
+        "packages/react/src/ripple/index.ts",
+        "packages/react/src/ripple/ripple-style.ts",
+        "packages/react/src/ripple/ripple.tsx"
+      ],
+      "coverage": {
+        "id": "package.ultimate.react.ripple",
+        "tickets": [
+          267
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.react.scroll-panel",
       "package": "package.ultimate.react",
       "name": "scroll-panel",
@@ -14162,6 +14230,20 @@
       }
     },
     {
+      "id": "package.ultimate.react-core.config",
+      "package": "package.ultimate.react-core",
+      "name": "config",
+      "files": [
+        "packages/react-core/src/config/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.react-core.config",
+        "tickets": [
+          267
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.react-core.confirmation",
       "package": "package.ultimate.react-core",
       "name": "confirmation",
@@ -14439,6 +14521,7 @@
         "packages/themes/src/presets/aura/progress-spinner.ts",
         "packages/themes/src/presets/aura/radio-button.ts",
         "packages/themes/src/presets/aura/rating.ts",
+        "packages/themes/src/presets/aura/ripple.ts",
         "packages/themes/src/presets/aura/scroll-panel.ts",
         "packages/themes/src/presets/aura/select-button.ts",
         "packages/themes/src/presets/aura/select.ts",
@@ -15118,6 +15201,20 @@
         "id": "package.ultimate.uix-styles.rating",
         "tickets": [
           146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.ripple",
+      "package": "package.ultimate.uix-styles",
+      "name": "ripple",
+      "files": [
+        "packages/uix-styles/src/ripple/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.ripple",
+        "tickets": [
+          267
         ]
       }
     },
@@ -16746,6 +16843,7 @@
       "name": "ripple",
       "files": [
         "packages/vue/src/ripple/index.ts",
+        "packages/vue/src/ripple/ripple-style.ts",
         "packages/vue/src/ripple/ripple.ts"
       ],
       "coverage": {
@@ -17204,6 +17302,20 @@
         "id": "package.ultimate.vue-core.base",
         "tickets": [
           150
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.vue-core.config",
+      "package": "package.ultimate.vue-core",
+      "name": "config",
+      "files": [
+        "packages/vue-core/src/config/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.vue-core.config",
+        "tickets": [
+          267
         ]
       }
     },
@@ -18546,6 +18658,18 @@
       }
     },
     {
+      "id": "package.ultimate.react:./ripple",
+      "package": "package.ultimate.react",
+      "subpath": "./ripple",
+      "source": "packages/react/src/ripple/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/ripple/index.d.mts",
+        "import": "./dist/ripple/index.mjs",
+        "default": "./dist/ripple/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.react:./slider",
       "package": "package.ultimate.react",
       "subpath": "./slider",
@@ -19803,6 +19927,18 @@
         "types": "./dist/rating/index.d.mts",
         "import": "./dist/rating/index.mjs",
         "default": "./dist/rating/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./ripple",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./ripple",
+      "source": "packages/uix-styles/src/ripple/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/ripple/index.d.mts",
+        "import": "./dist/ripple/index.mjs",
+        "default": "./dist/ripple/index.mjs"
       }
     },
     {
@@ -22225,6 +22361,11 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.react.ripple",
+      "batch": "#267",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.react.scroll-panel",
       "batch": "#138",
       "reason": "Detailed inventory coverage pending owning ticket"
@@ -22347,6 +22488,11 @@
     {
       "id": "package.ultimate.react-core.base",
       "batch": "#149",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.react-core.config",
+      "batch": "#267",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
@@ -22642,6 +22788,11 @@
     {
       "id": "package.ultimate.uix-styles.rating",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.ripple",
+      "batch": "#267",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
@@ -23227,6 +23378,11 @@
     {
       "id": "package.ultimate.vue-core.base",
       "batch": "#150",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.vue-core.config",
+      "batch": "#267",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

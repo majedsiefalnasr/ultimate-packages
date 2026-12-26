@@ -757,6 +757,36 @@
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
         }
       ]
+    },
+    {
+      "id": "vuecore.config",
+      "name": "Global UltimateConfig (ripple)",
+      "framework": "vue",
+      "purpose": "Minimal global configuration carrying the ripple flag, off by default as in Prime (#267).",
+      "surface": "UltimateConfig { ripple: boolean }; ultimateConfig is a reactive singleton with ripple false; setUltimateRipple(enabled) updates it.",
+      "files": [
+        "packages/vue-core/src/config/index.ts",
+        "packages/vue-core/src/config/ultimate-config.ts"
+      ],
+      "availability": "public",
+      "exports": [
+        "@ultimate/vue-core#UltimateConfig",
+        "@ultimate/vue-core#setUltimateRipple",
+        "@ultimate/vue-core#ultimateConfig"
+      ],
+      "evidence": [
+        {
+          "path": "packages/vue-core/src/config/ultimate-config.ts",
+          "contains": "export const ultimateConfig"
+        }
+      ],
+      "relationships": [],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source declares the global ripple flag with a default of false."
+        }
+      ]
     }
   ],
   "dispositions": [
@@ -855,6 +885,10 @@
     {
       "path": "packages/vue-core/src/styling/layer-order.spec.ts",
       "reason": "Supporting behavioral tests; presence alone is not passing execution."
+    },
+    {
+      "path": "packages/vue-core/src/config/ultimate-config.spec.ts",
+      "reason": "Unit spec for the global ripple configuration."
     }
   ],
   "pending": [

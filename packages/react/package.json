@@ -104,6 +104,11 @@
       "import": "./dist/rating/index.mjs",
       "default": "./dist/rating/index.mjs"
     },
+    "./ripple": {
+      "types": "./dist/ripple/index.d.mts",
+      "import": "./dist/ripple/index.mjs",
+      "default": "./dist/ripple/index.mjs"
+    },
     "./slider": {
       "types": "./dist/slider/index.d.mts",
       "import": "./dist/slider/index.mjs",

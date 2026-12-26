@@ -92,6 +92,7 @@ describe("component style modules alongside base", () => {
         "progressspinner",
         "radiobutton",
         "rating",
+        "ripple",
         "slider",
         "table",
         "tag",

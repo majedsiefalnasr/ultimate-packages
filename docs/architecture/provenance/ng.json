@@ -3,7 +3,7 @@
     "originalPath": "packages/primeng/src/ripple/ripple.ts",
     "ultimateDestination": "packages/ng/src/ripple/ripple.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Ripple→URipple, selector [pRipple]→[uRipple], .p-ink/.p-ink-active class names renamed to .u-ink/.u-ink-active, @primeuix/utils DOM helper imports rewritten to @ultimate/uix-utils/dom equivalents. Deliberately excludes upstream's BaseComponent/RippleStyle DI-styling registration and UltimateConfig ripple-toggle gating (not required by this task's brief or test; the ripple effect is applied unconditionally) — see UBaseComponent's doc comment for the same Option B architectural exclusion pattern."
+    "modificationDescription": "COPY (ADR-064), PrimeNG 21.1.9. Retains directive effect, mousedown geometry, ink lookup/attributes, timeout and animation cleanup; adapts u-* names and DOM utilities, standalone DI, global ripple gating and shared style registration (hidden-accessible always, styled registrations skipped when globally unstyled), with duplicate-listener and timeout cleanup guards (#267). No per-instance PT, ptOptions, unstyled or dt. Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   },
   {
     "originalPath": "packages/ng/src/ripple/ripple.spec.ts",

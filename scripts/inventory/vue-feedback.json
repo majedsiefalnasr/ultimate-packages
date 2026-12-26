@@ -239,7 +239,7 @@
       "name": "Vue UMeterGroup",
       "framework": "vue",
       "purpose": "Displays grouped meter values.",
-      "surface": "Props: value (readonly unknown[] array, default []), min (number, default 0), max (number, default 100), orientation (string, default \"horizontal\"). Each rendered item reads label, color, value and optional icon. Emits: none. Slots: none.",
+      "surface": "Props value=[], min=0, max=100, orientation=\"horizontal\", labelPosition=\"end\", labelOrientation=\"horizontal\", plus inherited dt, unstyled, pt and ptOptions. Slots label, meter, start and end. Emits: none. The root carries role=meter and forwards attributes; aria-valuenow is the sum scaled to min/max. The meter slot runs for every item; the default segment only when the rounded percent is positive. percentages is the cumulative raw sum.",
       "files": [
         "packages/vue/src/meter-group/BaseMeterGroup.ts",
         "packages/vue/src/meter-group/MeterGroup.vue",
@@ -571,10 +571,14 @@
       "name": "Vue ripple",
       "framework": "vue",
       "purpose": "Adds a ripple effect through a Vue directive.",
-      "surface": "Directive value: void (no binding value). Component props/emits/slots: not applicable; this is a directive.",
-      "files": ["packages/vue/src/ripple/index.ts", "packages/vue/src/ripple/ripple.ts"],
+      "surface": "v-ripple registered as rippleDirective. Directive value: optional RippleBindingValue { pt, ptOptions } applied to the ink (root section) when it is created. Gated by ultimateConfig.ripple (off by default). Adds host class u-ripple and data-u-ripple, appends an aria-hidden ink span, listens for mousedown and clears the active state on animationend or after 401ms. Registers the shared ripple CSS through ripple-style. Component props/emits/slots: not applicable; this is a directive.",
+      "files": [
+        "packages/vue/src/ripple/index.ts",
+        "packages/vue/src/ripple/ripple.ts",
+        "packages/vue/src/ripple/ripple-style.ts"
+      ],
       "availability": "public",
-      "exports": ["@ultimate/vue#rippleDirective"],
+      "exports": ["@ultimate/vue#rippleDirective", "@ultimate/vue#RippleBindingValue"],
       "evidence": [
         {
           "path": "packages/vue/src/ripple/index.ts",
@@ -790,6 +794,10 @@
       "reason": "Storybook demonstration source; not a package API declaration."
     },
     {
+      "path": "packages/vue/src/meter-group/meter-group-gaps.spec.ts",
+      "reason": "Product test source; execution is recorded as product-run evidence, not API ownership."
+    },
+    {
       "path": "packages/vue/src/meter-group/meter-group.spec.ts",
       "reason": "Product test source; execution is recorded as product-run evidence, not API ownership."
     },
@@ -844,6 +852,10 @@
     {
       "path": "packages/vue/src/ripple/ripple.stories.ts",
       "reason": "Storybook demonstration source; not a package API declaration."
+    },
+    {
+      "path": "packages/vue/src/ripple/ripple.api.mdx",
+      "reason": "Generated API documentation; not a package API declaration."
     },
     {
       "path": "packages/vue/src/key-filter/key-filter.spec.ts",

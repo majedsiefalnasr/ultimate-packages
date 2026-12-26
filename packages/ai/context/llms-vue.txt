@@ -816,6 +816,8 @@ A bar that shows several values as proportions of a total, horizontally or verti
 - `min`: Number
 - `max`: Number
 - `orientation`: String
+- `labelPosition`: String
+- `labelOrientation`: String
 ### Accessibility
 Roles: meter
 
@@ -1062,7 +1064,10 @@ Roles: radio, group
 
 ## Ripple
 Category: Misc
-A directive that adds a ripple effect to an element on pointer press.
+A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
+### vue API
+- `pt`: PassThrough<{ root?: Record<string, unknown> | string }>
+- `ptOptions`: PassThroughOptions
 
 ## ScrollPanel
 Category: Container

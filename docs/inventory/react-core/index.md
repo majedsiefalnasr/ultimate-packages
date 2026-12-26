@@ -3,6 +3,7 @@
 Scoped sample only; not platform completeness.
 
 - [Component base hook](reactcore.base.md)
+- [Global UltimateConfig (ripple)](reactcore.config.md)
 - [Confirmation event bus](reactcore.confirmation.md)
 - [Escape and display order](reactcore.escape.md)
 - [Focus trap component](reactcore.focus-trap.md)

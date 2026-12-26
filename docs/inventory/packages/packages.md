@@ -335,6 +335,7 @@ Coverage: #108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141
 - package.ultimate.react.progress-spinner: #141 (pending)
 - package.ultimate.react.radio-button: #114 (pending)
 - package.ultimate.react.rating: #114 (pending)
+- package.ultimate.react.ripple: #267 (pending)
 - package.ultimate.react.scroll-panel: #138 (pending)
 - package.ultimate.react.scroll-top: #141 (pending)
 - package.ultimate.react.scroller: #132 (pending)
@@ -379,6 +380,7 @@ Coverage: #108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141
 - Entry ./cascade-select: packages/react/src/cascade-select/index.ts (manifest)
 - Entry ./select-button: packages/react/src/select-button/index.ts (manifest)
 - Entry ./rating: packages/react/src/rating/index.ts (manifest)
+- Entry ./ripple: packages/react/src/ripple/index.ts (manifest)
 - Entry ./slider: packages/react/src/slider/index.ts (manifest)
 - Entry ./knob: packages/react/src/knob/index.ts (manifest)
 - Entry ./color-picker: packages/react/src/color-picker/index.ts (manifest)
@@ -460,6 +462,7 @@ package.ultimate.react-core; implemented; packages/react-core
 Coverage: #149
 
 - package.ultimate.react-core.base: #149 (pending)
+- package.ultimate.react-core.config: #267 (pending)
 - package.ultimate.react-core.confirmation: #149 (pending)
 - package.ultimate.react-core.escape: #149 (pending)
 - package.ultimate.react-core.focus-trap: #149 (pending)
@@ -574,6 +577,7 @@ Coverage: #146
 - package.ultimate.uix-styles.progressspinner: #266 (pending)
 - package.ultimate.uix-styles.radiobutton: #146 (pending)
 - package.ultimate.uix-styles.rating: #146 (pending)
+- package.ultimate.uix-styles.ripple: #267 (pending)
 - package.ultimate.uix-styles.slider: #146 (pending)
 - package.ultimate.uix-styles.table: #146 (pending)
 - package.ultimate.uix-styles.tag: #146 (pending)
@@ -609,6 +613,7 @@ Coverage: #146
 - Entry ./knob: packages/uix-styles/src/knob/index.ts (manifest)
 - Entry ./colorpicker: packages/uix-styles/src/colorpicker/index.ts (manifest)
 - Entry ./rating: packages/uix-styles/src/rating/index.ts (manifest)
+- Entry ./ripple: packages/uix-styles/src/ripple/index.ts (manifest)
 - Entry ./textarea: packages/uix-styles/src/textarea/index.ts (manifest)
 - Entry ./virtualscroller: packages/uix-styles/src/virtualscroller/index.ts (manifest)
 - Entry ./progressbar: packages/uix-styles/src/progressbar/index.ts (manifest)
@@ -859,6 +864,7 @@ package.ultimate.vue-core; implemented; packages/vue-core
 Coverage: #150
 
 - package.ultimate.vue-core.base: #150 (pending)
+- package.ultimate.vue-core.config: #267 (pending)
 - package.ultimate.vue-core.directive: #150 (pending)
 - package.ultimate.vue-core.escape: #150 (pending)
 - package.ultimate.vue-core.focus-trap: #150 (pending)

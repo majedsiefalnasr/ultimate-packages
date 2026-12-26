@@ -240,6 +240,10 @@
         {
           "subpath": "./virtualscroller",
           "source": "packages/uix-styles/src/virtualscroller/index.ts"
+        },
+        {
+          "subpath": "./ripple",
+          "source": "packages/uix-styles/src/ripple/index.ts"
         }
       ]
     }
@@ -1397,6 +1401,29 @@
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.ripple",
+      "name": "Ripple styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the ripple host and ink.",
+      "surface": "The module exports one named string constant, style, with .u-ripple, .u-ink, .u-ink-active, .u-ripple-disabled .u-ink and @keyframes u-ripple; the ink background is the ripple.background token. Available at the subpath @ultimate/uix-styles/ripple.",
+      "files": ["packages/uix-styles/src/ripple/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/ripple#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/ripple/index.ts",
+          "contains": "@keyframes u-ripple"
+        }
+      ],
+      "relationships": [],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation is present."
         }
       ]
     }

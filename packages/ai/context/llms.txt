@@ -78,7 +78,7 @@ ProgressBar (Misc): A horizontal bar showing a determinate percentage or an inde
 ProgressSpinner (Misc): A circular spinner that signals an indeterminate busy state.
 RadioButton (Form): A single radio input that selects one value within a named group.
 Rating (Form): A row of stars that selects a whole-number rating.
-Ripple (Misc): A directive that adds a ripple effect to an element on pointer press.
+Ripple (Misc): A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
 ScrollPanel (Container): A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
 ScrollTop (Misc): A floating button that appears after the user scrolls and scrolls back to the top.
 Scroller (Data): A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.

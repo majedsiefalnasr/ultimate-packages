@@ -1,4 +1,5 @@
 export * from "./base";
+export * from "./config";
 export * from "./directive";
 export * from "./escape";
 export * from "./focus-trap";

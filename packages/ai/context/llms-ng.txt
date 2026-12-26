@@ -751,6 +751,8 @@ A bar that shows several values as proportions of a total, horizontally or verti
 - `min`: number
 - `max`: number
 - `orientation`: "horizontal" | "vertical"
+- `labelPosition`: "start" | "end"
+- `labelOrientation`: "horizontal" | "vertical"
 ### Accessibility
 Roles: meter
 
@@ -984,7 +986,7 @@ Roles: radio, group
 
 ## Ripple
 Category: Misc
-A directive that adds a ripple effect to an element on pointer press.
+A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
 ### ng API
 
 ## ScrollPanel

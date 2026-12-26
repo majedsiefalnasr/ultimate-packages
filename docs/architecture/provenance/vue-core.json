@@ -322,5 +322,17 @@
     "ultimateDestination": "packages/vue-core/src/styling/layer-order.spec.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored test, not derived from upstream. Verifies that registerComponentStyle registers the layer-order statement first in document.head when cssLayer is on, registers none when it is off, and follows a cssLayer switched on after registration (F6, #173)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue-core/src/config/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel export for Vue ultimateConfig singleton (#267)."
+  },
+  {
+    "originalPath": "packages/core/src/config/PrimeVue.js",
+    "ultimateDestination": "packages/vue-core/src/config/ultimate-config.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), PrimeVue 4.5.5. Compared ripple: false option and reactive plugin config. Ultimate uses a minimal reactive singleton and direct setter, not upstream plugin installation or service event plumbing (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   }
 ]

@@ -1009,7 +1009,16 @@ A bar that shows several values as proportions of a total, horizontally or verti
 - `min`: number | undefined
 - `max`: number | undefined
 - `orientation`: "horizontal" | "vertical" | undefined
+- `labelPosition`: "start" | "end" | undefined
+- `labelOrientation`: "horizontal" | "vertical" | undefined
+- `labelList`: React.ReactNode | ((options: UMeterGroupLabelListOptions) => React.ReactNode)
+- `meter`: ((options: UMeterItemTemplateOptions) => React.ReactNode) | undefined
+- `start`: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode)
+- `end`: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode)
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### Accessibility
 Roles: meter
 
@@ -1294,7 +1303,11 @@ Roles: radio, group
 
 ## Ripple
 Category: Misc
-A directive that adds a ripple effect to an element on pointer press.
+A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
+### react API
+- `className`: string
+- `pt`: PassThrough<URipplePassThroughOptions>
+- `ptOptions`: PassThroughOptions
 
 ## ScrollPanel
 Category: Container
