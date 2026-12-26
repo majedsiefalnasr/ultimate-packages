@@ -22,6 +22,7 @@ See [authored signatures and interpretation](README.md). Root exports UBaseCompo
 @ultimate/ng-core#PassThroughContext
 @ultimate/ng-core#PassThroughOptions
 @ultimate/ng-core#PassThroughParams
+@ultimate/ng-core#ngCoreStyleSheetFor
 
 ## Owned source and evidence
 

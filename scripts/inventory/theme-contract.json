@@ -351,7 +351,7 @@
       "id": "themes.aura-components",
       "name": "Aura component token modules",
       "framework": "shared",
-      "purpose": "Constituent per-component design-token modules registered by the Aura preset: 79 files, each exporting a token constant and, in 76 of them, a token interface.",
+      "purpose": "Constituent per-component design-token modules registered by the Aura preset: 80 files, each exporting a token constant and, in 77 of them, a token interface.",
       "surface": "See [authored signatures and interpretation](README.md). Not independently reachable from the package root; each constant (for example button, checkbox, dialog, menu, tooltip, paginator) is imported only by presets/aura/index.ts and registered under a lower-case key, so the token interfaces (for example ButtonColorSchemeTokens, TooltipColorSchemeTokens) are not importable from @ultimate/themes. 25 modules import contract types; the others declare module-local shapes. progress-spinner, select-button and skeleton export no interface.",
       "files": [
         "packages/themes/src/presets/aura/accordion.ts",
@@ -412,6 +412,7 @@
         "packages/themes/src/presets/aura/progress-spinner.ts",
         "packages/themes/src/presets/aura/radio-button.ts",
         "packages/themes/src/presets/aura/rating.ts",
+        "packages/themes/src/presets/aura/ripple.ts",
         "packages/themes/src/presets/aura/scroll-panel.ts",
         "packages/themes/src/presets/aura/select-button.ts",
         "packages/themes/src/presets/aura/select.ts",

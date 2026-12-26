@@ -23,6 +23,7 @@ Scoped sample only; not platform completeness.
 - [Paginator styles](uixstyles.paginator.md)
 - [RadioButton styles](uixstyles.radiobutton.md)
 - [Rating styles](uixstyles.rating.md)
+- [Ripple styles](uixstyles.ripple.md)
 - [Shared styles package entry and type](uixstyles.root.md)
 - [Slider styles](uixstyles.slider.md)
 - [Table styles](uixstyles.table.md)

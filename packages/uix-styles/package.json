@@ -144,6 +144,11 @@
       "import": "./dist/rating/index.mjs",
       "default": "./dist/rating/index.mjs"
     },
+    "./ripple": {
+      "types": "./dist/ripple/index.d.mts",
+      "import": "./dist/ripple/index.mjs",
+      "default": "./dist/ripple/index.mjs"
+    },
     "./textarea": {
       "types": "./dist/textarea/index.d.mts",
       "import": "./dist/textarea/index.mjs",

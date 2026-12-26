@@ -2,14 +2,20 @@
   {
     "originalPath": "packages/primevue/src/ripple/Ripple.js",
     "ultimateDestination": "packages/vue/src/ripple/ripple.ts",
-    "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream mechanism (read in full via extract-primevue-source.mjs from primevue@4.5.5, cross-checked against @primeuix/styles' ripple/index.mjs stylesheet): mousedown listener sets the ink element's width/height/top/left as inline pixel styles computed from the host's offset and outer size (getOffset, getOuterWidth/getOuterHeight, getWidth/getHeight), then toggles a u-ink-active class (renamed from upstream's p-ink-active) which triggers a 0.4s CSS keyframe animation (scale 0->2.5, fade opacity) defined in the theme stylesheet — CSS-driven, not JS-driven. Also ports upstream's animationend listener and 401ms setTimeout fallback that removes the active class after the animation completes. Corrects an earlier task-brief draft that assumed a --ink-size CSS custom property; no such property exists in the real upstream source — sizing/positioning are plain inline styles, confirmed by reading Ripple.js and the ripple stylesheet directly. Standalone directive primitive built via vue-core's createDirective factory, matching Angular's URipple precedent (packages/ng/src/ripple/ripple.ts) both in mechanism fidelity and in the same Option B exclusion: no BaseRipple/RippleStyle DI-styling registration, no UltimateConfig ripple-toggle gating — the ripple effect applies unconditionally. Full Ultimate namespace rename (u-ink/u-ink-active, not p-ink/p-ink-active)."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), PrimeVue 4.5.5. Retains mousedown sizing/positioning, active markers, ink attributes, 401ms fallback and animation cleanup; adapts to standalone createDirective with WeakMap lifecycle state, reactive config gating, shared styles, root PT at ink creation and host class restoration on update (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   },
   {
     "originalPath": "packages/primevue/src/ripple/BaseRipple.js",
     "ultimateDestination": "packages/vue/src/ripple/ripple.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream: BaseRipple.extend('ripple', { style: RippleStyle }) registers PrimeVue's DI-based BaseDirective/theming plumbing. This file's Ultimate equivalent uses vue-core's createDirective factory instead (Option B — no pt/ptm/ptmo passthrough, no PrimeVueService global config-change subscription); no separate BaseRipple-equivalent file needed."
+    "modificationDescription": "REFERENCE (ADR-064), PrimeVue 4.5.5. Compared upstream BaseDirective.extend({ style: RippleStyle }); Ultimate uses createDirective and registerComponentStyle instead of upstream DI plumbing, with no separate BaseRipple file. Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/ripple/Ripple.d.ts",
+    "ultimateDestination": "packages/vue/src/ripple/ripple.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), PrimeVue 4.5.5. Binding-value root/pt/ptOptions public shape informs RippleBindingValue using Ultimate PT types; no retained declaration comments or upstream type implementation. Per-instance unstyled and dt remain excluded (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   },
   {
     "originalPath": "n/a",
@@ -21,7 +27,7 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/ripple/index.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored barrel re-export, no upstream equivalent."
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored barrel exporting rippleDirective and local RippleBindingValue from ./ripple (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   },
   {
     "originalPath": "packages/primevue/src/button/Button.vue",
@@ -1588,6 +1594,12 @@
     "ultimateDestination": "packages/vue/src/message/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "ORIGINAL (ADR-064). Barrel exporting UMessage and createBaseMessage; no corresponding barrel exists in packages/primevue/src/message/."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/ripple/ripple-style.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored style module wrapper importing shared CSS from @ultimate/uix-styles/ripple (#267, ADR-074, ADR-082)."
   },
   {
     "originalPath": "src/progressspinner/ProgressSpinner.vue",

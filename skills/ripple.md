@@ -1,7 +1,7 @@
 ---
 component: Ripple
-metadataVersion: 1
-frameworks: [ng]
+metadataVersion: 3
+frameworks: [ng, react, vue]
 ---
 
 # Ripple
@@ -17,6 +17,17 @@ frameworks: [ng]
 ## Allowed/recommended APIs
 
 <!-- ultimate:generated:start section="allowed-apis" -->
+
+### react props
+
+- `className`: string
+- `pt`: PassThrough<URipplePassThroughOptions>
+- `ptOptions`: PassThroughOptions
+
+### vue props
+
+- `pt`: PassThrough<{ root?: Record<string, unknown> | string }>
+- `ptOptions`: PassThroughOptions
 
 <!-- ultimate:generated:end section="allowed-apis" -->
 

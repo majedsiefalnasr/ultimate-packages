@@ -784,6 +784,37 @@
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
         }
       ]
+    },
+    {
+      "id": "reactcore.config",
+      "name": "Global UltimateConfig (ripple)",
+      "framework": "react",
+      "purpose": "Minimal global configuration carrying the ripple flag, off by default as in Prime (#267).",
+      "surface": "UltimateConfig { ripple: boolean }; UltimateConfigProvider takes value (partial config) and children; UltimateConfigProviderProps is its props type; useUltimateConfig returns the context value, ripple false without a provider.",
+      "files": [
+        "packages/react-core/src/config/index.ts",
+        "packages/react-core/src/config/ultimate-config.tsx"
+      ],
+      "availability": "public",
+      "exports": [
+        "@ultimate/react-core#UltimateConfig",
+        "@ultimate/react-core#UltimateConfigProvider",
+        "@ultimate/react-core#UltimateConfigProviderProps",
+        "@ultimate/react-core#useUltimateConfig"
+      ],
+      "evidence": [
+        {
+          "path": "packages/react-core/src/config/ultimate-config.tsx",
+          "contains": "export function UltimateConfigProvider("
+        }
+      ],
+      "relationships": [],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source declares the global ripple flag with a default of false."
+        }
+      ]
     }
   ],
   "dispositions": [
@@ -866,6 +897,10 @@
     {
       "path": "packages/react-core/src/styling/additional-preset-keys.spec.tsx",
       "reason": "Supporting behavioral tests; presence alone is not passing execution."
+    },
+    {
+      "path": "packages/react-core/src/config/ultimate-config.spec.tsx",
+      "reason": "Unit spec for the global ripple configuration."
     }
   ],
   "pending": [
