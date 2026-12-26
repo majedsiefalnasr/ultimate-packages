@@ -792,6 +792,48 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values i
 | `packages/vue/src/deferred-content/BaseDeferredContent.ts` | authored     | `packages/primevue/src/deferredcontent/` holds no base module; searched that directory and its `style/` folder.           |
 | `packages/uix-styles/src/divider/index.ts`                 | COPY         | `@primeuix/styles` 2.0.3 divider rules with adapted selectors.                                                            |
 
+### L0b OrganizationChart source disclosure
+
+Ticket #264 (spec #167) closes the React and Vue Phase 4 gap rows for `UOrganizationChart`. Angular's 24 rows remain held under ADR-054 (own Spec/Plan after Tree/TreeSelect/TreeTable), so #264 stays open to track them. The frozen report `docs/architecture/research/phase4/batch4/organizationchart.md` is unchanged.
+
+- **React (`packages/react/src/organization-chart/`):**
+  - Row 3 (layout/connectors): keeps semantic `tree`/`treeitem`/`group` flex markup, chunks children in rows of 10 (`MAX_CHILDREN_PER_ROW = 10`, matching PrimeReact), and replaces hard-coded connectors with `dt('organizationchart.connector.*')` and `dt('organizationchart.gutter')` pseudo-element connectors supporting LTR and RTL.
+  - Row 8 (`onNodeSelect`/`onNodeUnselect`): emits `{ originalEvent, node }` while keeping `onSelectionChange`.
+  - Row 10 (expand/collapse): **stays partial + PrimeReact reference defect**, as ruled in the report. Ultimate toggles child visibility; PrimeReact never renders children when `node.expanded === false`. The defect is not copied.
+  - Row 13 (explicit `leaf: false`): renders toggle button and `aria-expanded` when `node.leaf === false` even without `children`.
+  - Row 15 (collapsed descendants): keeps descendants mounted and hides them with `visibility: hidden` so layout space is retained.
+  - Row 16 (`nodeTemplate`): renders custom node content when provided, falling back to `node.label`.
+  - Row 17 (`togglerIcon` & state-reflecting icons): defaults to chevron-down/chevron-up SVGs (ADR-056 need-driven) and supports `togglerIcon` node or render function. The prior `expectTypeOf` exclusion test was removed to match ticket #264.
+  - Row 18 (`node.className`/`node.style`): applied to the node content element.
+  - Row 20 (root attrs & ref): `forwardRef` handle exposing `{ props, getElement }` and forwarding `id`, `style`, and rest attributes to root.
+  - Rows 21–23 (`pt`, `ptOptions`, `unstyled`): wired through `useComponentBase`, `createPassThrough`, and `useMergeProps`. Row 22 (`ptOptions`) **stays P** until a global `pt` source exists (ADR-080).
+  - Row 25 (Aura tokens): consumes Aura `organizationchart` tokens via `dt()` (resolved through ADR-078 hyphen-stripping lookup).
+- **Vue (`packages/vue/src/organization-chart/`):**
+  - Row 3 (layout/connectors, GAP-127): replaces hard-coded connectors with `dt('organizationchart.connector.*')` and `dt('organizationchart.gutter')` pseudo-element connectors. `packages/themes/test/utils/g3e-port.mjs` updated accordingly (including `> span, > svg` for the toggle icon selector).
+  - Row 8 (`node-select`/`node-unselect`): emits the node alongside `update:selectionKeys`.
+  - Row 9 (initial expansion): a node is expanded when `collapsedKeys[key] === undefined`, as in PrimeVue 4.5.5. Toggling uses the same test (PrimeVue's toggle handler tests truthiness, which is not copied).
+  - Rows 11–12 (`collapsible` / `node.collapsible: false`): global `collapsible` controls toggle visibility and clickability only; `collapsedKeys` still governs expansion. Per-node `collapsible: false` hides the toggle and ignores toggling.
+  - Row 13 (explicit `leaf: false`): renders toggle button and `aria-expanded` when `node.leaf === false` even without `children`.
+  - Row 14 (`node-expand`/`node-collapse`): emits the toggled node alongside `update:collapsedKeys`.
+  - Row 15 (collapsed descendants): keeps descendants mounted and hides them with `visibility: hidden`.
+  - Row 16 (slots): supports typed slot (`$slots[node.type]`) and `default` slot receiving `{ node }`.
+  - Row 17 (toggle icon slots & glyph, GAP-128): defaults to chevron-down/chevron-up SVGs inside `<button type="button">` and supports `toggleicon` and `togglericon` slots receiving `{ expanded, node }`.
+  - Row 18 (`node.styleClass`/`node.style`): applied to node content (retaining `node.className` as extra).
+  - Rows 21–25 (`pt`, `ptOptions`, `unstyled`, `dt`, Aura tokens): `inheritAttrs: false`, `ptmi('root')`, `ptm` on `node`, `nodeContent`, `nodeToggleButton`, `nodeToggleButtonIcon`, and `nodeChildren`, plus token-driven connector CSS. Row 22 (`ptOptions`) **stays P** (ADR-080).
+- **Chevron SVG geometry:** the inline 14×14 chevron-up/chevron-down path data is copied from PrimeVue 4.5.5 `packages/icons`, keeping the change local to OrganizationChart without expanding `@ultimate/*-core` icon exports.
+- **Shared styles (ADR-082):** the structural CSS is in `@ultimate/uix-styles/organizationchart`. The React `.u-organization-chart-children-rows` rule stays local because only React chunks children into rows.
+
+#### Source comparison (ADR-064)
+
+The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives are the pinned extracts under `.vendor-cache`.
+
+| Ultimate file                                                       | Source class | Comparison                                                                                             |
+| ------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------ |
+| `packages/uix-styles/src/organizationchart/index.ts`                | COPY         | `@primeuix/styles` 2.0.3 node and toggle rules with adapted selectors; Ultimate layout and connectors. |
+| `packages/react/src/organization-chart/organization-chart-style.ts` | COPY         | Composes the shared CSS.                                                                               |
+| `packages/react/src/organization-chart/organization-chart.tsx`      | COPY         | Behaviour follows PrimeReact 10.9.9; chevron paths copied from PrimeVue icons.                         |
+| `packages/vue/src/organization-chart/OrganizationChart.vue`         | COPY         | Behaviour follows PrimeVue 4.5.5; chevron paths copied from PrimeVue icons.                            |
+
 ### L0b ProgressSpinner source disclosure
 
 Ticket #266 (spec #167) updates Angular, React, and Vue `UProgressSpinner` against PrimeNG 21.1.9, PrimeReact 10.9.9, and PrimeVue 4.5.5. The frozen report `docs/architecture/research/phase4/batch5/progressspinner.md` is unchanged. The current row-by-row reclassification and Chromium verification notes are in `docs/architecture/research/phase4/batch5/progressspinner-ticket-266.md`.
@@ -853,6 +895,32 @@ Ticket #260 (spec #167) closes the KeyFilter Phase 4 gap rows against the pinned
 | `packages/ng/src/key-filter/key-filter.ts`    | COPY         | Retains the preset masks, `findDelta`, the Android `input` revert flow and the `keypress` and `paste` control flow of `packages/primeng/src/keyfilter/keyfilter.ts`. |
 | `packages/react/src/key-filter/key-filter.ts` | COPY         | Retains the preset masks and the `beforeinput`, `keypress` and `paste` checks of `components/lib/keyfilter/KeyFilter.js`, written again as a hook.                   |
 | `packages/vue/src/key-filter/key-filter.ts`   | COPY         | Retains the preset masks, modifier selection and the `keypress`, `paste`, `input` and composition handlers of `packages/primevue/src/keyfilter/KeyFilter.js`.        |
+
+### L0b ProgressBar source disclosure
+
+Ticket #265 (spec #167) closes the ProgressBar Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch2/progressbar.md` is unchanged; this section records the reclassification. Row numbers follow the report.
+
+- **Rows 4, 5 and 7 (default value, indeterminate markup, label).** No framework has a default value. The label text is hidden without a value (Angular and Vue also at 0, as in Prime; React shows `0%`). Angular takes a `#content` template, React `displayValueTemplate`, Vue the default slot. React wraps the indeterminate value in a container.
+- **Row 8 (color).** Angular `color` and `valueStyleClass`, React `color`. Vue has no such prop in PrimeVue.
+- **Rows 9 and 10 (ARIA, attributes).** `aria-valuenow` follows `value` in both modes. PrimeNG's host `aria-level` is not copied. React spreads native attributes onto the root; Vue binds `ptmi('root')`; Angular was complete, and the deprecated `styleClass` is not carried.
+- **Rows 12, 12a, 12b and 12c (`pt`, `ptOptions`, `unstyled`, `dt`).** Built on the core mechanisms of ADR-077 and ADR-085. The `ptOptions` row stays P until a global `pt` source exists (ADR-080). React has no per-instance `dt`.
+- **Row 13 (styles).** React now consumes the Aura tokens under the preset key `progressbar` (ADR-067). The structural CSS moved to `@ultimate/uix-styles/progressbar` for all three (ADR-082).
+- **Row 14 (React fill), reclassified N (reference defect).** PrimeReact 10.9.9 writes `Math.max(value, 2)` and the transparent fill in `ProgressBarBase.js` `inlineStyles`, which `ProgressBar.js` never applies. The rule is not copied: as in Angular and Vue, the fill is `value` percent wide and has no inline width without a value. At 0 the `0%` label is in the DOM but the zero-width fill clips it.
+- **Evidence.** Unit tests in the three `packages/*/src/progress-bar/progress-bar.spec.*` files and `packages/uix-styles/test/progressbar.test.ts`; Chromium checks in `packages/{ng,react,vue}/e2e/progress-bar.spec.ts`. The unit tests were written with the code and can share its mistakes.
+- **Not done here.** Firefox and WebKit were not run, and visual baselines were not regenerated.
+
+#### Source comparison (ADR-064)
+
+Comparison against the pinned archives (`primeng-21.1.9`, `primereact-10.9.9`, `primevue-4.5.5`, and `@primeuix/styles` 2.0.3).
+
+| Ultimate file                                           | Source class | Comparison                                                                                                                                                                                                                |
+| ------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/progress-bar/progress-bar.ts`          | COPY         | Keeps `packages/primeng/src/progressbar/progressbar.ts` template structure, host ARIA bindings, `unit`, `color`, and `valueStyleClass`; rewritten with signal inputs and `UBind` (`aria-level` and `styleClass` omitted). |
+| `packages/react/src/progress-bar/progress-bar.tsx`      | COPY         | Keeps `components/lib/progressbar/ProgressBar.js` label rule, `displayValueTemplate`, `color`, inline fill width and indeterminate container; rewritten in TypeScript without the invalid-mode throw.                     |
+| `packages/react/src/progress-bar/progress-bar-style.ts` | COPY         | Keeps the class map of `components/lib/progressbar/ProgressBarBase.js` with renamed classes; the CSS comes from `@ultimate/uix-styles/progressbar` (ADR-082).                                                             |
+| `packages/vue/src/progress-bar/ProgressBar.vue`         | COPY         | Keeps `packages/primevue/src/progressbar/ProgressBar.vue` root ARIA bindings, `ptmi`/`ptm` sections, label visibility condition, and default slot; appends `unit` in the default label text.                              |
+| `packages/vue/src/progress-bar/BaseProgressBar.ts`      | REFERENCE    | Shares `packages/primevue/src/progressbar/BaseProgressBar.vue` props (`value` default `null`, `showValue`, `mode`) in a `defineComponent` factory extending `createBaseComponent`; adds `unit`.                           |
+| `packages/uix-styles/src/progressbar/index.ts`          | COPY         | `@primeuix/styles` 2.0.3 `src/progressbar/index.ts` rules with selectors adapted to Ultimate's DOM (`packages/themes/test/utils/g3a-port.mjs`).                                                                           |
 
 ### L0b MeterGroup source disclosure
 
