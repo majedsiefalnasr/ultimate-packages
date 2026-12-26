@@ -254,6 +254,8 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
+  // The divider CSS is shared by all frameworks (ADR-082).
+  if (key === "divider") return path.join(REPO, "packages/uix-styles/src/divider/index.ts");
   return path.join(REPO, "packages", fw, "src", DIRS[key], `${DIRS[key]}-style.ts`);
 }
 

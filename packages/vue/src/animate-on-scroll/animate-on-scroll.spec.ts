@@ -163,3 +163,27 @@ describe("v-animate-on-scroll", () => {
     expect(observer.options?.threshold).toBe(0.5);
   });
 });
+
+describe("animateOnScroll review follow-ups (#247)", () => {
+  it("does not observe an element unmounted before the deferred bind", () => {
+    const observe = vi.fn();
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe = observe;
+        unobserve = vi.fn();
+        disconnect = vi.fn();
+      }
+    );
+    vi.useFakeTimers();
+    const wrapper = mount({
+      directives: { animateonscroll: animateOnScrollDirective },
+      template: `<div v-animateonscroll="{ enterClass: 'in' }"></div>`,
+    });
+    wrapper.unmount();
+    vi.runAllTimers();
+    expect(observe).not.toHaveBeenCalled();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+});

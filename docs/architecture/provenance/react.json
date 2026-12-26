@@ -429,7 +429,7 @@
     "originalPath": "components/lib/divider/DividerBase.js",
     "ultimateDestination": "packages/react/src/divider/divider-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 batch 3 follow-up; superseded in part by #254). The style module no longer keeps DividerBase.js's literal rules: it now carries the same 14 @primeuix/styles groups as the Angular and Vue modules (see the @primeuix/styles entry), and the class map and dividerRootStyle follow DividerBase.js's classes and inlineStyles (type and align classes, inline justify-content and align-items). The vertical-dotted selector defect at DividerBase.js:103 is not copied. Added in c42f709d."
+    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 batch 3 follow-up; superseded in part by #254). The style module no longer keeps DividerBase.js's literal rules: it now carries the same 14 @primeuix/styles groups as the Angular and Vue modules (see the @primeuix/styles entry), and the class map and dividerRootStyle follow DividerBase.js's classes and inlineStyles (type and align classes, inline justify-content and align-items). The vertical-dotted selector defect at DividerBase.js:103 is not copied. Added in c42f709d. The CSS now lives in @ultimate/uix-styles/divider (ADR-082); this file keeps the class map and dividerRootStyle."
   },
   {
     "originalPath": "@primeuix/styles@2.0.3 divider",
@@ -820,6 +820,18 @@
     "ultimateDestination": "packages/react/src/chart/chart.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored stories (line, bar, pie)."
+  },
+  {
+    "originalPath": "components/lib/deferredcontent/DeferredContent.js",
+    "ultimateDestination": "packages/react/src/deferred-content/deferred-content.tsx",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "REFERENCE (ADR-064). A TypeScript forwardRef rewrite that follows PrimeReact 10.9.9's load rule (mount check, then window scroll). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\". Changed for #253."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/deferred-content/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel: PrimeReact 10.9.9 components/lib/deferredcontent/ has no index module to port. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\". Changed for #253."
   },
   {
     "originalPath": "n/a",

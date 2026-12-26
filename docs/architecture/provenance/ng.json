@@ -531,7 +531,7 @@
     "originalPath": "src/divider/index.ts",
     "ultimateDestination": "packages/ng/src/divider/divider-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 divider, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); all 14 upstream groups are ported, including the dashed/dotted type rules and the :dir(rtl) rule (FX-B3 and FX-B4 closed by #254). Also holds the class map and dividerRootStyle (Prime's inlineStyles.root), which replaces the former PX-B6 inline-role rules."
+    "modificationDescription": "Class map and dividerRootStyle (Prime's inlineStyles.root). The CSS ported from @primeuix/styles 2.0.3 divider now lives in @ultimate/uix-styles/divider (ADR-082)."
   },
   {
     "originalPath": "src/fieldset/index.ts",

@@ -104,7 +104,6 @@ export default {
       this.isBlocked = false;
       this.releaseLock();
       this.leaving = true;
-      this.$emit("unblocked");
     },
     /** The root element. */
     getElement() {
@@ -138,6 +137,10 @@ export default {
       clearZIndex(this.$refs.mask);
       this.leaving = false;
       this.visible = false;
+      // As in PrimeVue, report unblocked once the mask is gone.
+      this.$nextTick(() => {
+        if (!this.engaged) this.$emit("unblocked");
+      });
     },
     clearLeave() {
       clearTimeout(this.leaveTimer);

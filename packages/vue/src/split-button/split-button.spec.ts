@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { mount, config } from "@vue/test-utils";
 import { USplitButton } from "./index";
+import { UFluid } from "../fluid";
 
 const items = [{ label: "Delete" }, { label: "Rename" }];
 
@@ -96,5 +97,20 @@ describe("USplitButton", () => {
     const wrapper = mount(USplitButton, { props: { label: "Save", model: items } });
     const dropdown = wrapper.findAll("button")[1];
     expect(dropdown.attributes("aria-haspopup")).toBe("menu");
+  });
+});
+
+describe("USplitButton review follow-ups (#256)", () => {
+  it("takes the fluid layout inside UFluid", () => {
+    const wrapper = mount({
+      components: { UFluid, USplitButton },
+      template: `<UFluid><USplitButton label="Save" /></UFluid>`,
+    });
+    expect(wrapper.find(".u-splitbutton").classes()).toContain("u-splitbutton-fluid");
+  });
+
+  it("has no fluid class on its own", () => {
+    const wrapper = mount(USplitButton, { props: { label: "Save" } });
+    expect(wrapper.classes()).not.toContain("u-splitbutton-fluid");
   });
 });

@@ -549,7 +549,7 @@
     "originalPath": "src/divider/index.ts",
     "ultimateDestination": "packages/vue/src/divider/divider-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 divider, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); all 14 upstream groups are ported, including the dashed/dotted type rules and the :dir(rtl) rule (FX-B3 and FX-B4 closed by #254). Also holds the class map and dividerRootStyle (Prime's inlineStyles.root), which replaces the former PX-B6 inline-role rules."
+    "modificationDescription": "Class map and dividerRootStyle (Prime's inlineStyles.root). The CSS ported from @primeuix/styles 2.0.3 divider now lives in @ultimate/uix-styles/divider (ADR-082)."
   },
   {
     "originalPath": "src/fieldset/index.ts",
@@ -1473,7 +1473,7 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/deferred-content/BaseDeferredContent.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored base-component factory for DeferredContent; keeps the shared createBaseComponent configuration separate from the component SFC."
+    "modificationDescription": "Ultimate-authored base-component factory for DeferredContent; keeps the shared createBaseComponent configuration separate from the component SFC. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\"."
   },
   {
     "originalPath": "packages/primevue/src/fluid/style/FluidStyle.js",
@@ -1516,6 +1516,12 @@
     "ultimateDestination": "packages/vue/e2e/fluid.spec.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored Playwright width check for the controls in packages/vue/src/fluid/fluid.stories.ts. Evidence: PROVENANCE.md#fluid-source-comparison."
+  },
+  {
+    "originalPath": "packages/primevue/src/deferredcontent/DeferredContent.vue",
+    "ultimateDestination": "packages/vue/src/deferred-content/DeferredContent.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Keeps PrimeVue 4.5.5's template, data and scroll-listener methods; renamed, extends the Ultimate base factory, and emits load without an argument. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\". Changed for #253."
   },
   {
     "originalPath": "n/a",

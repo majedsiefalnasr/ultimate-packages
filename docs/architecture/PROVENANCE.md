@@ -566,7 +566,7 @@ Ticket #248 (spec #167) closes the BlockUI Phase 4 gap rows against the pinned o
 - **React `block-ui.tsx`.** The ref is now an imperative handle (`block`, `unblock`, `getElement`), a breaking change from a DOM ref (no other usages). Adds `template`, `pt`/`ptOptions`, rest props to the root, the modal/overlay z-index with `baseZIndex`, focus blur/restore for `fullScreen`, and the same leave animation. `className` and `style` go to the root (PrimeReact sends them to the mask). The mask now uses `dt()` Aura tokens (ADR-067, ADR-078). Cleanup captures the mask element, so `clearZIndex` no longer runs against a null ref.
 - **Vue `BlockUI.vue`.** `$attrs` now reach the root (`ptmi`), the mask follows internal state driven by both `blocked` and the methods, and the leave animation, focus handling, scroll lock and `baseZIndex` are added. PrimeVue's early-`animationend` defect, which leaves the mask behind, is not copied.
 - **Rows 14-17** follow ADR-077 (`pt`, `ptOptions`) and ADR-085 (`unstyled` drops Ultimate's classes; `dt` is inherited from the base in Angular and Vue, and not applicable in React).
-- **Recorded divergences from the oracles.** `baseZIndex` is added to the modal base (1100) in Angular, as in PrimeNG; React and Vue replace the base when it is set (`baseZIndex || base`), as PrimeReact and PrimeVue do. React uses the overlay bucket (1000) for a non-full-screen mask and Vue always uses the modal base. `onUnblocked` / `unblocked` fires when `unblock()` starts, not after the mask is removed as in PrimeReact. Angular does not blur or restore focus for `fullScreen`. A full-screen mask combined with an Angular `target` is positioned inside the target (the document class is dropped). Vue's mask has no content slot; React (`template`) and Angular (`#content`) have one. React `className`/`style` target the root, so the mask is styled through `pt.mask`.
+- **Recorded divergences from the oracles.** `baseZIndex` is added to the modal base (1100) in Angular, as in PrimeNG; React and Vue replace the base when it is set (`baseZIndex || base`), as PrimeReact and PrimeVue do. React uses the overlay bucket (1000) for a non-full-screen mask and Vue always uses the modal base. `onUnblocked` / `unblocked` fires after the mask is removed, as in PrimeReact and PrimeVue (changed by the #248 review follow-up). Vue restores focus after a full-screen block; PrimeVue 4.5.5 only blurs (ADR-111). Angular does not blur or restore focus for `fullScreen`. A full-screen mask combined with an Angular `target` is positioned inside the target (the document class is dropped). Vue's mask has no content slot; React (`template`) and Angular (`#content`) have one. React `className`/`style` target the root, so the mask is styled through `pt.mask`.
 - **Row-by-row reclassification (ticket rows only).** Classes follow the frozen report: C = matches the pinned oracle or a recorded divergence, P = partial, N-A = not applicable (the oracle has no such feature), `—` = the row was not a Phase 4 P/M row for that framework and is unchanged. These are the implementer's reads; they have not been independently reviewed, and the frozen report stays the historical record. Unit evidence is in `packages/{ng,react,vue}/src/block-ui/block-ui.spec.*`; browser evidence is in `packages/{ng,react,vue}/e2e/block-ui.spec.ts`.
 
   | Row | Capability                                     | Angular | React        | Vue | Evidence                                                                                                                                                                                                                                       |
@@ -694,7 +694,7 @@ Ticket #253 (spec #167) closes the React and Vue DeferredContent Phase 4 gap row
 - **Reference defect not copied.** `DeferredContentBase.js` declares `onload` in lower case; the `onLoad` prop is the one used.
 - **Metadata.** The record added by #289 is refreshed (`metadataVersion` 2, React `pt` and `ptOptions`, `style.componentName` `deferred-content`); `validate`, `drift:check` and the generated API page, Skill and LLM context are updated. The record count is unchanged.
 - **Browser checks.** `packages/react/e2e/deferred-content.spec.ts` ran in Chromium and passed: the content loads when a window scroll brings the root to the viewport, loads for a root already above it, and does not load from a nested scroller scroll. Firefox and WebKit were not run, no Vue browser run was made, and no visual baselines were added.
-- **Not done here.**
+- **Not done here.** Row 9 (`ptOptions`) stays P until a global `pt` source exists (ADR-080).
 
 ### L0b Divider source disclosure
 
@@ -768,3 +768,26 @@ Ticket #255 (spec #167) adds `UEditor` for Angular, React and Vue on Tiptap 3 (M
 - Manifests: `docs/architecture/provenance/{ng,react,vue,themes,uix-styles}.json`.
 - Differences from the spec capability matrix: `pt.hooks` (row 13, React and Vue) is not built (ADR-080). `defaultValue` (React, Vue) and `editorStyle` (all three) are additions the matrix does not list. `editorLabel` (all three, default "Rich text editor") is also added: it names the editing surface, which axe reports as an unnamed `textbox` otherwise.
 - Optional peers: each Tiptap `import()` carries its own `.catch()`, so an application without the packages still bundles (checked with esbuild on the built output).
+
+### L0b review follow-ups
+
+Review of the merged L0b tickets under spec #167. The frozen Phase 4 reports are unchanged.
+
+- **Chart (#251).** Each `import("chart.js/auto")` carries its own `.catch()`, so an application without the optional peer still bundles.
+- **BlockUI (#248, Angular).** Destroying the component removes a mask moved into `target`; `#content` is matched only among direct content.
+- **Card (#250, Angular).** The five templates are matched only among direct content.
+- **AnimateOnScroll (#247, Angular and Vue).** The deferred observer bind is cancelled on destroy.
+- **Fluid (#256).** Angular `UButton` detects a `Fluid` ancestor when `fluid` is unset; Vue `USplitButton` takes the fluid layout inside `Fluid`.
+- **Divider (#254).** The structural CSS moved to `@ultimate/uix-styles/divider` (ADR-082). Row 14 (`ptOptions`) stays P (ADR-080).
+
+#### Source comparison (ADR-064)
+
+The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values in `checksums.json`.
+
+| Ultimate file                                              | Source class | Comparison                                                                                                                |
+| ---------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `packages/vue/src/deferred-content/DeferredContent.vue`    | COPY         | Same template, `loaded` state and scroll-listener methods as `packages/primevue/src/deferredcontent/DeferredContent.vue`. |
+| `packages/react/src/deferred-content/deferred-content.tsx` | REFERENCE    | Same load rule as `components/lib/deferredcontent/DeferredContent.js`, written again as a typed `forwardRef`.             |
+| `packages/react/src/deferred-content/index.ts`             | authored     | The pinned directory has no index module.                                                                                 |
+| `packages/vue/src/deferred-content/BaseDeferredContent.ts` | authored     | `packages/primevue/src/deferredcontent/` holds no base module; searched that directory and its `style/` folder.           |
+| `packages/uix-styles/src/divider/index.ts`                 | COPY         | `@primeuix/styles` 2.0.3 divider rules with adapted selectors.                                                            |

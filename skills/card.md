@@ -25,10 +25,10 @@ frameworks: [ng, react, vue]
 
 ### react props
 
-- `header`: React.ReactNode
-- `title`: React.ReactNode
-- `subTitle`: React.ReactNode
-- `footer`: React.ReactNode
+- `header`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
+- `title`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
+- `subTitle`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
+- `footer`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
 - `children`: React.ReactNode
 - `className`: string | undefined
 - `unstyled`: boolean | undefined

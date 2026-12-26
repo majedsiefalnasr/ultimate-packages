@@ -11,6 +11,7 @@ export interface AnimateOnScrollValue {
 }
 
 interface AnimateOnScrollState {
+  bindTimer?: ReturnType<typeof setTimeout>;
   observer?: IntersectionObserver;
   resetObserver?: IntersectionObserver;
   isObserverActive: boolean;
@@ -50,11 +51,12 @@ export const animateOnScrollDirective = createDirective<AnimateOnScrollValue>({
       const state: AnimateOnScrollState = { isObserverActive: false };
       stateByElement.set(el, state);
 
-      setTimeout(() => bindIntersectionObserver(el, value, state), 0);
+      state.bindTimer = setTimeout(() => bindIntersectionObserver(el, value, state), 0);
     },
     unmounted(el) {
       const state = stateByElement.get(el);
       if (!state) return;
+      clearTimeout(state.bindTimer);
       unbindAnimationEvents(el, state);
       unbindIntersectionObserver(el, state);
       stateByElement.delete(el);

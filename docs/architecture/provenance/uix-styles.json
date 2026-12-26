@@ -180,6 +180,12 @@
     "modificationDescription": "COPY of the 12 upstream ImageCompare CSS groups from package/dist/imagecompare/index.mjs with the approved GAP-064 G3-E E-1 selector mapping (packages/themes/test/utils/g3e-port.mjs), plus Ultimate-authored D5 absolute span positioning. Ticket #258 consolidates these groups per ADR-082; the Angular E1-V2 C1 positioning override stays in the Angular adapter. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
   },
   {
+    "originalPath": "src/divider/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/divider/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 divider rules with selectors adapted to Ultimate's DOM (GAP-064 G3-B mapping, packages/themes/test/utils/g3b-port.mjs). Shared by the three divider style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\"."
+  },
+  {
     "originalPath": "package/dist/editor/index.mjs",
     "ultimateDestination": "packages/uix-styles/src/editor/index.ts",
     "modificationStatus": "adapted",

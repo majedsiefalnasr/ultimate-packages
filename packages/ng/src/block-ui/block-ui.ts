@@ -108,7 +108,9 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
   onUnblocked = output<void>();
 
   /** Custom mask content: `<ng-template #content>`. */
-  protected readonly contentTemplate = contentChild<TemplateRef<unknown>>("content");
+  protected readonly contentTemplate = contentChild<TemplateRef<unknown>>("content", {
+    descendants: false,
+  });
   private readonly maskRef = viewChild<ElementRef<HTMLElement>>("mask");
 
   /** Logical state: true from `block()` until `unblock()`. */
@@ -186,7 +188,6 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
     if (!this.isBlocked()) return;
     this.isBlocked.set(false);
     this.releaseScrollLock();
-    this.onUnblocked.emit();
     this.leaving.set(true);
     afterNextRender(() => this.finishLeave(), { injector: this.injector });
   }
@@ -200,6 +201,8 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
     this.clearLeave();
     this.releaseScrollLock();
     this.releaseZIndex();
+    // A mask moved into `target` is outside this view; Angular does not remove it.
+    this.maskRef()?.nativeElement.remove();
   }
 
   private finishLeave(): void {
@@ -225,6 +228,13 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
     this.releaseZIndex();
     this.leaving.set(false);
     this.maskVisible.set(false);
+    // As in PrimeReact and PrimeVue, report unblocked once the mask is gone.
+    afterNextRender(
+      () => {
+        if (!this.isBlocked()) this.onUnblocked.emit();
+      },
+      { injector: this.injector }
+    );
   }
 
   private clearLeave(): void {

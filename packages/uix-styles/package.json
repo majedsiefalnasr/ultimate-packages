@@ -154,6 +154,11 @@
       "import": "./dist/virtualscroller/index.mjs",
       "default": "./dist/virtualscroller/index.mjs"
     },
+    "./divider": {
+      "types": "./dist/divider/index.d.mts",
+      "import": "./dist/divider/index.mjs",
+      "default": "./dist/divider/index.mjs"
+    },
     "./editor": {
       "types": "./dist/editor/index.d.mts",
       "import": "./dist/editor/index.mjs",

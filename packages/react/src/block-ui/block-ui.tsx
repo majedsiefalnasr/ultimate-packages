@@ -99,6 +99,7 @@ export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
     const lockIdRef = React.useRef(`u-block-ui-${++instanceCount}`);
     const blockedRef = React.useRef(false);
     const lockedRef = React.useRef(false);
+    const unblockPendingRef = React.useRef(false);
     const activeElementRef = React.useRef<HTMLElement | null>(null);
     const leaveTimerRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const stopListeningRef = React.useRef<(() => void) | undefined>(undefined);
@@ -130,6 +131,7 @@ export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
     const block = React.useCallback(() => {
       if (blockedRef.current) return;
       blockedRef.current = true;
+      unblockPendingRef.current = false;
       clearLeave();
       setIsBlocked(true);
       setVisible(true);
@@ -149,7 +151,7 @@ export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
       setIsBlocked(false);
       releaseLock();
       setLeaving(true);
-      callbacksRef.current.onUnblocked?.();
+      unblockPendingRef.current = true;
     }, [releaseLock]);
 
     React.useImperativeHandle(ref, () => ({ block, unblock, getElement: () => rootRef.current }), [
@@ -193,6 +195,13 @@ export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
       leaveTimerRef.current = setTimeout(() => remove(), LEAVE_FALLBACK_MS);
       return clearLeave;
     }, [leaving, clearLeave]);
+
+    // As in PrimeReact, report unblocked once the mask is gone.
+    React.useEffect(() => {
+      if (visible || !unblockPendingRef.current) return;
+      unblockPendingRef.current = false;
+      callbacksRef.current.onUnblocked?.();
+    }, [visible]);
 
     React.useEffect(
       () => () => {

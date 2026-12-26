@@ -180,3 +180,25 @@ describe("UCard Phase 4 gap rows (#250)", () => {
     expect((fixture.nativeElement as HTMLElement).classList.contains("u-card")).toBe(true);
   });
 });
+
+describe("UCard review follow-ups (#250)", () => {
+  it("ignores templates declared deeper than the card's own content", () => {
+    @Component({
+      standalone: true,
+      imports: [UCard],
+      template: `<u-card
+        ><div>
+          <ng-template #header><i class="nested">H</i></ng-template>
+          <ng-template #title><i class="nested">T</i></ng-template>
+          <ng-template #subtitle><i class="nested">S</i></ng-template>
+          <ng-template #content><i class="nested">C</i></ng-template>
+          <ng-template #footer><i class="nested">F</i></ng-template>
+        </div></u-card
+      >`,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll(".nested").length).toBe(0);
+  });
+});

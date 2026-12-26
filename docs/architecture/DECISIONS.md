@@ -2663,3 +2663,13 @@ Standing rulings applied: external runtime dependency approval policy and option
 - Ultimate gains an actively maintained, MIT-licensed, shared rich-text engine across Angular, React, and Vue without a vulnerable dormant dependency.
 - Consumers who use `UEditor` install 6 optional peer packages (~130 KB gzip) instead of 1 (`quill`, ~60 KB gzip).
 - Direct drop-in migration from Prime's Quill-specific props (`modules`, `formats`, `getQuill()`, `delta` event payloads) is intentionally broken and must be documented in `@ultimate/component-metadata` and migration notes.
+
+## ADR-111 — Vue `UBlockUI` restores focus after a full-screen block (amends #248)
+
+Status: Accepted (user ruling, 2026-12-26)
+
+**Context.** A full-screen block blurs the focused element. PrimeReact 10.9.9 focuses it again when the mask is removed; PrimeVue 4.5.5 only blurs. Ultimate Vue restores focus. Spec #167 (Q1) matches Prime unless an ADR says otherwise.
+
+**Decision.** Keep the Vue focus restore, so a keyboard user returns to the element they were on, and React and Vue behave alike.
+
+**Consequences.** This is a recorded divergence from PrimeVue. The `unblocked` timing is not part of it: Angular, React and Vue report it after the mask is removed, as PrimeReact and PrimeVue do.

@@ -41,6 +41,7 @@ describe("UBlockUI", () => {
     expect(wrapper.emitted("blocked")).toHaveLength(1);
 
     await wrapper.setProps({ blocked: false });
+    await wrapper.vm.$nextTick();
     expect(wrapper.emitted("unblocked")).toHaveLength(1);
   });
 
@@ -182,5 +183,20 @@ describe("UBlockUI", () => {
       /^pc/.test(a.name)
     );
     expect(scoped).toBe(true);
+  });
+});
+
+describe("UBlockUI unblocked timing (#248)", () => {
+  it("emits unblocked after the mask has left the DOM", async () => {
+    const seen: boolean[] = [];
+    const wrapper = mount(UBlockUI, {
+      props: {
+        blocked: true,
+        onUnblocked: () => seen.push(wrapper.find(".u-blockui-mask").exists()),
+      },
+    });
+    await wrapper.setProps({ blocked: false });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(seen).toEqual([false]);
   });
 });
