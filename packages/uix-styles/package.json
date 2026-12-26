@@ -168,6 +168,11 @@
       "types": "./dist/progressspinner/index.d.mts",
       "import": "./dist/progressspinner/index.mjs",
       "default": "./dist/progressspinner/index.mjs"
+    },
+    "./inplace": {
+      "types": "./dist/inplace/index.d.mts",
+      "import": "./dist/inplace/index.mjs",
+      "default": "./dist/inplace/index.mjs"
     }
   },
   "files": [

@@ -815,3 +815,10 @@ Ticket #266 (spec #167) updates Angular, React, and Vue `UProgressSpinner` again
 | `packages/ng/src/progress-spinner/index.ts`                              | REFERENCE    | `reimplemented-with-reference` | Compared with PrimeNG `src/progressspinner/public_api.ts`; only the barrel form in common.                                                                |
 | `packages/{react,vue}/src/progress-spinner/index.ts`                     | ORIGINAL     | `authored`                     | No index module in PrimeReact `components/lib/progressspinner/` or PrimeVue `packages/primevue/src/progressspinner/` (searched both, including `style/`). |
 | `packages/react/src/progress-spinner/progress-spinner.stories.tsx`       | ORIGINAL     | `authored`                     | No story file in PrimeReact `components/lib/progressspinner/`, `components/doc/progressspinner/` or `pages/progressspinner/`.                             |
+
+### Inplace (#259)
+
+Ticket #259 (spec #167) closes the Inplace gap rows (ADR-112). The frozen report `docs/architecture/research/phase4/batch2/inplace.md` is unchanged.
+
+- The structural CSS moved from the Angular and Vue style modules to `@ultimate/uix-styles/inplace` (ADR-082), and React now uses it too. ADR-064 class: COPY of the `@primeuix/styles` 2.0.3 inplace rules with selectors adapted to Ultimate's DOM.
+- The React close-button rules appended in `packages/react/src/inplace/inplace-style.ts` and the added component behavior are Ultimate-authored, with PrimeReact 10.9.9 and PrimeVue 4.5.5 as behavior references.
