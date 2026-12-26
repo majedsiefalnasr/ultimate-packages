@@ -163,3 +163,31 @@ describe("UAnimateOnScroll", () => {
     expect(observer.options?.threshold).toBe(0.5);
   });
 });
+
+describe("UAnimateOnScroll review follow-ups (#247)", () => {
+  it("does not observe an element destroyed before the deferred bind", () => {
+    const observe = vi.fn();
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe = observe;
+        unobserve = vi.fn();
+        disconnect = vi.fn();
+      }
+    );
+    vi.useFakeTimers();
+    @Component({
+      standalone: true,
+      imports: [UAnimateOnScroll],
+      template: `<div uAnimateOnScroll enterClass="in"></div>`,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    fixture.destroy();
+    vi.runAllTimers();
+    expect(observe).not.toHaveBeenCalled();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+});
