@@ -43,12 +43,16 @@ This ticket-specific record supplements the frozen Phase 4 report at `progresssp
 - Metadata: `pnpm --filter @ultimate/component-metadata run build`, `node packages/component-metadata/scripts/generate-api-docs.mjs --write` (276 API pages up to date; updated `packages/react/src/progress-spinner/progress-spinner.api.mdx`), `validate` (106 records OK), `drift:check` (106 records OK), `test` (14 files, 124 tests passed, 0 type errors).
 - Browser: inline Playwright Chromium script verifying `100×100` geometry, computed `--u-progressspinner-color-one..four`, animation names/duration, and `prefers-reduced-motion` media state.
 
+- Review follow-up: `pnpm --filter @ultimate/themes test`, `pnpm --filter @ultimate/uix-styles test`, `node --test scripts/inventory/*-feedback.test.mjs` (failures there are unrelated records).
+
 ## Notes and follow-ups
 
 - **ADR-082 (resolved in review)**: Created `@ultimate/uix-styles/progressspinner` (`packages/uix-styles/src/progressspinner/index.ts`) and updated Angular, React, and Vue `progress-spinner-style.ts` modules to import `{ style as css }` from it.
 - **Style merging in React (resolved in review)**: Because `useMergeProps` only merges `className` and `on*` handlers (overwriting other keys), `UProgressSpinner` now merges `root` `style` with `pt.root.style` and `svg` `{ animationDuration }` with `pt.spin.style` explicitly.
 - **React SVG PT key**: Uses `ptm("spin")` to match Ultimate's `classes.spin` and Angular/Vue (PrimeReact's upstream key is `spinner`).
 - **Reduced motion**: Adding `@media (prefers-reduced-motion: reduce)` handling is not part of the pinned Prime baseline or existing Ultimate `progress-spinner-style.ts` files and is noted above as a behavioral observation.
+- **Breaking style change (React)**: the `--u-progress-spinner-color` and `--u-progress-spinner-color-2..4` override variables are gone (override the `progressspinner.colorOne..Four` tokens through the preset instead), the default size changes from `2rem` to `100px`, and `margin: 0 auto` is new.
+- **Browser coverage**: the Chromium script is not committed, predates the move of the CSS to `uix-styles`, and no visual snapshot was rerun.
 - **Breaking type change (React)**: `UProgressSpinner` ref type changed from `HTMLDivElement` to `UProgressSpinnerRef` (`{ props, getElement }`) to satisfy row 7.
 
 ## Governing decisions
