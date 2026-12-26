@@ -119,7 +119,8 @@ test("React/Editor paste: hostile HTML stays inert", async ({ page }) => {
     const data = new DataTransfer();
     data.setData(
       "text/html",
-      '<p>pasted<img src="x" onerror="window.__pwned=1"><a href="javascript:window.__pwned=1">l</a></p><script>window.__pwned=1</script>'
+      '<p>pasted<img src="x" onerror="window.__pwned=1"><a href="javascript:window.__pwned=1">l</a></p><script>window.__pwned=1</script>' +
+        `<p class='a" onclick="window.__pwned=1'>p</p><a href='https://x.example/" onmouseover="window.__pwned=1'>h</a><pre><code class='language-x" onload="window.__pwned=1'>c</code></pre>`
     );
     const event = new ClipboardEvent("paste", { bubbles: true, cancelable: true });
     // Firefox empties `clipboardData` passed to the constructor, so define it directly.
@@ -128,5 +129,24 @@ test("React/Editor paste: hostile HTML stays inert", async ({ page }) => {
   });
   await expect(textbox).toContainText("pasted");
   await expect(textbox.locator('script, [onerror], a[href^="javascript:"]')).toHaveCount(0);
+  expect(await page.evaluate(() => (window as { __pwned?: number }).__pwned)).toBeUndefined();
+});
+
+test("React/Editor setContent: hostile HTML stays inert through getHTML()", async ({ page }) => {
+  await page.goto(storyUrl(`${PREFIX}-editor--hostile-content`));
+  const output = page.getByTestId("editor-html");
+  await expect(output).toContainText("hostile");
+  const live = await output.evaluate((element) => {
+    const parsed = new DOMParser().parseFromString(element.textContent ?? "", "text/html");
+    return parsed.querySelectorAll(
+      'script, [onerror], [onclick], [onmouseover], [onload], a[href^="javascript:"]'
+    ).length;
+  });
+  expect(live).toBe(0);
+  await expect(
+    page
+      .getByRole("textbox")
+      .locator('script, [onerror], [onclick], [onmouseover], [onload], a[href^="javascript:"]')
+  ).toHaveCount(0);
   expect(await page.evaluate(() => (window as { __pwned?: number }).__pwned)).toBeUndefined();
 });

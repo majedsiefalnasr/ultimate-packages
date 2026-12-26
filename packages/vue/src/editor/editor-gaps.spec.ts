@@ -57,8 +57,8 @@ describe("UEditor Phase 4 gap rows (#255)", () => {
 
   it("row 16: a per-instance dt is accepted", async () => {
     const wrapper = await mountEditor({ dt: { editor: { x: "1" } } });
-    expect(wrapper.vm.$props.dt).toEqual({ editor: { x: "1" } });
-    expect(wrapper.classes()).toContain("u-editor");
+    const css = [...document.querySelectorAll("style")].map((style) => style.textContent).join("");
+    expect(css).toMatch(/-editor-x:\s*1/);
     wrapper.unmount();
   });
 });
