@@ -1,11 +1,10 @@
 /**
  * Ultimate Aura-derived editor component tokens.
  *
- * Ported (Option B — reference, not verbatim copy) from
- * `@primeuix/themes@2.0.3`'s Aura preset editor module
- * (`dist/aura/editor/index.mjs`). Top-level sections `toolbar`, `toolbarItem`,
- * `overlay`, `overlayOption`, and `content` are transcribed as-is from the
- * extracted upstream source.
+ * Copied (ADR-064, adapted) from `@primeuix/themes@2.0.3`'s Aura preset editor
+ * module (`dist/aura/editor/index.mjs`). Top-level sections `toolbar`,
+ * `toolbarItem`, `overlay`, `overlayOption`, and `content` keep the upstream
+ * values.
  *
  * Upstream's editor module has NO `colorScheme` split — mode-awareness flows
  * transitively through the semantic references, which ARE mode-split in

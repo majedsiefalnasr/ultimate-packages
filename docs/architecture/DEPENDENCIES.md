@@ -57,4 +57,4 @@ No legal review is recorded for any of these packages; whether company policy re
 
 PrimeReact's repository root is its Next.js showcase app. Its dependencies (`next`, `chart.js`, `docsearch`, `xlsx`, `primeflex`, `quill`, `jspdf`, etc.) belong to the demo site, not the library, and must never be pulled into Ultimate's dependency tree during Phase 3 migration. Migrate only the library source directory (`components/lib`), never the showcase app's `package.json`.
 
-This exclusion still applies to copying the showcase's dependencies. Since 2026-10-11, `chart.js` and `quill` may enter Ultimate's dependency tree **only** as approved optional peer dependencies under ADR-055 (see "Approved optional runtime dependencies" above), never as a copy of the showcase's `package.json` entries.
+This exclusion still applies to copying the showcase's dependencies. Since 2026-10-11, `chart.js` (and, since ADR-110, the Tiptap packages in place of `quill`) may enter Ultimate's dependency tree **only** as approved optional peer dependencies under ADR-055 (see "Approved optional runtime dependencies" above), never as a copy of the showcase's `package.json` entries.

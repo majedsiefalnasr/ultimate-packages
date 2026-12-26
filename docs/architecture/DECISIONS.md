@@ -2610,7 +2610,7 @@ Standing rulings applied: `chart.js` and `quill` as optional peers (ADR-055); `p
 
 **Not covered.** There is no Prime rendered comparison for Chart (it draws into a canvas), so `PARITY_PLAYBOOK.md` has no Chart entry. The behaviour of `ptOptions` stays P (ADR-080). The full-suite size gate is red for reasons Chart does not cause (see the source disclosure in `PROVENANCE.md`).
 
-## ADR-110 — Editor: replace Quill with Tiptap 3 as optional lazy peers in all three frameworks, shared core engine, Prime-parity trade-offs, and recorded exclusions (L0b, ticket #255)
+## ADR-110 — Editor: replace Quill with Tiptap 3 as optional lazy peers in all three frameworks, a per-framework wrapper over the Tiptap core, Prime-parity trade-offs, and recorded exclusions (L0b, ticket #255)
 
 Status: Proposed (for user review in the PR; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0b, ticket [#255](https://github.com/majedsiefalnasr/ultimate-packages/issues/255)). Amends ADR-055.
 
