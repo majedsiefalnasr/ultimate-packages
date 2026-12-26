@@ -34,7 +34,7 @@ The focused inventory check `node --test scripts/inventory/pilot.test.mjs script
 
 ## Source observations retained without product repair
 
-KeyFilter's `validateOnly` bypasses keypress blocking but not paste filtering and supplies no form-validation result. AutoFocus and AnimateOnScroll defer work without explicitly cancelling the timer on destruction. StyleClass caches its resolved target and does not invoke its stored enter/leave animation-listener cleanup functions during destroy.
+KeyFilter's `validateOnly` bypasses keypress blocking but not paste filtering and reports a `validatePattern` form-validation error. AutoFocus and AnimateOnScroll defer work without explicitly cancelling the timer on destruction. StyleClass caches its resolved target and does not invoke its stored enter/leave animation-listener cleanup functions during destroy.
 
 AnimateOnScroll uses `threshold() || 0.5`, making a supplied zero fall back to 0.5. Its first intersecting callback may enter without a positive top; subsequent entry/exit callbacks and reset logic check `boundingClientRect.top > 0`. Ripple is actually gated by `UltimateConfig.ripple()` despite a conflicting source comment; its source has no CSS import establishing ink animation delivery. Its coordinate math adds body scrollTop to X and scrollLeft to Y. These are source observations with narrower unit-test evidence, not unobserved visual failure claims.
 

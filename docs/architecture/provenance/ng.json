@@ -1360,5 +1360,11 @@
     "ultimateDestination": "packages/ng/src/progress-spinner/progress-spinner.spec.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064). Compared with upstream progressspinner.spec.ts; no upstream expression retained. Ultimate-authored unit tests for UProgressSpinner (Angular), including #266 rows 11-14. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/keyfilter/keyfilter.ts",
+    "ultimateDestination": "packages/ng/src/key-filter/key-filter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeNG 21.1.9 keyfilter.ts: masks, keypress, paste, Android input, Safari key codes and validator logic, renamed to uKeyFilter. ADR-113: no ngModelChange output (the host NgControl is updated instead) and no Opera branch."
   }
 ]
