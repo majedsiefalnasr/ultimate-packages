@@ -1570,5 +1570,29 @@
     "ultimateDestination": "packages/vue/src/editor/editor.stories.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (Vue)."
+  },
+  {
+    "originalPath": "src/progressspinner/ProgressSpinner.vue",
+    "ultimateDestination": "packages/vue/src/progress-spinner/ProgressSpinner.vue",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 ProgressSpinner with ptmi('root'), ptm('spin'), and ptm('circle') bindings (#266)."
+  },
+  {
+    "originalPath": "src/progressspinner/BaseProgressSpinner.vue",
+    "ultimateDestination": "packages/vue/src/progress-spinner/BaseProgressSpinner.ts",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 BaseProgressSpinner using createBaseComponent."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/progress-spinner/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel for @ultimate/vue/progress-spinner."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/progress-spinner/progress-spinner.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored unit tests for UProgressSpinner (Vue), including #266 rows 5, 6, 11-14."
   }
 ]

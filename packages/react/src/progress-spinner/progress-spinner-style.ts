@@ -1,27 +1,19 @@
 /**
- * Ultimate-owned adaptation of PrimeReact's `ProgressSpinnerBase` css,
- * shaped to match `react-core`'s `useComponentBase`'s
- * `styleModule: {css, classes}` contract. No
- * `@ultimate/uix-styles/progressspinner` entry exists yet, so
- * `css`/`classes` are authored locally (same precedent as
- * `fieldsetStyleModule`).
+ * Ultimate-owned adaptation of PrimeReact's `ProgressSpinnerBase` css
+ * (`components/lib/progressspinner/ProgressSpinnerBase.js`), shaped to match
+ * `react-core`'s `useComponentBase`'s `styleModule: {css, classes}` contract.
+ * No `@ultimate/uix-styles/progressspinner` entry exists yet, so
+ * `css`/`classes` are authored locally (same structural rules as Angular and
+ * Vue's `progressSpinnerStyleModule`, ported from `@primeuix/styles` 2.0.3).
  */
 const css = /*css*/ `
-.u-progress-spinner { width: 2rem; height: 2rem; display: inline-block; }
-.u-progress-spinner-spin { animation: u-progress-spinner-rotate 2s linear infinite; width: 100%; height: 100%; }
-.u-progress-spinner-circle { stroke: var(--u-progress-spinner-color, #3b82f6); animation: u-progress-spinner-dash 1.5s ease-in-out infinite, u-progress-spinner-color 6s ease-in-out infinite; stroke-linecap: round; }
-@keyframes u-progress-spinner-rotate { 100% { transform: rotate(360deg); } }
-@keyframes u-progress-spinner-dash {
-  0% { stroke-dasharray: 1, 200; stroke-dashoffset: 0; }
-  50% { stroke-dasharray: 89, 200; stroke-dashoffset: -35px; }
-  100% { stroke-dasharray: 89, 200; stroke-dashoffset: -124px; }
-}
-@keyframes u-progress-spinner-color {
-  100%, 0% { stroke: var(--u-progress-spinner-color, #3b82f6); }
-  40% { stroke: var(--u-progress-spinner-color-2, #22c55e); }
-  66% { stroke: var(--u-progress-spinner-color-3, #f59e0b); }
-  80%, 90% { stroke: var(--u-progress-spinner-color-4, #ef4444); }
-}
+.u-progress-spinner{position: relative;margin: 0 auto;width: 100px;height: 100px;display: inline-block;}
+.u-progress-spinner::before{content: '';display: block;padding-top: 100%;}
+.u-progress-spinner-spin{height: 100%;transform-origin: center center;width: 100%;position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;animation: u-progressspinner-rotate 2s linear infinite;}
+.u-progress-spinner-circle{stroke-dasharray: 89, 200;stroke-dashoffset: 0;stroke: dt('progressspinner.colorOne');animation: u-progressspinner-dash 1.5s ease-in-out infinite, u-progressspinner-color 6s ease-in-out infinite;stroke-linecap: round;}
+@keyframes u-progressspinner-rotate{100%{transform: rotate(360deg);}}
+@keyframes u-progressspinner-dash{0%{stroke-dasharray: 1, 200;stroke-dashoffset: 0;}50%{stroke-dasharray: 89, 200;stroke-dashoffset: -35px;}100%{stroke-dasharray: 89, 200;stroke-dashoffset: -124px;}}
+@keyframes u-progressspinner-color{100%, 0%{stroke: dt('progressspinner.colorOne');}40%{stroke: dt('progressspinner.colorTwo');}66%{stroke: dt('progressspinner.colorThree');}80%, 90%{stroke: dt('progressspinner.colorFour');}}
 `;
 
 const classes = {

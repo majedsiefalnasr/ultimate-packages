@@ -874,5 +874,35 @@
     "ultimateDestination": "packages/react/src/editor/editor.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (React)."
+  },
+  {
+    "originalPath": "components/lib/progressspinner/ProgressSpinner.js",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.tsx",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "Typed forwardRef adaptation of PrimeReact 10.9.9 ProgressSpinner with imperative handle, root attribute forwarding, pt/ptOptions, and unstyled support (#266)."
+  },
+  {
+    "originalPath": "src/progressspinner/index.ts",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner-style.ts",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 progressspinner with Aura dt() token wiring (ADR-067, ADR-078), matching Angular and Vue (#266)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/progress-spinner/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel for @ultimate/react/progress-spinner."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.spec.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored unit tests for UProgressSpinner (React), including #266 rows 5-13."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.stories.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Storybook stories for UProgressSpinner (React)."
   }
 ]

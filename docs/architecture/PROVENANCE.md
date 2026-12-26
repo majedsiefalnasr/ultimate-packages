@@ -791,3 +791,12 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values i
 | `packages/react/src/deferred-content/index.ts`             | authored     | The pinned directory has no index module.                                                                                 |
 | `packages/vue/src/deferred-content/BaseDeferredContent.ts` | authored     | `packages/primevue/src/deferredcontent/` holds no base module; searched that directory and its `style/` folder.           |
 | `packages/uix-styles/src/divider/index.ts`                 | COPY         | `@primeuix/styles` 2.0.3 divider rules with adapted selectors.                                                            |
+
+### L0b ProgressSpinner source disclosure
+
+Ticket #266 (spec #167) updates Angular, React, and Vue `UProgressSpinner` against PrimeNG 21.1.9, PrimeReact 10.9.9, and PrimeVue 4.5.5. The frozen report `docs/architecture/research/phase4/batch5/progressspinner.md` is unchanged. The current row-by-row reclassification and Chromium verification notes are in `docs/architecture/research/phase4/batch5/progressspinner-ticket-266.md`.
+
+- Pass-through and attributes: Angular wires `UBind` for `host`/`root`/`spin`/`circle`; Vue wires `ptmi('root')`, `ptm('spin')`, and `ptm('circle')`; React wires `createPassThrough("progress-spinner", ...)` and `useMergeProps()` across `root`, `spin`, and `circle`, forwards native root attributes with `ariaLabel` precedence, and exposes `UProgressSpinnerRef` (`{ props, getElement }`). All three `ptOptions` rows remain P under ADR-080 until a global `pt` source exists. Inherited `unstyled` and `dt` (Angular, Vue) are reclassified against ADR-085.
+- React styling (rows 8–10): `packages/react/src/progress-spinner/progress-spinner-style.ts` replaces its local `2rem` / hardcoded-hex CSS with the `@primeuix/styles` 2.0.3 structural rules (`100px` geometry) and `dt('progressspinner.colorOne')`–`dt('progressspinner.colorFour')` (ADR-067, ADR-078), matching Angular and Vue. Rendered CSS is byte-identical across all three frameworks.
+- Provenance manifests: entries added in `docs/architecture/provenance/{ng,react,vue}.json` and removed from `docs/architecture/provenance/known-missing.json`. `packages/ng/src/progress-spinner/progress-spinner-style.ts` and `packages/vue/src/progress-spinner/progress-spinner-style.ts` were already recorded. No Prime runtime dependency is added.
+- Shared styles (ADR-082): `@ultimate/uix-styles/progressspinner` does not yet exist, so the style modules remain local in each framework package as a follow-up.

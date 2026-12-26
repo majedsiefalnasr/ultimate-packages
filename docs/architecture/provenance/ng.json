@@ -1342,5 +1342,23 @@
     "ultimateDestination": "packages/ng/editor/ng-package.json",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored secondary entry point for @ultimate/ng/editor."
+  },
+  {
+    "originalPath": "src/progressspinner/progressspinner.ts",
+    "ultimateDestination": "packages/ng/src/progress-spinner/progress-spinner.ts",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "Adapted from PrimeNG 21.1.9 ProgressSpinner with UBaseComponent/UBind pass-through wiring (ADR-077, ADR-080, ADR-085)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/progress-spinner/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel for @ultimate/ng/progress-spinner."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/progress-spinner/progress-spinner.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored unit tests for UProgressSpinner (Angular), including #266 rows 11-14."
   }
 ]
