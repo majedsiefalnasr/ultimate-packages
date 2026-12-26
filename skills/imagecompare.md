@@ -1,6 +1,6 @@
 ---
 component: ImageCompare
-metadataVersion: 1
+metadataVersion: 2
 frameworks: [ng, vue]
 ---
 
