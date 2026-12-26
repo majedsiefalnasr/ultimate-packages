@@ -57,3 +57,76 @@ for (const story of ["basic", "read-only", "custom-header"] as const) {
     await runAccessibilityScan(page, testInfo, `${PREFIX}-editor--${story}`);
   });
 }
+
+const openBasic = async (page: import("@playwright/test").Page) => {
+  await page.goto(storyUrl(`${PREFIX}-editor--basic`));
+  const textbox = page.locator('.ProseMirror[role="textbox"]');
+  await expect(textbox).toHaveCount(1);
+  await textbox.click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.press("Delete");
+  await page.keyboard.type("Sample");
+  await page.keyboard.press("ControlOrMeta+a");
+  return textbox;
+};
+
+test("React/Editor toolbar: applies formatting and clears it", async ({ page }) => {
+  const textbox = await openBasic(page);
+  const button = (label: string) => page.locator(`button[aria-label="${label}"]`);
+
+  await button("Bold").click();
+  await expect(textbox.locator("strong")).toHaveText("Sample");
+  await expect(button("Bold")).toHaveAttribute("aria-pressed", "true");
+
+  await page.locator('select[aria-label="Heading level"]').selectOption("1");
+  await expect(textbox.locator("h1")).toHaveCount(1);
+
+  await button("Align center").click();
+  await expect(textbox.locator("h1")).toHaveCSS("text-align", "center");
+
+  await button("Clear formatting").click();
+  await expect(textbox.locator("h1, strong")).toHaveCount(0);
+
+  await button("Bullet list").click();
+  // Select-all includes the trailing paragraph, so only the first item is asserted.
+  await expect(textbox.locator("ul li").first()).toHaveText("Sample");
+  await button("Bullet list").click();
+
+  await textbox.getByText("Sample").click();
+  await button("Code block").click();
+  await expect(textbox.locator("pre").first()).toContainText("Sample");
+});
+
+test("React/Editor showHeader=false: renders no toolbar", async ({ page }) => {
+  await page.goto(storyUrl(`${PREFIX}-editor--no-header`));
+  await expect(page.locator(".ProseMirror")).toHaveCount(1);
+  await expect(page.locator('[role="toolbar"]')).toHaveCount(0);
+});
+
+test("React/Editor readOnly: prevents edits", async ({ page }) => {
+  await page.goto(storyUrl(`${PREFIX}-editor--read-only`));
+  const textbox = page.locator('.ProseMirror[role="textbox"]');
+  await expect(textbox).toHaveAttribute("contenteditable", "false");
+  const before = await textbox.innerHTML();
+  await textbox.click();
+  await page.keyboard.type("nope");
+  expect(await textbox.innerHTML()).toBe(before);
+});
+
+test("React/Editor paste: hostile HTML stays inert", async ({ page }) => {
+  const textbox = await openBasic(page);
+  await textbox.evaluate((element) => {
+    const data = new DataTransfer();
+    data.setData(
+      "text/html",
+      '<p>pasted<img src="x" onerror="window.__pwned=1"><a href="javascript:window.__pwned=1">l</a></p><script>window.__pwned=1</script>'
+    );
+    const event = new ClipboardEvent("paste", { bubbles: true, cancelable: true });
+    // Firefox empties `clipboardData` passed to the constructor, so define it directly.
+    Object.defineProperty(event, "clipboardData", { value: data });
+    element.dispatchEvent(event);
+  });
+  await expect(textbox).toContainText("pasted");
+  await expect(textbox.locator('script, [onerror], a[href^="javascript:"]')).toHaveCount(0);
+  expect(await page.evaluate(() => (window as { __pwned?: number }).__pwned)).toBeUndefined();
+});

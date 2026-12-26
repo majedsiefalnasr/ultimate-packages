@@ -6,7 +6,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Editor API
 
-A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline URL input bar (no window.prompt), and Prime-compatible formatting controls. Editor is not an HTML sanitizer: sanitize untrusted HTML in the consuming application.
+A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline URL input bar (no window.prompt), and Prime-compatible formatting controls. Migrating from Prime: &#96;modules&#96;/&#96;formats&#96; are replaced by &#96;extensions&#96; (a same-named extension replaces the default), &#96;getQuill()&#96; by &#96;getEditor()&#96;, text-change events carry no &#96;delta&#96;, and Quill formula/video embeds are not supported. Data images are kept only with &#96;Image.configure(&#123; allowBase64: true &#125;)&#96;. Editor is not an HTML sanitizer: sanitize untrusted HTML in the consuming application.
 
 - Package: @ultimate/react
 - Source: packages/react/src/editor/editor.tsx
@@ -20,7 +20,7 @@ A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline 
 - **placeholder** (type string &#124; undefined, optional)
 - **showHeader** (type boolean, optional, default true)
 - **headerTemplate** (type React.ReactNode, optional)
-- **toolbarLabel** (type string, optional, default "Formatting options")
+- **toolbarLabel** (type string, optional, default "Editor toolbar")
 - **extensions** (type AnyExtension&#91;&#93; &#124; undefined, optional)
 - **editorStyle** (type React.CSSProperties &#124; undefined, optional)
 - **unstyled** (type boolean &#124; undefined, optional)

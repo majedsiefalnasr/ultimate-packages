@@ -19,7 +19,7 @@ export const EDITOR_METADATA: ComponentMetadata = {
   name: "Editor",
   category: "Form",
   description:
-    "A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline URL input bar (no window.prompt), and Prime-compatible formatting controls. Editor is not an HTML sanitizer: sanitize untrusted HTML in the consuming application.",
+    "A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline URL input bar (no window.prompt), and Prime-compatible formatting controls. Migrating from Prime: `modules`/`formats` are replaced by `extensions` (a same-named extension replaces the default), `getQuill()` by `getEditor()`, text-change events carry no `delta`, and Quill formula/video embeds are not supported. Data images are kept only with `Image.configure({ allowBase64: true })`. Editor is not an HTML sanitizer: sanitize untrusted HTML in the consuming application.",
   schemaVersion: SCHEMA_VERSION,
   metadataVersion: 1,
   packages: {
@@ -36,7 +36,7 @@ export const EDITOR_METADATA: ComponentMetadata = {
         {
           name: "toolbarLabel",
           type: "string",
-          default: '"Formatting options"',
+          default: '"Editor toolbar"',
           required: false,
         },
         { name: "extensions", type: "AnyExtension[] | undefined", required: false },
@@ -80,7 +80,7 @@ export const EDITOR_METADATA: ComponentMetadata = {
         {
           name: "toolbarLabel",
           type: "string",
-          default: '"Formatting options"',
+          default: '"Editor toolbar"',
           required: false,
         },
         { name: "extensions", type: "AnyExtension[] | undefined", required: false },
@@ -128,10 +128,8 @@ export const EDITOR_METADATA: ComponentMetadata = {
       props: [
         { name: "modelValue", type: "String", required: false },
         { name: "defaultValue", type: "String", required: false },
-        { name: "name", type: "String", required: false },
         { name: "placeholder", type: "String", required: false },
         { name: "readonly", type: "Boolean", default: "false", required: false },
-        { name: "invalid", type: "Boolean", default: "false", required: false },
         { name: "extensions", type: "Array", required: false },
         { name: "editorStyle", type: "String | Object", required: false },
         { name: "showHeader", type: "Boolean", default: "true", required: false },

@@ -509,6 +509,30 @@ Roles: complementary
 Category: Overlay
 A host that renders dialogs opened at runtime through the dialog service.
 
+## Editor
+Category: Form
+A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline URL input bar (no window.prompt), and Prime-compatible formatting controls. Migrating from Prime: `modules`/`formats` are replaced by `extensions` (a same-named extension replaces the default), `getQuill()` by `getEditor()`, text-change events carry no `delta`, and Quill formula/video embeds are not supported. Data images are kept only with `Image.configure({ allowBase64: true })`. Editor is not an HTML sanitizer: sanitize untrusted HTML in the consuming application.
+### react API
+- `value`: string | null | undefined
+- `defaultValue`: string | null | undefined
+- `readOnly`: boolean
+- `placeholder`: string | undefined
+- `showHeader`: boolean
+- `headerTemplate`: React.ReactNode
+- `toolbarLabel`: string
+- `extensions`: AnyExtension[] | undefined
+- `editorStyle`: React.CSSProperties | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onLoad` (callback-prop)
+- event `onTextChange` (callback-prop)
+- event `onSelectionChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### Accessibility
+Roles: toolbar, textbox, alert
+
 ## Fieldset
 Category: Container
 A grouping container with a legend that can optionally be collapsed.

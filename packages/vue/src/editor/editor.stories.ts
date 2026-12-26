@@ -16,7 +16,7 @@ const meta: Meta<typeof UEditor> = {
 export default meta;
 type Story = StoryObj<typeof UEditor>;
 
-export const Default: Story = {
+export const Basic: Story = {
   render: (args) => ({
     components: { UEditor },
     setup() {
@@ -38,7 +38,7 @@ export const Default: Story = {
   },
 };
 
-export const Readonly: Story = {
+export const ReadOnly: Story = {
   args: {
     modelValue: "<p>This content is read-only.</p>",
     readonly: true,
