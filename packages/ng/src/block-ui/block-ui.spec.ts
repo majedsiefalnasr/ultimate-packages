@@ -328,3 +328,37 @@ describe("UBlockUI", () => {
     });
   });
 });
+
+describe("UBlockUI review follow-ups (#248)", () => {
+  it("removes the mask from the target when the component is destroyed", async () => {
+    const element = document.createElement("div");
+    document.body.appendChild(element);
+    const fixture = TestBed.createComponent(UBlockUI);
+    fixture.componentRef.setInput("target", { getBlockableElement: () => element });
+    fixture.componentRef.setInput("blocked", true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(element.querySelector(".u-blockui-mask")).not.toBeNull();
+    fixture.destroy();
+    expect(element.querySelector(".u-blockui-mask")).toBeNull();
+    element.remove();
+  });
+
+  it("ignores a #content template declared deeper than its own content", async () => {
+    @Component({
+      standalone: true,
+      imports: [UBlockUI],
+      template: `<u-block-ui [blocked]="true"
+        ><div
+          ><ng-template #content><i class="nested">C</i></ng-template></div
+        ></u-block-ui
+      >`,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector(".nested")).toBeNull();
+  });
+});

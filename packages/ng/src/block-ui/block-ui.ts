@@ -108,7 +108,9 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
   onUnblocked = output<void>();
 
   /** Custom mask content: `<ng-template #content>`. */
-  protected readonly contentTemplate = contentChild<TemplateRef<unknown>>("content");
+  protected readonly contentTemplate = contentChild<TemplateRef<unknown>>("content", {
+    descendants: false,
+  });
   private readonly maskRef = viewChild<ElementRef<HTMLElement>>("mask");
 
   /** Logical state: true from `block()` until `unblock()`. */
@@ -200,6 +202,8 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
     this.clearLeave();
     this.releaseScrollLock();
     this.releaseZIndex();
+    // A mask moved into `target` is outside this view; Angular does not remove it.
+    this.maskRef()?.nativeElement.remove();
   }
 
   private finishLeave(): void {
