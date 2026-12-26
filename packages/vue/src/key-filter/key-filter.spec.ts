@@ -123,4 +123,25 @@ describe("UKeyFilter", () => {
     const wrapper = mount({ template: `<div v-key-filter="'int'"><textarea /></div>` }, { global });
     expect(keypress(wrapper.find("textarea").element, "a")).toBe(true);
   });
+
+  it("selects a preset from the binding modifier, as PrimeVue does", () => {
+    const { input } = render(`<input v-key-filter.int />`);
+    expect(keypress(input, "a")).toBe(true);
+    expect(keypress(input, "5")).toBe(false);
+  });
+
+  it("combines a modifier preset with validateOnly, and lets an explicit pattern win", () => {
+    const only = render(`<input v-key-filter.int="{ validateOnly: true }" />`).input;
+    type(only, "1a");
+    expect(only.value).toBe("1a");
+    only.value = "";
+    expect(keypress(only, "a")).toBe(true);
+    const explicit = render(`<input v-key-filter.int="'alpha'" />`).input;
+    expect(keypress(explicit, "a")).toBe(false);
+  });
+
+  it("does not block Tab", () => {
+    const { input } = render(`<input v-key-filter="'int'" />`);
+    expect(keypress(input, "Tab")).toBe(false);
+  });
 });

@@ -1,5 +1,5 @@
 import { createDirective } from "@ultimate/vue-core";
-import type { ObjectDirective } from "vue";
+import type { DirectiveBinding, ObjectDirective } from "vue";
 
 export type UKeyFilterPattern =
   "pint" | "int" | "pnum" | "money" | "num" | "hex" | "email" | "alpha" | "alphanum";
@@ -31,11 +31,19 @@ function resolvePattern(pattern: RegExp | UKeyFilterPattern | undefined): RegExp
   return /./;
 }
 
-function resolveValue(value: KeyFilterValue): { regex: RegExp; validateOnly: boolean } {
+type Binding = Pick<DirectiveBinding<KeyFilterValue>, "value" | "modifiers">;
+/** An explicit pattern wins; otherwise the last modifier names the preset (`v-key-filter.int`). */ function resolveBinding({
+  value,
+  modifiers,
+}: Binding): { regex: RegExp; validateOnly: boolean } {
+  const preset = Object.keys(modifiers ?? {}).pop() as UKeyFilterPattern | undefined;
   if (value && typeof value === "object" && !(value instanceof RegExp)) {
-    return { regex: resolvePattern(value.pattern), validateOnly: Boolean(value.validateOnly) };
+    return {
+      regex: resolvePattern(value.pattern ?? preset),
+      validateOnly: Boolean(value.validateOnly),
+    };
   }
-  return { regex: resolvePattern(value), validateOnly: false };
+  return { regex: resolvePattern(value ?? preset), validateOnly: false };
 }
 
 interface State {
@@ -77,7 +85,7 @@ function createListeners(target: Target, state: State): State["listeners"] {
   return {
     keypress: (event) => {
       const e = event as KeyboardEvent;
-      if (e.ctrlKey || e.altKey || e.metaKey || e.key === "Enter") return;
+      if (e.ctrlKey || e.altKey || e.metaKey || e.key === "Enter" || e.key === "Tab") return;
       const candidate = state.validateOnly ? wouldBeValue(target, e.key) : e.key;
       if (!state.regex.test(candidate)) e.preventDefault();
     },
@@ -101,17 +109,22 @@ function createListeners(target: Target, state: State): State["listeners"] {
   };
 }
 
-function apply(el: HTMLElement, value: KeyFilterValue): void {
+function apply(el: HTMLElement, binding: Binding): void {
   const target = findTarget(el);
   if (!target) return;
 
   const existing = states.get(target);
   if (existing) {
-    Object.assign(existing, resolveValue(value));
+    Object.assign(existing, resolveBinding(binding));
     return;
   }
 
-  const state: State = { ...resolveValue(value), composing: false, syncing: false, listeners: {} };
+  const state: State = {
+    ...resolveBinding(binding),
+    composing: false,
+    syncing: false,
+    listeners: {},
+  };
   state.listeners = createListeners(target, state);
   for (const [type, listener] of Object.entries(state.listeners)) {
     target.addEventListener(type, listener);
@@ -138,10 +151,10 @@ export const UKeyFilter: ObjectDirective<HTMLElement, KeyFilterValue> = createDi
   name: "key-filter",
   hooks: {
     mounted(el, binding) {
-      apply(el, binding.value);
+      apply(el, binding);
     },
     updated(el, binding) {
-      apply(el, binding.value);
+      apply(el, binding);
     },
     unmounted(el) {
       remove(el);

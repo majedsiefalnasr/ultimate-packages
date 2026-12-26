@@ -798,7 +798,7 @@ Ticket #260 (spec #167) closes the KeyFilter Phase 4 gap rows against the pinned
 
 - **Angular.** `validateOnly` now produces a `validatePattern` validation error, Android filters on `input`, control and legacy Safari key codes are let through, and pasted text is tested whole when the pattern has a `{n}` quantifier.
 - **React.** Presets use PrimeReact's single-character masks, only the typed key is tested, `validateOnly` leaves keys and paste alone and reports validity through `onValidate`, Android filters on `beforeinput`, and a textarea host is typed.
-- **Vue.** Presets use PrimeVue's single-character masks, only the typed key is tested, `validateOnly` tests the would-be value, IME composition is handled, and a textarea host is supported.
+- **Vue.** Presets use PrimeVue's single-character masks and can be chosen by modifier (`v-key-filter.int`), only the typed key is tested, `validateOnly` tests the would-be value, IME composition is handled, and a textarea host is supported.
 - **Row-by-row reclassification (ticket rows only).** C = matches the pinned oracle or a recorded divergence, I = intentionally different (ADR), N = not applicable or a reference defect, `—` = the row was not a Phase 4 P/M row.
 
   | Row | Capability                       | Angular     | React                         | Vue         |

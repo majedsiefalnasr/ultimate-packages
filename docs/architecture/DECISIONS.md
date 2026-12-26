@@ -2676,7 +2676,7 @@ Status: Accepted (user ruling, 2026-12-26)
 
 ## ADR-112 — KeyFilter: Prime-parity behaviour with recorded divergences (L0b, ticket #260)
 
-Status: Accepted
+Status: Proposed (awaiting user ruling)
 
 **Context.** Ticket #260 closes the KeyFilter Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise. Prime's three implementations differ from each other (whole value plus key in PrimeNG, one key in PrimeReact and PrimeVue), and each framework keeps its own oracle.
 
@@ -2690,5 +2690,6 @@ Status: Accepted
 6. **Vue `validateOnly` input.** The value is never rewritten on `input` or after composition when `validateOnly` is set.
 7. **Vue `v-model`.** After the directive removes a rejected character it dispatches one `input` event, so `v-model` matches the field.
 8. **Vue `pt` and `ptOptions`.** Not added. PrimeVue's directive base provides them, but the KeyFilter directive renders nothing for them to target.
+9. **Vue `Enter`.** `Enter` and `Tab` are never tested, so a filtered field still submits its form. PrimeVue exempts only `Tab`.
 
 **Consequences.** `useKeyFilter` and `v-key-filter` now test a single typed key, as their oracles do, so an anchored whole-value regular expression such as `/^\d{3}$/` no longer works as a key filter there. Vue `validateOnly` now blocks keys and paste that would produce an invalid value.
