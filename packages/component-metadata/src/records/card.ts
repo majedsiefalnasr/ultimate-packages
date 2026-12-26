@@ -42,10 +42,26 @@ export const CARD_METADATA: ComponentMetadata = {
     },
     react: {
       props: [
-        { name: "header", type: "React.ReactNode", required: false },
-        { name: "title", type: "React.ReactNode", required: false },
-        { name: "subTitle", type: "React.ReactNode", required: false },
-        { name: "footer", type: "React.ReactNode", required: false },
+        {
+          name: "header",
+          type: "React.ReactNode | ((props: UCardProps) => React.ReactNode)",
+          required: false,
+        },
+        {
+          name: "title",
+          type: "React.ReactNode | ((props: UCardProps) => React.ReactNode)",
+          required: false,
+        },
+        {
+          name: "subTitle",
+          type: "React.ReactNode | ((props: UCardProps) => React.ReactNode)",
+          required: false,
+        },
+        {
+          name: "footer",
+          type: "React.ReactNode | ((props: UCardProps) => React.ReactNode)",
+          required: false,
+        },
         { name: "children", type: "React.ReactNode", required: false },
         { name: "className", type: "string | undefined", required: false },
         { name: "unstyled", type: "boolean | undefined", required: false },

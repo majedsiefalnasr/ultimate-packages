@@ -14,10 +14,10 @@ A content container with optional header, title, subtitle, content and footer se
 
 ## Props
 
-- **header** (type React.ReactNode, optional)
-- **title** (type React.ReactNode, optional)
-- **subTitle** (type React.ReactNode, optional)
-- **footer** (type React.ReactNode, optional)
+- **header** (type React.ReactNode &#124; ((props: UCardProps) =&#62; React.ReactNode), optional)
+- **title** (type React.ReactNode &#124; ((props: UCardProps) =&#62; React.ReactNode), optional)
+- **subTitle** (type React.ReactNode &#124; ((props: UCardProps) =&#62; React.ReactNode), optional)
+- **footer** (type React.ReactNode &#124; ((props: UCardProps) =&#62; React.ReactNode), optional)
 - **children** (type React.ReactNode, optional)
 - **className** (type string &#124; undefined, optional)
 - **unstyled** (type boolean &#124; undefined, optional)

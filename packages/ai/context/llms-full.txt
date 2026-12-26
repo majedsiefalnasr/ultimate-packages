@@ -329,10 +329,10 @@ A content container with optional header, title, subtitle, content and footer se
 - `header`: string | undefined
 - `subheader`: string | undefined
 ### react API
-- `header`: React.ReactNode
-- `title`: React.ReactNode
-- `subTitle`: React.ReactNode
-- `footer`: React.ReactNode
+- `header`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
+- `title`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
+- `subTitle`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
+- `footer`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
 - `children`: React.ReactNode
 - `className`: string | undefined
 - `unstyled`: boolean | undefined

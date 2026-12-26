@@ -694,7 +694,7 @@ Ticket #253 (spec #167) closes the React and Vue DeferredContent Phase 4 gap row
 - **Reference defect not copied.** `DeferredContentBase.js` declares `onload` in lower case; the `onLoad` prop is the one used.
 - **Metadata.** The record added by #289 is refreshed (`metadataVersion` 2, React `pt` and `ptOptions`, `style.componentName` `deferred-content`); `validate`, `drift:check` and the generated API page, Skill and LLM context are updated. The record count is unchanged.
 - **Browser checks.** `packages/react/e2e/deferred-content.spec.ts` ran in Chromium and passed: the content loads when a window scroll brings the root to the viewport, loads for a root already above it, and does not load from a nested scroller scroll. Firefox and WebKit were not run, no Vue browser run was made, and no visual baselines were added.
-- **Not done here.**
+- **Not done here.** Row 9 (`ptOptions`) stays P until a global `pt` source exists (ADR-080).
 
 ### L0b Divider source disclosure
 
@@ -758,3 +758,26 @@ Ticket #258 (spec #167) updates Angular and Vue against PrimeNG 21.1.9 and Prime
 - Pass-through and attributes (Angular rows 8 and 9, Vue rows 7–9): Angular maps host/root/slider via `UBind`; Vue forwards root attributes via `ptmi` and maps slider via `ptm`. Both `ptOptions` rows remain P under ADR-080 until global `pt` exists. Inherited `unstyled` and `dt` are reclassified against ADR-085.
 - Shared styles (ADR-082): `@ultimate/uix-styles/imagecompare` consolidates the existing G3-E E-1 rules derived from `@primeuix/styles` 2.0.3. The previously approved Angular-only E1-V2 C1 span-positioning adjustment remains in the Angular adapter; Vue uses the shared default. No Prime runtime dependency is added.
 - Source provenance entries cover both components, style adapters, public barrels, shared CSS, and authored unit/browser tests. The ticket-specific inventory views describe current source; historical product-run claims retain their pinned revision.
+
+### L0b review follow-ups
+
+Review of the merged L0b tickets under spec #167. The frozen Phase 4 reports are unchanged.
+
+- **Chart (#251).** Each `import("chart.js/auto")` carries its own `.catch()`, so an application without the optional peer still bundles.
+- **BlockUI (#248, Angular).** Destroying the component removes a mask moved into `target`; `#content` is matched only among direct content.
+- **Card (#250, Angular).** The five templates are matched only among direct content.
+- **AnimateOnScroll (#247, Angular and Vue).** The deferred observer bind is cancelled on destroy.
+- **Fluid (#256).** Angular `UButton` detects a `Fluid` ancestor when `fluid` is unset; Vue `USplitButton` takes the fluid layout inside `Fluid`.
+- **Divider (#254).** The structural CSS moved to `@ultimate/uix-styles/divider` (ADR-082). Row 14 (`ptOptions`) stays P (ADR-080).
+
+#### Source comparison (ADR-064)
+
+The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values in `checksums.json`.
+
+| Ultimate file                                              | Source class | Comparison                                                                                                                |
+| ---------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `packages/vue/src/deferred-content/DeferredContent.vue`    | COPY         | Same template, `loaded` state and scroll-listener methods as `packages/primevue/src/deferredcontent/DeferredContent.vue`. |
+| `packages/react/src/deferred-content/deferred-content.tsx` | REFERENCE    | Same load rule as `components/lib/deferredcontent/DeferredContent.js`, written again as a typed `forwardRef`.             |
+| `packages/react/src/deferred-content/index.ts`             | authored     | The pinned directory has no index module.                                                                                 |
+| `packages/vue/src/deferred-content/BaseDeferredContent.ts` | authored     | `packages/primevue/src/deferredcontent/` holds no base module; searched that directory and its `style/` folder.           |
+| `packages/uix-styles/src/divider/index.ts`                 | COPY         | `@primeuix/styles` 2.0.3 divider rules with adapted selectors.                                                            |
