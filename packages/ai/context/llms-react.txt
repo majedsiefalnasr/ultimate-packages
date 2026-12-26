@@ -996,7 +996,16 @@ A bar that shows several values as proportions of a total, horizontally or verti
 - `min`: number | undefined
 - `max`: number | undefined
 - `orientation`: "horizontal" | "vertical" | undefined
+- `labelPosition`: "start" | "end" | undefined
+- `labelOrientation`: "horizontal" | "vertical" | undefined
+- `labelList`: React.ReactNode | ((options: UMeterGroupLabelListOptions) => React.ReactNode)
+- `meter`: ((options: UMeterItemTemplateOptions) => React.ReactNode) | undefined
+- `start`: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode)
+- `end`: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode)
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### Accessibility
 Roles: meter
 

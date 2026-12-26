@@ -922,5 +922,11 @@
     "ultimateDestination": "packages/react/src/progress-bar/progress-bar-style.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064; #265). Keeps the class map of PrimeReact 10.9.9 ProgressBarBase with renamed classes; the CSS comes from @ultimate/uix-styles/progressbar (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "src/metergroup/index.ts",
+    "ultimateDestination": "packages/react/src/meter-group/meter-group-style.ts",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 metergroup, matching the Angular and Vue style modules (ticket #263)."
   }
 ]

@@ -24,6 +24,8 @@ frameworks: [ng, react, vue]
 - `min`: number (default: 0)
 - `max`: number (default: 100)
 - `orientation`: "horizontal" | "vertical" (default: "horizontal")
+- `labelPosition`: "start" | "end" (default: "end")
+- `labelOrientation`: "horizontal" | "vertical" (default: "horizontal")
 
 ### react props
 
@@ -31,7 +33,16 @@ frameworks: [ng, react, vue]
 - `min`: number | undefined (default: 0)
 - `max`: number | undefined (default: 100)
 - `orientation`: "horizontal" | "vertical" | undefined (default: "horizontal")
+- `labelPosition`: "start" | "end" | undefined (default: "end")
+- `labelOrientation`: "horizontal" | "vertical" | undefined (default: "horizontal")
+- `labelList`: React.ReactNode | ((options: UMeterGroupLabelListOptions) => React.ReactNode)
+- `meter`: ((options: UMeterItemTemplateOptions) => React.ReactNode) | undefined
+- `start`: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode)
+- `end`: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode)
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### vue props
 
@@ -39,6 +50,8 @@ frameworks: [ng, react, vue]
 - `min`: Number (default: 0)
 - `max`: Number (default: 100)
 - `orientation`: String (default: "horizontal")
+- `labelPosition`: String (default: "end")
+- `labelOrientation`: String (default: "horizontal")
 
 <!-- ultimate:generated:end section="allowed-apis" -->
 

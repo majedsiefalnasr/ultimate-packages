@@ -10,7 +10,7 @@ Displays grouped meter values.
 
 ## Framework surface
 
-Props: value (readonly unknown[] array, default []), min (number, default 0), max (number, default 100), orientation (string, default "horizontal"). Each rendered item reads label, color, value and optional icon. Emits: none. Slots: none.
+Props value=[], min=0, max=100, orientation="horizontal", labelPosition="end", labelOrientation="horizontal", plus inherited dt, unstyled, pt and ptOptions. Slots label, meter, start and end. Emits: none. The root carries role=meter and forwards attributes; aria-valuenow is the sum scaled to min/max. The meter slot runs for every item; the default segment only when the rounded percent is positive. percentages is the cumulative raw sum.
 
 ## Public exports
 

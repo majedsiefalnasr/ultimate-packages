@@ -36,7 +36,7 @@ const classes = {
   meter: "u-meter-group-meter",
   labelList: (params?: Record<string, unknown>) => [
     "u-meter-group-label-list",
-    { "u-meter-group-label-list-vertical": params?.["orientation"] === "vertical" },
+    { "u-meter-group-label-list-vertical": params?.["labelOrientation"] === "vertical" },
   ],
   label: "u-meter-group-label",
   labelMarker: "u-meter-group-label-marker",
