@@ -11,6 +11,7 @@
         <span :class="cx('formats')" v-bind="ptm('formats')">
           <select
             :class="cx('select')"
+            :disabled="readonly"
             aria-label="Heading level"
             :value="activeHeading"
             v-bind="ptm('header')"
@@ -22,6 +23,7 @@
           </select>
           <select
             :class="cx('select')"
+            :disabled="readonly"
             aria-label="Font family"
             :value="activeFont"
             v-bind="ptm('font')"
@@ -37,6 +39,7 @@
           <button
             type="button"
             :class="cx('button')"
+            :disabled="readonly"
             aria-label="Bold"
             :aria-pressed="isFormatActive('bold')"
             v-bind="ptm('bold')"
@@ -47,6 +50,7 @@
           <button
             type="button"
             :class="cx('button')"
+            :disabled="readonly"
             aria-label="Italic"
             :aria-pressed="isFormatActive('italic')"
             v-bind="ptm('italic')"
@@ -57,6 +61,7 @@
           <button
             type="button"
             :class="cx('button')"
+            :disabled="readonly"
             aria-label="Underline"
             :aria-pressed="isFormatActive('underline')"
             v-bind="ptm('underline')"
@@ -70,6 +75,7 @@
           <input
             type="color"
             :class="cx('colorInput')"
+            :disabled="readonly"
             aria-label="Text color"
             v-bind="ptm('color')"
             @input="onColorChange($event)"
@@ -77,6 +83,7 @@
           <input
             type="color"
             :class="cx('colorInput')"
+            :disabled="readonly"
             aria-label="Background color"
             v-bind="ptm('background')"
             @input="onBackgroundChange($event)"
@@ -87,6 +94,7 @@
           <button
             type="button"
             :class="cx('button')"
+            :disabled="readonly"
             aria-label="Ordered list"
             :aria-pressed="isFormatActive('orderedList')"
             v-bind="ptm('list')"
@@ -97,6 +105,7 @@
           <button
             type="button"
             :class="cx('button')"
+            :disabled="readonly"
             aria-label="Bullet list"
             :aria-pressed="isFormatActive('bulletList')"
             v-bind="ptm('list')"
@@ -109,6 +118,7 @@
             :key="option.value"
             type="button"
             :class="cx('button')"
+            :disabled="readonly"
             :aria-label="option.label"
             :aria-pressed="activeAlign === option.value"
             v-bind="ptm('align')"
@@ -122,6 +132,7 @@
           <button
             type="button"
             :class="cx('button')"
+            :disabled="readonly"
             aria-label="Link"
             :aria-pressed="isFormatActive('link')"
             v-bind="ptm('link')"
@@ -132,6 +143,7 @@
           <button
             type="button"
             :class="cx('button')"
+            :disabled="readonly"
             aria-label="Image"
             v-bind="ptm('image')"
             @click="openInputBar('image')"
@@ -141,6 +153,7 @@
           <button
             type="button"
             :class="cx('button')"
+            :disabled="readonly"
             aria-label="Code block"
             :aria-pressed="isFormatActive('codeBlock')"
             v-bind="ptm('codeBlock')"
@@ -154,6 +167,7 @@
           <button
             type="button"
             :class="cx('button')"
+            :disabled="readonly"
             aria-label="Clear formatting"
             v-bind="ptm('clean')"
             @click="runCommand('clean')"
@@ -162,7 +176,7 @@
           </button>
         </span>
 
-        <div v-if="inputBarMode" :class="cx('inputBar')">
+        <div v-if="inputBarMode && !readonly" :class="cx('inputBar')">
           <input
             type="url"
             :class="cx('inputField')"
@@ -295,7 +309,7 @@ export default {
     },
     readonly(newValue) {
       if (!this.editorInstance) return;
-      this.editorInstance.setEditable(!newValue);
+      this.editorInstance.setEditable(!newValue, false);
       this.syncSurfaceAttributes();
     },
     placeholder() {
@@ -415,7 +429,7 @@ export default {
     },
     runCommand(name) {
       const editor = this.editorInstance;
-      if (!editor) return;
+      if (!editor?.isEditable) return;
       const chain = editor.chain().focus();
       switch (name) {
         case "bold":
@@ -444,7 +458,7 @@ export default {
     },
     onHeadingChange(event) {
       const editor = this.editorInstance;
-      if (!editor) return;
+      if (!editor?.isEditable) return;
       const value = event.target.value;
       if (value === "paragraph") {
         editor.chain().focus().setParagraph().run();
@@ -459,7 +473,7 @@ export default {
     },
     onFontChange(event) {
       const editor = this.editorInstance;
-      if (!editor) return;
+      if (!editor?.isEditable) return;
       const value = event.target.value;
       if (!value) {
         editor.chain().focus().unsetFontFamily().run();
@@ -470,19 +484,19 @@ export default {
     },
     onColorChange(event) {
       const editor = this.editorInstance;
-      if (!editor) return;
+      if (!editor?.isEditable) return;
       editor.chain().focus().setColor(event.target.value).run();
       this.toolbarTick += 1;
     },
     onBackgroundChange(event) {
       const editor = this.editorInstance;
-      if (!editor) return;
+      if (!editor?.isEditable) return;
       editor.chain().focus().setBackgroundColor(event.target.value).run();
       this.toolbarTick += 1;
     },
     setAlign(value) {
       const editor = this.editorInstance;
-      if (!editor) return;
+      if (!editor?.isEditable) return;
       editor.chain().focus().setTextAlign(value).run();
       this.toolbarTick += 1;
     },
@@ -506,12 +520,21 @@ export default {
     },
     applyInputBar() {
       const editor = this.editorInstance;
-      if (!editor || !this.inputBarMode) return;
+      if (!editor?.isEditable || !this.inputBarMode) return;
       const safe = sanitizeEditorUrl(this.inputBarUrl, this.inputBarMode, allowsDataImages(editor));
+      if (
+        safe !== null &&
+        this.inputBarMode === "link" &&
+        editor.state.selection.empty &&
+        !editor.isActive("link")
+      ) {
+        this.inputBarError = "Select the text to link.";
+        return;
+      }
       const applied =
         safe !== null &&
         (this.inputBarMode === "link"
-          ? editor.chain().focus().setLink({ href: safe }).run()
+          ? editor.chain().focus().extendMarkRange("link").setLink({ href: safe }).run()
           : editor.chain().focus().setImage({ src: safe }).run());
       if (!applied) {
         this.inputBarError = "Enter a valid, safe URL (http, https, mailto, or relative path).";
@@ -522,7 +545,7 @@ export default {
     },
     removeLink() {
       const editor = this.editorInstance;
-      if (!editor) return;
+      if (!editor?.isEditable) return;
       editor.chain().focus().unsetLink().run();
       this.closeInputBar();
       this.toolbarTick += 1;

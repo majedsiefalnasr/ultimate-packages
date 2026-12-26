@@ -322,3 +322,52 @@ describe("UEditor (Vue) review regressions", () => {
     wrapper.unmount();
   });
 });
+
+describe("UEditor (Vue) second review regressions", () => {
+  const LINKED = '<p><a href="https://old.example">docs</a></p>';
+
+  it("does not let the toolbar edit a read-only editor", async () => {
+    const wrapper = await mountEditor({ modelValue: "<p>a</p>", readonly: true });
+    const editor = editorOf(wrapper)!;
+    for (const control of wrapper.findAll(
+      '[role="toolbar"] button, [role="toolbar"] select, [role="toolbar"] input'
+    )) {
+      expect(control.attributes("disabled")).toBeDefined();
+    }
+    const vm = wrapper.vm as unknown as { runCommand(name: string): void };
+    vm.runCommand("bulletList");
+    expect(editor.getHTML()).toBe("<p>a</p>");
+    wrapper.unmount();
+  });
+
+  it("emits no change when readonly is toggled", async () => {
+    const wrapper = await mountEditor({ modelValue: "<p>a</p>" });
+    await wrapper.setProps({ readonly: true });
+    await wrapper.setProps({ readonly: false });
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(wrapper.emitted("text-change")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("changes the URL of the link under the caret", async () => {
+    const wrapper = await mountEditor({ modelValue: LINKED });
+    const editor = editorOf(wrapper)!;
+    editor.commands.setTextSelection(3);
+    await wrapper.find('[aria-label="Link"]').trigger("click");
+    await wrapper.find('[aria-label="Link URL"]').setValue("https://new.example");
+    await wrapper.find('[aria-label="Apply URL"]').trigger("click");
+    expect(editor.getHTML()).toContain('href="https://new.example"');
+    expect(editor.getHTML()).not.toContain("old.example");
+    wrapper.unmount();
+  });
+
+  it("asks for a selection instead of silently applying a link to nothing", async () => {
+    const wrapper = await mountEditor({ modelValue: "<p>plain</p>" });
+    editorOf(wrapper)!.commands.setTextSelection(3);
+    await wrapper.find('[aria-label="Link"]').trigger("click");
+    await wrapper.find('[aria-label="Link URL"]').setValue("https://new.example");
+    await wrapper.find('[aria-label="Apply URL"]').trigger("click");
+    expect(wrapper.find('[role="alert"]').text()).toBe("Select the text to link.");
+    wrapper.unmount();
+  });
+});
