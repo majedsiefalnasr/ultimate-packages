@@ -61,6 +61,7 @@ Mention (Form): A textarea that suggests items when the user types a trigger cha
 Menu (Navigation): A flat navigation/command list rendered as an ARIA menu, either inline or as a popup overlay, with roving-tabindex keyboard navigation.
 Menubar (Navigation): A horizontal bar of menu items whose entries can open nested submenus
 Message (Misc): An inline message with a severity, an optional icon and an optional close button.
+Messages (Misc): An in-flow multi-notice container for React with an imperative ref API (show, replace, remove, clear, getElement), per-message severity/summary/detail/custom content, timers, transitions, and pass-through support.
 MeterGroup (Data): A bar that shows several values as proportions of a total, horizontally or vertically.
 MultiSelect (Form): A dropdown that picks several options from a list shown in an overlay, with an optional select-all toggle.
 MultiStateCheckbox (Form): A checkbox that cycles through a list of options instead of two states.

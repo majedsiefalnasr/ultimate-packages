@@ -737,6 +737,12 @@ An inline message with a severity, an optional icon and an optional close button
 ### Accessibility
 Roles: alert
 
+## Messages
+Category: Misc
+An in-flow multi-notice container for React with an imperative ref API (show, replace, remove, clear, getElement), per-message severity/summary/detail/custom content, timers, transitions, and pass-through support.
+### Accessibility
+Roles: alert
+
 ## MeterGroup
 Category: Data
 A bar that shows several values as proportions of a total, horizontally or vertically.
