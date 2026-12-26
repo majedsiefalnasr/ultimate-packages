@@ -501,7 +501,7 @@
     "originalPath": "src/message/index.ts",
     "ultimateDestination": "packages/ng/src/message/message-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Imports shared structural CSS from @ultimate/uix-styles/message (ADR-082) and maps Ultimate DOM class slots (contentWrapper, content, icon, text, closeButton, closeIcon). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared structural CSS from @ultimate/uix-styles/message (ADR-082) and maps Ultimate DOM class slots (contentWrapper, content, icon, text, closeButton, closeIcon). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {
     "originalPath": "src/toast/index.ts",
@@ -1346,13 +1346,13 @@
   {
     "originalPath": "packages/primeng/src/message/message.ts",
     "ultimateDestination": "packages/ng/src/message/message.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "REFERENCE (ADR-064). Reimplemented on UBaseComponent with text/escape inputs, direct-child #container/#icon/#closeicon template queries, pt/ptOptions via UBind (ADR-077), unstyled and per-instance dt (ADR-085), and u-message-enter-active enter animation class. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Reimplemented on UBaseComponent with text/escape inputs, direct-child #container/#icon/#closeicon template queries (#container replaces text region while keeping icon and close button outside), pt/ptOptions via UBind (ADR-077), unstyled and per-instance dt (ADR-085), and u-message-enter-active / u-message-leave-active transitions with animationend handling. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {
-    "originalPath": "authored",
+    "originalPath": "n/a",
     "ultimateDestination": "packages/ng/src/message/index.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Barrel exporting UMessage and UMessageContainerTemplateContext."
+    "modificationDescription": "ORIGINAL (ADR-064). Barrel exporting UMessage and UMessageContainerTemplateContext; no corresponding barrel exists in packages/primeng/src/message/."
   }
 ]

@@ -19,6 +19,7 @@ Scoped sample only; not platform completeness.
 - [Input text styles](uixstyles.inputtext.md)
 - [Knob styles](uixstyles.knob.md)
 - [Menu styles](uixstyles.menu.md)
+- [Message styles](uixstyles.message.md)
 - [Paginator styles](uixstyles.paginator.md)
 - [RadioButton styles](uixstyles.radiobutton.md)
 - [Rating styles](uixstyles.rating.md)

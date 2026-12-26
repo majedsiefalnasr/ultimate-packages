@@ -4,7 +4,15 @@ Scope: vue-overlays-notifications; source revision: ce6cb351653cbbb19cc0b0246942
 
 Global completeness: not asserted.
 
-Scoped reconciliation passed.
+disposition: packages/vue/src/drawer/drawer.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/vue/src/popover/popover.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/vue/src/confirm-dialog/confirm-dialog.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/vue/src/confirm-popup/confirm-popup.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/vue/src/dynamic-dialog/dynamic-dialog.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/vue/src/toast/toast.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/vue/src/inline-message/inline-message.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/vue/src/block-ui/block-ui.api.mdx: Expected exactly one record owner or reasoned disposition
+evidence: vue.block-ui: packages/vue/src/block-ui/BlockUI.vue: Source anchor not found
 
 Pending references:
 package.ultimate.vue-core.base: ticket-150: Detailed inventory remains owned by [#150](https://github.com/majedsiefalnasr/ultimate-packages/issues/150). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.

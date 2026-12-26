@@ -2,6 +2,7 @@ import {
   AfterViewChecked,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   OnDestroy,
   OnInit,
   TemplateRef,
@@ -13,10 +14,22 @@ import {
   input,
   output,
   signal,
+  viewChild,
 } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 import { UBaseComponent, UBind } from "@ultimate/ng-core";
 import { messageStyleModule } from "./message-style";
+
+/** Fallback timeout in ms when a CSS leave animation never fires `animationend`. */
+const LEAVE_FALLBACK_MS = 200;
+
+function hasCssAnimation(el: HTMLElement): boolean {
+  if (typeof getComputedStyle !== "function") return false;
+  const style = getComputedStyle(el);
+  const name = style.animationName ?? "";
+  const duration = parseFloat(style.animationDuration ?? "0");
+  return name !== "" && name !== "none" && duration > 0;
+}
 
 /** Context passed to the custom `#container` template override. */
 export interface UMessageContainerTemplateContext {
@@ -30,9 +43,11 @@ export interface UMessageContainerTemplateContext {
  *
  * Supports content projection (recommended) as well as PrimeNG's `text`/`escape`
  * inputs, custom `#container`/`#icon`/`#closeicon` templates (direct children
- * only), `pt`/`ptOptions` (ADR-077), `unstyled` and per-instance `dt`
- * (ADR-085), shared structural styles (`@ultimate/uix-styles/message`, ADR-082),
- * and the `u-message-enter-active` enter transition class on mount.
+ * only; `#container` replaces the text region while keeping icon and close
+ * button outside it, matching PrimeNG), `pt`/`ptOptions` (ADR-077), `unstyled`
+ * and per-instance `dt` (ADR-085), shared structural styles
+ * (`@ultimate/uix-styles/message`, ADR-082), and enter/leave animation classes
+ * (`u-message-enter-active` / `u-message-leave-active`).
  */
 @Component({
   standalone: true,
@@ -41,33 +56,35 @@ export interface UMessageContainerTemplateContext {
   template: `
     @if (visible()) {
       <div
+        #rootEl
         [uBind]="ptm('root')"
         [class]="cx('root', { severity: severity() })"
-        [class.u-message-enter-active]="!isUnstyled()"
+        [class.u-message-enter-active]="!isUnstyled() && !leaving()"
+        [class.u-message-leave-active]="!isUnstyled() && leaving()"
         role="alert"
         aria-live="polite"
         [attr.data-severity]="severity()"
         [attr.data-p]="dataP()"
       >
         <div [uBind]="ptm('contentWrapper')" [class]="cx('contentWrapper')">
-          @if (containerTemplate(); as template) {
-            <ng-container
-              [ngTemplateOutlet]="template"
-              [ngTemplateOutletContext]="{ closeCallback: closeCallback }"
-            ></ng-container>
-          } @else {
-            <div [uBind]="ptm('content')" [class]="cx('content')" [attr.data-p]="dataP()">
-              @if (iconTemplate(); as template) {
-                <ng-container [ngTemplateOutlet]="template"></ng-container>
-              }
-              @if (icon()) {
-                <i
-                  [uBind]="ptm('icon')"
-                  [class]="cx('icon') ? cx('icon') + ' ' + icon() : icon()"
-                  [attr.data-p]="dataP()"
-                  aria-hidden="true"
-                ></i>
-              }
+          <div [uBind]="ptm('content')" [class]="cx('content')" [attr.data-p]="dataP()">
+            @if (iconTemplate(); as template) {
+              <ng-container [ngTemplateOutlet]="template"></ng-container>
+            }
+            @if (icon()) {
+              <i
+                [uBind]="ptm('icon')"
+                [class]="iconClass()"
+                [attr.data-p]="dataP()"
+                aria-hidden="true"
+              ></i>
+            }
+            @if (containerTemplate(); as template) {
+              <ng-container
+                [ngTemplateOutlet]="template"
+                [ngTemplateOutletContext]="{ closeCallback: closeCallback }"
+              ></ng-container>
+            } @else {
               @if (text() && !escape()) {
                 <span
                   [uBind]="ptm('text')"
@@ -83,37 +100,37 @@ export interface UMessageContainerTemplateContext {
               <span [uBind]="ptm('text')" [class]="cx('text')" [attr.data-p]="dataP()">
                 <ng-content></ng-content>
               </span>
-              @if (closable()) {
-                <button
-                  type="button"
-                  [uBind]="ptm('closeButton')"
-                  [class]="cx('closeButton')"
-                  [attr.aria-label]="closeAriaLabel()"
-                  [attr.data-p]="dataP()"
-                  (click)="close($event)"
-                >
-                  @if (closeIconTemplate(); as template) {
-                    <ng-container [ngTemplateOutlet]="template"></ng-container>
-                  } @else if (closeIcon()) {
-                    <i
-                      [uBind]="ptm('closeIcon')"
-                      [class]="cx('closeIcon') ? cx('closeIcon') + ' ' + closeIcon() : closeIcon()"
-                      [attr.data-p]="dataP()"
-                      aria-hidden="true"
-                    ></i>
-                  } @else {
-                    <span
-                      [uBind]="ptm('closeIcon')"
-                      [class]="cx('closeIcon')"
-                      [attr.data-p]="dataP()"
-                      aria-hidden="true"
-                      >&times;</span
-                    >
-                  }
-                </button>
-              }
-            </div>
-          }
+            }
+            @if (closable()) {
+              <button
+                type="button"
+                [uBind]="ptm('closeButton')"
+                [class]="cx('closeButton')"
+                [attr.aria-label]="closeAriaLabel()"
+                [attr.data-p]="dataP()"
+                (click)="close($event)"
+              >
+                @if (closeIconTemplate(); as template) {
+                  <ng-container [ngTemplateOutlet]="template"></ng-container>
+                } @else if (closeIcon()) {
+                  <i
+                    [uBind]="ptm('closeIcon')"
+                    [class]="closeIconClass()"
+                    [attr.data-p]="dataP()"
+                    aria-hidden="true"
+                  ></i>
+                } @else {
+                  <span
+                    [uBind]="ptm('closeIcon')"
+                    [class]="cx('closeIcon')"
+                    [attr.data-p]="dataP()"
+                    aria-hidden="true"
+                    >&times;</span
+                  >
+                }
+              </button>
+            }
+          </div>
         </div>
       </div>
     }
@@ -127,6 +144,7 @@ export class UMessage extends UBaseComponent implements OnInit, OnDestroy, After
   protected override readonly styleModule = messageStyleModule;
 
   private readonly bindDirective = inject(UBind, { self: true });
+  private readonly rootEl = viewChild<ElementRef<HTMLElement>>("rootEl");
 
   /** Severity level of the message. */
   severity = input<"success" | "info" | "warn" | "error" | "secondary" | "contrast">("info");
@@ -159,20 +177,29 @@ export class UMessage extends UBaseComponent implements OnInit, OnDestroy, After
   });
 
   protected readonly visible = signal(true);
+  protected readonly leaving = signal(false);
   protected readonly isUnstyled = computed(() => this.$unstyled());
   protected readonly dataP = computed(() => this.severity() || null);
+  protected readonly iconClass = computed(() =>
+    [this.cx("icon"), this.icon()].filter(Boolean).join(" ")
+  );
+  protected readonly closeIconClass = computed(() =>
+    [this.cx("closeIcon"), this.closeIcon()].filter(Boolean).join(" ")
+  );
 
   protected readonly closeCallback = (event: Event): void => {
     this.close(event);
   };
 
   private autoCloseTimer?: ReturnType<typeof setTimeout>;
+  private leaveTimer?: ReturnType<typeof setTimeout>;
+  private stopAnimationListener?: () => void;
 
   override ngOnInit(): void {
     super.ngOnInit();
     const life = this.life();
     if (life) {
-      this.autoCloseTimer = setTimeout(() => this.visible.set(false), life);
+      this.autoCloseTimer = setTimeout(() => this.startLeave(), life);
     }
   }
 
@@ -184,10 +211,44 @@ export class UMessage extends UBaseComponent implements OnInit, OnDestroy, After
     if (this.autoCloseTimer) {
       clearTimeout(this.autoCloseTimer);
     }
+    this.clearLeave();
   }
 
   protected close(event: Event): void {
-    this.visible.set(false);
+    if (this.leaving()) return;
     this.onClose.emit({ originalEvent: event });
+    this.startLeave();
+  }
+
+  private startLeave(): void {
+    if (!this.visible()) return;
+    const el = this.rootEl()?.nativeElement;
+    if (this.isUnstyled() || !el || !hasCssAnimation(el)) {
+      this.finishLeave();
+      return;
+    }
+    this.leaving.set(true);
+    const onEnd = (event?: Event) => {
+      if (event && event.target !== el) return;
+      this.finishLeave();
+    };
+    el.addEventListener("animationend", onEnd);
+    this.stopAnimationListener = () => el.removeEventListener("animationend", onEnd);
+    this.leaveTimer = setTimeout(() => onEnd(), LEAVE_FALLBACK_MS);
+  }
+
+  private finishLeave(): void {
+    this.clearLeave();
+    this.leaving.set(false);
+    this.visible.set(false);
+  }
+
+  private clearLeave(): void {
+    if (this.leaveTimer) {
+      clearTimeout(this.leaveTimer);
+      this.leaveTimer = undefined;
+    }
+    this.stopAnimationListener?.();
+    this.stopAnimationListener = undefined;
   }
 }

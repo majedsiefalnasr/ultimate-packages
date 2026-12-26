@@ -41,6 +41,14 @@ describe("UMessage", () => {
       />
     );
     expect(screen.getByTestId("fn-content")).toHaveTextContent("warn");
+
+    rerender(<UMessage content={null}>Fallback</UMessage>);
+    expect(screen.getByText("Fallback")).toBeInTheDocument();
+    expect(container.querySelector(".u-message-icon")).toBeInTheDocument();
+
+    rerender(<UMessage content={false}>Fallback False</UMessage>);
+    expect(screen.getByText("Fallback False")).toBeInTheDocument();
+    expect(container.querySelector(".u-message-icon")).toBeInTheDocument();
   });
 
   it("does not render a close button when closable is false", () => {
@@ -82,13 +90,16 @@ describe("UMessage", () => {
     expect(screen.getByTestId("custom-icon")).toBeInTheDocument();
   });
 
-  it("row 6 and 7: forwards pt, ptOptions, and HTML attributes to sections", () => {
+  it("row 6: forwards pt and HTML attributes to sections", () => {
     const { container } = render(
       <UMessage
         id="msg-1"
         closable
         pt={{
-          root: { "data-r": "1" },
+          root: ({ props }: { props: { severity?: string } }) => ({
+            "data-r": "1",
+            "data-pt-severity": String(props.severity),
+          }),
           contentWrapper: { "data-w": "1" },
           content: { "data-c": "1" },
           icon: { "data-i": "1" },
@@ -104,6 +115,7 @@ describe("UMessage", () => {
     const root = screen.getByRole("alert");
     expect(root).toHaveAttribute("id", "msg-1");
     expect(root).toHaveAttribute("data-r", "1");
+    expect(root).toHaveAttribute("data-pt-severity", "info");
     expect(root).toHaveAttribute("data-pc-name", "message");
     expect(container.querySelector(".u-message-content-wrapper")).toHaveAttribute("data-w", "1");
     expect(container.querySelector(".u-message-content")).toHaveAttribute("data-c", "1");

@@ -89,7 +89,7 @@ describe("UMessage", () => {
     expect(messageStyleModule.css).toContain(".u-message-leave-active");
   });
 
-  it("row 6 and 7: forwards attributes, pt, and ptOptions to sections", () => {
+  it("row 6: forwards attributes and pt to sections", () => {
     const wrapper = mount(UMessage, {
       attrs: { id: "msg-1" },
       props: {

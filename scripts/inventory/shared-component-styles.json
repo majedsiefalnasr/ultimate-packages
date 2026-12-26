@@ -240,6 +240,10 @@
         {
           "subpath": "./virtualscroller",
           "source": "packages/uix-styles/src/virtualscroller/index.ts"
+        },
+        {
+          "subpath": "./message",
+          "source": "packages/uix-styles/src/message/index.ts"
         }
       ]
     }
@@ -1397,6 +1401,41 @@
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.message",
+      "name": "Message styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for the message component across Angular, React and Vue (ADR-082).",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. Available at the subpath @ultimate/uix-styles/message only. Selectors: .u-message, .u-message-content-wrapper, .u-message-content, .u-message-icon, .u-message-text, .u-message-close-button, .u-message-close-icon, severity modifiers, .u-message-enter-active, .u-message-leave-active, and @keyframes u-animate-message-enter/leave. Omits outlined, simple, sm and lg rules because current UMessage APIs do not expose size or variant.",
+      "files": ["packages/uix-styles/src/message/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/message#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/message/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/message/index.ts",
+          "contains": ".u-message-content-wrapper {"
+        },
+        {
+          "path": "packages/uix-styles/src/message/index.ts",
+          "contains": "@keyframes u-animate-message-enter"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for Message styles is present and consumed by Angular, React and Vue message style modules (ticket #261)."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no product tests or browser checks. Test files under packages/uix-styles/test exist but their presence is not a passing result here."
         }
       ]
     }

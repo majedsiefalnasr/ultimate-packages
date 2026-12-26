@@ -130,7 +130,12 @@ describe("UMessage", () => {
           <ng-template #closeicon><span class="custom-close">X</span></ng-template>
           Body
         </u-message>
-        <u-message id="container" (onClose)="closed = true">
+        <u-message
+          id="container"
+          icon="pi pi-info-circle"
+          [closable]="true"
+          (onClose)="closed = true"
+        >
           <ng-template #container let-closeCallback="closeCallback">
             <div class="custom-container">
               <button class="custom-btn" (click)="closeCallback($event)">Dismiss</button>
@@ -146,6 +151,8 @@ describe("UMessage", () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector("#icons .custom-icon")?.textContent).toBe("!");
     expect(fixture.nativeElement.querySelector("#icons .custom-close")?.textContent).toBe("X");
+    expect(fixture.nativeElement.querySelector("#container .u-message-icon")).toBeTruthy();
+    expect(fixture.nativeElement.querySelector("#container .u-message-close-button")).toBeTruthy();
     const dismiss = fixture.nativeElement.querySelector(
       "#container .custom-btn"
     ) as HTMLButtonElement;
@@ -156,11 +163,11 @@ describe("UMessage", () => {
     expect(fixture.nativeElement.querySelector("#container .u-message")).toBeFalsy();
   });
 
-  it("row 5: applies enter transition class on mount", () => {
+  it("row 5: applies enter transition class on mount and leave class until animationend", () => {
     @Component({
       standalone: true,
       imports: [UMessage],
-      template: `<u-message>Animated</u-message>`,
+      template: `<u-message [closable]="true">Animated</u-message>`,
     })
     class HostComponent {}
     const fixture = TestBed.createComponent(HostComponent);
@@ -169,9 +176,30 @@ describe("UMessage", () => {
     expect(root.classList.contains("u-message-enter-active")).toBe(true);
     expect(messageStyleModule.css).toContain("@keyframes u-animate-message-enter");
     expect(messageStyleModule.css).toContain("@keyframes u-animate-message-leave");
+
+    const orig = globalThis.getComputedStyle;
+    globalThis.getComputedStyle = ((el: Element) => ({
+      ...orig(el),
+      animationName: "u-animate-message-leave",
+      animationDuration: "0.15s",
+    })) as typeof getComputedStyle;
+    try {
+      const btn = fixture.nativeElement.querySelector(
+        ".u-message-close-button"
+      ) as HTMLButtonElement;
+      btn.click();
+      fixture.detectChanges();
+      expect(root.classList.contains("u-message-leave-active")).toBe(true);
+      expect(root.classList.contains("u-message-enter-active")).toBe(false);
+      root.dispatchEvent(new Event("animationend"));
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector(".u-message")).toBeFalsy();
+    } finally {
+      globalThis.getComputedStyle = orig;
+    }
   });
 
-  it("row 6 and 7: applies pt and ptOptions to sections", () => {
+  it("row 6: applies pt to sections", () => {
     @Component({
       standalone: true,
       imports: [UMessage],

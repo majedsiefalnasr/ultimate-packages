@@ -70,7 +70,9 @@ export const UMessage = React.forwardRef<HTMLDivElement, UMessageProps>(
       styleModule: messageStyleModule,
       unstyled,
     });
-    const { ptm } = createPassThrough("message", { props: { ...props, pt, ptOptions } });
+    // `pt` functions receive the props with the default severity applied.
+    const passThroughProps = { ...props, severity, pt, ptOptions };
+    const { ptm } = createPassThrough("message", { props: passThroughProps });
     const mergeProps = useMergeProps();
     const [visible, setVisible] = React.useState(true);
 
@@ -93,12 +95,12 @@ export const UMessage = React.forwardRef<HTMLDivElement, UMessageProps>(
 
     if (!visible) return null;
 
-    const customContent =
-      content !== undefined
-        ? typeof content === "function"
-          ? content(props)
-          : content
-        : undefined;
+    const hasCustomContent = Boolean(content);
+    const customContent = hasCustomContent
+      ? typeof content === "function"
+        ? content({ ...props, severity })
+        : content
+      : undefined;
     const messageText = text ?? children;
 
     return (
@@ -117,7 +119,7 @@ export const UMessage = React.forwardRef<HTMLDivElement, UMessageProps>(
           ptm("root")
         )}
       >
-        {content !== undefined ? (
+        {hasCustomContent ? (
           customContent
         ) : (
           <div {...mergeProps({ className: cx("contentWrapper") }, ptm("contentWrapper"))}>

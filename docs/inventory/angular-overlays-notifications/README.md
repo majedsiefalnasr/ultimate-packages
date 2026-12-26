@@ -6,6 +6,8 @@ Source revision: `02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage, not platform closeout, parity or defect-free certification.
 
+**Current-source overlay (#261):** The Message detail ([angular.message](angular.message.md)) describes the ticket source, not the historical pinned revision; other records and the JSON `revision` are unchanged. Validation is regenerated against the current checkout, so its results may include files added since that revision. No browser verification is claimed.
+
 ## Authorship and ownership
 
 Edit `scripts/inventory/angular-overlays-notifications.json`, not generated details. The existing

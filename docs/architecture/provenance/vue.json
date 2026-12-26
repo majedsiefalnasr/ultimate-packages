@@ -513,7 +513,7 @@
     "originalPath": "src/message/index.ts",
     "ultimateDestination": "packages/vue/src/message/message-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Imports shared structural CSS from @ultimate/uix-styles/message (ADR-082) and maps Ultimate DOM class slots (contentWrapper, content, icon, text, closeButton, closeIcon). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared structural CSS from @ultimate/uix-styles/message (ADR-082) and maps Ultimate DOM class slots (contentWrapper, content, icon, text, closeButton, closeIcon). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {
     "originalPath": "src/toast/index.ts",
@@ -1574,19 +1574,19 @@
   {
     "originalPath": "packages/primevue/src/message/BaseMessage.vue",
     "ultimateDestination": "packages/vue/src/message/BaseMessage.ts",
-    "modificationStatus": "reference-derived",
+    "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064). Extends createBaseComponent inheriting pt/ptOptions (ADR-077) and unstyled/dt (ADR-085). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {
     "originalPath": "packages/primevue/src/message/Message.vue",
     "ultimateDestination": "packages/vue/src/message/Message.vue",
-    "modificationStatus": "reference-derived",
+    "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064). Matches assertive/atomic alert semantics, <transition name=\"u-message\" appear>, #container/#icon/#closeicon slots, and ptmi(\"root\") forwarding, while keeping default severity icon classes inside the #icon slot fallback. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {
-    "originalPath": "authored",
+    "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/message/index.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Barrel exporting UMessage and createBaseMessage."
+    "modificationDescription": "ORIGINAL (ADR-064). Barrel exporting UMessage and createBaseMessage; no corresponding barrel exists in packages/primevue/src/message/."
   }
 ]
