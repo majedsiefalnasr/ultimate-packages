@@ -6804,6 +6804,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/progressspinner.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/radiobutton.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -15028,6 +15032,20 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.progressspinner",
+      "package": "package.ultimate.uix-styles",
+      "name": "progressspinner",
+      "files": [
+        "packages/uix-styles/src/progressspinner/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.progressspinner",
+        "tickets": [
+          266
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.radiobutton",
       "package": "package.ultimate.uix-styles",
       "name": "radiobutton",
@@ -19788,6 +19806,18 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./progressspinner",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./progressspinner",
+      "source": "packages/uix-styles/src/progressspinner/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/progressspinner/index.d.mts",
+        "import": "./dist/progressspinner/index.mjs",
+        "default": "./dist/progressspinner/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./inplace",
       "package": "package.ultimate.uix-styles",
       "subpath": "./inplace",
@@ -22515,6 +22545,11 @@
     {
       "id": "package.ultimate.uix-styles.paginator",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressspinner",
+      "batch": "#266",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

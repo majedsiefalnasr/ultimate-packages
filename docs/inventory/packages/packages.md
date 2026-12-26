@@ -569,6 +569,7 @@ Coverage: #146
 - package.ultimate.uix-styles.knob: #146 (pending)
 - package.ultimate.uix-styles.menu: #146 (pending)
 - package.ultimate.uix-styles.paginator: #146 (pending)
+- package.ultimate.uix-styles.progressspinner: #266 (pending)
 - package.ultimate.uix-styles.radiobutton: #146 (pending)
 - package.ultimate.uix-styles.rating: #146 (pending)
 - package.ultimate.uix-styles.slider: #146 (pending)
@@ -610,6 +611,7 @@ Coverage: #146
 - Entry ./virtualscroller: packages/uix-styles/src/virtualscroller/index.ts (manifest)
 - Entry ./divider: packages/uix-styles/src/divider/index.ts (manifest)
 - Entry ./editor: packages/uix-styles/src/editor/index.ts (manifest)
+- Entry ./progressspinner: packages/uix-styles/src/progressspinner/index.ts (manifest)
 - Entry ./inplace: packages/uix-styles/src/inplace/index.ts (manifest)
 
 ## @ultimate/uix-utils

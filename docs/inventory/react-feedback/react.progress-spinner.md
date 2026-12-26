@@ -10,14 +10,16 @@ Displays a spinning progress indicator.
 
 ## Framework surface
 
-UProgressSpinner is forwardRef<HTMLDivElement>; UProgressSpinnerProps strokeWidth="2", fill="none", animationDuration="2s", ariaLabel, className. A busy progressbar contains an SVG circle; animationDuration applies to the SVG. progressSpinnerStyleModule is source-only local CSS and classes. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt.
+UProgressSpinner is forwardRef<UProgressSpinnerRef> with handle { props, getElement }; UProgressSpinnerProps strokeWidth="2", fill="none", animationDuration="2s", ariaLabel, unstyled, pt, ptOptions, plus native div attributes. A busy progressbar contains an SVG circle; animationDuration applies to the SVG; pt covers root, spin and circle. progressSpinnerStyleModule is source-only classes plus the shared @ultimate/uix-styles/progressspinner CSS (100px, four-colour dt() tokens), styled through useComponentBase.
 
 ## Public exports
 
 @ultimate/react#UProgressSpinner
 @ultimate/react/progress-spinner#UProgressSpinner
 @ultimate/react#UProgressSpinnerProps
+@ultimate/react#UProgressSpinnerRef
 @ultimate/react/progress-spinner#UProgressSpinnerProps
+@ultimate/react/progress-spinner#UProgressSpinnerRef
 
 ## Owned source and evidence
 

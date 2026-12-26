@@ -928,5 +928,35 @@
     "ultimateDestination": "packages/react/src/messages/messages.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored Storybook stories for UMessages (React). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/progressspinner/ProgressSpinner.js",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Typed forwardRef adaptation of PrimeReact 10.9.9 ProgressSpinner with imperative handle, root attribute forwarding, pt/ptOptions, and unstyled support (#266). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressspinner/index.ts",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Thin style-module adapter consuming shared @ultimate/uix-styles/progressspinner (ADR-082, derived from @primeuix/styles@2.0.3) with Aura dt() token wiring (ADR-067, ADR-078, #266). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/progress-spinner/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored barrel for @ultimate/react/progress-spinner. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "components/lib/progressspinner/ProgressSpinner.spec.js",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.spec.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Compared with upstream ProgressSpinner.spec.js; no upstream expression retained. Ultimate-authored unit tests for UProgressSpinner (React), including #266 rows 5-13. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.stories.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored Storybook stories for UProgressSpinner (React). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
   }
 ]
