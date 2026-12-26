@@ -1123,6 +1123,29 @@ A wrapper that makes the form controls inside it fill the available width.
 ### ng API
 ### vue API
 
+## FocusTrap
+Category: Misc
+Keeps keyboard focus inside a container by wrapping Tab navigation at its boundaries and redirecting outside focus back in. An attribute directive in Angular and Vue; a wrapper component in React.
+### ng API
+- `uFocusTrapDisabled`: boolean
+### react API
+- `children`: React.ReactNode
+- `autoFocus`: boolean
+- `disabled`: boolean
+- `autoFocusSelector`: string
+- `firstFocusableSelector`: string
+- `lastFocusableSelector`: string
+- `tabIndex`: number
+### vue API
+- `disabled`: boolean
+- `autoFocus`: boolean
+- `autoFocusSelector`: string
+- `firstFocusableSelector`: string
+- `lastFocusableSelector`: string
+- `tabIndex`: number
+- `onFocusIn`: (event: FocusEvent) => void
+- `onFocusOut`: (event: FocusEvent) => void
+
 ## Galleria
 Category: Media
 An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.

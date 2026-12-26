@@ -367,7 +367,7 @@ describe("UDialog", () => {
     const dialogEl = document.querySelector('[role="dialog"]') as HTMLElement;
     const labelledBy = dialogEl.getAttribute("aria-labelledby");
     expect(labelledBy).toBeTruthy();
-    const headerSpan = dialogEl.querySelector("span");
+    const headerSpan = dialogEl.querySelector('span:not([data-u-hidden-focusable="true"])');
     expect(headerSpan!.id).toBe(labelledBy);
   });
 });

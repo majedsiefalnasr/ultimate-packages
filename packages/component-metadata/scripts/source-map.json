@@ -229,6 +229,11 @@
     "ng": ["packages/ng/src/fluid/fluid.ts"],
     "vue": ["packages/vue/src/fluid/BaseFluid.ts", "packages/vue/src/fluid/Fluid.vue"]
   },
+  "FocusTrap": {
+    "ng": ["packages/ng-core/src/focus-trap/focus-trap.ts"],
+    "react": ["packages/react-core/src/focus-trap/focus-trap.tsx"],
+    "vue": ["packages/vue-core/src/focus-trap/focus-trap.ts"]
+  },
   "Galleria": {
     "ng": ["packages/ng/src/galleria/galleria.ts"],
     "react": ["packages/react/src/galleria/galleria.tsx"],

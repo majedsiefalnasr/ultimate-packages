@@ -522,8 +522,8 @@
       "id": "ngcore.focus-trap",
       "name": "Focus trap directive",
       "framework": "angular",
-      "purpose": "Directive that wraps Tab and Shift+Tab focus inside its host element.",
-      "surface": "See [authored signatures and interpretation](README.md). Root export UFocusTrap, selector [uFocusTrap], input uFocusTrapDisabled. It uses the focusable element query from the uix-utils DOM utilities.",
+      "purpose": "Directive that wraps Tab and Shift+Tab focus inside its host and redirects outside focus through hidden sentinel elements.",
+      "surface": "See [authored signatures and interpretation](README.md). Root export UFocusTrap, selector [uFocusTrap], input uFocusTrapDisabled. Its hidden sentinels use the shared u-hidden-accessible utility and are guarded from server rendering.",
       "files": [
         "packages/ng-core/src/focus-trap/index.ts",
         "packages/ng-core/src/focus-trap/focus-trap.ts"

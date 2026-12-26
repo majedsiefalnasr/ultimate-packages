@@ -6,11 +6,11 @@ Framework: angular; availability: public
 
 ## Authored interpretation
 
-Directive that wraps Tab and Shift+Tab focus inside its host element.
+Directive that wraps Tab and Shift+Tab focus inside its host and redirects outside focus through hidden sentinel elements.
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). Root export UFocusTrap, selector [uFocusTrap], input uFocusTrapDisabled. It uses the focusable element query from the uix-utils DOM utilities.
+See [authored signatures and interpretation](README.md). Root export UFocusTrap, selector [uFocusTrap], input uFocusTrapDisabled. Its hidden sentinels use the shared u-hidden-accessible utility and are guarded from server rendering.
 
 ## Public exports
 

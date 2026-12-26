@@ -99,7 +99,7 @@
     "originalPath": "packages/primeng/src/focustrap/focustrap.ts",
     "ultimateDestination": "packages/ng-core/src/focus-trap/focus-trap.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. FocusTrap→UFocusTrap, selector [pFocusTrap]→[uFocusTrap], Tab/Shift+Tab cycling implemented via @ultimate/uix-utils/dom's existing getFocusableElements helper (reused, not duplicated), respecting a uFocusTrapDisabled input."
+    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. FocusTrap→UFocusTrap, selector [pFocusTrap]→[uFocusTrap], Tab/Shift+Tab cycling implemented via @ultimate/uix-utils/dom's existing getFocusableElements helper (reused, not duplicated), respecting a uFocusTrapDisabled input. Updated in #257 to add hidden sentinel spans that redirect outside focus into the host and remove/recreate them on uFocusTrapDisabled changes."
   },
   {
     "originalPath": "n/a",
