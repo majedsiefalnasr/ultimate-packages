@@ -65,6 +65,7 @@ const alias = {
   "@ultimate/uix-styles/dialog": distEntry("uix-styles", "dialog/index.mjs"),
   "@ultimate/uix-styles/menu": distEntry("uix-styles", "menu/index.mjs"),
   "@ultimate/uix-styles/imagecompare": distEntry("uix-styles", "imagecompare/index.mjs"),
+  "@ultimate/uix-styles/inplace": distEntry("uix-styles", "inplace/index.mjs"),
 };
 
 const workDir = mkdtempSync(join(tmpdir(), "verify-tree-shaking-"));
