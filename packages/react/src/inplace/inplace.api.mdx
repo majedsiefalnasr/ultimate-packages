@@ -17,12 +17,19 @@ A region that shows display content and switches to edit content on activation.
 - **active** (type boolean &#124; undefined, optional, default false)
 - **disabled** (type boolean &#124; undefined, optional, default false)
 - **preventClick** (type boolean &#124; undefined, optional, default false)
+- **closable** (type boolean &#124; undefined, optional, default false)
+- **closeIcon** (type React.ReactNode, optional)
+- **closeAriaLabel** (type string &#124; undefined, optional, default "Close")
+- **tabIndex** (type number &#124; undefined, optional, default 0)
+- **ariaLabel** (type string &#124; undefined, optional)
 - **display** (type React.ReactNode, optional)
 - **children** (type (closeCallback: (event?: React.SyntheticEvent) =&#62; void) =&#62; React.ReactNode, optional)
-- **className** (type string &#124; undefined, optional)
+- **unstyled** (type boolean &#124; undefined, optional)
+- **pt** (type PassThrough &#124; undefined, optional)
+- **ptOptions** (type PassThroughOptions &#124; undefined, optional)
 
 ## Events
 
 - **onToggle** (callback-prop, semantic id toggle): &#123; originalEvent, value &#125; where value is the new active state.
-- **onOpen** (callback-prop, semantic id open): The React.SyntheticEvent that opened it.
-- **onClose** (callback-prop, semantic id close): The React.SyntheticEvent that closed it.
+- **onOpen** (callback-prop, semantic id open): The React.SyntheticEvent that opened it, or undefined.
+- **onClose** (callback-prop, semantic id close): The React.SyntheticEvent that closed it, or undefined.

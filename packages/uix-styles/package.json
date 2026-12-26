@@ -163,6 +163,11 @@
       "types": "./dist/editor/index.d.mts",
       "import": "./dist/editor/index.mjs",
       "default": "./dist/editor/index.mjs"
+    },
+    "./inplace": {
+      "types": "./dist/inplace/index.d.mts",
+      "import": "./dist/inplace/index.mjs",
+      "default": "./dist/inplace/index.mjs"
     }
   },
   "files": [

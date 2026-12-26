@@ -1,2 +1,2 @@
 export { UInplace } from "./inplace";
-export type { UInplaceProps } from "./inplace";
+export type { UInplaceHandle, UInplaceProps } from "./inplace";
