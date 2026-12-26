@@ -476,8 +476,8 @@
   {
     "originalPath": "src/progressspinner/index.ts",
     "ultimateDestination": "packages/ng/src/progress-spinner/progress-spinner-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 progressspinner, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Thin style-module adapter consuming shared @ultimate/uix-styles/progressspinner (ADR-082, derived from @primeuix/styles@2.0.3 progressspinner, GAP-064 G3-A mapping). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
   },
   {
     "originalPath": "src/metergroup/index.ts",
@@ -1342,5 +1342,23 @@
     "ultimateDestination": "packages/ng/editor/ng-package.json",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored secondary entry point for @ultimate/ng/editor."
+  },
+  {
+    "originalPath": "src/progressspinner/progressspinner.ts",
+    "ultimateDestination": "packages/ng/src/progress-spinner/progress-spinner.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Adapted from PrimeNG 21.1.9 ProgressSpinner with UBaseComponent/UBind pass-through wiring (ADR-077, ADR-080, ADR-085). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressspinner/public_api.ts",
+    "ultimateDestination": "packages/ng/src/progress-spinner/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Compared with upstream public_api.ts; no upstream expression retained. Ultimate-authored barrel for @ultimate/ng/progress-spinner. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressspinner/progressspinner.spec.ts",
+    "ultimateDestination": "packages/ng/src/progress-spinner/progress-spinner.spec.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Compared with upstream progressspinner.spec.ts; no upstream expression retained. Ultimate-authored unit tests for UProgressSpinner (Angular), including #266 rows 11-14. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
   }
 ]

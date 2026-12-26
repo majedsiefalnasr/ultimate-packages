@@ -494,8 +494,8 @@
   {
     "originalPath": "src/progressspinner/index.ts",
     "ultimateDestination": "packages/vue/src/progress-spinner/progress-spinner-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 progressspinner, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Thin style-module adapter consuming shared @ultimate/uix-styles/progressspinner (ADR-082, derived from @primeuix/styles@2.0.3 progressspinner, GAP-064 G3-A mapping). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
   },
   {
     "originalPath": "src/metergroup/index.ts",
@@ -1582,5 +1582,29 @@
     "ultimateDestination": "packages/vue/src/ripple/ripple-style.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored style module wrapper importing shared CSS from @ultimate/uix-styles/ripple (#267, ADR-074, ADR-082)."
+  },
+  {
+    "originalPath": "src/progressspinner/ProgressSpinner.vue",
+    "ultimateDestination": "packages/vue/src/progress-spinner/ProgressSpinner.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Adapted from PrimeVue 4.5.5 ProgressSpinner with ptmi('root'), ptm('spin'), and ptm('circle') bindings (#266). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressspinner/BaseProgressSpinner.vue",
+    "ultimateDestination": "packages/vue/src/progress-spinner/BaseProgressSpinner.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Adapted from PrimeVue 4.5.5 BaseProgressSpinner using createBaseComponent. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/progress-spinner/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored barrel for @ultimate/vue/progress-spinner. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressspinner/ProgressSpinner.spec.js",
+    "ultimateDestination": "packages/vue/src/progress-spinner/progress-spinner.spec.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Compared with upstream ProgressSpinner.spec.js; no upstream expression retained. Ultimate-authored unit tests for UProgressSpinner (Vue), including #266 rows 5, 6, 11-14. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
   }
 ]

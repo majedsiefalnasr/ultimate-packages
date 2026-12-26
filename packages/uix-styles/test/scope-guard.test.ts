@@ -19,6 +19,7 @@ import { style as inputtextStyle } from "../src/inputtext";
 import { style as knobStyle } from "../src/knob";
 import { style as menuStyle } from "../src/menu";
 import { style as paginatorStyle } from "../src/paginator";
+import { style as progressspinnerStyle } from "../src/progressspinner";
 import { style as ratingStyle } from "../src/rating";
 import { style as sliderStyle } from "../src/slider";
 import { style as tableStyle } from "../src/table";
@@ -86,6 +87,7 @@ describe("component style modules alongside base", () => {
         "knob",
         "menu",
         "paginator",
+        "progressspinner",
         "radiobutton",
         "rating",
         "ripple",
@@ -184,5 +186,9 @@ describe("component style modules alongside base", () => {
 
   it("virtualscroller style uses only .u-scroller* selectors", () => {
     expect(virtualscrollerStyle).not.toMatch(/\.p-virtualscroller/);
+  });
+
+  it("progressspinner style uses only .u-progress-spinner* selectors", () => {
+    expect(progressspinnerStyle).not.toMatch(/\.p-progressspinner/);
   });
 });
