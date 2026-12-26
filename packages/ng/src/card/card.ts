@@ -91,11 +91,21 @@ export class UCard extends UBaseComponent implements UBlockableUI {
   /** Subheader of the card. */
   subheader = input<string>();
 
-  protected readonly headerTemplate = contentChild<TemplateRef<unknown>>("header");
-  protected readonly titleTemplate = contentChild<TemplateRef<unknown>>("title");
-  protected readonly subtitleTemplate = contentChild<TemplateRef<unknown>>("subtitle");
-  protected readonly contentTemplate = contentChild<TemplateRef<unknown>>("content");
-  protected readonly footerTemplate = contentChild<TemplateRef<unknown>>("footer");
+  protected readonly headerTemplate = contentChild<TemplateRef<unknown>>("header", {
+    descendants: false,
+  });
+  protected readonly titleTemplate = contentChild<TemplateRef<unknown>>("title", {
+    descendants: false,
+  });
+  protected readonly subtitleTemplate = contentChild<TemplateRef<unknown>>("subtitle", {
+    descendants: false,
+  });
+  protected readonly contentTemplate = contentChild<TemplateRef<unknown>>("content", {
+    descendants: false,
+  });
+  protected readonly footerTemplate = contentChild<TemplateRef<unknown>>("footer", {
+    descendants: false,
+  });
 
   /** The element a `UBlockUI` blocks when this card is its `target`. */
   getBlockableElement(): HTMLElement {
