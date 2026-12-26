@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount } from "@vue/test-utils";
-import { focusTrapDirective } from "./focus-trap";
+import { focusTrapDirective, type FocusTrapElement } from "./focus-trap";
 
 function template() {
   return `
@@ -159,14 +159,15 @@ describe("v-focustrap", () => {
   it("exposes an imperative autoFocus method on the bound element", () => {
     const wrapper = mount(
       {
-        template: `<div v-focustrap><button id="first">First</button><button id="last">Last</button></div>`,
+        template: `<div v-focustrap="{ firstFocusableSelector: '#last' }"><button id="first">First</button><button id="last">Last</button></div>`,
       },
       { global: { directives: { focustrap: focusTrapDirective } }, attachTo: document.body }
     );
-    const host = wrapper.element as HTMLElement & {
-      $focustrap: { autoFocus(options?: { firstFocusableSelector?: string }): void };
-    };
-    host.$focustrap.autoFocus({ firstFocusableSelector: "#last" });
+    const host = wrapper.element as FocusTrapElement;
+    expect(host.$focustrap).toBeDefined();
+    host.$focustrap?.autoFocus();
+    expect(document.activeElement?.id).toBe("first");
+    host.$focustrap?.autoFocus({ firstFocusableSelector: "#last" });
     expect(document.activeElement?.id).toBe("last");
     wrapper.unmount();
   });
@@ -178,9 +179,7 @@ describe("v-focustrap", () => {
       },
       { global: { directives: { focustrap: focusTrapDirective } }, attachTo: document.body }
     );
-    const host = wrapper.element as HTMLElement & {
-      $focustrap?: { autoFocus(options?: { firstFocusableSelector?: string }): void };
-    };
+    const host = wrapper.element as FocusTrapElement;
     expect(host.$focustrap).toBeDefined();
     host.$focustrap?.autoFocus();
     expect(document.activeElement?.id).toBe("first");

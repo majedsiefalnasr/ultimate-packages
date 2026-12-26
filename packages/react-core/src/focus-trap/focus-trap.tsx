@@ -1,5 +1,9 @@
 import * as React from "react";
-import { getFirstFocusableElement, getLastFocusableElement } from "@ultimate/uix-utils";
+import {
+  getFirstFocusableElement,
+  getFocusTrapBoundary,
+  getLastFocusableElement,
+} from "@ultimate/uix-utils";
 import { useMountEffect } from "../hooks";
 
 export interface FocusTrapProps {
@@ -89,7 +93,7 @@ export const FocusTrap = React.forwardRef<FocusTrapHandle, FocusTrapProps>(funct
     if (!target) return;
     const related = event.relatedTarget;
     const focusable =
-      related === lastRef.current || !target.contains(related)
+      getFocusTrapBoundary(target, related, lastRef.current, "first") === "first"
         ? getFirstFocusableElement(target, computedSelector(firstFocusableSelector))
         : getLastFocusableElement(target, computedSelector(lastFocusableSelector));
     (focusable as HTMLElement | null)?.focus?.();
@@ -100,7 +104,7 @@ export const FocusTrap = React.forwardRef<FocusTrapHandle, FocusTrapProps>(funct
     if (!target) return;
     const related = event.relatedTarget;
     const focusable =
-      related === firstRef.current || !target.contains(related)
+      getFocusTrapBoundary(target, related, firstRef.current, "last") === "last"
         ? getLastFocusableElement(target, computedSelector(lastFocusableSelector))
         : getFirstFocusableElement(target, computedSelector(firstFocusableSelector));
     (focusable as HTMLElement | null)?.focus?.();

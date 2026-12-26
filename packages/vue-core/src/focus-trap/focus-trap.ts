@@ -2,6 +2,7 @@ import {
   createElement,
   focus,
   getFirstFocusableElement,
+  getFocusTrapBoundary,
   getLastFocusableElement,
   isFocusableElement,
 } from "@ultimate/uix-utils/dom";
@@ -61,7 +62,7 @@ function bind(el: HTMLElement, binding: FocusTrapBindingValue): void {
   const onFirstHiddenFocus = (event: FocusEvent) => {
     const related = event.relatedTarget as HTMLElement | null;
     const target =
-      related === state.lastSentinel || !el.contains(related)
+      getFocusTrapBoundary(el, related, state.lastSentinel, "first") === "first"
         ? getFirstFocusableElement(el, getComputedSelector(binding.firstFocusableSelector))
         : getLastFocusableElement(el, getComputedSelector(binding.lastFocusableSelector));
     if (target) focus(target as HTMLElement);
@@ -70,7 +71,7 @@ function bind(el: HTMLElement, binding: FocusTrapBindingValue): void {
   const onLastHiddenFocus = (event: FocusEvent) => {
     const related = event.relatedTarget as HTMLElement | null;
     const target =
-      related === state.firstSentinel || !el.contains(related)
+      getFocusTrapBoundary(el, related, state.firstSentinel, "last") === "last"
         ? getLastFocusableElement(el, getComputedSelector(binding.lastFocusableSelector))
         : getFirstFocusableElement(el, getComputedSelector(binding.firstFocusableSelector));
     if (target) focus(target as HTMLElement);
@@ -111,9 +112,9 @@ function bind(el: HTMLElement, binding: FocusTrapBindingValue): void {
   el.addEventListener("focusout", state.focusOutListener);
 }
 
-function attachPublicApi(el: HTMLElement, binding: FocusTrapBindingValue): void {
+function attachPublicApi(el: HTMLElement): void {
   (el as FocusTrapElement).$focustrap = {
-    autoFocus: (options) => autoElementFocus(el, { ...binding, ...options, autoFocus: true }),
+    autoFocus: (options) => autoElementFocus(el, { ...options, autoFocus: true }),
   };
 }
 
@@ -142,7 +143,7 @@ export const focusTrapDirective = createDirective<FocusTrapBindingValue | undefi
   hooks: {
     mounted(el, binding: DirectiveBinding<FocusTrapBindingValue | undefined>) {
       const value = binding.value ?? {};
-      attachPublicApi(el, value);
+      attachPublicApi(el);
       if (!value.disabled) {
         bind(el, value);
         autoElementFocus(el, value);

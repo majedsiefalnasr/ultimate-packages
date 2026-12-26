@@ -10,7 +10,7 @@ import {
   SimpleChanges,
 } from "@angular/core";
 import { DOCUMENT, isPlatformBrowser } from "@angular/common";
-import { getFocusableElements } from "@ultimate/uix-utils/dom";
+import { getFocusableElements, getFocusTrapBoundary } from "@ultimate/uix-utils/dom";
 import { registerHiddenAccessible } from "@ultimate/uix-styled";
 import { ngCoreStyleSheetFor } from "../basecomponent/style-sheet";
 
@@ -98,20 +98,22 @@ export class UFocusTrap implements OnInit, OnChanges, OnDestroy {
     const host = this.el.nativeElement;
     registerHiddenAccessible(ngCoreStyleSheetFor(this.document));
     this.firstSentinel = this.createSentinel((event) => {
-      const related = event.relatedTarget as HTMLElement | null;
-      const target =
-        related === this.lastSentinel || !host.contains(related)
-          ? this.getBoundaryElements()?.first
-          : this.getBoundaryElements()?.last;
-      target?.focus();
+      const boundary = getFocusTrapBoundary(
+        host,
+        event.relatedTarget as Node | null,
+        this.lastSentinel,
+        "first"
+      );
+      this.getBoundaryElements()?.[boundary].focus();
     });
     this.lastSentinel = this.createSentinel((event) => {
-      const related = event.relatedTarget as HTMLElement | null;
-      const target =
-        related === this.firstSentinel || !host.contains(related)
-          ? this.getBoundaryElements()?.last
-          : this.getBoundaryElements()?.first;
-      target?.focus();
+      const boundary = getFocusTrapBoundary(
+        host,
+        event.relatedTarget as Node | null,
+        this.firstSentinel,
+        "last"
+      );
+      this.getBoundaryElements()?.[boundary].focus();
     });
     host.prepend(this.firstSentinel);
     host.append(this.lastSentinel);

@@ -33,7 +33,13 @@
     "originalPath": "src/dom/index.ts",
     "ultimateDestination": "packages/uix-utils/src/dom/index.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Copy of @primeuix/utils src/dom/index.ts with one added export: `ConnectedOverlayScrollHandler` from `./helpers/ConnectedOverlayScrollHandler`, the shared scroll handler the Angular, React and Vue ColorPicker use (#206, ADR-104). Every other export is upstream's."
+    "modificationDescription": "Copy of @primeuix/utils src/dom/index.ts with added exports for `ConnectedOverlayScrollHandler` (#206, ADR-104) and `getFocusTrapBoundary`, shared by the Angular, React and Vue FocusTrap implementations (#257). Every other export is upstream's."
+  },
+  {
+    "originalPath": "PrimeNG 21.1.9 focustrap/focustrap.ts; PrimeReact 10.9.9 focustrap/FocusTrap.js; PrimeVue 4.5.5 focustrap/FocusTrap.js",
+    "ultimateDestination": "packages/uix-utils/src/dom/methods/getFocusTrapBoundary.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Extracts the common boundary decision from Ultimate's three FocusTrap implementations (#257): outside or opposite-sentinel focus selects the entered boundary, while internal focus selects the opposite boundary."
   },
   {
     "originalPath": "packages/primeng/src/dom/connectedoverlayscrollhandler.ts",
