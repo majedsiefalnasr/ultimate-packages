@@ -567,7 +567,7 @@
     "originalPath": "src/inplace/index.ts",
     "ultimateDestination": "packages/vue/src/inplace/inplace-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 inplace, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B2, PX-B5."
+    "modificationDescription": "Thin adapter importing the shared @ultimate/uix-styles/inplace structural CSS (ADR-082, ADR-112, ticket #259) and defining Vue's class map; originally ported from @primeuix/styles@2.0.3 inplace per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B2, PX-B5."
   },
   {
     "originalPath": "src/panel/index.ts",

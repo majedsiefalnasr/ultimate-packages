@@ -800,3 +800,10 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values i
 - **React (`packages/react/src/ripple/`).** New standalone `URipple` primitive (`React.memo(React.forwardRef)`) gated by `UltimateConfigProvider`, using `pointerdown` host sizing/positioning, `animationend` + 401ms timeout cleanup, imperative ref handle (`props`, `getInk`, `getTarget`), root ink `pt`/`ptOptions`, host class restoration, and shared structural CSS.
 - **Vue (`packages/vue/src/ripple/`).** Keeps custom directive form `v-ripple` (ADR-034); adds reactive `ultimateConfig.ripple` gating, host/ink markers (`.u-ripple`, `data-u-ripple="true"`, `data-u-ink="true"`, `data-u-ink-active`, `data-uc-name="ripple"`), `registerComponentStyle("ripple", rippleStyleModule)`, root ink `pt`/`ptOptions` resolved at creation, and class restoration on directive updates.
 - **Source reclassification:** `docs/architecture/research/phase4/batch7/ripple-267-source-classification.md` (frozen `ripple.md` untouched).
+
+### Inplace (#259)
+
+Ticket #259 (spec #167) closes the Inplace gap rows (ADR-112). The frozen report `docs/architecture/research/phase4/batch2/inplace.md` is unchanged.
+
+- The structural CSS moved from the Angular and Vue style modules to `@ultimate/uix-styles/inplace` (ADR-082), and React now uses it too. ADR-064 class: COPY of the `@primeuix/styles` 2.0.3 inplace rules with selectors adapted to Ultimate's DOM.
+- The React close-button rules appended in `packages/react/src/inplace/inplace-style.ts` and the added component behavior are Ultimate-authored, with PrimeReact 10.9.9 and PrimeVue 4.5.5 as behavior references.

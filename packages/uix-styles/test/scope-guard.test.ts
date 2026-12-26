@@ -79,6 +79,7 @@ describe("component style modules alongside base", () => {
         "iconfield",
         "iftalabel",
         "imagecompare",
+        "inplace",
         "inputgroup",
         "inputnumber",
         "inputtext",

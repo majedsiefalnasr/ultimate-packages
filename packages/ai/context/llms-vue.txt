@@ -588,6 +588,7 @@ A region that shows display content and switches to edit content on activation.
 - `active`: Boolean
 - `disabled`: Boolean
 - `preventClick`: Boolean
+- `displayProps`: Record<string, unknown>
 - event `open` (emit)
 - event `close` (emit)
 - event `update:active` (emit)
