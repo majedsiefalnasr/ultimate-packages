@@ -25,6 +25,10 @@ const css = /*css*/ `
 .u-messages .u-message-icon {
   flex-shrink: 0;
 }
+.u-messages .u-message-summary:empty,
+.u-messages .u-message-detail:empty {
+  display: none;
+}
 .u-messages .u-message-summary {
   font-weight: dt('message.text.font.weight');
   font-size: dt('message.text.sm.font.size');

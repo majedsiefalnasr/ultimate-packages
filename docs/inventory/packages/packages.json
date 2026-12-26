@@ -5570,6 +5570,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/messages/messages.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/meter-group/meter-group.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
