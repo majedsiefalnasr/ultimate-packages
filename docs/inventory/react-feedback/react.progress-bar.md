@@ -10,7 +10,7 @@ Displays a determinate or indeterminate progress indicator.
 
 ## Framework surface
 
-UProgressBar is forwardRef<HTMLDivElement>; UProgressBarProps value=0, showValue=true, unit="%", mode="determinate" or "indeterminate", className. Determinate renders width directly from value, without clamping, and aria-valuenow; indeterminate omits value and label. role=progressbar with min 0 and max 100. progressBarStyleModule is source-only local CSS and classes. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt.
+UProgressBar is forwardRef<HTMLDivElement>; UProgressBarProps value (number or null, no default), showValue=true, unit="%", mode="determinate" or "indeterminate", displayValueTemplate, color, className, unstyled, pt (root, value, label, container), ptOptions, and native div attributes. The label is hidden without a value; the determinate fill is value percent wide, with no inline width without a value. Indeterminate mode renders a container around the value. role=progressbar with min 0, max 100 and aria-valuenow whenever value is set. CSS comes from @ultimate/uix-styles/progressbar; componentName "progressbar". No per-instance dt (ADR-085).
 
 ## Public exports
 

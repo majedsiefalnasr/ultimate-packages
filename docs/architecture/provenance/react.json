@@ -296,14 +296,14 @@
   {
     "originalPath": "components/lib/organizationchart/OrganizationChart.js",
     "ultimateDestination": "packages/react/src/organization-chart/organization-chart.tsx",
-    "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Batch 3 framework-native OrganizationChart; behavior referenced from the pinned PrimeReact 10.9.9 source; disclosed cuts remain excluded."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Component behaviour is reimplemented with reference to the pinned source; the chevron-up and chevron-down path data are copied from PrimeVue 4.5.5 packages/icons (#264). Batch 3 framework-native OrganizationChart; behavior referenced from the pinned PrimeReact 10.9.9 source;"
   },
   {
-    "originalPath": "n/a",
+    "originalPath": "@primeuix/styles@2.0.3 organizationchart",
     "ultimateDestination": "packages/react/src/organization-chart/organization-chart-style.ts",
-    "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored OrganizationChart test, story, barrel, or structural style."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). The style module composes @ultimate/uix-styles/organizationchart (ADR-082), whose node and toggle rules come from @primeuix/styles 2.0.3; the layout and token connectors are Ultimate's (#264). The children-rows rule is local because only React chunks rows."
   },
   {
     "originalPath": "n/a",
@@ -928,5 +928,23 @@
     "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored Storybook stories for UProgressSpinner (React). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "components/lib/keyfilter/KeyFilter.js",
+    "ultimateDestination": "packages/react/src/key-filter/key-filter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeReact 10.9.9 KeyFilter.js: single-character masks and keypress, beforeinput (Android), paste and validation logic, exposed as the useKeyFilter hook. ADR-113: onValidate option and no keyfilter prop on the input components."
+  },
+  {
+    "originalPath": "components/lib/progressbar/ProgressBar.js",
+    "ultimateDestination": "packages/react/src/progress-bar/progress-bar.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, conservative; #265). Keeps PrimeReact 10.9.9 ProgressBar's label condition, displayValueTemplate and color props, inline fill width, and indeterminate container; rewritten in TypeScript on useComponentBase and createPassThrough. The invalid-mode throw is not ported. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "components/lib/progressbar/ProgressBarBase.js",
+    "ultimateDestination": "packages/react/src/progress-bar/progress-bar-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; #265). Keeps the class map of PrimeReact 10.9.9 ProgressBarBase with renamed classes; the CSS comes from @ultimate/uix-styles/progressbar (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
   }
 ]

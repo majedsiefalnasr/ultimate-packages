@@ -210,9 +210,21 @@
     "modificationDescription": "COPY (ADR-064). Retains PrimeNG 21.1.9 host overflow/positioning, disabled ink rule and keyframe declarations with renamed selectors and animation (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   },
   {
+    "originalPath": "src/organizationchart/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/organizationchart/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 organizationchart node and toggle-button rules with adapted selectors, plus Ultimate's flex layout and token connectors (#264). Shared by the React and Vue style modules (ADR-082)."
+  },
+  {
     "originalPath": "src/progressspinner/index.ts",
     "ultimateDestination": "packages/uix-styles/src/progressspinner/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064). @primeuix/styles@2.0.3 progressspinner rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping) and camelCase Aura dt() keys. Shared by the Angular, React and Vue progress-spinner style modules (ADR-082, #266). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressbar/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/progressbar/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 progressbar rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs). Shared by the three progress bar style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
   }
 ]

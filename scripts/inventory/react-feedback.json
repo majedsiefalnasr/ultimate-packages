@@ -283,7 +283,7 @@
       "name": "UProgressBar",
       "framework": "react",
       "purpose": "Displays a determinate or indeterminate progress indicator.",
-      "surface": "UProgressBar is forwardRef<HTMLDivElement>; UProgressBarProps value=0, showValue=true, unit=\"%\", mode=\"determinate\" or \"indeterminate\", className. Determinate renders width directly from value, without clamping, and aria-valuenow; indeterminate omits value and label. role=progressbar with min 0 and max 100. progressBarStyleModule is source-only local CSS and classes. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt.",
+      "surface": "UProgressBar is forwardRef<HTMLDivElement>; UProgressBarProps value (number or null, no default), showValue=true, unit=\"%\", mode=\"determinate\" or \"indeterminate\", displayValueTemplate, color, className, unstyled, pt (root, value, label, container), ptOptions, and native div attributes. The label is hidden without a value; the determinate fill is value percent wide, with no inline width without a value. Indeterminate mode renders a container around the value. role=progressbar with min 0, max 100 and aria-valuenow whenever value is set. CSS comes from @ultimate/uix-styles/progressbar; componentName \"progressbar\". No per-instance dt (ADR-085).",
       "files": [
         "packages/react/src/progress-bar/index.ts",
         "packages/react/src/progress-bar/progress-bar-style.ts",
@@ -734,7 +734,7 @@
       "name": "useKeyFilter",
       "framework": "react",
       "purpose": "Filters input keypress and paste events.",
-      "surface": "useKeyFilter(inputRef, options) returns void. UseKeyFilterOptions accepts pattern?: RegExp | UKeyFilterPattern, validateOnly=false and when=true. UKeyFilterPattern presets are pint, int, pnum, money, num, hex, email, alpha and alphanum. Internal DEFAULT_MASKS and resolveRegex select the regex. Enabled effects attach keypress and paste listeners and remove them on cleanup; keypress validateOnly bypasses filtering, modifiers and Enter bypass too. Keypress tests current value plus key without caret awareness; paste tests individual characters even in validateOnly. Stateful custom regex lastIndex is not reset. No local style module or useComponentBase.",
+      "surface": "useKeyFilter(inputRef, options) returns void. UseKeyFilterOptions accepts pattern?: RegExp | UKeyFilterPattern, validateOnly=false, when=true and onValidate?(valid, event). UKeyFilterPattern presets are pint, int, pnum, money, num, hex, email, alpha and alphanum, each tested against one character. Enabled effects attach keypress, beforeinput, paste and input listeners to an input or textarea and remove them on cleanup. Only the typed key is tested; modifiers and named keys bypass; Android uses beforeinput instead of keypress; validateOnly leaves keys and paste alone and reports the whole value through onValidate. Stateful custom regex lastIndex is not reset. No local style module or useComponentBase.",
       "files": [
         "packages/react/src/key-filter/index.ts",
         "packages/react/src/key-filter/key-filter.ts"
