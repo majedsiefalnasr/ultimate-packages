@@ -118,7 +118,7 @@ Re-baselined rows (`component-metadata`, `react`), measured 2026-12-22 against c
 | packages/uix-styles         | 195.7 KB   | 33               | 0.65 KB             |
 | packages/uix-utils          | 397.4 KB   | 30               | 14.16 KB            |
 | packages/vue-core           | 149.0 KB   | 3                | 10.48 KB            |
-| packages/vue                | 5282.9 KB  | 575              | 132.30 KB           |
+| packages/vue                | 6971.7 KB  | 596              | 150.79 KB           |
 
 ### Coverage
 
