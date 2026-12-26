@@ -56,32 +56,36 @@ describe("UFluid", () => {
     expect(provider.injector.get(U_PARENT_INSTANCE, null)).toBe(provider.componentInstance);
   });
 
-  it("rows 4, 5 and 6: pt, ptOptions, unstyled and native attributes reach the host", () => {
+  it.each([false, true])("rows 4 and 6: pt reaches the host with unstyled=%s", (unstyled) => {
     const fixture = TestBed.createComponent(UFluid);
     fixture.componentRef.setInput("pt", { root: { "data-r": "1", class: "extra" } });
-    fixture.componentRef.setInput("ptOptions", { mergeSections: true });
-    fixture.componentRef.setInput("unstyled", true);
-    fixture.nativeElement.id = "f1";
+    fixture.componentRef.setInput("unstyled", unstyled);
     fixture.detectChanges();
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
     expect(host.dataset.r).toBe("1");
-    expect(host.classList.contains("u-fluid")).toBe(false);
+    expect(host.classList.contains("u-fluid")).toBe(!unstyled);
     expect(host.classList.contains("extra")).toBe(true);
     expect(host.dataset.pcName).toBe("fluid");
     expect(host.dataset.pcSection).toBe("root");
-    expect(host.id).toBe("f1");
   });
 
-  it("row 4: pt preserves the styled root class while adding root attributes", () => {
+  it("row 5: a custom ptOptions merger changes the rendered root attributes", () => {
     const fixture = TestBed.createComponent(UFluid);
-    fixture.componentRef.setInput("pt", { root: { "data-r": "1", class: "extra" } });
+    fixture.componentRef.setInput("pt", { root: { "data-part": "root" } });
     fixture.detectChanges();
+    expect(fixture.nativeElement.getAttribute("data-merged")).toBeNull();
+
+    fixture.componentRef.setInput("ptOptions", {
+      mergeProps: (_global: unknown, self: unknown, datasets: unknown) => ({
+        ...(self as object),
+        ...(datasets as object),
+        "data-merged": "yes",
+      }),
+    });
     fixture.detectChanges();
-    const host = fixture.nativeElement as HTMLElement;
-    expect(host.dataset.r).toBe("1");
-    expect(host.classList.contains("u-fluid")).toBe(true);
-    expect(host.classList.contains("extra")).toBe(true);
+    expect(fixture.nativeElement.getAttribute("data-merged")).toBe("yes");
+    expect(fixture.nativeElement.getAttribute("data-part")).toBe("root");
   });
 
   it("row 7: dt variables are scoped to the instance and follow changes", () => {

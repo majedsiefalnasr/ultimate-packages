@@ -80,17 +80,33 @@ describe("UFluid", () => {
     expect(wrapper.attributes("aria-label")).toBe("Form");
   });
 
-  it("row 4 and 5: pt and ptOptions reach the root", () => {
+  it("row 4: pt reaches the root", () => {
     const wrapper = mount(UFluid, {
       props: {
         pt: { root: { "data-r": "1", class: "extra" } },
-        ptOptions: { mergeSections: true },
       },
     });
     expect(wrapper.attributes("data-r")).toBe("1");
     expect(wrapper.classes()).toEqual(expect.arrayContaining(["extra", "u-fluid"]));
     expect(wrapper.attributes("data-pc-name")).toBe("fluid");
     expect(wrapper.attributes("data-pc-section")).toBe("root");
+  });
+
+  it("row 5: a custom ptOptions merger changes the rendered root attributes", async () => {
+    const wrapper = mount(UFluid, { props: { pt: { root: { "data-part": "root" } } } });
+    expect(wrapper.attributes("data-merged")).toBeUndefined();
+
+    await wrapper.setProps({
+      ptOptions: {
+        mergeProps: (_global: unknown, self: unknown, datasets: unknown) => ({
+          ...(self as object),
+          ...(datasets as object),
+          "data-merged": "yes",
+        }),
+      },
+    });
+    expect(wrapper.attributes("data-merged")).toBe("yes");
+    expect(wrapper.attributes("data-part")).toBe("root");
   });
 
   it("row 4: the wrapper is the parent instance of projected content", () => {
