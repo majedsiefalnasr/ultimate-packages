@@ -804,3 +804,16 @@ Ticket #265 (spec #167) closes the ProgressBar Phase 4 gap rows against the pinn
 - **Row 14 (React fill).** `Math.max(value, 2)` percent wide, transparent for a falsy value.
 - **Evidence.** Unit tests in the three `packages/*/src/progress-bar/progress-bar.spec.*` files and `packages/uix-styles/test/progressbar.test.ts`; Chromium checks in `packages/{ng,react,vue}/e2e/progress-bar.spec.ts`. The unit tests were written with the code and can share its mistakes.
 - **Not done here.** Firefox and WebKit were not run, and visual baselines were not regenerated.
+
+#### Source comparison (ADR-064)
+
+Comparison against the pinned archives (`primeng-21.1.9`, `primereact-10.9.9`, `primevue-4.5.5`, and `@primeuix/styles` 2.0.3).
+
+| Ultimate file                                           | Source class | Comparison                                                                                                                                                                                                                        |
+| ------------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/progress-bar/progress-bar.ts`          | COPY         | Keeps `packages/primeng/src/progressbar/progressbar.ts` template structure, host ARIA bindings, `unit`, `color`, and `valueStyleClass`; rewritten with signal inputs and `UBind` (`aria-level` and `styleClass` omitted).         |
+| `packages/react/src/progress-bar/progress-bar.tsx`      | COPY         | Keeps `components/lib/progressbar/ProgressBar.js` label rule, `displayValueTemplate`, `color`, 2% minimum fill with transparent falsy value, and indeterminate container; rewritten in TypeScript without the invalid-mode throw. |
+| `packages/react/src/progress-bar/progress-bar-style.ts` | REFERENCE    | Adapts the class map shape for `useComponentBase`'s `styleModule` contract while importing the shared CSS from `@ultimate/uix-styles/progressbar` (ADR-082).                                                                      |
+| `packages/vue/src/progress-bar/ProgressBar.vue`         | COPY         | Keeps `packages/primevue/src/progressbar/ProgressBar.vue` root ARIA bindings, `ptmi`/`ptm` sections, label visibility condition, and default slot; appends `unit` in the default label text.                                      |
+| `packages/vue/src/progress-bar/BaseProgressBar.ts`      | REFERENCE    | Shares `packages/primevue/src/progressbar/BaseProgressBar.vue` props (`value` default `null`, `showValue`, `mode`) in a `defineComponent` factory extending `createBaseComponent`; adds `unit`.                                   |
+| `packages/uix-styles/src/progressbar/index.ts`          | COPY         | `@primeuix/styles` 2.0.3 `src/progressbar/index.ts` rules with selectors adapted to Ultimate's DOM (`packages/themes/test/utils/g3a-port.mjs`).                                                                                   |

@@ -884,7 +884,7 @@
   {
     "originalPath": "src/progressbar/index.ts",
     "ultimateDestination": "packages/react/src/progress-bar/progress-bar-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Class map. The CSS ported from @primeuix/styles 2.0.3 progressbar now lives in @ultimate/uix-styles/progressbar (ADR-082; updated by #265)."
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064; #265). Class map for useComponentBase's styleModule contract. The CSS ported from @primeuix/styles 2.0.3 progressbar now lives in @ultimate/uix-styles/progressbar (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
   }
 ]

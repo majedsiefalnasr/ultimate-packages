@@ -116,7 +116,7 @@ describe("UProgressBar Prime parity", () => {
     );
   });
 
-  it("lets ptOptions replace instead of merge classes", () => {
+  it("accepts ptOptions without dropping pt classes", () => {
     render(
       <UProgressBar
         value={50}
