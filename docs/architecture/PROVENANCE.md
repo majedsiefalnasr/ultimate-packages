@@ -791,3 +791,16 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values i
 | `packages/react/src/deferred-content/index.ts`             | authored     | The pinned directory has no index module.                                                                                 |
 | `packages/vue/src/deferred-content/BaseDeferredContent.ts` | authored     | `packages/primevue/src/deferredcontent/` holds no base module; searched that directory and its `style/` folder.           |
 | `packages/uix-styles/src/divider/index.ts`                 | COPY         | `@primeuix/styles` 2.0.3 divider rules with adapted selectors.                                                            |
+
+### Message (#261)
+
+Ticket #261 (spec #167) closes the historical Phase 4 gap rows for `UMessage` across Angular, React and Vue. The frozen report `docs/architecture/research/phase4/batch7/message.md` is unchanged.
+
+- **Shared stylesheet (ADR-082).** Structural CSS moved to `@ultimate/uix-styles/message` (`packages/uix-styles/src/message/index.ts`), derived from `@primeuix/styles` 2.0.3 with `u-` selectors and keyframes (`u-message-content-wrapper`, `u-message-close-icon`, `u-message-enter-active`, `u-message-leave-active`, `u-animate-message-enter`, `u-animate-message-leave`). All three framework `message-style.ts` files import it.
+- **Aura token note correction.** The frozen report listed `message.text.font.weight` as unresolved; current source confirms `text.fontWeight: "500"` is defined in `packages/themes/src/presets/aura/message.ts`.
+- **Current-source reclassification:**
+  - Angular: rows 1 (`text`/`escape` + projection), 3 (`#container`/`#icon`/`#closeicon` direct-child templates + `closeIcon`), 6 (`pt` via `UBind`), 7 (`ptOptions`), 8 (`unstyled`), 9 (per-instance `dt`), 10 (shared Aura-backed CSS) → **C**; row 5 (show/hide transition) → **P** (enter animation class `.u-message-enter-active` applied on mount and `.u-message-leave-active` keyframes ship in `@ultimate/uix-styles/message`, while DOM removal on close remains synchronous).
+  - React: rows 1 (`content` prop/render-fn replacing icon/text, `text`, `children`, `aria-atomic="true"`), 6 (`pt`), 7 (`ptOptions`), 8 (`unstyled`), 10 (Aura-backed shared CSS, ADR-067/ADR-082) → **C**.
+  - Vue: rows 3 (`#container`/`#icon`/`#closeicon` slots + `closeIcon`), 4 (`role="alert"`, `aria-live="assertive"`, `aria-atomic="true"`), 5 (`<transition name="u-message" appear>`), 6 (`pt` and `ptmi('root')` attribute forwarding), 7 (`ptOptions`), 8 (`unstyled`), 9 (per-instance `dt`), 10 (shared Aura-backed CSS) → **C**.
+- **Metadata.** `packages/component-metadata/src/records/message.ts` and the generated `message.api.mdx` pages updated; `validate`, `drift:check` and `test` pass.
+- **Manifests.** `docs/architecture/provenance/{ng,react,vue,uix-styles}.json`.

@@ -500,8 +500,8 @@
   {
     "originalPath": "src/message/index.ts",
     "ultimateDestination": "packages/ng/src/message/message-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 message, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A5."
+    "modificationStatus": "adapted",
+    "modificationDescription": "Imports shared structural CSS from @ultimate/uix-styles/message (ADR-082) and maps Ultimate DOM class slots (contentWrapper, content, icon, text, closeButton, closeIcon). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {
     "originalPath": "src/toast/index.ts",
@@ -1342,5 +1342,17 @@
     "ultimateDestination": "packages/ng/editor/ng-package.json",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored secondary entry point for @ultimate/ng/editor."
+  },
+  {
+    "originalPath": "packages/primeng/src/message/message.ts",
+    "ultimateDestination": "packages/ng/src/message/message.ts",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "REFERENCE (ADR-064). Reimplemented on UBaseComponent with text/escape inputs, direct-child #container/#icon/#closeicon template queries, pt/ptOptions via UBind (ADR-077), unstyled and per-instance dt (ADR-085), and u-message-enter-active enter animation class. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "authored",
+    "ultimateDestination": "packages/ng/src/message/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Barrel exporting UMessage and UMessageContainerTemplateContext."
   }
 ]

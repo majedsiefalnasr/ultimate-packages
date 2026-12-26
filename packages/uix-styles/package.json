@@ -163,6 +163,11 @@
       "types": "./dist/editor/index.d.mts",
       "import": "./dist/editor/index.mjs",
       "default": "./dist/editor/index.mjs"
+    },
+    "./message": {
+      "types": "./dist/message/index.d.mts",
+      "import": "./dist/message/index.mjs",
+      "default": "./dist/message/index.mjs"
     }
   },
   "files": [

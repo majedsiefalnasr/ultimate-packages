@@ -2,6 +2,7 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { describe, expect, it, vi } from "vitest";
 import { UMessage } from "./message";
+import { messageStyleModule } from "./message-style";
 
 describe("UMessage", () => {
   it("renders projected content with default info severity", () => {
@@ -16,6 +17,8 @@ describe("UMessage", () => {
     const root = fixture.nativeElement.querySelector(".u-message");
     expect(root?.textContent?.trim()).toContain("Hello");
     expect(root?.classList.contains("u-message-info")).toBe(true);
+    expect(root?.getAttribute("role")).toBe("alert");
+    expect(root?.getAttribute("aria-live")).toBe("polite");
   });
 
   it("applies the severity class", () => {
@@ -29,6 +32,29 @@ describe("UMessage", () => {
     fixture.detectChanges();
     const root = fixture.nativeElement.querySelector(".u-message");
     expect(root?.classList.contains("u-message-error")).toBe(true);
+    expect(root?.getAttribute("data-severity")).toBe("error");
+    expect(root?.getAttribute("data-p")).toBe("error");
+  });
+
+  it("row 1: supports escaped text input by default and unescaped HTML when escape is false", () => {
+    @Component({
+      standalone: true,
+      imports: [UMessage],
+      template: `
+        <u-message id="escaped" text="<b>Bold</b>"></u-message>
+        <u-message id="unescaped" text="<b>Bold</b>" [escape]="false"></u-message>
+      `,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    const escaped = fixture.nativeElement.querySelector("#escaped .u-message-text") as HTMLElement;
+    const unescaped = fixture.nativeElement.querySelector(
+      "#unescaped .u-message-text"
+    ) as HTMLElement;
+    expect(escaped.textContent).toBe("<b>Bold</b>");
+    expect(escaped.querySelector("b")).toBeNull();
+    expect(unescaped.querySelector("b")?.textContent).toBe("Bold");
   });
 
   it("does not render a close button when closable is false", () => {
@@ -90,6 +116,123 @@ describe("UMessage", () => {
     class HostComponent {}
     const fixture = TestBed.createComponent(HostComponent);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector(".pi-check")).toBeTruthy();
+    const icon = fixture.nativeElement.querySelector(".u-message-icon");
+    expect(icon?.classList.contains("pi-check")).toBe(true);
+  });
+
+  it("row 3: supports custom #icon, #closeicon, and #container templates", () => {
+    @Component({
+      standalone: true,
+      imports: [UMessage],
+      template: `
+        <u-message id="icons" [closable]="true">
+          <ng-template #icon><span class="custom-icon">!</span></ng-template>
+          <ng-template #closeicon><span class="custom-close">X</span></ng-template>
+          Body
+        </u-message>
+        <u-message id="container" (onClose)="closed = true">
+          <ng-template #container let-closeCallback="closeCallback">
+            <div class="custom-container">
+              <button class="custom-btn" (click)="closeCallback($event)">Dismiss</button>
+            </div>
+          </ng-template>
+        </u-message>
+      `,
+    })
+    class HostComponent {
+      closed = false;
+    }
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector("#icons .custom-icon")?.textContent).toBe("!");
+    expect(fixture.nativeElement.querySelector("#icons .custom-close")?.textContent).toBe("X");
+    const dismiss = fixture.nativeElement.querySelector(
+      "#container .custom-btn"
+    ) as HTMLButtonElement;
+    expect(dismiss).toBeTruthy();
+    dismiss.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.closed).toBe(true);
+    expect(fixture.nativeElement.querySelector("#container .u-message")).toBeFalsy();
+  });
+
+  it("row 5: applies enter transition class on mount", () => {
+    @Component({
+      standalone: true,
+      imports: [UMessage],
+      template: `<u-message>Animated</u-message>`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-message") as HTMLElement;
+    expect(root.classList.contains("u-message-enter-active")).toBe(true);
+    expect(messageStyleModule.css).toContain("@keyframes u-animate-message-enter");
+    expect(messageStyleModule.css).toContain("@keyframes u-animate-message-leave");
+  });
+
+  it("row 6 and 7: applies pt and ptOptions to sections", () => {
+    @Component({
+      standalone: true,
+      imports: [UMessage],
+      template: `
+        <u-message
+          [closable]="true"
+          icon="pi pi-info-circle"
+          [pt]="{
+            host: { 'data-h': '1' },
+            root: { 'data-r': '1' },
+            contentWrapper: { 'data-w': '1' },
+            content: { 'data-c': '1' },
+            icon: { 'data-i': '1' },
+            text: { 'data-t': '1' },
+            closeButton: { 'data-cb': '1' },
+            closeIcon: { 'data-ci': '1' },
+          }"
+          [ptOptions]="{ mergeSections: true }"
+        >
+          PT
+        </u-message>
+      `,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    fixture.detectChanges();
+    const host = fixture.nativeElement.querySelector("u-message") as HTMLElement;
+    const root = fixture.nativeElement.querySelector(".u-message") as HTMLElement;
+    expect(host.getAttribute("data-h")).toBe("1");
+    expect(root.getAttribute("data-r")).toBe("1");
+    expect(root.getAttribute("data-pc-name")).toBe("message");
+    expect(root.querySelector(".u-message-content-wrapper")?.getAttribute("data-w")).toBe("1");
+    expect(root.querySelector(".u-message-content")?.getAttribute("data-c")).toBe("1");
+    expect(root.querySelector(".u-message-icon")?.getAttribute("data-i")).toBe("1");
+    expect(root.querySelector(".u-message-text")?.getAttribute("data-t")).toBe("1");
+    expect(root.querySelector(".u-message-close-button")?.getAttribute("data-cb")).toBe("1");
+    expect(root.querySelector(".u-message-close-icon")?.getAttribute("data-ci")).toBe("1");
+  });
+
+  it("row 8: unstyled drops component classes and enter transition class", () => {
+    const fixture = TestBed.createComponent(UMessage);
+    fixture.componentRef.setInput("unstyled", true);
+    fixture.componentRef.setInput("pt", { root: { class: "custom-root" } });
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement;
+    expect(root.classList.contains("u-message")).toBe(false);
+    expect(root.classList.contains("u-message-enter-active")).toBe(false);
+    expect(root.classList.contains("custom-root")).toBe(true);
+  });
+
+  it("row 9: per-instance dt attaches a scoped attribute selector", () => {
+    const fixture = TestBed.createComponent(UMessage);
+    fixture.componentRef.setInput("dt", { borderRadius: "12px" });
+    fixture.detectChanges();
+    const attrs = Array.from((fixture.nativeElement as HTMLElement).attributes).map((a) => a.name);
+    expect(attrs.some((name) => /^pc\d+/.test(name))).toBe(true);
+  });
+
+  it("row 10: consumes shared uix-styles message CSS", () => {
+    expect(messageStyleModule.css).toContain(".u-message-content-wrapper");
+    expect(messageStyleModule.css).toContain("dt('message.text.font.weight')");
   });
 });

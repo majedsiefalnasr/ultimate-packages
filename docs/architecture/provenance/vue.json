@@ -512,8 +512,8 @@
   {
     "originalPath": "src/message/index.ts",
     "ultimateDestination": "packages/vue/src/message/message-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 message, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A5."
+    "modificationStatus": "adapted",
+    "modificationDescription": "Imports shared structural CSS from @ultimate/uix-styles/message (ADR-082) and maps Ultimate DOM class slots (contentWrapper, content, icon, text, closeButton, closeIcon). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {
     "originalPath": "src/toast/index.ts",
@@ -1570,5 +1570,23 @@
     "ultimateDestination": "packages/vue/src/editor/editor.stories.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (Vue)."
+  },
+  {
+    "originalPath": "packages/primevue/src/message/BaseMessage.vue",
+    "ultimateDestination": "packages/vue/src/message/BaseMessage.ts",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "REFERENCE (ADR-064). Extends createBaseComponent inheriting pt/ptOptions (ADR-077) and unstyled/dt (ADR-085). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/message/Message.vue",
+    "ultimateDestination": "packages/vue/src/message/Message.vue",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "REFERENCE (ADR-064). Matches assertive/atomic alert semantics, <transition name=\"u-message\" appear>, #container/#icon/#closeicon slots, and ptmi(\"root\") forwarding, while keeping default severity icon classes inside the #icon slot fallback. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "authored",
+    "ultimateDestination": "packages/vue/src/message/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Barrel exporting UMessage and createBaseMessage."
   }
 ]
