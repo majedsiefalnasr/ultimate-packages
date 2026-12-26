@@ -71,7 +71,7 @@ export class UProgressBar extends UBaseComponent {
 
   /** Current value of the progress. */
   value = input<number | null | undefined, unknown>(undefined, {
-    transform: (v) => (v === null || v === undefined ? v : numberAttribute(v)),
+    transform: (v) => (v === null ? null : v === undefined ? undefined : numberAttribute(v)),
   });
   /** Whether to display the progress bar value. */
   showValue = input(true, { transform: booleanAttribute });
