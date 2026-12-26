@@ -25,10 +25,13 @@ export interface UseKeyFilterOptions {
   onValidate?: (valid: boolean, event: Event) => void;
 }
 
+/** One shared instance, so the listeners are not rebound on every render. */
+const ANY_CHARACTER = /./;
+
 function resolveRegex(pattern: RegExp | UKeyFilterPattern | undefined): RegExp {
   if (pattern instanceof RegExp) return pattern;
   if (pattern && pattern in DEFAULT_MASKS) return DEFAULT_MASKS[pattern];
-  return /./;
+  return ANY_CHARACTER;
 }
 
 /**

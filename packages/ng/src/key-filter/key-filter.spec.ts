@@ -78,24 +78,14 @@ describe("UKeyFilter", () => {
     const fixture = TestBed.createComponent(TestHostComponent);
     fixture.detectChanges();
     const input: HTMLInputElement = fixture.nativeElement.querySelector("input");
-    const event = new Event("paste", { cancelable: true }) as ClipboardEvent;
-    Object.defineProperty(event, "clipboardData", {
-      value: { getData: () => "12a3" },
-    });
-    input.dispatchEvent(event);
-    expect(event.defaultPrevented).toBe(true);
+    expect(paste(input, "12a3")).toBe(true);
   });
 
   it("allows pasting text that fully matches the pattern", () => {
     const fixture = TestBed.createComponent(TestHostComponent);
     fixture.detectChanges();
     const input: HTMLInputElement = fixture.nativeElement.querySelector("input");
-    const event = new Event("paste", { cancelable: true }) as ClipboardEvent;
-    Object.defineProperty(event, "clipboardData", {
-      value: { getData: () => "123" },
-    });
-    input.dispatchEvent(event);
-    expect(event.defaultPrevented).toBe(false);
+    expect(paste(input, "123")).toBe(false);
   });
 
   it("does not block keys when validateOnly is enabled", () => {
@@ -198,6 +188,15 @@ describe("UKeyFilter pinned behavior", () => {
     type(input, "1abc");
     expect(input.value).toBe("1");
     expect(host.value).toBe("1");
+  });
+
+  it("on Android keeps a pre-filled value when the first insertion is invalid", async () => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (Linux; Android 14)");
+    const { input, host } = await renderModel({ value: "123" });
+    input.dispatchEvent(new InputEvent("beforeinput", { data: "a" }));
+    type(input, "123a");
+    expect(input.value).toBe("123");
+    expect(host.value).toBe("123");
   });
 
   it("does not block control keys reported by key code", async () => {

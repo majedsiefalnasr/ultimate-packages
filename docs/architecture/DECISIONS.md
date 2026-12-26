@@ -2691,5 +2691,6 @@ Status: Accepted (user ruling, 2026-12-26)
 7. **Vue `v-model`.** After the directive removes a rejected character it dispatches one `input` event, so `v-model` matches the field.
 8. **Vue `pt` and `ptOptions`.** Not added. PrimeVue's directive base provides them, but the KeyFilter directive renders nothing for them to target.
 9. **Vue `Enter`.** `Enter` and `Tab` are never tested, so a filtered field still submits its form. PrimeVue exempts only `Tab`.
+10. **Angular Android revert target.** The value to restore is read on `beforeinput`. PrimeNG starts from an empty string, so a first invalid keystroke in a pre-filled field clears it, which is a reference defect.
 
 **Consequences.** `useKeyFilter` and `v-key-filter` now test a single typed key, as their oracles do, so an anchored whole-value regular expression such as `/^\d{3}$/` no longer works as a key filter there. Vue `validateOnly` now blocks keys and paste that would produce an invalid value.

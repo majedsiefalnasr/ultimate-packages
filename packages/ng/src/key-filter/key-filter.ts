@@ -33,8 +33,8 @@ const DEFAULT_MASKS: Record<UKeyFilterPattern, RegExp> = {
  */
 const SAFARI_KEY_CODES = new Set([63232, 63233, 63234, 63235, 63272, 63273, 63275, 63276, 63277]);
 
-/** Tab, Enter, Shift, Ctrl, Alt, Pause, Caps Lock and Escape. */
-const CONTROL_KEY_CODES = new Set([9, 13, 16, 17, 18, 19, 20, 27]);
+/** Tab, Shift, Ctrl, Alt, Pause, Caps Lock and Escape. */
+const CONTROL_KEY_CODES = new Set([9, 16, 17, 18, 19, 20, 27]);
 
 /** A `{n}` quantifier means the pattern describes a whole value, not single characters. */
 const QUANTIFIER = /\{[0-9]+\}/;
@@ -97,6 +97,12 @@ export class UKeyFilter implements Validator {
     control?.control?.setValue(value);
   }
 
+  /** The value to revert to: whatever the field holds before Android changes it. */
+  @HostListener("beforeinput")
+  protected onBeforeInput(): void {
+    this.lastValue = this.el.nativeElement.value;
+  }
+
   @HostListener("input")
   protected onInput(): void {
     if (!this.android || this.validateOnly()) {
@@ -107,11 +113,8 @@ export class UKeyFilter implements Validator {
     const removed = findDelta(this.lastValue, value);
     const pasted = inserted.length > 1 || (!inserted && !removed);
 
-    if (pasted) {
-      if (!this.isValidString(value)) {
-        this.revert(this.lastValue);
-      }
-    } else if (!removed && !this.regex.test(inserted)) {
+    const rejected = pasted ? !this.isValidString(value) : !removed && !this.regex.test(inserted);
+    if (rejected) {
       this.revert(this.lastValue);
     }
 

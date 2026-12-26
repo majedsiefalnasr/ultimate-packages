@@ -32,10 +32,14 @@ function resolvePattern(pattern: RegExp | UKeyFilterPattern | undefined): RegExp
 }
 
 type Binding = Pick<DirectiveBinding<KeyFilterValue>, "value" | "modifiers">;
-/** An explicit pattern wins; otherwise the last modifier names the preset (`v-key-filter.int`). */ function resolveBinding({
-  value,
-  modifiers,
-}: Binding): { regex: RegExp; validateOnly: boolean } {
+
+interface Filter {
+  regex: RegExp;
+  validateOnly: boolean;
+}
+
+/** An explicit pattern wins; otherwise the last modifier names the preset (`v-key-filter.int`). */
+function resolveBinding({ value, modifiers }: Binding): Filter {
   const preset = Object.keys(modifiers ?? {}).pop() as UKeyFilterPattern | undefined;
   if (value && typeof value === "object" && !(value instanceof RegExp)) {
     return {
@@ -46,9 +50,7 @@ type Binding = Pick<DirectiveBinding<KeyFilterValue>, "value" | "modifiers">;
   return { regex: resolvePattern(value ?? preset), validateOnly: false };
 }
 
-interface State {
-  regex: RegExp;
-  validateOnly: boolean;
+interface State extends Filter {
   composing: boolean;
   syncing: boolean;
   listeners: Record<string, (event: Event) => void>;
@@ -69,7 +71,7 @@ function wouldBeValue(target: Target, text: string): string {
 }
 
 /** Catches what `keypress` cannot, such as IME-composed text. */
-function checkValue(target: Target, state: State): void {
+function trimRejectedValue(target: Target, state: State): void {
   if (state.composing || state.syncing || state.validateOnly) return;
   if (state.regex.test(target.value)) return;
   const trimmed = target.value.slice(0, -1);
@@ -98,18 +100,18 @@ function createListeners(target: Target, state: State): State["listeners"] {
         : [...text].every((char) => state.regex.test(char));
       if (!valid) e.preventDefault();
     },
-    input: () => checkValue(target, state),
+    input: () => trimRejectedValue(target, state),
     compositionstart: () => {
       state.composing = true;
     },
     compositionend: () => {
       state.composing = false;
-      checkValue(target, state);
+      trimRejectedValue(target, state);
     },
   };
 }
 
-function apply(el: HTMLElement, binding: Binding): void {
+function bindFilter(el: HTMLElement, binding: Binding): void {
   const target = findTarget(el);
   if (!target) return;
 
@@ -132,7 +134,7 @@ function apply(el: HTMLElement, binding: Binding): void {
   states.set(target, state);
 }
 
-function remove(el: HTMLElement): void {
+function unbindFilter(el: HTMLElement): void {
   const target = findTarget(el);
   const state = target && states.get(target);
   if (!target || !state) return;
@@ -151,13 +153,13 @@ export const UKeyFilter: ObjectDirective<HTMLElement, KeyFilterValue> = createDi
   name: "key-filter",
   hooks: {
     mounted(el, binding) {
-      apply(el, binding);
+      bindFilter(el, binding);
     },
     updated(el, binding) {
-      apply(el, binding);
+      bindFilter(el, binding);
     },
     unmounted(el) {
-      remove(el);
+      unbindFilter(el);
     },
   },
 });
