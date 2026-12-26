@@ -58,3 +58,16 @@ export const Unstyled: Story = {
     unstyled: true,
   },
 };
+
+export const CustomHeader: Story = {
+  render: () => ({
+    components: { UEditor },
+    template: `
+      <UEditor model-value="<p>Editor with a custom toolbar.</p>">
+        <template #toolbar>
+          <button type="button">Custom action</button>
+        </template>
+      </UEditor>
+    `,
+  }),
+};

@@ -10,7 +10,7 @@
       <slot name="toolbar">
         <span :class="cx('formats')" v-bind="ptm('formats')">
           <select
-            class="u-editor-toolbar-select"
+            :class="cx('select')"
             aria-label="Heading level"
             :value="activeHeading"
             v-bind="ptm('header')"
@@ -21,7 +21,7 @@
             <option value="2">Subheading</option>
           </select>
           <select
-            class="u-editor-toolbar-select"
+            :class="cx('select')"
             aria-label="Font family"
             :value="activeFont"
             v-bind="ptm('font')"
@@ -36,7 +36,7 @@
         <span :class="cx('formats')" v-bind="ptm('formats')">
           <button
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Bold"
             :aria-pressed="isFormatActive('bold')"
             v-bind="ptm('bold')"
@@ -46,7 +46,7 @@
           </button>
           <button
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Italic"
             :aria-pressed="isFormatActive('italic')"
             v-bind="ptm('italic')"
@@ -56,7 +56,7 @@
           </button>
           <button
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Underline"
             :aria-pressed="isFormatActive('underline')"
             v-bind="ptm('underline')"
@@ -69,14 +69,14 @@
         <span :class="cx('formats')" v-bind="ptm('formats')">
           <input
             type="color"
-            class="u-editor-toolbar-color"
+            :class="cx('colorInput')"
             aria-label="Text color"
             v-bind="ptm('color')"
             @input="onColorChange($event)"
           />
           <input
             type="color"
-            class="u-editor-toolbar-color"
+            :class="cx('colorInput')"
             aria-label="Background color"
             v-bind="ptm('background')"
             @input="onBackgroundChange($event)"
@@ -86,7 +86,7 @@
         <span :class="cx('formats')" v-bind="ptm('formats')">
           <button
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Ordered list"
             :aria-pressed="isFormatActive('orderedList')"
             v-bind="ptm('list')"
@@ -96,7 +96,7 @@
           </button>
           <button
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Bullet list"
             :aria-pressed="isFormatActive('bulletList')"
             v-bind="ptm('list')"
@@ -104,24 +104,24 @@
           >
             •
           </button>
-          <select
-            class="u-editor-toolbar-select"
-            aria-label="Text alignment"
-            :value="activeAlign"
+          <button
+            v-for="option in alignments"
+            :key="option.value"
+            type="button"
+            :class="cx('button')"
+            :aria-label="option.label"
+            :aria-pressed="activeAlign === option.value"
             v-bind="ptm('align')"
-            @change="onAlignChange($event)"
+            @click="setAlign(option.value)"
           >
-            <option value="left">Left</option>
-            <option value="center">Center</option>
-            <option value="right">Right</option>
-            <option value="justify">Justify</option>
-          </select>
+            {{ option.text }}
+          </button>
         </span>
 
         <span :class="cx('formats')" v-bind="ptm('formats')">
           <button
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Link"
             :aria-pressed="isFormatActive('link')"
             v-bind="ptm('link')"
@@ -131,7 +131,7 @@
           </button>
           <button
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Image"
             v-bind="ptm('image')"
             @click="openInputBar('image')"
@@ -140,7 +140,7 @@
           </button>
           <button
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Code block"
             :aria-pressed="isFormatActive('codeBlock')"
             v-bind="ptm('codeBlock')"
@@ -153,7 +153,7 @@
         <span :class="cx('formats')" v-bind="ptm('formats')">
           <button
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Clear formatting"
             v-bind="ptm('clean')"
             @click="runCommand('clean')"
@@ -162,10 +162,10 @@
           </button>
         </span>
 
-        <div v-if="inputBarMode" class="u-editor-input-bar">
+        <div v-if="inputBarMode" :class="cx('inputBar')">
           <input
             type="url"
-            class="u-editor-input-field"
+            :class="cx('inputField')"
             :aria-label="inputBarMode === 'link' ? 'Link URL' : 'Image URL'"
             :placeholder="
               inputBarMode === 'link' ? 'https://example.com' : 'https://example.com/image.png'
@@ -177,7 +177,7 @@
           />
           <button
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Apply URL"
             @click="applyInputBar()"
           >
@@ -186,18 +186,13 @@
           <button
             v-if="inputBarMode === 'link' && isFormatActive('link')"
             type="button"
-            class="u-editor-toolbar-button"
+            :class="cx('button')"
             aria-label="Remove link"
             @click="removeLink()"
           >
             Remove
           </button>
-          <button
-            type="button"
-            class="u-editor-toolbar-button"
-            aria-label="Cancel"
-            @click="closeInputBar()"
-          >
+          <button type="button" :class="cx('button')" aria-label="Cancel" @click="closeInputBar()">
             Cancel
           </button>
           <span v-if="inputBarError" role="alert">{{ inputBarError }}</span>
@@ -221,7 +216,19 @@
 // HTML in the consuming application before storing or rendering it outside Editor.
 import { markRaw } from "vue";
 import { createBaseEditor } from "./BaseEditor";
-import { loadEditor, sanitizeEditorUrl } from "./load-editor";
+import {
+  allowsDataImages,
+  buildEditorExtensions,
+  loadEditor,
+  sanitizeEditorUrl,
+} from "./load-editor";
+
+const ALIGNMENTS = [
+  { value: "left", label: "Align left", text: "L" },
+  { value: "center", label: "Align center", text: "C" },
+  { value: "right", label: "Align right", text: "R" },
+  { value: "justify", label: "Justify", text: "J" },
+];
 
 const INSTALL_HINT =
   "npm install @tiptap/core @tiptap/pm @tiptap/starter-kit @tiptap/extension-text-style @tiptap/extension-text-align @tiptap/extension-image";
@@ -241,6 +248,7 @@ export default {
   ],
   data() {
     return {
+      alignments: ALIGNMENTS,
       editorInstance: null,
       isEmpty: true,
       toolbarTick: 0,
@@ -340,20 +348,7 @@ export default {
         (mods) => {
           if (this.unmounted || token !== this.initToken) return;
           this.destroyEditor();
-          const baseExtensions = [
-            mods.StarterKit.configure({
-              link: {
-                openOnClick: false,
-                validate: (href) => sanitizeEditorUrl(href, "link") !== null,
-              },
-            }),
-            mods.TextStyleKit,
-            mods.TextAlign.configure({ types: ["heading", "paragraph"] }),
-            mods.Image,
-          ];
-          const extensions = this.extensions
-            ? [...baseExtensions, ...this.extensions]
-            : baseExtensions;
+          const extensions = buildEditorExtensions(mods, this.extensions);
           const initialContent = this.modelValue ?? this.defaultValue ?? "";
           const editor = new mods.Editor({
             element: this.$refs.content,
@@ -383,8 +378,11 @@ export default {
                 instance,
               });
             },
-            onSelectionUpdate: ({ editor: instance }) => {
+            // Every transaction, so stored marks (Mod-B on a caret) reach aria-pressed.
+            onTransaction: () => {
               this.toolbarTick += 1;
+            },
+            onSelectionUpdate: ({ editor: instance }) => {
               this.$emit("selection-change", {
                 range: { from: instance.state.selection.from, to: instance.state.selection.to },
                 source: "user",
@@ -413,7 +411,7 @@ export default {
     },
     isFormatActive(name, attrs) {
       void this.toolbarTick;
-      return this.editorInstance ? String(this.editorInstance.isActive(name, attrs)) : "false";
+      return this.editorInstance?.isActive(name, attrs) ?? false;
     },
     runCommand(name) {
       const editor = this.editorInstance;
@@ -482,10 +480,10 @@ export default {
       editor.chain().focus().setBackgroundColor(event.target.value).run();
       this.toolbarTick += 1;
     },
-    onAlignChange(event) {
+    setAlign(value) {
       const editor = this.editorInstance;
       if (!editor) return;
-      editor.chain().focus().setTextAlign(event.target.value).run();
+      editor.chain().focus().setTextAlign(value).run();
       this.toolbarTick += 1;
     },
     openInputBar(mode) {
@@ -509,15 +507,15 @@ export default {
     applyInputBar() {
       const editor = this.editorInstance;
       if (!editor || !this.inputBarMode) return;
-      const safe = sanitizeEditorUrl(this.inputBarUrl, this.inputBarMode);
-      if (!safe) {
+      const safe = sanitizeEditorUrl(this.inputBarUrl, this.inputBarMode, allowsDataImages(editor));
+      const applied =
+        safe !== null &&
+        (this.inputBarMode === "link"
+          ? editor.chain().focus().setLink({ href: safe }).run()
+          : editor.chain().focus().setImage({ src: safe }).run());
+      if (!applied) {
         this.inputBarError = "Enter a valid, safe URL (http, https, mailto, or relative path).";
         return;
-      }
-      if (this.inputBarMode === "link") {
-        editor.chain().focus().setLink({ href: safe }).run();
-      } else {
-        editor.chain().focus().setImage({ src: safe }).run();
       }
       this.closeInputBar();
       this.toolbarTick += 1;

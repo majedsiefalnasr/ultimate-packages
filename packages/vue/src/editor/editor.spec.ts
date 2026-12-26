@@ -23,7 +23,8 @@ vi.mock("./load-editor", async (importOriginal) => {
   };
 });
 
-import { UEditor, sanitizeEditorUrl } from "./index";
+import { UEditor } from "./index";
+import { sanitizeEditorUrl } from "./load-editor";
 
 const editorOf = (wrapper: { vm: unknown }): Editor | null =>
   (wrapper.vm as { getEditor: () => Editor | null }).getEditor();
@@ -238,6 +239,86 @@ describe("UEditor (Vue, Tiptap 3)", () => {
         expect(/^\s*javascript:/i.test(v)).toBe(false);
       }
     }
+    wrapper.unmount();
+  });
+});
+
+describe("UEditor (Vue) review regressions", () => {
+  it("lets consumer extensions override the defaults", async () => {
+    const wrapper = await mountEditor({
+      extensions: [StarterKit.configure({ heading: false }), Image.configure({ inline: true })],
+    });
+    const editor = editorOf(wrapper)!;
+    expect(editor.extensionManager.extensions.filter((e) => e.name === "image")).toHaveLength(1);
+    expect(editor.schema.nodes.heading).toBeUndefined();
+    expect(editor.schema.nodes.image!.spec.inline).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("reflects stored marks in aria-pressed", async () => {
+    const wrapper = await mountEditor({ modelValue: "<p>a</p>" });
+    editorOf(wrapper)!.commands.toggleBold();
+    await flushPromises();
+    expect(wrapper.find('[aria-label="Bold"]').attributes("aria-pressed")).toBe("true");
+    wrapper.unmount();
+  });
+
+  it("offers Remove link only when the selection is a link", async () => {
+    const wrapper = await mountEditor({ modelValue: "<p>plain</p>" });
+    await wrapper.find('[aria-label="Link"]').trigger("click");
+    expect(wrapper.find('[aria-label="Remove link"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("exposes alignment as toggle buttons", async () => {
+    const wrapper = await mountEditor({ modelValue: "<p>a</p>" });
+    const center = wrapper.find('[aria-label="Align center"]');
+    await center.trigger("click");
+    expect(center.attributes("aria-pressed")).toBe("true");
+    expect(editorOf(wrapper)!.getHTML()).toContain("text-align: center");
+    wrapper.unmount();
+  });
+
+  it("accepts data images only when the Image extension allows base64", async () => {
+    const data = "data:image/png;base64,iVBORw0KGgo=";
+    for (const [extensions, accepted] of [
+      [undefined, false],
+      [[Image.configure({ allowBase64: true })], true],
+    ] as const) {
+      const wrapper = await mountEditor({ extensions });
+      await wrapper.find('[aria-label="Image"]').trigger("click");
+      const field = wrapper.find('input[type="url"]');
+      await field.setValue(data);
+      await field.trigger("keydown.enter");
+      expect(editorOf(wrapper)!.getHTML().includes("data:image")).toBe(accepted);
+      expect(wrapper.find('[role="alert"]').exists()).toBe(!accepted);
+      wrapper.unmount();
+    }
+  });
+
+  it("rejects URLs containing control characters", () => {
+    expect(sanitizeEditorUrl("java\tscript:alert(1)", "link")).toBeNull();
+    expect(sanitizeEditorUrl("java\nscript:alert(1)", "image")).toBeNull();
+  });
+
+  it("renders no component classes anywhere when unstyled", async () => {
+    const wrapper = await mountEditor({ unstyled: true });
+    await wrapper.find('[aria-label="Link"]').trigger("click");
+    expect(wrapper.html()).not.toMatch(/class="[^"]*u-editor/);
+    wrapper.unmount();
+  });
+
+  it("keeps pasted hostile HTML inert", async () => {
+    const wrapper = await mountEditor();
+    const editor = editorOf(wrapper)!;
+    editor.view.pasteHTML(
+      `<p>a<img src=x onerror="alert(1)"><a href="javascript:alert(1)">l</a></p><script>alert(1)</script>`,
+      new Event("paste") as ClipboardEvent
+    );
+    const tpl = document.createElement("template");
+    tpl.innerHTML = editor.getHTML();
+    expect(tpl.content.querySelectorAll("script,[onerror]")).toHaveLength(0);
+    expect(tpl.content.querySelectorAll('[href^="javascript:"]')).toHaveLength(0);
     wrapper.unmount();
   });
 });

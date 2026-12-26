@@ -1,3 +1,5 @@
+import type { Editor, Extensions } from "@tiptap/core";
+
 /** Loaded Tiptap 3 optional peer modules used by `UEditor`. */
 export interface LoadedEditorModules {
   Editor: typeof import("@tiptap/core").Editor;
@@ -30,15 +32,22 @@ export async function loadEditor(): Promise<LoadedEditorModules> {
 
 const SAFE_IMAGE_DATA = /^data:image\/(?:png|jpe?g|gif|webp|avif);base64,/i;
 const HAS_SCHEME = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
+// Browsers drop tabs and newlines inside URLs, so `java\tscript:` would still execute.
+const CONTROL_CHARS = /\p{Cc}/u;
 
 /**
  * Validate a URL entered through the inline toolbar input bar (D-4).
  * Rejects `javascript:`, `vbscript:`, `data:text/html`, and unknown schemes.
+ * Safe data images pass only when `allowDataImage` is set.
  */
-export function sanitizeEditorUrl(raw: string, kind: "link" | "image"): string | null {
+export function sanitizeEditorUrl(
+  raw: string,
+  kind: "link" | "image",
+  allowDataImage = false
+): string | null {
   const trimmed = raw.trim();
-  if (!trimmed) return null;
-  if (kind === "image" && SAFE_IMAGE_DATA.test(trimmed)) return trimmed;
+  if (!trimmed || CONTROL_CHARS.test(trimmed)) return null;
+  if (kind === "image" && allowDataImage && SAFE_IMAGE_DATA.test(trimmed)) return trimmed;
   if (!HAS_SCHEME.test(trimmed)) return trimmed;
   try {
     const parsed = new URL(trimmed);
@@ -49,4 +58,39 @@ export function sanitizeEditorUrl(raw: string, kind: "link" | "image"): string |
   } catch {
     return null;
   }
+}
+
+/**
+ * Default extensions merged with consumer ones: a consumer extension replaces
+ * the default of the same name, including members of the bundled kits.
+ */
+export function buildEditorExtensions(
+  mods: LoadedEditorModules,
+  userExtensions: Extensions = []
+): Extensions {
+  const overridden = new Set(userExtensions.map((extension) => extension.name));
+  const disabled: Record<string, false> = Object.fromEntries(
+    [...overridden].map((name) => [name, false])
+  );
+  const defaults: Extensions = [
+    mods.StarterKit.configure({
+      link: {
+        openOnClick: false,
+        isAllowedUri: (url, ctx) =>
+          ctx.defaultValidate(url) && sanitizeEditorUrl(url, "link") !== null,
+      },
+      ...disabled,
+    }),
+    mods.TextStyleKit.configure(disabled),
+    mods.TextAlign.configure({ types: ["heading", "paragraph"] }),
+    mods.Image,
+  ];
+  return [...defaults.filter((extension) => !overridden.has(extension.name)), ...userExtensions];
+}
+
+/** Data images are kept only when the consumer configured `Image` with `allowBase64`. */
+export function allowsDataImages(editor: Editor): boolean {
+  return editor.extensionManager.extensions.some(
+    (extension) => extension.name === "image" && extension.options.allowBase64 === true
+  );
 }

@@ -9,10 +9,8 @@ export function createBaseEditor() {
     props: {
       modelValue: { type: String, default: undefined },
       defaultValue: { type: String, default: undefined },
-      name: { type: String, default: undefined },
       placeholder: { type: String, default: undefined },
       readonly: { type: Boolean, default: false },
-      invalid: { type: Boolean, default: false },
       extensions: { type: Array, default: undefined },
       editorStyle: { type: [String, Object], default: undefined },
       showHeader: { type: Boolean, default: true },
