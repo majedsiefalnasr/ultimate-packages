@@ -1,0 +1,197 @@
+import * as React from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render } from "@testing-library/react";
+import { Editor } from "@tiptap/core";
+import StarterKit from "@tiptap/starter-kit";
+import { TextStyleKit } from "@tiptap/extension-text-style";
+import TextAlign from "@tiptap/extension-text-align";
+import Image from "@tiptap/extension-image";
+
+const loadEditorMock = vi.fn(async () => ({
+  Editor,
+  StarterKit,
+  TextStyleKit,
+  TextAlign,
+  Image,
+}));
+
+vi.mock("./load-editor", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./load-editor")>();
+  return {
+    ...actual,
+    loadEditor: () => loadEditorMock(),
+  };
+});
+
+import { UEditor, sanitizeEditorUrl, type UEditorHandle } from "./index";
+
+async function renderEditor(
+  props: React.ComponentProps<typeof UEditor> = {},
+  ref?: React.Ref<UEditorHandle>
+) {
+  const utils = render(<UEditor ref={ref} {...props} />);
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+  return utils;
+}
+
+afterEach(() => {
+  loadEditorMock.mockClear();
+  loadEditorMock.mockImplementation(async () => ({
+    Editor,
+    StarterKit,
+    TextStyleKit,
+    TextAlign,
+    Image,
+  }));
+});
+
+describe("sanitizeEditorUrl (React)", () => {
+  it("allows safe URLs and rejects javascript:/vbscript:/data:text/html", () => {
+    expect(sanitizeEditorUrl("https://example.com", "link")).toBe("https://example.com");
+    expect(sanitizeEditorUrl("/path", "link")).toBe("/path");
+    expect(sanitizeEditorUrl("javascript:alert(1)", "link")).toBeNull();
+    expect(sanitizeEditorUrl("data:text/html,<script>alert(1)</script>", "image")).toBeNull();
+  });
+});
+
+describe("UEditor (React, Tiptap 3)", () => {
+  it("mounts Tiptap lazily, calls onLoad, and exposes ref handle methods", async () => {
+    const onLoad = vi.fn();
+    const ref = React.createRef<UEditorHandle>();
+    const { unmount } = await renderEditor({ value: "<p>Hello</p>", onLoad }, ref);
+
+    expect(loadEditorMock).toHaveBeenCalledTimes(1);
+    expect(onLoad).toHaveBeenCalledTimes(1);
+    const editor = ref.current?.getEditor();
+    expect(editor).toBeInstanceOf(Editor);
+    expect(onLoad.mock.calls[0]?.[0]).toBe(editor);
+    expect(ref.current?.getElement()).toBeTruthy();
+    expect(ref.current?.getContent()).toBeTruthy();
+    expect(ref.current?.getToolbar()).toBeTruthy();
+    expect(editor?.getHTML()).toContain("Hello");
+    unmount();
+  });
+
+  it("logs a clear error and does not throw when optional peers cannot load", async () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    loadEditorMock.mockRejectedValueOnce(new Error("Missing peer"));
+    const onLoad = vi.fn();
+    const ref = React.createRef<UEditorHandle>();
+    const { unmount } = await renderEditor({ onLoad }, ref);
+    expect(onLoad).not.toHaveBeenCalled();
+    expect(ref.current?.getEditor()).toBeNull();
+    expect(errSpy).toHaveBeenCalled();
+    expect(String(errSpy.mock.calls[0]?.[0])).toContain("@tiptap/core");
+    errSpy.mockRestore();
+    unmount();
+  });
+
+  it("ignores a late peer resolution after unmount", async () => {
+    let resolveLoad!: (v: unknown) => void;
+    loadEditorMock.mockReturnValueOnce(
+      new Promise((resolve) => {
+        resolveLoad = resolve;
+      }) as never
+    );
+    const onLoad = vi.fn();
+    const { unmount } = render(<UEditor onLoad={onLoad} />);
+    unmount();
+    resolveLoad({ Editor, StarterKit, TextStyleKit, TextAlign, Image });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(onLoad).not.toHaveBeenCalled();
+  });
+
+  it("emits null for empty document on text change and syncs readOnly", async () => {
+    const onTextChange = vi.fn();
+    const ref = React.createRef<UEditorHandle>();
+    const { rerender, container, unmount } = await renderEditor(
+      { value: "<p>Hello</p>", onTextChange, readOnly: true },
+      ref
+    );
+    const editor = ref.current!.getEditor()!;
+    expect(editor.isEditable).toBe(false);
+    expect(container.querySelector(".ProseMirror")?.getAttribute("aria-readonly")).toBe("true");
+
+    rerender(
+      <UEditor ref={ref} value="<p>Hello</p>" onTextChange={onTextChange} readOnly={false} />
+    );
+    await act(async () => {});
+    expect(editor.isEditable).toBe(true);
+
+    act(() => {
+      editor.commands.clearContent(true);
+    });
+    expect(onTextChange).toHaveBeenCalled();
+    const last = onTextChange.mock.calls[onTextChange.mock.calls.length - 1]?.[0];
+    expect(last.htmlValue).toBeNull();
+    expect(last).not.toHaveProperty("delta");
+    unmount();
+  });
+
+  it("supports showHeader=false and custom headerTemplate", async () => {
+    const hidden = await renderEditor({ showHeader: false });
+    expect(hidden.container.querySelector('[role="toolbar"]')).toBeNull();
+    hidden.unmount();
+
+    const custom = await renderEditor({
+      headerTemplate: <span className="custom-header">Custom</span>,
+    });
+    expect(custom.container.querySelector(".custom-header")?.textContent).toBe("Custom");
+    expect(custom.container.querySelector('button[aria-label="Bold"]')).toBeNull();
+    custom.unmount();
+  });
+
+  it("uses the inline toolbar input bar for Link and rejects javascript: URLs (D-4)", async () => {
+    const ref = React.createRef<UEditorHandle>();
+    const { container, unmount } = await renderEditor({ value: "<p>Click me</p>" }, ref);
+    const editor = ref.current!.getEditor()!;
+    act(() => {
+      editor.commands.selectAll();
+    });
+
+    fireEvent.click(container.querySelector('button[aria-label="Link"]')!);
+    const input = container.querySelector('input[aria-label="Link URL"]') as HTMLInputElement;
+    expect(input).toBeTruthy();
+
+    fireEvent.change(input, { target: { value: "javascript:alert(1)" } });
+    fireEvent.click(container.querySelector('button[aria-label="Apply URL"]')!);
+    expect(container.querySelector('[role="alert"]')).toBeTruthy();
+    expect(editor.getHTML()).not.toContain("javascript:");
+
+    fireEvent.change(input, { target: { value: "https://example.com" } });
+    fireEvent.click(container.querySelector('button[aria-label="Apply URL"]')!);
+    expect(editor.getHTML()).toContain('href="https://example.com"');
+    unmount();
+  });
+
+  it("strips active XSS content across hostile HTML inputs", async () => {
+    const hostile = [
+      `<p>a<img src="x" onerror="alert(1)"></p>`,
+      `<p>a</p><script>alert(1)</script>`,
+      `<p><a href="javascript:alert(1)">l</a></p>`,
+      `<p><a href="https://x.test/&quot;&gt;&lt;img src=x onerror=alert(1)&gt;">l</a></p>`,
+      `<pre data-language="&quot;&gt;&lt;img src=x onerror=alert(1)&gt;"><code>x</code></pre>`,
+    ];
+    const ref = React.createRef<UEditorHandle>();
+    const { unmount } = await renderEditor({}, ref);
+    const editor = ref.current!.getEditor()!;
+    for (const html of hostile) {
+      act(() => {
+        editor.commands.setContent(html);
+      });
+      const tpl = document.createElement("template");
+      tpl.innerHTML = editor.getHTML();
+      expect(tpl.content.querySelectorAll("script,[onerror]").length).toBe(0);
+      for (const el of tpl.content.querySelectorAll("[href],[src]")) {
+        const v = el.getAttribute("href") ?? el.getAttribute("src") ?? "";
+        expect(/^\s*javascript:/i.test(v)).toBe(false);
+      }
+    }
+    unmount();
+  });
+});
