@@ -438,7 +438,7 @@ A host that renders dialogs opened at runtime through the dialog service.
 
 ## Editor
 Category: Form
-A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline URL input bar (no window.prompt), and Prime-compatible formatting controls. Migrating from Prime: `modules`/`formats` are replaced by `extensions` (a same-named extension replaces the default), `getQuill()` by `getEditor()`, text-change events carry no `delta`, and Quill formula/video embeds are not supported. Data images are kept only with `Image.configure({ allowBase64: true })`. Editor is not an HTML sanitizer: sanitize untrusted HTML in the consuming application.
+A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline URL input bar (no window.prompt), and Prime-compatible formatting controls. Migrating from Prime: `modules`/`formats` are replaced by `extensions` (a same-named extension replaces the default), `getQuill()` by `getEditor()`, text-change events carry no `delta`, and Quill formula/video embeds are not supported. Data images are kept only with `Image.configure({ allowBase64: true })`. Links are limited to http, https, mailto and relative URLs, including in loaded and pasted content, so other schemes (for example `tel:`) are dropped. Editor is not an HTML sanitizer: sanitize untrusted HTML in the consuming application.
 ### vue API
 - `modelValue`: String
 - `defaultValue`: String
