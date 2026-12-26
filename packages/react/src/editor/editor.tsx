@@ -8,7 +8,12 @@ import {
 } from "@ultimate/react-core";
 import type { AnyExtension, Editor } from "@tiptap/core";
 import { editorStyleModule } from "./editor-style";
-import { loadEditor, sanitizeEditorUrl } from "./load-editor";
+import {
+  allowsDataImages,
+  buildEditorExtensions,
+  loadEditor,
+  sanitizeEditorUrl,
+} from "./load-editor";
 
 export interface UEditorTextChangeEvent {
   htmlValue: string | null;
@@ -46,7 +51,7 @@ export interface UEditorProps extends Omit<
   headerTemplate?: React.ReactNode;
   /** Accessible name for the toolbar landmark. */
   toolbarLabel?: string;
-  /** Additional Tiptap extensions appended to the default set. */
+  /** Tiptap extensions merged with the defaults; a same-named extension replaces the default. */
   extensions?: AnyExtension[];
   /** Inline styles applied to the content surface. */
   editorStyle?: React.CSSProperties;
@@ -73,7 +78,18 @@ export interface UEditorHandle {
   getElement(): HTMLDivElement | null;
   getContent(): HTMLDivElement | null;
   getToolbar(): HTMLDivElement | null;
+  focus(): void;
 }
+
+const ALIGNMENTS = [
+  { value: "left", label: "Align left", text: "L" },
+  { value: "center", label: "Align center", text: "C" },
+  { value: "right", label: "Align right", text: "R" },
+  { value: "justify", label: "Justify", text: "J" },
+] as const;
+
+type UEditorCommand =
+  "bold" | "italic" | "underline" | "orderedList" | "bulletList" | "codeBlock" | "clean";
 
 const INSTALL_HINT =
   "npm install @tiptap/core @tiptap/pm @tiptap/starter-kit @tiptap/extension-text-style @tiptap/extension-text-align @tiptap/extension-image";
@@ -94,7 +110,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
     placeholder,
     showHeader = true,
     headerTemplate,
-    toolbarLabel = "Formatting options",
+    toolbarLabel = "Editor toolbar",
     extensions,
     className,
     style,
@@ -179,25 +195,12 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
           editorRef.current = null;
         }
         const init = initialRef.current;
-        const baseExtensions: AnyExtension[] = [
-          mods.StarterKit.configure({
-            link: {
-              openOnClick: false,
-              validate: (href: string) => sanitizeEditorUrl(href, "link") !== null,
-            },
-          }),
-          mods.TextStyleKit,
-          mods.TextAlign.configure({ types: ["heading", "paragraph"] }),
-          mods.Image,
-        ];
-        const allExtensions = init.extensions
-          ? [...baseExtensions, ...init.extensions]
-          : baseExtensions;
+        const extensions = buildEditorExtensions(mods, init.extensions);
         const initialContent = init.value ?? init.defaultValue ?? "";
 
         const editor = new mods.Editor({
           element: contentRef.current,
-          extensions: allExtensions,
+          extensions,
           content: initialContent,
           editable: !init.readOnly,
           editorProps: {
@@ -221,8 +224,9 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
               instance,
             });
           },
+          // Every transaction, so stored marks (Mod-B on a caret) reach aria-pressed.
+          onTransaction: bumpToolbar,
           onSelectionUpdate: ({ editor: instance }) => {
-            bumpToolbar();
             callbacksRef.current.onSelectionChange?.({
               range: { from: instance.state.selection.from, to: instance.state.selection.to },
               source: "user",
@@ -281,6 +285,9 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
     getElement: () => rootRef.current,
     getContent: () => contentRef.current,
     getToolbar: () => toolbarRef.current,
+    focus: () => {
+      editorRef.current?.commands.focus();
+    },
   }));
 
   const editor = editorRef.current;
@@ -302,9 +309,10 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
           ? "justify"
           : "left";
 
-  const isFormatActive = (name: string) => Boolean(editor && editor.isActive(name));
+  const isFormatActive = (name: UEditorCommand | "link") =>
+    Boolean(editor && editor.isActive(name));
 
-  const runCommand = (name: string) => {
+  const runCommand = (name: UEditorCommand) => {
     const instance = editorRef.current;
     if (!instance) return;
     const chain = instance.chain().focus();
@@ -376,10 +384,10 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
     bumpToolbar();
   };
 
-  const onAlignChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+  const setAlign = (align: string) => {
     const instance = editorRef.current;
     if (!instance) return;
-    instance.chain().focus().setTextAlign(event.target.value).run();
+    instance.chain().focus().setTextAlign(align).run();
     bumpToolbar();
   };
 
@@ -402,15 +410,15 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
   const applyInputBar = () => {
     const instance = editorRef.current;
     if (!instance || !inputBarMode) return;
-    const safe = sanitizeEditorUrl(inputBarUrl, inputBarMode);
-    if (!safe) {
+    const safe = sanitizeEditorUrl(inputBarUrl, inputBarMode, allowsDataImages(instance));
+    const applied =
+      safe !== null &&
+      (inputBarMode === "link"
+        ? instance.chain().focus().setLink({ href: safe }).run()
+        : instance.chain().focus().setImage({ src: safe }).run());
+    if (!applied) {
       setInputBarError("Enter a valid, safe URL (http, https, mailto, or relative path).");
       return;
-    }
-    if (inputBarMode === "link") {
-      instance.chain().focus().setLink({ href: safe }).run();
-    } else {
-      instance.chain().focus().setImage({ src: safe }).run();
     }
     closeInputBar();
     bumpToolbar();
@@ -441,7 +449,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
             <>
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <select
-                  className="u-editor-toolbar-select"
+                  className={cx("select")}
                   aria-label="Heading level"
                   value={activeHeading}
                   onChange={onHeadingChange}
@@ -452,7 +460,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                   <option value="2">Subheading</option>
                 </select>
                 <select
-                  className="u-editor-toolbar-select"
+                  className={cx("select")}
                   aria-label="Font family"
                   value={activeFont}
                   onChange={onFontChange}
@@ -467,7 +475,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <button
                   type="button"
-                  className="u-editor-toolbar-button"
+                  className={cx("button")}
                   aria-label="Bold"
                   aria-pressed={isFormatActive("bold")}
                   onClick={() => runCommand("bold")}
@@ -477,7 +485,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                 </button>
                 <button
                   type="button"
-                  className="u-editor-toolbar-button"
+                  className={cx("button")}
                   aria-label="Italic"
                   aria-pressed={isFormatActive("italic")}
                   onClick={() => runCommand("italic")}
@@ -487,7 +495,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                 </button>
                 <button
                   type="button"
-                  className="u-editor-toolbar-button"
+                  className={cx("button")}
                   aria-label="Underline"
                   aria-pressed={isFormatActive("underline")}
                   onClick={() => runCommand("underline")}
@@ -500,14 +508,14 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <input
                   type="color"
-                  className="u-editor-toolbar-color"
+                  className={cx("colorInput")}
                   aria-label="Text color"
                   onChange={onColorChange}
                   {...ptm("color")}
                 />
                 <input
                   type="color"
-                  className="u-editor-toolbar-color"
+                  className={cx("colorInput")}
                   aria-label="Background color"
                   onChange={onBackgroundChange}
                   {...ptm("background")}
@@ -517,7 +525,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <button
                   type="button"
-                  className="u-editor-toolbar-button"
+                  className={cx("button")}
                   aria-label="Ordered list"
                   aria-pressed={isFormatActive("orderedList")}
                   onClick={() => runCommand("orderedList")}
@@ -527,7 +535,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                 </button>
                 <button
                   type="button"
-                  className="u-editor-toolbar-button"
+                  className={cx("button")}
                   aria-label="Bullet list"
                   aria-pressed={isFormatActive("bulletList")}
                   onClick={() => runCommand("bulletList")}
@@ -535,24 +543,25 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                 >
                   •
                 </button>
-                <select
-                  className="u-editor-toolbar-select"
-                  aria-label="Text alignment"
-                  value={activeAlign}
-                  onChange={onAlignChange}
-                  {...ptm("align")}
-                >
-                  <option value="left">Left</option>
-                  <option value="center">Center</option>
-                  <option value="right">Right</option>
-                  <option value="justify">Justify</option>
-                </select>
+                {ALIGNMENTS.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className={cx("button")}
+                    aria-label={option.label}
+                    aria-pressed={activeAlign === option.value}
+                    onClick={() => setAlign(option.value)}
+                    {...ptm("align")}
+                  >
+                    {option.text}
+                  </button>
+                ))}
               </span>
 
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <button
                   type="button"
-                  className="u-editor-toolbar-button"
+                  className={cx("button")}
                   aria-label="Link"
                   aria-pressed={isFormatActive("link")}
                   onClick={() => openInputBar("link")}
@@ -562,7 +571,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                 </button>
                 <button
                   type="button"
-                  className="u-editor-toolbar-button"
+                  className={cx("button")}
                   aria-label="Image"
                   onClick={() => openInputBar("image")}
                   {...ptm("image")}
@@ -571,7 +580,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                 </button>
                 <button
                   type="button"
-                  className="u-editor-toolbar-button"
+                  className={cx("button")}
                   aria-label="Code block"
                   aria-pressed={isFormatActive("codeBlock")}
                   onClick={() => runCommand("codeBlock")}
@@ -584,7 +593,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
               <span {...mergeProps({ className: cx("formats") }, ptm("formats"))}>
                 <button
                   type="button"
-                  className="u-editor-toolbar-button"
+                  className={cx("button")}
                   aria-label="Clear formatting"
                   onClick={() => runCommand("clean")}
                   {...ptm("clean")}
@@ -594,10 +603,10 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
               </span>
 
               {inputBarMode && (
-                <div className="u-editor-input-bar">
+                <div className={cx("inputBar")}>
                   <input
                     type="url"
-                    className="u-editor-input-field"
+                    className={cx("inputField")}
                     aria-label={inputBarMode === "link" ? "Link URL" : "Image URL"}
                     placeholder={
                       inputBarMode === "link"
@@ -620,7 +629,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                   />
                   <button
                     type="button"
-                    className="u-editor-toolbar-button"
+                    className={cx("button")}
                     aria-label="Apply URL"
                     onClick={applyInputBar}
                   >
@@ -629,7 +638,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                   {inputBarMode === "link" && isFormatActive("link") && (
                     <button
                       type="button"
-                      className="u-editor-toolbar-button"
+                      className={cx("button")}
                       aria-label="Remove link"
                       onClick={removeLink}
                     >
@@ -638,7 +647,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                   )}
                   <button
                     type="button"
-                    className="u-editor-toolbar-button"
+                    className={cx("button")}
                     aria-label="Cancel"
                     onClick={closeInputBar}
                   >

@@ -1,5 +1,4 @@
 export { UEditor } from "./editor";
-export { loadEditor, sanitizeEditorUrl } from "./load-editor";
 export type {
   UEditorProps,
   UEditorHandle,

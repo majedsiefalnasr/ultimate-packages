@@ -41,3 +41,11 @@ export const CustomHeader: Story = {
     />
   ),
 };
+
+export const NoHeader: Story = {
+  render: () => <UEditor value="<p>Editor without the toolbar.</p>" showHeader={false} />,
+};
+
+export const Unstyled: Story = {
+  render: () => <UEditor value="<p>Unstyled editor surface.</p>" unstyled />,
+};

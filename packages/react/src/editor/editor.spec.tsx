@@ -23,7 +23,8 @@ vi.mock("./load-editor", async (importOriginal) => {
   };
 });
 
-import { UEditor, sanitizeEditorUrl, type UEditorHandle } from "./index";
+import { UEditor, type UEditorHandle } from "./index";
+import { sanitizeEditorUrl } from "./load-editor";
 
 async function renderEditor(
   props: React.ComponentProps<typeof UEditor> = {},
@@ -192,6 +193,103 @@ describe("UEditor (React, Tiptap 3)", () => {
         expect(/^\s*javascript:/i.test(v)).toBe(false);
       }
     }
+    unmount();
+  });
+});
+
+describe("UEditor (React) review regressions", () => {
+  const mountWithRef = async (props: React.ComponentProps<typeof UEditor> = {}) => {
+    const ref = React.createRef<UEditorHandle>();
+    const utils = await renderEditor(props, ref);
+    return { ...utils, ref, editor: ref.current!.getEditor()! };
+  };
+
+  it("lets consumer extensions override the defaults", async () => {
+    const { editor, unmount } = await mountWithRef({
+      extensions: [StarterKit.configure({ heading: false }), Image.configure({ inline: true })],
+    });
+    expect(editor.extensionManager.extensions.filter((e) => e.name === "image")).toHaveLength(1);
+    expect(editor.schema.nodes.heading).toBeUndefined();
+    expect(editor.schema.nodes.image!.spec.inline).toBe(true);
+    unmount();
+  });
+
+  it("reflects stored marks in aria-pressed", async () => {
+    const { editor, getByLabelText, unmount } = await mountWithRef({ defaultValue: "<p>a</p>" });
+    act(() => {
+      editor.commands.toggleBold();
+    });
+    expect(getByLabelText("Bold").getAttribute("aria-pressed")).toBe("true");
+    unmount();
+  });
+
+  it("exposes focus() on the handle and labels the toolbar", async () => {
+    const { editor, ref, getByRole, unmount } = await mountWithRef();
+    const focus = vi.spyOn(editor.view, "focus");
+    act(() => ref.current!.focus());
+    await act(() => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined))));
+    expect(focus).toHaveBeenCalled();
+    expect(getByRole("toolbar").getAttribute("aria-label")).toBe("Editor toolbar");
+    unmount();
+  });
+
+  it("exposes alignment as toggle buttons", async () => {
+    const { editor, getByLabelText, unmount } = await mountWithRef({ defaultValue: "<p>a</p>" });
+    act(() => {
+      fireEvent.click(getByLabelText("Align center"));
+    });
+    expect(getByLabelText("Align center").getAttribute("aria-pressed")).toBe("true");
+    expect(editor.getHTML()).toContain("text-align: center");
+    unmount();
+  });
+
+  it.each([
+    [undefined, false],
+    [[Image.configure({ allowBase64: true })], true],
+  ])("accepts data images only when Image allows base64", async (extensions, accepted) => {
+    const { editor, container, getByLabelText, queryByRole, unmount } = await mountWithRef({
+      extensions,
+    });
+    act(() => {
+      fireEvent.click(getByLabelText("Image"));
+    });
+    const field = container.querySelector('input[type="url"]')!;
+    act(() => {
+      fireEvent.change(field, { target: { value: "data:image/png;base64,iVBORw0KGgo=" } });
+    });
+    act(() => {
+      fireEvent.keyDown(field, { key: "Enter" });
+    });
+    expect(editor.getHTML().includes("data:image")).toBe(accepted);
+    expect(queryByRole("alert") !== null).toBe(!accepted);
+    unmount();
+  });
+
+  it("rejects URLs containing control characters", () => {
+    expect(sanitizeEditorUrl("java\tscript:alert(1)", "link")).toBeNull();
+  });
+
+  it("renders no component classes anywhere when unstyled", async () => {
+    const { container, getByLabelText, unmount } = await mountWithRef({ unstyled: true });
+    act(() => {
+      fireEvent.click(getByLabelText("Link"));
+    });
+    expect(container.innerHTML).not.toMatch(/class="[^"]*u-editor/);
+    unmount();
+  });
+
+  it("keeps pasted hostile HTML inert", async () => {
+    const { editor, unmount } = await mountWithRef();
+    act(() => {
+      editor.view.pasteHTML(
+        `<p>a<img src=x onerror="alert(1)"><a href="javascript:alert(1)">l</a></p><script>alert(1)</script>`,
+        new Event("paste") as ClipboardEvent
+      );
+    });
+    const tpl = document.createElement("template");
+    tpl.innerHTML = editor.getHTML();
+    expect(tpl.content.querySelectorAll("script,[onerror]")).toHaveLength(0);
+    expect(tpl.content.querySelectorAll('[href^="javascript:"]')).toHaveLength(0);
     unmount();
   });
 });
