@@ -747,6 +747,8 @@ A bar that shows several values as proportions of a total, horizontally or verti
 - `min`: number
 - `max`: number
 - `orientation`: "horizontal" | "vertical"
+- `labelPosition`: "start" | "end"
+- `labelOrientation`: "horizontal" | "vertical"
 ### Accessibility
 Roles: meter
 

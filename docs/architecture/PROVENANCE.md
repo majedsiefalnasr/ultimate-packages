@@ -950,3 +950,11 @@ Comparison against the pinned archives (`primeng-21.1.9`, `primereact-10.9.9`, `
 | `packages/vue/src/progress-bar/ProgressBar.vue`         | COPY         | Keeps `packages/primevue/src/progressbar/ProgressBar.vue` root ARIA bindings, `ptmi`/`ptm` sections, label visibility condition, and default slot; appends `unit` in the default label text.                              |
 | `packages/vue/src/progress-bar/BaseProgressBar.ts`      | REFERENCE    | Shares `packages/primevue/src/progressbar/BaseProgressBar.vue` props (`value` default `null`, `showValue`, `mode`) in a `defineComponent` factory extending `createBaseComponent`; adds `unit`.                           |
 | `packages/uix-styles/src/progressbar/index.ts`          | COPY         | `@primeuix/styles` 2.0.3 `src/progressbar/index.ts` rules with selectors adapted to Ultimate's DOM (`packages/themes/test/utils/g3a-port.mjs`).                                                                           |
+
+### L0b MeterGroup source disclosure
+
+Ticket #263 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. The frozen report `docs/architecture/research/phase4/batch1/metergroup.md` is unchanged; the row-by-row record and browser measurements are in `docs/architecture/research/phase4/batch1/metergroup-ticket-263.md`.
+
+- Angular and Vue pass `percentages` as cumulative raw sums and call the meter template or slot for every item, as their Prime baselines do.
+- Angular fixes the host height after the first render of a vertical meter, as PrimeNG does.
+- React registers the `metergroup` style key with structural CSS derived from `@primeuix/styles` 2.0.3 and exposes `aria-valuenow` as the raw sum, as PrimeReact does. Its template contexts preserve the pinned PrimeReact fields and PT uses PrimeReact's family-specific names.

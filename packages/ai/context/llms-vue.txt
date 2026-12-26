@@ -810,6 +810,8 @@ A bar that shows several values as proportions of a total, horizontally or verti
 - `min`: Number
 - `max`: Number
 - `orientation`: String
+- `labelPosition`: String
+- `labelOrientation`: String
 ### Accessibility
 Roles: meter
 

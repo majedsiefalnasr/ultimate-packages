@@ -199,7 +199,6 @@
     "packages/react/src/menubar/menubar-sub.tsx",
     "packages/react/src/menubar/menubar.tsx",
     "packages/react/src/meter-group/index.ts",
-    "packages/react/src/meter-group/meter-group-style.ts",
     "packages/react/src/meter-group/meter-group.tsx",
     "packages/react/src/multi-select/index.ts",
     "packages/react/src/multi-select/multi-select-style.ts",
