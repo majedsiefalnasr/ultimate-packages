@@ -154,6 +154,11 @@
       "import": "./dist/virtualscroller/index.mjs",
       "default": "./dist/virtualscroller/index.mjs"
     },
+    "./progressbar": {
+      "types": "./dist/progressbar/index.d.mts",
+      "import": "./dist/progressbar/index.mjs",
+      "default": "./dist/progressbar/index.mjs"
+    },
     "./divider": {
       "types": "./dist/divider/index.d.mts",
       "import": "./dist/divider/index.mjs",

@@ -38,4 +38,10 @@ describe("package exports", () => {
     expect(style).toContain(".u-inplace-display");
     expect(existsSync(join(__dirname, "..", "dist", "inplace", "index.d.mts"))).toBe(true);
   });
+
+  it("exports progressbar as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/progressbar");
+    expect(style).toContain(".u-progress-bar");
+    expect(existsSync(join(__dirname, "..", "dist", "progressbar", "index.d.mts"))).toBe(true);
+  });
 });

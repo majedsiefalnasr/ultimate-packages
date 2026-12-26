@@ -256,6 +256,8 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
+  // The progressbar CSS is shared by all frameworks (ADR-082).
+  if (key === "progressbar") return path.join(REPO, "packages/uix-styles/src/progressbar/index.ts");
   return path.join(REPO, "packages", fw, "src", DIRS[key], `${DIRS[key]}-style.ts`);
 }
 

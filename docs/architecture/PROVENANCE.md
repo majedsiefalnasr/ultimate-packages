@@ -895,3 +895,29 @@ Ticket #260 (spec #167) closes the KeyFilter Phase 4 gap rows against the pinned
 | `packages/ng/src/key-filter/key-filter.ts`    | COPY         | Retains the preset masks, `findDelta`, the Android `input` revert flow and the `keypress` and `paste` control flow of `packages/primeng/src/keyfilter/keyfilter.ts`. |
 | `packages/react/src/key-filter/key-filter.ts` | COPY         | Retains the preset masks and the `beforeinput`, `keypress` and `paste` checks of `components/lib/keyfilter/KeyFilter.js`, written again as a hook.                   |
 | `packages/vue/src/key-filter/key-filter.ts`   | COPY         | Retains the preset masks, modifier selection and the `keypress`, `paste`, `input` and composition handlers of `packages/primevue/src/keyfilter/KeyFilter.js`.        |
+
+### L0b ProgressBar source disclosure
+
+Ticket #265 (spec #167) closes the ProgressBar Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch2/progressbar.md` is unchanged; this section records the reclassification. Row numbers follow the report.
+
+- **Rows 4, 5 and 7 (default value, indeterminate markup, label).** No framework has a default value. The label text is hidden without a value (Angular and Vue also at 0, as in Prime; React shows `0%`). Angular takes a `#content` template, React `displayValueTemplate`, Vue the default slot. React wraps the indeterminate value in a container.
+- **Row 8 (color).** Angular `color` and `valueStyleClass`, React `color`. Vue has no such prop in PrimeVue.
+- **Rows 9 and 10 (ARIA, attributes).** `aria-valuenow` follows `value` in both modes. PrimeNG's host `aria-level` is not copied. React spreads native attributes onto the root; Vue binds `ptmi('root')`; Angular was complete, and the deprecated `styleClass` is not carried.
+- **Rows 12, 12a, 12b and 12c (`pt`, `ptOptions`, `unstyled`, `dt`).** Built on the core mechanisms of ADR-077 and ADR-085. The `ptOptions` row stays P until a global `pt` source exists (ADR-080). React has no per-instance `dt`.
+- **Row 13 (styles).** React now consumes the Aura tokens under the preset key `progressbar` (ADR-067). The structural CSS moved to `@ultimate/uix-styles/progressbar` for all three (ADR-082).
+- **Row 14 (React fill), reclassified N (reference defect).** PrimeReact 10.9.9 writes `Math.max(value, 2)` and the transparent fill in `ProgressBarBase.js` `inlineStyles`, which `ProgressBar.js` never applies. The rule is not copied: as in Angular and Vue, the fill is `value` percent wide and has no inline width without a value. At 0 the `0%` label is in the DOM but the zero-width fill clips it.
+- **Evidence.** Unit tests in the three `packages/*/src/progress-bar/progress-bar.spec.*` files and `packages/uix-styles/test/progressbar.test.ts`; Chromium checks in `packages/{ng,react,vue}/e2e/progress-bar.spec.ts`. The unit tests were written with the code and can share its mistakes.
+- **Not done here.** Firefox and WebKit were not run, and visual baselines were not regenerated.
+
+#### Source comparison (ADR-064)
+
+Comparison against the pinned archives (`primeng-21.1.9`, `primereact-10.9.9`, `primevue-4.5.5`, and `@primeuix/styles` 2.0.3).
+
+| Ultimate file                                           | Source class | Comparison                                                                                                                                                                                                                |
+| ------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/progress-bar/progress-bar.ts`          | COPY         | Keeps `packages/primeng/src/progressbar/progressbar.ts` template structure, host ARIA bindings, `unit`, `color`, and `valueStyleClass`; rewritten with signal inputs and `UBind` (`aria-level` and `styleClass` omitted). |
+| `packages/react/src/progress-bar/progress-bar.tsx`      | COPY         | Keeps `components/lib/progressbar/ProgressBar.js` label rule, `displayValueTemplate`, `color`, inline fill width and indeterminate container; rewritten in TypeScript without the invalid-mode throw.                     |
+| `packages/react/src/progress-bar/progress-bar-style.ts` | COPY         | Keeps the class map of `components/lib/progressbar/ProgressBarBase.js` with renamed classes; the CSS comes from `@ultimate/uix-styles/progressbar` (ADR-082).                                                             |
+| `packages/vue/src/progress-bar/ProgressBar.vue`         | COPY         | Keeps `packages/primevue/src/progressbar/ProgressBar.vue` root ARIA bindings, `ptmi`/`ptm` sections, label visibility condition, and default slot; appends `unit` in the default label text.                              |
+| `packages/vue/src/progress-bar/BaseProgressBar.ts`      | REFERENCE    | Shares `packages/primevue/src/progressbar/BaseProgressBar.vue` props (`value` default `null`, `showValue`, `mode`) in a `defineComponent` factory extending `createBaseComponent`; adds `unit`.                           |
+| `packages/uix-styles/src/progressbar/index.ts`          | COPY         | `@primeuix/styles` 2.0.3 `src/progressbar/index.ts` rules with selectors adapted to Ultimate's DOM (`packages/themes/test/utils/g3a-port.mjs`).                                                                           |
