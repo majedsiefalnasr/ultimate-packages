@@ -1575,6 +1575,6 @@
     "originalPath": "packages/primevue/src/keyfilter/KeyFilter.js",
     "ultimateDestination": "packages/vue/src/key-filter/key-filter.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeVue 4.5.5 KeyFilter.js: single-character masks, modifier presets and keypress, paste, input and composition handling. ADR-112: escaped email hyphen, no rewrite with validateOnly, v-model resync, Enter bypass, no pt/ptOptions."
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeVue 4.5.5 KeyFilter.js: single-character masks, modifier presets and keypress, paste, input and composition handling. ADR-113: escaped email hyphen, no rewrite with validateOnly, v-model resync, Enter bypass, no pt/ptOptions."
   }
 ]

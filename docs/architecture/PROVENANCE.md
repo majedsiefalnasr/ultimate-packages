@@ -794,7 +794,7 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values i
 
 ### L0b KeyFilter source disclosure
 
-Ticket #260 (spec #167) closes the KeyFilter Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004); the sources were read from the checksum-verified archives in `.vendor-cache`. Divergences are recorded in ADR-112. The frozen Phase 4 report is unchanged.
+Ticket #260 (spec #167) closes the KeyFilter Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004); the sources were read from the checksum-verified archives in `.vendor-cache`. Divergences are recorded in ADR-113. The frozen Phase 4 report is unchanged.
 
 - **Angular.** `validateOnly` now produces a `validatePattern` validation error, Android filters on `input`, control and legacy Safari key codes are let through, and pasted text is tested whole when the pattern has a `{n}` quantifier.
 - **React.** Presets use PrimeReact's single-character masks, only the typed key is tested, `validateOnly` leaves keys and paste alone and reports validity through `onValidate`, Android filters on `beforeinput`, and a textarea host is typed.
@@ -803,17 +803,17 @@ Ticket #260 (spec #167) closes the KeyFilter Phase 4 gap rows against the pinned
 
   | Row | Capability                       | Angular     | React                         | Vue         |
   | --- | -------------------------------- | ----------- | ----------------------------- | ----------- |
-  | 3   | Preset semantics                 | —           | C                             | C (ADR-112) |
+  | 3   | Preset semantics                 | —           | C                             | C (ADR-113) |
   | 5   | Keypress blocking, custom RegExp | —           | C                             | C           |
   | 7   | Paste filtering                  | C           | —                             | —           |
-  | 8   | `validateOnly` mode              | —           | C                             | C (ADR-112) |
-  | 9   | `validateOnly` validation result | C           | C (ADR-112)                   | —           |
-  | 10  | Android/IME handling             | C           | C                             | C (ADR-112) |
-  | 11  | Legacy/Safari key codes          | C (ADR-112) | —                             | —           |
-  | 12  | Host integration                 | —           | I (ADR-086, ADR-097, ADR-112) | C           |
-  | 13  | `ngModelChange` output           | C (ADR-112) | —                             | —           |
-  | 16  | `pt`                             | —           | —                             | N (ADR-112) |
-  | 17  | `ptOptions`                      | —           | —                             | N (ADR-112) |
+  | 8   | `validateOnly` mode              | —           | C                             | C (ADR-113) |
+  | 9   | `validateOnly` validation result | C           | C (ADR-113)                   | —           |
+  | 10  | Android/IME handling             | C           | C                             | C (ADR-113) |
+  | 11  | Legacy/Safari key codes          | C (ADR-113) | —                             | —           |
+  | 12  | Host integration                 | —           | I (ADR-086, ADR-097, ADR-113) | C           |
+  | 13  | `ngModelChange` output           | C (ADR-113) | —                             | —           |
+  | 16  | `pt`                             | —           | —                             | N (ADR-113) |
+  | 17  | `ptOptions`                      | —           | —                             | N (ADR-113) |
 
 #### KeyFilter source comparison (ADR-064)
 

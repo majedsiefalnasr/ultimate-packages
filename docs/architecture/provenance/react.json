@@ -879,6 +879,6 @@
     "originalPath": "components/lib/keyfilter/KeyFilter.js",
     "ultimateDestination": "packages/react/src/key-filter/key-filter.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeReact 10.9.9 KeyFilter.js: single-character masks and keypress, beforeinput (Android), paste and validation logic, exposed as the useKeyFilter hook. ADR-112: onValidate option and no keyfilter prop on the input components."
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeReact 10.9.9 KeyFilter.js: single-character masks and keypress, beforeinput (Android), paste and validation logic, exposed as the useKeyFilter hook. ADR-113: onValidate option and no keyfilter prop on the input components."
   }
 ]

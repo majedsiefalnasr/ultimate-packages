@@ -2674,7 +2674,7 @@ Status: Accepted (user ruling, 2026-12-26)
 
 **Consequences.** This is a recorded divergence from PrimeVue. The `unblocked` timing is not part of it: Angular, React and Vue report it after the mask is removed, as PrimeReact and PrimeVue do.
 
-## ADR-112 — KeyFilter: Prime-parity behaviour with recorded divergences (L0b, ticket #260)
+## ADR-113 — KeyFilter: Prime-parity behaviour with recorded divergences (L0b, ticket #260)
 
 Status: Accepted (user ruling, 2026-12-26)
 
