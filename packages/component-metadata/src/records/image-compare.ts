@@ -20,7 +20,7 @@ export const IMAGE_COMPARE_METADATA: ComponentMetadata = {
   description:
     "Two images stacked with a slider that reveals more of one or the other, with direction-aware clipping.",
   schemaVersion: SCHEMA_VERSION,
-  metadataVersion: 1,
+  metadataVersion: 2,
   packages: {
     ng: {
       packageName: "@ultimate/ng",

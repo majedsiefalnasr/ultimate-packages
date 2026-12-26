@@ -127,6 +127,10 @@
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence alone is not executed passing evidence."
     },
     {
+      "path": "packages/vue/src/image-compare/image-compare.api.mdx",
+      "reason": "Generated API documentation; not an independent runtime product or public type."
+    },
+    {
       "path": "packages/vue/src/image-compare/image-compare.spec.ts",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence alone is not executed passing evidence."
     },
@@ -571,7 +575,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Two slotted images compared with a range-controlled clipping boundary.",
-      "surface": "UImageCompare and createBaseImageCompare are public; source-only imageCompareStyleModule. Props tabindex (0), ariaLabelledby and ariaLabel (null). Slots left and right; no own emits or model binding. A range input from 0 to 100 starts at 50 and binds v-bind=\"ptm('slider')\". onSlide writes the --u-imagecompare-scope-x custom property on the right-region span so the local stylesheet's LTR and :dir(rtl) rules compute the clip-path, including after mounted direction changes. The SFC has inheritAttrs:false, binds v-bind=\"ptmi('root')\" on the root element (forwarding consumer attributes and pt.root), and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core (inheriting pt, ptOptions, unstyled and dt per ADR-077 and ADR-085). Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. A component-metadata record exists at packages/component-metadata/src/records/image-compare.ts; no @ultimate/uix-styles entry exists for this family. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.",
+      "surface": "Current-source overlay from ticket #258 (see docs/architecture/research/phase4/batch2/imagecompare-ticket-258.md); the verified claim below describes the historical pinned revision only. UImageCompare and createBaseImageCompare are public; source-only imageCompareStyleModule. Props tabindex (0), ariaLabelledby and ariaLabel (null). Slots left and right; no own emits or model binding. A range input from 0 to 100 starts at 50 and binds v-bind=\"ptm('slider')\". onSlide writes the prefix-aware imagecompare.scope.x custom property ($dt; --u-imagecompare-scope-x by default) on the right-region span so the shared stylesheet's LTR and :dir(rtl) rules compute the clip-path, including after mounted direction and theme prefix changes; unstyled mode relies on consumer CSS. The SFC has inheritAttrs:false, binds v-bind=\"ptmi('root')\" on the root element (forwarding consumer attributes and pt.root), and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core (inheriting pt, ptOptions, unstyled and dt per ADR-077 and ADR-085). Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. A component-metadata record exists at packages/component-metadata/src/records/image-compare.ts; the style adapter imports @ultimate/uix-styles/imagecompare. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.",
       "files": [
         "packages/vue/src/image-compare/BaseImageCompare.ts",
         "packages/vue/src/image-compare/ImageCompare.vue",
@@ -627,7 +631,7 @@
         },
         {
           "path": "packages/vue/src/image-compare/ImageCompare.vue",
-          "contains": "this.$refs.right.style.setProperty(\"--u-imagecompare-scope-x\", `${value}%`);"
+          "contains": "const property = $dt(\"imagecompare.scope.x\").name;"
         },
         {
           "path": "packages/vue/src/image-compare/ImageCompare.vue",

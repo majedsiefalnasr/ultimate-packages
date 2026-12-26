@@ -1,6 +1,8 @@
 # Angular media and containers inventory (#137)
 
-This bounded inventory covers carousel, galleria, image, image-compare, card, panel, fieldset, splitter, divider and scroll-panel at source revision `cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6`. It documents current implementation; it does not judge Prime parity or repair product behavior.
+This bounded inventory covers carousel, galleria, image, image-compare, card, panel, fieldset, splitter, divider and scroll-panel at historical evidence revision `cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6` (with the explicitly identified ImageCompare current-source overlay below). It documents implementation at the stated evidence revision unless explicitly updated; it does not judge Prime parity or repair product behavior.
+
+**Current-source overlay (#258):** The ImageCompare detail and observations below describe the ticket source, not the historical pinned revision. The JSON `revision` and existing verified claims remain the revision of `product-run.json`; validation is regenerated against the current checkout, so its disposition results may include files added since that revision. Current ImageCompare verification is recorded in [ticket #258](../../architecture/research/phase4/batch2/imagecompare-ticket-258.md).
 
 Start with [the generated index](index.md) and [scoped validation](validation.md). Authored records live in `scripts/inventory/angular-media-containers.json`; the shared generator remains unchanged. Regenerate this scope with:
 
@@ -14,7 +16,7 @@ Ten family records attribute 30 owned source files (components, public interface
 
 There are 29 entry-qualified exports: 15 through `@ultimate/ng` and 14 through nine secondary entries. `UPanel` is available from the root only: its local barrel is root-reexported, but the manifest has no `./panel` entry. Explicit named barrels are mapped independently for root and secondary entries and checked against the actual manifest/root barrel.
 
-All ten components extend `UBaseComponent`, inherit `dt` and `unstyled`, and use local style modules rather than `@ultimate/uix-styles` imports. The base registers theme variables using each componentName; Aura registers all ten keys, including `imagecompare` and `scrollpanel`. None of these families has a record in the current `@ultimate/component-metadata` registry. Pending reconciled relationships point to basecomponent/overlay/focus-trap/icons (#148), theme presets (#151), UUID/escape utilities (#144), and Button (#107); those external owning tickets remain outside this scope.
+All ten components extend `UBaseComponent`, inherit `dt` and `unstyled`, and use local style adapters; ImageCompare imports shared `@ultimate/uix-styles/imagecompare` CSS. The base registers theme variables using each componentName; Aura registers all ten keys, including `imagecompare` and `scrollpanel`. The ImageCompare family now has a record in the `@ultimate/component-metadata` registry. Pending reconciled relationships point to basecomponent/overlay/focus-trap/icons (#148), theme presets (#151), UUID/escape utilities (#144), and Button (#107); those external owning tickets remain outside this scope.
 
 ## Executed verification and CI configuration
 
@@ -28,7 +30,7 @@ This is local unit execution, not browser, accessibility, visual, Storybook, pub
 
 Carousel and Galleria start autoplay at initialization and always wrap at the end, including when `circular` is false. Previous/next navigation stops the timer. Galleria seeds its public active-index signal from the aliased input in the constructor; there is no later input synchronization effect.
 
-Image reuses `src` for the preview and does not bind `alt` on that preview image. Zoom-button disabled comparisons evaluate the next step against inclusive limits. ImageCompare has an RTL initial CSS clip, while its input handler always writes a left-to-right inline polygon.
+Image reuses `src` for the preview and does not bind `alt` on that preview image. Zoom-button disabled comparisons evaluate the next step against inclusive limits. ImageCompare uses prefix-aware reveal values and shared direction-aware CSS in styled mode; unstyled input uses an inline directional polygon.
 
 Panel and Fieldset use an internal collapsed-state override after the first user toggle and remove collapsed body markup with `@if`. Splitter uses template directives, equal initial sizes and pointer/keyboard resize chains; its destroy callback removes mouse listeners, while touch listeners and the interval are cleared by their interaction-end paths.
 

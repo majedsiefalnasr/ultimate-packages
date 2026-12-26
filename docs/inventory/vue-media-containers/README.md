@@ -1,12 +1,14 @@
 # Vue media and containers inventory (#139)
 
-This scope documents carousel, galleria, image, image-compare, card, panel, fieldset, splitter, divider and scroll-panel at source revision `cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6`. Read the [generated index](index.md), [validation](validation.md) and [captured product run](product-run.json).
+This scope documents carousel, galleria, image, image-compare, card, panel, fieldset, splitter, divider and scroll-panel at historical evidence revision `cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6` (with the explicitly identified ImageCompare current-source overlay below). Read the [generated index](index.md), [validation](validation.md) and [captured product run](product-run.json).
+
+**Current-source overlay (#258):** The ImageCompare detail and observations below describe the ticket source, not the historical pinned revision. The JSON `revision` and existing verified claims remain the revision of `product-run.json`; validation is regenerated against the current checkout, so its disposition results may include files added since that revision. Current ImageCompare verification is recorded in [ticket #258](../../architecture/research/phase4/batch2/imagecompare-ticket-258.md).
 
 ## Scope and maintenance
 
 The authored input is `scripts/inventory/vue-media-containers.json`; edit it rather than generated detail pages. Ten records attribute 41 runtime, base, internal and style files. Twenty spec/story files are explicitly excluded from runtime accounting, for 61 tracked scoped files total. Galleria's internal `UGalleriaContent` belongs to its family record. All ten components and all ten `createBase*` factories are barrel-exported at both root and family subpath: 40 entry-qualified exports. Source-exported style modules and carousel style parameter interfaces are described but are not consumer barrel exports. No `SplitterPanel` composition component is declared.
 
-Each family extends its local base factory and `createBaseComponent` from `@ultimate/vue-core`, uses a local style module and has an Aura preset registration. No scoped `@ultimate/uix-styles` entry or component-metadata record exists in this revision. External foundations remain owned by #150, presets by #151, the escape utility by #144 and the panel's button dependency by #109. Relationships describe source usage, not external-ticket completion or publication.
+Each family extends its local base factory and `createBaseComponent` from `@ultimate/vue-core`, uses a local style module and has an Aura preset registration. ImageCompare now imports the shared `@ultimate/uix-styles/imagecompare` module and has a component-metadata record. External foundations remain owned by #150, presets by #151, the escape utility by #144 and the panel's button dependency by #109. Relationships describe source usage, not external-ticket completion or publication.
 
 ## Executed verification
 
@@ -30,7 +32,7 @@ The scoped test accounts for every tracked file, checks manifest/root/build entr
 
 Carousel autoplay wraps regardless of `circular`; indicator navigation leaves autoplay running while previous/next navigation stops it. Galleria initializes its internal index from `activeIndex` without watching later prop changes and starts autoplay without watching interval changes. Its internal content component owns keyboard navigation and item/thumbnail rendering.
 
-Image resets zoom/rotation when preview closes. The preview image does not bind the thumbnail's `alt` prop. Image-compare starts at 50% and directly writes an inline left-to-right clip path during input; its stylesheet also has an RTL selector.
+Image resets zoom/rotation when preview closes. The preview image does not bind the thumbnail's `alt` prop. Image-compare starts at 50% and updates a prefix-aware reveal value during input; shared CSS mirrors clipping in RTL.
 
 Card has named content slots without a default slot. Panel's region label refers to an id assigned to the string header span, while fieldset's label id is assigned only to its toggle button. Splitter uses configuration objects and initializes equal panel sizes without a panels watcher; its keyboard repeat uses a 40ms interval. Scroll-panel generates `contentId` for scrollbar controls without binding it to its content div, and its keyboard timer is a single 40ms timeout despite the repeating intent in a source comment. Divider declares layout and default content only.
 

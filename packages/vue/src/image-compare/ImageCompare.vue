@@ -12,7 +12,7 @@
       type="range"
       min="0"
       max="100"
-      value="50"
+      :value="revealValue ?? 50"
       :class="cx('slider')"
       v-bind="ptm('slider')"
       @input="onSlide"
@@ -36,16 +36,36 @@
 // exists here (ADR-004: no Prime runtime dependency), so this port's own
 // `imageCompareStyleModule` includes the minimum layout CSS needed for the
 // compare effect to render correctly.
+import { $dt, ThemeService } from "@ultimate/uix-styled";
 import { createBaseImageCompare } from "./BaseImageCompare";
 
 export default {
   name: "UImageCompare",
   extends: createBaseImageCompare(),
   inheritAttrs: false,
+  data() {
+    return { revealValue: undefined, revealProperty: undefined };
+  },
+  mounted() {
+    ThemeService.on("theme:change", this.writeReveal);
+  },
+  beforeUnmount() {
+    ThemeService.off("theme:change", this.writeReveal);
+  },
   methods: {
+    writeReveal() {
+      if (this.revealValue === undefined) return;
+      const style = this.$refs.right.style;
+      const property = $dt("imagecompare.scope.x").name;
+      if (this.revealProperty && this.revealProperty !== property) {
+        style.removeProperty(this.revealProperty);
+      }
+      style.setProperty(property, `${this.revealValue}%`);
+      this.revealProperty = property;
+    },
     onSlide(event) {
-      const value = event.target.value;
-      this.$refs.right.style.setProperty("--u-imagecompare-scope-x", `${value}%`);
+      this.revealValue = event.target.value;
+      this.writeReveal();
     },
   },
 };

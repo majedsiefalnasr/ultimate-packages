@@ -12,6 +12,7 @@ import { style as dialogStyle } from "../src/dialog";
 import { style as floatlabelStyle } from "../src/floatlabel";
 import { style as iftalabelStyle } from "../src/iftalabel";
 import { style as iconfieldStyle } from "../src/iconfield";
+import { style as imagecompareStyle } from "../src/imagecompare";
 import { style as inputgroupStyle } from "../src/inputgroup";
 import { style as inputnumberStyle } from "../src/inputnumber";
 import { style as inputtextStyle } from "../src/inputtext";
@@ -55,8 +56,8 @@ describe("base module scope guard", () => {
   });
 });
 
-describe("component style modules — exactly 18 exist alongside base", () => {
-  it("uix-styles/src/ contains only base + the Phase 2 component modules + virtualscroller + table + inputtext + inputnumber + floatlabel + iconfield + iftalabel + inputgroup + textarea + chip", () => {
+describe("component style modules alongside base", () => {
+  it("uix-styles/src/ contains only the listed component modules and base", () => {
     const actualModules = readdirSync(join(__dirname, "..", "src"), { withFileTypes: true })
       .filter((e) => e.isDirectory())
       .map((e) => e.name)
@@ -75,6 +76,7 @@ describe("component style modules — exactly 18 exist alongside base", () => {
         "floatlabel",
         "iconfield",
         "iftalabel",
+        "imagecompare",
         "inputgroup",
         "inputnumber",
         "inputtext",
@@ -129,6 +131,13 @@ describe("component style modules — exactly 18 exist alongside base", () => {
   });
   it("iftalabel style uses only .u-ifta-label* selectors", () => {
     expect(iftalabelStyle).not.toMatch(/\.p-iftalabel/);
+  });
+  it("imagecompare style uses only .u-image-compare* selectors", () => {
+    expect([...new Set(imagecompareStyle.match(CLASS_SELECTOR_PATTERN) ?? [])]).toEqual([
+      ".u-image-compare",
+      ".u-image-compare-slider",
+    ]);
+    expect(imagecompareStyle).not.toMatch(/\.p-imagecompare/);
   });
   it("inputgroup style uses only .u-input-group* and emitted state selectors", () => {
     expect(inputgroupStyle).not.toMatch(/\.p-inputgroup/);

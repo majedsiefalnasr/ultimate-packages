@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   ViewChild,
   ViewEncapsulation,
@@ -8,6 +9,7 @@ import {
   inject,
 } from "@angular/core";
 import { UBaseComponent, UBind, U_PARENT_INSTANCE } from "@ultimate/ng-core";
+import { $dt, ThemeService } from "@ultimate/uix-styled";
 import { imageCompareStyleModule } from "./image-compare-style";
 
 /**
@@ -79,13 +81,47 @@ export class UImageCompare extends UBaseComponent {
   ariaLabel = input<string>();
 
   @ViewChild("right", { static: true }) private rightRef!: ElementRef<HTMLElement>;
+  private readonly destroyRef = inject(DestroyRef);
+  private revealValue?: string;
+  private revealProperty?: string;
+
+  ngAfterViewInit(): void {
+    const updateReveal = () => this.writeReveal();
+    ThemeService.on("theme:change", updateReveal);
+    this.destroyRef.onDestroy(() => ThemeService.off("theme:change", updateReveal));
+  }
+
+  private writeReveal(): void {
+    if (this.revealValue === undefined) return;
+    const style = this.rightRef.nativeElement.style;
+    const property = $dt("imagecompare.scope.x").name;
+    if (this.revealProperty && this.revealProperty !== property) {
+      style.removeProperty(this.revealProperty);
+    }
+    style.setProperty(property, `${this.revealValue}%`);
+    this.revealProperty = property;
+  }
 
   ngAfterViewChecked(): void {
     this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+    if (!this.$unstyled()) {
+      this.rightRef.nativeElement.style.removeProperty("clip-path");
+    }
   }
 
   protected onSlide(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
-    this.rightRef.nativeElement.style.setProperty("--u-imagecompare-scope-x", `${value}%`);
+    const right = this.rightRef.nativeElement;
+    this.revealValue = value;
+    this.writeReveal();
+    if (this.$unstyled()) {
+      const rtl = right.closest("[dir]")?.getAttribute("dir")?.toLowerCase() === "rtl";
+      const edge = 100 - Number(value);
+      right.style.clipPath = rtl
+        ? `polygon(${edge}% 0, 100% 0, 100% 100%, ${edge}% 100%)`
+        : `polygon(0 0, ${value}% 0, ${value}% 100%, 0 100%)`;
+    } else {
+      right.style.removeProperty("clip-path");
+    }
   }
 }
