@@ -90,8 +90,8 @@ describe("UMeterGroup gap rows (#263)", () => {
         unstyled
         pt={{
           root: { "data-pt-root": "yes" },
-          meters: { className: "pt-meters" },
-          labelIcon: { "data-pt-icon": "yes" },
+          metercontainer: { className: "pt-meters" },
+          labelicon: { "data-pt-icon": "yes" },
         }}
         ptOptions={{ mergeSections: true, mergeProps: true }}
       />
@@ -106,5 +106,29 @@ describe("UMeterGroup gap rows (#263)", () => {
     const icon = container.querySelector("[data-pt-icon='yes']") as HTMLElement;
     expect(icon.className).toBe("pi pi-bolt");
     expect(icon.className).not.toContain("undefined");
+  });
+  it("preserves pinned render contexts and meter PT attributes", () => {
+    render(
+      <UMeterGroup
+        max={200}
+        value={[
+          { label: "A", value: 25 },
+          { label: "B", value: 75 },
+        ]}
+        start={({ totalPercent, percentages }) => (
+          <span data-testid="context">
+            {totalPercent}:{percentages.join(",")}
+          </span>
+        )}
+        meter={({ label, percentage }, attrs) => (
+          <span {...attrs}>
+            {label}:{percentage}
+          </span>
+        )}
+        pt={{ meter: { "data-testid": "custom" } }}
+      />
+    );
+    expect(screen.getByTestId("context").textContent).toBe("100:100,75");
+    expect(screen.getAllByTestId("custom").map((el) => el.textContent)).toEqual(["A:13", "B:38"]);
   });
 });

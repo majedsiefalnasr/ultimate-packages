@@ -6,10 +6,8 @@ import { meterGroupStyleModule } from "./meter-group-style";
 // extends: createBaseComponent(...) directly — MeterGroup is a display-only
 // segmented-bar primitive, not a form control, matching real extracted
 // PrimeVue's own BaseMeterGroup.vue's `extends: BaseComponent`. Props
-// verified against real source: value/min/max/labelOrientation match
-// verbatim; `labelPosition` is fixed at 'end' (see UMeterGroup's own doc
-// comment) — same "smaller surface than upstream" precedent as every
-// sibling component.
+// verified against the pinned source; labelPosition defaults to end and
+// labelOrientation is independent of the meter orientation.
 export function createBaseMeterGroup() {
   return defineComponent({
     extends: createBaseComponent({

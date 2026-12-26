@@ -53,7 +53,7 @@
           :value="item"
           :index="index"
           :orientation="orientation"
-          :size="percentValue(item.value)"
+          :size="roundedPercentValue(item.value)"
           :totalPercent="totalPercent"
           :class="cx('meter')"
         />
@@ -61,7 +61,7 @@
           v-else-if="roundedPercent(item.value) > 0"
           :class="cx('meter')"
           :style="meterStyle(item)"
-          v-bind="ptm('meter')"
+          v-bind="ptm('meter', { context: { value: item, index } })"
         ></span>
       </template>
     </div>

@@ -798,4 +798,4 @@ Ticket #263 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, P
 
 - Angular and Vue pass `percentages` as cumulative raw sums and call the meter template or slot for every item, as their Prime baselines do.
 - Angular fixes the host height after the first render of a vertical meter, as PrimeNG does.
-- React registers the `metergroup` style key with structural CSS derived from `@primeuix/styles` 2.0.3 and exposes `aria-valuenow` as the raw sum, as PrimeReact does. Its `start`/`end` context differs from PrimeReact's; the record states how.
+- React registers the `metergroup` style key with structural CSS derived from `@primeuix/styles` 2.0.3 and exposes `aria-valuenow` as the raw sum, as PrimeReact does. Its template contexts preserve the pinned PrimeReact fields and PT uses PrimeReact's family-specific names.

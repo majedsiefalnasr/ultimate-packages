@@ -26,7 +26,7 @@ This ticket-specific record supplements the frozen Phase 4 report at `metergroup
 | React     | 9 — Replace legend with render prop        | **complete**                            | `labelList` node/render prop replaces default `<ol>`.                                                                                                                                                       |
 | React     | 10 — Global meter render prop              | **complete**                            | `meter` render prop receives item template options.                                                                                                                                                         |
 | React     | 11 — Per-item `meterTemplate`              | **complete**                            | `item.meterTemplate` takes precedence over global `meter`.                                                                                                                                                  |
-| React     | 13 — Start content                         | **complete**                            | `start` node/render prop receives values, totalPercent, totalValue, percentages and cumulativePercentages. Shape differs from PrimeReact 10.9.9, see "Divergence from PrimeReact" below.                    |
+| React     | 13 — Start content                         | **complete**                            | `start` node/render prop receives values, totalPercent, totalValue, percentages and cumulativePercentages. The pinned PrimeReact context fields are preserved.                                              |
 | React     | 14 — End content                           | **complete**                            | `end` node/render prop receives totals and cumulativePercentages.                                                                                                                                           |
 | React     | 15 — Root id/style/ARIA/native attrs       | **complete**                            | `...rest` props forwarded via `mergeProps` to the root `role="meter"` element.                                                                                                                              |
 | React     | 16 — Aura tokens & registration key        | **complete**                            | Registered as `"metergroup"` and consumes `dt('metergroup.*')` tokens (ADR-067).                                                                                                                            |
@@ -81,12 +81,15 @@ Ultimate React and Vue keep the collapsed `8×0` meters without a host height: t
 frozen report attributes the height stabilization to PrimeNG only, and pinned
 PrimeVue source has none. PrimeVue and PrimeReact were not measured in a browser.
 
-## Divergence from PrimeReact
+## Template and pass-through reconciliation
 
 PrimeReact 10.9.9 passes `start`/`end` templates `{ values, totalPercent, percentages }`,
 where `totalPercent` is the raw sum and `percentages[i]` is
-`round(value_i / runningSum_i * 100)`. Ultimate React passes `totalPercent` as the
-value scaled to `min`/`max`, the raw sum as `totalValue`, `percentages` as per-item
-scaled percentages, and `cumulativePercentages`. Angular and Vue pass `percentages`
-as cumulative raw sums, matching PrimeNG and PrimeVue. The React shape is unchanged
-by this ticket and is open for a maintainer decision.
+`round(value_i / runningSum_i * 100)`. Ultimate React now matches those fields and
+also exposes `totalValue` and `cumulativePercentages`. The meter render function
+receives the item fields, `index`, and `percentage`, plus the merged meter
+attributes as a second argument. React PT uses the pinned family-specific part
+names (`metercontainer`, `labellist`, `labellistitem`, `label`, `labellisttype`,
+`labelicon`, `meter`, `root`). Angular exposes the icon template's `icon` field;
+Vue passes rounded slot sizes while preserving fractional default segment sizing,
+and supplies item/index context to meter PT callbacks.

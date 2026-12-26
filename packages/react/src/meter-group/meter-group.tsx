@@ -9,7 +9,8 @@ import {
 import { meterGroupStyleModule } from "./meter-group-style";
 
 /** Context passed to global `meter` and per-item `meterTemplate` render props. */
-export interface UMeterItemTemplateOptions {
+export interface UMeterItemTemplateOptions extends UMeterItem {
+  percentage: number;
   item: UMeterItem;
   index: number;
   className: string | undefined;
@@ -42,7 +43,10 @@ export interface UMeterItem {
   value: number;
   icon?: string;
   /** Per-item override for the rendered meter segment (takes precedence over `meter`). */
-  meterTemplate?: (options: UMeterItemTemplateOptions) => React.ReactNode;
+  meterTemplate?: (
+    options: UMeterItemTemplateOptions,
+    attributes: Record<string, unknown>
+  ) => React.ReactNode;
 }
 
 export interface UMeterGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
@@ -57,7 +61,10 @@ export interface UMeterGroupProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   /** Replaces the default legend list. */
   labelList?: React.ReactNode | ((options: UMeterGroupLabelListOptions) => React.ReactNode);
   /** Global render prop for each meter segment. */
-  meter?: (options: UMeterItemTemplateOptions) => React.ReactNode;
+  meter?: (
+    options: UMeterItemTemplateOptions,
+    attributes: Record<string, unknown>
+  ) => React.ReactNode;
   /** Content rendered before the meter bar. */
   start?: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode);
   /** Content rendered after the meter bar. */
@@ -115,18 +122,14 @@ export const UMeterGroup = React.forwardRef<HTMLDivElement, UMeterGroupProps>(
     const percentValue = (itemValue: number): string => `${percent(itemValue)}%`;
     const totalValue = value.reduce((total, item) => total + (item.value || 0), 0);
     const totalPercent = percent(totalValue);
-    const percentages = value.map((item) => percent(item.value));
-    const cumulativePercentages = value.reduce<number[]>((acc, item) => {
-      const prev = acc.length > 0 ? acc[acc.length - 1] : 0;
-      const sumBefore = value.slice(0, acc.length).reduce((t, v) => t + (v.value || 0), 0);
-      const next = percent(sumBefore + (item.value || 0));
-      acc.push(Number.isFinite(next) ? next : prev);
-      return acc;
-    }, []);
+    let running = 0;
+    const sums = value.map((item) => (running += item.value));
+    const percentages = value.map((item, index) => Math.round((item.value / sums[index]!) * 100));
+    const cumulativePercentages = sums.map(percent);
 
     const contentOptions: UMeterGroupContentOptions = {
       values: value,
-      totalPercent,
+      totalPercent: totalValue,
       totalValue,
       percentages,
       cumulativePercentages,
@@ -134,47 +137,46 @@ export const UMeterGroup = React.forwardRef<HTMLDivElement, UMeterGroupProps>(
 
     const labelListOptions: UMeterGroupLabelListOptions = {
       values: value,
-      totalPercent,
+      totalPercent: totalValue,
       labelOrientation,
       labelPosition,
     };
 
-    const legendNode =
-      labelList !== undefined ? (
-        typeof labelList === "function" ? (
-          labelList(labelListOptions)
-        ) : (
-          labelList
-        )
+    const legendNode = labelList ? (
+      typeof labelList === "function" ? (
+        labelList(labelListOptions)
       ) : (
-        <ol {...mergeProps({ className: cx("labelList", { labelOrientation }) }, ptm("labelList"))}>
-          {value.map((item, index) => {
-            const iconClass = [cx("labelIcon"), item.icon].filter(Boolean).join(" ") || undefined;
-            return (
-              <li key={index} {...mergeProps({ className: cx("label") }, ptm("label"))}>
-                {item.icon ? (
-                  <i
-                    {...mergeProps(
-                      { className: iconClass, style: { color: item.color } },
-                      ptm("labelIcon")
-                    )}
-                  />
-                ) : (
-                  <span
-                    {...mergeProps(
-                      { className: cx("labelMarker"), style: { backgroundColor: item.color } },
-                      ptm("labelMarker")
-                    )}
-                  />
-                )}
-                <span {...mergeProps({ className: cx("labelText") }, ptm("labelText"))}>
-                  {item.label} ({percentValue(item.value)})
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-      );
+        labelList
+      )
+    ) : (
+      <ol {...mergeProps({ className: cx("labelList", { labelOrientation }) }, ptm("labellist"))}>
+        {value.map((item, index) => {
+          const iconClass = [cx("labelIcon"), item.icon].filter(Boolean).join(" ") || undefined;
+          return (
+            <li key={index} {...mergeProps({ className: cx("label") }, ptm("labellistitem"))}>
+              {item.icon ? (
+                <i
+                  {...mergeProps(
+                    { className: iconClass, style: { color: item.color } },
+                    ptm("labelicon")
+                  )}
+                />
+              ) : (
+                <span
+                  {...mergeProps(
+                    { className: cx("labelMarker"), style: { backgroundColor: item.color } },
+                    ptm("labellisttype")
+                  )}
+                />
+              )}
+              <span {...mergeProps({ className: cx("labelText") }, ptm("label"))}>
+                {item.label} ({percentValue(item.value)})
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    );
 
     const startNode =
       start !== undefined ? (typeof start === "function" ? start(contentOptions) : start) : null;
@@ -198,21 +200,26 @@ export const UMeterGroup = React.forwardRef<HTMLDivElement, UMeterGroupProps>(
       >
         {labelPosition === "start" && legendNode}
         {startNode}
-        <div {...mergeProps({ className: cx("meters") }, ptm("meters"))}>
+        <div {...mergeProps({ className: cx("meters") }, ptm("metercontainer"))}>
           {value.map((item, index) => {
             const size = percentValue(item.value);
             const template = item.meterTemplate ?? meter;
             if (template) {
               return (
                 <React.Fragment key={index}>
-                  {template({
-                    item,
-                    index,
-                    className: cx("meter"),
-                    orientation,
-                    size,
-                    totalPercent,
-                  })}
+                  {template(
+                    {
+                      ...item,
+                      percentage: percent(item.value),
+                      item,
+                      index,
+                      className: cx("meter"),
+                      orientation,
+                      size,
+                      totalPercent,
+                    },
+                    mergeProps({ className: cx("meter") }, ptm("meter"))
+                  )}
                 </React.Fragment>
               );
             }

@@ -62,6 +62,7 @@ export interface UMeterItem {
                   [ngTemplateOutlet]="template"
                   [ngTemplateOutletContext]="{
                     $implicit: item,
+                    icon: item.icon,
                     class: cx('labelIcon'),
                   }"
                 ></ng-container>
