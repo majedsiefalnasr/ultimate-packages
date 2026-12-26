@@ -24,6 +24,7 @@ import { messageStyleModule } from "./message-style";
 
 /** Fallback timeout in ms when a CSS leave animation never fires `animationend`. */
 const LEAVE_FALLBACK_MS = 200;
+const ENTER_ANIMATION = "u-animate-message-enter";
 const LEAVE_ANIMATION = "u-animate-message-leave";
 
 function hasLeaveAnimation(el: HTMLElement): boolean {
@@ -62,12 +63,13 @@ export interface UMessageContainerTemplateContext {
         #rootEl
         [uBind]="ptm('root')"
         [class]="cx('root', { severity: severity() })"
-        [class.u-message-enter-active]="!isUnstyled() && !leaving()"
+        [class.u-message-enter-active]="!isUnstyled() && entering() && !leaving()"
         [class.u-message-leave-active]="!isUnstyled() && leaving()"
         role="alert"
         aria-live="polite"
         [attr.data-severity]="severity()"
         [attr.data-p]="dataP()"
+        (animationend)="onAnimationEnd($event)"
       >
         <div [uBind]="ptm('contentWrapper')" [class]="cx('contentWrapper')">
           <div [uBind]="ptm('content')" [class]="cx('content')" [attr.data-p]="dataP()">
@@ -181,6 +183,7 @@ export class UMessage extends UBaseComponent implements OnInit, OnDestroy, After
   });
 
   protected readonly visible = signal(true);
+  protected readonly entering = signal(true);
   protected readonly leaving = signal(false);
   protected readonly isUnstyled = computed(() => this.$unstyled());
   protected readonly dataP = computed(() => this.severity() || null);
@@ -222,6 +225,12 @@ export class UMessage extends UBaseComponent implements OnInit, OnDestroy, After
     if (!this.visible() || this.leaving()) return;
     this.startLeave();
     this.onClose.emit({ originalEvent: event });
+  }
+
+  protected onAnimationEnd(event: AnimationEvent): void {
+    if (event.target === event.currentTarget && event.animationName === ENTER_ANIMATION) {
+      this.entering.set(false);
+    }
   }
 
   private startLeave(): void {

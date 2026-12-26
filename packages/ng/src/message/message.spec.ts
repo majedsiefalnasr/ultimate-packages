@@ -206,6 +206,26 @@ describe("UMessage", () => {
     }
   });
 
+  it("row 5: drops the enter class once the enter animation ends", () => {
+    const fixture = TestBed.createComponent(UMessage);
+    fixture.componentRef.setInput("closable", true);
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-message") as HTMLElement;
+    const animationEnd = (name: string) =>
+      Object.assign(new Event("animationend", { bubbles: true }), { animationName: name });
+    expect(root.classList.contains("u-message-enter-active")).toBe(true);
+
+    root.querySelector("button")!.dispatchEvent(animationEnd("u-animate-message-enter"));
+    root.dispatchEvent(animationEnd("other"));
+    fixture.detectChanges();
+    expect(root.classList.contains("u-message-enter-active")).toBe(true);
+
+    root.dispatchEvent(animationEnd("u-animate-message-enter"));
+    fixture.detectChanges();
+    expect(root.classList.contains("u-message-enter-active")).toBe(false);
+    expect(fixture.nativeElement.querySelector(".u-message")).toBe(root);
+  });
+
   it("row 5: removes the message once the leave fallback elapses", () => {
     vi.useFakeTimers();
     const fixture = TestBed.createComponent(UMessage);

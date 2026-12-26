@@ -70,6 +70,8 @@ for (const { name, story, ready, count } of STORIES) {
     await page.goto(storyUrl(story));
     if (count) await expect(page.locator(ready)).toHaveCount(count);
     else await expect(page.locator(ready).first()).toBeAttached();
+    // Message (#261) keeps this class only while its enter animation runs.
+    await expect(page.locator(".u-message-enter-active")).toHaveCount(0);
     await expect(page).toHaveScreenshot();
   });
 
