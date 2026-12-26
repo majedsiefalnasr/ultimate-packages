@@ -874,5 +874,11 @@
     "ultimateDestination": "packages/react/src/editor/editor.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (React)."
+  },
+  {
+    "originalPath": "components/lib/keyfilter/KeyFilter.js",
+    "ultimateDestination": "packages/react/src/key-filter/key-filter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Adapted from PrimeReact 10.9.9 KeyFilter.js: single-character masks and keypress, beforeinput (Android), paste and validation logic, exposed as the useKeyFilter hook. ADR-112: onValidate option and no keyfilter prop on the input components."
   }
 ]

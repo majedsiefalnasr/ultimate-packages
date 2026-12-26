@@ -9,31 +9,21 @@ export interface UKeyFilterOptions {
   validateOnly?: boolean;
 }
 
-const DEFAULT_MASKS: Record<UKeyFilterPattern, RegExp> = {
-  pint: /^[\d]*$/,
-  int: /^[-]?[\d]*$/,
-  pnum: /^[\d.]*$/,
-  money: /^[\d.\s,]*$/,
-  num: /^[-]?[\d.]*$/,
-  hex: /^[0-9a-f]*$/i,
-  email: /^[a-z0-9_.\-@]*$/i,
-  alpha: /^[a-z_]*$/i,
-  alphanum: /^[a-z0-9_]*$/i,
-};
+type KeyFilterValue = RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined;
+type Target = HTMLInputElement | HTMLTextAreaElement;
 
-function resolveRegex(value: RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined): {
-  regex: RegExp;
-  validateOnly: boolean;
-} {
-  if (value && typeof value === "object" && !(value instanceof RegExp) && "pattern" in value) {
-    const options = value;
-    return { regex: resolvePattern(options.pattern), validateOnly: Boolean(options.validateOnly) };
-  }
-  return {
-    regex: resolvePattern(value as RegExp | UKeyFilterPattern | undefined),
-    validateOnly: false,
-  };
-}
+/** PrimeVue's masks: each one is tested against a single character. */
+const DEFAULT_MASKS: Record<UKeyFilterPattern, RegExp> = {
+  pint: /[\d]/,
+  int: /[\d-]/,
+  pnum: /[\d.]/,
+  money: /[\d.\s,]/,
+  num: /[\d\-.]/,
+  hex: /[0-9a-f]/i,
+  email: /[a-z0-9_.\-@]/i,
+  alpha: /[a-z_]/i,
+  alphanum: /[a-z0-9_]/,
+};
 
 function resolvePattern(pattern: RegExp | UKeyFilterPattern | undefined): RegExp {
   if (pattern instanceof RegExp) return pattern;
@@ -41,103 +31,120 @@ function resolvePattern(pattern: RegExp | UKeyFilterPattern | undefined): RegExp
   return /./;
 }
 
-type Handlers = { keypress: (event: Event) => void; paste: (event: Event) => void };
-const boundHandlers = new WeakMap<HTMLElement, Handlers>();
-
-function bind(
-  el: HTMLElement,
-  value: RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined
-): void {
-  const { regex, validateOnly } = resolveRegex(value);
-  const target = el instanceof HTMLInputElement ? el : el.querySelector("input");
-  if (!target) return;
-
-  const onKeyPress = (event: Event) => {
-    const e = event as KeyboardEvent;
-    if (validateOnly) return;
-    if (e.ctrlKey || e.altKey || e.metaKey) return;
-    if (e.key === "Enter") return;
-    const existingValue = target.value || "";
-    const combinedValue = existingValue + e.key;
-    if (!regex.test(combinedValue)) {
-      e.preventDefault();
-    }
-  };
-
-  const onPaste = (event: Event) => {
-    const e = event as ClipboardEvent;
-    const clipboardData = e.clipboardData;
-    if (!clipboardData) return;
-    const pastedText = clipboardData.getData("text");
-    for (const char of pastedText) {
-      if (!regex.test(char)) {
-        e.preventDefault();
-        return;
-      }
-    }
-  };
-
-  target.addEventListener("keypress", onKeyPress);
-  target.addEventListener("paste", onPaste);
-  boundHandlers.set(target, { keypress: onKeyPress, paste: onPaste });
+function resolveValue(value: KeyFilterValue): { regex: RegExp; validateOnly: boolean } {
+  if (value && typeof value === "object" && !(value instanceof RegExp)) {
+    return { regex: resolvePattern(value.pattern), validateOnly: Boolean(value.validateOnly) };
+  }
+  return { regex: resolvePattern(value), validateOnly: false };
 }
 
-function unbind(el: HTMLElement): void {
-  const target = el instanceof HTMLInputElement ? el : el.querySelector("input");
+interface State {
+  regex: RegExp;
+  validateOnly: boolean;
+  composing: boolean;
+  syncing: boolean;
+  listeners: Record<string, (event: Event) => void>;
+}
+
+const states = new WeakMap<Target, State>();
+
+function findTarget(el: HTMLElement): Target | null {
+  if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) return el;
+  return el.querySelector<Target>("input, textarea");
+}
+
+/** The value the field would hold if `text` replaced the current selection. */
+function wouldBeValue(target: Target, text: string): string {
+  const start = target.selectionStart ?? target.value.length;
+  const end = target.selectionEnd ?? target.value.length;
+  return target.value.slice(0, start) + text + target.value.slice(end);
+}
+
+/** Catches what `keypress` cannot, such as IME-composed text. */
+function checkValue(target: Target, state: State): void {
+  if (state.composing || state.syncing || state.validateOnly) return;
+  if (state.regex.test(target.value)) return;
+  const trimmed = target.value.slice(0, -1);
+  if (trimmed === target.value) return;
+  target.value = trimmed;
+  // v-model has already read the rejected value; let it read the corrected one.
+  state.syncing = true;
+  target.dispatchEvent(new Event("input", { bubbles: true }));
+  state.syncing = false;
+}
+
+function createListeners(target: Target, state: State): State["listeners"] {
+  return {
+    keypress: (event) => {
+      const e = event as KeyboardEvent;
+      if (e.ctrlKey || e.altKey || e.metaKey || e.key === "Enter") return;
+      const candidate = state.validateOnly ? wouldBeValue(target, e.key) : e.key;
+      if (!state.regex.test(candidate)) e.preventDefault();
+    },
+    paste: (event) => {
+      const e = event as ClipboardEvent;
+      if (!e.clipboardData) return;
+      const text = e.clipboardData.getData("text");
+      const valid = state.validateOnly
+        ? state.regex.test(wouldBeValue(target, text))
+        : [...text].every((char) => state.regex.test(char));
+      if (!valid) e.preventDefault();
+    },
+    input: () => checkValue(target, state),
+    compositionstart: () => {
+      state.composing = true;
+    },
+    compositionend: () => {
+      state.composing = false;
+      checkValue(target, state);
+    },
+  };
+}
+
+function apply(el: HTMLElement, value: KeyFilterValue): void {
+  const target = findTarget(el);
   if (!target) return;
-  const handlers = boundHandlers.get(target);
-  if (!handlers) return;
-  target.removeEventListener("keypress", handlers.keypress);
-  target.removeEventListener("paste", handlers.paste);
-  boundHandlers.delete(target);
+
+  const existing = states.get(target);
+  if (existing) {
+    Object.assign(existing, resolveValue(value));
+    return;
+  }
+
+  const state: State = { ...resolveValue(value), composing: false, syncing: false, listeners: {} };
+  state.listeners = createListeners(target, state);
+  for (const [type, listener] of Object.entries(state.listeners)) {
+    target.addEventListener(type, listener);
+  }
+  states.set(target, state);
+}
+
+function remove(el: HTMLElement): void {
+  const target = findTarget(el);
+  const state = target && states.get(target);
+  if (!target || !state) return;
+  for (const [type, listener] of Object.entries(state.listeners)) {
+    target.removeEventListener(type, listener);
+  }
+  states.delete(target);
 }
 
 /**
- * Ultimate-owned adaptation of PrimeVue's `KeyFilter` directive (see
- * `.vendor-extracted/vue/keyfilter/KeyFilter.js`/`BaseKeyFilter.js`,
- * extracted this session via `scripts/provenance/extract-primevue-source.mjs`).
- * Confirmed against real source: `KeyFilter` is `BaseKeyFilter.extend('keyfilter',
- * {...})` — a real Vue custom directive (`beforeMount`/`updated`/
- * `unmounted` lifecycle hooks), not a form-control component, matching this
- * task's brief to verify KeyFilter's real shape rather than assume a
- * standard component pattern. `UKeyFilter` mirrors that exactly, built on
- * this repo's own `createDirective` factory
- * (`packages/vue-core/src/directive/base-directive.ts`) — the established
- * Vue directive-authoring primitive already used by `packages/vue/src/ripple`
- * and `packages/vue/src/tooltip`, and proven by its own test suite in
- * `vue-core`.
- *
- * Ports the same `keypress`/`paste` blocking algorithm as `UKeyFilter`
- * (Angular, `packages/ng/src/key-filter/key-filter.ts`) and React's
- * `useKeyFilter` hook — one shared, source-verified filtering rule, three
- * framework-native attachment mechanisms.
- *
- * Deliberately excludes real source's `input`/`compositionstart`/
- * `compositionend` IME-composition handling (real source's own `onInput`
- * fallback for IME-composed characters — `BaseKeyFilter.js` lines ~90-106)
- * and the `getTarget`/`data-pc-name` PrimeVue-internal-component-detection
- * gate (real source only activates on an internal `InputText`/`Textarea`,
- * detected via `data-pc-name` — this port instead binds directly to any
- * plain `<input>` element the directive is applied to, or that element's
- * own descendant `<input>`, a more general and simpler target-resolution
- * rule matching this task's minimal scope) — matching every sibling
- * directive/hook's established "smaller surface than upstream" precedent.
+ * Ultimate-owned adaptation of PrimeVue's `KeyFilter` directive: filters typed and pasted
+ * characters on an `<input>` or `<textarea>`, on the bound element or inside it. With
+ * `validateOnly`, keys and paste are tested as the whole value they would produce.
  */
-export const UKeyFilter: ObjectDirective<
-  HTMLElement,
-  RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined
-> = createDirective({
+export const UKeyFilter: ObjectDirective<HTMLElement, KeyFilterValue> = createDirective({
   name: "key-filter",
   hooks: {
     mounted(el, binding) {
-      bind(el, binding.value);
+      apply(el, binding.value);
     },
     updated(el, binding) {
-      unbind(el);
-      bind(el, binding.value);
+      apply(el, binding.value);
     },
     unmounted(el) {
-      unbind(el);
+      remove(el);
     },
   },
 });

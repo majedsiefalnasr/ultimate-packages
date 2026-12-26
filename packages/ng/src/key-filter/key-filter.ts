@@ -1,4 +1,16 @@
-import { Directive, ElementRef, HostListener, inject, input } from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
+import {
+  Directive,
+  ElementRef,
+  forwardRef,
+  HostListener,
+  inject,
+  Injector,
+  input,
+  PLATFORM_ID,
+} from "@angular/core";
+import { NG_VALIDATORS, NgControl, type ValidationErrors, type Validator } from "@angular/forms";
+import { isAndroid } from "@ultimate/uix-utils/dom";
 
 export type UKeyFilterPattern =
   "pint" | "int" | "pnum" | "money" | "num" | "hex" | "email" | "alpha" | "alphanum";
@@ -16,35 +28,44 @@ const DEFAULT_MASKS: Record<UKeyFilterPattern, RegExp> = {
 };
 
 /**
- * Ultimate-owned adaptation of PrimeNG's `KeyFilter` directive (see
- * `.vendor-extracted/ng/keyfilter/keyfilter.ts`). Confirmed against real
- * source: `KeyFilter` is a standalone `@Directive({selector:
- * '[pKeyFilter]'})`, NOT a form-control component — it is a
- * keydown/paste-filtering behavior applied to a host `<input>`, matching
- * this task's brief to verify KeyFilter's real shape before assuming a
- * standard component pattern. `UKeyFilter` mirrors that exactly: a
- * standalone attribute directive, same architectural category as
- * `UAutoFocus` (`packages/ng/src/autofocus/auto-focus.ts`) — this repo's own
- * established precedent for a behavior-only directive with no rendered
- * template of its own.
- *
- * Ports real source's `keypress`/`paste` blocking behavior
- * (`onKeyPress`/`onPaste`, lines ~204-273) plus the `pValidateOnly` mode
- * (validates the resulting value instead of blocking individual keys,
- * mirrored here as `validateOnly`). Deliberately excludes real source's
- * Android `input`-event delta-diffing workaround (`onInput`, lines
- * ~175-202, an Android-IME-specific compatibility shim), Safari
- * legacy-keyCode remapping, and the `NG_VALIDATORS`/`Validator` form-control
- * integration (`validate()`) — none of these appear in this task's minimal
- * scope, matching every sibling directive/component's established
- * "smaller surface than upstream" precedent.
+ * Legacy Safari reports navigation and editing keys as private-use codes. PrimeNG maps them to
+ * standard key codes; here they are only recognized so they are never filtered.
+ */
+const SAFARI_KEY_CODES = new Set([63232, 63233, 63234, 63235, 63272, 63273, 63275, 63276, 63277]);
+
+/** Tab, Enter, Shift, Ctrl, Alt, Pause, Caps Lock and Escape. */
+const CONTROL_KEY_CODES = new Set([9, 13, 16, 17, 18, 19, 20, 27]);
+
+/** A `{n}` quantifier means the pattern describes a whole value, not single characters. */
+const QUANTIFIER = /\{[0-9]+\}/;
+
+/** Returns the text that `value` has and `previous` does not, when it is one contiguous run. */
+function findDelta(value: string, previous: string): string {
+  let delta = "";
+  for (let i = 0; i < value.length; i++) {
+    if (value.slice(0, i) + value.slice(i + value.length - previous.length) === previous) {
+      delta = value.slice(i, i + value.length - previous.length);
+    }
+  }
+  return delta;
+}
+
+/**
+ * Ultimate-owned adaptation of PrimeNG's `KeyFilter` directive: an attribute directive that filters
+ * typed and pasted characters on its host `<input>`. With `validateOnly` it does not block keys and
+ * instead reports a `validatePattern` error to Angular forms. Android does not report usable key
+ * codes, so there the value is checked on `input` and reverted.
  */
 @Directive({
   standalone: true,
   selector: "[uKeyFilter]",
+  providers: [{ provide: NG_VALIDATORS, useExisting: forwardRef(() => UKeyFilter), multi: true }],
 })
-export class UKeyFilter {
+export class UKeyFilter implements Validator {
   private readonly el: ElementRef<HTMLInputElement> = inject(ElementRef);
+  private readonly android = isPlatformBrowser(inject(PLATFORM_ID)) && isAndroid();
+  private readonly injector = inject(Injector);
+  private lastValue = "";
 
   /** Sets the pattern for key filtering — a named preset or a custom RegExp. */
   pattern = input<RegExp | UKeyFilterPattern | undefined>(undefined, { alias: "uKeyFilter" });
@@ -62,21 +83,59 @@ export class UKeyFilter {
     return /./;
   }
 
+  private isValidString(value: string): boolean {
+    return [...value].every((char) => this.regex.test(char));
+  }
+
+  /**
+   * Restores the field and, when a forms directive is present, the model. The control is looked up
+   * here rather than injected: it depends on this directive through NG_VALIDATORS.
+   */
+  private revert(value: string): void {
+    this.el.nativeElement.value = value;
+    const control = this.injector.get(NgControl, null, { self: true, optional: true });
+    control?.control?.setValue(value);
+    control?.viewToModelUpdate(value);
+  }
+
+  @HostListener("input")
+  protected onInput(): void {
+    if (!this.android || this.validateOnly()) {
+      return;
+    }
+    const value = this.el.nativeElement.value;
+    const inserted = findDelta(value, this.lastValue);
+    const removed = findDelta(this.lastValue, value);
+    const pasted = inserted.length > 1 || (!inserted && !removed);
+
+    if (pasted) {
+      if (!this.isValidString(value)) {
+        this.revert(this.lastValue);
+      }
+    } else if (!removed && !this.regex.test(inserted)) {
+      this.revert(this.lastValue);
+    }
+
+    const current = this.el.nativeElement.value;
+    if (this.isValidString(current)) {
+      this.lastValue = current;
+    }
+  }
+
   @HostListener("keypress", ["$event"])
   protected onKeyPress(event: KeyboardEvent): void {
-    if (this.validateOnly()) {
+    if (this.android || this.validateOnly()) {
       return;
     }
-    if (event.ctrlKey || event.altKey || event.metaKey) {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.key === "Enter") {
       return;
     }
-    // Enter key
-    if (event.key === "Enter") {
+    const code = event.keyCode || event.charCode;
+    if (CONTROL_KEY_CODES.has(code) || SAFARI_KEY_CODES.has(code)) {
       return;
     }
     const existingValue = this.el.nativeElement.value || "";
-    const combinedValue = existingValue + event.key;
-    if (!this.regex.test(combinedValue)) {
+    if (!this.regex.test(existingValue + event.key)) {
       event.preventDefault();
     }
   }
@@ -88,11 +147,19 @@ export class UKeyFilter {
       return;
     }
     const pastedText = clipboardData.getData("text");
-    for (const char of pastedText) {
-      if (!this.regex.test(char)) {
-        event.preventDefault();
-        return;
-      }
+    const valid = QUANTIFIER.test(this.regex.toString())
+      ? this.regex.test(pastedText)
+      : this.isValidString(pastedText);
+    if (!valid) {
+      event.preventDefault();
     }
+  }
+
+  validate(): ValidationErrors | null {
+    if (!this.validateOnly()) {
+      return null;
+    }
+    const value = this.el.nativeElement.value;
+    return value && !this.regex.test(value) ? { validatePattern: false } : null;
   }
 }

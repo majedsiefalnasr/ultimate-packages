@@ -10,7 +10,7 @@ Filters keypress and pasted characters on an input host.
 
 ## Framework surface
 
-UKeyFilter; Selector [uKeyFilter]. pattern:RegExp|UKeyFilterPattern|undefined aliases uKeyFilter; validateOnly:boolean=false has no boolean transform. Exported UKeyFilterPattern is "pint"|"int"|"pnum"|"money"|"num"|"hex"|"email"|"alpha"|"alphanum". Source-only DEFAULT_MASKS and handlers belong here. Keypress checks existingValue+key, bypassing modifiers/Enter or validateOnly; paste checks each character and does not consult validateOnly. Undefined pattern uses /./. No outputs, NG_VALIDATORS provider, validation result, base component or styling integration. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.
+UKeyFilter; Selector [uKeyFilter]. pattern:RegExp|UKeyFilterPattern|undefined aliases uKeyFilter; validateOnly:boolean=false has no boolean transform. Exported UKeyFilterPattern is "pint"|"int"|"pnum"|"money"|"num"|"hex"|"email"|"alpha"|"alphanum". Source-only DEFAULT_MASKS and handlers belong here. Keypress checks existingValue+key, bypassing modifiers, control keys, legacy Safari key codes or validateOnly; paste tests the whole text when the regex has a {n} quantifier, otherwise each character. Android filters on input instead of keypress. An NG_VALIDATORS provider reports validatePattern when validateOnly and the value fails. No outputs, base component or styling integration (ADR-112). No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry.
 
 ## Public exports
 

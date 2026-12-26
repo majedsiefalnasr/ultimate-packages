@@ -1342,5 +1342,11 @@
     "ultimateDestination": "packages/ng/editor/ng-package.json",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored secondary entry point for @ultimate/ng/editor."
+  },
+  {
+    "originalPath": "packages/primeng/src/keyfilter/keyfilter.ts",
+    "ultimateDestination": "packages/ng/src/key-filter/key-filter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Adapted from PrimeNG 21.1.9 keyfilter.ts: masks, keypress, paste, Android input, Safari key codes and validator logic, renamed to uKeyFilter. ADR-112: no ngModelChange output (the host NgControl is updated instead) and no Opera branch."
   }
 ]
