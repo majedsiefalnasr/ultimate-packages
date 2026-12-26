@@ -24,8 +24,16 @@ const FRAMEWORK_ECOSYSTEM = [
   /^react-transition-group$/,
 ];
 
-// ADR-055 approved optional peers. Keep in step with DEPENDENCIES.md.
-const APPROVED = { "chart.js": "^4.5", quill: "^2.0.3" };
+// ADR-055 approved optional peers (amended by ADR-110). Keep in step with DEPENDENCIES.md.
+const APPROVED = {
+  "chart.js": "^4.5",
+  "@tiptap/core": "^3.35.3",
+  "@tiptap/pm": "^3.35.3",
+  "@tiptap/starter-kit": "^3.35.3",
+  "@tiptap/extension-text-style": "^3.35.3",
+  "@tiptap/extension-text-align": "^3.35.3",
+  "@tiptap/extension-image": "^3.35.3",
+};
 
 const errors = [];
 const fail = (m) => errors.push(m);

@@ -178,5 +178,11 @@
     "ultimateDestination": "packages/uix-styles/src/imagecompare/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY of the 12 upstream ImageCompare CSS groups from package/dist/imagecompare/index.mjs with the approved GAP-064 G3-E E-1 selector mapping (packages/themes/test/utils/g3e-port.mjs), plus Ultimate-authored D5 absolute span positioning. Ticket #258 consolidates these groups per ADR-082; the Angular E1-V2 C1 positioning override stays in the Angular adapter. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "package/dist/editor/index.mjs",
+    "ultimateDestination": "packages/uix-styles/src/editor/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064, ambiguity rule). Retains upstream's design-token declarations for the toolbar and content surfaces, renamed from p-editor to u-editor; the Quill (.ql-*) rules are not ported and the toolbar button, select, color, input bar and ProseMirror rules are Ultimate-authored. Source classification evidence: docs/architecture/research/phase4/batch7/editor-255-source-classification.md."
   }
 ]

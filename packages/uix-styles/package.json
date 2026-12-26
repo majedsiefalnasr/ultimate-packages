@@ -153,6 +153,11 @@
       "types": "./dist/virtualscroller/index.d.mts",
       "import": "./dist/virtualscroller/index.mjs",
       "default": "./dist/virtualscroller/index.mjs"
+    },
+    "./editor": {
+      "types": "./dist/editor/index.d.mts",
+      "import": "./dist/editor/index.mjs",
+      "default": "./dist/editor/index.mjs"
     }
   },
   "files": [

@@ -274,6 +274,11 @@
       "import": "./dist/drawer/index.mjs",
       "default": "./dist/drawer/index.mjs"
     },
+    "./editor": {
+      "types": "./dist/editor/index.d.mts",
+      "import": "./dist/editor/index.mjs",
+      "default": "./dist/editor/index.mjs"
+    },
     "./context-menu": {
       "types": "./dist/context-menu/index.d.mts",
       "import": "./dist/context-menu/index.mjs",
@@ -509,15 +514,45 @@
     "@ultimate/vue-core": "workspace:*"
   },
   "peerDependencies": {
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-text-align": "^3.35.3",
+    "@tiptap/extension-text-style": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
     "chart.js": "^4.5",
     "vue": "^3.5.2"
   },
   "peerDependenciesMeta": {
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extension-image": {
+      "optional": true
+    },
+    "@tiptap/extension-text-align": {
+      "optional": true
+    },
+    "@tiptap/extension-text-style": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
     "chart.js": {
       "optional": true
     }
   },
   "devDependencies": {
+    "@tiptap/core": "3.35.3",
+    "@tiptap/extension-image": "3.35.3",
+    "@tiptap/extension-text-align": "3.35.3",
+    "@tiptap/extension-text-style": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
     "chart.js": "4.6.3",
     "@axe-core/playwright": "4.13.0",
     "@storybook/addon-a11y": "10.6.0",

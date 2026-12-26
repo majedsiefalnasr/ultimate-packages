@@ -47,6 +47,7 @@ export * from "./menu";
 export * from "./style-class";
 export * from "./popover";
 export * from "./drawer";
+export * from "./editor";
 export * from "./context-menu";
 export * from "./confirm-dialog";
 export * from "./confirm-popup";

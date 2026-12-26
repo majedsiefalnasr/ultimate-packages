@@ -43,6 +43,7 @@ export * from "./menu";
 export * from "@ultimate/ng/style-class";
 export * from "@ultimate/ng/popover";
 export * from "./drawer";
+export * from "@ultimate/ng/editor";
 export * from "@ultimate/ng/context-menu";
 export * from "./confirm-dialog";
 export * from "./confirm-popup";

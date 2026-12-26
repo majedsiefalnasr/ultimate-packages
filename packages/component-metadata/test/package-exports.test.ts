@@ -56,6 +56,7 @@ describe("whole-set validation (cross-record checks)", () => {
       "Dock",
       "Drawer",
       "DynamicDialog",
+      "Editor",
       "Fieldset",
       "FileUpload",
       "FloatLabel",
