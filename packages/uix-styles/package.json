@@ -164,6 +164,11 @@
       "import": "./dist/editor/index.mjs",
       "default": "./dist/editor/index.mjs"
     },
+    "./organizationchart": {
+      "types": "./dist/organizationchart/index.d.mts",
+      "import": "./dist/organizationchart/index.mjs",
+      "default": "./dist/organizationchart/index.mjs"
+    },
     "./progressspinner": {
       "types": "./dist/progressspinner/index.d.mts",
       "import": "./dist/progressspinner/index.mjs",
