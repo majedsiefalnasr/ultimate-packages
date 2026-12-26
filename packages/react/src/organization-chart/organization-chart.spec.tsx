@@ -205,7 +205,7 @@ describe("UOrganizationChart", () => {
     expect(ref.current?.props.id).toBe("org-id");
   });
 
-  it("supports pt, ptOptions, unstyled and token-driven CSS (rows 21, 22, 23, 25)", () => {
+  it("supports pt, unstyled and token-driven CSS (rows 21, 22, 23, 25)", () => {
     const { container } = render(
       <UOrganizationChart
         value={[root]}
@@ -233,5 +233,25 @@ describe("UOrganizationChart", () => {
     expect(organizationChartStyleModule.css).toContain("dt('organizationchart.connector.color')");
     expect(organizationChartStyleModule.css).toContain("dt('organizationchart.connector.height')");
     expect(organizationChartStyleModule.css).toContain("dt('organizationchart.gutter')");
+  });
+
+  it("falls back to node.label when nodeTemplate returns nothing (row 16)", () => {
+    render(<UOrganizationChart value={[root]} nodeTemplate={() => undefined} />);
+    expect(screen.getByText("CEO")).toBeInTheDocument();
+  });
+
+  it("keeps a node's expansion when a sibling change moves it to another row", () => {
+    const leaves = Array.from({ length: 10 }, (_, i) => ({ key: i, label: `n${i}` }));
+    const last = { key: "last", label: "Last", children: [{ label: "Deep" }] };
+    const top = (children: OrganizationChartNodeData[]) => [
+      { key: "top", label: "Top", expanded: true, children },
+    ];
+    const { rerender } = render(<UOrganizationChart value={top([...leaves, last])} />);
+    fireEvent.click(screen.getByRole("button", { name: "Toggle Last" }));
+    rerender(<UOrganizationChart value={top([...leaves.slice(1), last])} />);
+    expect(screen.getByRole("button", { name: "Toggle Last" })).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    );
   });
 });

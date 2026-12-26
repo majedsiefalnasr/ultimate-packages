@@ -24,4 +24,12 @@ describe("package exports", () => {
     expect(style).toContain(".u-divider-horizontal");
     expect(existsSync(join(__dirname, "..", "dist", "divider", "index.d.mts"))).toBe(true);
   });
+
+  it("exports organizationchart as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/organizationchart");
+    expect(style).toContain(".u-organization-chart-node-content");
+    expect(existsSync(join(__dirname, "..", "dist", "organizationchart", "index.d.mts"))).toBe(
+      true
+    );
+  });
 });

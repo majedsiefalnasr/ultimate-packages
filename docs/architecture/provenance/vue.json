@@ -410,8 +410,8 @@
   {
     "originalPath": "packages/primevue/src/organizationchart/OrganizationChart.vue",
     "ultimateDestination": "packages/vue/src/organization-chart/OrganizationChart.vue",
-    "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Batch 3 framework-native OrganizationChart; behavior referenced from the pinned PrimeVue 4.5.5 source; disclosed cuts remain excluded."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Component behaviour is reimplemented with reference to the pinned source; the chevron-up and chevron-down path data are copied from PrimeVue 4.5.5 packages/icons (#264). Batch 3 framework-native OrganizationChart; behavior referenced from the pinned PrimeVue 4.5.5 source;"
   },
   {
     "originalPath": "n/a",
@@ -435,7 +435,7 @@
     "originalPath": "@primeuix/styles@2.0.3 organizationchart",
     "ultimateDestination": "packages/vue/src/organization-chart/organization-chart-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 organizationchart: 9 of 18 upstream groups (table layout and connectors omitted, GAP-127), selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-4 mapping (packages/themes/test/utils/g3e-port.mjs). Ultimate-authored, not upstream: the retained flex-tree layout and pseudo-element connector rules."
+    "modificationDescription": "The style module composes @ultimate/uix-styles/organizationchart (ADR-082), whose node and toggle rules come from @primeuix/styles 2.0.3; the layout and token connectors are Ultimate's (#264)."
   },
   {
     "originalPath": "packages/primevue/src/stepper/StepperSeparator.vue",

@@ -509,7 +509,12 @@ export function styleFile(fw, key) {
 }
 
 export function actualCssText(fw, key) {
-  const src = readFileSync(styleFile(fw, key), "utf8");
+  // ADR-082: the Vue OrganizationChart CSS is shared.
+  const file =
+    key === "organizationchart"
+      ? path.join(REPO, "packages/uix-styles/src/organizationchart/index.ts")
+      : styleFile(fw, key);
+  const src = readFileSync(file, "utf8");
   if (key === "imagecompare") {
     // ADR-082: resolve the explicitly imported shared CSS, preserving Angular's final override.
     const shared = readFileSync(

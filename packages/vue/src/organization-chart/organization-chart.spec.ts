@@ -20,7 +20,7 @@ describe("UOrganizationChart", () => {
     expect(wrapper.find("button").exists()).toBe(false);
   });
 
-  it("collapses and expands by key presence, emits node-collapse/node-expand, and keeps descendants mounted (rows 9, 14, 15)", async () => {
+  it("collapses and expands by defined key, emits node-collapse/node-expand, and keeps descendants mounted (rows 9, 14, 15)", async () => {
     const wrapper = mount(UOrganizationChart, { props: { value, collapsible: true } });
     const childrenGroup = wrapper.find('[role="group"]');
     expect(childrenGroup.attributes("style")).toContain("visibility: inherit");
@@ -36,7 +36,7 @@ describe("UOrganizationChart", () => {
     expect(wrapper.emitted("node-expand")?.[0]?.[0]).toEqual(value);
 
     await wrapper.setProps({ collapsedKeys: { "0": false } });
-    // Key presence collapses regardless of truthiness.
+    // A defined value collapses regardless of truthiness.
     expect(childrenGroup.attributes("style")).toContain("visibility: hidden");
     expect(value).not.toHaveProperty("expanded");
   });
@@ -157,7 +157,7 @@ describe("UOrganizationChart", () => {
     expect(wrapper.find('[role="treeitem"]').classes()).not.toContain("prime-cls");
   });
 
-  it("supports pt, ptOptions, unstyled, dt and token-driven connectors (rows 21-25)", () => {
+  it("supports pt, unstyled, dt and token-driven connectors (rows 21-25)", () => {
     const wrapper = mount(UOrganizationChart, {
       attrs: { id: "org-vue", "data-testid": "org-root" },
       props: {
@@ -188,5 +188,12 @@ describe("UOrganizationChart", () => {
     expect(organizationChartStyleModule.css).toContain("dt('organizationchart.connector.color')");
     expect(organizationChartStyleModule.css).toContain("dt('organizationchart.connector.height')");
     expect(organizationChartStyleModule.css).toContain("dt('organizationchart.gutter')");
+  });
+
+  it("treats an undefined collapsedKeys entry as expanded (row 9)", () => {
+    const wrapper = mount(UOrganizationChart, {
+      props: { value, collapsible: true, collapsedKeys: { "0": undefined } },
+    });
+    expect(wrapper.find('[role="group"]').attributes("style")).toContain("visibility: inherit");
   });
 });
