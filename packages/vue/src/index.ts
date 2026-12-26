@@ -72,6 +72,7 @@ export * from "./table";
 export * from "./chip";
 export * from "./divider";
 export * from "./fieldset";
+export * from "./fluid";
 export * from "./galleria";
 export * from "./image";
 export * from "./image-compare";

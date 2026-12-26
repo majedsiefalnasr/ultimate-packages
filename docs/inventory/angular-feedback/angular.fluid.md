@@ -10,7 +10,7 @@ Marks a projected subtree as a fluid ancestor for participating inputs.
 
 ## Framework surface
 
-UFluid; Selector u-fluid; standalone OnPush component with ViewEncapsulation.None, ng-content and host class u-fluid. Provides U_FLUID_ANCESTOR with useValue:true from ng-core/base-input. No inputs, outputs, base component or local style module. This provider relationship lets participating controls derive fluid context; the component has no own CSS establishing arbitrary descendant width. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.
+UFluid; selector u-fluid; standalone OnPush component extending UBaseComponent with UBind host directive, ng-content and root class resolved through fluidStyleModule (u-fluid). Provides U_FLUID_ANCESTOR=true and U_PARENT_INSTANCE=UFluid. Inherits pt, ptOptions, unstyled and per-instance dt; forwards host/root pass-through through UBind. No local CSS rule sets arbitrary descendant width; participating controls apply their own fluid classes. No dedicated Aura component key is registered. Fluid is present in Angular and Vue metadata; PrimeReact has no Fluid. Consumer availability is the root and matching secondary manifest entry.
 
 ## Public exports
 
@@ -23,12 +23,12 @@ packages/ng/src/fluid/index.ts
 packages/ng/src/fluid/fluid.ts
 
 ```text
-packages/ng/src/fluid/fluid.ts: export class UFluid
+packages/ng/src/fluid/fluid.ts: export class UFluid extends UBaseComponent
 packages/ng/src/fluid/index.ts: UFluid
 packages/ng/src/index.ts: export * from "@ultimate/ng/fluid";
 packages/component-metadata/src/index.ts: export const ALL_COMPONENTS: ComponentMetadata[] = [
-packages/ng/src/fluid/fluid.spec.ts: UFluid
-.github/workflows/ci.yml: pnpm run test
+packages/ng/src/fluid/fluid.spec.ts: row 2: ambient fluid applies within the wrapper's injection scope
+.github/workflows/ci.yml: run: pnpm run test
 packages/ng/package.json: "./fluid":
 packages/themes/src/presets/aura/index.ts: components:
 packages/ng-core/src/base-input/fluid-ancestor.token.ts: U_FLUID_ANCESTOR

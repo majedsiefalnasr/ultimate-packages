@@ -1282,7 +1282,7 @@ Status: Accepted (user approval confirmed 2026-11-24; gap-closing spec [#167](ht
 5. **Pass-through (row 18).** Angular binds `ptms(["host", "root"])` through the `UBind` host directive. React and Vue apply `ptm("root")`. `unstyled` drops the Ultimate classes. React `dt` stays N because PrimeReact has no per-instance `dt`.
 6. **Angular-only invalid style (row 8).** The `.ng-invalid.ng-dirty` rules stay in the Angular style module, with their reason documented there. Angular forms set those classes. React and Vue have no counterpart, so the shared module cannot carry them (ADR-082 framework-local exception).
 7. **React `keyfilter`, `tooltip` and `validatePattern` (rows 12 to 14) are I.** They stay separate composition (`useKeyFilter`, `UTooltip`), as in Angular and Vue, instead of props of `UInputText`. This is an intentional difference from PrimeReact. Defects inside the key filter and the tooltip belong to the KeyFilter and Tooltip family tickets.
-8. **Vue Fluid (row 6) stays P.** The explicit `fluid` prop works. Ancestor fluid detection needs a Fluid provider, and Vue has none. The Fluid family ticket is in L0b.
+8. **Vue Fluid (row 6) stays P (resolved in L0b, ticket #256).** At ADR-086 time the explicit `fluid` prop worked and ancestor fluid detection had no Vue Fluid provider; L0b ticket #256 adds Vue `UFluid` providing `pcFluid`.
 
 **Divergences from Prime.**
 

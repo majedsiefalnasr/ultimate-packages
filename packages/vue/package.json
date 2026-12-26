@@ -469,6 +469,11 @@
       "import": "./dist/deferred-content/index.mjs",
       "default": "./dist/deferred-content/index.mjs"
     },
+    "./fluid": {
+      "types": "./dist/fluid/index.d.mts",
+      "import": "./dist/fluid/index.mjs",
+      "default": "./dist/fluid/index.mjs"
+    },
     "./data-view": {
       "types": "./dist/data-view/index.d.mts",
       "import": "./dist/data-view/index.mjs",
