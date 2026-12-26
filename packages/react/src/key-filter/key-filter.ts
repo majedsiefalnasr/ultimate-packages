@@ -1,92 +1,81 @@
 import * as React from "react";
+import { isAndroid } from "@ultimate/uix-utils/dom";
 
 export type UKeyFilterPattern =
   "pint" | "int" | "pnum" | "money" | "num" | "hex" | "email" | "alpha" | "alphanum";
 
+/** PrimeReact's masks: each one is tested against a single character. */
 const DEFAULT_MASKS: Record<UKeyFilterPattern, RegExp> = {
-  pint: /^[\d]*$/,
-  int: /^[-]?[\d]*$/,
-  pnum: /^[\d.]*$/,
-  money: /^[\d.\s,]*$/,
-  num: /^[-]?[\d.]*$/,
-  hex: /^[0-9a-f]*$/i,
-  email: /^[a-z0-9_.\-@]*$/i,
-  alpha: /^[a-z_]*$/i,
-  alphanum: /^[a-z0-9_]*$/i,
+  pint: /[\d]/,
+  int: /[\d-]/,
+  pnum: /[\d.]/,
+  money: /[\d.\s,]/,
+  num: /[\d\-.]/,
+  hex: /[0-9a-f]/i,
+  email: /[a-z0-9_.\-@]/i,
+  alpha: /[a-z_]/i,
+  alphanum: /[a-z0-9_]/i,
 };
 
 export interface UseKeyFilterOptions {
   pattern?: RegExp | UKeyFilterPattern;
   validateOnly?: boolean;
   when?: boolean;
+  /** With `validateOnly`, called on every input with whether the whole value matches. */
+  onValidate?: (valid: boolean, event: Event) => void;
 }
+
+/** One shared instance, so the listeners are not rebound on every render. */
+const ANY_CHARACTER = /./;
 
 function resolveRegex(pattern: RegExp | UKeyFilterPattern | undefined): RegExp {
   if (pattern instanceof RegExp) return pattern;
   if (pattern && pattern in DEFAULT_MASKS) return DEFAULT_MASKS[pattern];
-  return /./;
+  return ANY_CHARACTER;
 }
 
 /**
- * Ultimate-owned adaptation of PrimeReact's `KeyFilter` (real source:
- * `components/lib/keyfilter/KeyFilter.js`, extracted this session via
- * `scripts/provenance/extract-primereact-source.mjs`). Confirmed against
- * real source: PrimeReact's `KeyFilter` is a **plain exported object of
- * static helper functions** (`onKeyPress`/`onPaste`/`onBeforeInput`/
- * `validateKey`/`getRegex`), not a component, hook, or higher-order
- * wrapper — it has no React-specific shape at all; real PrimeReact
- * components (e.g. `InputText`) call these helpers directly from their own
- * `onKeyPress`/`onPaste` handlers when a `keyfilter` prop is supplied
- * (verified: no `KeyFilter.js` file references `React` or a hook API
- * anywhere).
- *
- * Per this task's brief to confirm KeyFilter's actual shape rather than
- * assume a standard form-control pattern, and per React's own established
- * no-shared-form-state-base-class convention, this port exposes the same
- * keydown/paste-filtering *behavior* as a small hook,
- * `useKeyFilter(inputRef, options)` — the idiomatic React translation of
- * "attach a DOM-event-filtering behavior to an element," matching
- * `react-core`'s own `useEventListener` hook idiom (the same DOM-listener-
- * attachment pattern already established in this codebase), rather than
- * inventing either a non-idiomatic static-utility export (which would be
- * unusable without manual wiring into every consumer's own event handlers,
- * unlike every other React capability in this batch) or a new component
- * wrapper (KeyFilter renders no UI of its own in any framework, so a
- * component shape would be a mismatch, confirmed by this same source
- * reading applying identically to the Angular/Vue directive forms).
- *
- * Ports the same `keypress`/`paste` blocking algorithm as `UKeyFilter`
- * (`packages/ng/src/key-filter/key-filter.ts`) and Vue's `KeyFilter`
- * directive — one shared, source-verified filtering rule, three
- * framework-native attachment mechanisms (Angular directive, this hook,
- * Vue custom directive).
+ * Ultimate-owned adaptation of PrimeReact's `KeyFilter` helpers as a hook that filters typed and
+ * pasted characters on an `<input>` or `<textarea>`. It composes with `UInputText` and
+ * `UInputTextarea` through their forwarded ref (ADR-086) instead of a `keyfilter` prop. Android does
+ * not report usable key codes, so there `beforeinput` replaces `keypress`.
  */
 export function useKeyFilter(
-  inputRef: React.RefObject<HTMLInputElement | null>,
-  { pattern, validateOnly = false, when = true }: UseKeyFilterOptions
+  inputRef: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>,
+  { pattern, validateOnly = false, when = true, onValidate }: UseKeyFilterOptions
 ): void {
   const regex = resolveRegex(pattern);
+  const onValidateRef = React.useRef(onValidate);
+  React.useEffect(() => {
+    onValidateRef.current = onValidate;
+  });
 
   React.useEffect(() => {
-    const el = inputRef.current;
+    const el: HTMLElement | null = inputRef.current;
     if (!el || !when) return;
+    const android = isAndroid();
+
+    const filterKey = (event: Event, key: string | null) => {
+      // Dead keys can arrive as two characters; longer strings are named keys such as "Enter".
+      if (key === null || key.length > 2) return;
+      if (!regex.test(key)) event.preventDefault();
+    };
 
     const onKeyPress = (event: KeyboardEvent) => {
-      if (validateOnly) return;
+      if (validateOnly || android) return;
       if (event.ctrlKey || event.altKey || event.metaKey) return;
-      if (event.key === "Enter") return;
-      const existingValue = el.value || "";
-      const combinedValue = existingValue + event.key;
-      if (!regex.test(combinedValue)) {
-        event.preventDefault();
-      }
+      filterKey(event, event.key);
+    };
+
+    const onBeforeInput = (event: Event) => {
+      if (validateOnly || !android) return;
+      filterKey(event, (event as InputEvent).data);
     };
 
     const onPaste = (event: ClipboardEvent) => {
       const clipboardData = event.clipboardData;
-      if (!clipboardData) return;
-      const pastedText = clipboardData.getData("text");
-      for (const char of pastedText) {
+      if (validateOnly || !clipboardData) return;
+      for (const char of clipboardData.getData("text")) {
         if (!regex.test(char)) {
           event.preventDefault();
           return;
@@ -94,11 +83,21 @@ export function useKeyFilter(
       }
     };
 
+    const onInput = (event: Event) => {
+      if (!validateOnly) return;
+      const { value } = event.target as HTMLInputElement | HTMLTextAreaElement;
+      onValidateRef.current?.(!value || regex.test(value), event);
+    };
+
     el.addEventListener("keypress", onKeyPress);
+    el.addEventListener("beforeinput", onBeforeInput);
     el.addEventListener("paste", onPaste);
+    el.addEventListener("input", onInput);
     return () => {
       el.removeEventListener("keypress", onKeyPress);
+      el.removeEventListener("beforeinput", onBeforeInput);
       el.removeEventListener("paste", onPaste);
+      el.removeEventListener("input", onInput);
     };
   }, [inputRef, regex, validateOnly, when]);
 }

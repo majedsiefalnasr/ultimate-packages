@@ -823,6 +823,37 @@ Ticket #259 (spec #167) closes the Inplace gap rows (ADR-112). The frozen report
 - The structural CSS moved from the Angular and Vue style modules to `@ultimate/uix-styles/inplace` (ADR-082), and React now uses it too. ADR-064 class: COPY of the `@primeuix/styles` 2.0.3 inplace rules with selectors adapted to Ultimate's DOM.
 - The React close-button rules appended in `packages/react/src/inplace/inplace-style.ts` and the added component behavior are Ultimate-authored, with PrimeReact 10.9.9 and PrimeVue 4.5.5 as behavior references.
 
+### L0b KeyFilter source disclosure
+
+Ticket #260 (spec #167) closes the KeyFilter Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004); the sources were read from the checksum-verified archives in `.vendor-cache`. Divergences are recorded in ADR-113. The frozen Phase 4 report is unchanged.
+
+- **Angular.** `validateOnly` now produces a `validatePattern` validation error, Android filters on `input`, control and legacy Safari key codes are let through, and pasted text is tested whole when the pattern has a `{n}` quantifier.
+- **React.** Presets use PrimeReact's single-character masks, only the typed key is tested, `validateOnly` leaves keys and paste alone and reports validity through `onValidate`, Android filters on `beforeinput`, and a textarea host is typed.
+- **Vue.** Presets use PrimeVue's single-character masks and can be chosen by modifier (`v-key-filter.int`), only the typed key is tested, `validateOnly` tests the would-be value, IME composition is handled, and a textarea host is supported.
+- **Row-by-row reclassification (ticket rows only).** C = matches the pinned oracle or a recorded divergence, I = intentionally different (ADR), N = not applicable or a reference defect, `—` = the row was not a Phase 4 P/M row.
+
+  | Row | Capability                       | Angular     | React                         | Vue         |
+  | --- | -------------------------------- | ----------- | ----------------------------- | ----------- |
+  | 3   | Preset semantics                 | —           | C                             | C (ADR-113) |
+  | 5   | Keypress blocking, custom RegExp | —           | C                             | C           |
+  | 7   | Paste filtering                  | C           | —                             | —           |
+  | 8   | `validateOnly` mode              | —           | C                             | C (ADR-113) |
+  | 9   | `validateOnly` validation result | C           | C (ADR-113)                   | —           |
+  | 10  | Android/IME handling             | C           | C                             | C (ADR-113) |
+  | 11  | Legacy/Safari key codes          | C (ADR-113) | —                             | —           |
+  | 12  | Host integration                 | —           | I (ADR-086, ADR-097, ADR-113) | C           |
+  | 13  | `ngModelChange` output           | C (ADR-113) | —                             | —           |
+  | 16  | `pt`                             | —           | —                             | N (ADR-113) |
+  | 17  | `ptOptions`                      | —           | —                             | N (ADR-113) |
+
+#### KeyFilter source comparison (ADR-064)
+
+| Ultimate file                                 | Source class | Comparison                                                                                                                                                           |
+| --------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/key-filter/key-filter.ts`    | COPY         | Retains the preset masks, `findDelta`, the Android `input` revert flow and the `keypress` and `paste` control flow of `packages/primeng/src/keyfilter/keyfilter.ts`. |
+| `packages/react/src/key-filter/key-filter.ts` | COPY         | Retains the preset masks and the `beforeinput`, `keypress` and `paste` checks of `components/lib/keyfilter/KeyFilter.js`, written again as a hook.                   |
+| `packages/vue/src/key-filter/key-filter.ts`   | COPY         | Retains the preset masks, modifier selection and the `keypress`, `paste`, `input` and composition handlers of `packages/primevue/src/keyfilter/KeyFilter.js`.        |
+
 ### L0b MeterGroup source disclosure
 
 Ticket #263 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. The frozen report `docs/architecture/research/phase4/batch1/metergroup.md` is unchanged; the row-by-row record and browser measurements are in `docs/architecture/research/phase4/batch1/metergroup-ticket-263.md`.

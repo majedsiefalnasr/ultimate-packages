@@ -906,6 +906,12 @@
     "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored Storybook stories for UProgressSpinner (React). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
   },
   {
+    "originalPath": "components/lib/keyfilter/KeyFilter.js",
+    "ultimateDestination": "packages/react/src/key-filter/key-filter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeReact 10.9.9 KeyFilter.js: single-character masks and keypress, beforeinput (Android), paste and validation logic, exposed as the useKeyFilter hook. ADR-113: onValidate option and no keyfilter prop on the input components."
+  },
+  {
     "originalPath": "src/metergroup/index.ts",
     "ultimateDestination": "packages/react/src/meter-group/meter-group-style.ts",
     "modificationStatus": "reference-derived",
