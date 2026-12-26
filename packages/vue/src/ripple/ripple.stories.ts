@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { setUltimateRipple } from "@ultimate/vue-core";
 import { rippleDirective } from "./index";
 
 /**
@@ -32,6 +33,11 @@ import { rippleDirective } from "./index";
  */
 const meta: Meta = {
   title: "Vue/Ripple",
+  // Ripple is off by default, as in Prime, so the story turns it on.
+  beforeEach: () => {
+    setUltimateRipple(true);
+    return () => setUltimateRipple(false);
+  },
   render: () => ({
     directives: { ripple: rippleDirective },
     template: `<button type="button" v-ripple style="position: relative; overflow: hidden; padding: 0.75rem 1.5rem;">Click me</button>`,

@@ -1,4 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/angular";
+import { applicationConfig, type Meta, type StoryObj } from "@storybook/angular";
+import { inject, provideAppInitializer } from "@angular/core";
+import { UltimateConfig } from "@ultimate/ng-core";
 import { URipple } from "./ripple";
 
 /**
@@ -24,6 +26,12 @@ import { URipple } from "./ripple";
 const meta: Meta<URipple> = {
   title: "Ng/Ripple",
   component: URipple,
+  // Ripple is off by default, as in Prime, so the story turns it on.
+  decorators: [
+    applicationConfig({
+      providers: [provideAppInitializer(() => inject(UltimateConfig).ripple.set(true))],
+    }),
+  ],
 };
 
 export default meta;

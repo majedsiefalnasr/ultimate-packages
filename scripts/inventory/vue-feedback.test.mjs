@@ -131,7 +131,7 @@ test("Vue feedback documents each component and directive interface from source"
     ],
     "vue.scroll-top": ["target", "threshold", "behavior", "buttonAriaLabel", "show", "hide"],
     "vue.deferred-content": ["Props: none", "Emits: load", "Slots: default"],
-    "vue.ripple": ["Directive value: void"],
+    "vue.ripple": ["Directive value: optional RippleBindingValue"],
     "vue.key-filter": [
       "RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined",
       "pattern",

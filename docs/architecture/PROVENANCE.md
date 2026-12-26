@@ -792,6 +792,15 @@ The PrimeVue 4.5.5 and PrimeReact 10.9.9 archives matched their SHA-256 values i
 | `packages/vue/src/deferred-content/BaseDeferredContent.ts` | authored     | `packages/primevue/src/deferredcontent/` holds no base module; searched that directory and its `style/` folder.           |
 | `packages/uix-styles/src/divider/index.ts`                 | COPY         | `@primeuix/styles` 2.0.3 divider rules with adapted selectors.                                                            |
 
+### Ripple (#267)
+
+- **Shared tokens and structural CSS (ADR-074, ADR-082).** Added Aura `ripple` tokens (`packages/themes/src/presets/aura/ripple.ts`, `light: rgba(0,0,0,0.1)` / `dark: rgba(255,255,255,0.3)`) and `@ultimate/uix-styles/ripple` (`packages/uix-styles/src/ripple/index.ts`) with `.u-ripple`, `.u-ink`, `.u-ink-active`, `.u-ripple-disabled .u-ink`, and `@keyframes u-ripple`.
+- **Global config.** Angular, React and Vue expose minimal `ripple` configuration, now defaulting to `false` in all three frameworks per the approved follow-up, matching their pinned Prime defaults.
+- **Angular (`packages/ng/src/ripple/ripple.ts`).** Registers Aura `ripple` variables and `@ultimate/uix-styles/ripple` structural CSS on `ngCoreStyleSheetFor(this.document)`; clears pending timeout on `remove()`/`ngOnDestroy()` and avoids duplicate ink/listener creation on effect re-runs. Always registers hidden-accessible CSS when the effect is enabled; skips styled registrations in global unstyled mode.
+- **React (`packages/react/src/ripple/`).** New standalone `URipple` primitive (`React.memo(React.forwardRef)`) gated by `UltimateConfigProvider`, using `pointerdown` host sizing/positioning, `animationend` + 401ms timeout cleanup, imperative ref handle (`props`, `getInk`, `getTarget`), root ink `pt`/`ptOptions`, host class restoration, and shared structural CSS.
+- **Vue (`packages/vue/src/ripple/`).** Keeps custom directive form `v-ripple` (ADR-034); adds reactive `ultimateConfig.ripple` gating, host/ink markers (`.u-ripple`, `data-u-ripple="true"`, `data-u-ink="true"`, `data-u-ink-active`, `data-uc-name="ripple"`), `registerComponentStyle("ripple", rippleStyleModule)`, root ink `pt`/`ptOptions` resolved at creation, and class restoration on directive updates.
+- **Source reclassification:** `docs/architecture/research/phase4/batch7/ripple-267-source-classification.md` (frozen `ripple.md` untouched).
+
 ### L0b OrganizationChart source disclosure
 
 Ticket #264 (spec #167) closes the React and Vue Phase 4 gap rows for `UOrganizationChart`. Angular's 24 rows remain held under ADR-054 (own Spec/Plan after Tree/TreeSelect/TreeTable), so #264 stays open to track them. The frozen report `docs/architecture/research/phase4/batch4/organizationchart.md` is unchanged.

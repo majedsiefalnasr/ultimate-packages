@@ -25,6 +25,12 @@ describe("package exports", () => {
     expect(existsSync(join(__dirname, "..", "dist", "divider", "index.d.mts"))).toBe(true);
   });
 
+  it("exports ripple as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/ripple");
+    expect(style).toContain(".u-ink");
+    expect(existsSync(join(__dirname, "..", "dist", "ripple", "index.d.mts"))).toBe(true);
+  });
+
   it("exports organizationchart as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/organizationchart");
     expect(style).toContain(".u-organization-chart-node-content");

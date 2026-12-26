@@ -6,7 +6,7 @@ Framework: shared; availability: internal
 
 ## Authored interpretation
 
-Constituent per-component design-token modules registered by the Aura preset: 79 files, each exporting a token constant and, in 76 of them, a token interface.
+Constituent per-component design-token modules registered by the Aura preset: 80 files, each exporting a token constant and, in 77 of them, a token interface.
 
 ## Framework surface
 
@@ -76,6 +76,7 @@ packages/themes/src/presets/aura/progress-bar.ts
 packages/themes/src/presets/aura/progress-spinner.ts
 packages/themes/src/presets/aura/radio-button.ts
 packages/themes/src/presets/aura/rating.ts
+packages/themes/src/presets/aura/ripple.ts
 packages/themes/src/presets/aura/scroll-panel.ts
 packages/themes/src/presets/aura/select-button.ts
 packages/themes/src/presets/aura/select.ts

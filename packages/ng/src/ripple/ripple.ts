@@ -18,20 +18,24 @@ import {
   removeClass,
   remove as removeElement,
 } from "@ultimate/uix-utils/dom";
-import { UltimateConfig } from "@ultimate/ng-core";
+import {
+  registerBoxModel,
+  registerComponentCss,
+  registerHiddenAccessible,
+  registerSharedBase,
+  registerThemeVariables,
+} from "@ultimate/uix-styled";
+import { style as rippleCss } from "@ultimate/uix-styles/ripple";
+import { UltimateConfig, ngCoreStyleSheetFor } from "@ultimate/ng-core";
 
 /**
  * Ultimate-owned adaptation of PrimeNG's `Ripple` directive. Adds a
  * material-style ink ripple effect to its host element on `mousedown`,
- * matching `.vendor-extracted/ng/ripple/ripple.ts`'s own `mousedown`
- * listener (not `pointerdown`).
+ * matching PrimeNG's `mousedown` listener (not `pointerdown`).
  *
- * Deliberately excludes PrimeNG's `RippleStyle`/`BaseComponent` styling
- * registration and `$unstyled()` gate — see `UBaseComponent`'s doc comment
- * for the same architectural exclusion pattern. The `.u-ink`/`.u-ink-active`
- * class names (renamed from upstream's `.p-ink`/`.p-ink-active`) are applied
- * unconditionally; a future consumer wanting unstyled mode can gate this at
- * a higher layer.
+ * Registers Aura `ripple` theme variables and the shared structural CSS from
+ * `@ultimate/uix-styles/ripple` (ADR-074, ADR-082) on the per-document
+ * `ngCoreStyleSheetFor(this.document)` registry.
  */
 @Directive({
   standalone: true,
@@ -56,19 +60,36 @@ export class URipple {
     effect(() => {
       if (isPlatformBrowser(this.platformId)) {
         if (this.config.ripple()) {
+          this.registerStyles();
           this.zone.runOutsideAngular(() => {
-            this.create();
-            this.mouseDownListener = this.renderer.listen(
-              this.el.nativeElement,
-              "mousedown",
-              this.onMouseDown.bind(this)
-            );
+            if (!this.getInk()) {
+              this.create();
+            }
+            if (!this.mouseDownListener) {
+              this.mouseDownListener = this.renderer.listen(
+                this.el.nativeElement,
+                "mousedown",
+                this.onMouseDown.bind(this)
+              );
+            }
           });
         } else {
           this.remove();
         }
       }
     });
+  }
+
+  private registerStyles(): void {
+    const sheet = ngCoreStyleSheetFor(this.document);
+    registerHiddenAccessible(sheet);
+    // PrimeNG's ripple keeps its effect when unstyled; only the CSS is skipped.
+    if (this.config.unstyled()) return;
+
+    registerThemeVariables(sheet, "ripple");
+    registerSharedBase(sheet);
+    registerBoxModel(sheet, "ripple", ["u-ink"]);
+    registerComponentCss(sheet, "ripple", rippleCss);
   }
 
   private onMouseDown(event: MouseEvent): void {
@@ -80,6 +101,11 @@ export class URipple {
     removeClass(ink, "u-ink-active");
     ink.setAttribute("data-u-ink-active", "false");
 
+    if (this.timeout) {
+      clearTimeout(this.timeout);
+      this.timeout = undefined;
+    }
+
     if (!getHeight(ink) && !getWidth(ink)) {
       const d = Math.max(
         getOuterWidth(this.el.nativeElement),
@@ -90,8 +116,8 @@ export class URipple {
     }
 
     const offset = getOffset(this.el.nativeElement) as { left: number; top: number };
-    const x = event.pageX - offset.left + this.document.body.scrollTop - getWidth(ink) / 2;
-    const y = event.pageY - offset.top + this.document.body.scrollLeft - getHeight(ink) / 2;
+    const x = event.pageX - offset.left - getWidth(ink) / 2;
+    const y = event.pageY - offset.top - getHeight(ink) / 2;
 
     this.renderer.setStyle(ink, "top", y + "px");
     this.renderer.setStyle(ink, "left", x + "px");
@@ -105,6 +131,7 @@ export class URipple {
         removeClass(activeInk, "u-ink-active");
         activeInk.setAttribute("data-u-ink-active", "false");
       }
+      this.timeout = undefined;
     }, 401);
   }
 
@@ -124,6 +151,7 @@ export class URipple {
   private onAnimationEnd(event: Event): void {
     if (this.timeout) {
       clearTimeout(this.timeout);
+      this.timeout = undefined;
     }
 
     const target = event.currentTarget as HTMLElement;
@@ -150,6 +178,10 @@ export class URipple {
   }
 
   private remove(): void {
+    if (this.timeout) {
+      clearTimeout(this.timeout);
+      this.timeout = undefined;
+    }
     const ink = this.getInk();
     if (ink) {
       this.mouseDownListener?.();
@@ -162,8 +194,6 @@ export class URipple {
   }
 
   ngOnDestroy(): void {
-    if (this.config.ripple()) {
-      this.remove();
-    }
+    this.remove();
   }
 }

@@ -876,6 +876,30 @@
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (React)."
   },
   {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/ripple/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored barrel exporting URipple and local props, ref and pass-through types from ./ripple (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/ripple/ripple-style.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored style module wrapper importing shared CSS from @ultimate/uix-styles/ripple (#267, ADR-074, ADR-082)."
+  },
+  {
+    "originalPath": "components/lib/ripple/Ripple.js",
+    "ultimateDestination": "packages/react/src/ripple/ripple.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), PrimeReact 10.9.9. Retains memo/forwardRef and imperative handle structure, pointer geometry and dimension statements, class toggling and root PT merge; adapts to Ultimate config, shared styling and PT helpers, adds 401ms timeout cleanup, host-class observer and u-* markers (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "components/lib/ripple/ripple.d.ts",
+    "ultimateDestination": "packages/react/src/ripple/ripple.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), PrimeReact 10.9.9. Public root/pt/ptOptions declaration shapes inform the Ultimate span-specific types; no declaration comments or upstream type implementation retained. Per-instance unstyled and dt remain excluded (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
     "originalPath": "components/lib/progressspinner/ProgressSpinner.js",
     "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.tsx",
     "modificationStatus": "adapted",

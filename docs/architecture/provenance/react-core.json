@@ -328,5 +328,23 @@
     "ultimateDestination": "packages/react-core/src/icons/render-icon.tsx",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "Source class REFERENCE (ADR-064). Covers what Checkbox and Rating need from PrimeReact 10.9.9 `IconUtils.getJSXIcon`: a class string becomes a `span`, a function receives the icon props, and an element is cloned with them. Moved from the React Rating component for #195 (ADR-106)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react-core/src/config/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel export for React UltimateConfig context (#267)."
+  },
+  {
+    "originalPath": "components/lib/api/PrimeReactContext.js",
+    "ultimateDestination": "packages/react-core/src/config/ultimate-config.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), PrimeReact 10.9.9. Compared context/provider ripple default false; Ultimate uses typed context defaults and memoized partial value, not upstream multi-field state/effects (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "components/lib/api/PrimeReact.js",
+    "ultimateDestination": "packages/react-core/src/config/ultimate-config.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), PrimeReact 10.9.9. Compared static ripple = false default; Ultimate uses context rather than static mutable class configuration (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   }
 ]
