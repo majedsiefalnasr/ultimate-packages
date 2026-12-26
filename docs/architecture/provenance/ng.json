@@ -825,7 +825,7 @@
     "originalPath": "@primeuix/styles@2.0.3 imagecompare",
     "ultimateDestination": "packages/ng/src/image-compare/image-compare-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "GAP-064 G3-E E-1: 12 ImageCompare upstream groups ported with the approved selector mapping in packages/themes/test/utils/g3e-port.mjs. The final D5 retained span rule is Ultimate-authored, not an upstream declaration. E1-V2 C1 adapts that rule with top:auto, bottom:auto and height:100%, preserving the absolute span as image/clipping carrier. The approved Firefox thumb declaration, undefined border-style token and E1-B1 assertions remain unchanged."
+    "modificationDescription": "GAP-064 G3-E E-1: 12 ImageCompare upstream groups ported with the approved selector mapping in packages/themes/test/utils/g3e-port.mjs. The final D5 retained span rule is Ultimate-authored, not an upstream declaration. E1-V2 C1 adapts that rule with top:auto, bottom:auto and height:100%, preserving the absolute span as image/clipping carrier. The approved Firefox thumb declaration, undefined border-style token and E1-B1 assertions remain unchanged. Ticket #258 moves the structural CSS to @ultimate/uix-styles/imagecompare (ADR-082); the adapter keeps the local class map. The E1-V2 C1 Angular-only positioning adjustment remains local to preserve the approved Angular layout. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
   },
   {
     "originalPath": "@primeuix/styles@2.0.3 image",
@@ -837,7 +837,25 @@
     "originalPath": "packages/primeng/src/imagecompare/imagecompare.ts",
     "ultimateDestination": "packages/ng/src/image-compare/image-compare.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Adapted from PrimeNG ImageCompare (ImageCompare\u2192UImageCompare), adapted to Ultimate's DOM. Version: the PrimeNG 21.1.9 source baseline recorded in docs/architecture/PROVENANCE.md; the local vendor extract this file cites carries no version stamp. GAP-064 G3-E E-1: style key renamed to the Aura key (ADR-051)"
+    "modificationDescription": "Adapted from PrimeNG ImageCompare (ImageCompare\u2192UImageCompare), adapted to Ultimate's DOM. Version: the PrimeNG 21.1.9 source baseline recorded in docs/architecture/PROVENANCE.md; the local vendor extract this file cites carries no version stamp. GAP-064 G3-E E-1: style key renamed to the Aura key (ADR-051). Ticket #258 resolves imagecompare.scope.x through $dt so CSS :dir(rtl) updates during dragging and after ancestor direction changes; wires host/root/slider PT through the Angular base APIs (ADR-077/079). Styled reveal uses shared CSS; unstyled input retains a direction-aware inline clip, matching PrimeNG. The reveal is also rewritten on ThemeService theme:change and the listener is removed on destroy. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/imagecompare/public_api.ts",
+    "ultimateDestination": "packages/ng/src/image-compare/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Named Ultimate component export compared with the PrimeNG wildcard barrel; only the entry-point interface is shared. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/imagecompare/imagecompare.spec.ts",
+    "ultimateDestination": "packages/ng/src/image-compare/image-compare.spec.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate Vitest standalone fixture and reveal/theme/PT assertions compared with the upstream Angular test suite; shared scenarios concern public behavior and Angular testing APIs. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/e2e/image-compare.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate Playwright browser test for keyboard tab order and accessible slider naming; no ImageCompare browser-test counterpart in the pinned archives. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
   },
   {
     "originalPath": "n/a",

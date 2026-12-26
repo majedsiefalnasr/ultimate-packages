@@ -172,5 +172,11 @@
     "ultimateDestination": "packages/uix-styles/src/tag/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "Ported from the tag module of @primeuix/styles@2.0.3; .p-tag* class-name string literals renamed to .u-tag* to match the Ultimate namespace. Declarations are upstream's. Shared by the Angular, React and Vue tag style modules (ADR-082, #204)."
+  },
+  {
+    "originalPath": "package/dist/imagecompare/index.mjs",
+    "ultimateDestination": "packages/uix-styles/src/imagecompare/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY of the 12 upstream ImageCompare CSS groups from package/dist/imagecompare/index.mjs with the approved GAP-064 G3-E E-1 selector mapping (packages/themes/test/utils/g3e-port.mjs), plus Ultimate-authored D5 absolute span positioning. Ticket #258 consolidates these groups per ADR-082; the Angular E1-V2 C1 positioning override stays in the Angular adapter. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
   }
 ]

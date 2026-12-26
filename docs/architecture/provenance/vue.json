@@ -831,13 +831,37 @@
     "originalPath": "@primeuix/styles@2.0.3 imagecompare",
     "ultimateDestination": "packages/vue/src/image-compare/image-compare-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 imagecompare: 12 of 12 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-1 mapping (packages/themes/test/utils/g3e-port.mjs). The final D5 retained span rule `.u-image-compare > span { position: absolute; inset: 0; }` is Ultimate-authored, not an upstream declaration (the E1-V2 C1 adaptation is Angular-only). The approved Firefox thumb declaration references the undefined imagecompare.handle.border.style token (E1-B1)."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 imagecompare: 12 of 12 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-1 mapping (packages/themes/test/utils/g3e-port.mjs). The final D5 retained span rule `.u-image-compare > span { position: absolute; inset: 0; }` is Ultimate-authored, not an upstream declaration (the E1-V2 C1 adaptation is Angular-only). The approved Firefox thumb declaration references the undefined imagecompare.handle.border.style token (E1-B1). Ticket #258 moves the structural CSS to @ultimate/uix-styles/imagecompare (ADR-082); the adapter keeps the local class map. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
   },
   {
     "originalPath": "packages/primevue/src/imagecompare/BaseImageCompare.vue",
     "ultimateDestination": "packages/vue/src/image-compare/BaseImageCompare.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "Adapted from PrimeVue BaseImageCompare. BaseImageCompare: the shared options base for UImageCompare, composed with createBaseComponent. Version: the PrimeVue 4.5.5 source baseline recorded in docs/architecture/PROVENANCE.md; the vendor extract this file cites is not present locally. GAP-064 G3-E E-1: style key renamed to the Aura key (ADR-051)"
+  },
+  {
+    "originalPath": "packages/primevue/src/imagecompare/ImageCompare.vue",
+    "ultimateDestination": "packages/vue/src/image-compare/ImageCompare.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 ImageCompare (ImageCompare\u2192UImageCompare), retaining the named slots and native range. Ticket #258 resolves the scoped reveal custom property through $dt so the existing :dir(rtl) style computes the clipping polygon and follows mounted ancestor direction changes; forwards root attributes and maps root/slider PT (ADR-077). The reveal depends on shared component CSS; unstyled mode relies on consumer styles, matching PrimeVue. The reveal is also rewritten on ThemeService theme:change and the listener is removed on destroy. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/imagecompare/package.json",
+    "ultimateDestination": "packages/vue/src/image-compare/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate Vue barrel exporting the component and base factory; compared with the upstream package entry point (main/module SFC). Only the component export interface is shared, following the ADR-064 A1 barrel rule. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/image-compare/image-compare.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate Vue Vitest fixture and assertions; no Vue ImageCompare unit test exists in the pinned archives. The related PrimeNG Angular test was separately compared. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/e2e/image-compare.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate Playwright browser test for root/slider tab order and accessible naming; no ImageCompare browser-test counterpart in the pinned archives. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
   },
   {
     "originalPath": "n/a",

@@ -41,7 +41,7 @@ Galleria (Media): An item viewer with thumbnails, previous and next buttons, aut
 IconField (Form): A wrapper that positions an icon inside an input, on the left or the right.
 IftaLabel (Form): A wrapper that places a label inside the top edge of its input.
 Image (Media): An image that can open in a full-screen preview with zoom and rotate controls.
-ImageCompare (Media): Two images stacked with a slider that reveals more of one or the other.
+ImageCompare (Media): Two images stacked with a slider that reveals more of one or the other, with direction-aware clipping.
 InlineMessage (Misc): A compact message with a severity icon, shown next to the field it describes.
 Inplace (Misc): A region that shows display content and switches to edit content on activation.
 InputChips (Form): A text input that turns typed entries into removable chips.

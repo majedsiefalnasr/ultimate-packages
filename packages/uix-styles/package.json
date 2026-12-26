@@ -69,6 +69,11 @@
       "import": "./dist/iftalabel/index.mjs",
       "default": "./dist/iftalabel/index.mjs"
     },
+    "./imagecompare": {
+      "types": "./dist/imagecompare/index.d.mts",
+      "import": "./dist/imagecompare/index.mjs",
+      "default": "./dist/imagecompare/index.mjs"
+    },
     "./inputgroup": {
       "types": "./dist/inputgroup/index.d.mts",
       "import": "./dist/inputgroup/index.mjs",

@@ -403,7 +403,8 @@ export const RETAINED = {
   ng: {
     image: [],
     imagecompare: [
-      ".u-image-compare > span { position: absolute; inset: 0; top: auto; bottom: auto; height: 100%; }",
+      ".u-image-compare > span { position: absolute; inset: 0; }",
+      ".u-image-compare > span { top: auto; bottom: auto; height: 100%; }",
     ],
     carousel: CAROUSEL_RETAINED,
     galleria: [],
@@ -498,6 +499,27 @@ export function styleFile(fw, key) {
 
 export function actualCssText(fw, key) {
   const src = readFileSync(styleFile(fw, key), "utf8");
+  if (key === "imagecompare") {
+    // ADR-082: resolve the explicitly imported shared CSS, preserving Angular's final override.
+    const shared = readFileSync(
+      path.join(REPO, "packages/uix-styles/src/imagecompare/index.ts"),
+      "utf8"
+    );
+    const sharedBlock = shared.match(/\/\*css\*\/\s*`([^`]+)`/);
+    if (!sharedBlock || sharedBlock[1].includes("${"))
+      throw new Error("imagecompare: expected a literal shared CSS block");
+    if (
+      !src.includes(
+        'import { style as imageCompareStyle } from "@ultimate/uix-styles/imagecompare";'
+      )
+    )
+      throw new Error(`${fw}/${key}: expected shared style import`);
+    if (fw === "vue" && src.includes("const css = imageCompareStyle;")) return sharedBlock[1];
+    const composed = src.match(/\/\*css\*\/\s*`\s*\$\{imageCompareStyle\}([\s\S]*?)`/);
+    if (fw !== "ng" || !composed || composed[1].includes("${"))
+      throw new Error(`${fw}/${key}: expected shared CSS followed by literal override`);
+    return sharedBlock[1] + composed[1];
+  }
   const blocks = [...src.matchAll(/\/\*css\*\/\s*`([\s\S]*?)`/g)];
   if (blocks.length !== 1)
     throw new Error(`${fw}/${key}: expected exactly one /*css*/ block, found ${blocks.length}`);

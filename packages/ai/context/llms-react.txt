@@ -627,7 +627,7 @@ Roles: dialog
 
 ## ImageCompare
 Category: Media
-Two images stacked with a slider that reveals more of one or the other.
+Two images stacked with a slider that reveals more of one or the other, with direction-aware clipping.
 ### Accessibility
 
 ## InlineMessage

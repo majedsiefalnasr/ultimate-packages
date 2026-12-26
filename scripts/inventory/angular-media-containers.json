@@ -123,6 +123,10 @@
       "reason": "Supporting Storybook usage examples; not exported runtime API."
     },
     {
+      "path": "packages/ng/src/image-compare/image-compare.api.mdx",
+      "reason": "Generated API documentation; not an independent runtime product or public type."
+    },
+    {
       "path": "packages/ng/src/image-compare/image-compare.spec.ts",
       "reason": "Supporting behavioral tests; presence does not imply passing execution."
     },
@@ -551,7 +555,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Projected before/after content comparison controlled by a native range slider.",
-      "surface": "UImageCompare inputs tabindex?:number, ariaLabelledby?:string, ariaLabel?:string; no outputs. Two projected content regions select [left] and [right]. Native range input min=0, max=100, value=50 binds ariaLabel/ariaLabelledby; the host binds tabindex and both label attributes. Its input handler writes a polygon clipPath on the right-region span using the range value. No public composition class or template directive. The source-only imageCompareStyleModule exports css/classes; CSS supplies an initial 50% clip and :dir(rtl) variant, while the handler writes the same left-to-right inline polygon in both directions. Selector u-image-compare; standalone OnPush component with ViewEncapsulation.None, componentName \"imagecompare\", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers imagecompare: imageCompare; no scoped record is registered in packages/component-metadata/src/index.ts.",
+      "surface": "Current-source overlay from ticket #258 (see docs/architecture/research/phase4/batch2/imagecompare-ticket-258.md); the verified claim below describes the historical pinned revision only. UImageCompare inputs tabindex?:number, ariaLabelledby?:string, ariaLabel?:string; no outputs. Two projected content regions select [left] and [right]. Native range input min=0, max=100, value=50 binds ariaLabel/ariaLabelledby and [uBind]=\"ptm('slider')\"; the host binds tabindex, both label attributes and UBind host directive attrs from ptms([\"host\", \"root\"]), providing U_PARENT_INSTANCE (ADR-077, ADR-079). Its input handler writes the prefix-aware imagecompare.scope.x custom property ($dt; --u-imagecompare-scope-x by default) on the right-region span so the stylesheet's LTR and :dir(rtl) rules compute the clip-path, including after mounted direction and theme prefix changes; in unstyled mode it writes the directional inline polygon on input. No public composition class or template directive. The source-only imageCompareStyleModule exports css/classes; CSS supplies the initial 50% clip and :dir(rtl) variant. Selector u-image-compare; standalone OnPush component with ViewEncapsulation.None, componentName \"imagecompare\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs per ADR-077 and ADR-085). Style adapter imports @ultimate/uix-styles/imagecompare, retains Angular-specific positioning and is not barrel-exported. Aura preset components registers imagecompare: imageCompare; a component-metadata record exists at packages/component-metadata/src/records/image-compare.ts.",
       "files": [
         "packages/ng/src/image-compare/index.ts",
         "packages/ng/src/image-compare/image-compare-style.ts",
@@ -593,7 +597,15 @@
         },
         {
           "path": "packages/ng/src/image-compare/image-compare.ts",
-          "contains": "this.rightRef.nativeElement.style.clipPath = `polygon(0 0, ${value}% 0, ${value}% 100%, 0 100%)`;"
+          "contains": "const property = $dt(\"imagecompare.scope.x\").name;"
+        },
+        {
+          "path": "packages/ng/src/image-compare/image-compare.ts",
+          "contains": "this.bindDirective.setAttrs(this.ptms([\"host\", \"root\"]));"
+        },
+        {
+          "path": "packages/ng/src/image-compare/image-compare.ts",
+          "contains": "[uBind]=\"ptm('slider')\""
         }
       ],
       "relationships": [
