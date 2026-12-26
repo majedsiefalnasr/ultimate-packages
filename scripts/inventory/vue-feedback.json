@@ -182,7 +182,7 @@
       "name": "Vue UProgressSpinner",
       "framework": "vue",
       "purpose": "Displays circular progress indication.",
-      "surface": "Props: strokeWidth (string, default \"2\"), fill (string, default \"none\"), animationDuration (string, default \"2s\"), ariaLabel (string, default null). Emits: none. Slots: none.",
+      "surface": "Props: strokeWidth (string, default \"2\"), fill (string, default \"none\"), animationDuration (string, default \"2s\"), ariaLabel (string, default null), plus inherited pt, ptOptions, unstyled and dt. pt covers root, spin and circle. CSS comes from @ultimate/uix-styles/progressspinner. Emits: none. Slots: none.",
       "files": [
         "packages/vue/src/progress-spinner/BaseProgressSpinner.ts",
         "packages/vue/src/progress-spinner/ProgressSpinner.vue",
