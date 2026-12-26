@@ -2344,6 +2344,9 @@ A circular spinner that signals an indeterminate busy state.
 - `animationDuration`: string | undefined
 - `ariaLabel`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `strokeWidth`: String
 - `fill`: String
