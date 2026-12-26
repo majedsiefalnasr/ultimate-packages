@@ -362,3 +362,22 @@ describe("UBlockUI review follow-ups (#248)", () => {
     expect((fixture.nativeElement as HTMLElement).querySelector(".nested")).toBeNull();
   });
 });
+
+describe("UBlockUI unblocked timing (#248)", () => {
+  it("emits onUnblocked after the mask has left the DOM", async () => {
+    const fixture = TestBed.createComponent(UBlockUI);
+    const seen: boolean[] = [];
+    fixture.componentInstance.onUnblocked.subscribe(() =>
+      seen.push(!!fixture.nativeElement.querySelector(".u-blockui-mask"))
+    );
+    fixture.componentRef.setInput("blocked", true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.componentRef.setInput("blocked", false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(seen).toEqual([false]);
+  });
+});

@@ -196,3 +196,13 @@ describe("UBlockUI", () => {
     expect(root.getAttribute("data-part")).toBe("root");
   });
 });
+
+describe("UBlockUI unblocked timing (#248)", () => {
+  it("calls onUnblocked after the mask has left the DOM", () => {
+    const seen: boolean[] = [];
+    const onUnblocked = () => seen.push(!!document.querySelector(".u-blockui-mask"));
+    const { rerender } = render(<UBlockUI blocked onUnblocked={onUnblocked} />);
+    rerender(<UBlockUI blocked={false} onUnblocked={onUnblocked} />);
+    expect(seen).toEqual([false]);
+  });
+});

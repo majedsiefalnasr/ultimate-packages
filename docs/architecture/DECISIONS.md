@@ -2607,3 +2607,13 @@ Standing rulings applied: `chart.js` and `quill` as optional peers (ADR-055); `p
 **Browser checks.** Real `chart.js` 4.6.3 in Chromium, Firefox and WebKit: the canvas is painted, labelled and `role="img"`, it follows its container when the container is resized, a real click on a bar changes the story's selected value (Vue and Angular `select` event; React through the ref handle, since React has no select callback), and the axe scans show only the baselined Storybook shell findings. The last run passed 48 of 48 browser tests (six framework and engine projects: each framework in Chromium, plus Vue in Firefox, React and Angular in WebKit)..
 
 **Not covered.** There is no Prime rendered comparison for Chart (it draws into a canvas), so `PARITY_PLAYBOOK.md` has no Chart entry. The behaviour of `ptOptions` stays P (ADR-080). The full-suite size gate is red for reasons Chart does not cause (see the source disclosure in `PROVENANCE.md`).
+
+## ADR-111 — Vue `UBlockUI` restores focus after a full-screen block (amends #248)
+
+Status: Accepted (user ruling, 2026-12-26)
+
+**Context.** A full-screen block blurs the focused element. PrimeReact 10.9.9 focuses it again when the mask is removed; PrimeVue 4.5.5 only blurs. Ultimate Vue restores focus. Spec #167 (Q1) matches Prime unless an ADR says otherwise.
+
+**Decision.** Keep the Vue focus restore, so a keyboard user returns to the element they were on, and React and Vue behave alike.
+
+**Consequences.** This is a recorded divergence from PrimeVue. The `unblocked` timing is not part of it: Angular, React and Vue report it after the mask is removed, as PrimeReact and PrimeVue do.

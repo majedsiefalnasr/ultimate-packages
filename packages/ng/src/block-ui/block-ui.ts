@@ -188,7 +188,6 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
     if (!this.isBlocked()) return;
     this.isBlocked.set(false);
     this.releaseScrollLock();
-    this.onUnblocked.emit();
     this.leaving.set(true);
     afterNextRender(() => this.finishLeave(), { injector: this.injector });
   }
@@ -229,6 +228,13 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
     this.releaseZIndex();
     this.leaving.set(false);
     this.maskVisible.set(false);
+    // As in PrimeReact and PrimeVue, report unblocked once the mask is gone.
+    afterNextRender(
+      () => {
+        if (!this.isBlocked()) this.onUnblocked.emit();
+      },
+      { injector: this.injector }
+    );
   }
 
   private clearLeave(): void {
