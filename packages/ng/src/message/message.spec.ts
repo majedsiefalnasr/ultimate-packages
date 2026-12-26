@@ -163,39 +163,79 @@ describe("UMessage", () => {
     expect(fixture.nativeElement.querySelector("#container .u-message")).toBeFalsy();
   });
 
-  it("row 5: applies enter transition class on mount and leave class until animationend", () => {
-    @Component({
-      standalone: true,
-      imports: [UMessage],
-      template: `<u-message [closable]="true">Animated</u-message>`,
-    })
-    class HostComponent {}
-    const fixture = TestBed.createComponent(HostComponent);
+  it("row 5: detects the leave animation after applying its class and ignores other animations", () => {
+    vi.useFakeTimers();
+    const fixture = TestBed.createComponent(UMessage);
+    fixture.componentRef.setInput("closable", true);
+    fixture.componentRef.setInput("life", 100);
     fixture.detectChanges();
     const root = fixture.nativeElement.querySelector(".u-message") as HTMLElement;
     expect(root.classList.contains("u-message-enter-active")).toBe(true);
-    expect(messageStyleModule.css).toContain("@keyframes u-animate-message-enter");
-    expect(messageStyleModule.css).toContain("@keyframes u-animate-message-leave");
-
-    const orig = globalThis.getComputedStyle;
-    globalThis.getComputedStyle = ((el: Element) => ({
-      ...orig(el),
-      animationName: "u-animate-message-leave",
-      animationDuration: "0.15s",
-    })) as typeof getComputedStyle;
+    const original = globalThis.getComputedStyle;
+    const spy = vi.spyOn(globalThis, "getComputedStyle").mockImplementation(
+      (el) =>
+        ({
+          ...original(el),
+          animationName: el.classList.contains("u-message-leave-active")
+            ? "u-animate-message-leave"
+            : "none",
+          animationDuration: el.classList.contains("u-message-leave-active") ? "0.15s" : "0s",
+        }) as CSSStyleDeclaration
+    );
+    const animationEnd = (name: string) =>
+      Object.assign(new Event("animationend", { bubbles: true }), { animationName: name });
     try {
-      const btn = fixture.nativeElement.querySelector(
-        ".u-message-close-button"
-      ) as HTMLButtonElement;
-      btn.click();
+      vi.advanceTimersByTime(90);
+      root.querySelector("button")!.click();
       fixture.detectChanges();
       expect(root.classList.contains("u-message-leave-active")).toBe(true);
       expect(root.classList.contains("u-message-enter-active")).toBe(false);
-      root.dispatchEvent(new Event("animationend"));
+      vi.advanceTimersByTime(10);
       fixture.detectChanges();
-      expect(fixture.nativeElement.querySelector(".u-message")).toBeFalsy();
+      root.dispatchEvent(animationEnd("u-animate-message-enter"));
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector(".u-message")).toBe(root);
+      root.dispatchEvent(animationEnd("u-animate-message-leave"));
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector(".u-message")).toBeNull();
+      expect(vi.getTimerCount()).toBe(0);
     } finally {
-      globalThis.getComputedStyle = orig;
+      fixture.destroy();
+      spy.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+
+  it("row 5: removes the message once the leave fallback elapses", () => {
+    vi.useFakeTimers();
+    const fixture = TestBed.createComponent(UMessage);
+    fixture.componentRef.setInput("life", 100);
+    fixture.detectChanges();
+    const original = globalThis.getComputedStyle;
+    const spy = vi.spyOn(globalThis, "getComputedStyle").mockImplementation(
+      (el) =>
+        ({
+          ...original(el),
+          animationName: el.classList.contains("u-message-leave-active")
+            ? "u-animate-message-leave"
+            : "none",
+          animationDuration: "0.15s",
+        }) as CSSStyleDeclaration
+    );
+    try {
+      vi.advanceTimersByTime(100);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector(".u-message-leave-active")).toBeTruthy();
+      vi.advanceTimersByTime(199);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector(".u-message")).toBeTruthy();
+      vi.advanceTimersByTime(1);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector(".u-message")).toBeNull();
+    } finally {
+      fixture.destroy();
+      spy.mockRestore();
+      vi.useRealTimers();
     }
   });
 

@@ -79,14 +79,35 @@ describe("UMessage", () => {
     expect(containerWrapper.find(".u-message").exists()).toBe(false);
   });
 
-  it("row 5: wraps the root in a u-message transition", () => {
+  it("row 5: runs the appear and leave transitions before removing the root", async () => {
+    const onBeforeLeave = vi.fn();
+    const onAfterLeave = vi.fn();
     const wrapper = mount(UMessage, {
+      props: { closable: true, pt: { transition: { onBeforeLeave, onAfterLeave } } },
+      attrs: { style: { animationDuration: "1s", animationDelay: "0s" } },
       slots: { default: "Animated" },
       global: { stubs: { transition: false } },
+      attachTo: document.body,
     });
-    expect(wrapper.find(".u-message").exists()).toBe(true);
-    expect(messageStyleModule.css).toContain(".u-message-enter-active");
-    expect(messageStyleModule.css).toContain(".u-message-leave-active");
+    try {
+      const root = wrapper.get(".u-message");
+      expect(root.classes()).toContain("u-message-enter-active");
+      await vi.waitFor(() => expect(root.classes()).toContain("u-message-enter-to"));
+      await root.trigger("animationend");
+      expect(root.classes()).not.toContain("u-message-enter-active");
+      await wrapper.get(".u-message-close-button").trigger("click");
+      expect(wrapper.emitted("close")).toHaveLength(1);
+      expect(root.element.isConnected).toBe(true);
+      expect(onBeforeLeave).toHaveBeenCalledWith(root.element);
+      expect(onAfterLeave).not.toHaveBeenCalled();
+      expect(root.classes()).toContain("u-message-leave-active");
+      await vi.waitFor(() => expect(root.classes()).toContain("u-message-leave-to"));
+      await root.trigger("animationend");
+      expect(root.element.isConnected).toBe(false);
+      expect(onAfterLeave).toHaveBeenCalledWith(root.element);
+    } finally {
+      wrapper.unmount();
+    }
   });
 
   it("row 6: forwards attributes and pt to sections", () => {

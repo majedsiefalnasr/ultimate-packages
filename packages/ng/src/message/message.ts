@@ -3,10 +3,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  Injector,
   OnDestroy,
   OnInit,
   TemplateRef,
   ViewEncapsulation,
+  afterNextRender,
   booleanAttribute,
   computed,
   contentChild,
@@ -22,13 +24,14 @@ import { messageStyleModule } from "./message-style";
 
 /** Fallback timeout in ms when a CSS leave animation never fires `animationend`. */
 const LEAVE_FALLBACK_MS = 200;
+const LEAVE_ANIMATION = "u-animate-message-leave";
 
-function hasCssAnimation(el: HTMLElement): boolean {
+function hasLeaveAnimation(el: HTMLElement): boolean {
   if (typeof getComputedStyle !== "function") return false;
   const style = getComputedStyle(el);
   const name = style.animationName ?? "";
   const duration = parseFloat(style.animationDuration ?? "0");
-  return name !== "" && name !== "none" && duration > 0;
+  return name === LEAVE_ANIMATION && duration > 0;
 }
 
 /** Context passed to the custom `#container` template override. */
@@ -143,6 +146,7 @@ export class UMessage extends UBaseComponent implements OnInit, OnDestroy, After
   protected override readonly componentName = "message";
   protected override readonly styleModule = messageStyleModule;
 
+  private readonly injector = inject(Injector);
   private readonly bindDirective = inject(UBind, { self: true });
   private readonly rootEl = viewChild<ElementRef<HTMLElement>>("rootEl");
 
@@ -215,26 +219,35 @@ export class UMessage extends UBaseComponent implements OnInit, OnDestroy, After
   }
 
   protected close(event: Event): void {
-    if (this.leaving()) return;
-    this.onClose.emit({ originalEvent: event });
+    if (!this.visible() || this.leaving()) return;
     this.startLeave();
+    this.onClose.emit({ originalEvent: event });
   }
 
   private startLeave(): void {
-    if (!this.visible()) return;
-    const el = this.rootEl()?.nativeElement;
-    if (this.isUnstyled() || !el || !hasCssAnimation(el)) {
+    if (!this.visible() || this.leaving()) return;
+    clearTimeout(this.autoCloseTimer);
+    this.autoCloseTimer = undefined;
+    if (this.isUnstyled() || !this.rootEl()) {
       this.finishLeave();
       return;
     }
     this.leaving.set(true);
-    const onEnd = (event?: Event) => {
-      if (event && event.target !== el) return;
+    afterNextRender(() => this.waitForLeave(), { injector: this.injector });
+  }
+
+  private waitForLeave(): void {
+    const el = this.rootEl()?.nativeElement;
+    if (!el || !hasLeaveAnimation(el)) {
       this.finishLeave();
+      return;
+    }
+    const onEnd = (event: AnimationEvent) => {
+      if (event.target === el && event.animationName === LEAVE_ANIMATION) this.finishLeave();
     };
     el.addEventListener("animationend", onEnd);
     this.stopAnimationListener = () => el.removeEventListener("animationend", onEnd);
-    this.leaveTimer = setTimeout(() => onEnd(), LEAVE_FALLBACK_MS);
+    this.leaveTimer = setTimeout(() => this.finishLeave(), LEAVE_FALLBACK_MS);
   }
 
   private finishLeave(): void {

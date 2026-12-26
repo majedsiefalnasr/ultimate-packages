@@ -498,9 +498,9 @@
     "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 terminal, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A5, FX-A4."
   },
   {
-    "originalPath": "src/message/index.ts",
+    "originalPath": "packages/primeng/src/message/style/messagestyle.ts",
     "ultimateDestination": "packages/ng/src/message/message-style.ts",
-    "modificationStatus": "adapted",
+    "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064). Imports shared structural CSS from @ultimate/uix-styles/message (ADR-082) and maps Ultimate DOM class slots (contentWrapper, content, icon, text, closeButton, closeIcon). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {

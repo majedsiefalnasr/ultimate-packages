@@ -878,7 +878,7 @@
   {
     "originalPath": "components/lib/message/MessageBase.js",
     "ultimateDestination": "packages/react/src/message/message-style.ts",
-    "modificationStatus": "adapted",
+    "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064). Imports shared Aura-backed structural CSS from @ultimate/uix-styles/message (ADR-067, ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {
