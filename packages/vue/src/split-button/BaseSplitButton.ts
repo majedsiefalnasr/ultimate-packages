@@ -8,7 +8,7 @@ import { splitButtonStyleModule } from "./split-button-style";
 // (label, icon, severity, text, outlined, size, disabled, model), matching
 // this same capability's already-Built Angular/React `USplitButton`
 // siblings' own reduced prop set. Real BaseSplitButton.vue also carries
-// fluid (ancestor-Fluid detection, out of this task's smaller surface),
+// fluid (not a prop here; `SplitButton.vue` detects a `Fluid` ancestor),
 // appendTo/autoZIndex/baseZIndex (its inner TieredMenu's own overlay
 // positioning — this adaptation composes `UMenu` in popup mode instead,
 // which owns its own positioning), and dropdownIcon/menuButtonIcon

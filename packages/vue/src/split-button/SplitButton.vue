@@ -1,5 +1,5 @@
 <template>
-  <div :class="cx('root')">
+  <div :class="[cx('root'), pcFluid ? cx('fluid') : undefined]">
     <UButton
       :class="cx('pcButton')"
       :label="label"
@@ -67,6 +67,7 @@ export default {
   inheritAttrs: false,
   emits: ["click", "show", "hide"],
   components: { UButton, UMenu },
+  inject: { pcFluid: { default: undefined } },
   computed: {
     menuModel() {
       return this.model.map((item) => ({
