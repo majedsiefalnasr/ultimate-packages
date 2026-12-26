@@ -207,6 +207,14 @@
     {
       "number": 157,
       "title": "Ultimate inventory: inventory reconciliation and closeout"
+    },
+    {
+      "number": 251,
+      "title": "05 Chart: close the Phase 4 gap rows"
+    },
+    {
+      "number": 256,
+      "title": "10 Fluid: close the Phase 4 gap rows"
     }
   ],
   "ownership": [
@@ -373,6 +381,10 @@
     {
       "id": "package.ultimate.ng.cascade-select",
       "tickets": [116]
+    },
+    {
+      "id": "package.ultimate.ng.chart",
+      "tickets": [251]
     },
     {
       "id": "package.ultimate.ng.checkbox",
@@ -785,6 +797,10 @@
     {
       "id": "package.ultimate.react.cascade-select",
       "tickets": [117]
+    },
+    {
+      "id": "package.ultimate.react.chart",
+      "tickets": [251]
     },
     {
       "id": "package.ultimate.react.checkbox",
@@ -1439,6 +1455,10 @@
       "tickets": [118]
     },
     {
+      "id": "package.ultimate.vue.chart",
+      "tickets": [251]
+    },
+    {
       "id": "package.ultimate.vue.checkbox",
       "tickets": [115]
     },
@@ -1501,6 +1521,10 @@
     {
       "id": "package.ultimate.vue.fieldset",
       "tickets": [139]
+    },
+    {
+      "id": "package.ultimate.vue.fluid",
+      "tickets": [256]
     },
     {
       "id": "package.ultimate.vue.file-upload",

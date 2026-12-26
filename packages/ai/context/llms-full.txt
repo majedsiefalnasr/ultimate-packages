@@ -1121,6 +1121,7 @@ A wrapper that floats a label over, in or on its input when the input has focus 
 Category: Container
 A wrapper that makes the form controls inside it fill the available width.
 ### ng API
+### vue API
 
 ## Galleria
 Category: Media

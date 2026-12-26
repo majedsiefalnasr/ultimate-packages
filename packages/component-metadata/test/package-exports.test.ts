@@ -19,7 +19,7 @@ describe("whole-set validation (cross-record checks)", () => {
     }
   });
 
-  it("contains exactly the 8 proof-set components plus the records added under #289 and Chart (#251), no more, no fewer", () => {
+  it("contains the exact proof-set and ticket records, including Fluid, with no extras", () => {
     const names = ALL_COMPONENTS.map((c) => c.name).sort();
     expect(names).toEqual([
       "Accordion",

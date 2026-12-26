@@ -334,6 +334,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/component-metadata/test/chart.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/component-metadata/test/check-api-drift.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -629,6 +633,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/chart/ng-package.json",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/checkbox/ng-package.json",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -913,6 +921,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/e2e/block-ui.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/e2e/box-model.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -966,6 +978,14 @@
         },
         {
           "path": "packages/ng/e2e/button.spec.ts-snapshots/Ng-Button-With-Icon-story-visual-regression-1-ng-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/e2e/card.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/e2e/chart.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -1050,6 +1070,10 @@
         },
         {
           "path": "packages/ng/e2e/dialog.spec.ts-snapshots/Ng-Dialog-Open-story-visual-regression-1-ng-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/e2e/divider.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3085,11 +3109,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/accordion/accordion.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/accordion/accordion.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/accordion/accordion.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/animate-on-scroll/animate-on-scroll.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3102,6 +3134,10 @@
         },
         {
           "path": "packages/ng/src/aura-token-wiring.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/autocomplete/autocomplete.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3121,11 +3157,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/autofocus/autofocus.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/avatar/avatar.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/avatar/avatar.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/avatar/avatar.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/avatar-group/avatar-group.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3137,6 +3185,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/badge/badge.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/badge/badge.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -3145,11 +3197,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/block-ui/block-ui.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/block-ui/block-ui.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/block-ui/block-ui.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/breadcrumb/breadcrumb-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/breadcrumb/breadcrumb.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3173,11 +3237,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/button-group/button-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/button-group/button-group.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/button-group/button-group.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/card/card-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/card/card.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3189,6 +3265,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/carousel/carousel.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/carousel/carousel.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -3197,11 +3277,31 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/cascade-select/cascade-select.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/cascade-select/cascade-select.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/cascade-select/cascade-select.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/chart/chart-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/chart/chart.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/chart/chart.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/chart/chart.stories.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3217,11 +3317,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/chip/chip.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/chip/chip.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/chip/chip.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/color-picker/color-picker.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3233,11 +3341,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/confirm-dialog/confirm-dialog.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/confirm-dialog/confirm-dialog.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/confirm-dialog/confirm-dialog.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/confirm-popup/confirm-popup.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3249,6 +3365,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/context-menu/context-menu.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/context-menu/context-menu.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -3257,11 +3377,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/data-view/data-view.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/data-view/data-view.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/data-view/data-view.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/date-picker/date-picker.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3285,11 +3413,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/divider/divider.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/divider/divider.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/divider/divider.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/dock/dock.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3301,11 +3437,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/drawer/drawer.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/drawer/drawer.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/drawer/drawer.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/dynamic-dialog/dynamic-dialog.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3317,11 +3461,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/fieldset/fieldset.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/fieldset/fieldset.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/fieldset/fieldset.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/file-upload/file-upload.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3333,11 +3485,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/float-label/float-label.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/float-label/float-label.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/float-label/float-label.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/fluid/fluid.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3373,11 +3533,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/galleria/galleria.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/galleria/galleria.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/galleria/galleria.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/icon-field/icon-field.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3389,11 +3557,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/ifta-label/ifta-label.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/ifta-label/ifta-label.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/ifta-label/ifta-label.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/image/image.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3405,11 +3581,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/image-compare/image-compare.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/image-compare/image-compare.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/image-compare/image-compare.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/inplace/inplace.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3421,11 +3605,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/input-group/input-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/input-group/input-group.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/input-group/input-group.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/input-mask/input-mask.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3437,11 +3629,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/input-number/input-number.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/input-number/input-number.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/input-number/input-number.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/input-otp/input-otp.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3453,11 +3653,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/input-text/input-text.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/input-text/input-text.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/input-text/input-text.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/key-filter/key-filter.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3469,6 +3677,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/knob/knob.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/knob/knob.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -3477,11 +3689,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/listbox/listbox.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/listbox/listbox.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/listbox/listbox.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/mega-menu/mega-menu.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3505,11 +3725,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/menubar/menubar.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/menubar/menubar.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/menubar/menubar.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/message/message.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3521,11 +3749,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/meter-group/meter-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/meter-group/meter-group.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/meter-group/meter-group.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/multi-select/multi-select.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3537,11 +3773,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/order-list/order-list.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/order-list/order-list.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/order-list/order-list.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/overlay-badge/badge-directive.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/overlay-badge/overlay-badge.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3565,11 +3813,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/panel/panel.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/panel/panel.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/panel/panel.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/panel-menu/panel-menu.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3581,11 +3837,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/password/password.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/password/password.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/password/password.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/pick-list/pick-list.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3597,11 +3861,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/popover/popover.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/popover/popover.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/popover/popover.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/progress-bar/progress-bar.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3613,11 +3885,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/progress-spinner/progress-spinner.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/progress-spinner/progress-spinner.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/progress-spinner/progress-spinner.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/radio-button/index.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/radio-button/radio-button.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3629,11 +3913,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/rating/rating.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/rating/rating.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/rating/rating.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/ripple/ripple.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3645,11 +3937,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/scroll-panel/scroll-panel.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/scroll-panel/scroll-panel.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/scroll-panel/scroll-panel.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/scroll-top/scroll-top.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3673,11 +3973,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/select/select.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/select/select.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/select/select.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/select-button/select-button.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3689,11 +3997,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/skeleton/skeleton.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/skeleton/skeleton.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/skeleton/skeleton.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/slider/slider.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3705,11 +4021,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/speed-dial/speed-dial.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/speed-dial/speed-dial.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/speed-dial/speed-dial.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/split-button/split-button.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3721,11 +4045,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/splitter/splitter.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/splitter/splitter.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/splitter/splitter.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/stepper/stepper.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3737,11 +4069,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/steps/steps.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/steps/steps.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/steps/steps.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/style-class/style-class.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3765,11 +4105,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/tabs/tabs.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/tabs/tabs.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/tabs/tabs.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/tag/tag.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3781,11 +4129,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/terminal/terminal.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/terminal/terminal.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/terminal/terminal.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/textarea/textarea.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3797,11 +4153,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/tiered-menu/tiered-menu.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/tiered-menu/tiered-menu.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/tiered-menu/tiered-menu.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/timeline/timeline.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3813,11 +4177,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/toast/toast.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/toast/toast.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/toast/toast.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/toggle-button/toggle-button.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3829,11 +4201,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/toggle-switch/toggle-switch.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/toggle-switch/toggle-switch.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/ng/src/toggle-switch/toggle-switch.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/toolbar/toolbar.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4082,6 +4462,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/e2e/block-ui.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/e2e/box-model.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4138,6 +4522,14 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/e2e/card.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/chart.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/e2e/checkbox.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4190,6 +4582,14 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/e2e/data-scroller.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/deferred-content.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/e2e/dialog.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4227,6 +4627,10 @@
         },
         {
           "path": "packages/react/e2e/dialog.spec.tsx-snapshots/React-Dialog-Open-story-visual-regression-1-react-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/divider.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4478,11 +4882,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/accordion/accordion.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/accordion/accordion.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/accordion/accordion.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/autocomplete/autocomplete.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4494,11 +4906,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/avatar/avatar.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/avatar/avatar.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/avatar/avatar.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/avatar-group/avatar-group.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4510,11 +4930,35 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/badge/badge.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/badge/badge.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/badge/badge.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/block-ui/block-ui.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/block-ui/block-ui.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/block-ui/block-ui.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/breadcrumb/breadcrumb-gaps.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/breadcrumb/breadcrumb.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4542,11 +4986,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/button-group/button-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/button-group/button-group.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/button-group/button-group.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/card/card-gaps.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/card/card.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4558,6 +5014,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/carousel/carousel.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/carousel/carousel.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4566,11 +5026,31 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/cascade-select/cascade-select.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/cascade-select/cascade-select.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/cascade-select/cascade-select.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/chart/chart-gaps.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/chart/chart.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/chart/chart.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/chart/chart.stories.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4586,11 +5066,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/chip/chip.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/chip/chip.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/chip/chip.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/color-picker/color-picker.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4602,11 +5090,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/confirm-dialog/confirm-dialog.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/confirm-dialog/confirm-dialog.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/confirm-dialog/confirm-dialog.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/confirm-popup/confirm-popup.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4618,11 +5114,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/context-menu/context-menu.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/context-menu/context-menu.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/context-menu/context-menu.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/data-scroller/data-scroller.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4634,6 +5138,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/data-view/data-view.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/data-view/data-view.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4642,11 +5150,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/date-picker/date-picker.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/date-picker/date-picker.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/date-picker/date-picker.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/deferred-content/deferred-content.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4670,11 +5186,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/divider/divider.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/divider/divider.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/divider/divider.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/dock/dock.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4686,11 +5210,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/drawer/drawer.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/drawer/drawer.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/drawer/drawer.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/fieldset/fieldset.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4702,11 +5234,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/file-upload/file-upload.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/file-upload/file-upload.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/file-upload/file-upload.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/float-label/float-label.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4718,11 +5258,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/galleria/galleria.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/galleria/galleria.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/galleria/galleria.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/icon-field/icon-field.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4734,11 +5282,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/image/image.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/image/image.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/image/image.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/inplace/inplace.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4750,11 +5306,31 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/input-chips/input-chips.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/input-chips/input-chips.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/input-chips/input-chips.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/input-group/input-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/input-group/input-group.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/input-group/input-group.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/input-mask/input-mask.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4766,11 +5342,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/input-number/input-number.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/input-number/input-number.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/input-number/input-number.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/input-otp/input-otp.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4782,6 +5366,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/input-switch/input-switch.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/input-switch/input-switch.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4790,11 +5378,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/input-text/input-text.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/input-text/input-text.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/input-text/input-text.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/input-textarea/input-textarea.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4814,11 +5410,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/knob/knob.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/knob/knob.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/knob/knob.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/listbox/listbox.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4830,11 +5434,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/mega-menu/mega-menu.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/mega-menu/mega-menu.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/mega-menu/mega-menu.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/mention/mention.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4858,11 +5470,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/menubar/menubar.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/menubar/menubar.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/menubar/menubar.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/message/message.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4874,11 +5494,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/meter-group/meter-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/meter-group/meter-group.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/meter-group/meter-group.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/multi-select/multi-select.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4890,6 +5518,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4898,11 +5530,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/order-list/order-list.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/order-list/order-list.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/order-list/order-list.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/organization-chart/organization-chart.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4926,11 +5566,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/panel/panel.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/panel/panel.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/panel/panel.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/panel-menu/panel-menu.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4942,11 +5590,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/password/password.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/password/password.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/password/password.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/pick-list/pick-list.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4958,11 +5614,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/popover/popover.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/popover/popover.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/popover/popover.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/progress-bar/progress-bar.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4974,11 +5638,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/progress-spinner/progress-spinner.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/progress-spinner/progress-spinner.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/progress-spinner/progress-spinner.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/radio-button/index.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/radio-button/radio-button.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4990,6 +5666,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/rating/rating.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/rating/rating.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4998,11 +5678,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/scroll-panel/scroll-panel.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/scroll-panel/scroll-panel.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/scroll-panel/scroll-panel.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/scroll-top/scroll-top.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5026,11 +5714,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/select/select.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/select/select.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/select/select.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/select-button/select-button.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5042,11 +5738,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/skeleton/skeleton.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/skeleton/skeleton.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/skeleton/skeleton.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/slider/slider.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5058,11 +5762,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/speed-dial/speed-dial.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/speed-dial/speed-dial.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/speed-dial/speed-dial.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/split-button/split-button.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5074,6 +5786,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/splitter/splitter.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/splitter/splitter.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -5082,11 +5798,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/stepper/stepper.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/stepper/stepper.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/stepper/stepper.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/steps/steps.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5118,11 +5842,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/tabs/tabs.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/tabs/tabs.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/tabs/tabs.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/tag/tag.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5134,11 +5866,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/terminal/terminal.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/terminal/terminal.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/terminal/terminal.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/tiered-menu/tiered-menu.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5150,11 +5890,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/timeline/timeline.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/timeline/timeline.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/timeline/timeline.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/toast/toast.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5166,11 +5914,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/toggle-button/toggle-button.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/toggle-button/toggle-button.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/react/src/toggle-button/toggle-button.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/toolbar/toolbar.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5191,6 +5947,10 @@
         },
         {
           "path": "packages/react/src/tooltip/tooltip.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5298,6 +6058,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react-core/src/icons/render-icon.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react-core/src/motion/motion.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -5311,6 +6075,10 @@
         },
         {
           "path": "packages/react-core/src/scroll-lock/scroll-lock.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react-core/src/styling/additional-preset-keys.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5884,11 +6652,39 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/checkboxgroup.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/chip.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/colorpicker.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/dialog.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/uix-styles/test/exports.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/floatlabel.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/iconfield.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/iftalabel.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/inputgroup.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5900,6 +6696,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/knob.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/menu.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -5908,11 +6708,35 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/radiobutton.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/rating.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/scope-guard.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/slider.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/table.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/tag.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/textarea.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/toggleswitch.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5973,6 +6797,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-utils/test/connected-overlay-scroll-handler.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-utils/test/dom.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -5986,6 +6814,10 @@
         },
         {
           "path": "packages/uix-utils/test/exports.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-utils/test/get-cursor-offset.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6267,6 +7099,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/e2e/block-ui.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/e2e/box-model.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -6320,6 +7156,10 @@
         },
         {
           "path": "packages/vue/e2e/button.spec.ts-snapshots/Vue-Button-With-Icon-story-visual-regression-1-vue-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/e2e/chart.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6424,6 +7264,14 @@
         },
         {
           "path": "packages/vue/e2e/dialog.spec.ts-snapshots/Vue-Dialog-Open-story-visual-regression-1-vue-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/e2e/divider.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/e2e/fluid.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8307,11 +9155,27 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/accordion/accordion.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/accordion/accordion.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/accordion/accordion.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/accordion-content/accordion-content.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/accordion-header/accordion-header.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/accordion-panel/accordion-panel.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8327,11 +9191,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/autocomplete/autocomplete.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/autocomplete/autocomplete.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/autocomplete/autocomplete.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/avatar/avatar.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8343,11 +9215,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/avatar-group/avatar-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/avatar-group/avatar-group.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/avatar-group/avatar-group.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/badge/badge.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8359,11 +9239,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/block-ui/block-ui.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/block-ui/block-ui.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/block-ui/block-ui.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/breadcrumb/breadcrumb-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/breadcrumb/breadcrumb.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8387,11 +9279,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/button-group/button-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/button-group/button-group.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/button-group/button-group.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/card/card-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/card/card.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8403,6 +9307,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/carousel/carousel.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/carousel/carousel.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -8411,11 +9319,31 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/cascade-select/cascade-select.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/cascade-select/cascade-select.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/cascade-select/cascade-select.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/chart/chart-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/chart/chart.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/chart/chart.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/chart/chart.stories.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8431,11 +9359,31 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/checkbox-group/checkbox-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/checkbox-group.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/checkbox-group/checkbox-group.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/chip/chip.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/chip/chip.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/chip/chip.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/color-picker/color-picker.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8447,11 +9395,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/confirm-dialog/confirm-dialog.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/confirm-dialog/confirm-dialog.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/confirm-dialog/confirm-dialog.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/confirm-popup/confirm-popup.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8463,11 +9419,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/context-menu/context-menu.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/context-menu/context-menu.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/context-menu/context-menu.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/data-view/data-view.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8479,11 +9443,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/date-picker/date-picker.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/date-picker/date-picker.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/date-picker/date-picker.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/deferred-content/deferred-content.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8507,11 +9479,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/divider/divider.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/divider/divider.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/divider/divider.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/dock/dock.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8523,11 +9503,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/drawer/drawer.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/drawer/drawer.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/drawer/drawer.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/dynamic-dialog/dynamic-dialog.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8539,11 +9527,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/fieldset/fieldset.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/fieldset/fieldset.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/fieldset/fieldset.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/file-upload/file-upload.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8555,11 +9551,27 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/float-label/float-label.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/float-label/float-label.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/float-label/float-label.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/fluid/fluid.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/fluid/fluid.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/fluid/fluid.stories.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8587,11 +9599,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/galleria/galleria.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/galleria/galleria.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/galleria/galleria.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/icon-field/icon-field.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8603,11 +9623,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/ifta-label/ifta-label.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/ifta-label/ifta-label.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/ifta-label/ifta-label.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/image/image.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8619,11 +9647,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/image-compare/image-compare.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/image-compare/image-compare.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/image-compare/image-compare.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/inline-message/inline-message.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8635,11 +9671,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/inplace/inplace.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/inplace/inplace.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/inplace/inplace.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/input-chips/input-chips.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8651,11 +9695,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/input-group/input-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/input-group/input-group.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/input-group/input-group.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/input-mask/input-mask.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8667,6 +9719,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/input-number/input-number.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/input-number/input-number.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -8675,11 +9731,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/input-otp/input-otp.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/input-otp/input-otp.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/input-otp/input-otp.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/input-text/input-text.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8699,6 +9763,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/knob/knob.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/knob/knob.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -8707,11 +9775,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/listbox/listbox.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/listbox/listbox.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/listbox/listbox.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/mega-menu/mega-menu.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8735,11 +9811,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/menubar/menubar.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/menubar/menubar.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/menubar/menubar.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/message/message.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8751,11 +9835,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/meter-group/meter-group.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/meter-group/meter-group.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/meter-group/meter-group.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/multi-select/multi-select.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8767,6 +9859,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/order-list/order-list.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/order-list/order-list.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -8775,11 +9871,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/organization-chart/organization-chart.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/organization-chart/organization-chart.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/organization-chart/organization-chart.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/overlay-badge/overlay-badge.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8803,11 +9907,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/panel/panel.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/panel/panel.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/panel/panel.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/panel-menu/panel-menu.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8819,11 +9931,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/password/password.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/password/password.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/password/password.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/pick-list/pick-list.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8835,11 +9955,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/popover/popover.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/popover/popover.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/popover/popover.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/progress-bar/progress-bar.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8851,6 +9979,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/progress-spinner/progress-spinner.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/progress-spinner/progress-spinner.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -8859,11 +9991,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/radio-button/radio-button.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/radio-button/radio-button.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/radio-button/radio-button.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/rating/rating.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8883,11 +10023,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/scroll-panel/scroll-panel.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/scroll-panel/scroll-panel.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/scroll-panel/scroll-panel.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/scroll-top/scroll-top.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8911,11 +10059,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/select/select.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/select/select.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/select/select.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/select-button/select-button.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8927,11 +10083,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/skeleton/skeleton.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/skeleton/skeleton.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/skeleton/skeleton.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/slider/slider.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8943,11 +10107,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/speed-dial/speed-dial.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/speed-dial/speed-dial.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/speed-dial/speed-dial.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/split-button/split-button.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8959,6 +10131,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/splitter/splitter.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/splitter/splitter.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -8967,11 +10143,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/stepper/stepper.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/stepper/stepper.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/stepper/stepper.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/steps/steps.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9003,11 +10187,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/tabs/tabs.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/tabs/tabs.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/tabs/tabs.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/tag/tag.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9019,11 +10211,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/terminal/terminal.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/terminal/terminal.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/terminal/terminal.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/textarea/textarea.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9035,11 +10235,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/tiered-menu/tiered-menu.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/tiered-menu/tiered-menu.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/tiered-menu/tiered-menu.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/timeline/timeline.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9051,11 +10259,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/toast/toast.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/toast/toast.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/toast/toast.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/toggle-button/toggle-button.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9067,11 +10283,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/toggle-switch/toggle-switch.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/toggle-switch/toggle-switch.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/vue/src/toggle-switch/toggle-switch.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/toolbar/toolbar.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9380,14 +10604,110 @@
       "package": "package.ultimate.component-metadata",
       "name": "records",
       "files": [
+        "packages/component-metadata/src/records/accordion-content.ts",
+        "packages/component-metadata/src/records/accordion-header.ts",
+        "packages/component-metadata/src/records/accordion-panel.ts",
+        "packages/component-metadata/src/records/accordion.ts",
+        "packages/component-metadata/src/records/animate-on-scroll.ts",
+        "packages/component-metadata/src/records/autocomplete.ts",
+        "packages/component-metadata/src/records/autofocus.ts",
+        "packages/component-metadata/src/records/avatar-group.ts",
+        "packages/component-metadata/src/records/avatar.ts",
+        "packages/component-metadata/src/records/badge.ts",
+        "packages/component-metadata/src/records/block-ui.ts",
+        "packages/component-metadata/src/records/breadcrumb.ts",
+        "packages/component-metadata/src/records/button-group.ts",
         "packages/component-metadata/src/records/button.ts",
+        "packages/component-metadata/src/records/card.ts",
+        "packages/component-metadata/src/records/carousel.ts",
+        "packages/component-metadata/src/records/cascade-select.ts",
+        "packages/component-metadata/src/records/chart.ts",
+        "packages/component-metadata/src/records/checkbox-group.ts",
         "packages/component-metadata/src/records/checkbox.ts",
+        "packages/component-metadata/src/records/chip.ts",
+        "packages/component-metadata/src/records/color-picker.ts",
+        "packages/component-metadata/src/records/confirm-dialog.ts",
+        "packages/component-metadata/src/records/confirm-popup.ts",
+        "packages/component-metadata/src/records/context-menu.ts",
+        "packages/component-metadata/src/records/data-scroller.ts",
+        "packages/component-metadata/src/records/data-view.ts",
+        "packages/component-metadata/src/records/date-picker.ts",
+        "packages/component-metadata/src/records/deferred-content.ts",
         "packages/component-metadata/src/records/dialog.ts",
+        "packages/component-metadata/src/records/divider.ts",
+        "packages/component-metadata/src/records/dock.ts",
+        "packages/component-metadata/src/records/drawer.ts",
+        "packages/component-metadata/src/records/dynamic-dialog.ts",
+        "packages/component-metadata/src/records/fieldset.ts",
+        "packages/component-metadata/src/records/file-upload.ts",
+        "packages/component-metadata/src/records/float-label.ts",
+        "packages/component-metadata/src/records/fluid.ts",
+        "packages/component-metadata/src/records/galleria.ts",
+        "packages/component-metadata/src/records/icon-field.ts",
+        "packages/component-metadata/src/records/ifta-label.ts",
+        "packages/component-metadata/src/records/image-compare.ts",
+        "packages/component-metadata/src/records/image.ts",
+        "packages/component-metadata/src/records/inline-message.ts",
+        "packages/component-metadata/src/records/inplace.ts",
+        "packages/component-metadata/src/records/input-chips.ts",
+        "packages/component-metadata/src/records/input-group.ts",
+        "packages/component-metadata/src/records/input-mask.ts",
+        "packages/component-metadata/src/records/input-number.ts",
+        "packages/component-metadata/src/records/input-otp.ts",
+        "packages/component-metadata/src/records/input-switch.ts",
+        "packages/component-metadata/src/records/input-text.ts",
+        "packages/component-metadata/src/records/input-textarea.ts",
+        "packages/component-metadata/src/records/key-filter.ts",
+        "packages/component-metadata/src/records/knob.ts",
+        "packages/component-metadata/src/records/listbox.ts",
+        "packages/component-metadata/src/records/mega-menu.ts",
+        "packages/component-metadata/src/records/mention.ts",
         "packages/component-metadata/src/records/menu.ts",
+        "packages/component-metadata/src/records/menubar.ts",
+        "packages/component-metadata/src/records/message.ts",
+        "packages/component-metadata/src/records/meter-group.ts",
+        "packages/component-metadata/src/records/multi-select.ts",
+        "packages/component-metadata/src/records/multi-state-checkbox.ts",
+        "packages/component-metadata/src/records/order-list.ts",
+        "packages/component-metadata/src/records/organization-chart.ts",
+        "packages/component-metadata/src/records/overlay-badge.ts",
         "packages/component-metadata/src/records/paginator.ts",
+        "packages/component-metadata/src/records/panel-menu.ts",
+        "packages/component-metadata/src/records/panel.ts",
+        "packages/component-metadata/src/records/password.ts",
+        "packages/component-metadata/src/records/pick-list.ts",
+        "packages/component-metadata/src/records/popover.ts",
+        "packages/component-metadata/src/records/progress-bar.ts",
+        "packages/component-metadata/src/records/progress-spinner.ts",
+        "packages/component-metadata/src/records/radio-button.ts",
+        "packages/component-metadata/src/records/rating.ts",
+        "packages/component-metadata/src/records/ripple.ts",
+        "packages/component-metadata/src/records/scroll-panel.ts",
+        "packages/component-metadata/src/records/scroll-top.ts",
         "packages/component-metadata/src/records/scroller.ts",
+        "packages/component-metadata/src/records/select-button.ts",
+        "packages/component-metadata/src/records/select.ts",
+        "packages/component-metadata/src/records/skeleton.ts",
+        "packages/component-metadata/src/records/slider.ts",
+        "packages/component-metadata/src/records/speed-dial.ts",
+        "packages/component-metadata/src/records/split-button.ts",
+        "packages/component-metadata/src/records/splitter.ts",
+        "packages/component-metadata/src/records/stepper.ts",
+        "packages/component-metadata/src/records/steps.ts",
+        "packages/component-metadata/src/records/style-class.ts",
         "packages/component-metadata/src/records/table.ts",
-        "packages/component-metadata/src/records/tooltip.ts"
+        "packages/component-metadata/src/records/tabs.ts",
+        "packages/component-metadata/src/records/tag.ts",
+        "packages/component-metadata/src/records/terminal.ts",
+        "packages/component-metadata/src/records/textarea.ts",
+        "packages/component-metadata/src/records/tiered-menu.ts",
+        "packages/component-metadata/src/records/timeline.ts",
+        "packages/component-metadata/src/records/toast.ts",
+        "packages/component-metadata/src/records/toggle-button.ts",
+        "packages/component-metadata/src/records/toggle-switch.ts",
+        "packages/component-metadata/src/records/toolbar.ts",
+        "packages/component-metadata/src/records/tooltip.ts",
+        "packages/component-metadata/src/records/tri-state-checkbox.ts"
       ],
       "coverage": {
         "id": "package.ultimate.component-metadata.records",
@@ -9692,6 +11012,23 @@
         "id": "package.ultimate.ng.cascade-select",
         "tickets": [
           116
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.ng.chart",
+      "package": "package.ultimate.ng",
+      "name": "chart",
+      "files": [
+        "packages/ng/src/chart/chart-style.ts",
+        "packages/ng/src/chart/chart.ts",
+        "packages/ng/src/chart/index.ts",
+        "packages/ng/src/chart/load-chart.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.ng.chart",
+        "tickets": [
+          251
         ]
       }
     },
@@ -10084,6 +11421,7 @@
       "name": "input-mask",
       "files": [
         "packages/ng/src/input-mask/index.ts",
+        "packages/ng/src/input-mask/input-mask-engine.ts",
         "packages/ng/src/input-mask/input-mask-style.ts",
         "packages/ng/src/input-mask/input-mask.ts"
       ],
@@ -10309,6 +11647,7 @@
       "package": "package.ultimate.ng",
       "name": "overlay-badge",
       "files": [
+        "packages/ng/src/overlay-badge/badge-directive.ts",
         "packages/ng/src/overlay-badge/index.ts",
         "packages/ng/src/overlay-badge/overlay-badge-style.ts",
         "packages/ng/src/overlay-badge/overlay-badge.ts"
@@ -10471,6 +11810,7 @@
       "name": "rating",
       "files": [
         "packages/ng/src/rating/index.ts",
+        "packages/ng/src/rating/rating-icons.ts",
         "packages/ng/src/rating/rating-style.ts",
         "packages/ng/src/rating/rating.ts"
       ],
@@ -11067,7 +12407,9 @@
       "name": "icons",
       "files": [
         "packages/ng-core/src/icons/base-icon.ts",
+        "packages/ng-core/src/icons/check-icon.ts",
         "packages/ng-core/src/icons/index.ts",
+        "packages/ng-core/src/icons/minus-icon.ts",
         "packages/ng-core/src/icons/spinner-icon.ts",
         "packages/ng-core/src/icons/times-icon.ts",
         "packages/ng-core/src/icons/window-maximize-icon.ts",
@@ -11219,6 +12561,22 @@
       }
     },
     {
+      "id": "package.ultimate.react.badge",
+      "package": "package.ultimate.react",
+      "name": "badge",
+      "files": [
+        "packages/react/src/badge/badge-style.ts",
+        "packages/react/src/badge/badge.tsx",
+        "packages/react/src/badge/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.react.badge",
+        "tickets": [
+          108
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.react.block-ui",
       "package": "package.ultimate.react",
       "name": "block-ui",
@@ -11327,6 +12685,23 @@
         "id": "package.ultimate.react.cascade-select",
         "tickets": [
           117
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.react.chart",
+      "package": "package.ultimate.react",
+      "name": "chart",
+      "files": [
+        "packages/react/src/chart/chart-style.ts",
+        "packages/react/src/chart/chart.tsx",
+        "packages/react/src/chart/index.ts",
+        "packages/react/src/chart/load-chart.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.react.chart",
+        "tickets": [
+          251
         ]
       }
     },
@@ -11691,6 +13066,22 @@
       ],
       "coverage": {
         "id": "package.ultimate.react.input-chips",
+        "tickets": [
+          111
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.react.input-group",
+      "package": "package.ultimate.react",
+      "name": "input-group",
+      "files": [
+        "packages/react/src/input-group/index.ts",
+        "packages/react/src/input-group/input-group-style.ts",
+        "packages/react/src/input-group/input-group.tsx"
+      ],
+      "coverage": {
+        "id": "package.ultimate.react.input-group",
         "tickets": [
           111
         ]
@@ -12153,6 +13544,7 @@
       "name": "rating",
       "files": [
         "packages/react/src/rating/index.ts",
+        "packages/react/src/rating/rating-icons.ts",
         "packages/react/src/rating/rating-style.ts",
         "packages/react/src/rating/rating.tsx"
       ],
@@ -12642,6 +14034,7 @@
       "files": [
         "packages/react-core/src/icons/check-icon.tsx",
         "packages/react-core/src/icons/index.ts",
+        "packages/react-core/src/icons/render-icon.tsx",
         "packages/react-core/src/icons/spinner-icon.tsx",
         "packages/react-core/src/icons/times-icon.tsx",
         "packages/react-core/src/icons/window-maximize-icon.tsx",
@@ -13203,6 +14596,48 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.checkboxgroup",
+      "package": "package.ultimate.uix-styles",
+      "name": "checkboxgroup",
+      "files": [
+        "packages/uix-styles/src/checkboxgroup/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.checkboxgroup",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.chip",
+      "package": "package.ultimate.uix-styles",
+      "name": "chip",
+      "files": [
+        "packages/uix-styles/src/chip/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.chip",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.colorpicker",
+      "package": "package.ultimate.uix-styles",
+      "name": "colorpicker",
+      "files": [
+        "packages/uix-styles/src/colorpicker/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.colorpicker",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.dialog",
       "package": "package.ultimate.uix-styles",
       "name": "dialog",
@@ -13211,6 +14646,48 @@
       ],
       "coverage": {
         "id": "package.ultimate.uix-styles.dialog",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.floatlabel",
+      "package": "package.ultimate.uix-styles",
+      "name": "floatlabel",
+      "files": [
+        "packages/uix-styles/src/floatlabel/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.floatlabel",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.iconfield",
+      "package": "package.ultimate.uix-styles",
+      "name": "iconfield",
+      "files": [
+        "packages/uix-styles/src/iconfield/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.iconfield",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.iftalabel",
+      "package": "package.ultimate.uix-styles",
+      "name": "iftalabel",
+      "files": [
+        "packages/uix-styles/src/iftalabel/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.iftalabel",
         "tickets": [
           146
         ]
@@ -13226,6 +14703,20 @@
       ],
       "coverage": {
         "id": "package.ultimate.uix-styles.root",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.inputgroup",
+      "package": "package.ultimate.uix-styles",
+      "name": "inputgroup",
+      "files": [
+        "packages/uix-styles/src/inputgroup/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.inputgroup",
         "tickets": [
           146
         ]
@@ -13260,6 +14751,20 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.knob",
+      "package": "package.ultimate.uix-styles",
+      "name": "knob",
+      "files": [
+        "packages/uix-styles/src/knob/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.knob",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.menu",
       "package": "package.ultimate.uix-styles",
       "name": "menu",
@@ -13288,6 +14793,48 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.radiobutton",
+      "package": "package.ultimate.uix-styles",
+      "name": "radiobutton",
+      "files": [
+        "packages/uix-styles/src/radiobutton/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.radiobutton",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.rating",
+      "package": "package.ultimate.uix-styles",
+      "name": "rating",
+      "files": [
+        "packages/uix-styles/src/rating/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.rating",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.slider",
+      "package": "package.ultimate.uix-styles",
+      "name": "slider",
+      "files": [
+        "packages/uix-styles/src/slider/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.slider",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.table",
       "package": "package.ultimate.uix-styles",
       "name": "table",
@@ -13296,6 +14843,48 @@
       ],
       "coverage": {
         "id": "package.ultimate.uix-styles.table",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.tag",
+      "package": "package.ultimate.uix-styles",
+      "name": "tag",
+      "files": [
+        "packages/uix-styles/src/tag/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.tag",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.textarea",
+      "package": "package.ultimate.uix-styles",
+      "name": "textarea",
+      "files": [
+        "packages/uix-styles/src/textarea/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.textarea",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.toggleswitch",
+      "package": "package.ultimate.uix-styles",
+      "name": "toggleswitch",
+      "files": [
+        "packages/uix-styles/src/toggleswitch/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.toggleswitch",
         "tickets": [
           146
         ]
@@ -13349,6 +14938,7 @@
       "name": "dom",
       "files": [
         "packages/uix-utils/src/dom/helpers/blockBodyScroll.ts",
+        "packages/uix-utils/src/dom/helpers/ConnectedOverlayScrollHandler.ts",
         "packages/uix-utils/src/dom/helpers/exportCSV.ts",
         "packages/uix-utils/src/dom/helpers/saveAs.ts",
         "packages/uix-utils/src/dom/helpers/unblockBodyScroll.ts",
@@ -13873,6 +15463,24 @@
       }
     },
     {
+      "id": "package.ultimate.vue.chart",
+      "package": "package.ultimate.vue",
+      "name": "chart",
+      "files": [
+        "packages/vue/src/chart/BaseChart.ts",
+        "packages/vue/src/chart/chart-style.ts",
+        "packages/vue/src/chart/Chart.vue",
+        "packages/vue/src/chart/index.ts",
+        "packages/vue/src/chart/load-chart.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.vue.chart",
+        "tickets": [
+          251
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.vue.checkbox",
       "package": "package.ultimate.vue",
       "name": "checkbox",
@@ -13884,6 +15492,23 @@
       ],
       "coverage": {
         "id": "package.ultimate.vue.checkbox",
+        "tickets": [
+          115
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.vue.checkbox-group",
+      "package": "package.ultimate.vue",
+      "name": "checkbox-group",
+      "files": [
+        "packages/vue/src/checkbox-group/BaseCheckboxGroup.ts",
+        "packages/vue/src/checkbox-group/checkbox-group-style.ts",
+        "packages/vue/src/checkbox-group/CheckboxGroup.vue",
+        "packages/vue/src/checkbox-group/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.vue.checkbox-group",
         "tickets": [
           115
         ]
@@ -14013,6 +15638,7 @@
       "package": "package.ultimate.vue",
       "name": "deferred-content",
       "files": [
+        "packages/vue/src/deferred-content/BaseDeferredContent.ts",
         "packages/vue/src/deferred-content/DeferredContent.vue",
         "packages/vue/src/deferred-content/index.ts"
       ],
@@ -14156,6 +15782,23 @@
         "id": "package.ultimate.vue.float-label",
         "tickets": [
           112
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.vue.fluid",
+      "package": "package.ultimate.vue",
+      "name": "fluid",
+      "files": [
+        "packages/vue/src/fluid/BaseFluid.ts",
+        "packages/vue/src/fluid/fluid-style.ts",
+        "packages/vue/src/fluid/Fluid.vue",
+        "packages/vue/src/fluid/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.vue.fluid",
+        "tickets": [
+          256
         ]
       }
     },
@@ -14766,6 +16409,7 @@
       "files": [
         "packages/vue/src/rating/BaseRating.ts",
         "packages/vue/src/rating/index.ts",
+        "packages/vue/src/rating/rating-icons.ts",
         "packages/vue/src/rating/rating-style.ts",
         "packages/vue/src/rating/Rating.vue"
       ],
@@ -16082,6 +17726,17 @@
       }
     },
     {
+      "id": "package.ultimate.ng:./chart",
+      "package": "package.ultimate.ng",
+      "subpath": "./chart",
+      "source": "packages/ng/src/chart/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/types/ultimate-ng-chart.d.ts",
+        "default": "./dist/fesm2022/ultimate-ng-chart.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.ng:./carousel",
       "package": "package.ultimate.ng",
       "subpath": "./carousel",
@@ -16668,6 +18323,18 @@
       }
     },
     {
+      "id": "package.ultimate.react:./input-group",
+      "package": "package.ultimate.react",
+      "subpath": "./input-group",
+      "source": "packages/react/src/input-group/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/input-group/index.d.mts",
+        "import": "./dist/input-group/index.mjs",
+        "default": "./dist/input-group/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.react:./input-chips",
       "package": "package.ultimate.react",
       "subpath": "./input-chips",
@@ -17016,6 +18683,18 @@
       }
     },
     {
+      "id": "package.ultimate.react:./badge",
+      "package": "package.ultimate.react",
+      "subpath": "./badge",
+      "source": "packages/react/src/badge/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/badge/index.d.mts",
+        "import": "./dist/badge/index.mjs",
+        "default": "./dist/badge/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.react:./block-ui",
       "package": "package.ultimate.react",
       "subpath": "./block-ui",
@@ -17037,6 +18716,18 @@
         "types": "./dist/button-group/index.d.mts",
         "import": "./dist/button-group/index.mjs",
         "default": "./dist/button-group/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.react:./chart",
+      "package": "package.ultimate.react",
+      "subpath": "./chart",
+      "source": "packages/react/src/chart/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/chart/index.d.mts",
+        "import": "./dist/chart/index.mjs",
+        "default": "./dist/chart/index.mjs"
       }
     },
     {
@@ -17508,6 +19199,30 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./checkboxgroup",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./checkboxgroup",
+      "source": "packages/uix-styles/src/checkboxgroup/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/checkboxgroup/index.d.mts",
+        "import": "./dist/checkboxgroup/index.mjs",
+        "default": "./dist/checkboxgroup/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./chip",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./chip",
+      "source": "packages/uix-styles/src/chip/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/chip/index.d.mts",
+        "import": "./dist/chip/index.mjs",
+        "default": "./dist/chip/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./dialog",
       "package": "package.ultimate.uix-styles",
       "subpath": "./dialog",
@@ -17517,6 +19232,54 @@
         "types": "./dist/dialog/index.d.mts",
         "import": "./dist/dialog/index.mjs",
         "default": "./dist/dialog/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./floatlabel",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./floatlabel",
+      "source": "packages/uix-styles/src/floatlabel/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/floatlabel/index.d.mts",
+        "import": "./dist/floatlabel/index.mjs",
+        "default": "./dist/floatlabel/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./iconfield",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./iconfield",
+      "source": "packages/uix-styles/src/iconfield/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/iconfield/index.d.mts",
+        "import": "./dist/iconfield/index.mjs",
+        "default": "./dist/iconfield/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./iftalabel",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./iftalabel",
+      "source": "packages/uix-styles/src/iftalabel/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/iftalabel/index.d.mts",
+        "import": "./dist/iftalabel/index.mjs",
+        "default": "./dist/iftalabel/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./inputgroup",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./inputgroup",
+      "source": "packages/uix-styles/src/inputgroup/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/inputgroup/index.d.mts",
+        "import": "./dist/inputgroup/index.mjs",
+        "default": "./dist/inputgroup/index.mjs"
       }
     },
     {
@@ -17589,6 +19352,102 @@
         "types": "./dist/tooltip/index.d.mts",
         "import": "./dist/tooltip/index.mjs",
         "default": "./dist/tooltip/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./tag",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./tag",
+      "source": "packages/uix-styles/src/tag/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/tag/index.d.mts",
+        "import": "./dist/tag/index.mjs",
+        "default": "./dist/tag/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./radiobutton",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./radiobutton",
+      "source": "packages/uix-styles/src/radiobutton/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/radiobutton/index.d.mts",
+        "import": "./dist/radiobutton/index.mjs",
+        "default": "./dist/radiobutton/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./toggleswitch",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./toggleswitch",
+      "source": "packages/uix-styles/src/toggleswitch/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/toggleswitch/index.d.mts",
+        "import": "./dist/toggleswitch/index.mjs",
+        "default": "./dist/toggleswitch/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./slider",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./slider",
+      "source": "packages/uix-styles/src/slider/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/slider/index.d.mts",
+        "import": "./dist/slider/index.mjs",
+        "default": "./dist/slider/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./knob",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./knob",
+      "source": "packages/uix-styles/src/knob/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/knob/index.d.mts",
+        "import": "./dist/knob/index.mjs",
+        "default": "./dist/knob/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./colorpicker",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./colorpicker",
+      "source": "packages/uix-styles/src/colorpicker/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/colorpicker/index.d.mts",
+        "import": "./dist/colorpicker/index.mjs",
+        "default": "./dist/colorpicker/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./rating",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./rating",
+      "source": "packages/uix-styles/src/rating/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/rating/index.d.mts",
+        "import": "./dist/rating/index.mjs",
+        "default": "./dist/rating/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./textarea",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./textarea",
+      "source": "packages/uix-styles/src/textarea/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/textarea/index.d.mts",
+        "import": "./dist/textarea/index.mjs",
+        "default": "./dist/textarea/index.mjs"
       }
     },
     {
@@ -17760,6 +19619,18 @@
       }
     },
     {
+      "id": "package.ultimate.vue:./chart",
+      "package": "package.ultimate.vue",
+      "subpath": "./chart",
+      "source": "packages/vue/src/chart/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/chart/index.d.mts",
+        "import": "./dist/chart/index.mjs",
+        "default": "./dist/chart/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.vue:./checkbox",
       "package": "package.ultimate.vue",
       "subpath": "./checkbox",
@@ -17769,6 +19640,18 @@
         "types": "./dist/checkbox/index.d.mts",
         "import": "./dist/checkbox/index.mjs",
         "default": "./dist/checkbox/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.vue:./checkbox-group",
+      "package": "package.ultimate.vue",
+      "subpath": "./checkbox-group",
+      "source": "packages/vue/src/checkbox-group/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/checkbox-group/index.d.mts",
+        "import": "./dist/checkbox-group/index.mjs",
+        "default": "./dist/checkbox-group/index.mjs"
       }
     },
     {
@@ -18804,6 +20687,18 @@
       }
     },
     {
+      "id": "package.ultimate.vue:./fluid",
+      "package": "package.ultimate.vue",
+      "subpath": "./fluid",
+      "source": "packages/vue/src/fluid/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/fluid/index.d.mts",
+        "import": "./dist/fluid/index.mjs",
+        "default": "./dist/fluid/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.vue:./data-view",
       "package": "package.ultimate.vue",
       "subpath": "./data-view",
@@ -19071,6 +20966,11 @@
     {
       "id": "package.ultimate.ng.cascade-select",
       "batch": "#116",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.ng.chart",
+      "batch": "#251",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
@@ -19549,6 +21449,11 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.react.badge",
+      "batch": "#108",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.react.block-ui",
       "batch": "#123",
       "reason": "Detailed inventory coverage pending owning ticket"
@@ -19581,6 +21486,11 @@
     {
       "id": "package.ultimate.react.cascade-select",
       "batch": "#117",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.react.chart",
+      "batch": "#251",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
@@ -19695,6 +21605,11 @@
     },
     {
       "id": "package.ultimate.react.input-chips",
+      "batch": "#111",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.react.input-group",
       "batch": "#111",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
@@ -20149,12 +22064,47 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.uix-styles.checkboxgroup",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.chip",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.colorpicker",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.uix-styles.dialog",
       "batch": "#146",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.uix-styles.floatlabel",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.iconfield",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.iftalabel",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.uix-styles.root",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.inputgroup",
       "batch": "#146",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
@@ -20169,6 +22119,11 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.uix-styles.knob",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.uix-styles.menu",
       "batch": "#146",
       "reason": "Detailed inventory coverage pending owning ticket"
@@ -20179,7 +22134,37 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.uix-styles.radiobutton",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.rating",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.slider",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.uix-styles.table",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.tag",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.textarea",
+      "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.toggleswitch",
       "batch": "#146",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
@@ -20324,7 +22309,17 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.vue.chart",
+      "batch": "#251",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.vue.checkbox",
+      "batch": "#115",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.vue.checkbox-group",
       "batch": "#115",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
@@ -20406,6 +22401,11 @@
     {
       "id": "package.ultimate.vue.float-label",
       "batch": "#112",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.vue.fluid",
+      "batch": "#256",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
