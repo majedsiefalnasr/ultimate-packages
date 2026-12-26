@@ -61,7 +61,7 @@ export const INPLACE_METADATA: ComponentMetadata = {
         { name: "disabled", type: "boolean | undefined", default: "false", required: false },
         { name: "preventClick", type: "boolean | undefined", default: "false", required: false },
         { name: "closable", type: "boolean | undefined", default: "false", required: false },
-        { name: "closeIcon", type: "React.ReactNode", required: false },
+        { name: "closeIcon", type: "UIconSource | undefined", required: false },
         { name: "closeAriaLabel", type: "string | undefined", default: '"Close"', required: false },
         { name: "tabIndex", type: "number | undefined", default: "0", required: false },
         { name: "ariaLabel", type: "string | undefined", required: false },

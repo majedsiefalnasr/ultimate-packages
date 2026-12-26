@@ -4,7 +4,7 @@ import { style as sharedCss } from "@ultimate/uix-styles/inplace";
  * Ultimate-owned adaptation of PrimeReact's `Inplace` style, shaped to match
  * `useComponentBase`'s `styleModule: {css, classes}` contract. Uses the shared
  * `@ultimate/uix-styles/inplace` structural CSS (Aura `inplace` tokens, ADR-082,
- * ADR-112) and appends only the layout rules for React's built-in close button.
+ * ADR-112) and appends the styles for React's built-in close button.
  */
 const css = /*css*/ `${sharedCss}
 .u-inplace-closable .u-inplace-content{display: inline-flex;align-items: center;gap: 0.5rem;}

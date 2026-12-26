@@ -4,6 +4,9 @@ import {
   useComponentBase,
   useMergeProps,
   UTimesIcon,
+  renderIcon,
+  useUpdateEffect,
+  type UIconSource,
   type PassThrough,
   type PassThroughOptions,
 } from "@ultimate/react-core";
@@ -23,7 +26,7 @@ export interface UInplaceProps extends Omit<
   /** Shows a built-in close button in content mode. */
   closable?: boolean;
   /** Custom icon rendered inside the built-in close button. */
-  closeIcon?: React.ReactNode;
+  closeIcon?: UIconSource;
   /** Accessible label for the built-in close button. Defaults to `"Close"`. */
   closeAriaLabel?: string;
   /** Tab index applied to the display trigger element. Defaults to `0`. */
@@ -81,18 +84,28 @@ export const UInplace = React.forwardRef<UInplaceHandle, UInplaceProps>(function
   ref
 ): React.ReactElement {
   const rootRef = React.useRef<HTMLDivElement>(null);
-  const didMountRef = React.useRef(false);
 
   const { cx } = useComponentBase({
     componentName: "inplace",
     styleModule: inplaceStyleModule,
     unstyled,
   });
-  const { ptm } = createPassThrough("inplace", { props: { pt, ptOptions } });
   const mergeProps = useMergeProps();
 
   const [activeState, setActiveState] = React.useState(activeProp);
   const active = onToggle ? activeProp : activeState;
+  const ptProps = {
+    active: activeProp,
+    disabled,
+    preventClick,
+    closable,
+    pt,
+    ptOptions,
+  };
+  const { ptm } = createPassThrough("inplace", {
+    props: ptProps,
+    state: { active },
+  });
 
   React.useImperativeHandle(
     ref,
@@ -102,12 +115,8 @@ export const UInplace = React.forwardRef<UInplaceHandle, UInplaceProps>(function
     []
   );
 
-  // Sync external `active` changes after mount while uncontrolled (PrimeReact useUpdateEffect parity).
-  React.useEffect(() => {
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      return;
-    }
+  // Sync external `active` changes after mount while uncontrolled, like PrimeReact.
+  useUpdateEffect(() => {
     if (!onToggle) {
       setActiveState(activeProp);
       if (activeProp) onOpen?.();
@@ -191,7 +200,11 @@ export const UInplace = React.forwardRef<UInplaceHandle, UInplaceProps>(function
                 ptm("closeButton")
               )}
             >
-              {closeIcon ?? <UTimesIcon aria-hidden="true" />}
+              {closeIcon ? (
+                renderIcon(closeIcon, { "aria-hidden": true })
+              ) : (
+                <UTimesIcon aria-hidden="true" />
+              )}
             </button>
           )}
         </div>

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { nextTick } from "vue";
 import { mount } from "@vue/test-utils";
 import { UInplace } from "./index";
@@ -135,7 +135,5 @@ describe("UInplace", () => {
     expect(wrapper.find("[data-pc-section='content']").classes()).not.toContain(
       "u-inplace-content"
     );
-
-    vi.restoreAllMocks();
   });
 });

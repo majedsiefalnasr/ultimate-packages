@@ -154,6 +154,29 @@ describe("UInplace", () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
+  it("renders a class-string closeIcon and passes state to pt functions", () => {
+    render(
+      <UInplace
+        active
+        closable
+        closeIcon="pi pi-times"
+        display="Click to edit"
+        pt={{
+          content: ({ state }: { state: { active: boolean } }) => ({ "data-on": state.active }),
+        }}
+      >
+        {() => <input aria-label="editor" />}
+      </UInplace>
+    );
+    const button = screen.getByRole("button", { name: "Close" });
+    expect(button.querySelector(".pi.pi-times")).toBeInTheDocument();
+    expect(button).not.toHaveTextContent("pi");
+    expect(document.querySelector("[data-pc-section='content']")).toHaveAttribute(
+      "data-on",
+      "true"
+    );
+  });
+
   it("applies tabIndex and ariaLabel to the display trigger", () => {
     render(
       <UInplace tabIndex={-1} ariaLabel="Edit value" display={<span>Click to edit</span>}>

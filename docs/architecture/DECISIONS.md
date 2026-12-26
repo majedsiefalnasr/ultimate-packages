@@ -2684,7 +2684,7 @@ Status: Accepted (maintainer-approved decision recorded in ticket #259, 2026-12-
 
 1. **Angular row 10 is `intentional`.** Ultimate Angular `UInplace` omits the built-in close button, the deprecated `closable`, `closeIcon`, and `closeAriaLabel` inputs, and the `closeicon` template. Consumers render their own close affordance inside `#content` and invoke the template context's `closeCallback`.
 2. **React keeps the built-in close button.** Under Spec #167 (Q1), React `UInplace` adds `closable`, `closeIcon`, and `closeAriaLabel` (defaulting to `"Close"`), rendering an accessible close button with `UTimesIcon` by default when `closable` is enabled.
-3. **One shared stylesheet (ADR-082).** The `@primeuix/styles` 2.0.3 structural CSS for `inplace` lives in `@ultimate/uix-styles/inplace` and is shared by Angular, React, and Vue so all three read the Aura `inplace` tokens (replacing React's prior hand-written CSS). React appends only the flex layout rules for `.u-inplace-closable` and `.u-inplace-content-close`.
+3. **One shared stylesheet (ADR-082).** The `@primeuix/styles` 2.0.3 structural CSS for `inplace` lives in `@ultimate/uix-styles/inplace` and is shared by Angular, React, and Vue so all three read the Aura `inplace` tokens (replacing React's prior hand-written CSS). React appends the close-button styles for `.u-inplace-closable` and `.u-inplace-content-close` (layout, spacing, border/background/radius, transitions, hover, and focus-visible ring using Aura `inplace` tokens).
 4. **Parts API unchanged.** Angular retains `[displayContent]` projection + `#content` template; React retains `display` + render-prop `children(closeCallback)`; Vue retains named `display` and `content` slots.
 
 **Consequences.**
