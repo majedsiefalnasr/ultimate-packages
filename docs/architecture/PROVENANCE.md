@@ -758,3 +758,11 @@ Ticket #258 (spec #167) updates Angular and Vue against PrimeNG 21.1.9 and Prime
 - Pass-through and attributes (Angular rows 8 and 9, Vue rows 7–9): Angular maps host/root/slider via `UBind`; Vue forwards root attributes via `ptmi` and maps slider via `ptm`. Both `ptOptions` rows remain P under ADR-080 until global `pt` exists. Inherited `unstyled` and `dt` are reclassified against ADR-085.
 - Shared styles (ADR-082): `@ultimate/uix-styles/imagecompare` consolidates the existing G3-E E-1 rules derived from `@primeuix/styles` 2.0.3. The previously approved Angular-only E1-V2 C1 span-positioning adjustment remains in the Angular adapter; Vue uses the shared default. No Prime runtime dependency is added.
 - Source provenance entries cover both components, style adapters, public barrels, shared CSS, and authored unit/browser tests. The ticket-specific inventory views describe current source; historical product-run claims retain their pinned revision.
+
+### L0b Editor source disclosure
+
+Ticket #255 (spec #167) adds `UEditor` for Angular, React and Vue on Tiptap 3 (MIT, optional lazy peers, ADR-055 as amended by ADR-110). The frozen report `docs/architecture/research/phase4/batch7/editor.md` is unchanged.
+
+- Components: Ultimate-authored. Prime's Editor is Quill-based and its code is not ported.
+- Copied upstream material: the Aura `editor` tokens (`@primeuix/themes` 2.0.3) and the toolbar/content token declarations in `@ultimate/uix-styles/editor` (`@primeuix/styles` 2.0.3). The ADR-064 classification is in `docs/architecture/research/phase4/batch7/editor-255-source-classification.md`.
+- Manifests: `docs/architecture/provenance/{ng,react,vue,themes,uix-styles}.json`.
