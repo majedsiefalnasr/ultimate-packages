@@ -81,6 +81,7 @@ describe("component style modules alongside base", () => {
         "iftalabel",
         "imagecompare",
         "inplace",
+        "splitter",
         "inputgroup",
         "inputnumber",
         "inputtext",

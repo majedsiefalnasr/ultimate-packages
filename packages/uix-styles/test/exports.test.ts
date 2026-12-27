@@ -45,6 +45,12 @@ describe("package exports", () => {
     );
   });
 
+  it("exports splitter as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/splitter");
+    expect(style).toContain(".u-splitter-gutter");
+    expect(existsSync(join(__dirname, "..", "dist", "splitter", "index.d.mts"))).toBe(true);
+  });
+
   it("exports inplace as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/inplace");
     expect(style).toContain(".u-inplace-display");

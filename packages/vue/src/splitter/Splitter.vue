@@ -1,7 +1,15 @@
 <template>
-  <div :class="cx('root', { layout })">
+  <div
+    :class="cx('root', { layout })"
+    :data-resizing="resizing || undefined"
+    v-bind="ptmi('root', { context: { nested: isNestedSplitter } })"
+  >
     <template v-for="(panel, i) of panels" :key="i">
-      <div :class="cx('panel')" :style="{ flexBasis: panelBasis(i) }" tabindex="-1">
+      <div
+        :class="cx('panel', { nested: isNestedPanel(panel, i) })"
+        tabindex="-1"
+        v-bind="panelAttrs(panel, i)"
+      >
         <slot :item="panel" :index="i"></slot>
       </div>
       <div
@@ -9,6 +17,7 @@
         :class="cx('gutter')"
         @mousedown="onGutterMouseDown($event, i)"
         @touchstart="onGutterTouchStart($event, i)"
+        v-bind="ptm('gutter')"
       >
         <div
           :class="cx('gutterHandle')"
@@ -19,6 +28,7 @@
           :aria-valuenow="panelSizes[i]"
           @keyup="onGutterKeyUp"
           @keydown="onGutterKeyDown($event, i)"
+          v-bind="ptm('gutterHandle')"
         ></div>
       </div>
     </template>
@@ -27,29 +37,14 @@
 
 <script>
 // Ultimate-owned adaptation of PrimeVue's `Splitter`/`SplitterPanel`
-// components (see .vendor-extracted/vue/splitter/Splitter.vue). Confirmed
-// against real source (all 3 frameworks): extends the bare `BaseComponent`
-// tier (no v-model/writeValue) — real source's drag-resize mechanism is a
-// mousedown/mousemove/mouseup (and touchstart/touchmove/touchend) chain
-// computing each panel's new flex-basis from the pointer's delta relative
-// to the gutter's start position, clamped against each panel's own
-// minSize, plus an ArrowLeft/ArrowRight/ArrowUp/ArrowDown keyboard-repeat
-// path stepping by `step` on a 40ms interval while held. This port keeps
-// that same real mechanism.
-//
-// Real source scans SplitterPanel slot children to build its panel list
-// (a genuine multi-component family). This port instead takes an explicit
-// `panels: {minSize}[]` prop array, with each panel's content supplied via
-// a scoped default slot receiving `{ item, index }` — a config-driven
-// panel list rather than a child-scanning tree, same
-// "reduce a multi-component family to one component with a config
-// surface" precedent as `createBaseSplitter`'s own doc comment states.
-//
-// Deliberately excludes real source's stateStorage/stateKey
-// session/localStorage persistence and RTL-aware drag-direction flip —
-// same "smaller surface than upstream" precedent as every sibling
-// component; touch-drag listeners are wired for parity but genuine
-// touch-event testing is out of this task's scope, also disclosed.
+// components. Instead of scanning `SplitterPanel` slot children, it takes a
+// `panels` config array ({ size?, minSize?, attrs? }) and renders each panel's
+// content through the default slot, which receives `{ item, index }`.
+// Sizes, the drag and keyboard mechanism, RTL drag direction, the `resize`
+// event and `stateKey`/`stateStorage` persistence follow PrimeVue. A drag
+// stops at a panel's minSize and keeps the adjacent pair's total.
+import { mergeProps } from "vue";
+import { isRTL } from "@ultimate/uix-utils";
 import { createBaseSplitter } from "./BaseSplitter";
 
 export default {
@@ -58,8 +53,13 @@ export default {
   inheritAttrs: false,
   data() {
     return {
-      panelSizes: this.panels.map(() => 100 / Math.max(this.panels.length, 1)),
+      panelSizes: this.panels.map((panel) => panel?.size ?? 100 / this.panels.length),
+      resizing: false,
     };
+  },
+  // Storage is read after mount, so server and first client render agree.
+  mounted() {
+    this.initializePanels();
   },
   dragSize: 0,
   dragStartPos: 0,
@@ -76,7 +76,18 @@ export default {
     this.unbindTouchListeners();
     this.clearRepeatTimer();
   },
+  watch: {
+    panelSizeConfig() {
+      this.panelSizes = this.panels.map((_, index) => this.configuredSize(index));
+    },
+  },
   computed: {
+    isNestedSplitter() {
+      return this.$parentInstance?._ptName?.() === "splitter";
+    },
+    panelSizeConfig() {
+      return this.panels.map((_, index) => this.configuredSize(index)).join(",");
+    },
     horizontal() {
       return this.layout === "horizontal";
     },
@@ -87,8 +98,56 @@ export default {
     },
   },
   methods: {
+    isNestedPanel(item, index) {
+      const content = this.$slots.default?.({ item, index }) ?? [];
+      return content.some((vnode) => vnode.type?.name === "USplitter");
+    },
+    panelAttrs(panel, index) {
+      return mergeProps(
+        panel?.attrs ?? {},
+        this.ptm("panel", { context: { index, nested: this.isNestedPanel(panel, index) } }),
+        {
+          style: { flexBasis: this.panelBasis(index) },
+        }
+      );
+    },
+    configuredSize(index) {
+      return this.panels[index]?.size ?? 100 / this.panels.length;
+    },
+    initializePanels() {
+      this.panelSizes =
+        this.restoreState() ?? this.panels.map((_, index) => this.configuredSize(index));
+    },
+    /** Reapplies the configured panel sizes. */
+    resetState() {
+      this.panelSizes = this.panels.map((_, index) => this.configuredSize(index));
+    },
+    getStorage() {
+      if (this.stateStorage === "local") return window.localStorage;
+      if (this.stateStorage === "session") return window.sessionStorage;
+      throw new Error(
+        `${this.stateStorage} is not a valid value for the state storage, supported values are "local" and "session".`
+      );
+    },
+    saveState() {
+      if (this.stateKey == null) return;
+      this.getStorage().setItem(this.stateKey, JSON.stringify(this.panelSizes));
+    },
+    restoreState() {
+      if (this.stateKey == null || typeof window === "undefined") return null;
+      const stored = this.getStorage().getItem(this.stateKey);
+      if (!stored) return null;
+      let sizes;
+      try {
+        sizes = JSON.parse(stored);
+      } catch {
+        return null;
+      }
+      const fits = Array.isArray(sizes) && sizes.length === this.panels.length;
+      return fits && sizes.every(Number.isFinite) ? sizes : null;
+    },
     panelBasis(index) {
-      const size = this.panelSizes[index] ?? 100 / Math.max(this.panels.length, 1);
+      const size = this.panelSizes[index] ?? this.configuredSize(index);
       const gutterCount = Math.max(this.panels.length - 1, 0);
       return `calc(${size}% - ${gutterCount * this.gutterSize}px)`;
     },
@@ -114,42 +173,46 @@ export default {
       this.prevPanelSize = this.panelSizes[index] ?? 0;
       this.nextPanelSize = this.panelSizes[index + 1] ?? 0;
 
+      this.resizing = true;
       this.$emit("resizestart", { originalEvent: event, sizes: [...this.panelSizes] });
     },
     resize(event, step, isKeyDown) {
+      if (!isKeyDown && this.dragSize === 0) return;
       let newPrevPanelSize;
       let newNextPanelSize;
 
       if (isKeyDown) {
-        newPrevPanelSize = this.prevPanelSize + (step ?? 0);
-        newNextPanelSize = this.nextPanelSize - (step ?? 0);
+        // Vertically, a negative step (ArrowDown) grows the panel above the gutter.
+        const delta = this.horizontal ? (step ?? 0) : -(step ?? 0);
+        newPrevPanelSize = this.prevPanelSize + delta;
+        newNextPanelSize = this.nextPanelSize - delta;
       } else {
         const point = this.pointFromEvent(event);
         const pos = this.horizontal ? point.pageX : point.pageY;
-        const delta = ((pos - this.dragStartPos) * 100) / this.dragSize;
+        const direction = this.horizontal && isRTL(this.$el) ? -1 : 1;
+        const delta = (direction * (pos - this.dragStartPos) * 100) / this.dragSize;
         newPrevPanelSize = this.prevPanelSize + delta;
         newNextPanelSize = this.nextPanelSize - delta;
       }
 
+      // The adjacent pair keeps its total, so the other panels never move and
+      // the sizes never add up to more than before the drag.
       const prevMin = this.minSizeOf(this.prevPanelIndex);
       const nextMin = this.minSizeOf(this.prevPanelIndex + 1);
-
-      if (
-        newPrevPanelSize < prevMin ||
-        newNextPanelSize < nextMin ||
-        newPrevPanelSize > 100 - nextMin ||
-        newNextPanelSize > 100 - prevMin
-      ) {
-        newPrevPanelSize = Math.min(Math.max(prevMin, newPrevPanelSize), 100 - nextMin);
-        newNextPanelSize = Math.min(Math.max(nextMin, newNextPanelSize), 100 - prevMin);
-      }
+      const pairSize = this.prevPanelSize + this.nextPanelSize;
+      if (pairSize < prevMin + nextMin) return;
+      newPrevPanelSize = Math.min(Math.max(prevMin, newPrevPanelSize), pairSize - nextMin);
+      newNextPanelSize = pairSize - newPrevPanelSize;
 
       const next = [...this.panelSizes];
       next[this.prevPanelIndex] = newPrevPanelSize;
       next[this.prevPanelIndex + 1] = newNextPanelSize;
       this.panelSizes = next;
+      this.$emit("resize", { originalEvent: event, sizes: [...next] });
     },
     resizeEnd(event) {
+      this.resizing = false;
+      this.saveState();
       this.$emit("resizeend", { originalEvent: event, sizes: [...this.panelSizes] });
     },
     onGutterMouseDown(event, index) {

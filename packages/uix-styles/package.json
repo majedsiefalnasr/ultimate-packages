@@ -189,6 +189,11 @@
       "import": "./dist/progressspinner/index.mjs",
       "default": "./dist/progressspinner/index.mjs"
     },
+    "./splitter": {
+      "types": "./dist/splitter/index.d.mts",
+      "import": "./dist/splitter/index.mjs",
+      "default": "./dist/splitter/index.mjs"
+    },
     "./inplace": {
       "types": "./dist/inplace/index.d.mts",
       "import": "./dist/inplace/index.mjs",
