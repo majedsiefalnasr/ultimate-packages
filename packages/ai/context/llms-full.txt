@@ -2705,6 +2705,9 @@ A placeholder shape shown while content loads, with an optional wave animation.
 - `width`: string | undefined
 - `height`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `shape`: String
 - `animation`: String
@@ -2944,6 +2947,7 @@ A directive that toggles CSS classes on a target element when its host is clicke
 - `hideOnOutsideClick`: boolean
 - `hideOnEscape`: boolean
 - `hideOnResize`: boolean
+- `resizeSelector`: string | undefined
 
 ## Table
 Category: Data

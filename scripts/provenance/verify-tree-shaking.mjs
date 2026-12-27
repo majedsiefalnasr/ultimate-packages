@@ -70,6 +70,7 @@ const alias = {
   "@ultimate/uix-styles/inplace": distEntry("uix-styles", "inplace/index.mjs"),
   "@ultimate/uix-styles/progressbar": distEntry("uix-styles", "progressbar/index.mjs"),
   "@ultimate/uix-styles/steps": distEntry("uix-styles", "steps/index.mjs"),
+  "@ultimate/uix-styles/skeleton": distEntry("uix-styles", "skeleton/index.mjs"),
 };
 
 const workDir = mkdtempSync(join(tmpdir(), "verify-tree-shaking-"));

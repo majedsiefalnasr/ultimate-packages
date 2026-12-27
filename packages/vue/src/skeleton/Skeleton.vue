@@ -1,5 +1,10 @@
 <template>
-  <div :class="cx('root', { shape, animation })" :style="containerStyle" aria-hidden="true"></div>
+  <div
+    :class="cx('root', { shape, animation })"
+    :style="containerStyle"
+    aria-hidden="true"
+    v-bind="ptmi('root')"
+  ></div>
 </template>
 
 <script>
@@ -9,6 +14,8 @@
 // v-model/writeValue) — a pure placeholder/display component with an empty
 // body, sized via inline width/height/size/borderRadius styles and an
 // animation/shape class toggle.
+//
+// Consumer attributes land on the root through `ptmi`.
 //
 // Deliberately excludes real source's `styleClass` deprecated-prop
 // passthrough — same "smaller surface than upstream" precedent as every

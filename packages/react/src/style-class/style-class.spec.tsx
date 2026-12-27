@@ -143,3 +143,31 @@ describe("useStyleClass", () => {
     removeSpy.mockRestore();
   });
 });
+
+describe("useStyleClass selector keywords", () => {
+  function Host({ selector }: { selector: string }) {
+    const ref = React.useRef<HTMLButtonElement>(null);
+    useStyleClass(ref, { selector, toggleClass: "active" });
+    return (
+      <div id="grandparent">
+        <div id="parent">
+          <span id="prev" />
+          <button ref={ref}>Toggle</button>
+          <span id="next" />
+        </div>
+      </div>
+    );
+  }
+
+  it.each([
+    ["@prev", "prev"],
+    ["@next", "next"],
+    ["@parent", "parent"],
+    ["@grandparent", "grandparent"],
+  ])("resolves %s", (selector, id) => {
+    const { container, unmount } = render(<Host selector={selector} />);
+    container.querySelector("button")!.click();
+    expect(container.querySelector(`#${id}`)!.classList.contains("active")).toBe(true);
+    unmount();
+  });
+});

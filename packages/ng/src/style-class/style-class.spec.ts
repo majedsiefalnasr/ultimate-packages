@@ -1,9 +1,12 @@
 import { Component, PLATFORM_ID } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { UStyleClass } from "./style-class";
 
 describe("UStyleClass", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
   it("toggles a class on the next sibling when toggleClass is set", () => {
     @Component({
       standalone: true,
@@ -281,5 +284,107 @@ describe("UStyleClass", () => {
         vi.restoreAllMocks();
       }
     });
+  });
+
+  describe("hideOnResize with resizeSelector", () => {
+    function stubResizeObserver() {
+      const observers: { callback: () => void; observe: Element[]; disconnected: boolean }[] = [];
+      vi.stubGlobal(
+        "ResizeObserver",
+        class {
+          private readonly record: (typeof observers)[number];
+          constructor(callback: () => void) {
+            this.record = { callback, observe: [], disconnected: false };
+            observers.push(this.record);
+          }
+          observe(element: Element) {
+            this.record.observe.push(element);
+          }
+          disconnect() {
+            this.record.disconnected = true;
+          }
+        }
+      );
+      return observers;
+    }
+
+    function open(resizeSelector: string | undefined) {
+      @Component({
+        standalone: true,
+        imports: [UStyleClass],
+        template: `
+          <button
+            uStyleClass="@next"
+            leaveToClass="gone"
+            [hideOnResize]="true"
+            [resizeSelector]="selector"
+          >
+            Toggle
+          </button>
+          <div id="target"></div>
+          <div id="observed"></div>
+        `,
+      })
+      class HostComponent {
+        selector = resizeSelector;
+      }
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+      document.body.appendChild(fixture.nativeElement);
+      const button: HTMLButtonElement = fixture.nativeElement.querySelector("button");
+      const target: HTMLDivElement = fixture.nativeElement.querySelector("#target");
+      // jsdom computes no layout: visible only once the enter step has run.
+      let visible = false;
+      Object.defineProperty(target, "offsetParent", {
+        get: () => (visible ? document.body : null),
+        configurable: true,
+      });
+      button.click();
+      visible = true;
+      return { fixture, target };
+    }
+
+    it("observes the selected element, ignores the first callback and hides on the next", () => {
+      const observers = stubResizeObserver();
+      const { fixture, target } = open("#observed");
+      expect(observers).toHaveLength(1);
+      expect(observers[0].observe[0].id).toBe("observed");
+
+      observers[0].callback();
+      expect(target.classList.contains("gone")).toBe(false);
+      window.dispatchEvent(new Event("resize"));
+      expect(target.classList.contains("gone")).toBe(false);
+
+      observers[0].callback();
+      expect(target.classList.contains("gone")).toBe(true);
+      expect(observers[0].disconnected).toBe(true);
+
+      fixture.nativeElement.remove();
+      vi.unstubAllGlobals();
+    });
+
+    it("disconnects the observer on destroy", () => {
+      const observers = stubResizeObserver();
+      const { fixture } = open("#observed");
+      fixture.destroy();
+      expect(observers[0].disconnected).toBe(true);
+      fixture.nativeElement.remove();
+      vi.unstubAllGlobals();
+    });
+
+    it.each([undefined, "window", "document", "#missing"])(
+      "listens for window resize when resizeSelector is %s",
+      (resizeSelector) => {
+        const observers = stubResizeObserver();
+        const { fixture, target } = open(resizeSelector);
+        expect(observers).toHaveLength(0);
+
+        window.dispatchEvent(new Event("resize"));
+        expect(target.classList.contains("gone")).toBe(true);
+
+        fixture.nativeElement.remove();
+        vi.unstubAllGlobals();
+      }
+    );
   });
 });

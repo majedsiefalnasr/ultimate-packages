@@ -1,3 +1,4 @@
+import { getTargetElement, isElement } from "@ultimate/uix-utils/dom";
 import { createDirective } from "@ultimate/vue-core";
 import type { ObjectDirective } from "vue";
 
@@ -24,6 +25,8 @@ export interface UStyleClassOptions {
   hideOnEscape?: boolean;
   /** Whether to trigger leave animation when the window is resized. */
   hideOnResize?: boolean;
+  /** `window` (default), `document`, or a selector for an element whose size is observed. */
+  resizeSelector?: string;
 }
 
 interface BoundState {
@@ -33,6 +36,7 @@ interface BoundState {
   documentClickListener: ((event: MouseEvent) => void) | null;
   documentKeydownListener: ((event: KeyboardEvent) => void) | null;
   windowResizeListener: (() => void) | null;
+  resizeObserver: ResizeObserver | null;
 }
 
 const boundState = new WeakMap<HTMLElement, BoundState>();
@@ -64,14 +68,7 @@ function isOutsideClick(event: Event, el: HTMLElement, target: HTMLElement | nul
 function enter(el: HTMLElement, state: BoundState, options: UStyleClassOptions): void {
   const target = state.target;
   if (!target) return;
-  const {
-    enterActiveClass,
-    enterFromClass,
-    enterToClass,
-    hideOnOutsideClick,
-    hideOnEscape,
-    hideOnResize,
-  } = options;
+  const { enterActiveClass, enterFromClass, enterToClass } = options;
 
   if (enterActiveClass) {
     if (!state.animating) {
@@ -91,9 +88,17 @@ function enter(el: HTMLElement, state: BoundState, options: UStyleClassOptions):
     if (enterToClass) target.classList.add(enterToClass);
   }
 
-  if (hideOnOutsideClick) bindDocumentClickListener(el, state, options);
-  if (hideOnEscape) bindDocumentKeydownListener(state, options);
-  if (hideOnResize) bindWindowResizeListener(state, options);
+  bindDismissalListeners(el, state, options);
+}
+
+function bindDismissalListeners(
+  el: HTMLElement,
+  state: BoundState,
+  options: UStyleClassOptions
+): void {
+  if (options.hideOnOutsideClick) bindDocumentClickListener(el, state, options);
+  if (options.hideOnEscape) bindDocumentKeydownListener(el, state, options);
+  if (options.hideOnResize) bindResizeListener(el, state, options);
 }
 
 function leave(el: HTMLElement, state: BoundState, options: UStyleClassOptions): void {
@@ -128,7 +133,7 @@ function leave(el: HTMLElement, state: BoundState, options: UStyleClassOptions):
 
   if (hideOnOutsideClick) unbindDocumentClickListener(state);
   if (hideOnEscape) unbindDocumentKeydownListener(state);
-  if (hideOnResize) unbindWindowResizeListener(state);
+  if (hideOnResize) unbindResizeListener(state);
 }
 
 function bindDocumentClickListener(
@@ -151,11 +156,15 @@ function unbindDocumentClickListener(state: BoundState): void {
   }
 }
 
-function bindDocumentKeydownListener(state: BoundState, options: UStyleClassOptions): void {
+function bindDocumentKeydownListener(
+  el: HTMLElement,
+  state: BoundState,
+  options: UStyleClassOptions
+): void {
   if (state.documentKeydownListener) return;
   state.documentKeydownListener = (event: KeyboardEvent) => {
     if (!isVisible(state.target)) unbindDocumentKeydownListener(state);
-    else if (event.key === "Escape" && state.target) leave(state.target, state, options);
+    else if (event.key === "Escape") leave(el, state, options);
   };
   document.addEventListener("keydown", state.documentKeydownListener);
 }
@@ -167,11 +176,46 @@ function unbindDocumentKeydownListener(state: BoundState): void {
   }
 }
 
-function bindWindowResizeListener(state: BoundState, options: UStyleClassOptions): void {
+function bindResizeListener(el: HTMLElement, state: BoundState, options: UStyleClassOptions): void {
+  const resizeTarget = getTargetElement(options.resizeSelector);
+  if (isElement(resizeTarget)) {
+    bindElementResizeListener(el, state, options, resizeTarget as Element);
+  } else {
+    bindWindowResizeListener(el, state, options);
+  }
+}
+
+function unbindResizeListener(state: BoundState): void {
+  unbindWindowResizeListener(state);
+  state.resizeObserver?.disconnect();
+  state.resizeObserver = null;
+}
+
+function bindElementResizeListener(
+  el: HTMLElement,
+  state: BoundState,
+  options: UStyleClassOptions,
+  resizeTarget: Element
+): void {
+  if (state.resizeObserver) return;
+  // ResizeObserver reports the initial size on observe(); that is not a resize.
+  let isFirstResize = true;
+  state.resizeObserver = new ResizeObserver(() => {
+    if (isFirstResize) isFirstResize = false;
+    else if (isVisible(state.target)) leave(el, state, options);
+  });
+  state.resizeObserver.observe(resizeTarget);
+}
+
+function bindWindowResizeListener(
+  el: HTMLElement,
+  state: BoundState,
+  options: UStyleClassOptions
+): void {
   if (state.windowResizeListener) return;
   state.windowResizeListener = () => {
     if (!isVisible(state.target)) unbindWindowResizeListener(state);
-    else if (state.target) leave(state.target, state, options);
+    else leave(el, state, options);
   };
   window.addEventListener("resize", state.windowResizeListener);
 }
@@ -191,6 +235,7 @@ function bind(el: HTMLElement, options: UStyleClassOptions): void {
     documentClickListener: null,
     documentKeydownListener: null,
     windowResizeListener: null,
+    resizeObserver: null,
   };
 
   state.clickListener = () => {
@@ -221,7 +266,7 @@ function unbind(el: HTMLElement): void {
   if (state.clickListener) el.removeEventListener("click", state.clickListener);
   unbindDocumentClickListener(state);
   unbindDocumentKeydownListener(state);
-  unbindWindowResizeListener(state);
+  unbindResizeListener(state);
   boundState.delete(el);
 }
 
@@ -254,8 +299,21 @@ export const UStyleClass: ObjectDirective<HTMLElement, UStyleClassOptions | unde
         bind(el, binding.value ?? {});
       },
       updated(el, binding) {
+        const previousState = boundState.get(el);
+        const wasVisible =
+          previousState !== undefined &&
+          previousState.target !== null &&
+          isVisible(previousState.target);
         unbind(el);
-        bind(el, binding.value ?? {});
+        const options = binding.value ?? {};
+        bind(el, options);
+        if (wasVisible) {
+          const state = boundState.get(el);
+          if (state) {
+            state.target = resolveTarget(el, options.selector);
+            bindDismissalListeners(el, state, options);
+          }
+        }
       },
       unmounted(el) {
         unbind(el);

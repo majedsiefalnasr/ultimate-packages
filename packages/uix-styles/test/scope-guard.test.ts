@@ -28,6 +28,7 @@ import { style as toggleswitchStyle } from "../src/toggleswitch";
 import { style as radiobuttonStyle } from "../src/radiobutton";
 import { style as tooltipStyle } from "../src/tooltip";
 import { style as virtualscrollerStyle } from "../src/virtualscroller";
+import { style as skeletonStyle } from "../src/skeleton";
 
 const ALLOWED_SELECTOR_PREFIXES = [
   ".u-disabled",
@@ -75,6 +76,7 @@ describe("component style modules alongside base", () => {
         "colorpicker",
         "dialog",
         "divider",
+        "skeleton",
         "editor",
         "floatlabel",
         "iconfield",
@@ -194,5 +196,9 @@ describe("component style modules alongside base", () => {
 
   it("progressspinner style uses only .u-progress-spinner* selectors", () => {
     expect(progressspinnerStyle).not.toMatch(/\.p-progressspinner/);
+  });
+
+  it("skeleton style uses only .u-skeleton* selectors", () => {
+    expect(skeletonStyle).not.toMatch(/\.p-skeleton/);
   });
 });
