@@ -10,3 +10,5 @@ Pending references:
 package.ultimate.ng-core.api: ticket-148: External reconciled identity; this batch describes its source relationship without completing the owning ticket.
 package.ultimate.ng-core.basecomponent: ticket-148: External reconciled identity; this batch describes its source relationship without completing the owning ticket.
 package.ultimate.themes.presets: ticket-151: External reconciled identity; this batch describes its source relationship without completing the owning ticket.
+package.ultimate.uix-styles.steps: ticket-146: The Steps style adapter imports the shared structural CSS.
+package.ultimate.component-metadata.records: ticket-153: The component metadata registry includes the Steps API record.

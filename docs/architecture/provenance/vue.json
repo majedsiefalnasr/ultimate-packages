@@ -609,7 +609,7 @@
     "originalPath": "src/steps/index.ts",
     "ultimateDestination": "packages/vue/src/steps/steps-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 steps, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions PX-C1, PX-C2, FX-C4."
+    "modificationDescription": "Class map. The CSS ported from @primeuix/styles 2.0.3 steps now lives in @ultimate/uix-styles/steps (ADR-082; updated by #272)."
   },
   {
     "originalPath": "src/stepper/index.ts",

@@ -2909,21 +2909,27 @@ Roles: tablist, tab, tabpanel, presentation
 Category: Navigation
 A row of numbered steps that shows progress through a sequence of menu items.
 ### ng API
-- `model`: UMenuItem[]
+- `model`: UStepsItem[]
 - `activeIndex`: number
 - `readonly`: boolean
+- `styleClass`: string | undefined
+- `style`: Record<string, string> | null | undefined
 - event `onSelect` (output)
 ### react API
-- `model`: UMenuItem[] | undefined
+- `model`: UStepsItem[] | undefined
 - `activeIndex`: number | undefined
 - `readonly`: boolean | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onSelect` (callback-prop)
 ### vue API
 - `model`: Array
 - `readonly`: Boolean
 - `activeStep`: Number
 - event `select` (emit)
+- event `update:activeStep` (emit)
 ### Accessibility
 
 ## StyleClass

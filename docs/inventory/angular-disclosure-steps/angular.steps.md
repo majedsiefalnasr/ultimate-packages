@@ -10,12 +10,14 @@ Flat workflow progress indicator with optional command and router selection.
 
 ## Framework surface
 
-USteps (u-steps) is an indicator driven by model: UMenuItem[] = [], activeIndex=0 (numberAttribute), readonly=true (booleanAttribute), not a UStepper composition. onSelect emits {originalEvent: MouseEvent; item: UMenuItem; index: number}; there is no activeIndexChange or internal selection update. UMenuItem is imported from ng-core, not declared or re-exported by this family. Visible items render labels and one-based model-index numbers; routerLink is used only when !readonly and !item.disabled, otherwise url or # anchor. isItemDisabled is item.disabled || (readonly && index !== activeIndex); current readonly item can receive focus, but onItemClick rejects all readonly activation. Enabled clicks emit onSelect then command with the same payload and preventDefault if no url. Keyboard ArrowRight/Left (nonwrapping), Home/End move among enabled anchors. rendered entries preserve original model indices when invisible items are removed. Consumes label, visible, disabled, routerLink, url, target and command, not every UMenuItem field. stepsStyleModule is source-only with inline active?/disabled? resolver parameters; no named class-parameter interface. All owned components extend UBaseComponent; inherited dt?: Record<string,unknown> and unstyled?: boolean inputs exist. Base ngOnInit registers theme variables and local structural CSS under componentName=steps; local dt() token CSS and Aura steps registration establish an indirect theme relationship, not a direct themes import or rendered-theme proof. No direct UIX style import, owned factories, base classes, hooks, separate directives or dedicated component-metadata record were found. No metadata relationship is inferred from names. Consumer availability: @ultimate/ng#USteps, @ultimate/ng/steps#USteps. Manifest dist targets declare consumer entries, not verified publication/build artifacts. All remaining local css/classes constants, signals, DI references, DOM handlers and private/protected helpers in owned files belong to this family, not independent public products. Prime source comments are neutral provenance references only.
+USteps (u-steps) extends UBaseComponent. Inputs include model (UStepsItem[] = []), activeIndex (0), readonly (true), styleClass, style and inherited dt and unstyled. UStepsItem extends UMenuItem with styleClass and style for each rendered li. Native attributes stay on the host. The internal link template renders the original one-based model number and label. The longest matching visible routerLink determines aria-current. With a router and no match, activeIndex applies only to a plain step. Enabled links use roving focus with ArrowLeft, ArrowRight, Home and End. Enter and Space activate the link. A writable selection emits onSelect and invokes item.command with originalEvent, item and index. The stepsStyleModule adapter imports the shared Steps CSS.
 
 ## Public exports
 
 @ultimate/ng#USteps
 @ultimate/ng/steps#USteps
+@ultimate/ng#UStepsItem
+@ultimate/ng/steps#UStepsItem
 
 ## Owned source and evidence
 
@@ -24,7 +26,7 @@ packages/ng/src/steps/steps-style.ts
 packages/ng/src/steps/steps.ts
 
 ```text
-packages/ng/src/steps/index.ts: export { USteps } from "./steps";
+packages/ng/src/steps/index.ts: export { USteps, type UStepsItem } from "./steps";
 packages/ng/src/index.ts: export * from "@ultimate/ng/steps";
 packages/ng/package.json: "./steps"
 packages/ng/src/steps/steps-style.ts: export const stepsStyleModule = { css, classes };
@@ -32,6 +34,10 @@ packages/ng-core/src/basecomponent/base-component.ts: registerThemeVariables(she
 packages/themes/src/presets/aura/index.ts:     steps,
 packages/ng/src/steps/steps.ts: export class USteps extends UBaseComponent
 packages/ng/src/steps/steps.ts: import { UBaseComponent, type UMenuItem } from "@ultimate/ng-core";
+packages/ng/src/steps/steps.ts: router.isActive(tree, false)
+packages/ng/src/steps/steps.ts: protected readonly tabStop = computed(
+packages/ng/src/steps/steps-style.ts: import { style as css } from "@ultimate/uix-styles/steps";
+packages/component-metadata/src/records/steps.ts: export const STEPS_METADATA: ComponentMetadata = {
 ```
 
 ## Relationships
@@ -39,6 +45,8 @@ packages/ng/src/steps/steps.ts: import { UBaseComponent, type UMenuItem } from "
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.ng-core.api (pending cross-batch)
+package.ultimate.uix-styles.steps (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

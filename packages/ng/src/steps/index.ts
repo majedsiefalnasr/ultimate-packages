@@ -1,1 +1,1 @@
-export { USteps } from "./steps";
+export { USteps, type UStepsItem } from "./steps";

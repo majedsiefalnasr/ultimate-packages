@@ -92,6 +92,10 @@
       "reason": "Supporting spec or story, not an independent runtime export; existence alone is not passing execution evidence."
     },
     {
+      "path": "packages/vue/src/steps/steps-gaps.spec.ts",
+      "reason": "Supporting spec or story, not an independent runtime export; existence alone is not passing execution evidence."
+    },
+    {
       "path": "packages/vue/src/steps/steps.spec.ts",
       "reason": "Supporting spec or story, not an independent runtime export; existence alone is not passing execution evidence."
     },
@@ -106,6 +110,34 @@
     {
       "path": "packages/vue/src/tabs/tabs.stories.ts",
       "reason": "Supporting spec or story, not an independent runtime export; existence alone is not passing execution evidence."
+    },
+    {
+      "path": "packages/vue/src/accordion/accordion.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/vue/src/accordion-panel/accordion-panel.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/vue/src/accordion-header/accordion-header.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/vue/src/accordion-content/accordion-content.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/vue/src/tabs/tabs.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/vue/src/stepper/stepper.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/vue/src/steps/steps.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
     }
   ],
   "pending": [
@@ -123,6 +155,16 @@
       "id": "package.ultimate.vue-core.styling",
       "batch": "ticket-150",
       "reason": "Detailed inventory remains owned by [#150](https://github.com/majedsiefalnasr/ultimate-packages/issues/150). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.steps",
+      "batch": "ticket-146",
+      "reason": "The Steps style adapter imports the shared structural CSS."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "ticket-153",
+      "reason": "The component metadata registry includes the Steps API record."
     }
   ],
   "aliases": [
@@ -821,7 +863,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Model-driven step navigation.",
-      "surface": "USteps is model-driven fixed nav/ol markup, without slots. createBaseSteps declares model (readonly unknown[], default []), readonly (true), activeStep (0). Model fields used are label, url, visible, disabled and command; there is no exported model interface. d_activeStep mirrors the prop and click never mutates it: consumers own selection. Enabled non-readonly clicks emit select {originalEvent, item, index}, then invoke item.command with the same payload; readonly or disabled clicks are blocked. Numbers use original model indices even for hidden items. ArrowRight/Left, Home and End move focus among eligible visible links without wrapping; aria-current marks the active item. stepsStyleModule is source-only local CSS/classes. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import or component-metadata record exists for this scoped family.",
+      "surface": "USteps extends createBaseSteps with model ([]), activeStep (0), readonly (true) and inherited dt, unstyled, pt and ptOptions. Root attributes pass through to nav. Items support function-valued visible, disabled and label fields, class and style. The item slot receives item, index, active, label and props. The active li carries aria-current=\"step\". ArrowRight, ArrowLeft, Home and End move the roving tab stop. Enter and Space activate the focused link. Enabled writable selections emit select and call item.command with originalEvent, item and the original model index. Internal selection follows activeStep and emits update:activeStep when interaction changes the index. The stepsStyleModule adapter imports the shared Steps CSS.",
       "files": [
         "packages/vue/src/steps/BaseSteps.ts",
         "packages/vue/src/steps/Steps.vue",
@@ -870,12 +912,30 @@
         {
           "path": "packages/vue/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/vue/src/steps/Steps.vue",
+          "contains": "this.$emit(\"update:activeStep\", index)"
+        },
+        {
+          "path": "packages/vue/src/steps/Steps.vue",
+          "contains": "name=\"item\""
+        },
+        {
+          "path": "packages/vue/src/steps/steps-style.ts",
+          "contains": "import { style as css } from \"@ultimate/uix-styles/steps\";"
+        },
+        {
+          "path": "packages/component-metadata/src/records/steps.ts",
+          "contains": "export const STEPS_METADATA: ComponentMetadata = {"
         }
       ],
       "relationships": [
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.steps",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {

@@ -61,4 +61,10 @@ describe("package exports", () => {
     expect(style).toContain(".u-progress-bar");
     expect(existsSync(join(__dirname, "..", "dist", "progressbar", "index.d.mts"))).toBe(true);
   });
+
+  it("exports steps as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/steps");
+    expect(style).toContain(".u-steps-list");
+    expect(existsSync(join(__dirname, "..", "dist", "steps", "index.d.mts"))).toBe(true);
+  });
 });

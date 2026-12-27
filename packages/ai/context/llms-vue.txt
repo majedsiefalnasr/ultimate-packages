@@ -1241,6 +1241,7 @@ A row of numbered steps that shows progress through a sequence of menu items.
 - `readonly`: Boolean
 - `activeStep`: Number
 - event `select` (emit)
+- event `update:activeStep` (emit)
 ### Accessibility
 
 ## StyleClass

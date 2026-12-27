@@ -159,6 +159,11 @@
       "import": "./dist/virtualscroller/index.mjs",
       "default": "./dist/virtualscroller/index.mjs"
     },
+    "./steps": {
+      "types": "./dist/steps/index.d.mts",
+      "import": "./dist/steps/index.mjs",
+      "default": "./dist/steps/index.mjs"
+    },
     "./progressbar": {
       "types": "./dist/progressbar/index.d.mts",
       "import": "./dist/progressbar/index.mjs",

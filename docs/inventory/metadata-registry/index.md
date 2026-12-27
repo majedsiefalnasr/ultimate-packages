@@ -12,6 +12,7 @@ Scoped sample only; not platform completeness.
 - [Paginator metadata record](metadata.paginator.md)
 - [Metadata registry](metadata.root.md)
 - [Scroller metadata record](metadata.scroller.md)
+- [Steps metadata record](metadata.steps.md)
 - [Table metadata record](metadata.table.md)
 - [Tooltip metadata record](metadata.tooltip.md)
 - [Metadata validation script](metadata.validate.md)
