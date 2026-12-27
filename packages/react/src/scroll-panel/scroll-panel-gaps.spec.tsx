@@ -43,6 +43,34 @@ describe("UScrollPanel Phase 4 gap rows", () => {
     expect((container.firstElementChild as HTMLElement).style.height).toBe(expected);
   });
 
+  it("sizes the root before the first bar geometry measurement (row 7)", () => {
+    stubLayout(400);
+    let measuredRootHeight = "";
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      measuredRootHeight = document.querySelector<HTMLElement>(".u-scroll-panel")!.style.height;
+      callback(0);
+      return 1;
+    });
+
+    render(<UScrollPanel />);
+
+    expect(measuredRootHeight).toBe("100px");
+  });
+
+  it("preserves pass-through bar styles when updating thumb geometry (row 11)", () => {
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      callback(0);
+      return 1;
+    });
+    const { container } = render(
+      <UScrollPanel pt={{ bary: { style: { backgroundColor: "red" } } }} />
+    );
+
+    expect(
+      (container.querySelector(".u-scroll-panel-bar-y") as HTMLElement).style.backgroundColor
+    ).toBe("red");
+  });
+
   it("exposes the PrimeReact element getters on the handle (row 8)", () => {
     const ref = React.createRef<UScrollPanelHandle>();
     const { container } = render(<UScrollPanel ref={ref} />);
@@ -62,6 +90,20 @@ describe("UScrollPanel Phase 4 gap rows", () => {
 
     expect(root.style.maxHeight).toBe("150px");
     expect(root.style.color).toBe("red");
+  });
+
+  it("does not crash when a ptOptions merger omits the root section (row 11a)", () => {
+    expect(() =>
+      render(
+        <UScrollPanel
+          pt={{ content: { title: "content" } }}
+          ptOptions={{
+            mergeProps: (_global, self, datasets) =>
+              datasets?.["data-pc-section"] === "root" ? undefined : { ...self, ...datasets },
+          }}
+        />
+      )
+    ).not.toThrow();
   });
 
   it("puts id, style, className and other attributes on the root (row 9)", () => {

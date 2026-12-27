@@ -1,4 +1,5 @@
 import {
+  AfterViewChecked,
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
@@ -24,7 +25,7 @@ import { scrollPanelStyleModule } from "./scroll-panel-style";
  * real source (all 3 frameworks): extends the bare `BaseComponent` tier
  * (no CVA) — a cross-browser custom scrollbar. Real source's own mechanism
  * is faithfully ported: the native content `<div>` scrolls normally (with
- * its native scrollbar hidden via CSS), while two absolutely-positioned
+ * its native scrollbar hidden via CSS), while two relatively-positioned
  * "thumb" bars (`barX`/`barY`) mirror the native scroll position/ratio —
  * sized proportionally to `visibleWidth/totalWidth` (and the vertical
  * equivalent) and repositioned on every `scroll`/`resize`/`mouseenter`
@@ -102,14 +103,14 @@ import { scrollPanelStyleModule } from "./scroll-panel-style";
   encapsulation: ViewEncapsulation.None,
   host: {
     "[class]": "cx('root')",
-    // PrimeNG's own `display: block` for its custom-element host. Inline because
-    // the style module is pinned to the upstream @primeuix rules.
-    "[style.display]": "$unstyled() ? null : 'block'",
   },
   providers: [{ provide: U_PARENT_INSTANCE, useExisting: UScrollPanel }],
   hostDirectives: [UBind],
 })
-export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDestroy {
+export class UScrollPanel
+  extends UBaseComponent
+  implements AfterViewChecked, AfterViewInit, OnDestroy
+{
   protected override readonly componentName = "scrollpanel";
   protected override readonly styleModule = scrollPanelStyleModule;
 
@@ -152,8 +153,8 @@ export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDes
       return;
     }
 
-    this.moveBar();
     this.calculateContainerHeight();
+    this.moveBar();
 
     const onResize = () => this.moveBar();
     window.addEventListener("resize", onResize);
@@ -392,11 +393,9 @@ export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDes
 
   private onDocumentMouseUp(_event: Event): void {
     void _event;
-    if (!this.$unstyled()) {
-      this.yBarRef.nativeElement.classList.remove("u-scroll-panel-bar-grabbed");
-      this.xBarRef.nativeElement.classList.remove("u-scroll-panel-bar-grabbed");
-      document.body.classList.remove("u-scroll-panel-bar-grabbed");
-    }
+    this.yBarRef.nativeElement.classList.remove("u-scroll-panel-bar-grabbed");
+    this.xBarRef.nativeElement.classList.remove("u-scroll-panel-bar-grabbed");
+    document.body.classList.remove("u-scroll-panel-bar-grabbed");
     this.unbindDocumentMouseListeners();
     this.isXBarClicked = false;
     this.isYBarClicked = false;

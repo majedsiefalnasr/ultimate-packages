@@ -159,8 +159,9 @@ describe("UScrollPanel Phase 4 gap rows", () => {
     const host = await render(HostComponent);
     const panels = host.querySelectorAll<HTMLElement>("u-scroll-panel");
 
-    expect(panels[0]!.style.display).toBe("block");
-    expect(panels[1]!.style.display).toBe("");
+    expect(getComputedStyle(panels[0]!).display).toBe("block");
+    expect(panels[1]!.classList.contains("u-scroll-panel")).toBe(false);
+    expect(getComputedStyle(panels[1]!).display).not.toBe("block");
   });
 
   it("scopes per-instance dt tokens to the host (row 12a)", async () => {

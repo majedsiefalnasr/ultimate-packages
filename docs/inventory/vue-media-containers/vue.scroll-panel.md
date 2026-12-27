@@ -10,7 +10,7 @@ Scrollable content container with custom scrollbar thumbs and keyboard controls.
 
 ## Framework surface
 
-UScrollPanel and createBaseScrollPanel are public; source-only scrollPanelStyleModule. Prop step (5); default slot, no own emits. Native content scrolling drives horizontal and vertical custom scrollbar thumbs with aria-valuenow and aria-controls. contentId is generated for those controls and bound as the content div id. Root attributes and listeners are forwarded with ptmi('root'); pass-through parts are root, contentContainer, content, barx and bary; unstyled skips the state classes. lastScrollLeft/lastScrollTop drive reactive values; requestAnimationFrame positions thumbs with a minimum size of 10%. Mouse drag uses document listeners. Keyboard setTimer schedules one setTimeout at 40ms rather than a repeating interval. scrollTop(value) clamps vertical position and refresh() calls moveBar. Unmount removes window/document listeners and cancels the tracked frame/timer. Local CSS includes scrollpanel.barfocus.ring.width and scrollpanel.barfocus.ring.offset tokens. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No @ultimate/uix-styles entry exists for this family; @ultimate/component-metadata records it. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.
+UScrollPanel and createBaseScrollPanel are public; source-only scrollPanelStyleModule. Prop step (5); default slot, no own emits. Native content scrolling drives horizontal and vertical custom scrollbar thumbs with aria-valuenow and aria-controls. contentId is generated for those controls and bound as the content div id. Root attributes and listeners are forwarded with ptmi('root'); pass-through parts are root, contentContainer, content, barx and bary; unstyled skips the state classes. lastScrollLeft/lastScrollTop drive reactive values; requestAnimationFrame positions thumbs with a minimum size of 10%. Mouse drag uses document listeners. Keyboard setTimer schedules one setTimeout at 40ms rather than a repeating interval. scrollTop(value) clamps vertical position and refresh() calls moveBar. Unmount removes window/document listeners and cancels the tracked frame/timer. The shared style module defines structural CSS from PrimeNG, PrimeReact and PrimeVue references and uses scrollpanel design tokens; the local adapter exports shared css and framework-specific classes. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The framework-local style module imports shared CSS from @ultimate/uix-styles/scrollpanel and exports shared css plus framework-specific classes; it is not barrel-exported. @ultimate/uix-styles/scrollpanel provides shared structural CSS; @ultimate/component-metadata records the family. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.
 
 ## Public exports
 
@@ -38,6 +38,7 @@ packages/themes/src/presets/aura/index.ts: scrollpanel: scrollPanel,
 .github/workflows/ci.yml: run: pnpm run test
 package.json: "test:scripts": "node --test scripts/provenance/*.test.mjs"
 packages/vue/src/scroll-panel/ScrollPanel.vue: this.timer = setTimeout(() => this.repeat(bar, step), 40);
+packages/uix-styles/src/scrollpanel/index.ts: export const style
 ```
 
 ## Relationships
@@ -52,7 +53,7 @@ package.ultimate.themes.presets (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "The SFC, base factory and local style module exist in source; implementation evidence alone is not a passing behavior check."
+    "behavior": "The SFC, base factory and framework style adapter exist in source; implementation evidence alone is not a passing behavior check."
   },
   {
     "state": "verified",

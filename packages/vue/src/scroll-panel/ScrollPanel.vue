@@ -52,7 +52,7 @@
 // (no v-model/writeValue) — a cross-browser custom scrollbar. Real
 // source's own mechanism is faithfully ported: the native content `<div>`
 // scrolls normally (with its native scrollbar hidden via CSS), while two
-// absolutely-positioned "thumb" bars (`barX`/`barY`) mirror the native
+// relatively-positioned "thumb" bars (`barX`/`barY`) mirror the native
 // scroll position/ratio, sized proportionally and repositioned on every
 // `scroll`/`resize`/`mouseenter` event via `requestAnimationFrame`. Both
 // thumbs support drag-to-scroll and keyboard stepping (arrow keys while a
@@ -99,8 +99,8 @@ export default {
     this.lastPageX = 0;
     this.lastPageY = 0;
 
-    this.moveBar();
     this.calculateContainerHeight();
+    this.moveBar();
 
     this.onWindowResize = () => this.moveBar();
     window.addEventListener("resize", this.onWindowResize);
@@ -303,9 +303,9 @@ export default {
       if (this.orientation === "horizontal") this.orientation = "vertical";
     },
     onDocumentMouseUp() {
-      if (!this.isUnstyled) this.$refs.yBar?.classList.remove("u-scroll-panel-bar-grabbed");
-      if (!this.isUnstyled) this.$refs.xBar?.classList.remove("u-scroll-panel-bar-grabbed");
-      if (!this.isUnstyled) document.body.classList.remove("u-scroll-panel-bar-grabbed");
+      this.$refs.yBar?.classList.remove("u-scroll-panel-bar-grabbed");
+      this.$refs.xBar?.classList.remove("u-scroll-panel-bar-grabbed");
+      document.body.classList.remove("u-scroll-panel-bar-grabbed");
       this.unbindDocumentMouseListeners();
       this.isXBarClicked = false;
       this.isYBarClicked = false;

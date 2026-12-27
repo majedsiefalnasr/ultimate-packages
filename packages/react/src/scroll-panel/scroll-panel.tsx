@@ -56,6 +56,7 @@ export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelPro
       componentName: "scroll-panel",
       styleModule: scrollPanelStyleModule,
       unstyled,
+      additionalPresetKeys: ["scrollpanel"],
     });
     const mergeProps = useMergeProps();
 
@@ -109,7 +110,9 @@ export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelPro
           const xBarLeft = Math.abs(
             (content.scrollLeft * (100 - xBarWidth)) / (totalWidth - ownWidth || 1)
           );
-          xBar.style.cssText = `width:${xBarWidth}%; inset-inline-start:${xBarLeft}%; bottom:${bottom}px;`;
+          xBar.style.width = `${xBarWidth}%`;
+          xBar.style.insetInlineStart = `${xBarLeft}%`;
+          xBar.style.bottom = `${bottom}px`;
         }
 
         if (scrollYRatio.current >= 1) {
@@ -118,7 +121,9 @@ export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelPro
           yBar.classList.remove("u-scroll-panel-bar-hidden");
           const yBarHeight = Math.max(scrollYRatio.current * 100, 10);
           const yBarTop = (content.scrollTop * (100 - yBarHeight)) / (totalHeight - ownHeight || 1);
-          yBar.style.cssText = `height:${yBarHeight}%; top: calc(${yBarTop}% - ${xBar.clientHeight}px); inset-inline-end:${right}px;`;
+          yBar.style.height = `${yBarHeight}%`;
+          yBar.style.top = `calc(${yBarTop}% - ${xBar.clientHeight}px)`;
+          yBar.style.insetInlineEnd = `${right}px`;
         }
       });
     }, []);
@@ -269,8 +274,8 @@ export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelPro
     };
 
     React.useEffect(() => {
-      moveBar();
       calculateContainerHeight();
+      moveBar();
       const onResize = () => moveBar();
       window.addEventListener("resize", onResize);
       return () => {
@@ -301,13 +306,14 @@ export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelPro
       state: { orientation },
     });
 
+    const ptRoot = ptm("root");
     const rootProps = mergeProps(
       { className: [cx("root"), className].filter(Boolean).join(" ") },
       rest,
-      ptm("root")
+      ptRoot
     );
     // `useMergeProps` replaces `style`; keep the caller's next to `pt.root.style`.
-    const ptRootStyle = ptm("root").style as React.CSSProperties | undefined;
+    const ptRootStyle = ptRoot?.style as React.CSSProperties | undefined;
     if (ptRootStyle) rootProps.style = { ...rest.style, ...ptRootStyle };
 
     const barProps = {

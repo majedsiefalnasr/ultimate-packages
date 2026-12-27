@@ -169,6 +169,11 @@
       "import": "./dist/divider/index.mjs",
       "default": "./dist/divider/index.mjs"
     },
+    "./scrollpanel": {
+      "types": "./dist/scrollpanel/index.d.mts",
+      "import": "./dist/scrollpanel/index.mjs",
+      "default": "./dist/scrollpanel/index.mjs"
+    },
     "./editor": {
       "types": "./dist/editor/index.d.mts",
       "import": "./dist/editor/index.mjs",

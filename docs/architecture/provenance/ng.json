@@ -1390,5 +1390,11 @@
     "ultimateDestination": "packages/ng/src/scroll-panel/scroll-panel-gaps.spec.ts",
     "modificationStatus": "authored",
     "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored tests for the UScrollPanel (Angular) Phase 4 gap rows (ticket #268). Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md"
+  },
+  {
+    "originalPath": "packages/primeng/src/scrollpanel/scrollpanel.ts",
+    "ultimateDestination": "packages/ng/src/scroll-panel/scroll-panel.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeNG 21.1.9 ScrollPanel component source; Ultimate adapts the behavior and Angular API with UBaseComponent pass-through, unstyled and design-token integration. Ticket changes and comparison evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
   }
 ]

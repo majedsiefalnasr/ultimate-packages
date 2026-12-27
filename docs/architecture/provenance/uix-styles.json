@@ -232,5 +232,29 @@
     "ultimateDestination": "packages/uix-styles/src/progressbar/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 progressbar rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs). Shared by the three progress bar style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/scrollpanel/style/scrollpanelstyle.ts",
+    "ultimateDestination": "packages/uix-styles/src/scrollpanel/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeNG 21.1.9 ScrollPanel structural selectors adapted and combined into the shared module; root display follows ScrollPanelStyle. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "components/lib/scrollpanel/ScrollPanelBase.js",
+    "ultimateDestination": "packages/uix-styles/src/scrollpanel/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeReact 10.9.9 ScrollPanelBase layout declarations adapted and combined into the shared module; Ultimate's former local colour is replaced by scrollpanel design tokens. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/scrollpanel/style/ScrollPanelStyle.js",
+    "ultimateDestination": "packages/uix-styles/src/scrollpanel/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeVue 4.5.5 ScrollPanel structural declarations adapted and combined into the shared module. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "src/scrollpanel/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/scrollpanel/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 ScrollPanel structural rules; selectors are adapted to Ultimate DOM classes and combined with the framework-specific pinned ScrollPanel rules recorded below. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
   }
 ]

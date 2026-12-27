@@ -1035,6 +1035,12 @@
     "originalPath": "components/lib/scrollpanel/ScrollPanelBase.js",
     "ultimateDestination": "packages/react/src/scroll-panel/scroll-panel-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064). Subset of PrimeReact 10.9.9 ScrollPanelBase css with Ultimate class names and colours; ticket #268 restored its layout declarations (floated content container, in-flow bars). Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md"
+    "modificationDescription": "COPY (ADR-064). React framework style adapter retains the pinned PrimeReact 10.9.9 ScrollPanel style module contract and class mapping; structural CSS is consolidated in @ultimate/uix-styles/scrollpanel, while Ultimate class names and the shared CSS import are adapted. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "components/lib/scrollpanel/ScrollPanel.js",
+    "ultimateDestination": "packages/react/src/scroll-panel/scroll-panel.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeReact 10.9.9 ScrollPanel component source; Ultimate adapts the component and ref API with Ultimate composition, pass-through and design-token integration. Ticket changes and comparison evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
   }
 ]

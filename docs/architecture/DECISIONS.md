@@ -2714,7 +2714,7 @@ Status: Accepted (user ruling, 2026-12-26)
 
 **Consequences.** `useKeyFilter` and `v-key-filter` now test a single typed key, as their oracles do, so an anchored whole-value regular expression such as `/^\d{3}$/` no longer works as a key filter there. Vue `validateOnly` now blocks keys and paste that would produce an invalid value.
 
-## ADR-114 — ScrollPanel: `#content` template only, no `pTemplate`; Angular `display: block` stays inline (L0b, ticket #268)
+## ADR-114 — ScrollPanel: `#content` template only, no `pTemplate`; inline display decision superseded (L0b, ticket #268)
 
 Status: Accepted (user approval, 2026-12-27)
 
@@ -2726,3 +2726,15 @@ Status: Accepted (user approval, 2026-12-27)
 2. **Angular host `display: block`.** Set inline through a host binding, not in the style module. The style module is pinned to the upstream `@primeuix` rules, and the theme fidelity test (C3) rejects extra rules. A consumer class therefore cannot override it.
 
 **Consequences.** Row 6 is classified complete against the `#content` template. Consumers who need PrimeNG's `pTemplate` form must use `#content`. The inline host style is a recorded divergence from PrimeNG's stylesheet rule.
+
+## ADR-115 — ScrollPanel uses one shared structural style module (amends ADR-114; L0b, ticket #268)
+
+Status: Accepted (user approval, 2026-12-27)
+
+**Context.** ADR-082 requires a shared `@ultimate/uix-styles` module when a family is first touched, unless the framework DOMs need distinct styles. ScrollPanel uses the same structural DOM in Angular, React and Vue. Ticket #268's browser check also found that the Angular host needed `display: block` for `max-height` sizing.
+
+**Decision.** Move ScrollPanel structural CSS to `@ultimate/uix-styles/scrollpanel` and import it from all three framework style adapters. Keep the framework-specific `classes` maps local. Put the host's `display: block` rule in the shared module, so it is omitted with the module when `unstyled` is true and consumers can override it through CSS. React also registers the `scrollpanel` preset key for the shared `dt()` tokens while retaining its `scroll-panel` component identity.
+
+**Consequences.** ADR-114's decision to set Angular host `display: block` inline is superseded. The provenance manifest and ticket evidence record the shared module and framework adapters.
+
+**Evidence.** `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`.

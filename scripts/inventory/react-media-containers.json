@@ -1039,7 +1039,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Wrap native scrolling content with proportional draggable custom scrollbar thumbs and an imperative refresh/scroll API.",
-      "surface": "UScrollPanel is React.forwardRef<UScrollPanelHandle, UScrollPanelProps>. UScrollPanelProps extends React.HTMLAttributes<HTMLDivElement> and adds step (default 5), unstyled, pt and ptOptions; other root attributes are forwarded to the root element. Pass-through parts are root, wrapper, content, barx and bary. UScrollPanelHandle exposes refresh, scrollTop, getElement, getContent, getXBar and getYBar through useImperativeHandle. The root height is recalculated on mount so that max-height constrains the panel; scrollTop clamps to the native scrollable height and zero. Private moveBar computes scroll ratios, sizes thumbs with a minimum 10 percent and uses requestAnimationFrame to set positions; ratios >=1 hide the bar. Scroll, resize and mouseenter update bars. Mouse dragging installs document listeners and updates native scroll position using delta/ratio; cleanup removes listeners, cancels a frame and clears the timer. Focus switches keyboard orientation; matching arrows schedule one step with setTimeout(...,40), and keyup clears it. The private repeat function does not reschedule itself. Both bars are focusable role scrollbar elements with aria-orientation, aria-valuenow and aria-controls=contentId. The computed contentId is not assigned as an id to the content div. The stylesheet hides native scrollbars. No touch drag handler, exported thumb component or base factory is declared. scrollPanelStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName scroll-panel; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry exists; @ultimate/component-metadata records the family. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UScrollPanel is React.forwardRef<UScrollPanelHandle, UScrollPanelProps>. UScrollPanelProps extends React.HTMLAttributes<HTMLDivElement> and adds step (default 5), unstyled, pt and ptOptions; other root attributes are forwarded to the root element. Pass-through parts are root, wrapper, content, barx and bary. UScrollPanelHandle exposes refresh, scrollTop, getElement, getContent, getXBar and getYBar through useImperativeHandle. The root height is recalculated on mount so that max-height constrains the panel; scrollTop clamps to the native scrollable height and zero. Private moveBar computes scroll ratios, sizes thumbs with a minimum 10 percent and uses requestAnimationFrame to set positions; ratios >=1 hide the bar. Scroll, resize and mouseenter update bars. Mouse dragging installs document listeners and updates native scroll position using delta/ratio; cleanup removes listeners, cancels a frame and clears the timer. Focus switches keyboard orientation; matching arrows schedule one step with setTimeout(...,40), and keyup clears it. The private repeat function does not reschedule itself. Both bars are focusable role scrollbar elements with aria-orientation, aria-valuenow and aria-controls=contentId. The computed contentId is not assigned as an id to the content div. The shared @ultimate/uix-styles/scrollpanel module hides native scrollbars and provides the structural layout. No touch drag handler, exported thumb component or base factory is declared. scrollPanelStyleModule imports shared structural CSS from @ultimate/uix-styles/scrollpanel, keeps its classes local, and is consumed by useComponentBase with componentName scroll-panel plus the scrollpanel token preset key; it is exported from the style file but not the family barrel. @ultimate/uix-styles/scrollpanel provides the shared structural CSS; @ultimate/component-metadata records the family. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
       "files": [
         "packages/react/src/scroll-panel/scroll-panel-style.ts",
         "packages/react/src/scroll-panel/scroll-panel.tsx",
@@ -1097,6 +1097,10 @@
         {
           "path": "packages/react/src/scroll-panel/scroll-panel.tsx",
           "contains": "\"aria-controls\": contentId"
+        },
+        {
+          "path": "packages/uix-styles/src/scrollpanel/index.ts",
+          "contains": "export const style"
         }
       ],
       "relationships": [
@@ -1107,7 +1111,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Inspected component, public types, owned composition and local style sources exist. Source interpretation and supporting spec presence are not passing runtime verification."
+          "behavior": "Inspected component, public types, owned composition, shared structural CSS and the framework-specific style adapter exist. Source interpretation and supporting spec presence are not passing runtime verification."
         },
         {
           "state": "verified",

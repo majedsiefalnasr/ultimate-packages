@@ -19,6 +19,12 @@ describe("package exports", () => {
     expect(existsSync(join(__dirname, "..", "dist", "imagecompare", "index.d.mts"))).toBe(true);
   });
 
+  it("exports scrollpanel as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/scrollpanel");
+    expect(style).toContain(".u-scroll-panel-content-container");
+    expect(existsSync(join(__dirname, "..", "dist", "scrollpanel", "index.d.mts"))).toBe(true);
+  });
+
   it("exports divider as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/divider");
     expect(style).toContain(".u-divider-horizontal");
