@@ -1,8 +1,11 @@
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { UStyleClass } from "./style-class";
 
 describe("UStyleClass", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
   it("toggles a class on the next sibling when toggleClass is set", () => {
     const wrapper = mount(
       {
@@ -226,10 +229,10 @@ describe("UStyleClass", () => {
   function open(options: Record<string, unknown>) {
     const wrapper = mount(
       {
-        data: () => ({ options: { selector: "@next", leaveToClass: "gone", ...options } }),
+        data: () => ({ options: { selector: "@next", leaveToClass: "gone", ...options }, tick: 0 }),
         template: `
           <div>
-            <button v-style-class="options">Toggle</button>
+            <button v-style-class="options" :data-tick="tick">Toggle</button>
             <div id="target"></div>
             <div id="observed"></div>
           </div>
@@ -266,6 +269,19 @@ describe("UStyleClass", () => {
 
     wrapper.unmount();
     vi.unstubAllGlobals();
+  });
+
+  it("keeps dismissal listeners active after the directive updates while visible", async () => {
+    const observers = stubResizeObserver();
+    const { wrapper, target } = open({ hideOnResize: true, resizeSelector: "#observed" });
+    observers[0].callback(); // Initial observation is not a resize.
+
+    await wrapper.setData({ tick: 1 });
+    observers[0].callback();
+
+    expect(target.classList.contains("gone")).toBe(true);
+    expect(observers[0].disconnected).toBe(true);
+    wrapper.unmount();
   });
 
   it("disconnects the resize observer on unmount", () => {

@@ -22,11 +22,11 @@ import { getTargetElement, isElement } from "@ultimate/uix-utils/dom";
  *
  * Deliberately excludes real source's `slidedown`-specific max-height
  * pre-measurement branch (a CSS-animation-timing workaround specific to one
- * named animation preset, not a general behavior), Angular `NgZone`
- * zone-exit wrapping (this port has no zone-related test requirement), and
- * the `resizeSelector`/`ResizeObserver` element-resize variant (kept to the
- * simpler `window` resize case) — matching every sibling directive's
- * established "smaller surface than upstream" precedent.
+ * named animation preset, not a general behavior), and Angular `NgZone`
+ * zone-exit wrapping (this port has no zone-related test requirement) —
+ * matching every sibling directive's established "smaller surface than
+ * upstream" precedent. `resizeSelector` supports element resize observation
+ * with `ResizeObserver`, in addition to the default window resize listener.
  */
 @Directive({
   standalone: true,

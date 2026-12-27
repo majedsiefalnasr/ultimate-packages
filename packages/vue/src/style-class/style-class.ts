@@ -68,14 +68,7 @@ function isOutsideClick(event: Event, el: HTMLElement, target: HTMLElement | nul
 function enter(el: HTMLElement, state: BoundState, options: UStyleClassOptions): void {
   const target = state.target;
   if (!target) return;
-  const {
-    enterActiveClass,
-    enterFromClass,
-    enterToClass,
-    hideOnOutsideClick,
-    hideOnEscape,
-    hideOnResize,
-  } = options;
+  const { enterActiveClass, enterFromClass, enterToClass } = options;
 
   if (enterActiveClass) {
     if (!state.animating) {
@@ -95,9 +88,17 @@ function enter(el: HTMLElement, state: BoundState, options: UStyleClassOptions):
     if (enterToClass) target.classList.add(enterToClass);
   }
 
-  if (hideOnOutsideClick) bindDocumentClickListener(el, state, options);
-  if (hideOnEscape) bindDocumentKeydownListener(el, state, options);
-  if (hideOnResize) bindResizeListener(el, state, options);
+  bindDismissalListeners(el, state, options);
+}
+
+function bindDismissalListeners(
+  el: HTMLElement,
+  state: BoundState,
+  options: UStyleClassOptions
+): void {
+  if (options.hideOnOutsideClick) bindDocumentClickListener(el, state, options);
+  if (options.hideOnEscape) bindDocumentKeydownListener(el, state, options);
+  if (options.hideOnResize) bindResizeListener(el, state, options);
 }
 
 function leave(el: HTMLElement, state: BoundState, options: UStyleClassOptions): void {
@@ -298,8 +299,21 @@ export const UStyleClass: ObjectDirective<HTMLElement, UStyleClassOptions | unde
         bind(el, binding.value ?? {});
       },
       updated(el, binding) {
+        const previousState = boundState.get(el);
+        const wasVisible =
+          previousState !== undefined &&
+          previousState.target !== null &&
+          isVisible(previousState.target);
         unbind(el);
-        bind(el, binding.value ?? {});
+        const options = binding.value ?? {};
+        bind(el, options);
+        if (wasVisible) {
+          const state = boundState.get(el);
+          if (state) {
+            state.target = resolveTarget(el, options.selector);
+            bindDismissalListeners(el, state, options);
+          }
+        }
       },
       unmounted(el) {
         unbind(el);

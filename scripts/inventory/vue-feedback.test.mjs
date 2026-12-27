@@ -187,6 +187,7 @@ test("Vue feedback documents each component and directive interface from source"
       "hideOnOutsideClick",
       "hideOnEscape",
       "hideOnResize",
+      "resizeSelector",
       "createDirective",
     ],
     "vue.animate-on-scroll": [

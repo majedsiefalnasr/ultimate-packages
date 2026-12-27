@@ -1,9 +1,12 @@
 import { Component, PLATFORM_ID } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { UStyleClass } from "./style-class";
 
 describe("UStyleClass", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
   it("toggles a class on the next sibling when toggleClass is set", () => {
     @Component({
       standalone: true,
