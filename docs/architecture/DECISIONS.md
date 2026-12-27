@@ -2738,3 +2738,19 @@ Status: Accepted (user approval, 2026-12-27)
 **Consequences.** ADR-114's decision to set Angular host `display: block` inline is superseded. The provenance manifest and ticket evidence record the shared module and framework adapters.
 
 **Evidence.** `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`.
+
+## ADR-116 — ScrollPanel `#content` template is Angular-only; Vue and React keep their own content contract (amends ADR-114; L0b, ticket #268)
+
+Status: Accepted (user approval, 2026-12-28)
+
+**Context.** PrimeVue 4.5.5 `ScrollPanel.vue` accepts a `#content` slot override. Ultimate Vue deliberately does not expose it, so its content is the default slot only. ADR-114 covers only Angular's `#content` template. Spec #167 (Q7) requires an ADR for every row classified `I`.
+
+**Decision.**
+
+1. **Angular.** Keeps the named `#content` template, as ADR-114 records.
+2. **Vue.** Renders the default slot only and does not support a `#content` slot override. Consumers pass content through the default slot.
+3. **React.** Renders `children` as its content and does not support a named content template.
+
+**Consequences.** Vue and React divergences from PrimeVue's `#content` override are recorded here. Row 6 stays complete for Angular only. Consumers migrating a PrimeVue `#content` slot to Ultimate Vue move that content to the default slot.
+
+**Evidence.** `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`; `packages/vue/src/scroll-panel/ScrollPanel.vue` (no `#content` slot override).
