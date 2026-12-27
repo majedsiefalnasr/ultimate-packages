@@ -229,7 +229,11 @@ test("Vue directive relationships follow actual imports and package ownership", 
       "package.ultimate.uix-utils.dom",
     ],
     "vue.key-filter": ["package.ultimate.vue.key-filter", "package.ultimate.vue-core.directive"],
-    "vue.style-class": ["package.ultimate.vue.style-class", "package.ultimate.vue-core.directive"],
+    "vue.style-class": [
+      "package.ultimate.vue.style-class",
+      "package.ultimate.vue-core.directive",
+      "package.ultimate.uix-utils.dom",
+    ],
     "vue.animate-on-scroll": [
       "package.ultimate.vue.animate-on-scroll",
       "package.ultimate.vue-core.directive",
