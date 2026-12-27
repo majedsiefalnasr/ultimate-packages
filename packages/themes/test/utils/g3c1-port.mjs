@@ -178,6 +178,8 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
+  // The steps CSS is shared by all frameworks (ADR-082).
+  if (key === "steps") return path.join(REPO, "packages/uix-styles/src/steps/index.ts");
   return path.join(REPO, "packages", fw, "src", key, `${key}-style.ts`);
 }
 

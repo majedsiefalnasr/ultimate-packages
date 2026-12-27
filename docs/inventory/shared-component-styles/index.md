@@ -26,6 +26,7 @@ Scoped sample only; not platform completeness.
 - [Ripple styles](uixstyles.ripple.md)
 - [Shared styles package entry and type](uixstyles.root.md)
 - [Slider styles](uixstyles.slider.md)
+- [Steps styles](uixstyles.steps.md)
 - [Table styles](uixstyles.table.md)
 - [Tag styles](uixstyles.tag.md)
 - [Textarea styles](uixstyles.textarea.md)

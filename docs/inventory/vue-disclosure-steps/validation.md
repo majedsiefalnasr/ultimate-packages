@@ -10,3 +10,5 @@ Pending references:
 package.ultimate.themes.presets: ticket-151: Detailed inventory remains owned by [#151](https://github.com/majedsiefalnasr/ultimate-packages/issues/151). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
 package.ultimate.vue-core.base: ticket-150: Detailed inventory remains owned by [#150](https://github.com/majedsiefalnasr/ultimate-packages/issues/150). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
 package.ultimate.vue-core.styling: ticket-150: Detailed inventory remains owned by [#150](https://github.com/majedsiefalnasr/ultimate-packages/issues/150). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+package.ultimate.uix-styles.steps: ticket-146: The Steps style adapter imports the shared structural CSS.
+package.ultimate.component-metadata.records: ticket-153: The component metadata registry includes the Steps API record.

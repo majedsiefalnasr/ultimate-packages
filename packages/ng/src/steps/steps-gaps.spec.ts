@@ -46,6 +46,20 @@ describe("USteps routerLink active state", () => {
     { label: "B", routerLink: "/b" },
   ];
 
+  it("gives a matching route the only current marker and restores the plain step on exit", async () => {
+    const { fixture, lis, tabIndexes } = setup({ model: [{ label: "A" }, routed[1]] });
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl("/b");
+    fixture.detectChanges();
+    expect(lis().map((li) => li.getAttribute("aria-current"))).toEqual([null, "step"]);
+    expect(tabIndexes()).toEqual(["-1", "0"]);
+
+    await router.navigateByUrl("/a");
+    fixture.detectChanges();
+    expect(lis().map((li) => li.getAttribute("aria-current"))).toEqual(["step", null]);
+    expect(tabIndexes()).toEqual(["0", "-1"]);
+  });
+
   it("marks the step of the current route as active, over activeIndex", async () => {
     const { fixture, lis } = setup({ model: routed, activeIndex: 0, readonly: false });
     await TestBed.inject(Router).navigateByUrl("/b");
@@ -54,6 +68,20 @@ describe("USteps routerLink active state", () => {
     expect(lis()[1].getAttribute("aria-current")).toBe("step");
     expect(lis()[1].classList).toContain("u-steps-item-active");
     expect(lis()[0].getAttribute("aria-current")).toBeNull();
+  });
+
+  it("does not preventDefault on routerLink clicks but does for plain items", () => {
+    const { links } = setup({
+      model: [{ label: "A", routerLink: "/a" }, { label: "Plain" }],
+      readonly: false,
+    });
+    const routedEvent = new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true });
+    links()[0].dispatchEvent(routedEvent);
+    expect(routedEvent.defaultPrevented).toBe(false);
+
+    const plainEvent = new MouseEvent("click", { bubbles: true, cancelable: true });
+    links()[1].dispatchEvent(plainEvent);
+    expect(plainEvent.defaultPrevented).toBe(true);
   });
 });
 

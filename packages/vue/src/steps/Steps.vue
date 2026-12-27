@@ -12,6 +12,7 @@
         :aria-current="isActive(index) ? 'step' : undefined"
         v-bind="ptm('item', itemContext(item, index))"
         @focusin="focusedIndex = index"
+        @click="onItemClick($event, item, index)"
       >
         <slot
           v-if="$slots.item"
@@ -20,26 +21,15 @@
           :index="index"
           :active="isActive(index)"
           :label="labelOf(item)"
-          :props="{
-            action: {
-              class: cx('itemLink'),
-              tabindex: index === tabStop ? 0 : -1,
-              'aria-disabled': isItemDisabled(item, index),
-              onClick: (event) => onItemClick(event, item, index),
-            },
-            step: { class: cx('itemNumber') },
-            label: { class: cx('itemLabel') },
-          }"
+          :props="slotProps(item, index)"
         />
         <a
           v-else
           :href="item.url || '#'"
-          :target="item.target"
           :class="cx('itemLink')"
           :tabindex="index === tabStop ? 0 : -1"
           :aria-disabled="isItemDisabled(item, index)"
           v-bind="ptm('itemLink', itemContext(item, index))"
-          @click="onItemClick($event, item, index)"
         >
           <span :class="cx('itemNumber')" v-bind="ptm('itemNumber', itemContext(item, index))">{{
             index + 1
@@ -68,6 +58,7 @@
 //
 // `d_activeStep` follows the `activeStep` prop and also moves on click, so
 // the component works both controlled (`v-model:activeStep`) and not.
+import { mergeProps } from "vue";
 import { createBaseSteps } from "./BaseSteps";
 
 export default {
@@ -105,21 +96,61 @@ export default {
       this.d_activeStep = newValue;
     },
   },
+  mounted() {
+    this.syncSlotTabStops();
+  },
+  updated() {
+    this.syncSlotTabStops();
+  },
   methods: {
-    valueOf(field) {
+    stepAction(li) {
+      return (
+        li.querySelector("[data-u-steps-action]") ??
+        li.querySelector("a, button, [role=link], [role=button]") ??
+        li
+      );
+    },
+    syncSlotTabStops() {
+      const list = this.$el?.querySelector?.("ol");
+      if (!this.$slots.item || !list) return;
+      Array.from(list.children).forEach((li, position) => {
+        const step = this.visibleSteps[position];
+        if (!step) return;
+        const action = this.stepAction(li);
+        action.tabIndex = step.index === this.tabStop ? 0 : -1;
+      });
+    },
+    slotProps(item, index) {
+      const context = this.itemContext(item, index);
+      return {
+        action: mergeProps(
+          {
+            class: this.cx("itemLink"),
+            href: item.url || "#",
+            tabindex: index === this.tabStop ? 0 : -1,
+            "data-u-steps-action": "",
+            "aria-disabled": this.isItemDisabled(item, index),
+          },
+          this.ptm("itemLink", context)
+        ),
+        step: mergeProps({ class: this.cx("itemNumber") }, this.ptm("itemNumber", context)),
+        label: mergeProps({ class: this.cx("itemLabel") }, this.ptm("itemLabel", context)),
+      };
+    },
+    resolveField(field) {
       return typeof field === "function" ? field() : field;
     },
     isVisible(item) {
-      return this.valueOf(item.visible) !== false;
+      return this.resolveField(item.visible) !== false;
     },
     labelOf(item) {
-      return this.valueOf(item.label);
+      return this.resolveField(item.label);
     },
     isActive(index) {
       return index === this.d_activeStep;
     },
     isItemDisabled(item, index) {
-      return !!this.valueOf(item.disabled) || (this.readonly && !this.isActive(index));
+      return !!this.resolveField(item.disabled) || (this.readonly && !this.isActive(index));
     },
     itemContext(item, index) {
       return {
@@ -132,8 +163,10 @@ export default {
       };
     },
     onKeydown(event) {
-      const links = Array.from(event.currentTarget.children, (li) => li.querySelector("a"));
+      const links = Array.from(event.currentTarget.children, (li) => this.stepAction(li));
       const current = links.indexOf(document.activeElement);
+      // Keys pressed elsewhere in slot content, such as an input, stay with that content.
+      if (current < 0) return;
       const positions = links.map((_, position) => position);
       const isEnabled = (position) => {
         const { item, index } = this.visibleSteps[position];
@@ -146,7 +179,7 @@ export default {
           target = positions.slice(current + 1).find(isEnabled);
           break;
         case "ArrowLeft":
-          target = positions.slice(0, Math.max(current, 0)).reverse().find(isEnabled);
+          target = positions.slice(0, current).reverse().find(isEnabled);
           break;
         case "Home":
           target = positions.find(isEnabled);
@@ -154,12 +187,13 @@ export default {
         case "End":
           target = [...positions].reverse().find(isEnabled);
           break;
+        case "Enter":
+          // A link or button already activates on Enter.
+          if (!links[current].matches("a[href], button")) links[current].click();
+          return;
         case "Space":
-          // Enter already activates a focused link; Space does not.
-          if (current >= 0) {
-            event.preventDefault();
-            links[current].click();
-          }
+          event.preventDefault();
+          links[current].click();
           return;
         default:
           return;
@@ -172,7 +206,12 @@ export default {
       if (!event.currentTarget.contains(event.relatedTarget)) this.focusedIndex = null;
     },
     onItemClick(event, item, index) {
-      if (this.readonly || this.valueOf(item.disabled)) {
+      if (
+        event.target instanceof Element &&
+        event.target.closest("input, textarea, select, [contenteditable]")
+      )
+        return;
+      if (this.readonly || this.resolveField(item.disabled)) {
         event.preventDefault();
         return;
       }

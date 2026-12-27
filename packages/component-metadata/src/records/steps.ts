@@ -11,7 +11,7 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * `activeIndex` (default 0); Vue declares `activeStep` (default 0). React also declares `className`. Angular
  * emits `onSelect`, React calls the `onSelect` callback prop, and Vue emits `select` (`Steps.vue`), each with
  * { originalEvent, item, index }. Vue also emits `update:activeStep` when a click moves the active step.
- * Angular adds `styleClass` and `style`; React forwards the other native attributes to the root (ticket #272).
+ * Angular adds `styleClass` and `style`; React forwards native root attributes (ticket #272).
  * Accessibility: the active step sets `aria-current="step"` and items set `aria-disabled` in all three
  * sources.
  *

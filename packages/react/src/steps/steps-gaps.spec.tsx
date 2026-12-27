@@ -1,5 +1,5 @@
 import * as React from "react";
-import { act, fireEvent, render } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { USteps } from "./steps";
 
@@ -150,6 +150,34 @@ describe("USteps passthrough", () => {
     }
   });
 
+  it("merges nested sections and applies an item's pt only to that step", () => {
+    const { container } = render(
+      <USteps
+        model={[
+          { label: "A" },
+          {
+            label: "B",
+            pt: {
+              action: ({ context }: { context: { index: number } }) => ({
+                title: `Item ${context.index}`,
+              }),
+            },
+          },
+        ]}
+        pt={{
+          step: { label: { className: "caption" } },
+          steps: { action: { className: "shared", title: "Default" } },
+        }}
+      />
+    );
+    const links = container.querySelectorAll("a");
+    expect(links[0]).toHaveAttribute("title", "Default");
+    expect(links[1]).toHaveAttribute("title", "Item 1");
+    expect(links[1]).toHaveClass("shared");
+    expect(screen.getByText("B")).toHaveClass("caption");
+    expect(screen.getByText("2")).not.toHaveAttribute("label");
+  });
+
   it("gives per-step pt functions the step context", () => {
     const { container } = render(
       <USteps
@@ -163,5 +191,115 @@ describe("USteps passthrough", () => {
       />
     );
     expect(container.querySelectorAll("li")[2].getAttribute("data-state")).toBe("2-true-true");
+  });
+});
+
+describe("USteps custom template keyboard and merge options", () => {
+  it("gives the template the roving tab index", () => {
+    render(
+      <USteps
+        readonly={false}
+        model={["A", "B"].map((label) => ({
+          label,
+          template: (_item, options) => (
+            <a href="#" tabIndex={options.tabIndex} aria-disabled={options.ariaDisabled}>
+              {label}
+            </a>
+          ),
+        }))}
+      />
+    );
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("tabindex"))).toEqual(["0", "-1"]);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("aria-disabled"))).toEqual([
+      "false",
+      "false",
+    ]);
+  });
+
+  it("leaves arrow keys alone outside the step link", () => {
+    const { container } = render(
+      <USteps
+        readonly={false}
+        model={[
+          {
+            label: "A",
+            template: (_item, options) => (
+              <div>
+                <input aria-label="name" tabIndex={0} />
+                <a {...options.actionProps}>A</a>
+              </div>
+            ),
+          },
+          { label: "B" },
+        ]}
+      />
+    );
+    const input = container.querySelector("input")!;
+    input.focus();
+    expect(fireEvent.keyDown(input, { code: "ArrowRight" })).toBe(true);
+    expect(fireEvent.keyDown(input, { code: "Space" })).toBe(true);
+
+    const links = screen.getAllByRole("link");
+    links[0].focus();
+    fireEvent.keyDown(links[0], { code: "ArrowRight" });
+    expect(document.activeElement).toBe(links[1]);
+  });
+
+  it("types index in command, supports static JSX templates, and passes template options", () => {
+    const command = vi.fn(({ index }: { index: number }) => index);
+    const { container } = render(
+      <USteps
+        readonly={false}
+        activeIndex={0}
+        pt={{ action: { "data-pt": "action" } }}
+        model={[
+          {
+            label: "A",
+            icon: "pi pi-user",
+            command,
+            template: (item, options) => (
+              <a
+                {...options.actionProps}
+                data-active={String(options["aria-current"])}
+                data-icon-class={options.iconClassName}
+                data-has-props={String(Boolean(options.props))}
+              >
+                {item.label}
+              </a>
+            ),
+          },
+          {
+            label: "B",
+            template: <span data-static="true">Static B</span>,
+          },
+        ]}
+      />
+    );
+    const link = screen.getByRole("link", { name: "A" });
+    expect(link.getAttribute("data-pt")).toBe("action");
+    expect(link.getAttribute("data-active")).toBe("true");
+    expect(link.getAttribute("data-icon-class")).toContain("pi pi-user");
+    expect(link.getAttribute("data-has-props")).toBe("true");
+    expect(container.querySelector("[data-static='true']")?.textContent).toBe("Static B");
+
+    fireEvent.click(link);
+    expect(command).toHaveBeenCalledTimes(1);
+    expect(command.mock.calls[0][0].index).toBe(0);
+  });
+
+  it("honours ptOptions when attributes are merged without leaking it to the DOM", () => {
+    const { container } = render(
+      <USteps
+        model={[{ label: "A" }]}
+        className="from-props"
+        pt={{ root: { className: "from-pt" } }}
+        ptOptions={{ mergeSections: true, mergeProps: true }}
+      />
+    );
+    const nav = container.querySelector("nav")!;
+    expect(nav.className).toMatch(/u-steps.*/);
+    expect(nav).toHaveClass("from-pt", "from-props");
+    expect(nav.hasAttribute("ptOptions")).toBe(false);
+    expect(nav.hasAttribute("ptoptions")).toBe(false);
   });
 });

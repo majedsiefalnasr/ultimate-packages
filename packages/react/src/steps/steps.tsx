@@ -23,21 +23,36 @@ export interface UStepsTemplateOptions {
   iconClassName: string;
   /** The default content, for wrapping. */
   element: React.ReactNode;
+  /** The roving tab stop, for a template that renders its own link. */
+  tabIndex: number;
+  /** Whether the custom step action should be exposed as disabled. */
+  ariaDisabled: boolean;
+  "aria-current": boolean;
+  props: UStepsProps;
+  actionProps: React.AnchorHTMLAttributes<HTMLAnchorElement>;
   index: number;
   active: boolean;
   disabled: boolean;
 }
 
 /** A step: a menu item plus the steps-only extras. */
-export interface UStepsItem extends UMenuItem {
+export interface UStepsItem extends Omit<UMenuItem, "command"> {
+  command?: (event: {
+    originalEvent: React.SyntheticEvent;
+    item: UMenuItem;
+    index: number;
+  }) => void;
   /** Link target (`_blank`, `_self`, ...). */
   target?: string;
   /** Extra class on the step's `li`. */
   className?: string;
   /** Inline style on the step's `li`. */
   style?: React.CSSProperties;
+  /** Section attributes specific to this step. */
+  pt?: PassThrough;
   /** Custom content for this step, replacing the default link. */
-  template?: (item: UStepsItem, options: UStepsTemplateOptions) => React.ReactNode;
+  template?:
+    React.ReactNode | ((item: UStepsItem, options: UStepsTemplateOptions) => React.ReactNode);
 }
 
 export interface UStepsProps extends Omit<
@@ -84,6 +99,8 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
     className,
     unstyled,
     pt,
+    // Destructured so it never leaks onto <nav> via `...rest`.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     ptOptions,
     ...rest
   } = props;
@@ -92,7 +109,13 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
     styleModule: stepsStyleModule,
     unstyled,
   });
-  const { ptm } = createPassThrough("steps", { props: { pt, ptOptions } });
+  const { ptm, ptmo } = createPassThrough("steps", { props });
+  // `step` can name the number span or a group of per-step sections.
+  const group = pt?.step;
+  const nested =
+    group &&
+    typeof group === "object" &&
+    ["action", "step", "icon", "label"].some((key) => key in group);
   const mergeProps = useMergeProps();
   const listRef = React.useRef<HTMLOListElement>(null);
   // Model index of the step that last received focus, while focus stays in the list.
@@ -117,8 +140,14 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
   )?.index;
 
   const onKeyDown = (event: React.KeyboardEvent) => {
-    const links = Array.from(listRef.current?.children ?? []).map((li) => li.querySelector("a"));
-    const current = links.indexOf(document.activeElement as HTMLAnchorElement);
+    const links = Array.from(listRef.current?.children ?? []).map(
+      (li) =>
+        li.querySelector<HTMLElement>("a, button, [role=link], [role=button]") ??
+        li.querySelector<HTMLElement>("[tabindex]:not(input, textarea, select, [contenteditable])")
+    );
+    const current = links.indexOf(document.activeElement as HTMLElement);
+    // Keys pressed elsewhere in custom content, such as an input, stay with that content.
+    if (current < 0) return;
     const positions = links.map((_, position) => position);
     const isEnabled = (position: number) =>
       !!links[position] && !isItemDisabled(visible[position].item, visible[position].index);
@@ -129,7 +158,7 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
         target = positions.slice(current + 1).find(isEnabled);
         break;
       case "ArrowLeft":
-        target = positions.slice(0, Math.max(current, 0)).reverse().find(isEnabled);
+        target = positions.slice(0, current).reverse().find(isEnabled);
         break;
       case "Home":
         target = positions.find(isEnabled);
@@ -137,12 +166,13 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
       case "End":
         target = [...positions].reverse().find(isEnabled);
         break;
+      case "Enter":
+        // A link or button already activates on Enter.
+        if (!links[current]?.matches("a[href], button")) links[current]?.click();
+        return;
       case "Space":
-        // Enter already activates a focused link; Space does not.
-        if (current >= 0) {
-          event.preventDefault();
-          links[current]?.click();
-        }
+        event.preventDefault();
+        links[current]?.click();
         return;
       default:
         return;
@@ -161,7 +191,7 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
       event.preventDefault();
       return;
     }
-    const selection = { originalEvent: event, item, index };
+    const selection = { originalEvent: event, item: item as UMenuItem, index };
     onSelect?.(selection);
     item.command?.(selection);
     if (!item.url) {
@@ -181,34 +211,40 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
       active,
       disabled,
     };
-    const section = (name: string) => ptm(name, { context });
+    const metadata = { context, parent: { props } };
+    const section = (name: string) =>
+      mergeProps(
+        name === "step" && nested ? undefined : ptm(name, metadata),
+        nested ? ptmo(group, name, metadata) : undefined,
+        pt?.steps ? ptmo(pt.steps, name, metadata) : undefined,
+        item.pt ? ptmo(item.pt, name, metadata) : undefined
+      );
     const onClick = (event: React.MouseEvent) => onItemClick(event, item, index);
     const linkClassName = cx("itemLink");
     const labelClassName = cx("itemLabel");
     const numberClassName = cx("itemNumber");
-    const iconClassName = cx("itemIcon");
     const iconIsClass = typeof item.icon === "string";
+    const iconClassName = classNames(cx("itemIcon"), iconIsClass ? String(item.icon) : undefined);
+    const actionProps = mergeProps(
+      {
+        href: item.url ?? "#",
+        className: linkClassName,
+        target: item.target,
+        tabIndex: index === tabStop ? 0 : -1,
+        "aria-disabled": disabled,
+        onClick,
+      },
+      section("action")
+    );
 
     const element = (
-      <a
-        {...mergeProps(
-          {
-            href: item.url ?? "#",
-            className: linkClassName,
-            target: item.target,
-            tabIndex: index === tabStop ? 0 : -1,
-            "aria-disabled": disabled,
-            onClick,
-          },
-          section("action")
-        )}
-      >
+      <a {...actionProps}>
         <span {...mergeProps({ className: numberClassName }, section("step"))}>{index + 1}</span>
         {item.icon && (
           <span
             {...mergeProps(
               {
-                className: classNames(iconClassName, iconIsClass ? String(item.icon) : undefined),
+                className: iconClassName,
               },
               section("icon")
             )}
@@ -235,7 +271,7 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
           section("menuitem")
         )}
       >
-        {item.template
+        {typeof item.template === "function"
           ? item.template(item, {
               onClick,
               className: linkClassName ?? "",
@@ -243,11 +279,16 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
               numberClassName: numberClassName ?? "",
               iconClassName: iconClassName ?? "",
               element,
+              tabIndex: index === tabStop ? 0 : -1,
+              ariaDisabled: disabled,
+              "aria-current": active,
+              props,
+              actionProps,
               index,
               active,
               disabled,
             })
-          : element}
+          : (item.template ?? element)}
       </li>
     );
   };

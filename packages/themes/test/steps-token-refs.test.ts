@@ -11,11 +11,8 @@ const defined = new Set(
 );
 
 describe("Steps css token references", () => {
-  it.each(["ng", "react", "vue"])("%s: every dt() resolves to an Aura steps token", (framework) => {
-    const source = readFileSync(
-      join(__dirname, `../../${framework}/src/steps/steps-style.ts`),
-      "utf8"
-    );
+  it("every dt() in the shared stylesheet resolves to an Aura steps token", () => {
+    const source = readFileSync(join(__dirname, "../../uix-styles/src/steps/index.ts"), "utf8");
     const references = [...source.matchAll(/dt\('([^']+)'\)/g)].map((match) => match[1]);
     expect(references.length).toBeGreaterThan(0);
     expect(

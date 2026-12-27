@@ -186,3 +186,103 @@ describe("USteps root attributes, unstyled, dt and pt", () => {
     );
   });
 });
+
+describe("USteps custom item content", () => {
+  type SlotProps = Record<"action" | "label", Record<string, unknown>>;
+  const mountSlot = (content: (props: SlotProps) => unknown, extra: Record<string, unknown> = {}) =>
+    mount(USteps, {
+      props: { model: items, readonly: false, ...extra },
+      slots: { item: ({ props }: { props: SlotProps }) => content(props) as never },
+      attachTo: document.body,
+    });
+
+  it("gives the action an href and the link and label pt attributes", () => {
+    const wrapper = mountSlot(({ action, label }) => h("a", action, [h("span", label, "x")]), {
+      pt: { itemLink: { "data-pt": "link" }, itemLabel: { "data-pt": "label" } },
+    });
+    expect(wrapper.get("a").attributes("href")).toBe("#");
+    expect(wrapper.get("a").attributes("data-pt")).toBe("link");
+    expect(wrapper.get("a span").attributes("data-pt")).toBe("label");
+    wrapper.unmount();
+  });
+
+  it("keeps non-anchor content in the keyboard order", async () => {
+    const wrapper = mountSlot(({ action }) => h("span", action, "step"));
+    const spans = wrapper.findAll("li > span");
+    (spans[0].element as HTMLElement).focus();
+    await spans[0].trigger("keydown", { code: "ArrowRight" });
+    expect(document.activeElement).toBe(spans[1].element);
+    await spans[1].trigger("keydown", { code: "Enter" });
+    expect(wrapper.emitted("update:activeStep")).toEqual([[1]]);
+    wrapper.unmount();
+  });
+
+  it("keeps Space from scrolling for the custom slot step", async () => {
+    const command = vi.fn();
+    const wrapper = mountSlot(({ action }) => h("span", action, "step"), {
+      model: [{ label: "A" }, { label: "B", command }],
+    });
+    const span = wrapper.findAll("li > span")[1].element as HTMLElement;
+    span.focus();
+    const event = new KeyboardEvent("keydown", { code: "Space", bubbles: true, cancelable: true });
+    span.dispatchEvent(event);
+    await nextTick();
+    expect(command).toHaveBeenCalledTimes(1);
+    expect(event.defaultPrevented).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("keeps plain custom slot content interactive without binding props.action", async () => {
+    const command = vi.fn();
+    const wrapper = mount(USteps, {
+      props: {
+        model: [{ label: "A" }, { label: "B", command }],
+        readonly: false,
+      },
+      slots: {
+        item: ({ label }: { label: string }) => h("span", { class: "plain" }, label),
+      },
+      attachTo: document.body,
+    });
+    const lis = wrapper.findAll("li");
+    expect(lis[0].attributes("tabindex")).toBe("0");
+    expect(lis[1].attributes("tabindex")).toBe("-1");
+
+    (lis[0].element as HTMLElement).focus();
+    await lis[0].trigger("keydown", { code: "ArrowRight" });
+    expect(document.activeElement).toBe(lis[1].element);
+
+    await lis[1].trigger("keydown", { code: "Enter" });
+    expect(command).toHaveBeenCalledTimes(1);
+    expect(wrapper.emitted("update:activeStep")).toEqual([[1]]);
+
+    await wrapper.findAll("span.plain")[0].trigger("click");
+    expect(wrapper.emitted("update:activeStep")).toEqual([[1], [0]]);
+    wrapper.unmount();
+  });
+
+  it("leaves arrow keys alone outside the step link even when an input comes first", () => {
+    const wrapper = mountSlot(({ action }) => [
+      h("input", { tabindex: 0 }),
+      h("a", action, "step"),
+    ]);
+    const input = wrapper.get("input").element;
+    input.focus();
+    const event = new KeyboardEvent("keydown", {
+      code: "ArrowLeft",
+      bubbles: true,
+      cancelable: true,
+    });
+    input.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+
+    const space = new KeyboardEvent("keydown", {
+      code: "Space",
+      bubbles: true,
+      cancelable: true,
+    });
+    input.dispatchEvent(space);
+    expect(space.defaultPrevented).toBe(false);
+    wrapper.unmount();
+  });
+});

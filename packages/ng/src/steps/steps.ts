@@ -1,8 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ChangeDetectorRef,
-  DestroyRef,
+  computed,
   ElementRef,
   ViewEncapsulation,
   booleanAttribute,
@@ -12,11 +11,9 @@ import {
   output,
   signal,
 } from "@angular/core";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { NgTemplateOutlet } from "@angular/common";
-import { ActivatedRoute, NavigationEnd, Router, RouterModule } from "@angular/router";
+import { ActivatedRoute, Router, RouterModule } from "@angular/router";
 import { UBaseComponent, type UMenuItem } from "@ultimate/ng-core";
-import { filter } from "rxjs";
 import { stepsStyleModule } from "./steps-style";
 
 export interface UStepsItem extends UMenuItem {
@@ -49,14 +46,14 @@ export interface UStepsItem extends UMenuItem {
             <li
               [class]="classNames(cx('item', itemParams(item, i)), item.styleClass)"
               [style]="item.style"
-              [attr.aria-current]="isActive(item, i) ? 'step' : null"
+              [attr.aria-current]="i === currentIndex() ? 'step' : null"
             >
               @if (item.routerLink && !readonly() && !item.disabled) {
                 <a
                   [routerLink]="item.routerLink"
                   [target]="item.target"
                   [class]="cx('itemLink')"
-                  [attr.tabindex]="tabIndex(item, i)"
+                  [attr.tabindex]="i === tabStop() ? 0 : -1"
                   [attr.aria-disabled]="isItemDisabled(item, i)"
                   (focus)="focusedIndex.set(i)"
                   (click)="onItemClick($event, item, i)"
@@ -71,7 +68,7 @@ export interface UStepsItem extends UMenuItem {
                   [attr.href]="item.url ?? '#'"
                   [target]="item.target"
                   [class]="cx('itemLink')"
-                  [attr.tabindex]="tabIndex(item, i)"
+                  [attr.tabindex]="i === tabStop() ? 0 : -1"
                   [attr.aria-disabled]="isItemDisabled(item, i)"
                   (focus)="focusedIndex.set(i)"
                   (click)="onItemClick($event, item, i)"
@@ -123,50 +120,57 @@ export class USteps extends UBaseComponent {
   /** Model index of the step that last received focus, while focus stays in the list. */
   protected readonly focusedIndex = signal<number | null>(null);
 
-  constructor() {
-    super();
-    const cdr = inject(ChangeDetectorRef);
-    this.router?.events
-      .pipe(
-        filter((event) => event instanceof NavigationEnd),
-        takeUntilDestroyed(inject(DestroyRef))
-      )
-      .subscribe(() => cdr.markForCheck());
-  }
+  private readonly visibleSteps = computed(() =>
+    this.model()
+      .map((item, index) => ({ item, index }))
+      .filter(({ item }) => item.visible !== false)
+  );
+
+  /** A matching route takes precedence over a plain step at activeIndex. */
+  protected readonly currentIndex = computed(() => {
+    const router = this.router;
+    const fallback = this.activeIndex();
+    if (!router) return fallback;
+    // Re-evaluate route matches when the router finishes navigating.
+    router.lastSuccessfulNavigation();
+    let match = -1;
+    let longest = -1;
+    for (const { item, index } of this.visibleSteps()) {
+      if (!item.routerLink) continue;
+      const commands = Array.isArray(item.routerLink) ? item.routerLink : [item.routerLink];
+      const tree = router.createUrlTree(commands, { relativeTo: this.route });
+      const length = tree.toString().length;
+      if (length > longest && router.isActive(tree, false)) {
+        match = index;
+        longest = length;
+      }
+    }
+    return match >= 0 || this.model()[fallback]?.routerLink ? match : fallback;
+  });
 
   protected classNames(...parts: unknown[]): string {
     return parts.filter(Boolean).join(" ");
   }
 
-  /** A step with a `routerLink` follows the current route; the others follow `activeIndex`. */
-  protected isActive(item: UMenuItem, index: number): boolean {
-    if (item.routerLink && this.router) {
-      const commands = Array.isArray(item.routerLink) ? item.routerLink : [item.routerLink];
-      const tree = this.router.createUrlTree(commands, { relativeTo: this.route });
-      return this.router.isActive(this.router.serializeUrl(tree), false);
-    }
-    return index === this.activeIndex();
-  }
-
   protected itemParams(item: UMenuItem, index: number) {
-    return { active: this.isActive(item, index), disabled: this.isItemDisabled(item, index) };
+    return { active: index === this.currentIndex(), disabled: this.isItemDisabled(item, index) };
   }
 
   protected isItemDisabled(item: UMenuItem, index: number): boolean {
-    return !!item.disabled || (this.readonly() && !this.isActive(item, index));
+    return !!item.disabled || (this.readonly() && index !== this.currentIndex());
   }
 
   /** One tab stop: the focused step, else the active one, else the first enabled one. */
-  protected tabIndex(item: UMenuItem, index: number): number {
-    const enabled = this.model()
-      .map((entry, i) => ({ entry, i }))
-      .filter(({ entry, i }) => entry.visible !== false && !this.isItemDisabled(entry, i));
-    const stop =
-      enabled.find(({ i }) => i === this.focusedIndex()) ??
-      enabled.find(({ entry, i }) => this.isActive(entry, i)) ??
-      enabled[0];
-    return !this.isItemDisabled(item, index) && stop?.i === index ? 0 : -1;
-  }
+  protected readonly tabStop = computed(() => {
+    const enabled = this.visibleSteps().filter(
+      ({ item, index }) => !this.isItemDisabled(item, index)
+    );
+    return (
+      enabled.find(({ index }) => index === this.focusedIndex()) ??
+      enabled.find(({ index }) => index === this.currentIndex()) ??
+      enabled[0]
+    )?.index;
+  });
 
   protected onFocusOut(event: FocusEvent): void {
     const list = event.currentTarget as HTMLElement;
@@ -180,13 +184,9 @@ export class USteps extends UBaseComponent {
     if (links.length === 0) {
       return;
     }
-    // `links` holds rendered items only; pair each with its model index so
-    // `isItemDisabled` (which compares against `activeIndex`) stays correct.
-    const rendered = this.model()
-      .map((item, modelIndex) => ({ item, modelIndex }))
-      .filter(({ item }) => item.visible !== false);
-    const isEnabled = (index: number) =>
-      !this.isItemDisabled(rendered[index].item, rendered[index].modelIndex);
+    const rendered = this.visibleSteps();
+    const isEnabled = (position: number) =>
+      !this.isItemDisabled(rendered[position].item, rendered[position].index);
     const currentIndex = links.indexOf(document.activeElement as HTMLElement);
 
     let targetIndex: number | undefined;
@@ -245,7 +245,7 @@ export class USteps extends UBaseComponent {
     if (item.command) {
       item.command({ originalEvent: event, item, index });
     }
-    if (!item.url) {
+    if (!item.url && !item.routerLink) {
       event.preventDefault();
     }
   }

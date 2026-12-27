@@ -982,10 +982,12 @@ Ticket #262 (spec #167) adds `UMessages` for React (`@ultimate/react/messages`),
 Ticket #272 (spec #167) closes the Steps Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch7/steps.md` is unchanged; this table records the reclassification.
 
 - **Angular `steps.ts`.** Adds `UStepsItem extends UMenuItem` (`styleClass`, `style`), the `styleClass`/`style` inputs, route-derived active state for `routerLink` items, Space activation and a roving tab stop. No `pt` wiring (ADR-077, PrimeNG Steps has none).
-- **React `steps.tsx`.** Adds `UStepsItem` (`target`, `className`, `style`, `template`), native root attributes, `unstyled`, `pt`/`ptOptions`, the item index in the `command` payload, Space activation and a roving tab stop. `steps-style.ts` reads the Aura tokens.
-- **Vue `Steps.vue`.** Adds `update:activeStep`, function-valued `label`/`visible`/`disabled`, the `item` slot, item `class`/`style`/`target`, `pt` sections and root attributes through `ptmi`, Space activation and a roving tab stop.
+- **React `steps.tsx`.** Adds `UStepsItem` (`target`, `className`, `style`, `template`), native root attributes, `unstyled`, `pt`/`ptOptions`, the item index in the `command` payload, Space activation, and a roving tab stop. `steps-style.ts` uses the shared Aura-token CSS.
+- **Vue `Steps.vue`.** Adds `update:activeStep`, function-valued `label`/`visible`/`disabled`, the `item` slot, item `class`/`style`, `pt` sections and root attributes through `ptmi`, Space activation and a roving tab stop.
+- **Shared style (ADR-082).** The Steps CSS moved to `@ultimate/uix-styles/steps` (`packages/uix-styles/src/steps/index.ts`, recorded in `docs/architecture/provenance/uix-styles.json`); the three style modules keep only their class maps.
+  - **ADR-064 §3 source comparison (`COPY`).** Compared against the pinned `@primeuix/styles` 2.0.3 `src/steps/index.ts` fixture (`packages/themes/test/fixtures/primeuix-styles-g3c1.json`, `modules.steps`) using `packages/themes/test/utils/g3c1-port.mjs`: 13 of the 14 upstream rule groups and all `dt('steps.*')` declarations are copied verbatim. The only differences are selector renames (`.p-` → `.u-`, `.p-disabled` → `.u-steps-item-disabled`), moving the focus-visible selector to `.u-steps-item:not(.u-steps-item-disabled) .u-steps-item-link:focus-visible` (`PX-C2`), omitting `.p-steps:not(.p-readonly) .p-steps-item { cursor: pointer; }` (`FX-C4`), and keeping the disabled rule without base `disabled` role styling (`PX-C1`).
 - **Not done.** PrimeVue's step-change event and per-item `id`/`tabindex` are not in any report row.
-- **Row-by-row reclassification (ticket rows only).** C = matches the pinned oracle or a recorded divergence, N-A = not applicable, `—` = unchanged.
+- **Row-by-row reclassification (ticket rows only).** C = matches the pinned oracle or a recorded divergence, P = partial, N-A = not applicable, `—` = unchanged.
 
 | Row | Capability                             | Angular | React | Vue | Evidence                                                                                 |
 | --- | -------------------------------------- | ------- | ----- | --- | ---------------------------------------------------------------------------------------- |
@@ -1003,6 +1005,6 @@ Ticket #272 (spec #167) closes the Steps Phase 4 gap rows against the pinned ora
 | 20  | Consumer root class and style          | C       | C     | C   | Ng `styleClass`/`style`, React and Vue root `class`/`style`                              |
 | 22  | Aura token-driven styling              | C       | C     | C   | `packages/themes/test/steps-token-refs.test.ts`. The Ng and Vue gap was a false positive |
 | 23  | `pt`                                   | —       | C     | C   | Sections for root, list, item, link, number and label                                    |
-| 24  | `ptOptions`                            | —       | C     | C   | Merge options reach the section attributes                                               |
+| 24  | `ptOptions`                            | —       | P     | P   | Instance options wired; global PT source remains deferred (ADR-080)                      |
 | 25  | `unstyled`                             | C       | C     | C   | Component classes dropped, consumer classes kept                                         |
 | 26  | Per-instance `dt`                      | C       | —     | C   | Scoped variables from the base component. PrimeReact has no `dt`                         |

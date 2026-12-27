@@ -10,7 +10,7 @@ Model-driven step navigation.
 
 ## Framework surface
 
-USteps is model-driven fixed nav/ol markup, without slots. createBaseSteps declares model (readonly unknown[], default []), readonly (true), activeStep (0). Model fields used are label, url, visible, disabled and command; there is no exported model interface. d_activeStep mirrors the prop and click never mutates it: consumers own selection. Enabled non-readonly clicks emit select {originalEvent, item, index}, then invoke item.command with the same payload; readonly or disabled clicks are blocked. Numbers use original model indices even for hidden items. ArrowRight/Left, Home and End move focus among eligible visible links without wrapping; aria-current marks the active item. stepsStyleModule is source-only local CSS/classes. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import or component-metadata record exists for this scoped family.
+USteps extends createBaseSteps with model ([]), activeStep (0), readonly (true) and inherited dt, unstyled, pt and ptOptions. Root attributes pass through to nav. Items support function-valued visible, disabled and label fields, class and style. The item slot receives item, index, active, label and props. The active li carries aria-current="step". ArrowRight, ArrowLeft, Home and End move the roving tab stop. Enter and Space activate the focused link. Enabled writable selections emit select and call item.command with originalEvent, item and the original model index. Internal selection follows activeStep and emits update:activeStep when interaction changes the index. The stepsStyleModule adapter imports the shared Steps CSS.
 
 ## Public exports
 
@@ -36,6 +36,10 @@ packages/themes/src/presets/aura/index.ts:     steps,
 packages/vue-core/src/base/base-component.ts: registerComponentStyle(componentName, styleModule);
 package.json: "test": "pnpm --filter @ultimate/themes run test && pnpm -r --filter '!@ultimate/themes' --if-present run test"
 packages/vue/package.json: "test": "vitest run"
+packages/vue/src/steps/Steps.vue: this.$emit("update:activeStep", index)
+packages/vue/src/steps/Steps.vue: name="item"
+packages/vue/src/steps/steps-style.ts: import { style as css } from "@ultimate/uix-styles/steps";
+packages/component-metadata/src/records/steps.ts: export const STEPS_METADATA: ComponentMetadata = {
 ```
 
 ## Relationships
@@ -43,6 +47,8 @@ packages/vue/package.json: "test": "vitest run"
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.steps (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 
