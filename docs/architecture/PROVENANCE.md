@@ -984,4 +984,7 @@ Ticket #268 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, P
 - `pt` section names follow each Prime baseline (ADR-077).
 - State classes are skipped when `unstyled` in Angular and Vue, and added in React, as each baseline does.
 - React's layout rules now follow PrimeReact's `ScrollPanelBase`; its colours remain Ultimate's.
-- Angular's host `display: block` follows PrimeNG's `ScrollPanelStyle`.
+- Angular's host `display: block` follows PrimeNG's `ScrollPanelStyle`; it is set inline (ADR-114).
+- Source classes (ADR-064), recorded in the ticket evidence file:
+  - `packages/react/src/scroll-panel/scroll-panel-style.ts`: COPY, `adapted`. Subset of PrimeReact 10.9.9 `ScrollPanelBase.js` layout declarations, with Ultimate class names and colours.
+  - `packages/{ng,react,vue}/src/scroll-panel/scroll-panel-gaps.spec.*`: ORIGINAL, `authored`.

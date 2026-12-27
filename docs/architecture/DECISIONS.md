@@ -2713,3 +2713,16 @@ Status: Accepted (user ruling, 2026-12-26)
 10. **Angular Android revert target.** The value to restore is read on `beforeinput`. PrimeNG starts from an empty string, so a first invalid keystroke in a pre-filled field clears it, which is a reference defect.
 
 **Consequences.** `useKeyFilter` and `v-key-filter` now test a single typed key, as their oracles do, so an anchored whole-value regular expression such as `/^\d{3}$/` no longer works as a key filter there. Vue `validateOnly` now blocks keys and paste that would produce an invalid value.
+
+## ADR-114 — ScrollPanel: `#content` template only, no `pTemplate`; Angular `display: block` stays inline (L0b, ticket #268)
+
+Status: Accepted (user approval, 2026-12-27)
+
+**Context.** Ticket #268 closes the ScrollPanel Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise, and Q7 requires an ADR for any row classified `I`.
+
+**Decision.**
+
+1. **Named content template.** Angular accepts the named `#content` template only. PrimeNG's `pTemplate="content"` form is not supported, following the `pTemplate` exclusion recorded in ADR-089 (Toolbar).
+2. **Angular host `display: block`.** Set inline through a host binding, not in the style module. The style module is pinned to the upstream `@primeuix` rules, and the theme fidelity test (C3) rejects extra rules. A consumer class therefore cannot override it.
+
+**Consequences.** Row 6 is classified complete against the `#content` template. Consumers who need PrimeNG's `pTemplate` form must use `#content`. The inline host style is a recorded divergence from PrimeNG's stylesheet rule.
