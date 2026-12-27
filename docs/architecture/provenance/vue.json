@@ -1642,5 +1642,11 @@
     "ultimateDestination": "packages/vue/src/progress-bar/BaseProgressBar.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064; #265). Shares the public value (default null), showValue and mode props as interface facts in a defineComponent factory extending createBaseComponent; unit is Ultimate's own. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/scroll-panel/scroll-panel-gaps.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored tests for the UScrollPanel (Vue) Phase 4 gap rows (ticket #268). Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md"
   }
 ]

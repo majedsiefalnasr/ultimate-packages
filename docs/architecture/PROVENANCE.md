@@ -976,3 +976,12 @@ Ticket #262 (spec #167) adds `UMessages` for React (`@ultimate/react/messages`),
 - **Manifest:** `docs/architecture/provenance/react.json`.
 - **Framework-local style (ADR-082):** only React ships a Messages family, so there is no stylesheet for the three frameworks to share.
 - **Reference defects not reproduced:** PrimeReact types `buttonIcon` while reading `buttonicon` (`createPassThrough` matches case-insensitively, so both work); `closeButtonProps` is absent from the API; class names emit `u-message*` matching `UMessage`.
+
+### L0b ScrollPanel source disclosure
+
+Ticket #268 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. The frozen report `docs/architecture/research/phase4/batch2/scrollpanel.md` is unchanged; the row-by-row record and browser measurements are in `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`.
+
+- `pt` section names follow each Prime baseline (ADR-077).
+- State classes are skipped when `unstyled` in Angular and Vue, and added in React, as each baseline does.
+- React's layout rules now follow PrimeReact's `ScrollPanelBase`; its colours remain Ultimate's.
+- Angular's host `display: block` follows PrimeNG's `ScrollPanelStyle`.

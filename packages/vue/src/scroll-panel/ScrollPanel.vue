@@ -1,7 +1,14 @@
 <template>
-  <div :class="cx('root')">
-    <div :class="cx('contentContainer')">
-      <div ref="content" :class="cx('content')" @mouseenter="moveBar" @scroll="onScroll">
+  <div :class="cx('root')" v-bind="ptmi('root')">
+    <div :class="cx('contentContainer')" v-bind="ptm('contentContainer')">
+      <div
+        :id="contentId"
+        ref="content"
+        :class="cx('content')"
+        v-bind="ptm('content')"
+        @mouseenter="moveBar"
+        @scroll="onScroll"
+      >
         <slot></slot>
       </div>
     </div>
@@ -18,6 +25,7 @@
       @keyup="onKeyUp"
       @focus="onFocus"
       @blur="onBlur"
+      v-bind="ptm('barx')"
     ></div>
     <div
       ref="yBar"
@@ -32,6 +40,7 @@
       @keyup="onKeyUp"
       @focus="onFocus"
       @blur="onBlur"
+      v-bind="ptm('bary')"
     ></div>
   </div>
 </template>
@@ -56,6 +65,9 @@
 // `lastScrollTop` (rendered via `aria-valuenow`) are reactive `data()`
 // state. No object-identity-keyed Set/Map is used anywhere (the known
 // reactive-Proxy-identity pitfall does not apply here).
+//
+// `pt` section names are PrimeVue's: `root`, `contentContainer`, `content`,
+// `barx` and `bary`. Fallthrough attributes go to the root.
 //
 // Deliberately excludes real source's `#content` slot override, touch-drag
 // support (mouse events only, matching this session's disclosed "cut
@@ -107,7 +119,14 @@ export default {
       if (!container || !content || !xBar) return;
       const containerStyles = window.getComputedStyle(container);
       const xBarStyles = window.getComputedStyle(xBar);
-      const pureContainerHeight = container.offsetHeight - parseInt(xBarStyles.height, 10);
+      // Padding and border are not part of the viewport height, as in Prime's `getHeight`.
+      const vertical =
+        parseFloat(containerStyles.paddingTop) +
+        parseFloat(containerStyles.paddingBottom) +
+        parseFloat(containerStyles.borderTopWidth) +
+        parseFloat(containerStyles.borderBottomWidth);
+      const pureContainerHeight =
+        container.offsetHeight - vertical - parseInt(xBarStyles.height, 10);
 
       if (containerStyles.maxHeight !== "none" && pureContainerHeight === 0) {
         if (
@@ -116,13 +135,7 @@ export default {
         ) {
           container.style.height = containerStyles.maxHeight;
         } else {
-          container.style.height =
-            content.offsetHeight +
-            parseFloat(containerStyles.paddingTop) +
-            parseFloat(containerStyles.paddingBottom) +
-            parseFloat(containerStyles.borderTopWidth) +
-            parseFloat(containerStyles.borderBottomWidth) +
-            "px";
+          container.style.height = `${content.offsetHeight + vertical}px`;
         }
       }
     },
@@ -145,9 +158,9 @@ export default {
 
       this.frame = requestAnimationFrame(() => {
         if (this.scrollXRatio >= 1) {
-          xBar.classList.add("u-scroll-panel-bar-hidden");
+          if (!this.isUnstyled) xBar.classList.add("u-scroll-panel-bar-hidden");
         } else {
-          xBar.classList.remove("u-scroll-panel-bar-hidden");
+          if (!this.isUnstyled) xBar.classList.remove("u-scroll-panel-bar-hidden");
           const xBarWidth = Math.max(this.scrollXRatio * 100, 10);
           const xBarLeft = Math.abs(
             (content.scrollLeft * (100 - xBarWidth)) / (totalWidth - ownWidth || 1)
@@ -156,9 +169,9 @@ export default {
         }
 
         if (this.scrollYRatio >= 1) {
-          yBar.classList.add("u-scroll-panel-bar-hidden");
+          if (!this.isUnstyled) yBar.classList.add("u-scroll-panel-bar-hidden");
         } else {
-          yBar.classList.remove("u-scroll-panel-bar-hidden");
+          if (!this.isUnstyled) yBar.classList.remove("u-scroll-panel-bar-hidden");
           const yBarHeight = Math.max(this.scrollYRatio * 100, 10);
           const yBarTop = (content.scrollTop * (100 - yBarHeight)) / (totalHeight - ownHeight || 1);
           yBar.style.cssText = `height:${yBarHeight}%; top: calc(${yBarTop}% - ${xBar.clientHeight}px); inset-inline-end:${right}px;`;
@@ -247,8 +260,8 @@ export default {
       this.isYBarClicked = true;
       this.$refs.yBar?.focus();
       this.lastPageY = event.pageY;
-      this.$refs.yBar?.classList.add("u-scroll-panel-bar-grabbed");
-      document.body.classList.add("u-scroll-panel-bar-grabbed");
+      if (!this.isUnstyled) this.$refs.yBar?.classList.add("u-scroll-panel-bar-grabbed");
+      if (!this.isUnstyled) document.body.classList.add("u-scroll-panel-bar-grabbed");
       this.bindDocumentMouseListeners();
       event.preventDefault();
     },
@@ -256,8 +269,8 @@ export default {
       this.isXBarClicked = true;
       this.$refs.xBar?.focus();
       this.lastPageX = event.pageX;
-      this.$refs.xBar?.classList.add("u-scroll-panel-bar-grabbed");
-      document.body.classList.add("u-scroll-panel-bar-grabbed");
+      if (!this.isUnstyled) this.$refs.xBar?.classList.add("u-scroll-panel-bar-grabbed");
+      if (!this.isUnstyled) document.body.classList.add("u-scroll-panel-bar-grabbed");
       this.bindDocumentMouseListeners();
       event.preventDefault();
     },
@@ -290,9 +303,9 @@ export default {
       if (this.orientation === "horizontal") this.orientation = "vertical";
     },
     onDocumentMouseUp() {
-      this.$refs.yBar?.classList.remove("u-scroll-panel-bar-grabbed");
-      this.$refs.xBar?.classList.remove("u-scroll-panel-bar-grabbed");
-      document.body.classList.remove("u-scroll-panel-bar-grabbed");
+      if (!this.isUnstyled) this.$refs.yBar?.classList.remove("u-scroll-panel-bar-grabbed");
+      if (!this.isUnstyled) this.$refs.xBar?.classList.remove("u-scroll-panel-bar-grabbed");
+      if (!this.isUnstyled) document.body.classList.remove("u-scroll-panel-bar-grabbed");
       this.unbindDocumentMouseListeners();
       this.isXBarClicked = false;
       this.isYBarClicked = false;

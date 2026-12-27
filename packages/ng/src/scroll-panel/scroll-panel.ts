@@ -5,14 +5,16 @@ import {
   DestroyRef,
   ElementRef,
   OnDestroy,
+  TemplateRef,
   ViewChild,
   ViewEncapsulation,
+  contentChild,
   inject,
   input,
   numberAttribute,
 } from "@angular/core";
-import { isPlatformBrowser } from "@angular/common";
-import { UBaseComponent } from "@ultimate/ng-core";
+import { NgTemplateOutlet, isPlatformBrowser } from "@angular/common";
+import { UBaseComponent, UBind, U_PARENT_INSTANCE } from "@ultimate/ng-core";
 import { uuid } from "@ultimate/uix-utils/uuid";
 import { scrollPanelStyleModule } from "./scroll-panel-style";
 
@@ -31,9 +33,13 @@ import { scrollPanelStyleModule } from "./scroll-panel-style";
  * stepping (arrow keys while a thumb has focus, matching real source's own
  * `step` input and repeat-on-hold timer).
  *
- * Deliberately excludes real source's `content` `<ng-template>` override,
- * touch-drag support (mouse events only, matching this session's disclosed
- * "cut touch-drag if out of scope" allowance for ScrollPanel), and RTL
+ * A `<ng-template #content>` child replaces the projected content, as in real
+ * source. `pt` section names are PrimeNG's: `host`/`root`, `contentContainer`,
+ * `content`, `barX` and `barY`.
+ *
+ * Deliberately excludes touch-drag support (mouse events only, matching this
+ * session's disclosed "cut touch-drag if out of scope" allowance for
+ * ScrollPanel) and RTL
  * inset-mirroring nuance beyond plain `inset-inline-*` CSS logical
  * properties — same "smaller surface than upstream" precedent as every
  * sibling component. All native DOM listeners (scroll/resize/mouse) run
@@ -44,14 +50,26 @@ import { scrollPanelStyleModule } from "./scroll-panel-style";
 @Component({
   standalone: true,
   selector: "u-scroll-panel",
+  imports: [UBind, NgTemplateOutlet],
   template: `
-    <div [class]="cx('contentContainer')">
-      <div #content [class]="cx('content')" (mouseenter)="moveBar()" (scroll)="onScroll($event)">
-        <ng-content></ng-content>
+    <div [uBind]="ptm('contentContainer')" [class]="cx('contentContainer')">
+      <div
+        #content
+        [uBind]="ptm('content')"
+        [class]="cx('content')"
+        (mouseenter)="moveBar()"
+        (scroll)="onScroll($event)"
+      >
+        @if (contentTemplate(); as template) {
+          <ng-container *ngTemplateOutlet="template"></ng-container>
+        } @else {
+          <ng-content></ng-content>
+        }
       </div>
     </div>
     <div
       #xBar
+      [uBind]="ptm('barX')"
       [class]="cx('barX')"
       tabindex="0"
       role="scrollbar"
@@ -66,6 +84,7 @@ import { scrollPanelStyleModule } from "./scroll-panel-style";
     ></div>
     <div
       #yBar
+      [uBind]="ptm('barY')"
       [class]="cx('barY')"
       tabindex="0"
       role="scrollbar"
@@ -83,14 +102,25 @@ import { scrollPanelStyleModule } from "./scroll-panel-style";
   encapsulation: ViewEncapsulation.None,
   host: {
     "[class]": "cx('root')",
+    // PrimeNG's own `display: block` for its custom-element host. Inline because
+    // the style module is pinned to the upstream @primeuix rules.
+    "[style.display]": "$unstyled() ? null : 'block'",
   },
+  providers: [{ provide: U_PARENT_INSTANCE, useExisting: UScrollPanel }],
+  hostDirectives: [UBind],
 })
 export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDestroy {
   protected override readonly componentName = "scrollpanel";
   protected override readonly styleModule = scrollPanelStyleModule;
 
+  private readonly bindDirective = inject(UBind, { self: true });
+
   /** Step factor to scroll the content while pressing the arrow keys. */
   step = input(5, { transform: numberAttribute });
+
+  protected readonly contentTemplate = contentChild<TemplateRef<unknown>>("content", {
+    descendants: false,
+  });
 
   @ViewChild("content") private contentRef!: ElementRef<HTMLElement>;
   @ViewChild("xBar") private xBarRef!: ElementRef<HTMLElement>;
@@ -137,6 +167,10 @@ export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDes
     });
   }
 
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
+
   ngOnDestroy(): void {
     this.windowResizeListener?.();
     this.unbindDocumentMouseListeners();
@@ -148,7 +182,13 @@ export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDes
     const xBar = this.xBarRef.nativeElement;
     const containerStyles = window.getComputedStyle(container);
     const xBarStyles = window.getComputedStyle(xBar);
-    const pureContainerHeight = container.offsetHeight - parseInt(xBarStyles.height, 10);
+    // Padding and border are not part of the viewport height, as in Prime's `getHeight`.
+    const vertical =
+      parseFloat(containerStyles.paddingTop) +
+      parseFloat(containerStyles.paddingBottom) +
+      parseFloat(containerStyles.borderTopWidth) +
+      parseFloat(containerStyles.borderBottomWidth);
+    const pureContainerHeight = container.offsetHeight - vertical - parseInt(xBarStyles.height, 10);
 
     if (containerStyles.maxHeight !== "none" && pureContainerHeight === 0) {
       if (
@@ -157,13 +197,7 @@ export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDes
       ) {
         container.style.height = containerStyles.maxHeight;
       } else {
-        container.style.height =
-          content.offsetHeight +
-          parseFloat(containerStyles.paddingTop) +
-          parseFloat(containerStyles.paddingBottom) +
-          parseFloat(containerStyles.borderTopWidth) +
-          parseFloat(containerStyles.borderBottomWidth) +
-          "px";
+        container.style.height = `${content.offsetHeight + vertical}px`;
       }
     }
   }
@@ -186,9 +220,9 @@ export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDes
 
     this.frame = requestAnimationFrame(() => {
       if (this.scrollXRatio >= 1) {
-        xBar.classList.add("u-scroll-panel-bar-hidden");
+        if (!this.$unstyled()) xBar.classList.add("u-scroll-panel-bar-hidden");
       } else {
-        xBar.classList.remove("u-scroll-panel-bar-hidden");
+        if (!this.$unstyled()) xBar.classList.remove("u-scroll-panel-bar-hidden");
         const xBarWidth = Math.max(this.scrollXRatio * 100, 10);
         const xBarLeft = Math.abs(
           (content.scrollLeft * (100 - xBarWidth)) / (totalWidth - ownWidth || 1)
@@ -197,9 +231,9 @@ export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDes
       }
 
       if (this.scrollYRatio >= 1) {
-        yBar.classList.add("u-scroll-panel-bar-hidden");
+        if (!this.$unstyled()) yBar.classList.add("u-scroll-panel-bar-hidden");
       } else {
-        yBar.classList.remove("u-scroll-panel-bar-hidden");
+        if (!this.$unstyled()) yBar.classList.remove("u-scroll-panel-bar-hidden");
         const yBarHeight = Math.max(this.scrollYRatio * 100, 10);
         const yBarTop = (content.scrollTop * (100 - yBarHeight)) / (totalHeight - ownHeight || 1);
         yBar.style.cssText = `height:${yBarHeight}%; top: calc(${yBarTop}% - ${xBar.clientHeight}px); inset-inline-end:${right}px;`;
@@ -298,8 +332,10 @@ export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDes
     this.isYBarClicked = true;
     this.yBarRef.nativeElement.focus();
     this.lastPageY = event.pageY;
-    this.yBarRef.nativeElement.classList.add("u-scroll-panel-bar-grabbed");
-    document.body.classList.add("u-scroll-panel-bar-grabbed");
+    if (!this.$unstyled()) {
+      this.yBarRef.nativeElement.classList.add("u-scroll-panel-bar-grabbed");
+      document.body.classList.add("u-scroll-panel-bar-grabbed");
+    }
     this.bindDocumentMouseListeners();
     event.preventDefault();
   }
@@ -308,8 +344,10 @@ export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDes
     this.isXBarClicked = true;
     this.xBarRef.nativeElement.focus();
     this.lastPageX = event.pageX;
-    this.xBarRef.nativeElement.classList.add("u-scroll-panel-bar-grabbed");
-    document.body.classList.add("u-scroll-panel-bar-grabbed");
+    if (!this.$unstyled()) {
+      this.xBarRef.nativeElement.classList.add("u-scroll-panel-bar-grabbed");
+      document.body.classList.add("u-scroll-panel-bar-grabbed");
+    }
     this.bindDocumentMouseListeners();
     event.preventDefault();
   }
@@ -354,9 +392,11 @@ export class UScrollPanel extends UBaseComponent implements AfterViewInit, OnDes
 
   private onDocumentMouseUp(_event: Event): void {
     void _event;
-    this.yBarRef.nativeElement.classList.remove("u-scroll-panel-bar-grabbed");
-    this.xBarRef.nativeElement.classList.remove("u-scroll-panel-bar-grabbed");
-    document.body.classList.remove("u-scroll-panel-bar-grabbed");
+    if (!this.$unstyled()) {
+      this.yBarRef.nativeElement.classList.remove("u-scroll-panel-bar-grabbed");
+      this.xBarRef.nativeElement.classList.remove("u-scroll-panel-bar-grabbed");
+      document.body.classList.remove("u-scroll-panel-bar-grabbed");
+    }
     this.unbindDocumentMouseListeners();
     this.isXBarClicked = false;
     this.isYBarClicked = false;

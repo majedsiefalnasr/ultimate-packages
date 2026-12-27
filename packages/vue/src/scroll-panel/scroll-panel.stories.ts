@@ -21,3 +21,16 @@ export const Default: Story = {
     `,
   }),
 };
+
+export const MaxHeight: Story = {
+  render: () => ({
+    components: { UScrollPanel },
+    template: `
+      <UScrollPanel style="width: 200px; max-height: 150px; border: 1px solid #ccc;">
+        <div style="width: 400px; height: 400px; background: linear-gradient(45deg, #eee, #ccc);">
+          Scrollable content
+        </div>
+      </UScrollPanel>
+    `,
+  }),
+};

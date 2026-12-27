@@ -218,7 +218,6 @@
     "packages/react/src/popover/popover.tsx",
     "packages/react/src/progress-bar/index.ts",
     "packages/react/src/scroll-panel/index.ts",
-    "packages/react/src/scroll-panel/scroll-panel-style.ts",
     "packages/react/src/scroll-panel/scroll-panel.tsx",
     "packages/react/src/scroll-top/index.ts",
     "packages/react/src/scroll-top/scroll-top-style.ts",
