@@ -206,6 +206,10 @@
     {
       "path": "packages/vue/src/block-ui/block-ui.stories.ts",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/message/message.api.mdx",
+      "reason": "Generated API documentation fixture for UMessage (from the component-metadata Message record); not a separately exported runtime API."
     }
   ],
   "pending": [
@@ -1004,7 +1008,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Inline severity message with optional close button, optional automatic dismissal and default severity icons.",
-      "surface": "UMessage is an Options API component with inheritAttrs false with no $attrs binding. Barrel exports: UMessage and createBaseMessage; messageStyleModule is not re-exported. componentName message; Aura registry key message. Declared emits: close with { originalEvent }, emitted only by the close button. Props and defaults: severity = \"info\", closable = false, life = null, icon = undefined, closeIcon = undefined, closeAriaLabel = \"Close\". life is read once on mount (no watcher); timer dismissal does not emit close, it only hides. Default icon classes map info, success, warn and error; secondary and contrast severities have no default icon. role alert with aria-live polite. message-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally.",
+      "surface": "UMessage is an Options API component with inheritAttrs false; attributes reach the root through ptmi(\"root\"). Barrel exports: UMessage and createBaseMessage. Declared emits: close with { originalEvent }, emitted by the close button and the container closeCallback. Props: severity = \"info\", closable = false, life = null, icon, closeIcon, closeAriaLabel = \"Close\", plus the inherited pt, ptOptions, unstyled and dt. life is read once on mount; timer dismissal does not emit close. Slots: default, container (closeCallback), icon and closeicon. The root has role=alert, aria-live=assertive, aria-atomic=true and is wrapped in <transition name=\"u-message\" appear>. Default icon classes map info, success, warn and error. Style module message-style.ts imports @ultimate/uix-styles/message.",
       "files": [
         "packages/vue/src/message/BaseMessage.ts",
         "packages/vue/src/message/Message.vue",
@@ -1028,7 +1032,7 @@
         },
         {
           "path": "packages/vue/src/message/Message.vue",
-          "contains": "aria-live=\"polite\""
+          "contains": "aria-live=\"assertive\""
         },
         {
           "path": "packages/vue/src/index.ts",
@@ -1055,7 +1059,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and shared-style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
           "state": "not-run",

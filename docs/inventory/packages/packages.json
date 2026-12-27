@@ -6840,6 +6840,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/message.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/organizationchart.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -15121,6 +15125,20 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.message",
+      "package": "package.ultimate.uix-styles",
+      "name": "message",
+      "files": [
+        "packages/uix-styles/src/message/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.message",
+        "tickets": [
+          261
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.organizationchart",
       "package": "package.ultimate.uix-styles",
       "name": "organizationchart",
@@ -20002,6 +20020,18 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./message",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./message",
+      "source": "packages/uix-styles/src/message/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/message/index.d.mts",
+        "import": "./dist/message/index.mjs",
+        "default": "./dist/message/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./organizationchart",
       "package": "package.ultimate.uix-styles",
       "subpath": "./organizationchart",
@@ -22758,6 +22788,11 @@
     {
       "id": "package.ultimate.uix-styles.menu",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.message",
+      "batch": "#261",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

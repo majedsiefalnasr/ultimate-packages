@@ -2,16 +2,18 @@ import { SCHEMA_VERSION } from "@ultimate/component-schema";
 import type { ComponentMetadata } from "@ultimate/component-schema";
 
 /**
- * Ground truth for every field below (ticket #289):
+ * Ground truth for every field below (ticket #261):
  * - Angular: packages/ng/src/message/message.ts
  * - React: packages/react/src/message/message.tsx
  * - Vue: packages/vue/src/message/BaseMessage.ts, packages/vue/src/message/Message.vue
  *
  * All three frameworks declare `severity` (default `info`), `closable`, `icon`, `closeIcon`, `life` and
- * `closeAriaLabel` (default "Close"); React also declares `children` and `className`. Angular emits the
- * `onClose` output, React calls the `onClose` callback prop, and Vue emits `close` (`Message.vue`).
- * Accessibility: the root sets `role="alert"` and `aria-live="polite"`, the close button sets `aria-label`
- * from `closeAriaLabel`, and the icons set `aria-hidden`, in all three sources.
+ * `closeAriaLabel` (default "Close"). Angular also declares `text` and `escape` (default `true`); React also
+ * declares `text`, `content`, `children`, `className`, `unstyled`, `pt` and `ptOptions`.
+ * Angular emits the `onClose` output, React calls the `onClose` callback prop, and Vue emits `close` (`Message.vue`).
+ * Accessibility: Angular and React set `role="alert"` and `aria-live="polite"` (React also sets `aria-atomic="true"`);
+ * Vue sets `role="alert"`, `aria-live="assertive"` and `aria-atomic="true"`. The close button sets `aria-label` from
+ * `closeAriaLabel`, and icons set `aria-hidden`, in all three sources.
  *
  * Deliberately not recorded: slots and projected templates, and the base-component inputs `pt`,
  * `ptOptions`, `unstyled` and `dt` that Angular and Vue inherit.
@@ -36,6 +38,8 @@ export const MESSAGE_METADATA: ComponentMetadata = {
           default: '"info"',
           required: false,
         },
+        { name: "text", type: "string | undefined", required: false },
+        { name: "escape", type: "boolean", default: "true", required: false },
         { name: "closable", type: "boolean", default: "false", required: false },
         { name: "icon", type: "string | undefined", required: false },
         { name: "closeIcon", type: "string | undefined", required: false },
@@ -64,8 +68,17 @@ export const MESSAGE_METADATA: ComponentMetadata = {
         { name: "closeIcon", type: "React.ReactNode", required: false },
         { name: "life", type: "number | undefined", required: false },
         { name: "closeAriaLabel", type: "string | undefined", default: '"Close"', required: false },
+        { name: "text", type: "React.ReactNode", required: false },
+        {
+          name: "content",
+          type: "React.ReactNode | ((props: UMessageProps) => React.ReactNode)",
+          required: false,
+        },
         { name: "children", type: "React.ReactNode", required: false },
         { name: "className", type: "string | undefined", required: false },
+        { name: "unstyled", type: "boolean | undefined", required: false },
+        { name: "pt", type: "PassThrough | undefined", required: false },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
       ],
       events: [
         {
@@ -97,7 +110,7 @@ export const MESSAGE_METADATA: ComponentMetadata = {
   },
   accessibility: {
     verifiedRoles: ["alert"],
-    verifiedAriaAttributes: ["aria-live", "aria-label", "aria-hidden"],
+    verifiedAriaAttributes: ["aria-live", "aria-atomic", "aria-label", "aria-hidden"],
   },
   style: { componentName: "message" },
 };

@@ -10,12 +10,14 @@ Inline message banner: projected text with a severity, optional icon, optional c
 
 ## Framework surface
 
-Selector u-message; componentName message; extends UBaseComponent and implements OnInit and OnDestroy. Inputs: severity ('success','info','warn','error','secondary','contrast'; default 'info'), closable (false), icon, closeIcon, life and closeAriaLabel (default 'Close'). Output: onClose, emitting { originalEvent }. A private visible signal starts true. ngOnInit calls super.ngOnInit() and, when life is truthy at that moment, starts a setTimeout that hides the message; this auto-close does not emit onClose, and life is read once, so later life changes are ignored and 0 or undefined means no timer. ngOnDestroy clears the timer. close(event) hides the message and emits onClose; there is no way to show it again. Template: while visible, a div with role=alert, aria-live=polite and data-severity; an icon <i aria-hidden> when icon is set; a text span projecting content; and a button (type=button, aria-label bound to closeAriaLabel) when closable, showing the closeIcon <i> or ×. Style module: message-style.ts holds a local CSS string and exports messageStyleModule only. Entry points: exported from the @ultimate/ng/message manifest subpath and re-exported by the root barrel packages/ng/src/index.ts. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. There is no component-metadata record for this family, so no metadata relationship is linked. Aura registry key: message.
+Selector u-message; componentName message; extends UBaseComponent, implements OnInit and OnDestroy, and uses UBind as a host directive. Inputs: severity ('success','info','warn','error','secondary','contrast'; default 'info'), text, escape (default true; false renders text as HTML through innerHTML), closable (false), icon, closeIcon, life, closeAriaLabel (default 'Close'), plus the inherited pt, ptOptions, unstyled and dt. Output: onClose, emitting { originalEvent }. Templates (direct children): #container (context closeCallback; replaces the text region while the icon and close button stay outside), #icon and #closeicon. life is read once in ngOnInit; the timer hides the message without emitting onClose, and ngOnDestroy clears it. close(event) emits onClose and starts the leave; there is no way to show it again. The root div has role=alert, aria-live=polite, data-severity and data-p. It carries u-message-enter-active until leaving, then u-message-leave-active until animationend or a 200ms fallback; unstyled or animation-free rendering removes it at once. Style module message-style.ts imports @ultimate/uix-styles/message. Exports UMessage and UMessageContainerTemplateContext from the @ultimate/ng/message subpath and the root barrel. Aura registry key: message.
 
 ## Public exports
 
 @ultimate/ng#UMessage
 @ultimate/ng/message#UMessage
+@ultimate/ng#UMessageContainerTemplateContext
+@ultimate/ng/message#UMessageContainerTemplateContext
 
 ## Owned source and evidence
 
@@ -25,7 +27,7 @@ packages/ng/src/message/message-style.ts
 
 ```text
 packages/ng/src/message/message.ts: export class UMessage extends UBaseComponent implements OnInit, OnDestroy
-packages/ng/src/message/message.ts: this.autoCloseTimer = setTimeout(() => this.visible.set(false), life);
+packages/ng/src/message/message.ts: this.autoCloseTimer = setTimeout(() => this.startLeave(), life);
 packages/ng/src/message/message.ts: clearTimeout(this.autoCloseTimer);
 packages/ng/src/message/message.ts: aria-live="polite"
 packages/ng/src/message/message.ts: this.onClose.emit({ originalEvent: event });
@@ -49,7 +51,7 @@ package.ultimate.themes.presets (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+    "behavior": "Component, shared-style module and behavioral spec exist; source inspection is not a passing test."
   },
   {
     "state": "not-run",

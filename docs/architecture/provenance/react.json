@@ -876,6 +876,24 @@
     "modificationDescription": "Ultimate-authored Storybook stories for UEditor (React)."
   },
   {
+    "originalPath": "components/lib/message/MessageBase.js",
+    "ultimateDestination": "packages/react/src/message/message-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared Aura-backed structural CSS from @ultimate/uix-styles/message (ADR-067, ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "components/lib/message/Message.js",
+    "ultimateDestination": "packages/react/src/message/message.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Typed forwardRef component matching PrimeReact truthy content/text overrides, aria-atomic=\"true\", pt/ptOptions with defaulted severity (ADR-077), and unstyled (ADR-085), keeping Ultimate's optional closable/life/closeIcon/onClose additions. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/message/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Barrel exporting UMessage and UMessageProps; no corresponding barrel exists in components/lib/message/."
+  },
+  {
     "originalPath": "n/a",
     "ultimateDestination": "packages/react/src/ripple/index.ts",
     "modificationStatus": "authored",

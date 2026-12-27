@@ -6,6 +6,8 @@ Source revision: `ce6cb351653cbbb19cc0b0246942082dd0aff73d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage of eleven families, not platform closeout.
 
+**Current-source overlay (#261):** The Message detail ([vue.message](vue.message.md)) describes the ticket source, not the historical pinned revision; other records and the JSON `revision` are unchanged. Validation is regenerated against the current checkout, so its results may include files added since that revision. No browser verification is claimed.
+
 ## Authorship and ownership
 
 Edit `scripts/inventory/vue-overlays-notifications.json`, not generated details. The

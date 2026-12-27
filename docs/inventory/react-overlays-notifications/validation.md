@@ -4,7 +4,17 @@ Scope: react-overlays-notifications; source revision: 7b296258f469ba37ed2367cafb
 
 Global completeness: not asserted.
 
-Scoped reconciliation passed.
+export: @ultimate/react#UBlockUIHandle: Expected exactly one public record
+export: @ultimate/react/block-ui#UBlockUIHandle: Expected exactly one public record
+disposition: packages/react/src/drawer/drawer.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/react/src/popover/popover.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/react/src/confirm-dialog/confirm-dialog.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/react/src/confirm-popup/confirm-popup.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/react/src/toast/toast.api.mdx: Expected exactly one record owner or reasoned disposition
+disposition: packages/react/src/block-ui/block-ui.api.mdx: Expected exactly one record owner or reasoned disposition
+evidence: react.block-ui: packages/react/src/block-ui/block-ui.tsx: Source anchor not found
+evidence: react.block-ui: packages/react/src/block-ui/block-ui.tsx: Source anchor not found
+evidence: react.block-ui: packages/react/src/block-ui/block-ui.tsx: Source anchor not found
 
 Pending references:
 package.ultimate.react-core.base: ticket-149: Detailed inventory remains owned by [#149](https://github.com/majedsiefalnasr/ultimate-packages/issues/149). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
