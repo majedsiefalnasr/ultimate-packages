@@ -24,6 +24,11 @@ describe("package exports", () => {
     expect(style).toContain(".u-divider-horizontal");
     expect(existsSync(join(__dirname, "..", "dist", "divider", "index.d.mts"))).toBe(true);
   });
+  it("exports skeleton as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/skeleton");
+    expect(style).toContain(".u-skeleton-wave::after");
+    expect(existsSync(join(__dirname, "..", "dist", "skeleton", "index.d.mts"))).toBe(true);
+  });
   it("exports message as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/message");
     expect(style).toContain(".u-message-content-wrapper");

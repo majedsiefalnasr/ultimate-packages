@@ -234,6 +234,12 @@
     "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 progressbar rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs). Shared by the three progress bar style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
   },
   {
+    "originalPath": "src/skeleton/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/skeleton/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, #269). @primeuix/styles 2.0.3 skeleton rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs). Shared by the three skeleton style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+  },
+  {
     "originalPath": "src/splitter/index.ts",
     "ultimateDestination": "packages/uix-styles/src/splitter/index.ts",
     "modificationStatus": "adapted",
