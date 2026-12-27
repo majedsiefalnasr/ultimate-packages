@@ -696,6 +696,15 @@ Ticket #253 (spec #167) closes the React and Vue DeferredContent Phase 4 gap row
 - **Browser checks.** `packages/react/e2e/deferred-content.spec.ts` ran in Chromium and passed: the content loads when a window scroll brings the root to the viewport, loads for a root already above it, and does not load from a nested scroller scroll. Firefox and WebKit were not run, no Vue browser run was made, and no visual baselines were added.
 - **Not done here.** Row 9 (`ptOptions`) stays P until a global `pt` source exists (ADR-080).
 
+### L0b Skeleton source disclosure
+
+Ticket #269 ([Skeleton](https://github.com/majedsiefalnasr/ultimate-packages/issues/269)) closes the Phase 4 Skeleton rows. The report is unchanged; current-source results: Angular row 8 was already complete, and Angular and Vue rows 13 and 14 were already complete through the base classes (Stage 1, A5).
+
+- Angular, React and Vue gained `pt`/`ptOptions` on the root; React and Vue forward native root attributes; React gained `unstyled`.
+- Angular now drops the inline sizing when `unstyled`, as PrimeNG 21.1.9 does. React and Vue keep it, as PrimeReact and PrimeVue do.
+- The structural CSS moved to `@ultimate/uix-styles/skeleton` (ADR-082), so React now uses the Aura `skeleton.*` tokens instead of fixed colors.
+- COPY (ADR-064): the Angular and React components, the Vue component and base props, and the shared stylesheet. REFERENCE: the React class map. Sources: PrimeNG 21.1.9, PrimeReact 10.9.9, PrimeVue 4.5.5 and `@primeuix/styles` 2.0.3, per the manifests in `provenance/`.
+
 ### L0b Divider source disclosure
 
 Ticket #254 (spec #167) closes the Divider Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch1/divider.md` is unchanged; this section records the reclassification. Row numbers follow the report. The Prime source was re-read at `.vendor-extracted/{ng,react,vue}/divider` and `@primeuix/styles` 2.0.3 before any change.

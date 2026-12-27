@@ -1024,5 +1024,17 @@
     "ultimateDestination": "packages/react/src/messages/messages.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored Storybook stories for UMessages (React). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/skeleton/Skeleton.js",
+    "ultimateDestination": "packages/react/src/skeleton/skeleton.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeReact 10.9.9 Skeleton's size-or-width/height style branching and the mergeProps order (component attributes, then other props, then ptm('root')) on a single self-closing div with aria-hidden. Rewritten in TypeScript on useComponentBase and createPassThrough; does not declare children."
+  },
+  {
+    "originalPath": "components/lib/skeleton/SkeletonBase.js",
+    "ultimateDestination": "packages/react/src/skeleton/skeleton-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, #269). Only the class-name facts (shape and animation modifiers) are shared; the CSS is imported from @ultimate/uix-styles/skeleton (ADR-082)."
   }
 ]
