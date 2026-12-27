@@ -2713,3 +2713,23 @@ Status: Accepted (user ruling, 2026-12-26)
 10. **Angular Android revert target.** The value to restore is read on `beforeinput`. PrimeNG starts from an empty string, so a first invalid keystroke in a pre-filled field clears it, which is a reference defect.
 
 **Consequences.** `useKeyFilter` and `v-key-filter` now test a single typed key, as their oracles do, so an anchored whole-value regular expression such as `/^\d{3}$/` no longer works as a key filter there. Vue `validateOnly` now blocks keys and paste that would produce an invalid value.
+
+## ADR-114 — Splitter: Prime-parity sizing, keyboard and persistence with recorded divergences (L0b, ticket #270)
+
+Status: Proposed (ticket #270; accepted when its pull request merges)
+
+**Context.** Ticket #270 closes the Splitter Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise. The three Prime splitters differ from each other, and the old Ultimate clamp did not keep the size of a gutter's two panels.
+
+**Decision.**
+
+1. **Resize clamp.** A resize keeps the total of the two panels next to the gutter. Each side is clamped to its own minimum, and nothing moves when the total is smaller than both minimums. PrimeNG and PrimeReact reject such a move instead of clamping it, and PrimeVue clamps against `100 - otherMin`, which is wrong with three or more panels. PrimeNG's use of `minSizes[0]` and `minSizes[1]` for every gutter is not copied.
+2. **Vertical keyboard direction.** `ArrowDown` grows the panel above the gutter, as in all three Prime splitters. Ultimate previously did the opposite.
+3. **Step unit.** `step` stays a percentage of the splitter. Prime treats it as pixels.
+4. **Panel configuration.** Panels are configured by directive in Angular and by the `panels` prop in React and Vue (`size`, `minSize`, `attrs`). There are no `SplitterPanel` components.
+5. **Pass-through sections.** `root`, `panel`, `gutter` and `gutterHandle`. React keeps PrimeReact's name `gutterHandler`, and uses one `panel` section where PrimeReact has `splitterpanel.root` per panel.
+6. **Separator ARIA.** React follows PrimeReact: the separator is the handle and its `aria-orientation` is the opposite of `layout`. Angular and Vue follow their own oracles, where it equals `layout`.
+7. **Persistence.** `stateKey` and `stateStorage` (`session` by default) save on resize end and restore on mount. Stored data that does not parse or does not match the panel count is ignored.
+8. **Size changes.** Changing the configured sizes resets the panels to them.
+9. **Nested splitters.** Angular marks every panel of a splitter that contains a splitter, as PrimeNG does. React and Vue mark the panel whose content is directly a splitter.
+
+**Consequences.** Vertical keyboard resizing now moves the other way. React's separator orientation changes from `layout` to its opposite, and React panel `tabIndex`, `aria-label` and `aria-labelledby` apply to the handle.

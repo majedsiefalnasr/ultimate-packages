@@ -1478,7 +1478,11 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: "horizontal" | "vertical" | undefined
 - `gutterSize`: number | undefined
 - `step`: number | undefined
-- `className`: string | undefined
+- `stateKey`: string | undefined
+- `stateStorage`: "session" | "local" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onResizeStart` (callback-prop)
 - event `onResizeEnd` (callback-prop)
 ### Accessibility

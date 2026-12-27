@@ -1218,6 +1218,9 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: String
 - `gutterSize`: Number
 - `step`: Number
+- `stateKey`: String
+- `stateStorage`: String
+- event `resize` (emit)
 - event `resizestart` (emit)
 - event `resizeend` (emit)
 ### Accessibility

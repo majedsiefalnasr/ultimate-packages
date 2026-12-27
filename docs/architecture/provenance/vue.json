@@ -585,7 +585,7 @@
     "originalPath": "src/splitter/index.ts",
     "ultimateDestination": "packages/vue/src/splitter/splitter-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 splitter, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B9, FX-B6, FX-B7."
+    "modificationDescription": "Thin adapter importing the shared @ultimate/uix-styles/splitter structural CSS (ADR-082, ADR-114, ticket #270) and defining Vue's class map; originally ported from @primeuix/styles@2.0.3 splitter per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B9."
   },
   {
     "originalPath": "src/toolbar/index.ts",
@@ -1642,5 +1642,23 @@
     "ultimateDestination": "packages/vue/src/progress-bar/BaseProgressBar.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064; #265). Shares the public value (default null), showValue and mode props as interface facts in a defineComponent factory extending createBaseComponent; unit is Ultimate's own. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "packages/vue/src/splitter/index.ts",
+    "ultimateDestination": "packages/vue/src/splitter/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064; PROVENANCE.md, Splitter source comparison). Ultimate barrel re-exporting Ultimate files."
+  },
+  {
+    "originalPath": "packages/primevue/src/splitter/BaseSplitter.vue",
+    "ultimateDestination": "packages/vue/src/splitter/BaseSplitter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, Splitter source comparison). Adapted from PrimeVue 4.5.5 BaseSplitter.vue props (layout, gutterSize, stateKey, stateStorage, step). ADR-114: panels prop."
+  },
+  {
+    "originalPath": "packages/primevue/src/splitter/Splitter.vue",
+    "ultimateDestination": "packages/vue/src/splitter/Splitter.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, Splitter source comparison). Adapted from PrimeVue 4.5.5 Splitter.vue: resize, RTL drag, keyboard repeat, state persistence, resetState and nested detection. ADR-114: pair-total clamp, percentage step, panels configured by prop."
   }
 ]

@@ -2863,6 +2863,11 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: "horizontal" | "vertical"
 - `gutterSize`: number
 - `step`: number
+- `panelSizes`: number[]
+- `panelStyle`: Record<string, unknown> | null
+- `panelStyleClass`: string
+- `stateKey`: string | null
+- `stateStorage`: "session" | "local"
 - event `onResizeStart` (output)
 - event `onResizeEnd` (output)
 ### react API
@@ -2870,7 +2875,11 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: "horizontal" | "vertical" | undefined
 - `gutterSize`: number | undefined
 - `step`: number | undefined
-- `className`: string | undefined
+- `stateKey`: string | undefined
+- `stateStorage`: "session" | "local" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onResizeStart` (callback-prop)
 - event `onResizeEnd` (callback-prop)
 ### vue API
@@ -2878,6 +2887,9 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: String
 - `gutterSize`: Number
 - `step`: Number
+- `stateKey`: String
+- `stateStorage`: String
+- event `resize` (emit)
 - event `resizestart` (emit)
 - event `resizeend` (emit)
 ### Accessibility

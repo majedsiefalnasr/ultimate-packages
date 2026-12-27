@@ -1,0 +1,46 @@
+# Splitter — ticket #270 current-source verification
+
+This ticket-specific record supplements the frozen Phase 4 report at `splitter.md`, which remains unchanged. Row numbers follow the report. Oracles: PrimeNG 21.1.9, PrimeReact 10.9.9, PrimeVue 4.5.5. Divergences are recorded in ADR-114.
+
+## Current classifications
+
+C = matches the pinned oracle or a recorded divergence, P = partial, N/A = not applicable in that framework's pinned oracle, `—` = not a ticket row for that framework. Cells marked `C (ADR-114)` are provisional until ADR-114 moves from Proposed to Accepted (spec #167 Q1).
+
+| Row | Capability              | Angular     | React       | Vue         |
+| --- | ----------------------- | ----------- | ----------- | ----------- |
+| 2   | Initial panel sizes     | C (ADR-114) | C (ADR-114) | C (ADR-114) |
+| 3   | Minimum sizes in resize | C (ADR-114) | C (ADR-114) | C (ADR-114) |
+| 4   | Mouse and touch drag    | C           | —           | C           |
+| 5   | Keyboard resizing       | C (ADR-114) | C (ADR-114) | C (ADR-114) |
+| 7   | Event during resize     | N/A         | N/A         | C           |
+| 8   | Persist/restore sizes   | C           | C           | C           |
+| 9   | `resetState`            | —           | —           | C           |
+| 10  | Per-panel attrs/style   | C           | C (ADR-114) | C (ADR-114) |
+| 11  | Separator semantics     | —           | C (ADR-114) | —           |
+| 12  | Nested splitters        | C (ADR-114) | C (ADR-114) | C (ADR-114) |
+| 13  | Root element handle     | —           | C           | —           |
+| 14  | `pt`                    | C           | C (ADR-114) | C           |
+| 15  | `unstyled`              | C           | C           | C           |
+| 16  | Root id/style/attrs     | —           | C           | —           |
+| 17  | `ptOptions`             | P (ADR-080) | P (ADR-080) | P (ADR-080) |
+| 18  | `dt`                    | C           | —           | C           |
+| 19  | Aura token consumption  | —           | C (ADR-067) | —           |
+
+Row 17 stays partial until a global `pt` source exists (ADR-080, ticket #330).
+
+## Corrections to the frozen report
+
+- **Row 3.** The old clamp bounded each side by `100 - otherMin`, so with three or more panels a gutter's two panels could change their total. The total is now kept.
+- **Row 4.** Angular mouse drag did not work in desktop Firefox: the handler named the `TouchEvent` global, which that browser does not define, and threw. The report called the row partial only for missing RTL.
+- **Row 5.** The report classified Angular and Vue keyboard resizing as complete. All three Ultimate splitters moved the vertical direction the opposite way to Prime; `ArrowDown` now grows the panel above the gutter.
+
+## Browser check
+
+Local Playwright (`npx playwright test packages/ng/e2e/splitter.spec.ts packages/react/e2e/splitter.spec.ts packages/vue/e2e/splitter.spec.ts`, macOS): 27 passed, 6 skipped. Chromium, Firefox and WebKit exercised three-panel clamping and pair geometry, vertical keyboard resizing, and horizontal RTL drag in Angular and Vue. Touch drag was exercised in Chromium in all three frameworks through CDP; Firefox and WebKit touch checks were skipped because CDP is Chromium-specific. The Angular Firefox regression was reproduced before the `TouchEvent` fix and passed afterward.
+
+The affected G3-B layout and accessibility checks also passed locally. In the Linux Playwright image (`mcr.microsoft.com/playwright:v1.63.0-jammy`), 9 approved G3-B Splitter visual baselines were updated (`Ng-Splitter-Default` × 3, `Vue-Splitter-Default` × 3, `Vue-Splitter-Vertical` × 3; `Ng-Splitter-Vertical` × 3 matched byte-for-byte). A subsequent run without `--update-snapshots` passed 15/15 for Angular and 15/15 for Vue across Chromium, Firefox and WebKit.
+
+## Limits
+
+- React and Vue mark a panel as nested only when its content is directly a splitter.
+- React does not clear a running keyboard repeat timer or document listeners on unmount (as before; not a report row).
