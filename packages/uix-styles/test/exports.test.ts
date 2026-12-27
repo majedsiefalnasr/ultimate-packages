@@ -24,6 +24,12 @@ describe("package exports", () => {
     expect(style).toContain(".u-divider-horizontal");
     expect(existsSync(join(__dirname, "..", "dist", "divider", "index.d.mts"))).toBe(true);
   });
+  it("exports message as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/message");
+    expect(style).toContain(".u-message-content-wrapper");
+    expect(style).toContain(".u-message-enter-active");
+    expect(existsSync(join(__dirname, "..", "dist", "message", "index.d.mts"))).toBe(true);
+  });
 
   it("exports ripple as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/ripple");

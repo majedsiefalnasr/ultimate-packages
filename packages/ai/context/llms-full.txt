@@ -1848,6 +1848,8 @@ Category: Misc
 An inline message with a severity, an optional icon and an optional close button.
 ### ng API
 - `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast"
+- `text`: string | undefined
+- `escape`: boolean
 - `closable`: boolean
 - `icon`: string | undefined
 - `closeIcon`: string | undefined
@@ -1861,8 +1863,13 @@ An inline message with a severity, an optional icon and an optional close button
 - `closeIcon`: React.ReactNode
 - `life`: number | undefined
 - `closeAriaLabel`: string | undefined
+- `text`: React.ReactNode
+- `content`: React.ReactNode | ((props: UMessageProps) => React.ReactNode)
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onClose` (callback-prop)
 ### vue API
 - `severity`: String

@@ -6,6 +6,8 @@ Source revision: `7b296258f469ba37ed2367cafbf3f2dbf95398f0`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage of nine families, not platform closeout.
 
+**Current-source overlay (#261):** The Message detail ([react.message](react.message.md)) describes the ticket source, not the historical pinned revision; other records and the JSON `revision` are unchanged. Validation is regenerated against the current checkout, so its results may include files added since that revision. No browser verification is claimed.
+
 ## Authorship and ownership
 
 Edit `scripts/inventory/react-overlays-notifications.json`, not generated details. The

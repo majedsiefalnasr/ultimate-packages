@@ -10,7 +10,7 @@ Inline severity message with optional close button, optional automatic dismissal
 
 ## Framework surface
 
-UMessage is an Options API component with inheritAttrs false with no $attrs binding. Barrel exports: UMessage and createBaseMessage; messageStyleModule is not re-exported. componentName message; Aura registry key message. Declared emits: close with { originalEvent }, emitted only by the close button. Props and defaults: severity = "info", closable = false, life = null, icon = undefined, closeIcon = undefined, closeAriaLabel = "Close". life is read once on mount (no watcher); timer dismissal does not emit close, it only hides. Default icon classes map info, success, warn and error; secondary and contrast severities have no default icon. role alert with aria-live polite. message-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally.
+UMessage is an Options API component with inheritAttrs false; attributes reach the root through ptmi("root"). Barrel exports: UMessage and createBaseMessage. Declared emits: close with { originalEvent }, emitted by the close button and the container closeCallback. Props: severity = "info", closable = false, life = null, icon, closeIcon, closeAriaLabel = "Close", plus the inherited pt, ptOptions, unstyled and dt. life is read once on mount; timer dismissal does not emit close. Slots: default, container (closeCallback), icon and closeicon. The root has role=alert, aria-live=assertive, aria-atomic=true and is wrapped in <transition name="u-message" appear>. Default icon classes map info, success, warn and error. Style module message-style.ts imports @ultimate/uix-styles/message.
 
 ## Public exports
 
@@ -29,7 +29,7 @@ packages/vue/src/message/message-style.ts
 ```text
 packages/vue/src/message/index.ts: export { default as UMessage }
 packages/vue/src/message/Message.vue: emits: ["close"]
-packages/vue/src/message/Message.vue: aria-live="polite"
+packages/vue/src/message/Message.vue: aria-live="assertive"
 packages/vue/src/index.ts: export * from "./message";
 packages/vue/package.json: "./message": {
 .github/workflows/ci.yml: run: pnpm run test
@@ -48,7 +48,7 @@ package.ultimate.themes.presets (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+    "behavior": "Component, declared props and shared-style module exist in source with a colocated spec; source inspection is not a passing test."
   },
   {
     "state": "not-run",

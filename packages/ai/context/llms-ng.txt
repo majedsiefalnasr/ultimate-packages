@@ -728,6 +728,8 @@ Category: Misc
 An inline message with a severity, an optional icon and an optional close button.
 ### ng API
 - `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast"
+- `text`: string | undefined
+- `escape`: boolean
 - `closable`: boolean
 - `icon`: string | undefined
 - `closeIcon`: string | undefined
