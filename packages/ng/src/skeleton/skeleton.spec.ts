@@ -95,15 +95,23 @@ describe("USkeleton", () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it("rows 11 and 12: pt host and root sections reach the host and ptOptions is honoured", () => {
+  it("row 11: pt host and root sections reach the host", () => {
     const el = make({
       pt: { host: { "data-h": "1" }, root: { "data-r": "1", class: "from-pt" } },
-      ptOptions: { mergeSections: true },
     });
     expect(el.getAttribute("data-h")).toBe("1");
     expect(el.getAttribute("data-r")).toBe("1");
     expect(el.classList).toContain("from-pt");
     expect(el.classList).toContain("u-skeleton");
+  });
+
+  it("row 12: ptOptions.mergeProps decides how pt sections are merged", () => {
+    const el = make({
+      pt: { root: { "data-r": "1" } },
+      ptOptions: { mergeProps: () => ({ "data-merged": "1" }) },
+    });
+    expect(el.getAttribute("data-merged")).toBe("1");
+    expect(el.hasAttribute("data-r")).toBe(false);
   });
 
   it("row 13: unstyled drops the component classes and, like PrimeNG, the sizing", () => {
@@ -115,5 +123,8 @@ describe("USkeleton", () => {
   it("row 14: a per-instance dt scopes its tokens to the host", () => {
     const el = make({ dt: { border: { radius: "9px" } } });
     expect(el.getAttributeNames().some((n) => n.startsWith("pc"))).toBe(true);
+    expect(Array.from(document.querySelectorAll("style"), (s) => s.textContent).join("")).toContain(
+      "9px"
+    );
   });
 });

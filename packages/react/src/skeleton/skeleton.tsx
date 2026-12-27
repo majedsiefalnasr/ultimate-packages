@@ -32,7 +32,7 @@ export interface USkeletonProps extends Omit<React.HTMLAttributes<HTMLDivElement
  * `shape` class toggle. Remaining props (`id`, `style`, `aria-*`, `data-*`,
  * events) go to the root element.
  *
- * Deliberately excludes `children`: real source declares it but never renders it.
+ * Renders no `children`: the type omits them and untyped ones are dropped.
  */
 export const USkeleton = React.forwardRef<HTMLDivElement, USkeletonProps>(
   function USkeleton(props, ref) {
@@ -61,18 +61,21 @@ export const USkeleton = React.forwardRef<HTMLDivElement, USkeletonProps>(
     const containerStyle: React.CSSProperties = size
       ? { width: size, height: size, borderRadius }
       : { width, height, borderRadius };
+    const rootPt = ptm("root");
+    // `useMergeProps` replaces `style`, so a `pt` style is merged here to keep the sizing.
+    const rootStyle = { ...containerStyle, ...style, ...(rootPt.style as React.CSSProperties) };
 
     return (
       <div
         ref={ref}
         {...mergeProps(
           {
-            style: { ...containerStyle, ...style },
             className: [cx("root", { shape, animation }), className].filter(Boolean).join(" "),
             "aria-hidden": true,
           },
           rest,
-          ptm("root")
+          rootPt,
+          { style: rootStyle, children: undefined }
         )}
       />
     );

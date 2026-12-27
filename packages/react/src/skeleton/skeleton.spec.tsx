@@ -67,19 +67,42 @@ describe("USkeleton", () => {
     expect(el.classList).toContain("mine");
   });
 
-  it("rows 11 and 12: pt reaches the root and ptOptions is honoured", () => {
+  it("row 11: pt reaches the root", () => {
     const { container } = render(
-      <USkeleton
-        className="mine"
-        pt={{ root: { "data-r": "1", className: "from-pt" } }}
-        ptOptions={{ mergeSections: true }}
-      />
+      <USkeleton className="mine" pt={{ root: { "data-r": "1", className: "from-pt" } }} />
     );
     const el = root(container);
     expect(el.getAttribute("data-r")).toBe("1");
     expect(el.classList).toContain("from-pt");
     expect(el.classList).toContain("u-skeleton");
     expect(el.classList).toContain("mine");
+  });
+
+  it("row 11: a pt style merges with the sizing and the consumer style", () => {
+    const { container } = render(
+      <USkeleton style={{ width: "5rem" }} pt={{ root: { style: { margin: "1px" } } }} />
+    );
+    const el = root(container);
+    expect(el.style.margin).toBe("1px");
+    expect(el.style.width).toBe("5rem");
+    expect(el.style.height).toBe("1rem");
+  });
+
+  it("row 12: ptOptions.mergeProps decides how pt sections are merged", () => {
+    const { container } = render(
+      <USkeleton
+        pt={{ root: { "data-r": "1" } }}
+        ptOptions={{ mergeProps: () => ({ "data-merged": "1" }) }}
+      />
+    );
+    const el = root(container);
+    expect(el.getAttribute("data-merged")).toBe("1");
+    expect(el.hasAttribute("data-r")).toBe(false);
+  });
+
+  it("renders no children, even untyped ones", () => {
+    const { container } = render(<USkeleton {...({ children: "text" } as object)} />);
+    expect(root(container).childNodes).toHaveLength(0);
   });
 
   it("row 13: unstyled drops the component classes and keeps sizing", () => {

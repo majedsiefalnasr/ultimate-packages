@@ -59,16 +59,26 @@ describe("USkeleton", () => {
     expect(el.dataset.x).toBe("1");
   });
 
-  it("rows 11 and 12: pt reaches the root and ptOptions is honoured", () => {
+  it("row 11: pt reaches the root", () => {
     const el = mount(USkeleton, {
       props: {
         pt: { root: { "data-r": "1", class: "from-pt" } },
-        ptOptions: { mergeSections: true },
       },
     }).element as HTMLElement;
     expect(el.getAttribute("data-r")).toBe("1");
     expect(el.classList).toContain("from-pt");
     expect(el.classList).toContain("u-skeleton");
+  });
+
+  it("row 12: ptOptions.mergeProps decides how pt sections are merged", () => {
+    const el = mount(USkeleton, {
+      props: {
+        pt: { root: { "data-r": "1" } },
+        ptOptions: { mergeProps: () => ({ "data-merged": "1" }) },
+      },
+    }).element as HTMLElement;
+    expect(el.getAttribute("data-merged")).toBe("1");
+    expect(el.hasAttribute("data-r")).toBe(false);
   });
 
   it("row 13: unstyled drops the component classes and keeps sizing", () => {
@@ -81,5 +91,8 @@ describe("USkeleton", () => {
     const el = mount(USkeleton, { props: { dt: { border: { radius: "9px" } } } })
       .element as HTMLElement;
     expect(el.getAttributeNames().some((n) => n.startsWith("pc"))).toBe(true);
+    expect(Array.from(document.querySelectorAll("style"), (s) => s.textContent).join("")).toContain(
+      "9px"
+    );
   });
 });
