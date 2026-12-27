@@ -46,4 +46,40 @@ describe("USkeleton", () => {
     const wrapper = mount(USkeleton);
     expect(wrapper.find(".u-skeleton").attributes("aria-hidden")).toBe("true");
   });
+
+  it("row 8: id, class, style and data attributes reach the root", () => {
+    const el = mount(USkeleton, {
+      attrs: { id: "sk", class: "mine", style: "margin: 1px", "data-x": "1" },
+    }).element as HTMLElement;
+    expect(el.id).toBe("sk");
+    expect(el.classList).toContain("mine");
+    expect(el.classList).toContain("u-skeleton");
+    expect(el.style.margin).toBe("1px");
+    expect(el.style.height).toBe("1rem");
+    expect(el.dataset.x).toBe("1");
+  });
+
+  it("rows 11 and 12: pt reaches the root and ptOptions is honoured", () => {
+    const el = mount(USkeleton, {
+      props: {
+        pt: { root: { "data-r": "1", class: "from-pt" } },
+        ptOptions: { mergeSections: true },
+      },
+    }).element as HTMLElement;
+    expect(el.getAttribute("data-r")).toBe("1");
+    expect(el.classList).toContain("from-pt");
+    expect(el.classList).toContain("u-skeleton");
+  });
+
+  it("row 13: unstyled drops the component classes and keeps sizing", () => {
+    const el = mount(USkeleton, { props: { unstyled: true } }).element as HTMLElement;
+    expect(el.getAttribute("class") || "").toBe("");
+    expect(el.style.height).toBe("1rem");
+  });
+
+  it("row 14: a per-instance dt scopes its tokens to the root", () => {
+    const el = mount(USkeleton, { props: { dt: { border: { radius: "9px" } } } })
+      .element as HTMLElement;
+    expect(el.getAttributeNames().some((n) => n.startsWith("pc"))).toBe(true);
+  });
 });

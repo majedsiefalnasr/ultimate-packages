@@ -50,4 +50,42 @@ describe("USkeleton", () => {
     const root = container.querySelector(".u-skeleton") as HTMLElement;
     expect(root.getAttribute("aria-hidden")).toBe("true");
   });
+
+  const root = (container: HTMLElement) => container.firstElementChild as HTMLDivElement;
+
+  it("row 8: id, style, data and aria attributes reach the root and className appends", () => {
+    const { container } = render(
+      <USkeleton id="sk" data-x="1" style={{ margin: "1px", width: "5rem" }} className="mine" />
+    );
+    const el = root(container);
+    expect(el.id).toBe("sk");
+    expect(el.dataset.x).toBe("1");
+    expect(el.style.margin).toBe("1px");
+    expect(el.style.width).toBe("5rem");
+    expect(el.style.height).toBe("1rem");
+    expect(el.classList).toContain("u-skeleton");
+    expect(el.classList).toContain("mine");
+  });
+
+  it("rows 11 and 12: pt reaches the root and ptOptions is honoured", () => {
+    const { container } = render(
+      <USkeleton
+        className="mine"
+        pt={{ root: { "data-r": "1", className: "from-pt" } }}
+        ptOptions={{ mergeSections: true }}
+      />
+    );
+    const el = root(container);
+    expect(el.getAttribute("data-r")).toBe("1");
+    expect(el.classList).toContain("from-pt");
+    expect(el.classList).toContain("u-skeleton");
+    expect(el.classList).toContain("mine");
+  });
+
+  it("row 13: unstyled drops the component classes and keeps sizing", () => {
+    const { container } = render(<USkeleton unstyled className="mine" />);
+    const el = root(container);
+    expect(el.className).toBe("mine");
+    expect(el.style.height).toBe("1rem");
+  });
 });
