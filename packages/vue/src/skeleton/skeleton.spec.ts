@@ -70,7 +70,7 @@ describe("USkeleton", () => {
     expect(el.classList).toContain("u-skeleton");
   });
 
-  it("row 12: ptOptions.mergeProps decides how pt sections are merged", () => {
+  it("row 12: uses the custom ptOptions.mergeProps result instead of pt.root", () => {
     const el = mount(USkeleton, {
       props: {
         pt: { root: { "data-r": "1" } },
@@ -90,9 +90,8 @@ describe("USkeleton", () => {
   it("row 14: a per-instance dt scopes its tokens to the root", () => {
     const el = mount(USkeleton, { props: { dt: { border: { radius: "9px" } } } })
       .element as HTMLElement;
-    expect(el.getAttributeNames().some((n) => n.startsWith("pc"))).toBe(true);
-    expect(Array.from(document.querySelectorAll("style"), (s) => s.textContent).join("")).toContain(
-      "9px"
-    );
+    const attr = el.getAttributeNames().find((name) => name.startsWith("pc"));
+    const scoped = document.head.querySelector(`style[data-u-style="${attr}-skeleton"]`);
+    expect(scoped?.textContent).toContain(`[${attr}]{--u-skeleton-border-radius:9px;}`);
   });
 });

@@ -88,7 +88,7 @@ describe("USkeleton", () => {
     expect(el.style.height).toBe("1rem");
   });
 
-  it("row 12: ptOptions.mergeProps decides how pt sections are merged", () => {
+  it("row 12: uses the custom ptOptions.mergeProps result instead of pt.root", () => {
     const { container } = render(
       <USkeleton
         pt={{ root: { "data-r": "1" } }}
@@ -98,6 +98,20 @@ describe("USkeleton", () => {
     const el = root(container);
     expect(el.getAttribute("data-merged")).toBe("1");
     expect(el.hasAttribute("data-r")).toBe(false);
+  });
+
+  it("row 12: keeps sizing and consumer styles when the root merger returns undefined", () => {
+    const { container } = render(
+      <USkeleton
+        size="3rem"
+        style={{ margin: "1px" }}
+        ptOptions={{ mergeProps: () => undefined }}
+      />
+    );
+    const el = root(container);
+    expect(el.style.width).toBe("3rem");
+    expect(el.style.height).toBe("3rem");
+    expect(el.style.margin).toBe("1px");
   });
 
   it("renders no children, even untyped ones", () => {

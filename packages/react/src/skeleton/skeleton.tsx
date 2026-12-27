@@ -63,7 +63,7 @@ export const USkeleton = React.forwardRef<HTMLDivElement, USkeletonProps>(
       : { width, height, borderRadius };
     const rootPt = ptm("root");
     // `useMergeProps` replaces `style`, so a `pt` style is merged here to keep the sizing.
-    const rootStyle = { ...containerStyle, ...style, ...(rootPt.style as React.CSSProperties) };
+    const rootStyle = { ...containerStyle, ...style, ...(rootPt?.style as React.CSSProperties) };
 
     return (
       <div

@@ -1389,6 +1389,6 @@
     "originalPath": "packages/primeng/src/skeleton/skeleton.ts",
     "ultimateDestination": "packages/ng/src/skeleton/skeleton.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeNG 21.1.9 Skeleton's empty template, host bindings, shape/animation/borderRadius/size/width/height inputs and their defaults, the containerStyle branching (including no inline sizing when unstyled) and the ptms(['host','root']) call through the Bind host directive (ADR-077). Rewritten as signal inputs on UBaseComponent; drops styleClass, data-p and SkeletonModule. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeNG 21.1.9 Skeleton's empty template, host bindings, shape/animation/borderRadius/size/width/height inputs and their defaults, the containerStyle branching (including no inline sizing when unstyled) and the ptms(['host','root']) call through Ultimate's UBind host directive (ADR-077). Rewritten as signal inputs on UBaseComponent; drops styleClass, data-p and SkeletonModule. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
   }
 ]
