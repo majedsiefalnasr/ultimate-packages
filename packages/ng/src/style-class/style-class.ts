@@ -1,4 +1,5 @@
 import { Directive, ElementRef, HostListener, OnDestroy, inject, input } from "@angular/core";
+import { getTargetElement, isElement } from "@ultimate/uix-utils/dom";
 
 /**
  * Ultimate-owned adaptation of PrimeNG's `StyleClass` directive (see
@@ -56,6 +57,8 @@ export class UStyleClass implements OnDestroy {
   hideOnEscape = input(false);
   /** Whether to trigger leave animation when the window is resized. */
   hideOnResize = input(false);
+  /** `window` (default), `document`, or a selector for an element whose size is observed. */
+  resizeSelector = input<string>();
 
   private target: HTMLElement | null = null;
   private animating = false;
@@ -64,6 +67,7 @@ export class UStyleClass implements OnDestroy {
   private documentClickListener: ((event: MouseEvent) => void) | null = null;
   private documentKeydownListener: ((event: KeyboardEvent) => void) | null = null;
   private windowResizeListener: (() => void) | null = null;
+  private resizeObserver: ResizeObserver | null = null;
 
   @HostListener("click")
   protected onClick(): void {
@@ -156,7 +160,7 @@ export class UStyleClass implements OnDestroy {
       this.bindDocumentKeydownListener();
     }
     if (this.hideOnResize()) {
-      this.bindWindowResizeListener();
+      this.bindResizeListener();
     }
   }
 
@@ -205,7 +209,7 @@ export class UStyleClass implements OnDestroy {
       this.unbindDocumentKeydownListener();
     }
     if (this.hideOnResize()) {
-      this.unbindWindowResizeListener();
+      this.unbindResizeListener();
     }
   }
 
@@ -265,6 +269,37 @@ export class UStyleClass implements OnDestroy {
     }
   }
 
+  private bindResizeListener(): void {
+    const resizeTarget = getTargetElement(this.resizeSelector());
+    if (isElement(resizeTarget)) {
+      this.bindElementResizeListener(resizeTarget as Element);
+    } else {
+      this.bindWindowResizeListener();
+    }
+  }
+
+  private unbindResizeListener(): void {
+    this.unbindWindowResizeListener();
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = null;
+  }
+
+  private bindElementResizeListener(resizeTarget: Element): void {
+    if (this.resizeObserver) {
+      return;
+    }
+    // ResizeObserver reports the initial size on observe(); that is not a resize.
+    let isFirstResize = true;
+    this.resizeObserver = new ResizeObserver(() => {
+      if (isFirstResize) {
+        isFirstResize = false;
+      } else if (this.isVisible()) {
+        this.leave();
+      }
+    });
+    this.resizeObserver.observe(resizeTarget);
+  }
+
   private bindWindowResizeListener(): void {
     if (this.windowResizeListener) {
       return;
@@ -290,6 +325,6 @@ export class UStyleClass implements OnDestroy {
     this.target = null;
     this.unbindDocumentClickListener();
     this.unbindDocumentKeydownListener();
-    this.unbindWindowResizeListener();
+    this.unbindResizeListener();
   }
 }

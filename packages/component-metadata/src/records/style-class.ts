@@ -36,6 +36,7 @@ export const STYLE_CLASS_METADATA: ComponentMetadata = {
         { name: "hideOnOutsideClick", type: "boolean", default: "false", required: false },
         { name: "hideOnEscape", type: "boolean", default: "false", required: false },
         { name: "hideOnResize", type: "boolean", default: "false", required: false },
+        { name: "resizeSelector", type: "string | undefined", required: false },
       ],
       events: [],
     },

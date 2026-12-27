@@ -976,3 +976,14 @@ Ticket #262 (spec #167) adds `UMessages` for React (`@ultimate/react/messages`),
 - **Manifest:** `docs/architecture/provenance/react.json`.
 - **Framework-local style (ADR-082):** only React ships a Messages family, so there is no stylesheet for the three frameworks to share.
 - **Reference defects not reproduced:** PrimeReact types `buttonIcon` while reading `buttonicon` (`createPassThrough` matches case-insensitively, so both work); `closeButtonProps` is absent from the API; class names emit `u-message*` matching `UMessage`.
+
+### StyleClass (#273)
+
+Ticket #273 (spec #167) adds `resizeSelector` to the Angular and Vue StyleClass directives. The row-by-row record is `docs/architecture/research/phase4/batch7/styleclass-ticket-273.md`; the frozen report `styleclass.md` is unchanged. React has no production change.
+
+| File                                          | Class (ADR-064)  | Comparison                                                                                                                                                       |
+| --------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/style-class/style-class.ts`  | COPY (`adapted`) | `primeng-21.1.9:packages/primeng/src/styleclass/styleclass.ts`: same enter, leave, bind and unbind structure and the same outside-click and resize control flow. |
+| `packages/vue/src/style-class/style-class.ts` | COPY (`adapted`) | `primevue-4.5.5:packages/primevue/src/styleclass/StyleClass.js`: same enter, leave, bind and unbind structure and the same resize control flow.                  |
+
+- **Manifest:** `docs/architecture/provenance/ng.json` and `vue.json`.

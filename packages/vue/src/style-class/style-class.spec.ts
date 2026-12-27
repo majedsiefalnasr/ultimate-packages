@@ -201,4 +201,111 @@ describe("UStyleClass", () => {
     expect(removeSpy).toHaveBeenCalledWith("click", expect.any(Function));
     removeSpy.mockRestore();
   });
+
+  function stubResizeObserver() {
+    const observers: { callback: () => void; observe: Element[]; disconnected: boolean }[] = [];
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        private readonly record: (typeof observers)[number];
+        constructor(callback: () => void) {
+          this.record = { callback, observe: [], disconnected: false };
+          observers.push(this.record);
+        }
+        observe(element: Element) {
+          this.record.observe.push(element);
+        }
+        disconnect() {
+          this.record.disconnected = true;
+        }
+      }
+    );
+    return observers;
+  }
+
+  function open(options: Record<string, unknown>) {
+    const wrapper = mount(
+      {
+        data: () => ({ options: { selector: "@next", leaveToClass: "gone", ...options } }),
+        template: `
+          <div>
+            <button v-style-class="options">Toggle</button>
+            <div id="target"></div>
+            <div id="observed"></div>
+          </div>
+        `,
+      },
+      { global: { directives: { styleClass: UStyleClass } }, attachTo: document.body }
+    );
+    const button = wrapper.element.querySelector("button") as HTMLButtonElement;
+    const target = wrapper.element.querySelector("#target") as HTMLDivElement;
+    // jsdom computes no layout: visible only once the enter step has run.
+    let visible = false;
+    Object.defineProperty(target, "offsetParent", {
+      get: () => (visible ? document.body : null),
+      configurable: true,
+    });
+    button.click();
+    visible = true;
+    return { wrapper, target };
+  }
+
+  it("observes resizeSelector's element, ignores the first callback and hides on the next", () => {
+    const observers = stubResizeObserver();
+    const { wrapper, target } = open({ hideOnResize: true, resizeSelector: "#observed" });
+    expect(observers).toHaveLength(1);
+    expect(observers[0].observe[0].id).toBe("observed");
+
+    observers[0].callback();
+    window.dispatchEvent(new Event("resize"));
+    expect(target.classList.contains("gone")).toBe(false);
+
+    observers[0].callback();
+    expect(target.classList.contains("gone")).toBe(true);
+    expect(observers[0].disconnected).toBe(true);
+
+    wrapper.unmount();
+    vi.unstubAllGlobals();
+  });
+
+  it("disconnects the resize observer on unmount", () => {
+    const observers = stubResizeObserver();
+    const { wrapper } = open({ hideOnResize: true, resizeSelector: "#observed" });
+    wrapper.unmount();
+    expect(observers[0].disconnected).toBe(true);
+    vi.unstubAllGlobals();
+  });
+
+  it.each([undefined, "window", "document", "#missing"])(
+    "hides on window resize when resizeSelector is %s",
+    (resizeSelector) => {
+      const observers = stubResizeObserver();
+      const { wrapper, target } = open({ hideOnResize: true, resizeSelector });
+      expect(observers).toHaveLength(0);
+
+      window.dispatchEvent(new Event("resize"));
+      expect(target.classList.contains("gone")).toBe(true);
+
+      wrapper.unmount();
+      vi.unstubAllGlobals();
+    }
+  );
+
+  it("releases the outside-click and resize listeners when Escape hides the target", () => {
+    const { wrapper, target } = open({
+      hideOnEscape: true,
+      hideOnOutsideClick: true,
+      hideOnResize: true,
+    });
+
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(target.classList.contains("gone")).toBe(true);
+
+    target.classList.remove("gone");
+    document.body.click();
+    window.dispatchEvent(new Event("resize"));
+    expect(target.classList.contains("gone")).toBe(false);
+
+    wrapper.unmount();
+  });
 });
