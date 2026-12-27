@@ -256,7 +256,7 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
-  // The divider and inplace CSS are shared by all frameworks (ADR-082).
+  // The divider, inplace and scrollpanel CSS are shared by all frameworks (ADR-082).
   if (["divider", "inplace", "scrollpanel"].includes(key))
     return path.join(REPO, `packages/uix-styles/src/${key}/index.ts`);
   return path.join(REPO, "packages", fw, "src", DIRS[key], `${DIRS[key]}-style.ts`);

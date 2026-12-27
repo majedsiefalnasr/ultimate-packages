@@ -36,7 +36,7 @@ The file-level manifests in `docs/architecture/provenance/*.json` record each pr
 
 ## Change disclosures
 
-- ScrollPanel's active structural stylesheet is `packages/uix-styles/src/scrollpanel/index.ts`, combining `@primeuix/styles@2.0.3` and the three pinned framework style sources; Angular, React, and Vue import it. Its root `position: relative` retains PrimeReact's bar positioning requirement. The three framework component implementations have new ADR-064 COPY records. React's adapter record cites PrimeReact's style source; existing Angular and Vue G3-B adapter records retain their historical classifications unchanged under ADR-064. Angular and Vue `unstyled` rows remain partial because their bar state is not exposed through Prime's `data-p-scrollpanel-hidden` and `data-p-scrollpanel-grabbed` attributes.
+- ScrollPanel's active structural stylesheet is `packages/uix-styles/src/scrollpanel/index.ts`, combining `@primeuix/styles@2.0.3` and the three pinned framework style sources; Angular, React, and Vue import it. Its root `position: relative` on the bars follows PrimeReact's wrapper/bar layout. The three framework component implementations have new ADR-064 COPY records. React's adapter record cites PrimeReact's style source; existing Angular and Vue G3-B adapter records retain their historical classifications unchanged under ADR-064. Angular and Vue set `data-p-scrollpanel-hidden` and `data-p-scrollpanel-grabbed` as PrimeNG and PrimeVue do, so their `unstyled` rows are complete. The React `unstyled` row is complete as before.
 - `packages/ng/src/tag/tag.spec.ts` removes the F15 pilot's broad `data-u-ng-style` cleanup. The hook deleted shared Angular style elements while the per-document registry retained their keys, preventing a later Button spec from reinserting its stylesheet. The spec relies on component destruction to dispose its instance-scoped styles.
 - `packages/ng/src/button/button.spec.ts` selects the Button stylesheet by its `data-u-ng-style="button"` registration key. Other component styles can contain `.u-button` selectors, so selector-text lookup could assert against InputGroup CSS when specs share a document.
 
@@ -1012,7 +1012,8 @@ Ticket #268 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, P
 - Angular's host `display: block` follows PrimeNG's `ScrollPanelStyle` and comes from the shared style module (ADR-115).
 - Source classes (ADR-064), recorded in the ticket evidence file:
   - `packages/uix-styles/src/scrollpanel/index.ts`: COPY, `adapted`. Combines the pinned PrimeNG, PrimeReact and PrimeVue structural ScrollPanel rules under Ultimate selectors.
-  - `packages/{ng,react,vue}/src/scroll-panel/scroll-panel-style.ts`: REFERENCE, `reimplemented-with-reference`. Framework adapters bind framework class maps to the shared stylesheet; each has a pinned Prime counterpart (Angular `scrollpanelstyle.ts`, React `ScrollPanelBase.js`, Vue `ScrollPanelStyle.js`).
+  - `packages/{ng,vue}/src/scroll-panel/scroll-panel-style.ts`: legacy G3-B entries, REFERENCE, `reference-derived`, kept unchanged under ADR-064 D6. Their active CSS now comes from the shared module, so these classifications describe history only.
+  - `packages/react/src/scroll-panel/scroll-panel-style.ts`: COPY, `adapted` (ADR-064 rule 2: the class-map contract retains PrimeReact `ScrollPanelBase.js` expression).
   - `packages/{ng,react,vue}/src/scroll-panel/scroll-panel-gaps.spec.*`: ORIGINAL, `authored`.
 
 ### StyleClass (#273)

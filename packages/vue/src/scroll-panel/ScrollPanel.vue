@@ -158,23 +158,32 @@ export default {
 
       this.frame = requestAnimationFrame(() => {
         if (this.scrollXRatio >= 1) {
+          xBar.setAttribute("data-p-scrollpanel-hidden", "true");
           if (!this.isUnstyled) xBar.classList.add("u-scroll-panel-bar-hidden");
         } else {
+          xBar.setAttribute("data-p-scrollpanel-hidden", "false");
           if (!this.isUnstyled) xBar.classList.remove("u-scroll-panel-bar-hidden");
           const xBarWidth = Math.max(this.scrollXRatio * 100, 10);
           const xBarLeft = Math.abs(
             (content.scrollLeft * (100 - xBarWidth)) / (totalWidth - ownWidth || 1)
           );
-          xBar.style.cssText = `width:${xBarWidth}%; inset-inline-start:${xBarLeft}%; bottom:${bottom}px;`;
+          // Individual properties keep pass-through inline styles that a cssText write would erase.
+          xBar.style.width = `${xBarWidth}%`;
+          xBar.style.insetInlineStart = `${xBarLeft}%`;
+          xBar.style.bottom = `${bottom}px`;
         }
 
         if (this.scrollYRatio >= 1) {
+          yBar.setAttribute("data-p-scrollpanel-hidden", "true");
           if (!this.isUnstyled) yBar.classList.add("u-scroll-panel-bar-hidden");
         } else {
+          yBar.setAttribute("data-p-scrollpanel-hidden", "false");
           if (!this.isUnstyled) yBar.classList.remove("u-scroll-panel-bar-hidden");
           const yBarHeight = Math.max(this.scrollYRatio * 100, 10);
           const yBarTop = (content.scrollTop * (100 - yBarHeight)) / (totalHeight - ownHeight || 1);
-          yBar.style.cssText = `height:${yBarHeight}%; top: calc(${yBarTop}% - ${xBar.clientHeight}px); inset-inline-end:${right}px;`;
+          yBar.style.height = `${yBarHeight}%`;
+          yBar.style.top = `calc(${yBarTop}% - ${xBar.clientHeight}px)`;
+          yBar.style.insetInlineEnd = `${right}px`;
         }
       });
     },
@@ -258,6 +267,8 @@ export default {
     },
     onYBarMouseDown(event) {
       this.isYBarClicked = true;
+      this.$refs.yBar?.setAttribute("data-p-scrollpanel-grabbed", "true");
+      document.body.setAttribute("data-p-scrollpanel-grabbed", "true");
       this.$refs.yBar?.focus();
       this.lastPageY = event.pageY;
       if (!this.isUnstyled) this.$refs.yBar?.classList.add("u-scroll-panel-bar-grabbed");
@@ -267,6 +278,8 @@ export default {
     },
     onXBarMouseDown(event) {
       this.isXBarClicked = true;
+      this.$refs.xBar?.setAttribute("data-p-scrollpanel-grabbed", "true");
+      document.body.setAttribute("data-p-scrollpanel-grabbed", "true");
       this.$refs.xBar?.focus();
       this.lastPageX = event.pageX;
       if (!this.isUnstyled) this.$refs.xBar?.classList.add("u-scroll-panel-bar-grabbed");
@@ -303,6 +316,9 @@ export default {
       if (this.orientation === "horizontal") this.orientation = "vertical";
     },
     onDocumentMouseUp() {
+      this.$refs.yBar?.setAttribute("data-p-scrollpanel-grabbed", "false");
+      this.$refs.xBar?.setAttribute("data-p-scrollpanel-grabbed", "false");
+      document.body.setAttribute("data-p-scrollpanel-grabbed", "false");
       this.$refs.yBar?.classList.remove("u-scroll-panel-bar-grabbed");
       this.$refs.xBar?.classList.remove("u-scroll-panel-bar-grabbed");
       document.body.classList.remove("u-scroll-panel-bar-grabbed");

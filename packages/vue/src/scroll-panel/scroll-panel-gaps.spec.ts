@@ -109,12 +109,18 @@ describe("UScrollPanel Phase 4 gap rows", () => {
   it("adds no component or state classes when unstyled (row 12)", async () => {
     const wrapper = mount(UScrollPanel, { props: { unstyled: true }, attachTo: document.body });
     await nextFrame();
-    await wrapper.findAll('[role="scrollbar"]')[1]!.trigger("mousedown");
+    const bar = wrapper.findAll('[role="scrollbar"]')[1]!;
+    await bar.trigger("mousedown");
 
     expect(wrapper.html()).not.toContain("u-scroll-panel-bar");
     expect(wrapper.find("[class*='u-scroll-panel']").exists()).toBe(false);
     expect(document.body.className).not.toContain("u-scroll-panel");
+    // PrimeVue sets the state attribute even when unstyled (row 12).
+    expect(bar.element.getAttribute("data-p-scrollpanel-grabbed")).toBe("true");
+    expect(document.body.getAttribute("data-p-scrollpanel-grabbed")).toBe("true");
     document.dispatchEvent(new MouseEvent("mouseup"));
+    expect(bar.element.getAttribute("data-p-scrollpanel-grabbed")).toBe("false");
+    expect(document.body.getAttribute("data-p-scrollpanel-grabbed")).toBe("false");
     wrapper.unmount();
   });
 

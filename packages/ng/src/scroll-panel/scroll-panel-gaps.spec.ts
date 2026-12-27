@@ -109,7 +109,12 @@ describe("UScrollPanel Phase 4 gap rows", () => {
 
     expect(host.querySelector("[class*='u-scroll-panel']")).toBeNull();
     expect(document.body.className).not.toContain("u-scroll-panel");
+    // PrimeNG sets the state attribute even when unstyled (row 12).
+    expect(bar.getAttribute("data-p-scrollpanel-grabbed")).toBe("true");
+    expect(document.body.getAttribute("data-p-scrollpanel-grabbed")).toBe("true");
     document.dispatchEvent(new MouseEvent("mouseup"));
+    expect(bar.getAttribute("data-p-scrollpanel-grabbed")).toBe("false");
+    expect(document.body.getAttribute("data-p-scrollpanel-grabbed")).toBe("false");
   });
 
   it("sizes a bordered max-height root from its content (row 7)", async () => {
