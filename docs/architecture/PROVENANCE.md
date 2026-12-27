@@ -696,6 +696,29 @@ Ticket #253 (spec #167) closes the React and Vue DeferredContent Phase 4 gap row
 - **Browser checks.** `packages/react/e2e/deferred-content.spec.ts` ran in Chromium and passed: the content loads when a window scroll brings the root to the viewport, loads for a root already above it, and does not load from a nested scroller scroll. Firefox and WebKit were not run, no Vue browser run was made, and no visual baselines were added.
 - **Not done here.** Row 9 (`ptOptions`) stays P until a global `pt` source exists (ADR-080).
 
+### L0b Skeleton source disclosure
+
+Ticket #269 ([Skeleton](https://github.com/majedsiefalnasr/ultimate-packages/issues/269)) closes the Phase 4 Skeleton rows. The report is unchanged; current-source results: Angular row 8 was already complete, and Angular and Vue rows 13 and 14 were already complete through the base classes (Stage 1, A5).
+
+- Angular, React and Vue gained `pt`/`ptOptions` on the root; React and Vue forward native root attributes; React gained `unstyled`.
+- Angular now drops the inline sizing when `unstyled`, as PrimeNG 21.1.9 does. React and Vue keep it, as PrimeReact and PrimeVue do.
+- The structural CSS moved to `@ultimate/uix-styles/skeleton` (ADR-082), so React now uses the Aura `skeleton.*` tokens instead of fixed colors.
+- Row 12 (`ptOptions`) is forwarded and stays P until a global `pt` source exists (ADR-080).
+- React merges a `pt` style inside the component, because `useMergeProps` replaces `style`; React renders no `children`.
+
+#### Source comparison (ADR-064)
+
+Comparison against the pinned archives (`primeng-21.1.9`, `primereact-10.9.9`, `primevue-4.5.5`, and `@primeuix/styles` 2.0.3).
+
+| Ultimate file                                   | Source class | Comparison                                                                                                                                                                                                         |
+| ----------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/ng/src/skeleton/skeleton.ts`          | COPY         | Keeps `packages/primeng/src/skeleton/skeleton.ts` empty template, host bindings, inputs, `containerStyle` branching and `ptms` call; rewritten with signal inputs (`styleClass`, `data-p` and the module omitted). |
+| `packages/react/src/skeleton/skeleton.tsx`      | COPY         | Keeps the sizing branch and `aria-hidden` div of `components/lib/skeleton/Skeleton.js`. Adds `{ style: rootStyle, children: undefined }` after `ptm('root')` in `mergeProps`.                                      |
+| `packages/react/src/skeleton/skeleton-style.ts` | REFERENCE    | Shares only the class-name facts of `components/lib/skeleton/SkeletonBase.js`; the CSS comes from `@ultimate/uix-styles/skeleton` (ADR-082).                                                                       |
+| `packages/vue/src/skeleton/Skeleton.vue`        | COPY         | Keeps `packages/primevue/src/skeleton/Skeleton.vue` single div, `inheritAttrs: false`, `ptmi('root')` and `containerStyle`; drops `data-p` and `styleClass`.                                                       |
+| `packages/vue/src/skeleton/BaseSkeleton.ts`     | COPY         | Keeps the props and defaults of `packages/primevue/src/skeleton/BaseSkeleton.vue` in a factory on `createBaseComponent`.                                                                                           |
+| `packages/uix-styles/src/skeleton/index.ts`     | COPY         | `@primeuix/styles` 2.0.3 `src/skeleton/index.ts` rules with selectors adapted to Ultimate's DOM (`packages/themes/test/utils/g3a-port.mjs`).                                                                       |
+
 ### L0b Divider source disclosure
 
 Ticket #254 (spec #167) closes the Divider Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch1/divider.md` is unchanged; this section records the reclassification. Row numbers follow the report. The Prime source was re-read at `.vendor-extracted/{ng,react,vue}/divider` and `@primeuix/styles` 2.0.3 before any change.

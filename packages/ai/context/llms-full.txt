@@ -2705,6 +2705,9 @@ A placeholder shape shown while content loads, with an optional wave animation.
 - `width`: string | undefined
 - `height`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `shape`: String
 - `animation`: String

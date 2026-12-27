@@ -296,7 +296,7 @@
       "name": "Vue USkeleton",
       "framework": "vue",
       "purpose": "Displays a loading placeholder.",
-      "surface": "Props: shape (string, default \"rectangle\"), animation (string, default \"wave\"), borderRadius (string, default undefined), size (string, default undefined), width (string, default \"100%\"), height (string, default \"1rem\"). Emits: none. Slots: none.",
+      "surface": "Props: shape (string, default \"rectangle\"), animation (string, default \"wave\"), borderRadius (string, default undefined), size (string, default undefined), width (string, default \"100%\"), height (string, default \"1rem\"), plus inherited unstyled, dt, pt and ptOptions; native attributes reach the root. Emits: none. Slots: none.",
       "files": [
         "packages/vue/src/skeleton/BaseSkeleton.ts",
         "packages/vue/src/skeleton/Skeleton.vue",
