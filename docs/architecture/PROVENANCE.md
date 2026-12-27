@@ -967,3 +967,12 @@ Ticket #263 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, P
 - Angular and Vue pass `percentages` as cumulative raw sums and call the meter template or slot for every item, as their Prime baselines do.
 - Angular fixes the host height after the first render of a vertical meter, as PrimeNG does.
 - React registers the `metergroup` style key with structural CSS derived from `@primeuix/styles` 2.0.3 and exposes `aria-valuenow` as the raw sum, as PrimeReact does. Its template contexts preserve the pinned PrimeReact fields and PT uses PrimeReact's family-specific names.
+
+### Messages (#262, React only)
+
+Ticket #262 (spec #167) adds `UMessages` for React (`@ultimate/react/messages`), leaving 10 of the 11 historical Phase 4 `partial`/`missing` rows `complete` and row 10 (`ptOptions`) `partial` under ADR-080. The row-by-row record is `docs/architecture/research/phase4/batch2/messages-ticket-262.md`; the frozen report `messages.md` is unchanged. Angular and Vue remain `n/a` (PrimeNG removed plural `Messages` in v20 and PrimeVue does not ship it).
+
+- **Source class (ADR-064):** `packages/react/src/messages/messages.tsx` (`adapted` from `primereact-10.9.9:components/lib/messages/Messages.js` and `UIMessage.js`; uses `@ultimate/uix-motion`'s `createMotion` instead of `react-transition-group`, and `@ultimate/react-core`'s `createPassThrough` / `useComponentBase` per ADR-077 and ADR-085), `packages/react/src/messages/messages-style.ts` (`adapted` from `MessagesBase.js`), `packages/react/src/messages/messages-icons.tsx` (`adapted` from the `infocircle`, `exclamationtriangle` and `timescircle` icons), `packages/react/src/messages/index.ts` and `packages/react/src/messages/messages.spec.tsx` (`authored`).
+- **Manifest:** `docs/architecture/provenance/react.json`.
+- **Framework-local style (ADR-082):** only React ships a Messages family, so there is no stylesheet for the three frameworks to share.
+- **Reference defects not reproduced:** PrimeReact types `buttonIcon` while reading `buttonicon` (`createPassThrough` matches case-insensitively, so both work); `closeButtonProps` is absent from the API; class names emit `u-message*` matching `UMessage`.

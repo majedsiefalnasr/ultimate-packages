@@ -62,6 +62,7 @@ import { MENTION_METADATA } from "./records/mention";
 import { MENU_METADATA } from "./records/menu";
 import { MENUBAR_METADATA } from "./records/menubar";
 import { MESSAGE_METADATA } from "./records/message";
+import { MESSAGES_METADATA } from "./records/messages";
 import { METER_GROUP_METADATA } from "./records/meter-group";
 import { MULTI_SELECT_METADATA } from "./records/multi-select";
 import { MULTI_STATE_CHECKBOX_METADATA } from "./records/multi-state-checkbox";
@@ -170,6 +171,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   MENU_METADATA,
   MENUBAR_METADATA,
   MESSAGE_METADATA,
+  MESSAGES_METADATA,
   METER_GROUP_METADATA,
   MULTI_SELECT_METADATA,
   MULTI_STATE_CHECKBOX_METADATA,

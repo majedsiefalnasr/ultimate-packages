@@ -85,6 +85,7 @@ describe("whole-set validation (cross-record checks)", () => {
       "Menu",
       "Menubar",
       "Message",
+      "Messages",
       "MeterGroup",
       "MultiSelect",
       "MultiStateCheckbox",

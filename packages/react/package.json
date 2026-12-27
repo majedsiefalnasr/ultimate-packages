@@ -379,6 +379,11 @@
       "import": "./dist/message/index.mjs",
       "default": "./dist/message/index.mjs"
     },
+    "./messages": {
+      "types": "./dist/messages/index.d.mts",
+      "import": "./dist/messages/index.mjs",
+      "default": "./dist/messages/index.mjs"
+    },
     "./meter-group": {
       "types": "./dist/meter-group/index.d.mts",
       "import": "./dist/meter-group/index.mjs",

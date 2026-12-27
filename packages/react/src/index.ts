@@ -74,6 +74,7 @@ export * from "./galleria";
 export * from "./image";
 export * from "./inplace";
 export * from "./message";
+export * from "./messages";
 export * from "./meter-group";
 export * from "./panel";
 export * from "./progress-bar";

@@ -970,5 +970,59 @@
     "ultimateDestination": "packages/react/src/meter-group/meter-group-style.ts",
     "modificationStatus": "reference-derived",
     "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 metergroup, matching the Angular and Vue style modules (ticket #263)."
+  },
+  {
+    "originalPath": "components/lib/messages/Messages.js",
+    "ultimateDestination": "packages/react/src/messages/messages.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), from Messages.js: the collection, imperative API and remove matching. Uses createMotion instead of react-transition-group, and createPassThrough / useComponentBase (ADR-077, ADR-085). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/messages/UIMessage.js",
+    "ultimateDestination": "packages/react/src/messages/messages.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), from UIMessage.js: the single-message render, life timer, close button and icon slots. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/icons/infocircle/index.js",
+    "ultimateDestination": "packages/react/src/messages/messages-icons.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064) of the infocircle SVG paths as a private icon of UMessages. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/icons/exclamationtriangle/index.js",
+    "ultimateDestination": "packages/react/src/messages/messages-icons.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064) of the exclamationtriangle SVG paths as a private icon of UMessages. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/icons/timescircle/index.js",
+    "ultimateDestination": "packages/react/src/messages/messages-icons.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064) of the timescircle SVG paths as a private icon of UMessages. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/messages/MessagesBase.js",
+    "ultimateDestination": "packages/react/src/messages/messages-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064) of the class map and layout rules; colours and sizes come from the Aura message tokens (ADR-067). Framework-local under ADR-082: only React ships a Messages family, so there is no stylesheet to share. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/messages/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored barrel for @ultimate/react/messages. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/messages/messages.spec.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored unit tests for UMessages (React). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/messages/messages.stories.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored Storybook stories for UMessages (React). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
   }
 ]

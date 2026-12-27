@@ -213,8 +213,52 @@
       "title": "05 Chart: close the Phase 4 gap rows"
     },
     {
+      "number": 254,
+      "title": "08 Divider: close the Phase 4 gap rows"
+    },
+    {
+      "number": 255,
+      "title": "09 Editor: close the Phase 4 gap rows"
+    },
+    {
       "number": 256,
       "title": "10 Fluid: close the Phase 4 gap rows"
+    },
+    {
+      "number": 258,
+      "title": "12 ImageCompare: close the Phase 4 gap rows"
+    },
+    {
+      "number": 259,
+      "title": "13 InPlace: close the Phase 4 gap rows"
+    },
+    {
+      "number": 261,
+      "title": "15 Message: close the Phase 4 gap rows"
+    },
+    {
+      "number": 262,
+      "title": "16 Messages: close the Phase 4 gap rows"
+    },
+    {
+      "number": 263,
+      "title": "17 MeterGroup: close the Phase 4 gap rows"
+    },
+    {
+      "number": 264,
+      "title": "18 OrganizationChart: close the Phase 4 gap rows"
+    },
+    {
+      "number": 265,
+      "title": "19 ProgressBar: close the Phase 4 gap rows"
+    },
+    {
+      "number": 266,
+      "title": "20 ProgressSpinner: close the Phase 4 gap rows"
+    },
+    {
+      "number": 267,
+      "title": "21 Ripple: close the Phase 4 gap rows"
     }
   ],
   "ownership": [
@@ -437,6 +481,10 @@
     {
       "id": "package.ultimate.ng.dynamic-dialog",
       "tickets": [122]
+    },
+    {
+      "id": "package.ultimate.ng.editor",
+      "tickets": [255]
     },
     {
       "id": "package.ultimate.ng.fieldset",
@@ -859,6 +907,10 @@
       "tickets": [123]
     },
     {
+      "id": "package.ultimate.react.editor",
+      "tickets": [255]
+    },
+    {
       "id": "package.ultimate.react.fieldset",
       "tickets": [138]
     },
@@ -955,6 +1007,10 @@
       "tickets": [123]
     },
     {
+      "id": "package.ultimate.react.messages",
+      "tickets": [262]
+    },
+    {
       "id": "package.ultimate.react.meter-group",
       "tickets": [141]
     },
@@ -1013,6 +1069,10 @@
     {
       "id": "package.ultimate.react.rating",
       "tickets": [114]
+    },
+    {
+      "id": "package.ultimate.react.ripple",
+      "tickets": [267]
     },
     {
       "id": "package.ultimate.react.scroll-panel",
@@ -1113,6 +1173,10 @@
     {
       "id": "package.ultimate.react-core.base",
       "tickets": [149]
+    },
+    {
+      "id": "package.ultimate.react-core.config",
+      "tickets": [267]
     },
     {
       "id": "package.ultimate.react-core.confirmation",
@@ -1271,6 +1335,14 @@
       "tickets": [146]
     },
     {
+      "id": "package.ultimate.uix-styles.divider",
+      "tickets": [254]
+    },
+    {
+      "id": "package.ultimate.uix-styles.editor",
+      "tickets": [255]
+    },
+    {
       "id": "package.ultimate.uix-styles.root",
       "tickets": [146]
     },
@@ -1285,6 +1357,14 @@
     {
       "id": "package.ultimate.uix-styles.iftalabel",
       "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.imagecompare",
+      "tickets": [258]
+    },
+    {
+      "id": "package.ultimate.uix-styles.inplace",
+      "tickets": [259]
     },
     {
       "id": "package.ultimate.uix-styles.inputgroup",
@@ -1315,6 +1395,14 @@
       "tickets": [146]
     },
     {
+      "id": "package.ultimate.uix-styles.message",
+      "tickets": [261]
+    },
+    {
+      "id": "package.ultimate.uix-styles.ripple",
+      "tickets": [267]
+    },
+    {
       "id": "package.ultimate.uix-styles.knob",
       "tickets": [146]
     },
@@ -1335,8 +1423,20 @@
       "tickets": [146]
     },
     {
+      "id": "package.ultimate.uix-styles.organizationchart",
+      "tickets": [264]
+    },
+    {
       "id": "package.ultimate.uix-styles.paginator",
       "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressbar",
+      "tickets": [265]
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressspinner",
+      "tickets": [266]
     },
     {
       "id": "package.ultimate.uix-styles.table",
@@ -1517,6 +1617,10 @@
     {
       "id": "package.ultimate.vue.dynamic-dialog",
       "tickets": [124]
+    },
+    {
+      "id": "package.ultimate.vue.editor",
+      "tickets": [255]
     },
     {
       "id": "package.ultimate.vue.fieldset",
@@ -1785,6 +1889,10 @@
     {
       "id": "package.ultimate.vue-core.base",
       "tickets": [150]
+    },
+    {
+      "id": "package.ultimate.vue-core.config",
+      "tickets": [267]
     },
     {
       "id": "package.ultimate.vue-core.directive",

@@ -354,11 +354,19 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/component-metadata/test/editor.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/component-metadata/test/generate-api-docs.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/component-metadata/test/menu.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/component-metadata/test/messages.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -1077,6 +1085,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/e2e/editor.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/e2e/fluid.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -1090,6 +1102,10 @@
         },
         {
           "path": "packages/ng/e2e/fluid.spec.ts-snapshots/Ng-Fluid-Default-story-visual-regression-1-ng-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/e2e/focus-trap.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -2721,6 +2737,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/e2e/image-compare.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/e2e/menu.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -2806,6 +2826,10 @@
         },
         {
           "path": "packages/ng/e2e/paginator.spec.ts-snapshots/Ng-Paginator-Middle-Page-story-visual-regression-1-ng-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/e2e/progress-bar.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -2946,6 +2970,10 @@
         },
         {
           "path": "packages/ng/e2e/w2-menus-navigation.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/editor/ng-package.json",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3461,6 +3489,22 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/editor/editor-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/editor/editor.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/editor/editor.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/editor/editor.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/fieldset/fieldset.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -3506,6 +3550,10 @@
         },
         {
           "path": "packages/ng/src/fluid/fluid.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/focus-trap/focus-trap.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -3746,6 +3794,10 @@
         },
         {
           "path": "packages/ng/src/message/message.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/src/meter-group/meter-group-gaps.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4634,6 +4686,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/e2e/editor.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/e2e/gap-124-react-unchanged.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4691,6 +4747,14 @@
         },
         {
           "path": "packages/react/e2e/paginator.spec.tsx-snapshots/React-Paginator-Middle-Page-story-visual-regression-1-react-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/progress-bar.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/ripple.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5222,6 +5286,22 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/editor/editor-gaps.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/editor/editor.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/editor/editor.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/editor/editor.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/fieldset/fieldset.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -5255,6 +5335,10 @@
         },
         {
           "path": "packages/react/src/float-label/float-label.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/focus-trap/focus-trap.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5494,6 +5578,22 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/messages/messages.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/messages/messages.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/messages/messages.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/meter-group/meter-group-gaps.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/meter-group/meter-group.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -5675,6 +5775,18 @@
         },
         {
           "path": "packages/react/src/rating/rating.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/ripple/ripple.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/ripple/ripple.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/ripple/ripple.stories.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6035,6 +6147,14 @@
         },
         {
           "path": "packages/react-core/src/base/unstyled.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react-core/src/config/ultimate-config.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react-core/src/config/ultimate-config.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6668,6 +6788,14 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/divider.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/editor.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/exports.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -6681,6 +6809,14 @@
         },
         {
           "path": "packages/uix-styles/test/iftalabel.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/imagecompare.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/inplace.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6704,7 +6840,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/message.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/organizationchart.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/paginator.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/progressbar.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/progressspinner.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6713,6 +6865,10 @@
         },
         {
           "path": "packages/uix-styles/test/rating.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/ripple.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -7268,6 +7424,10 @@
         },
         {
           "path": "packages/vue/e2e/divider.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/e2e/editor.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -8943,6 +9103,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/e2e/image-compare.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/e2e/menu.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -9000,6 +9164,10 @@
         },
         {
           "path": "packages/vue/e2e/paginator.spec.ts-snapshots/Vue-Paginator-Middle-Page-story-visual-regression-1-vue-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/e2e/progress-bar.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9527,6 +9695,22 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/editor/editor-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/editor/editor.api.mdx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/editor/editor.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/editor/editor.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/fieldset/fieldset.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -9572,6 +9756,10 @@
         },
         {
           "path": "packages/vue/src/fluid/fluid.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/focus-trap/focus-trap.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9835,6 +10023,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/src/meter-group/meter-group-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/src/meter-group/meter-group.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -10012,6 +10204,10 @@
         },
         {
           "path": "packages/vue/src/rating/rating.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/ripple/ripple.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -10419,6 +10615,14 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue-core/src/config/ultimate-config.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue-core/src/config/ultimate-config.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue-core/src/directive/base-directive.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -10638,10 +10842,12 @@
         "packages/component-metadata/src/records/dock.ts",
         "packages/component-metadata/src/records/drawer.ts",
         "packages/component-metadata/src/records/dynamic-dialog.ts",
+        "packages/component-metadata/src/records/editor.ts",
         "packages/component-metadata/src/records/fieldset.ts",
         "packages/component-metadata/src/records/file-upload.ts",
         "packages/component-metadata/src/records/float-label.ts",
         "packages/component-metadata/src/records/fluid.ts",
+        "packages/component-metadata/src/records/focus-trap.ts",
         "packages/component-metadata/src/records/galleria.ts",
         "packages/component-metadata/src/records/icon-field.ts",
         "packages/component-metadata/src/records/ifta-label.ts",
@@ -10665,6 +10871,7 @@
         "packages/component-metadata/src/records/menu.ts",
         "packages/component-metadata/src/records/menubar.ts",
         "packages/component-metadata/src/records/message.ts",
+        "packages/component-metadata/src/records/messages.ts",
         "packages/component-metadata/src/records/meter-group.ts",
         "packages/component-metadata/src/records/multi-select.ts",
         "packages/component-metadata/src/records/multi-state-checkbox.ts",
@@ -11237,6 +11444,23 @@
         "id": "package.ultimate.ng.dynamic-dialog",
         "tickets": [
           122
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.ng.editor",
+      "package": "package.ultimate.ng",
+      "name": "editor",
+      "files": [
+        "packages/ng/src/editor/editor-style.ts",
+        "packages/ng/src/editor/editor.ts",
+        "packages/ng/src/editor/index.ts",
+        "packages/ng/src/editor/load-editor.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.ng.editor",
+        "tickets": [
+          255
         ]
       }
     },
@@ -12929,6 +13153,23 @@
       }
     },
     {
+      "id": "package.ultimate.react.editor",
+      "package": "package.ultimate.react",
+      "name": "editor",
+      "files": [
+        "packages/react/src/editor/editor-style.ts",
+        "packages/react/src/editor/editor.tsx",
+        "packages/react/src/editor/index.ts",
+        "packages/react/src/editor/load-editor.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.react.editor",
+        "tickets": [
+          255
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.react.fieldset",
       "package": "package.ultimate.react",
       "name": "fieldset",
@@ -13314,6 +13555,23 @@
       }
     },
     {
+      "id": "package.ultimate.react.messages",
+      "package": "package.ultimate.react",
+      "name": "messages",
+      "files": [
+        "packages/react/src/messages/index.ts",
+        "packages/react/src/messages/messages-icons.tsx",
+        "packages/react/src/messages/messages-style.ts",
+        "packages/react/src/messages/messages.tsx"
+      ],
+      "coverage": {
+        "id": "package.ultimate.react.messages",
+        "tickets": [
+          262
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.react.meter-group",
       "package": "package.ultimate.react",
       "name": "meter-group",
@@ -13552,6 +13810,22 @@
         "id": "package.ultimate.react.rating",
         "tickets": [
           114
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.react.ripple",
+      "package": "package.ultimate.react",
+      "name": "ripple",
+      "files": [
+        "packages/react/src/ripple/index.ts",
+        "packages/react/src/ripple/ripple-style.ts",
+        "packages/react/src/ripple/ripple.tsx"
+      ],
+      "coverage": {
+        "id": "package.ultimate.react.ripple",
+        "tickets": [
+          267
         ]
       }
     },
@@ -13960,6 +14234,20 @@
       }
     },
     {
+      "id": "package.ultimate.react-core.config",
+      "package": "package.ultimate.react-core",
+      "name": "config",
+      "files": [
+        "packages/react-core/src/config/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.react-core.config",
+        "tickets": [
+          267
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.react-core.confirmation",
       "package": "package.ultimate.react-core",
       "name": "confirmation",
@@ -14199,6 +14487,7 @@
         "packages/themes/src/presets/aura/divider.ts",
         "packages/themes/src/presets/aura/dock.ts",
         "packages/themes/src/presets/aura/drawer.ts",
+        "packages/themes/src/presets/aura/editor.ts",
         "packages/themes/src/presets/aura/fieldset.ts",
         "packages/themes/src/presets/aura/file-upload.ts",
         "packages/themes/src/presets/aura/float-label.ts",
@@ -14236,6 +14525,7 @@
         "packages/themes/src/presets/aura/progress-spinner.ts",
         "packages/themes/src/presets/aura/radio-button.ts",
         "packages/themes/src/presets/aura/rating.ts",
+        "packages/themes/src/presets/aura/ripple.ts",
         "packages/themes/src/presets/aura/scroll-panel.ts",
         "packages/themes/src/presets/aura/select-button.ts",
         "packages/themes/src/presets/aura/select.ts",
@@ -14652,6 +14942,34 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.divider",
+      "package": "package.ultimate.uix-styles",
+      "name": "divider",
+      "files": [
+        "packages/uix-styles/src/divider/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.divider",
+        "tickets": [
+          254
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.editor",
+      "package": "package.ultimate.uix-styles",
+      "name": "editor",
+      "files": [
+        "packages/uix-styles/src/editor/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.editor",
+        "tickets": [
+          255
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.floatlabel",
       "package": "package.ultimate.uix-styles",
       "name": "floatlabel",
@@ -14694,6 +15012,20 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.imagecompare",
+      "package": "package.ultimate.uix-styles",
+      "name": "imagecompare",
+      "files": [
+        "packages/uix-styles/src/imagecompare/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.imagecompare",
+        "tickets": [
+          258
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.root",
       "package": "package.ultimate.uix-styles",
       "name": "root",
@@ -14705,6 +15037,20 @@
         "id": "package.ultimate.uix-styles.root",
         "tickets": [
           146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.inplace",
+      "package": "package.ultimate.uix-styles",
+      "name": "inplace",
+      "files": [
+        "packages/uix-styles/src/inplace/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.inplace",
+        "tickets": [
+          259
         ]
       }
     },
@@ -14779,6 +15125,34 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.message",
+      "package": "package.ultimate.uix-styles",
+      "name": "message",
+      "files": [
+        "packages/uix-styles/src/message/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.message",
+        "tickets": [
+          261
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.organizationchart",
+      "package": "package.ultimate.uix-styles",
+      "name": "organizationchart",
+      "files": [
+        "packages/uix-styles/src/organizationchart/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.organizationchart",
+        "tickets": [
+          264
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.paginator",
       "package": "package.ultimate.uix-styles",
       "name": "paginator",
@@ -14789,6 +15163,34 @@
         "id": "package.ultimate.uix-styles.paginator",
         "tickets": [
           146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressbar",
+      "package": "package.ultimate.uix-styles",
+      "name": "progressbar",
+      "files": [
+        "packages/uix-styles/src/progressbar/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.progressbar",
+        "tickets": [
+          265
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressspinner",
+      "package": "package.ultimate.uix-styles",
+      "name": "progressspinner",
+      "files": [
+        "packages/uix-styles/src/progressspinner/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.progressspinner",
+        "tickets": [
+          266
         ]
       }
     },
@@ -14817,6 +15219,20 @@
         "id": "package.ultimate.uix-styles.rating",
         "tickets": [
           146
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.ripple",
+      "package": "package.ultimate.uix-styles",
+      "name": "ripple",
+      "files": [
+        "packages/uix-styles/src/ripple/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.ripple",
+        "tickets": [
+          267
         ]
       }
     },
@@ -14970,6 +15386,7 @@
         "packages/uix-utils/src/dom/methods/getCursorOffset.ts",
         "packages/uix-utils/src/dom/methods/getFirstFocusableElement.ts",
         "packages/uix-utils/src/dom/methods/getFocusableElements.ts",
+        "packages/uix-utils/src/dom/methods/getFocusTrapBoundary.ts",
         "packages/uix-utils/src/dom/methods/getHeight.ts",
         "packages/uix-utils/src/dom/methods/getHiddenElementDimensions.ts",
         "packages/uix-utils/src/dom/methods/getHiddenElementOuterHeight.ts",
@@ -15735,6 +16152,24 @@
       }
     },
     {
+      "id": "package.ultimate.vue.editor",
+      "package": "package.ultimate.vue",
+      "name": "editor",
+      "files": [
+        "packages/vue/src/editor/BaseEditor.ts",
+        "packages/vue/src/editor/editor-style.ts",
+        "packages/vue/src/editor/Editor.vue",
+        "packages/vue/src/editor/index.ts",
+        "packages/vue/src/editor/load-editor.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.vue.editor",
+        "tickets": [
+          255
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.vue.fieldset",
       "package": "package.ultimate.vue",
       "name": "fieldset",
@@ -16426,6 +16861,7 @@
       "name": "ripple",
       "files": [
         "packages/vue/src/ripple/index.ts",
+        "packages/vue/src/ripple/ripple-style.ts",
         "packages/vue/src/ripple/ripple.ts"
       ],
       "coverage": {
@@ -16884,6 +17320,20 @@
         "id": "package.ultimate.vue-core.base",
         "tickets": [
           150
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.vue-core.config",
+      "package": "package.ultimate.vue-core",
+      "name": "config",
+      "files": [
+        "packages/vue-core/src/config/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.vue-core.config",
+        "tickets": [
+          267
         ]
       }
     },
@@ -17781,6 +18231,17 @@
       }
     },
     {
+      "id": "package.ultimate.ng:./editor",
+      "package": "package.ultimate.ng",
+      "subpath": "./editor",
+      "source": "packages/ng/src/editor/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/types/ultimate-ng-editor.d.ts",
+        "default": "./dist/fesm2022/ultimate-ng-editor.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.ng:./fieldset",
       "package": "package.ultimate.ng",
       "subpath": "./fieldset",
@@ -18215,6 +18676,18 @@
       }
     },
     {
+      "id": "package.ultimate.react:./ripple",
+      "package": "package.ultimate.react",
+      "subpath": "./ripple",
+      "source": "packages/react/src/ripple/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/ripple/index.d.mts",
+        "import": "./dist/ripple/index.mjs",
+        "default": "./dist/ripple/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.react:./slider",
       "package": "package.ultimate.react",
       "subpath": "./slider",
@@ -18623,6 +19096,18 @@
       }
     },
     {
+      "id": "package.ultimate.react:./editor",
+      "package": "package.ultimate.react",
+      "subpath": "./editor",
+      "source": "packages/react/src/editor/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/editor/index.d.mts",
+        "import": "./dist/editor/index.mjs",
+        "default": "./dist/editor/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.react:./context-menu",
       "package": "package.ultimate.react",
       "subpath": "./context-menu",
@@ -18848,6 +19333,18 @@
         "types": "./dist/message/index.d.mts",
         "import": "./dist/message/index.mjs",
         "default": "./dist/message/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.react:./messages",
+      "package": "package.ultimate.react",
+      "subpath": "./messages",
+      "source": "packages/react/src/messages/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/messages/index.d.mts",
+        "import": "./dist/messages/index.mjs",
+        "default": "./dist/messages/index.mjs"
       }
     },
     {
@@ -19271,6 +19768,18 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./imagecompare",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./imagecompare",
+      "source": "packages/uix-styles/src/imagecompare/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/imagecompare/index.d.mts",
+        "import": "./dist/imagecompare/index.mjs",
+        "default": "./dist/imagecompare/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./inputgroup",
       "package": "package.ultimate.uix-styles",
       "subpath": "./inputgroup",
@@ -19439,6 +19948,18 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./ripple",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./ripple",
+      "source": "packages/uix-styles/src/ripple/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/ripple/index.d.mts",
+        "import": "./dist/ripple/index.mjs",
+        "default": "./dist/ripple/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./textarea",
       "package": "package.ultimate.uix-styles",
       "subpath": "./textarea",
@@ -19460,6 +19981,90 @@
         "types": "./dist/virtualscroller/index.d.mts",
         "import": "./dist/virtualscroller/index.mjs",
         "default": "./dist/virtualscroller/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./progressbar",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./progressbar",
+      "source": "packages/uix-styles/src/progressbar/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/progressbar/index.d.mts",
+        "import": "./dist/progressbar/index.mjs",
+        "default": "./dist/progressbar/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./divider",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./divider",
+      "source": "packages/uix-styles/src/divider/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/divider/index.d.mts",
+        "import": "./dist/divider/index.mjs",
+        "default": "./dist/divider/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./editor",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./editor",
+      "source": "packages/uix-styles/src/editor/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/editor/index.d.mts",
+        "import": "./dist/editor/index.mjs",
+        "default": "./dist/editor/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./message",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./message",
+      "source": "packages/uix-styles/src/message/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/message/index.d.mts",
+        "import": "./dist/message/index.mjs",
+        "default": "./dist/message/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./organizationchart",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./organizationchart",
+      "source": "packages/uix-styles/src/organizationchart/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/organizationchart/index.d.mts",
+        "import": "./dist/organizationchart/index.mjs",
+        "default": "./dist/organizationchart/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./progressspinner",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./progressspinner",
+      "source": "packages/uix-styles/src/progressspinner/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/progressspinner/index.d.mts",
+        "import": "./dist/progressspinner/index.mjs",
+        "default": "./dist/progressspinner/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./inplace",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./inplace",
+      "source": "packages/uix-styles/src/inplace/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/inplace/index.d.mts",
+        "import": "./dist/inplace/index.mjs",
+        "default": "./dist/inplace/index.mjs"
       }
     },
     {
@@ -20216,6 +20821,18 @@
         "types": "./dist/drawer/index.d.mts",
         "import": "./dist/drawer/index.mjs",
         "default": "./dist/drawer/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.vue:./editor",
+      "package": "package.ultimate.vue",
+      "subpath": "./editor",
+      "source": "packages/vue/src/editor/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/editor/index.d.mts",
+        "import": "./dist/editor/index.mjs",
+        "default": "./dist/editor/index.mjs"
       }
     },
     {
@@ -21039,6 +21656,11 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.ng.editor",
+      "batch": "#255",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.ng.fieldset",
       "batch": "#137",
       "reason": "Detailed inventory coverage pending owning ticket"
@@ -21564,6 +22186,11 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.react.editor",
+      "batch": "#255",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.react.fieldset",
       "batch": "#138",
       "reason": "Detailed inventory coverage pending owning ticket"
@@ -21684,6 +22311,11 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.react.messages",
+      "batch": "#262",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.react.meter-group",
       "batch": "#141",
       "reason": "Detailed inventory coverage pending owning ticket"
@@ -21756,6 +22388,11 @@
     {
       "id": "package.ultimate.react.rating",
       "batch": "#114",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.react.ripple",
+      "batch": "#267",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
@@ -21881,6 +22518,11 @@
     {
       "id": "package.ultimate.react-core.base",
       "batch": "#149",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.react-core.config",
+      "batch": "#267",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
@@ -22084,6 +22726,16 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.uix-styles.divider",
+      "batch": "#254",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.editor",
+      "batch": "#255",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.uix-styles.floatlabel",
       "batch": "#146",
       "reason": "Detailed inventory coverage pending owning ticket"
@@ -22099,8 +22751,18 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.uix-styles.imagecompare",
+      "batch": "#258",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.uix-styles.root",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.inplace",
+      "batch": "#259",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
@@ -22129,8 +22791,28 @@
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
+      "id": "package.ultimate.uix-styles.message",
+      "batch": "#261",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.organizationchart",
+      "batch": "#264",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
       "id": "package.ultimate.uix-styles.paginator",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressbar",
+      "batch": "#265",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressspinner",
+      "batch": "#266",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
@@ -22141,6 +22823,11 @@
     {
       "id": "package.ultimate.uix-styles.rating",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.ripple",
+      "batch": "#267",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
@@ -22386,6 +23073,11 @@
     {
       "id": "package.ultimate.vue.dynamic-dialog",
       "batch": "#124",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.vue.editor",
+      "batch": "#255",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {
@@ -22721,6 +23413,11 @@
     {
       "id": "package.ultimate.vue-core.base",
       "batch": "#150",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.vue-core.config",
+      "batch": "#267",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

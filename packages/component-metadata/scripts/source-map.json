@@ -368,6 +368,9 @@
     "react": ["packages/react/src/message/message.tsx"],
     "vue": ["packages/vue/src/message/BaseMessage.ts", "packages/vue/src/message/Message.vue"]
   },
+  "Messages": {
+    "react": ["packages/react/src/messages/messages.tsx"]
+  },
   "MeterGroup": {
     "ng": ["packages/ng/src/meter-group/meter-group.ts"],
     "react": ["packages/react/src/meter-group/meter-group.tsx"],

@@ -58,6 +58,7 @@ export default defineConfig({
     "mention/index": "src/mention/index.ts",
     "menubar/index": "src/menubar/index.ts",
     "message/index": "src/message/index.ts",
+    "messages/index": "src/messages/index.ts",
     "meter-group/index": "src/meter-group/index.ts",
     "multi-select/index": "src/multi-select/index.ts",
     "multi-state-checkbox/index": "src/multi-state-checkbox/index.ts",
