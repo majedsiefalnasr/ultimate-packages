@@ -38,6 +38,19 @@ describe("USteps function-valued item fields", () => {
     expect(wrapper.findAll(".u-steps-item-label").map((el) => el.text())).toEqual(["A", "C"]);
     expect(wrapper.findAll("a")[1].attributes("aria-disabled")).toBe("true");
   });
+
+  it("hides a step whose visible function returns a falsy value, as PrimeVue does", () => {
+    const wrapper = mount(USteps, {
+      props: {
+        model: [
+          { label: "A", visible: () => undefined },
+          { label: "B", visible: () => 0 },
+          { label: "C" },
+        ],
+      },
+    });
+    expect(wrapper.findAll(".u-steps-item-label").map((el) => el.text())).toEqual(["C"]);
+  });
 });
 
 describe("USteps item slot, class and style", () => {
@@ -61,6 +74,120 @@ describe("USteps item slot, class and style", () => {
     expect(link.text()).toBe("A true");
     await link.trigger("click");
     expect(command).toHaveBeenCalledTimes(1);
+  });
+
+  it("runs a step once when the slot calls the props.action handlers itself", async () => {
+    const command = vi.fn();
+    const wrapper = mount(USteps, {
+      attachTo: document.body,
+      props: {
+        model: [
+          { label: "A", command },
+          { label: "B", command },
+          { label: "C", command },
+        ],
+        readonly: false,
+      },
+      slots: {
+        item: ({
+          label,
+          props,
+        }: {
+          label: string;
+          props: {
+            action: {
+              onClick: (event: Event) => void;
+              onKeyDown: (event: Event) => void;
+              tabindex: number;
+            };
+          };
+        }) =>
+          h(
+            "button",
+            {
+              tabindex: props.action.tabindex,
+              onClick: props.action.onClick,
+              onKeydown: props.action.onKeyDown,
+            },
+            label
+          ),
+      },
+    });
+    const buttons = wrapper.findAll("button");
+
+    await buttons[1].trigger("click");
+    expect(command).toHaveBeenCalledTimes(1);
+
+    (buttons[0].element as HTMLButtonElement).focus();
+    await buttons[0].trigger("keydown", { code: "ArrowRight" });
+    expect(document.activeElement).toBe(buttons[1].element);
+    wrapper.unmount();
+  });
+
+  it("exposes working onClick and onKeyDown on the slot's props.action, as PrimeVue does", () => {
+    const command = vi.fn();
+    const actions: { onClick: (e: Event) => void; onKeyDown: (e: Event) => void }[] = [];
+    mount(USteps, {
+      props: { model: [{ label: "A", command }], readonly: false },
+      slots: {
+        item: ({ props }: { props: { action: (typeof actions)[number] } }) => {
+          actions.push(props.action);
+          return h("span", "A");
+        },
+      },
+    });
+
+    actions[0].onClick(new MouseEvent("click"));
+    expect(command).toHaveBeenCalledTimes(1);
+    expect(actions[0].onKeyDown).toBeTypeOf("function");
+  });
+
+  it("runs a step once when the slot also binds the props.action handlers", async () => {
+    const command = vi.fn();
+    const wrapper = mount(USteps, {
+      attachTo: document.body,
+      props: {
+        model: [
+          { label: "A", command },
+          { label: "B", command },
+          { label: "C", command },
+        ],
+        readonly: false,
+      },
+      slots: {
+        item: ({
+          label,
+          props,
+        }: {
+          label: string;
+          props: {
+            action: {
+              onClick: (event: Event) => void;
+              onKeyDown: (event: Event) => void;
+              tabindex: number;
+            };
+          };
+        }) =>
+          h(
+            "button",
+            {
+              tabindex: props.action.tabindex,
+              onClick: props.action.onClick,
+              onKeydown: props.action.onKeyDown,
+            },
+            label
+          ),
+      },
+    });
+    const buttons = wrapper.findAll("button");
+
+    await buttons[1].trigger("click");
+    expect(command).toHaveBeenCalledTimes(1);
+
+    (buttons[0].element as HTMLButtonElement).focus();
+    await buttons[0].trigger("keydown", { code: "ArrowRight" });
+    expect(document.activeElement).toBe(buttons[1].element);
+    wrapper.unmount();
   });
 
   it("applies item.class and item.style to the step", () => {

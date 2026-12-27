@@ -23,14 +23,7 @@
           :label="labelOf(item)"
           :props="slotProps(item, index)"
         />
-        <a
-          v-else
-          :href="item.url || '#'"
-          :class="cx('itemLink')"
-          :tabindex="index === tabStop ? 0 : -1"
-          :aria-disabled="isItemDisabled(item, index)"
-          v-bind="ptm('itemLink', itemContext(item, index))"
-        >
+        <a v-else v-bind="linkProps(item, index)">
           <span :class="cx('itemNumber')" v-bind="ptm('itemNumber', itemContext(item, index))">{{
             index + 1
           }}</span>
@@ -72,6 +65,10 @@ export default {
       // Model index of the step that last received focus, while focus stays in the list.
       focusedIndex: null,
     };
+  },
+  created() {
+    // A slot that binds `props.action` sees each event again as it bubbles to the list.
+    this.handledEvents = new WeakSet();
   },
   computed: {
     visibleSteps() {
@@ -120,19 +117,26 @@ export default {
         action.tabIndex = step.index === this.tabStop ? 0 : -1;
       });
     },
+    // Shared by the default link and the slot's `props.action`.
+    linkProps(item, index) {
+      return mergeProps(
+        {
+          class: this.cx("itemLink"),
+          href: item.url || "#",
+          tabindex: index === this.tabStop ? 0 : -1,
+          "aria-disabled": this.isItemDisabled(item, index),
+        },
+        this.ptm("itemLink", this.itemContext(item, index))
+      );
+    },
     slotProps(item, index) {
       const context = this.itemContext(item, index);
       return {
-        action: mergeProps(
-          {
-            class: this.cx("itemLink"),
-            href: item.url || "#",
-            tabindex: index === this.tabStop ? 0 : -1,
-            "data-u-steps-action": "",
-            "aria-disabled": this.isItemDisabled(item, index),
-          },
-          this.ptm("itemLink", context)
-        ),
+        action: mergeProps(this.linkProps(item, index), {
+          "data-u-steps-action": "",
+          onClick: (event) => this.onItemClick(event, item, index),
+          onKeyDown: (event) => this.onKeydown(event),
+        }),
         step: mergeProps({ class: this.cx("itemNumber") }, this.ptm("itemNumber", context)),
         label: mergeProps({ class: this.cx("itemLabel") }, this.ptm("itemLabel", context)),
       };
@@ -141,7 +145,8 @@ export default {
       return typeof field === "function" ? field() : field;
     },
     isVisible(item) {
-      return this.resolveField(item.visible) !== false;
+      // As PrimeVue: a function's result is read for truthiness, a plain value hides only on false.
+      return typeof item.visible === "function" ? !!item.visible() : item.visible !== false;
     },
     labelOf(item) {
       return this.resolveField(item.label);
@@ -163,7 +168,10 @@ export default {
       };
     },
     onKeydown(event) {
-      const links = Array.from(event.currentTarget.children, (li) => this.stepAction(li));
+      if (this.handledEvents.has(event)) return;
+      this.handledEvents.add(event);
+      const list = this.$el.querySelector("ol");
+      const links = Array.from(list.children, (li) => this.stepAction(li));
       const current = links.indexOf(document.activeElement);
       // Keys pressed elsewhere in slot content, such as an input, stay with that content.
       if (current < 0) return;
@@ -211,6 +219,8 @@ export default {
         event.target.closest("input, textarea, select, [contenteditable]")
       )
         return;
+      if (this.handledEvents.has(event)) return;
+      this.handledEvents.add(event);
       if (this.readonly || this.resolveField(item.disabled)) {
         event.preventDefault();
         return;
