@@ -703,7 +703,21 @@ Ticket #269 ([Skeleton](https://github.com/majedsiefalnasr/ultimate-packages/iss
 - Angular, React and Vue gained `pt`/`ptOptions` on the root; React and Vue forward native root attributes; React gained `unstyled`.
 - Angular now drops the inline sizing when `unstyled`, as PrimeNG 21.1.9 does. React and Vue keep it, as PrimeReact and PrimeVue do.
 - The structural CSS moved to `@ultimate/uix-styles/skeleton` (ADR-082), so React now uses the Aura `skeleton.*` tokens instead of fixed colors.
-- COPY (ADR-064): the Angular and React components, the Vue component and base props, and the shared stylesheet. REFERENCE: the React class map. Sources: PrimeNG 21.1.9, PrimeReact 10.9.9, PrimeVue 4.5.5 and `@primeuix/styles` 2.0.3, per the manifests in `provenance/`.
+- Row 12 (`ptOptions`) is forwarded and stays P until a global `pt` source exists (ADR-080).
+- React merges a `pt` style inside the component, because `useMergeProps` replaces `style`; React renders no `children`.
+
+#### Source comparison (ADR-064)
+
+Comparison against the pinned archives (`primeng-21.1.9`, `primereact-10.9.9`, `primevue-4.5.5`, and `@primeuix/styles` 2.0.3).
+
+| Ultimate file                                   | Source class | Comparison                                                                                                                                                                                                         |
+| ----------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/ng/src/skeleton/skeleton.ts`          | COPY         | Keeps `packages/primeng/src/skeleton/skeleton.ts` empty template, host bindings, inputs, `containerStyle` branching and `ptms` call; rewritten with signal inputs (`styleClass`, `data-p` and the module omitted). |
+| `packages/react/src/skeleton/skeleton.tsx`      | COPY         | Keeps `components/lib/skeleton/Skeleton.js` sizing branch and `mergeProps` order on one `aria-hidden` div; rewritten in TypeScript.                                                                                |
+| `packages/react/src/skeleton/skeleton-style.ts` | REFERENCE    | Shares only the class-name facts of `components/lib/skeleton/SkeletonBase.js`; the CSS comes from `@ultimate/uix-styles/skeleton` (ADR-082).                                                                       |
+| `packages/vue/src/skeleton/Skeleton.vue`        | COPY         | Keeps `packages/primevue/src/skeleton/Skeleton.vue` single div, `inheritAttrs: false`, `ptmi('root')` and `containerStyle`; drops `data-p` and `styleClass`.                                                       |
+| `packages/vue/src/skeleton/BaseSkeleton.ts`     | COPY         | Keeps the props and defaults of `packages/primevue/src/skeleton/BaseSkeleton.vue` in a factory on `createBaseComponent`.                                                                                           |
+| `packages/uix-styles/src/skeleton/index.ts`     | COPY         | `@primeuix/styles` 2.0.3 `src/skeleton/index.ts` rules with selectors adapted to Ultimate's DOM (`packages/themes/test/utils/g3a-port.mjs`).                                                                       |
 
 ### L0b Divider source disclosure
 

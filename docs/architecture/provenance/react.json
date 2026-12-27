@@ -1029,12 +1029,12 @@
     "originalPath": "components/lib/skeleton/Skeleton.js",
     "ultimateDestination": "packages/react/src/skeleton/skeleton.tsx",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeReact 10.9.9 Skeleton's size-or-width/height style branching and the mergeProps order (component attributes, then other props, then ptm('root')) on a single self-closing div with aria-hidden. Rewritten in TypeScript on useComponentBase and createPassThrough; does not declare children."
+    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeReact 10.9.9 Skeleton's size-or-width/height style branching and the mergeProps order (component attributes, then other props, then ptm('root')) on a single self-closing div with aria-hidden. Rewritten in TypeScript on useComponentBase and createPassThrough; does not declare children. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
   },
   {
     "originalPath": "components/lib/skeleton/SkeletonBase.js",
     "ultimateDestination": "packages/react/src/skeleton/skeleton-style.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, #269). Only the class-name facts (shape and animation modifiers) are shared; the CSS is imported from @ultimate/uix-styles/skeleton (ADR-082)."
+    "modificationDescription": "REFERENCE (ADR-064, #269). Only the class-name facts (shape and animation modifiers) are shared; the CSS is imported from @ultimate/uix-styles/skeleton (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
   }
 ]

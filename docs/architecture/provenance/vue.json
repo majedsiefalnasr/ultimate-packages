@@ -1647,12 +1647,12 @@
     "originalPath": "packages/primevue/src/skeleton/Skeleton.vue",
     "ultimateDestination": "packages/vue/src/skeleton/Skeleton.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeVue 4.5.5 Skeleton's single aria-hidden div, inheritAttrs: false, ptmi('root') binding and the containerStyle computed. Drops data-p and styleClass."
+    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeVue 4.5.5 Skeleton's single aria-hidden div, inheritAttrs: false, ptmi('root') binding and the containerStyle computed. Drops data-p and styleClass. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
   },
   {
     "originalPath": "packages/primevue/src/skeleton/BaseSkeleton.vue",
     "ultimateDestination": "packages/vue/src/skeleton/BaseSkeleton.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeVue 4.5.5 BaseSkeleton's props and defaults; rewritten as a factory on createBaseComponent."
+    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeVue 4.5.5 BaseSkeleton's props and defaults; rewritten as a factory on createBaseComponent. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
   }
 ]
