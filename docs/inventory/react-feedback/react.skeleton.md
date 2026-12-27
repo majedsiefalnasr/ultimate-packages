@@ -10,7 +10,7 @@ Displays a loading placeholder.
 
 ## Framework surface
 
-USkeleton is forwardRef<HTMLDivElement>; USkeletonProps shape="rectangle" or "circle", animation="wave" or "none", borderRadius, size, width="100%", height="1rem", className. A truthy size overrides width and height; root is aria-hidden. skeletonStyleModule is source-only. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt.
+USkeleton is forwardRef<HTMLDivElement>; USkeletonProps shape="rectangle" or "circle", animation="wave" or "none", borderRadius, size, width="100%", height="1rem", className, unstyled, pt, ptOptions; remaining div attributes reach the root. A truthy size overrides width and height; root is aria-hidden. skeletonStyleModule is source-only. Styled using useComponentBase with css from @ultimate/uix-styles/skeleton and Aura skeleton tokens; there is no per-instance dt.
 
 ## Public exports
 
