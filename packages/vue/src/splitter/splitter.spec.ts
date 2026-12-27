@@ -194,31 +194,54 @@ describe("USplitter", () => {
     localStorage.clear();
   });
 
-  it("applies changed configured sizes even when matching stored state exists", async () => {
+  it("keeps the saved sizes when the configured sizes change", async () => {
     sessionStorage.setItem("split-config", "[80,20]");
     const wrapper = mount(USplitter, {
       props: { panels: [{}, {}], stateKey: "split-config" },
     });
-    await wrapper.vm.$nextTick();
-    expect(basisOf(wrapper)).toEqual([80, 20]);
-
     await wrapper.setProps({ panels: [{ size: 30 }, { size: 70 }] });
-    expect(basisOf(wrapper)).toEqual([30, 70]);
+    expect(basisOf(wrapper)).toEqual([80, 20]);
     sessionStorage.clear();
   });
 
-  it("resetState reapplies the configured sizes even when stored state exists", async () => {
+  it("applies changed configured sizes without a stateKey", async () => {
+    const wrapper = mount(USplitter, { props: { panels: [{}, {}] } });
+    await wrapper.setProps({ panels: [{ size: 30 }, { size: 70 }] });
+    expect(basisOf(wrapper)).toEqual([30, 70]);
+  });
+
+  it("restores the saved sizes when the panels arrive after mount", async () => {
+    sessionStorage.setItem("split-late", "[70,30]");
+    const wrapper = mount(USplitter, { props: { panels: [], stateKey: "split-late" } });
+    await wrapper.setProps({ panels: [{}, {}] });
+    expect(basisOf(wrapper)).toEqual([70, 30]);
+    sessionStorage.clear();
+  });
+
+  it("resetState reloads the saved sizes, or the configured ones without any", async () => {
     sessionStorage.setItem("split-reset", "[80,20]");
     const wrapper = mount(USplitter, {
       props: { panels: [{ size: 30 }, { size: 70 }], stateKey: "split-reset" },
     });
+    const { resetState } = wrapper.vm as unknown as { resetState(): void };
+    await wrapper.vm.$nextTick();
+    resetState();
     await wrapper.vm.$nextTick();
     expect(basisOf(wrapper)).toEqual([80, 20]);
 
-    (wrapper.vm as unknown as { resetState(): void }).resetState();
+    sessionStorage.clear();
+    resetState();
     await wrapper.vm.$nextTick();
     expect(basisOf(wrapper)).toEqual([30, 70]);
-    sessionStorage.clear();
+  });
+
+  it("stops a tap on the gutter from also emitting mouse events", () => {
+    const wrapper = mount(USplitter, { props: { panels: [{}, {}] } });
+    const event = new Event("touchstart", { bubbles: true, cancelable: true });
+    Object.defineProperty(event, "changedTouches", { value: [{ pageX: 0, pageY: 0 }] });
+    wrapper.find(".u-splitter-gutter").element.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    wrapper.unmount();
   });
 
   it("ignores pointer movement when the splitter has no measurable size", () => {

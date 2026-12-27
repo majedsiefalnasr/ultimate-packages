@@ -355,22 +355,49 @@ describe("USplitter", () => {
     expect(basisOf(second.container)).toContain("60%");
   });
 
-  it("applies changed configured sizes even when matching stored state exists", () => {
-    sessionStorage.setItem("k", "[80,20]");
-    const { container, rerender } = render(
-      <USplitter panels={[{ content: "A" }, { content: "B" }]} stateKey="k" />
-    );
-    expect(basisOf(container)).toContain("80%");
-    rerender(
-      <USplitter
-        panels={[
-          { content: "A", size: 30 },
-          { content: "B", size: 70 },
-        ]}
-        stateKey="k"
-      />
-    );
+  const sized = [
+    { content: "A", size: 30 },
+    { content: "B", size: 70 },
+  ];
+
+  it("applies changed configured sizes", () => {
+    const { container, rerender } = render(<USplitter panels={two} />);
+    rerender(<USplitter panels={sized} />);
     expect(basisOf(container)).toContain("30%");
+  });
+
+  it("keeps the saved sizes when the configured sizes change", () => {
+    sessionStorage.setItem("k", "[80,20]");
+    const { container, rerender } = render(<USplitter panels={two} stateKey="k" />);
+    rerender(<USplitter panels={sized} stateKey="k" />);
+    expect(basisOf(container)).toContain("80%");
+  });
+
+  it("keeps the restored sizes under StrictMode", () => {
+    sessionStorage.setItem("k", "[70,30]");
+    const { container } = render(
+      <React.StrictMode>
+        <USplitter panels={two} stateKey="k" />
+      </React.StrictMode>
+    );
+    expect(basisOf(container)).toContain("70%");
+  });
+
+  it("restores the saved sizes when the panels arrive after mount", () => {
+    sessionStorage.setItem("k", "[70,30]");
+    const { container, rerender } = render(<USplitter panels={[]} stateKey="k" />);
+    rerender(<USplitter panels={two} stateKey="k" />);
+    expect(basisOf(container)).toContain("70%");
+  });
+
+  it("loads the saved sizes of a new stateKey and keeps the current ones without any", () => {
+    sessionStorage.setItem("a", "[70,30]");
+    sessionStorage.setItem("b", "[20,80]");
+    const { container, rerender } = render(<USplitter panels={two} stateKey="a" />);
+    rerender(<USplitter panels={two} stateKey="b" />);
+    expect(basisOf(container)).toContain("20%");
+    rerender(<USplitter panels={two} stateKey="empty" />);
+    expect(basisOf(container)).toContain("20%");
   });
 
   it("ignores stored state that does not fit the panels", () => {

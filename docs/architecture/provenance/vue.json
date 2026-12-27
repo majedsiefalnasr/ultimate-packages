@@ -1656,7 +1656,7 @@
     "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeVue 4.5.5 BaseSkeleton's props and defaults; rewritten as a factory on createBaseComponent. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
   },
   {
-    "originalPath": "packages/vue/src/splitter/index.ts",
+    "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/splitter/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "ORIGINAL (ADR-064; PROVENANCE.md, Splitter source comparison). Ultimate barrel re-exporting Ultimate files."

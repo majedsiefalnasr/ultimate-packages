@@ -2728,8 +2728,8 @@ Status: Proposed (ticket #270; accepted when its pull request merges)
 4. **Panel configuration.** Panels are configured by directive in Angular and by the `panels` prop in React and Vue (`size`, `minSize`, `attrs`). There are no `SplitterPanel` components.
 5. **Pass-through sections.** `root`, `panel`, `gutter` and `gutterHandle`. React keeps PrimeReact's name `gutterHandler`, and uses one `panel` section where PrimeReact has `splitterpanel.root` per panel.
 6. **Separator ARIA.** React follows PrimeReact: the separator is the handle and its `aria-orientation` is the opposite of `layout`. Angular and Vue follow their own oracles, where it equals `layout`.
-7. **Persistence.** `stateKey` and `stateStorage` (`session` by default) save on resize end and restore on mount. Stored data that does not parse or does not match the panel count is ignored.
-8. **Size changes.** Changing the configured sizes resets the panels to them.
+7. **Persistence.** `stateKey` and `stateStorage` (`session` by default) save on resize end and restore on mount and when the panel count changes, so panels that arrive after mount keep their saved sizes. Stored data that does not parse or does not match the panel count is ignored.
+8. **Size changes.** In React and Vue, changing the configured sizes applies the saved sizes when they fit and the configured ones otherwise, as PrimeVue does; Vue `resetState()` does the same. PrimeReact ignores such changes after mount, and Ultimate applies them because panels are a prop. A new `stateKey` or `stateStorage` in React loads its saved sizes, as in PrimeReact. In Angular, changing `panelSizes` applies the new sizes, as PrimeNG does.
 9. **Nested splitters.** Angular marks every panel of a splitter that contains a splitter, as PrimeNG does. React and Vue mark the panel whose content is directly a splitter.
 
 **Consequences.** Vertical keyboard resizing now moves the other way. React's separator orientation changes from `layout` to its opposite, and React panel `tabIndex`, `aria-label` and `aria-labelledby` apply to the handle.

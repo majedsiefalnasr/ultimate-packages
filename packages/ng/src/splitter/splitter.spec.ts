@@ -312,6 +312,24 @@ describe("USplitter", () => {
       expect(view.basis(0)).toContain("100%");
     });
 
+    it("restores the saved sizes when the panels are added after render", async () => {
+      sessionStorage.setItem("late", "[70,30]");
+      const view = render(
+        `<u-splitter stateKey="late">@if (show) {
+          <ng-template uSplitterPanel>A</ng-template>
+          <ng-template uSplitterPanel>B</ng-template>
+        }</u-splitter>`,
+        { show: false }
+      );
+      await view.fixture.whenStable();
+      view.fixture.componentInstance["show"] = true;
+      view.fixture.changeDetectorRef.detectChanges();
+      await view.fixture.whenStable();
+      view.fixture.detectChanges();
+      expect(view.all(".u-splitter-panel")).toHaveLength(2);
+      expect(view.basis()).toContain("70%");
+    });
+
     it("inverts a horizontal drag in right-to-left", () => {
       const view = render(`<u-splitter style="direction: rtl">${panels}</u-splitter>`);
       view.drag(200, 240);
@@ -336,11 +354,15 @@ describe("USplitter", () => {
       const touch = (type: string, pageX: number) =>
         new TouchEvent(type, {
           bubbles: true,
+          cancelable: true,
           changedTouches: [{ pageX, pageY: 0 } as Touch],
         });
       const gutter = view.all(".u-splitter-gutter")[0];
 
-      gutter.dispatchEvent(touch("touchstart", 200));
+      const start = touch("touchstart", 200);
+      gutter.dispatchEvent(start);
+      // Without this a tap also emits mouse events and a second resize.
+      expect(start.defaultPrevented).toBe(true);
       gutter.dispatchEvent(touch("touchmove", 240));
       gutter.dispatchEvent(touch("touchend", 240));
       view.fixture.detectChanges();

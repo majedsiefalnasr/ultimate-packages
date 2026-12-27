@@ -53,7 +53,7 @@ export default {
   inheritAttrs: false,
   data() {
     return {
-      panelSizes: this.panels.map((panel) => panel?.size ?? 100 / this.panels.length),
+      panelSizes: this.panels.map((_, index) => this.configuredSize(index)),
       resizing: false,
     };
   },
@@ -78,7 +78,7 @@ export default {
   },
   watch: {
     panelSizeConfig() {
-      this.panelSizes = this.panels.map((_, index) => this.configuredSize(index));
+      this.initializePanels();
     },
   },
   computed: {
@@ -114,13 +114,13 @@ export default {
     configuredSize(index) {
       return this.panels[index]?.size ?? 100 / this.panels.length;
     },
+    /** Applies the saved sizes, or the configured ones without any. */
     initializePanels() {
       this.panelSizes =
         this.restoreState() ?? this.panels.map((_, index) => this.configuredSize(index));
     },
-    /** Reapplies the configured panel sizes. */
     resetState() {
-      this.panelSizes = this.panels.map((_, index) => this.configuredSize(index));
+      this.initializePanels();
     },
     getStorage() {
       if (this.stateStorage === "local") return window.localStorage;
@@ -222,6 +222,8 @@ export default {
     onGutterTouchStart(event, index) {
       this.resizeStart(event, index);
       this.bindTouchListeners();
+      // Stops the emulated mouse events from starting a second resize.
+      event.preventDefault();
     },
     onGutterKeyUp() {
       this.clearRepeatTimer();

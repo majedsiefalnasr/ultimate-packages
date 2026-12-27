@@ -1038,16 +1038,16 @@
     "modificationDescription": "REFERENCE (ADR-064, #269). Only the class-name facts (shape and animation modifiers) are shared; the CSS is imported from @ultimate/uix-styles/skeleton (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
   },
   {
-    "originalPath": "packages/react/src/splitter/index.ts",
+    "originalPath": "n/a",
     "ultimateDestination": "packages/react/src/splitter/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "ORIGINAL (ADR-064; PROVENANCE.md, Splitter source comparison). Ultimate barrel re-exporting Ultimate files."
   },
   {
-    "originalPath": "src/splitter/index.ts",
+    "originalPath": "components/lib/splitter/SplitterBase.js",
     "ultimateDestination": "packages/react/src/splitter/splitter-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Thin adapter importing the shared @ultimate/uix-styles/splitter structural CSS (ADR-082, ADR-114, ticket #270) and defining React's class map; originally ported from @primeuix/styles@2.0.3 splitter per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs)."
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, #270). Imports the shared @ultimate/uix-styles/splitter structural CSS (ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Splitter source comparison\"."
   },
   {
     "originalPath": "components/lib/splitter/Splitter.js",

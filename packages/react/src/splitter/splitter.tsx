@@ -3,7 +3,6 @@ import {
   createPassThrough,
   useComponentBase,
   useMergeProps,
-  useUpdateEffect,
   type PassThrough,
   type PassThroughOptions,
 } from "@ultimate/react-core";
@@ -153,17 +152,19 @@ export const USplitter = React.forwardRef<USplitterHandle, USplitterProps>(funct
     setPanelSizes(sizes);
   };
 
-  const restoreState = () => {
-    const stored = stateKey ? readState(stateKey, stateStorage, panels.length) : null;
-    applySizes(stored ?? configuredSizes(panels));
-  };
+  const savedSizes = () => (stateKey ? readState(stateKey, stateStorage, panels.length) : null);
 
-  // Storage is read after mount, so server and first client render agree.
-  React.useEffect(restoreState, []);
-  useUpdateEffect(
-    () => applySizes(configuredSizes(panels)),
-    [panels.map((panel) => panel.size ?? "").join()]
+  // Storage is read after mount, so server and first client render agree. Saved sizes win
+  // over configured ones, and both effects may safely run twice (StrictMode).
+  React.useEffect(
+    () => applySizes(savedSizes() ?? configuredSizes(panels)),
+    [panels.map((panel) => panel.size ?? "auto").join()]
   );
+  // A new key or storage loads its saved sizes; without any, the current sizes stay.
+  React.useEffect(() => {
+    const saved = savedSizes();
+    if (saved) applySizes(saved);
+  }, [stateKey, stateStorage]);
 
   const pointFrom = (event: MouseEvent | TouchEvent): { pageX: number; pageY: number } =>
     "changedTouches" in event ? event.changedTouches[0] : event;

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectorRef,
   ChangeDetectionStrategy,
   Component,
   ContentChildren,
@@ -154,6 +155,8 @@ export class USplitter extends UBaseComponent implements OnChanges {
   private touchMoveListener?: (event: TouchEvent) => void;
   private touchEndListener?: (event: TouchEvent) => void;
   private repeatTimer?: ReturnType<typeof setInterval>;
+  private rendered = false;
+  private readonly changeDetector = inject(ChangeDetectorRef);
 
   protected panels(): USplitterPanel[] {
     return this.panels_?.toArray() ?? [];
@@ -162,7 +165,10 @@ export class USplitter extends UBaseComponent implements OnChanges {
   constructor() {
     super();
     // Browser only: web storage does not exist on the server.
-    afterNextRender(() => this.restoreState());
+    afterNextRender(() => {
+      this.rendered = true;
+      this.restoreState();
+    });
     this.destroyRef.onDestroy(() => {
       this.clearRepeatTimer();
       this.unbindMouseListeners();
@@ -180,6 +186,9 @@ export class USplitter extends UBaseComponent implements OnChanges {
     this.initializeSizes();
     this.panels_.changes.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       this.initializeSizes();
+      if (this.rendered) this.restoreState();
+      // With no panels the view reads no signal, so nothing else would refresh it.
+      this.changeDetector.markForCheck();
     });
   }
 
@@ -323,8 +332,12 @@ export class USplitter extends UBaseComponent implements OnChanges {
   }
 
   protected onGutterTouchStart(event: TouchEvent, index: number): void {
+    // A touch that is already scrolling cannot be cancelled, as in PrimeNG.
+    if (!event.cancelable) return;
     this.resizeStart(event, index);
     this.bindTouchListeners();
+    // Stops the emulated mouse events from starting a second resize.
+    event.preventDefault();
   }
 
   protected onGutterKeyUp(): void {
