@@ -14,6 +14,7 @@ import {
 import { NgTemplateOutlet } from "@angular/common";
 import { ActivatedRoute, Router, RouterModule } from "@angular/router";
 import { UBaseComponent, type UMenuItem } from "@ultimate/ng-core";
+import { cn } from "@ultimate/uix-utils";
 import { stepsStyleModule } from "./steps-style";
 
 export interface UStepsItem extends UMenuItem {
@@ -39,14 +40,14 @@ export interface UStepsItem extends UMenuItem {
   selector: "u-steps",
   imports: [NgTemplateOutlet, RouterModule],
   template: `
-    <nav [class]="classNames(cx('root'), styleClass())" [style]="style()">
+    <nav [class]="cn(cx('root'), styleClass())" [style]="style()">
       <ol [class]="cx('list')" (keydown)="onKeydown($event)" (focusout)="onFocusOut($event)">
         @for (item of model(); track item.label; let i = $index) {
           @if (item.visible !== false) {
             <li
-              [class]="classNames(cx('item', itemParams(item, i)), item.styleClass)"
+              [class]="cn(cx('item', itemParams(item, i)), item.styleClass)"
               [style]="item.style"
-              [attr.aria-current]="i === currentIndex() ? 'step' : null"
+              [attr.aria-current]="i === activeStepIndex() ? 'step' : null"
             >
               @if (item.routerLink && !readonly() && !item.disabled) {
                 <a
@@ -127,7 +128,7 @@ export class USteps extends UBaseComponent {
   );
 
   /** A matching route takes precedence over a plain step at activeIndex. */
-  protected readonly currentIndex = computed(() => {
+  protected readonly activeStepIndex = computed(() => {
     const router = this.router;
     const fallback = this.activeIndex();
     if (!router) return fallback;
@@ -148,16 +149,14 @@ export class USteps extends UBaseComponent {
     return match >= 0 || this.model()[fallback]?.routerLink ? match : fallback;
   });
 
-  protected classNames(...parts: unknown[]): string {
-    return parts.filter(Boolean).join(" ");
-  }
+  protected readonly cn = cn;
 
   protected itemParams(item: UMenuItem, index: number) {
-    return { active: index === this.currentIndex(), disabled: this.isItemDisabled(item, index) };
+    return { active: index === this.activeStepIndex(), disabled: this.isItemDisabled(item, index) };
   }
 
   protected isItemDisabled(item: UMenuItem, index: number): boolean {
-    return !!item.disabled || (this.readonly() && index !== this.currentIndex());
+    return !!item.disabled || (this.readonly() && index !== this.activeStepIndex());
   }
 
   /** One tab stop: the focused step, else the active one, else the first enabled one. */
@@ -167,7 +166,7 @@ export class USteps extends UBaseComponent {
     );
     return (
       enabled.find(({ index }) => index === this.focusedIndex()) ??
-      enabled.find(({ index }) => index === this.currentIndex()) ??
+      enabled.find(({ index }) => index === this.activeStepIndex()) ??
       enabled[0]
     )?.index;
   });
@@ -187,12 +186,12 @@ export class USteps extends UBaseComponent {
     const rendered = this.visibleSteps();
     const isEnabled = (position: number) =>
       !this.isItemDisabled(rendered[position].item, rendered[position].index);
-    const currentIndex = links.indexOf(document.activeElement as HTMLElement);
+    const focusedPosition = links.indexOf(document.activeElement as HTMLElement);
 
     let targetIndex: number | undefined;
     switch (event.code) {
       case "ArrowRight":
-        for (let i = currentIndex + 1; i < links.length; i++) {
+        for (let i = focusedPosition + 1; i < links.length; i++) {
           if (isEnabled(i)) {
             targetIndex = i;
             break;
@@ -200,7 +199,7 @@ export class USteps extends UBaseComponent {
         }
         break;
       case "ArrowLeft":
-        for (let i = currentIndex - 1; i >= 0; i--) {
+        for (let i = focusedPosition - 1; i >= 0; i--) {
           if (isEnabled(i)) {
             targetIndex = i;
             break;
@@ -219,7 +218,7 @@ export class USteps extends UBaseComponent {
         }
         break;
       case "Space": {
-        const link = links[currentIndex];
+        const link = links[focusedPosition];
         if (link) {
           event.preventDefault();
           link.click();

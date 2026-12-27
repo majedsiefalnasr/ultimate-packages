@@ -7,7 +7,8 @@ import type { StyleModule } from "@ultimate/vue-core";
  * `.vendor-extracted/vue/steps/style/StepsStyle.js`), shaped to match
  * `createBaseComponent`'s `styleModule: {css, classes}` contract; the CSS comes from
  * `@ultimate/uix-styles/steps` (ADR-082).
- * GAP-064 G3-C1: the css below is the applicable @primeuix/styles 2.0.3 structural CSS mapped to this component's DOM (see packages/themes/test/utils/g3c1-port.mjs).
+ * The mapping of that CSS onto this component's DOM (GAP-064 G3-C1) is
+ * `packages/themes/test/utils/g3c1-port.mjs`.
  */
 
 const classes = {

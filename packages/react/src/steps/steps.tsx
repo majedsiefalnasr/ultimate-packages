@@ -6,6 +6,7 @@ import {
   type PassThrough,
   type PassThroughOptions,
 } from "@ultimate/react-core";
+import { cn } from "@ultimate/uix-utils";
 import { stepsStyleModule } from "./steps-style";
 import type { UMenuItem } from "../menu";
 
@@ -121,9 +122,6 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
   // Model index of the step that last received focus, while focus stays in the list.
   const [focusedIndex, setFocusedIndex] = React.useState<number | null>(null);
 
-  const classNames = (...parts: (string | undefined)[]) =>
-    parts.filter(Boolean).join(" ") || undefined;
-
   const isItemDisabled = (item: UStepsItem, index: number) =>
     !!item.disabled || (readonly && index !== activeIndex);
 
@@ -224,7 +222,7 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
     const labelClassName = cx("itemLabel");
     const numberClassName = cx("itemNumber");
     const iconIsClass = typeof item.icon === "string";
-    const iconClassName = classNames(cx("itemIcon"), iconIsClass ? String(item.icon) : undefined);
+    const iconClassName = cn(cx("itemIcon"), iconIsClass ? String(item.icon) : undefined);
     const actionProps = mergeProps(
       {
         href: item.url ?? "#",
@@ -263,7 +261,7 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
         key={item.label ?? index}
         {...mergeProps(
           {
-            className: classNames(cx("item", { active, disabled }), item.className),
+            className: cn(cx("item", { active, disabled }), item.className) || undefined,
             style: item.style,
             "aria-current": active ? ("step" as const) : undefined,
             onFocus: () => setFocusedIndex(index),
@@ -294,7 +292,9 @@ export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps
   };
 
   return (
-    <nav {...mergeProps({ ref, className: classNames(cx("root"), className) }, rest, ptm("root"))}>
+    <nav
+      {...mergeProps({ ref, className: cn(cx("root"), className) || undefined }, rest, ptm("root"))}
+    >
       <ol {...mergeProps({ ref: listRef, className: cx("list"), onKeyDown, onBlur }, ptm("menu"))}>
         {visible.map(({ item, index }, position) => renderItem(item, index, position))}
       </ol>
