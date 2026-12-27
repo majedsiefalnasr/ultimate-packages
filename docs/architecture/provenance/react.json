@@ -1042,5 +1042,17 @@
     "ultimateDestination": "packages/react/src/scroll-panel/scroll-panel.tsx",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064). PrimeReact 10.9.9 ScrollPanel component source; Ultimate adapts the component and ref API with Ultimate composition, pass-through and design-token integration. Ticket changes and comparison evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "components/lib/skeleton/Skeleton.js",
+    "ultimateDestination": "packages/react/src/skeleton/skeleton.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeReact 10.9.9 Skeleton's size-or-width/height style branching on a single aria-hidden div. Merges component attributes, other props and ptm('root'), then applies the combined style and clears children in a fourth argument. Rewritten in TypeScript on useComponentBase and createPassThrough. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+  },
+  {
+    "originalPath": "components/lib/skeleton/SkeletonBase.js",
+    "ultimateDestination": "packages/react/src/skeleton/skeleton-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, #269). Only the class-name facts (shape and animation modifiers) are shared; the CSS is imported from @ultimate/uix-styles/skeleton (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
   }
 ]

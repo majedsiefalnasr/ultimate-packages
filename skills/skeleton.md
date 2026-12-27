@@ -1,6 +1,6 @@
 ---
 component: Skeleton
-metadataVersion: 1
+metadataVersion: 2
 frameworks: [ng, react, vue]
 ---
 
@@ -36,6 +36,9 @@ frameworks: [ng, react, vue]
 - `width`: string | undefined (default: "100%")
 - `height`: string | undefined (default: "1rem")
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### vue props
 
