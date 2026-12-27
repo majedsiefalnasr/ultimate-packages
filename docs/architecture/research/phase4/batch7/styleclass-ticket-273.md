@@ -1,0 +1,14 @@
+# StyleClass: ticket #273 reclassification
+
+Spec #167, stage L0b. The frozen report `styleclass.md` is unchanged. Rows were re-read against current source and the pinned upstream archives.
+
+| Framework | Row                | Report | Now | Evidence                                                                                                                                                                                                                                                                                                                                                  |
+| --------- | ------------------ | :----: | :-: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Angular   | 5 Hide on resize   |   P    |  C  | `resizeSelector` observes the selected element with `ResizeObserver` (first callback ignored) and otherwise listens for window `resize`, as `primeng-21.1.9` `styleclass.ts` does. `packages/ng/src/style-class/style-class.ts`; tests in `style-class.spec.ts`.                                                                                          |
+| Vue       | 5 Hide on resize   |   P    |  C  | The same behavior through the `resizeSelector` option, matching `primevue-4.5.5` `StyleClass.js`. `packages/vue/src/style-class/style-class.ts`; tests in `style-class.spec.ts`.                                                                                                                                                                          |
+| Vue       | 4 Hide on Escape   |   P    |  C  | `hideOnEscape` existed. The reported divergence (the key handler passed the target as `el`) had no effect because `leave` never reads `el` for behavior. The call now passes the trigger, and a test shows Escape hides the target and releases the outside-click and resize listeners. PrimeVue has no Escape option; this is an Ultimate extension.     |
+| React     | 1 Target selectors |   P    |  C  | Report error, no code change. `primereact-10.9.9` `StyleClass.js` lines 158-180 accept only `@next`, `@prev`, `@parent`, `@grandparent` and otherwise call `document.querySelector`, which is what `packages/react/src/style-class/style-class.ts` does (also `docs/prime-reference/components/styleclass.md`, selector resolution). Keyword tests added. |
+
+## Not covered by this ticket
+
+PrimeNG and PrimeVue resolve `selector` with `getTargetElement`, which also accepts `window`, `document`, `body`, `@first`, `@last`, `@child` and `@child[n]`. Ultimate's Angular and Vue directives accept only the four keywords and CSS selectors. The frozen report marks row 1 `C` for both, so the ticket does not list it.

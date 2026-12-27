@@ -2953,6 +2953,7 @@ A directive that toggles CSS classes on a target element when its host is clicke
 - `hideOnOutsideClick`: boolean
 - `hideOnEscape`: boolean
 - `hideOnResize`: boolean
+- `resizeSelector`: string | undefined
 
 ## Table
 Category: Data

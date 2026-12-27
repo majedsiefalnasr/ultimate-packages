@@ -31,6 +31,7 @@ frameworks: [ng]
 - `hideOnOutsideClick`: boolean (default: false)
 - `hideOnEscape`: boolean (default: false)
 - `hideOnResize`: boolean (default: false)
+- `resizeSelector`: string | undefined
 
 <!-- ultimate:generated:end section="allowed-apis" -->
 

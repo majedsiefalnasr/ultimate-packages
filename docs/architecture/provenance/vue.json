@@ -1656,6 +1656,12 @@
     "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeVue 4.5.5 BaseSkeleton's props and defaults; rewritten as a factory on createBaseComponent. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
   },
   {
+    "originalPath": "packages/primevue/src/styleclass/StyleClass.js",
+    "ultimateDestination": "packages/vue/src/style-class/style-class.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Typed options object, per-element WeakMap state, four selector keywords, Ultimate `hideOnEscape`; `resizeSelector` with a ResizeObserver path (#273). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"StyleClass (#273)\"."
+  },
+  {
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/splitter/index.ts",
     "modificationStatus": "authored",

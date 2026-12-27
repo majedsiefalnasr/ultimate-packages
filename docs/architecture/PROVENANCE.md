@@ -1018,3 +1018,14 @@ Ticket #270 (spec #167) closes the Splitter Phase 4 gap rows against the pinned 
 | `packages/uix-styles/src/splitter/index.ts`     | COPY         | `@primeuix/styles` 2.0.3 `src/splitter/index.ts` rules with selectors adapted to Ultimate's DOM (`packages/themes/test/utils/g3b-port.mjs`).                                       |
 | `packages/react/src/splitter/splitter-style.ts` | REFERENCE    | Imports `@ultimate/uix-styles/splitter` (ADR-082) and maps Ultimate DOM class slots vs `components/lib/splitter/SplitterBase.js`.                                                  |
 | `packages/{ng,react,vue}/src/splitter/index.ts` | ORIGINAL     | Barrels that re-export Ultimate files only. The same-named pinned paths searched: `packages/primeng/src/splitter/`, `components/lib/splitter/`, `packages/primevue/src/splitter/`. |
+
+### StyleClass (#273)
+
+Ticket #273 (spec #167) adds `resizeSelector` to the Angular and Vue StyleClass directives. The row-by-row record is `docs/architecture/research/phase4/batch7/styleclass-ticket-273.md`; the frozen report `styleclass.md` is unchanged. React has no production change.
+
+| File                                          | Class (ADR-064)  | Comparison                                                                                                                                                       |
+| --------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/style-class/style-class.ts`  | COPY (`adapted`) | `primeng-21.1.9:packages/primeng/src/styleclass/styleclass.ts`: same enter, leave, bind and unbind structure and the same outside-click and resize control flow. |
+| `packages/vue/src/style-class/style-class.ts` | COPY (`adapted`) | `primevue-4.5.5:packages/primevue/src/styleclass/StyleClass.js`: same enter, leave, bind and unbind structure and the same resize control flow.                  |
+
+- **Manifest:** `docs/architecture/provenance/ng.json` and `vue.json`.
