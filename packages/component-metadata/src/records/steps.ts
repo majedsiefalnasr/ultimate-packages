@@ -10,11 +10,12 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * All three frameworks declare `model` (the items) and `readonly` (default true). Angular and React declare
  * `activeIndex` (default 0); Vue declares `activeStep` (default 0). React also declares `className`. Angular
  * emits `onSelect`, React calls the `onSelect` callback prop, and Vue emits `select` (`Steps.vue`), each with
- * { originalEvent, item, index }.
+ * { originalEvent, item, index }. Vue also emits `update:activeStep` when a click moves the active step.
+ * Angular adds `styleClass` and `style`; React forwards the other native attributes to the root (ticket #272).
  * Accessibility: the active step sets `aria-current="step"` and items set `aria-disabled` in all three
  * sources.
  *
- * Deliberately not recorded: slots and projected templates, and the base-component inputs `pt`,
+ * Deliberately not recorded: slots and projected templates, the base-component inputs `pt`,
  * `ptOptions`, `unstyled` and `dt` that Angular and Vue inherit.
  */
 export const STEPS_METADATA: ComponentMetadata = {
@@ -31,9 +32,11 @@ export const STEPS_METADATA: ComponentMetadata = {
   api: {
     ng: {
       props: [
-        { name: "model", type: "UMenuItem[]", default: "[]", required: false },
+        { name: "model", type: "UStepsItem[]", default: "[]", required: false },
         { name: "activeIndex", type: "number", default: "0", required: false },
         { name: "readonly", type: "boolean", default: "true", required: false },
+        { name: "styleClass", type: "string | undefined", required: false },
+        { name: "style", type: "Record<string, string> | null | undefined", required: false },
       ],
       events: [
         {
@@ -46,10 +49,13 @@ export const STEPS_METADATA: ComponentMetadata = {
     },
     react: {
       props: [
-        { name: "model", type: "UMenuItem[] | undefined", default: "[]", required: false },
+        { name: "model", type: "UStepsItem[] | undefined", default: "[]", required: false },
         { name: "activeIndex", type: "number | undefined", default: "0", required: false },
         { name: "readonly", type: "boolean | undefined", default: "true", required: false },
         { name: "className", type: "string | undefined", required: false },
+        { name: "unstyled", type: "boolean | undefined", required: false },
+        { name: "pt", type: "PassThrough | undefined", required: false },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
       ],
       events: [
         {
@@ -72,6 +78,12 @@ export const STEPS_METADATA: ComponentMetadata = {
           frameworkName: "select",
           mechanism: "emit",
           payloadDescription: "{ originalEvent, item, index } with the native event.",
+        },
+        {
+          semanticId: "activeStepChange",
+          frameworkName: "update:activeStep",
+          mechanism: "emit",
+          payloadDescription: "The index of the clicked step, when it was not already active.",
         },
       ],
     },

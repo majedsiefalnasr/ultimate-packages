@@ -1,6 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ChangeDetectorRef,
+  DestroyRef,
   ElementRef,
   ViewEncapsulation,
   booleanAttribute,
@@ -8,11 +10,21 @@ import {
   inject,
   numberAttribute,
   output,
+  signal,
 } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { NgTemplateOutlet } from "@angular/common";
-import { RouterModule } from "@angular/router";
+import { ActivatedRoute, NavigationEnd, Router, RouterModule } from "@angular/router";
 import { UBaseComponent, type UMenuItem } from "@ultimate/ng-core";
+import { filter } from "rxjs";
 import { stepsStyleModule } from "./steps-style";
+
+export interface UStepsItem extends UMenuItem {
+  /** Extra class on the step's list item. */
+  styleClass?: string;
+  /** Inline style on the step's list item. */
+  style?: Record<string, string> | null;
+}
 
 /**
  * Ultimate-owned adaptation of PrimeNG's `Steps` component (see
@@ -30,21 +42,23 @@ import { stepsStyleModule } from "./steps-style";
   selector: "u-steps",
   imports: [NgTemplateOutlet, RouterModule],
   template: `
-    <nav [class]="cx('root')">
-      <ol [class]="cx('list')" (keydown)="onKeydown($event)">
+    <nav [class]="classNames(cx('root'), styleClass())" [style]="style()">
+      <ol [class]="cx('list')" (keydown)="onKeydown($event)" (focusout)="onFocusOut($event)">
         @for (item of model(); track item.label; let i = $index) {
           @if (item.visible !== false) {
             <li
-              [class]="cx('item', itemParams(item, i))"
-              [attr.aria-current]="i === activeIndex() ? 'step' : null"
+              [class]="classNames(cx('item', itemParams(item, i)), item.styleClass)"
+              [style]="item.style"
+              [attr.aria-current]="isActive(item, i) ? 'step' : null"
             >
               @if (item.routerLink && !readonly() && !item.disabled) {
                 <a
                   [routerLink]="item.routerLink"
                   [target]="item.target"
                   [class]="cx('itemLink')"
-                  [attr.tabindex]="isItemDisabled(item, i) ? -1 : 0"
+                  [attr.tabindex]="tabIndex(item, i)"
                   [attr.aria-disabled]="isItemDisabled(item, i)"
+                  (focus)="focusedIndex.set(i)"
                   (click)="onItemClick($event, item, i)"
                 >
                   <ng-container
@@ -57,8 +71,9 @@ import { stepsStyleModule } from "./steps-style";
                   [attr.href]="item.url ?? '#'"
                   [target]="item.target"
                   [class]="cx('itemLink')"
-                  [attr.tabindex]="isItemDisabled(item, i) ? -1 : 0"
+                  [attr.tabindex]="tabIndex(item, i)"
                   [attr.aria-disabled]="isItemDisabled(item, i)"
+                  (focus)="focusedIndex.set(i)"
                   (click)="onItemClick($event, item, i)"
                 >
                   <ng-container
@@ -88,8 +103,15 @@ export class USteps extends UBaseComponent {
 
   private readonly elementRef = inject(ElementRef<HTMLElement>);
 
+  private readonly router = inject(Router, { optional: true });
+  private readonly route = inject(ActivatedRoute, { optional: true });
+
   /** An array of menu items. */
-  model = input<UMenuItem[]>([]);
+  model = input<UStepsItem[]>([]);
+  /** Class added to the root element. */
+  styleClass = input<string | undefined>();
+  /** Inline style of the root element. */
+  style = input<Record<string, string> | null | undefined>();
   /** Index of the active item. */
   activeIndex = input(0, { transform: numberAttribute });
   /** Whether the items are clickable or not. */
@@ -98,12 +120,59 @@ export class USteps extends UBaseComponent {
   /** Callback to invoke when the new step is selected. */
   onSelect = output<{ originalEvent: MouseEvent; item: UMenuItem; index: number }>();
 
+  /** Model index of the step that last received focus, while focus stays in the list. */
+  protected readonly focusedIndex = signal<number | null>(null);
+
+  constructor() {
+    super();
+    const cdr = inject(ChangeDetectorRef);
+    this.router?.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(inject(DestroyRef))
+      )
+      .subscribe(() => cdr.markForCheck());
+  }
+
+  protected classNames(...parts: unknown[]): string {
+    return parts.filter(Boolean).join(" ");
+  }
+
+  /** A step with a `routerLink` follows the current route; the others follow `activeIndex`. */
+  protected isActive(item: UMenuItem, index: number): boolean {
+    if (item.routerLink && this.router) {
+      const commands = Array.isArray(item.routerLink) ? item.routerLink : [item.routerLink];
+      const tree = this.router.createUrlTree(commands, { relativeTo: this.route });
+      return this.router.isActive(this.router.serializeUrl(tree), false);
+    }
+    return index === this.activeIndex();
+  }
+
   protected itemParams(item: UMenuItem, index: number) {
-    return { active: index === this.activeIndex(), disabled: this.isItemDisabled(item, index) };
+    return { active: this.isActive(item, index), disabled: this.isItemDisabled(item, index) };
   }
 
   protected isItemDisabled(item: UMenuItem, index: number): boolean {
-    return !!item.disabled || (this.readonly() && index !== this.activeIndex());
+    return !!item.disabled || (this.readonly() && !this.isActive(item, index));
+  }
+
+  /** One tab stop: the focused step, else the active one, else the first enabled one. */
+  protected tabIndex(item: UMenuItem, index: number): number {
+    const enabled = this.model()
+      .map((entry, i) => ({ entry, i }))
+      .filter(({ entry, i }) => entry.visible !== false && !this.isItemDisabled(entry, i));
+    const stop =
+      enabled.find(({ i }) => i === this.focusedIndex()) ??
+      enabled.find(({ entry, i }) => this.isActive(entry, i)) ??
+      enabled[0];
+    return !this.isItemDisabled(item, index) && stop?.i === index ? 0 : -1;
+  }
+
+  protected onFocusOut(event: FocusEvent): void {
+    const list = event.currentTarget as HTMLElement;
+    if (!list.contains(event.relatedTarget as Node | null)) {
+      this.focusedIndex.set(null);
+    }
   }
 
   protected onKeydown(event: KeyboardEvent): void {
@@ -149,6 +218,14 @@ export class USteps extends UBaseComponent {
           }
         }
         break;
+      case "Space": {
+        const link = links[currentIndex];
+        if (link) {
+          event.preventDefault();
+          link.click();
+        }
+        return;
+      }
       default:
         return;
     }

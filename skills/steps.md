@@ -20,9 +20,11 @@ frameworks: [ng, react, vue]
 
 ### ng props
 
-- `model`: UMenuItem[] (default: [])
+- `model`: UStepsItem[] (default: [])
 - `activeIndex`: number (default: 0)
 - `readonly`: boolean (default: true)
+- `styleClass`: string | undefined
+- `style`: Record<string, string> | null | undefined
 
 ### ng events
 
@@ -30,10 +32,13 @@ frameworks: [ng, react, vue]
 
 ### react props
 
-- `model`: UMenuItem[] | undefined (default: [])
+- `model`: UStepsItem[] | undefined (default: [])
 - `activeIndex`: number | undefined (default: 0)
 - `readonly`: boolean | undefined (default: true)
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### react events
 
@@ -48,6 +53,7 @@ frameworks: [ng, react, vue]
 ### vue events
 
 - `select` (emit): select
+- `update:activeStep` (emit): activeStepChange
 
 <!-- ultimate:generated:end section="allowed-apis" -->
 

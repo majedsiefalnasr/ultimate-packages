@@ -976,3 +976,33 @@ Ticket #262 (spec #167) adds `UMessages` for React (`@ultimate/react/messages`),
 - **Manifest:** `docs/architecture/provenance/react.json`.
 - **Framework-local style (ADR-082):** only React ships a Messages family, so there is no stylesheet for the three frameworks to share.
 - **Reference defects not reproduced:** PrimeReact types `buttonIcon` while reading `buttonicon` (`createPassThrough` matches case-insensitively, so both work); `closeButtonProps` is absent from the API; class names emit `u-message*` matching `UMessage`.
+
+### L0b Steps source disclosure
+
+Ticket #272 (spec #167) closes the Steps Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch7/steps.md` is unchanged; this table records the reclassification.
+
+- **Angular `steps.ts`.** Adds `UStepsItem extends UMenuItem` (`styleClass`, `style`), the `styleClass`/`style` inputs, route-derived active state for `routerLink` items, Space activation and a roving tab stop. No `pt` wiring (ADR-077, PrimeNG Steps has none).
+- **React `steps.tsx`.** Adds `UStepsItem` (`target`, `className`, `style`, `template`), native root attributes, `unstyled`, `pt`/`ptOptions`, the item index in the `command` payload, Space activation and a roving tab stop. `steps-style.ts` reads the Aura tokens.
+- **Vue `Steps.vue`.** Adds `update:activeStep`, function-valued `label`/`visible`/`disabled`, the `item` slot, item `class`/`style`/`target`, `pt` sections and root attributes through `ptmi`, Space activation and a roving tab stop.
+- **Not done.** PrimeVue's step-change event and per-item `id`/`tabindex` are not in any report row.
+- **Row-by-row reclassification (ticket rows only).** C = matches the pinned oracle or a recorded divergence, N-A = not applicable, `—` = unchanged.
+
+| Row | Capability                             | Angular | React | Vue | Evidence                                                                                 |
+| --- | -------------------------------------- | ------- | ----- | --- | ---------------------------------------------------------------------------------------- |
+| 2   | Flat model and active-index input      | —       | —     | C   | Vue keeps an internal `d_activeStep` that follows the prop                               |
+| 3   | Active state follows interaction       | —       | —     | C   | Vue: click updates the step and emits `update:activeStep`                                |
+| 6   | Per-item `command` callback            | —       | C     | —   | React payload includes `index`                                                           |
+| 8   | Route-derived active state             | C       | —     | —   | Ng uses `Router.isActive` for `routerLink` items                                         |
+| 10  | Function-valued fields                 | —       | —     | C   | Vue evaluates `label`, `visible` and `disabled`                                          |
+| 11  | Custom per-item rendering              | N-A     | C     | C   | PrimeNG has no item template. React `item.template`, Vue `item` slot                     |
+| 12  | Per-item icon                          | —       | C     | —   | React renders `item.icon`                                                                |
+| 13  | Per-item class and style               | C       | C     | C   | Ng `styleClass`/`style`, React `className`/`style`, Vue `class`/`style`                  |
+| 15  | Enter and Space activation             | C       | C     | C   | Space clicks the focused link and does not scroll                                        |
+| 16  | Roving tab stop                        | C       | C     | C   | Focused, else active, else first enabled step                                            |
+| 19  | Root id, aria-label, native attributes | C       | C     | C   | Ng: the host element carries them, as in PrimeNG                                         |
+| 20  | Consumer root class and style          | C       | C     | C   | Ng `styleClass`/`style`, React and Vue root `class`/`style`                              |
+| 22  | Aura token-driven styling              | C       | C     | C   | `packages/themes/test/steps-token-refs.test.ts`. The Ng and Vue gap was a false positive |
+| 23  | `pt`                                   | —       | C     | C   | Sections for root, list, item, link, number and label                                    |
+| 24  | `ptOptions`                            | —       | C     | C   | Merge options reach the section attributes                                               |
+| 25  | `unstyled`                             | C       | C     | C   | Component classes dropped, consumer classes kept                                         |
+| 26  | Per-instance `dt`                      | C       | —     | C   | Scoped variables from the base component. PrimeReact has no `dt`                         |

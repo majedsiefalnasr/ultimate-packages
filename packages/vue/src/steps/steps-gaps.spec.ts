@@ -1,0 +1,188 @@
+import { describe, it, expect, vi } from "vitest";
+import { mount } from "@vue/test-utils";
+import { h, nextTick } from "vue";
+import { USteps } from "./index";
+
+const items = [{ label: "A" }, { label: "B" }, { label: "C" }];
+const tabIndexes = (wrapper: ReturnType<typeof mount>) =>
+  wrapper.findAll("a").map((a) => a.attributes("tabindex"));
+
+describe("USteps active step follows interaction", () => {
+  it("moves the active step on click and emits update:activeStep", async () => {
+    const wrapper = mount(USteps, { props: { model: items, readonly: false } });
+    await wrapper.findAll("a")[1].trigger("click");
+
+    expect(wrapper.emitted("update:activeStep")).toEqual([[1]]);
+    expect(wrapper.findAll("li")[1].attributes("aria-current")).toBe("step");
+  });
+
+  it("does not emit update:activeStep for the step that is already active", async () => {
+    const wrapper = mount(USteps, { props: { model: items, readonly: false } });
+    await wrapper.findAll("a")[0].trigger("click");
+    expect(wrapper.emitted("update:activeStep")).toBeUndefined();
+  });
+});
+
+describe("USteps function-valued item fields", () => {
+  it("evaluates label, visible and disabled functions", () => {
+    const wrapper = mount(USteps, {
+      props: {
+        readonly: false,
+        model: [
+          { label: () => "A" },
+          { label: "hidden", visible: () => false },
+          { label: "C", disabled: () => true },
+        ],
+      },
+    });
+    expect(wrapper.findAll(".u-steps-item-label").map((el) => el.text())).toEqual(["A", "C"]);
+    expect(wrapper.findAll("a")[1].attributes("aria-disabled")).toBe("true");
+  });
+});
+
+describe("USteps item slot, class and style", () => {
+  it("lets the item slot replace the step content", async () => {
+    const command = vi.fn();
+    const wrapper = mount(USteps, {
+      props: { model: [{ label: "A", command }], readonly: false },
+      slots: {
+        item: ({
+          label,
+          active,
+          props,
+        }: {
+          label: string;
+          active: boolean;
+          props: { action: Record<string, unknown> };
+        }) => h("a", { ...props.action, "data-custom": "" }, `${label} ${active}`),
+      },
+    });
+    const link = wrapper.get("[data-custom]");
+    expect(link.text()).toBe("A true");
+    await link.trigger("click");
+    expect(command).toHaveBeenCalledTimes(1);
+  });
+
+  it("applies item.class and item.style to the step", () => {
+    const wrapper = mount(USteps, {
+      props: { model: [{ label: "A", class: "mine", style: { color: "red" } }] },
+    });
+    const step = wrapper.get("li");
+    expect(step.classes()).toContain("mine");
+    expect((step.element as HTMLElement).style.color).toBe("red");
+  });
+});
+
+describe("USteps keyboard", () => {
+  it("activates the focused step on Space and keeps the page from scrolling", async () => {
+    const command = vi.fn();
+    const wrapper = mount(USteps, {
+      props: { model: [{ label: "A" }, { label: "B", command }], readonly: false },
+      attachTo: document.body,
+    });
+    const link = wrapper.findAll("a")[1].element as HTMLElement;
+    link.focus();
+    const event = new KeyboardEvent("keydown", { code: "Space", bubbles: true, cancelable: true });
+    link.dispatchEvent(event);
+    await nextTick();
+
+    expect(command).toHaveBeenCalledTimes(1);
+    expect(event.defaultPrevented).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("keeps one tab stop, on the active step", () => {
+    const wrapper = mount(USteps, { props: { model: items, activeStep: 1, readonly: false } });
+    expect(tabIndexes(wrapper)).toEqual(["-1", "0", "-1"]);
+  });
+
+  it("moves the tab stop with the arrow keys and returns it when focus leaves", async () => {
+    const wrapper = mount(USteps, {
+      props: { model: items, readonly: false },
+      attachTo: document.body,
+    });
+    const links = wrapper.findAll("a");
+    (links[0].element as HTMLElement).focus();
+    await links[0].trigger("keydown", { code: "ArrowRight" });
+    expect(tabIndexes(wrapper)).toEqual(["-1", "0", "-1"]);
+
+    (links[1].element as HTMLElement).blur();
+    await nextTick();
+    expect(tabIndexes(wrapper)).toEqual(["0", "-1", "-1"]);
+    wrapper.unmount();
+  });
+});
+
+describe("USteps root attributes, unstyled, dt and pt", () => {
+  it("forwards attributes, class and style to the root", () => {
+    const wrapper = mount(USteps, {
+      props: { model: items },
+      attrs: { id: "wizard", "aria-label": "Checkout", class: "mine", style: "width: 10px" },
+    });
+    const nav = wrapper.get("nav");
+    expect(nav.attributes("id")).toBe("wizard");
+    expect(nav.attributes("aria-label")).toBe("Checkout");
+    expect(nav.classes()).toEqual(expect.arrayContaining(["u-steps", "mine"]));
+    expect((nav.element as HTMLElement).style.width).toBe("10px");
+  });
+
+  it("drops component classes when unstyled, keeping consumer classes", () => {
+    const wrapper = mount(USteps, {
+      props: { model: [{ label: "A", class: "mine" }], unstyled: true },
+    });
+    expect(wrapper.find("[class*='u-steps']").exists()).toBe(false);
+    expect(wrapper.get("li").attributes("class")).toBe("mine");
+  });
+
+  it("scopes dt overrides to the instance", () => {
+    const wrapper = mount(USteps, {
+      props: { model: items, dt: { separator: { background: "rgb(1, 2, 3)" } } },
+      attachTo: document.body,
+    });
+    const css = Array.from(document.querySelectorAll("style"))
+      .map((style) => style.textContent)
+      .join("");
+    expect(css).toContain("--u-steps-separator-background:rgb(1, 2, 3)");
+    wrapper.unmount();
+  });
+
+  it("applies pt attributes to every section, with the step context", () => {
+    const mark = (name: string) => ({ "data-pt": name });
+    const wrapper = mount(USteps, {
+      props: {
+        model: [{ label: "A" }],
+        pt: {
+          root: mark("root"),
+          list: mark("list"),
+          item: ({ context }: { context: { index: number; active: boolean } }) => ({
+            "data-pt": `item-${context.index}-${context.active}`,
+          }),
+          itemLink: mark("itemLink"),
+          itemNumber: mark("itemNumber"),
+          itemLabel: mark("itemLabel"),
+        },
+      },
+    });
+    const pt = (selector: string) => wrapper.get(selector).attributes("data-pt");
+    expect(pt("nav")).toBe("root");
+    expect(pt("ol")).toBe("list");
+    expect(pt("li")).toBe("item-0-true");
+    expect(pt("a")).toBe("itemLink");
+    expect(pt(".u-steps-item-number")).toBe("itemNumber");
+    expect(pt(".u-steps-item-label")).toBe("itemLabel");
+  });
+
+  it("honours ptOptions when attributes are merged", () => {
+    const wrapper = mount(USteps, {
+      props: {
+        model: items,
+        pt: { root: { class: "from-pt" } },
+        ptOptions: { mergeSections: true, mergeProps: true },
+      },
+      attrs: { class: "from-attrs" },
+    });
+    expect(wrapper.get("nav").classes()).toEqual(
+      expect.arrayContaining(["u-steps", "from-pt", "from-attrs"])
+    );
+  });
+});
