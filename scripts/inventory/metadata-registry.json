@@ -390,6 +390,37 @@
       ]
     },
     {
+      "id": "metadata.steps",
+      "name": "Steps metadata record",
+      "framework": "shared",
+      "purpose": "Describes the Angular, React and Vue Steps APIs in the Navigation category.",
+      "surface": "STEPS_METADATA is a ComponentMetadata record in ALL_COMPONENTS. It describes the shared model and readonly props, activeIndex on Angular and React, activeStep on Vue and the framework-specific selection events.",
+      "files": ["packages/component-metadata/src/records/steps.ts"],
+      "availability": "internal",
+      "exports": [],
+      "evidence": [
+        {
+          "path": "packages/component-metadata/src/records/steps.ts",
+          "contains": "export const STEPS_METADATA: ComponentMetadata = {"
+        },
+        {
+          "path": "packages/component-metadata/src/index.ts",
+          "contains": "import { STEPS_METADATA } from \"./records/steps\";"
+        }
+      ],
+      "relationships": [
+        "metadata.root",
+        "metadata.drift",
+        "package.ultimate.component-schema.root"
+      ],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The registry includes Steps and provides source paths for all three frameworks."
+        }
+      ]
+    },
+    {
       "id": "metadata.table",
       "name": "Table metadata record",
       "framework": "shared",

@@ -10,7 +10,7 @@ Model-driven step indicator navigation with optional readonly mode.
 
 ## Framework surface
 
-USteps forwards HTMLElement (nav, ol, li, a). UStepsProps: model (UMenuItem[], type-only import from ../menu), activeIndex=0, readonly=true, onSelect({originalEvent,item,index}), className. activeIndex is consumer-owned and never mutated internally. An item is disabled when item.disabled or (readonly and index differs from activeIndex). Clicks on readonly or disabled items preventDefault and return, so even the active item does not fire onSelect in readonly mode; otherwise onSelect then item.command run, and default navigation is prevented unless the item has a url. The ol handles ArrowRight, ArrowLeft, Home and End via event.code to move focus across enabled links; disabled links get tabIndex -1. The active li carries aria-current=step, links carry aria-disabled and href item.url ?? #. Items with visible === false are skipped but numbering keeps the model index. Only item.label is rendered; icon is not. Public type is UStepsProps. stepsStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. The family uses useComponentBase from react-core/base with componentName "steps", whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/steps expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers steps; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision, so no metadata relationship is claimed. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.
+USteps forwards a ref and native attributes to nav. UStepsProps includes model, consumer-owned activeIndex (0), readonly (true), className, style, unstyled, pt and ptOptions. UStepsItem extends UMenuItem with target, className, style and template. The default link renders string icons as classes and other icons as React nodes. A template receives the item and UStepsTemplateOptions including the default element, click handler, classes, tabIndex, index and active and disabled flags. Hidden items retain their model positions. The active li carries aria-current="step". ArrowLeft, ArrowRight, Home and End move the roving tab stop. Enter and Space activate the focused link. A readonly or disabled item does not fire onSelect. Otherwise onSelect and item.command receive originalEvent, item and index. The stepsStyleModule adapter imports the shared Steps CSS.
 
 ## Public exports
 
@@ -18,6 +18,10 @@ USteps forwards HTMLElement (nav, ol, li, a). UStepsProps: model (UMenuItem[], t
 @ultimate/react/steps#USteps
 @ultimate/react#UStepsProps
 @ultimate/react/steps#UStepsProps
+@ultimate/react#UStepsItem
+@ultimate/react/steps#UStepsItem
+@ultimate/react#UStepsTemplateOptions
+@ultimate/react/steps#UStepsTemplateOptions
 
 ## Owned source and evidence
 
@@ -29,9 +33,9 @@ packages/react/src/steps/steps.tsx
 packages/react/src/steps/index.ts: export { USteps } from "./steps";
 packages/react/src/steps/steps.tsx: componentName: "steps"
 packages/react/src/steps/steps-style.ts: export const stepsStyleModule: StyleModule = { css, classes };
-packages/react/src/steps/steps.tsx: export interface UStepsProps {
+packages/react/src/steps/steps.tsx: export interface UStepsProps extends Omit<
 packages/react/src/steps/steps.tsx: export const USteps = React.forwardRef<HTMLElement, UStepsProps>(function USteps(
-packages/react/src/steps/steps.tsx: aria-current={active ? "step" : undefined}
+packages/react/src/steps/steps.tsx: "aria-current": active ? ("step" as const) : undefined
 packages/react/src/steps/steps.tsx: if (readonly || item.disabled) {
 packages/react/src/steps/steps.tsx: import type { UMenuItem } from "../menu";
 packages/react/src/index.ts: export * from "./steps";
@@ -40,6 +44,10 @@ packages/themes/src/presets/aura/index.ts:     steps,
 packages/react-core/src/base/component-base.ts: import { useComponentStyle } from "../styling/use-component-style";
 .github/workflows/ci.yml: run: pnpm run test
 package.json: "test:scripts": "node --test scripts/provenance/*.test.mjs"
+packages/react/src/steps/index.ts: export type { UStepsProps, UStepsItem, UStepsTemplateOptions } from "./steps";
+packages/react/src/steps/steps.tsx: item.command?.(selection)
+packages/react/src/steps/steps-style.ts: import { style as css } from "@ultimate/uix-styles/steps";
+packages/component-metadata/src/records/steps.ts: export const STEPS_METADATA: ComponentMetadata = {
 ```
 
 ## Relationships
@@ -48,6 +56,8 @@ package.ultimate.react.steps → [react.steps](react.steps.md) (reconciled famil
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.steps (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

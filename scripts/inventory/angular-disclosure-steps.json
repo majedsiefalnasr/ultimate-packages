@@ -73,12 +73,32 @@
       "reason": "Supporting Storybook usage example; not a runtime export."
     },
     {
+      "path": "packages/ng/src/steps/steps-gaps.spec.ts",
+      "reason": "Supporting behavioral test source; presence is not execution evidence."
+    },
+    {
       "path": "packages/ng/src/steps/steps.spec.ts",
       "reason": "Supporting behavioral test source; presence is not execution evidence."
     },
     {
       "path": "packages/ng/src/steps/steps.stories.ts",
       "reason": "Supporting Storybook usage example; not a runtime export."
+    },
+    {
+      "path": "packages/ng/src/accordion/accordion.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/tabs/tabs.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/stepper/stepper.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/ng/src/steps/steps.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
     }
   ],
   "pending": [
@@ -96,6 +116,16 @@
       "id": "package.ultimate.themes.presets",
       "batch": "ticket-151",
       "reason": "External reconciled identity; this batch describes its source relationship without completing the owning ticket."
+    },
+    {
+      "id": "package.ultimate.uix-styles.steps",
+      "batch": "ticket-146",
+      "reason": "The Steps style adapter imports the shared structural CSS."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "ticket-153",
+      "reason": "The component metadata registry includes the Steps API record."
     }
   ],
   "ownership": {
@@ -422,17 +452,22 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Flat workflow progress indicator with optional command and router selection.",
-      "surface": "USteps (u-steps) is an indicator driven by model: UMenuItem[] = [], activeIndex=0 (numberAttribute), readonly=true (booleanAttribute), not a UStepper composition. onSelect emits {originalEvent: MouseEvent; item: UMenuItem; index: number}; there is no activeIndexChange or internal selection update. UMenuItem is imported from ng-core, not declared or re-exported by this family. Visible items render labels and one-based model-index numbers; routerLink is used only when !readonly and !item.disabled, otherwise url or # anchor. isItemDisabled is item.disabled || (readonly && index !== activeIndex); current readonly item can receive focus, but onItemClick rejects all readonly activation. Enabled clicks emit onSelect then command with the same payload and preventDefault if no url. Keyboard ArrowRight/Left (nonwrapping), Home/End move among enabled anchors. rendered entries preserve original model indices when invisible items are removed. Consumes label, visible, disabled, routerLink, url, target and command, not every UMenuItem field. stepsStyleModule is source-only with inline active?/disabled? resolver parameters; no named class-parameter interface. All owned components extend UBaseComponent; inherited dt?: Record<string,unknown> and unstyled?: boolean inputs exist. Base ngOnInit registers theme variables and local structural CSS under componentName=steps; local dt() token CSS and Aura steps registration establish an indirect theme relationship, not a direct themes import or rendered-theme proof. No direct UIX style import, owned factories, base classes, hooks, separate directives or dedicated component-metadata record were found. No metadata relationship is inferred from names. Consumer availability: @ultimate/ng#USteps, @ultimate/ng/steps#USteps. Manifest dist targets declare consumer entries, not verified publication/build artifacts. All remaining local css/classes constants, signals, DI references, DOM handlers and private/protected helpers in owned files belong to this family, not independent public products. Prime source comments are neutral provenance references only.",
+      "surface": "USteps (u-steps) extends UBaseComponent. Inputs include model (UStepsItem[] = []), activeIndex (0), readonly (true), styleClass, style and inherited dt and unstyled. UStepsItem extends UMenuItem with styleClass and style for each rendered li. Native attributes stay on the host. The internal link template renders the original one-based model number and label. The longest matching visible routerLink determines aria-current. With a router and no match, activeIndex applies only to a plain step. Enabled links use roving focus with ArrowLeft, ArrowRight, Home and End. Enter and Space activate the link. A writable selection emits onSelect and invokes item.command with originalEvent, item and index. The stepsStyleModule adapter imports the shared Steps CSS.",
       "files": [
         "packages/ng/src/steps/index.ts",
         "packages/ng/src/steps/steps-style.ts",
         "packages/ng/src/steps/steps.ts"
       ],
-      "exports": ["@ultimate/ng#USteps", "@ultimate/ng/steps#USteps"],
+      "exports": [
+        "@ultimate/ng#USteps",
+        "@ultimate/ng/steps#USteps",
+        "@ultimate/ng#UStepsItem",
+        "@ultimate/ng/steps#UStepsItem"
+      ],
       "evidence": [
         {
           "path": "packages/ng/src/steps/index.ts",
-          "contains": "export { USteps } from \"./steps\";"
+          "contains": "export { USteps, type UStepsItem } from \"./steps\";"
         },
         {
           "path": "packages/ng/src/index.ts",
@@ -461,12 +496,30 @@
         {
           "path": "packages/ng/src/steps/steps.ts",
           "contains": "import { UBaseComponent, type UMenuItem } from \"@ultimate/ng-core\";"
+        },
+        {
+          "path": "packages/ng/src/steps/steps.ts",
+          "contains": "router.isActive(tree, false)"
+        },
+        {
+          "path": "packages/ng/src/steps/steps.ts",
+          "contains": "protected readonly tabStop = computed("
+        },
+        {
+          "path": "packages/ng/src/steps/steps-style.ts",
+          "contains": "import { style as css } from \"@ultimate/uix-styles/steps\";"
+        },
+        {
+          "path": "packages/component-metadata/src/records/steps.ts",
+          "contains": "export const STEPS_METADATA: ComponentMetadata = {"
         }
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.ng-core.api"
+        "package.ultimate.ng-core.api",
+        "package.ultimate.uix-styles.steps",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
