@@ -189,7 +189,7 @@ jobs:
       # ScrollPanel G3-B visual baselines in the pinned CI container so a human
       # can review them. Remove this step and its upload in a follow-up commit.
       - name: TEMP regenerate ScrollPanel G3-B baselines (${{ matrix.framework }})
-        if: ${{ github.ref_name == 'feat/268-scrollpanel' && matrix.framework != 'react' && matrix.shard == 3 }}
+        if: ${{ github.head_ref == 'feat/268-scrollpanel' && matrix.framework != 'react' && matrix.shard == 3 }}
         run: |
           npx playwright test packages/${{ matrix.framework }}/e2e/g3b-aura-styles.spec.ts \
             --project=${{ matrix.framework }}-chromium \
@@ -198,7 +198,7 @@ jobs:
             --grep "ScrollPanel" --update-snapshots || true
 
       - name: TEMP upload regenerated ScrollPanel baselines (${{ matrix.framework }})
-        if: ${{ github.ref_name == 'feat/268-scrollpanel' && matrix.framework != 'react' && matrix.shard == 3 }}
+        if: ${{ github.head_ref == 'feat/268-scrollpanel' && matrix.framework != 'react' && matrix.shard == 3 }}
         uses: actions/upload-artifact@v4
         with:
           name: temp-scrollpanel-baselines-${{ matrix.framework }}
