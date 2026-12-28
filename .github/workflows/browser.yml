@@ -185,25 +185,6 @@ jobs:
       # GAP-064 G3-B Spec §9: differential accessibility contract for the G3-B
       # verification stories (same contract as G3-A, own story set and evidence
       # list). The visual and layout tests in this run stay a hard gate.
-      # TEMPORARY (#268, branch feat/268-scrollpanel only): regenerate the stale
-      # ScrollPanel G3-B visual baselines in the pinned CI container so a human
-      # can review them. Remove this step and its upload in a follow-up commit.
-      - name: TEMP regenerate ScrollPanel G3-B baselines (${{ matrix.framework }})
-        if: ${{ github.head_ref == 'feat/268-scrollpanel' && matrix.framework != 'react' && matrix.shard == 3 }}
-        run: |
-          npx playwright test packages/${{ matrix.framework }}/e2e/g3b-aura-styles.spec.ts \
-            --project=${{ matrix.framework }}-chromium \
-            --project=${{ matrix.framework }}-firefox \
-            --project=${{ matrix.framework }}-webkit \
-            --grep "ScrollPanel" --update-snapshots || true
-
-      - name: TEMP upload regenerated ScrollPanel baselines (${{ matrix.framework }})
-        if: ${{ github.head_ref == 'feat/268-scrollpanel' && matrix.framework != 'react' && matrix.shard == 3 }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: temp-scrollpanel-baselines-${{ matrix.framework }}
-          path: packages/${{ matrix.framework }}/e2e/g3b-aura-styles.spec.ts-snapshots/
-
       - name: Run G3-B verification specs (${{ matrix.framework }})
         if: ${{ !cancelled() && matrix.framework != 'react' && matrix.shard == 3 }}
         env:
