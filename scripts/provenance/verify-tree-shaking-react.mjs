@@ -45,6 +45,14 @@ const reactPkgDir = join(repoRoot, "packages", "react");
 const alias = {
   "@ultimate/react": join(reactPkgDir, "dist", "index.mjs"),
   "@ultimate/react/button": join(reactPkgDir, "dist", "button", "index.mjs"),
+  "@ultimate/uix-styles/steps": join(
+    repoRoot,
+    "packages",
+    "uix-styles",
+    "dist",
+    "steps",
+    "index.mjs"
+  ),
 };
 
 const workDir = mkdtempSync(join(tmpdir(), "verify-tree-shaking-react-"));

@@ -4121,6 +4121,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/steps/steps-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/steps/steps.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -5922,6 +5926,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/react/src/steps/steps-gaps.spec.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/react/src/steps/steps.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -6411,6 +6419,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/themes/test/steps-token-refs.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/themes/test/token-paths.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -6881,6 +6893,10 @@
         },
         {
           "path": "packages/uix-styles/test/splitter.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/steps.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -10352,6 +10368,10 @@
         },
         {
           "path": "packages/vue/src/stepper/stepper.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/steps/steps-gaps.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -15269,6 +15289,20 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.steps",
+      "package": "package.ultimate.uix-styles",
+      "name": "steps",
+      "files": [
+        "packages/uix-styles/src/steps/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.steps",
+        "tickets": [
+          146
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.table",
       "package": "package.ultimate.uix-styles",
       "name": "table",
@@ -20002,6 +20036,18 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./steps",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./steps",
+      "source": "packages/uix-styles/src/steps/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/steps/index.d.mts",
+        "import": "./dist/steps/index.mjs",
+        "default": "./dist/steps/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./progressbar",
       "package": "package.ultimate.uix-styles",
       "subpath": "./progressbar",
@@ -22868,6 +22914,11 @@
     {
       "id": "package.ultimate.uix-styles.splitter",
       "batch": "#270",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.steps",
+      "batch": "#146",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

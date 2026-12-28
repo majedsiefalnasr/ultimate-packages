@@ -1158,9 +1158,11 @@ Roles: tablist, tab, tabpanel, presentation
 Category: Navigation
 A row of numbered steps that shows progress through a sequence of menu items.
 ### ng API
-- `model`: UMenuItem[]
+- `model`: UStepsItem[]
 - `activeIndex`: number
 - `readonly`: boolean
+- `styleClass`: string | undefined
+- `style`: Record<string, string> | null | undefined
 - event `onSelect` (output)
 ### Accessibility
 

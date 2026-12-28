@@ -234,6 +234,12 @@
     "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 progressbar rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs). Shared by the three progress bar style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
   },
   {
+    "originalPath": "src/steps/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/steps/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 steps rules with selectors adapted to Ultimate's DOM (GAP-064 G3-C1 mapping, packages/themes/test/utils/g3c1-port.mjs; exceptions PX-C1, PX-C2, FX-C4). Shared by the three steps style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Steps source disclosure\"."
+  },
+  {
     "originalPath": "src/skeleton/index.ts",
     "ultimateDestination": "packages/uix-styles/src/skeleton/index.ts",
     "modificationStatus": "adapted",

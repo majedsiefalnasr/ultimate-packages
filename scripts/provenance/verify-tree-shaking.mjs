@@ -69,6 +69,7 @@ const alias = {
   "@ultimate/uix-styles/imagecompare": distEntry("uix-styles", "imagecompare/index.mjs"),
   "@ultimate/uix-styles/inplace": distEntry("uix-styles", "inplace/index.mjs"),
   "@ultimate/uix-styles/progressbar": distEntry("uix-styles", "progressbar/index.mjs"),
+  "@ultimate/uix-styles/steps": distEntry("uix-styles", "steps/index.mjs"),
   "@ultimate/uix-styles/skeleton": distEntry("uix-styles", "skeleton/index.mjs"),
   "@ultimate/uix-styles/splitter": distEntry("uix-styles", "splitter/index.mjs"),
 };
