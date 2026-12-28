@@ -96,6 +96,8 @@ Re-baselined row (`react-core`), measured 2026-11-26 against commit `8bc56f06` (
 
 Re-baselined rows (`ng-core`, `react-core`), measured 2026-12-11 against commit `6834abe0` (`develop` after PR #245, Node v24.15.0, pnpm 9.6.0) via `pnpm run build && pnpm run size:measure`: `ng-core` gzip went from 19.18 KB to 20.04 KB (+4.5%), and `react-core` from 7.65 KB to 7.82 KB (+2.2%). PR #245's bundle-size check used its merge base (`85b05bdc`), which recorded 16.53 KB for `ng-core` and 6.76 KB for `react-core`. The CI log reported increases of 21.3% and 15.6% against those values.
 
+Re-baselined row (`react`), measured 2026-12-28 against ticket base `8ba2d301` (`feat/gap-l0b`, Node v24.15.0, pnpm 9.6.0) via `pnpm run build && pnpm run size:measure`: `react` gzip went from 102.43 KB (`05fa901b`) to 117.07 KB (+14.3%), from L0b components merged before #268. Ticket #268 itself adds 1.17 KB (118.24 KB at its HEAD, +1.0%), within the 15% gate. The 15% gate was exceeded only because the old baseline predated the L0b work; the baseline is re-set to the ticket base.
+
 Re-baselined rows (`component-metadata`, `react`), measured 2026-12-22 against commit `05fa901b` (Node v24.15.0, pnpm 9.6.0) via `pnpm run build && pnpm run size:measure`: `component-metadata` gzip went from 10.03 KB to 38.97 KB as Stage 2 component records were added, and `react` from 87.16 KB to 102.43 KB as L0b components were added. These measurements record the integrated L0b state before the next ticket cycle.
 
 ### Package size
@@ -110,7 +112,7 @@ Re-baselined rows (`component-metadata`, `react`), measured 2026-12-22 against c
 | packages/ng-core            | 234.9 KB   | 6                | 20.04 KB            |
 | packages/ng                 | 5281.3 KB  | 286              | 202.86 KB           |
 | packages/react-core         | 92.7 KB    | 3                | 7.82 KB             |
-| packages/react              | 3924.3 KB  | 456              | 102.43 KB           |
+| packages/react              | 4303.3 KB  | 473              | 117.07 KB           |
 | packages/themes             | 482.9 KB   | 3                | 13.55 KB            |
 | packages/uix-data           | 7.0 KB     | 3                | 0.34 KB             |
 | packages/uix-motion         | 32.8 KB    | 3                | 2.06 KB             |
