@@ -312,6 +312,21 @@ describe("USplitter", () => {
       expect(view.basis(0)).toContain("100%");
     });
 
+    it("keeps the user's sizes when a panel is swapped for another at the same count", () => {
+      const view = render(
+        `<u-splitter>@if (first) { <ng-template uSplitterPanel>A</ng-template> }
+        @else { <ng-template uSplitterPanel>C</ng-template> }
+        <ng-template uSplitterPanel>B</ng-template></u-splitter>`,
+        { first: true }
+      );
+      view.drag(200, 280);
+      expect(view.basis(0)).toContain("70%");
+      view.fixture.componentInstance["first"] = false;
+      view.fixture.changeDetectorRef.detectChanges();
+      expect(view.all(".u-splitter-panel")).toHaveLength(2);
+      expect(view.basis(0)).toContain("70%");
+    });
+
     it("restores the saved sizes when the panels are added after render", async () => {
       sessionStorage.setItem("late", "[70,30]");
       const view = render(

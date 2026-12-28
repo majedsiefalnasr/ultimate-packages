@@ -290,6 +290,19 @@ describe("USplitter", () => {
     ]);
   });
 
+  it("does not mark a panel whose splitter sits inside a wrapper element, as in PrimeVue", () => {
+    const wrapper = mount(USplitter, {
+      props: { panels: [{}, {}] },
+      slots: {
+        default: ({ index }: { index: number }) =>
+          index === 0 ? h("div", [h(USplitter, { panels: [{}, {}] })]) : "text",
+      },
+    });
+    const [first] = wrapper.element.querySelectorAll(":scope > .u-splitter-panel");
+    expect(first.querySelector(".u-splitter")).not.toBeNull();
+    expect(first.classList).not.toContain("u-splitter-panel-nested");
+  });
+
   it("applies pt sections, ptOptions and fallthrough attrs", () => {
     const wrapper = mount(USplitter, {
       props: {

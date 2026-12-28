@@ -1,5 +1,6 @@
 import * as React from "react";
 import { render, act } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { USplitter, type USplitterHandle } from "./splitter";
 
@@ -144,6 +145,45 @@ describe("USplitter", () => {
       document.dispatchEvent(mouseEventAt("mouseup", 200));
     });
     expect(onResizeEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("removes drag listeners on unmount, so a later mouseup writes nothing", () => {
+    const onResizeEnd = vi.fn();
+    const { container, unmount } = render(
+      <USplitter panels={two} stateKey="unmount-test" onResizeEnd={onResizeEnd} />
+    );
+    mockOffset(container.querySelector(".u-splitter") as HTMLElement, 400);
+    const gutter = container.querySelector<HTMLElement>(".u-splitter-gutter")!;
+    act(() => {
+      gutter.dispatchEvent(mouseEventAt("mousedown", 200));
+    });
+    unmount();
+    act(() => {
+      document.dispatchEvent(mouseEventAt("mouseup", 220));
+    });
+    expect(onResizeEnd).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem("unmount-test")).toBeNull();
+  });
+
+  it("stops a held arrow key's repeat on unmount", () => {
+    vi.useFakeTimers();
+    try {
+      const onResizeStart = vi.fn();
+      const { container, unmount } = render(
+        <USplitter panels={two} onResizeStart={onResizeStart} />
+      );
+      act(() => {
+        handleOf(container).dispatchEvent(
+          new KeyboardEvent("keydown", { bubbles: true, code: "ArrowRight" })
+        );
+      });
+      expect(onResizeStart).toHaveBeenCalledTimes(1);
+      unmount();
+      vi.advanceTimersByTime(200);
+      expect(onResizeStart).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("applies vertical layout class", () => {
@@ -309,6 +349,33 @@ describe("USplitter", () => {
     });
     expect(basisOf(container)).toContain("50%");
     expect(sessionStorage.getItem("zero-size")).toBe("[50,50]");
+  });
+
+  it("marks a panel whose nested splitter sits inside a wrapper element", () => {
+    const { container } = render(
+      <USplitter
+        panels={[
+          {
+            content: (
+              <div>
+                <USplitter panels={two} />
+              </div>
+            ),
+          },
+          { content: "B" },
+        ]}
+      />
+    );
+    const panel = container.querySelector(".u-splitter-panel")!;
+    expect(panel.classList.contains("u-splitter-panel-nested")).toBe(true);
+  });
+
+  it("renders on the server without React warnings", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderToString(<USplitter panels={two} />);
+    const calls = error.mock.calls;
+    error.mockRestore();
+    expect(calls).toEqual([]);
   });
 
   it("marks a panel that directly holds a nested splitter", () => {

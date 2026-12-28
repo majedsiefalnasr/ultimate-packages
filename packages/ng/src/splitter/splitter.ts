@@ -185,6 +185,11 @@ export class USplitter extends UBaseComponent implements OnChanges {
   ngAfterContentInit(): void {
     this.initializeSizes();
     this.panels_.changes.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      // Sizes reset only when the panel count changes; a same-count template swap keeps them.
+      if (this.panels().length === this.sizes().length) {
+        this.changeDetector.markForCheck();
+        return;
+      }
       this.initializeSizes();
       if (this.rendered) this.restoreState();
       // With no panels the view reads no signal, so nothing else would refresh it.

@@ -127,6 +127,9 @@ export const USplitter = React.forwardRef<USplitterHandle, USplitterProps>(funct
     nextPanelSize: 0,
   });
   const repeatTimerRef = React.useRef<ReturnType<typeof setInterval>>();
+  const dragCleanupRef = React.useRef<(() => void) | undefined>();
+  const panelRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+  const [nestedPanels, setNestedPanels] = React.useState<boolean[]>([]);
   const horizontal = layout === "horizontal";
 
   const ptProps = { layout, gutterSize, step, stateKey, stateStorage, pt, ptOptions };
@@ -218,19 +221,33 @@ export const USplitter = React.forwardRef<USplitterHandle, USplitterProps>(funct
     dragRef.current.startPos = horizontal ? point.pageX : point.pageY;
     resizeStart(event, index);
 
-    const onEnd = (endEvent: Event) => {
-      resizeEnd(endEvent);
+    const removeListeners = () => {
       document.removeEventListener(moveType, drag);
       document.removeEventListener(endType, onEnd);
+      dragCleanupRef.current = undefined;
+    };
+    const onEnd = (endEvent: Event) => {
+      removeListeners();
+      resizeEnd(endEvent);
     };
     document.addEventListener(moveType, drag);
     document.addEventListener(endType, onEnd);
+    dragCleanupRef.current = removeListeners;
   };
 
   const clearRepeatTimer = () => {
     clearInterval(repeatTimerRef.current);
     repeatTimerRef.current = undefined;
   };
+
+  // Unmounting mid-drag or mid-keyboard-repeat must not keep firing or write storage.
+  React.useEffect(
+    () => () => {
+      clearRepeatTimer();
+      dragCleanupRef.current?.();
+    },
+    []
+  );
 
   const onGutterKeyDown = (event: React.KeyboardEvent, index: number) => {
     const nativeEvent = event.nativeEvent;
@@ -292,6 +309,18 @@ export const USplitter = React.forwardRef<USplitterHandle, USplitterProps>(funct
 
   const gutterCount = Math.max(panels.length - 1, 0);
 
+  // A panel is nested when a splitter sits anywhere inside it, as in PrimeReact. Checked after
+  // every render; the state only changes when a panel's answer changes, so this settles.
+  React.useEffect(() => {
+    const next = panels.map((_, index) => {
+      const panelEl = panelRefs.current[index];
+      return panelEl?.querySelector("[data-u-splitter]") != null;
+    });
+    setNestedPanels((prev) =>
+      prev.length === next.length && prev.every((value, i) => value === next[i]) ? prev : next
+    );
+  });
+
   return (
     <div
       ref={rootRef}
@@ -299,6 +328,7 @@ export const USplitter = React.forwardRef<USplitterHandle, USplitterProps>(funct
         {
           className: [cx("root", { layout }), className].filter(Boolean).join(" ") || undefined,
           "data-resizing": resizing || undefined,
+          "data-u-splitter": "",
         },
         rest,
         styled(ptm("root"), style)
@@ -312,9 +342,7 @@ export const USplitter = React.forwardRef<USplitterHandle, USplitterProps>(funct
           ...attrs
         } = panel.attrs ?? {};
         const panelId = attrs.id ?? `${uid}_${index}`;
-        const nested = React.Children.toArray(panel.content).some(
-          (child) => React.isValidElement(child) && child.type === USplitter
-        );
+        const nested = nestedPanels[index] ?? false;
         const size = panelSizes[index] ?? 0;
         const panelPt = ptm("panel", { context: { index, nested } });
         const handlePt = ptm("gutterHandler");
@@ -323,6 +351,9 @@ export const USplitter = React.forwardRef<USplitterHandle, USplitterProps>(funct
           // panels have no stable identity in this config-driven shape
           <React.Fragment key={index}>
             <div
+              ref={(el) => {
+                panelRefs.current[index] = el;
+              }}
               {...mergeProps(
                 attrs,
                 {

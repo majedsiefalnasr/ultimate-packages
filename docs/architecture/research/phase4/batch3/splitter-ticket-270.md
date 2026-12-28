@@ -42,6 +42,6 @@ The affected G3-B layout and accessibility checks also passed locally. In the Li
 
 ## Limits
 
-- React and Vue mark a panel as nested only when its content is directly a splitter.
+- Nested marking follows each framework's own Prime source (ADR-114 item 9): Angular marks every panel of a splitter that holds a splitter, React marks a panel with a splitter anywhere inside it, and Vue marks a panel only when a splitter is a direct child of its slot content.
 - In React, as in PrimeReact, a tap on a gutter can emit a second resize start and end pair through the browser's emulated mouse events. Angular and Vue cancel the touch, as their oracles do.
-- React does not clear a running keyboard repeat timer or document listeners on unmount (as before; not a report row).
+- React clears a running keyboard repeat timer and document drag listeners on unmount, so a later mouseup writes no storage (not a report row).
