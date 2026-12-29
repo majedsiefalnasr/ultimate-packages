@@ -137,6 +137,6 @@ export class UStep extends UBaseComponent {
 
   protected onStepClick(): void {
     const v = this.stepValue();
-    if (v !== undefined) this.pcStepper.updateValue(v);
+    if (v !== undefined && !this.isStepDisabled()) this.pcStepper.updateValue(v);
   }
 }

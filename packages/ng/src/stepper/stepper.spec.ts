@@ -363,6 +363,36 @@ describe("Stepper family — Phase 4 gap rows (#271)", () => {
     expect(button.textContent?.trim()).toBe("2:true");
   });
 
+  it("does not activate a disabled step through its #content callback", () => {
+    TestBed.overrideTemplate(
+      TestHostComponent,
+      `<u-stepper [value]="value">
+        <u-step-list>
+          <u-step [value]="1">One</u-step>
+          <u-step [value]="2" [disabled]="true">
+            <ng-template #content let-activate="activateCallback">
+              <button class="custom" (click)="activate()">Activate disabled</button>
+            </ng-template>
+          </u-step>
+        </u-step-list>
+        <u-step-panels>
+          <u-step-panel [value]="1">Panel One</u-step-panel>
+          <u-step-panel [value]="2">Panel Two</u-step-panel>
+        </u-step-panels>
+      </u-stepper>`
+    );
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+    const custom = fixture.nativeElement.querySelector(".custom") as HTMLButtonElement;
+    const panels = fixture.nativeElement.querySelectorAll(
+      '[role="tabpanel"]'
+    ) as NodeListOf<HTMLElement>;
+    custom.click();
+    fixture.detectChanges();
+    expect(panels[0].hidden).toBe(false);
+    expect(panels[1].hidden).toBe(true);
+  });
+
   it("a panel #content template can activate another step", () => {
     const { fixture, all } = setupVertical();
     all(".go")[0].click();
