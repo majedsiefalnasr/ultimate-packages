@@ -2529,6 +2529,9 @@ A scrollable container that replaces the native scrollbars with custom, keyboard
 - `step`: number | undefined
 - `className`: string | undefined
 - `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `step`: Number
 ### Accessibility
@@ -2705,6 +2708,9 @@ A placeholder shape shown while content loads, with an optional wave animation.
 - `width`: string | undefined
 - `height`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `shape`: String
 - `animation`: String
@@ -2863,6 +2869,11 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: "horizontal" | "vertical"
 - `gutterSize`: number
 - `step`: number
+- `panelSizes`: number[]
+- `panelStyle`: Record<string, unknown> | null
+- `panelStyleClass`: string
+- `stateKey`: string | null
+- `stateStorage`: "session" | "local"
 - event `onResizeStart` (output)
 - event `onResizeEnd` (output)
 ### react API
@@ -2870,7 +2881,11 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: "horizontal" | "vertical" | undefined
 - `gutterSize`: number | undefined
 - `step`: number | undefined
-- `className`: string | undefined
+- `stateKey`: string | undefined
+- `stateStorage`: "session" | "local" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onResizeStart` (callback-prop)
 - event `onResizeEnd` (callback-prop)
 ### vue API
@@ -2878,6 +2893,9 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: String
 - `gutterSize`: Number
 - `step`: Number
+- `stateKey`: String
+- `stateStorage`: String
+- event `resize` (emit)
 - event `resizestart` (emit)
 - event `resizeend` (emit)
 ### Accessibility
@@ -2911,21 +2929,27 @@ Roles: tablist, tab, tabpanel, presentation
 Category: Navigation
 A row of numbered steps that shows progress through a sequence of menu items.
 ### ng API
-- `model`: UMenuItem[]
+- `model`: UStepsItem[]
 - `activeIndex`: number
 - `readonly`: boolean
+- `styleClass`: string | undefined
+- `style`: Record<string, string> | null | undefined
 - event `onSelect` (output)
 ### react API
-- `model`: UMenuItem[] | undefined
+- `model`: UStepsItem[] | undefined
 - `activeIndex`: number | undefined
 - `readonly`: boolean | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onSelect` (callback-prop)
 ### vue API
 - `model`: Array
 - `readonly`: Boolean
 - `activeStep`: Number
 - event `select` (emit)
+- event `update:activeStep` (emit)
 ### Accessibility
 
 ## StyleClass
@@ -2943,6 +2967,7 @@ A directive that toggles CSS classes on a target element when its host is clicke
 - `hideOnOutsideClick`: boolean
 - `hideOnEscape`: boolean
 - `hideOnResize`: boolean
+- `resizeSelector`: string | undefined
 
 ## Table
 Category: Data

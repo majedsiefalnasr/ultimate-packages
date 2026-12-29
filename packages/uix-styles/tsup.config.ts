@@ -18,7 +18,9 @@ export default defineConfig({
   },
   format: ["esm"],
   outExtension: () => ({ js: ".mjs" }),
-  dts: true,
+  // Declarations are emitted by `tsc` in the build script: tsup's DTS worker
+  // runs out of memory across the ~40 subpath entries.
+  dts: false,
   sourcemap: true,
   clean: true,
   splitting: false,

@@ -27,6 +27,9 @@ frameworks: [ng, react, vue]
 - `step`: number | undefined (default: 5)
 - `className`: string | undefined
 - `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### vue props
 

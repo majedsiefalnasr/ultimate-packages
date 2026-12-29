@@ -36,6 +36,7 @@ The file-level manifests in `docs/architecture/provenance/*.json` record each pr
 
 ## Change disclosures
 
+- ScrollPanel's active structural stylesheet is `packages/uix-styles/src/scrollpanel/index.ts`, combining `@primeuix/styles@2.0.3` and the three pinned framework style sources; Angular, React, and Vue import it. Its root `position: relative` on the bars follows PrimeReact's wrapper/bar layout. The three framework component implementations have new ADR-064 COPY records. React's adapter record cites PrimeReact's style source; existing Angular and Vue G3-B adapter records retain their historical classifications unchanged under ADR-064. Angular and Vue set `data-p-scrollpanel-hidden` and `data-p-scrollpanel-grabbed` as PrimeNG and PrimeVue do, so their `unstyled` rows are complete. The React `unstyled` row is complete as before.
 - `packages/ng/src/tag/tag.spec.ts` removes the F15 pilot's broad `data-u-ng-style` cleanup. The hook deleted shared Angular style elements while the per-document registry retained their keys, preventing a later Button spec from reinserting its stylesheet. The spec relies on component destruction to dispose its instance-scoped styles.
 - `packages/ng/src/button/button.spec.ts` selects the Button stylesheet by its `data-u-ng-style="button"` registration key. Other component styles can contain `.u-button` selectors, so selector-text lookup could assert against InputGroup CSS when specs share a document.
 
@@ -132,7 +133,7 @@ The file-level manifests in `docs/architecture/provenance/*.json` record each pr
 - **Copyright holder:** PrimeTek, 2025
 - **Third-party notices:** none found upstream
 - **Ultimate destination:** `packages/uix-styles` (Phase 1)
-- **Modification status:** incorporated (Phase 1) — `base` module only; ~90 per-component style modules remain classified LATER PHASE per the Phase 1 spec, deferred to each component's own migration phase (2/3/4). `virtualscroller` (Scroller's style-token module) incorporated directly-ported, consumed by all three frameworks' own `packages/{ng,react,vue}/src/scroller/scroller-style.ts` modules. `paginator` (Paginator's style-token module) also incorporated directly-ported, consumed by all three frameworks' own `packages/{ng,react,vue}/src/paginator/paginator-style.ts` modules. No import adaptation needed (zero dependencies). Per-component structural CSS was also ported (reference-derived, Option B, not copied verbatim) into each framework's own style modules: for GAP-064 G3-A, 14 keys (avatar, chip, tag, skeleton, overlaybadge, knob, progressbar, progressspinner, metergroup, timeline, terminal, message, inlinemessage, toast) across 27 ng/vue style files; for GAP-064 G3-B, 10 keys (accordion, blockui, card, divider, fieldset, inplace, panel, scrollpanel, splitter, toolbar) across 20 ng/vue style files; for GAP-064 G3-C1, 5 keys (breadcrumb, dock, steps, stepper, tabs) across 10 ng/vue style files. GAP-064 G3-C2 (Menus) style modules are also reference-derived from this package. GAP-064 G3-E E-1 (Image, ImageCompare) style modules are also reference-derived from this package: 2 keys (image, imagecompare) across 4 ng/vue style files. The file-level entries for these ports are in `docs/architecture/provenance/{ng,vue}.json`. G3-E E-2 (Carousel, Galleria) style modules are also reference-derived from this package: 2 keys (carousel, galleria) across 4 ng/vue style files, with file-level entries in `docs/architecture/provenance/{ng,vue}.json`. G3-E E-3 (OrderList, PickList) style modules are also reference-derived from this package: 2 keys (orderlist, picklist) across 4 ng/vue style files, with file-level entries in `docs/architecture/provenance/{ng,vue}.json`. G3-E E-4 (DataView, OrganizationChart) style modules are also reference-derived from this package: 2 keys (dataview in ng/vue, organizationchart in vue) across 3 style files, with file-level entries in `docs/architecture/provenance/{ng,vue}.json`. File-level detail: `docs/architecture/provenance/uix-styles.json`. G3-E E-1 Angular ImageCompare has a reference-derived style module with an Ultimate-authored retained-span adaptation (E1-V2 C1); file-level provenance is in `provenance/ng.json`.
+- **Modification status:** incorporated (Phase 1) — `base` module only; ~90 per-component style modules remain classified LATER PHASE per the Phase 1 spec, deferred to each component's own migration phase (2/3/4). `virtualscroller` (Scroller's style-token module) incorporated directly-ported, consumed by all three frameworks' own `packages/{ng,react,vue}/src/scroller/scroller-style.ts` modules. `paginator` (Paginator's style-token module) also incorporated directly-ported, consumed by all three frameworks' own `packages/{ng,react,vue}/src/paginator/paginator-style.ts` modules. No import adaptation needed (zero dependencies). Per-component structural CSS was also ported (reference-derived, Option B, not copied verbatim) into each framework's own style modules: for GAP-064 G3-A, 14 keys (avatar, chip, tag, skeleton, overlaybadge, knob, progressbar, progressspinner, metergroup, timeline, terminal, message, inlinemessage, toast) across 27 ng/vue style files; for GAP-064 G3-B, 10 keys (accordion, blockui, card, divider, fieldset, inplace, panel, scrollpanel, splitter, toolbar) across 20 ng/vue style files; for GAP-064 G3-C1, 5 keys (breadcrumb, dock, steps, stepper, tabs) across 10 ng/vue style files. GAP-064 G3-C2 (Menus) style modules are also reference-derived from this package. GAP-064 G3-E E-1 (Image, ImageCompare) style modules are also reference-derived from this package: 2 keys (image, imagecompare) across 4 ng/vue style files. The file-level entries for these ports are in `docs/architecture/provenance/{ng,vue}.json`. G3-E E-2 (Carousel, Galleria) style modules are also reference-derived from this package: 2 keys (carousel, galleria) across 4 ng/vue style files, with file-level entries in `docs/architecture/provenance/{ng,vue}.json`. G3-E E-3 (OrderList, PickList) style modules are also reference-derived from this package: 2 keys (orderlist, picklist) across 4 ng/vue style files, with file-level entries in `docs/architecture/provenance/{ng,vue}.json`. G3-E E-4 (DataView, OrganizationChart) style modules are also reference-derived from this package: 2 keys (dataview in ng/vue, organizationchart in vue) across 3 style files, with file-level entries in `docs/architecture/provenance/{ng,vue}.json`. ScrollPanel's shared module combines `@primeuix/styles` `src/scrollpanel/index.ts` with PrimeNG, PrimeReact and PrimeVue framework style sources. File-level detail: `docs/architecture/provenance/uix-styles.json`. G3-E E-1 Angular ImageCompare has a reference-derived style module with an Ultimate-authored retained-span adaptation (E1-V2 C1); file-level provenance is in `provenance/ng.json`.
 - **Modification description:** see file-level manifest at `docs/architecture/provenance/uix-styles.json` for per-file status.
 - **Date incorporated:** 2026-08-29
 
@@ -696,6 +697,29 @@ Ticket #253 (spec #167) closes the React and Vue DeferredContent Phase 4 gap row
 - **Browser checks.** `packages/react/e2e/deferred-content.spec.ts` ran in Chromium and passed: the content loads when a window scroll brings the root to the viewport, loads for a root already above it, and does not load from a nested scroller scroll. Firefox and WebKit were not run, no Vue browser run was made, and no visual baselines were added.
 - **Not done here.** Row 9 (`ptOptions`) stays P until a global `pt` source exists (ADR-080).
 
+### L0b Skeleton source disclosure
+
+Ticket #269 ([Skeleton](https://github.com/majedsiefalnasr/ultimate-packages/issues/269)) closes the Phase 4 Skeleton rows. The report is unchanged; current-source results: Angular row 8 was already complete, and Angular and Vue rows 13 and 14 were already complete through the base classes (Stage 1, A5).
+
+- Angular, React and Vue gained `pt`/`ptOptions` on the root; React and Vue forward native root attributes; React gained `unstyled`.
+- Angular now drops the inline sizing when `unstyled`, as PrimeNG 21.1.9 does. React and Vue keep it, as PrimeReact and PrimeVue do.
+- The structural CSS moved to `@ultimate/uix-styles/skeleton` (ADR-082), so React now uses the Aura `skeleton.*` tokens instead of fixed colors.
+- Row 12 (`ptOptions`) is forwarded and stays P until a global `pt` source exists (ADR-080).
+- React merges a `pt` style inside the component, because `useMergeProps` replaces `style`; React renders no `children`.
+
+#### Source comparison (ADR-064)
+
+Comparison against the pinned archives (`primeng-21.1.9`, `primereact-10.9.9`, `primevue-4.5.5`, and `@primeuix/styles` 2.0.3).
+
+| Ultimate file                                   | Source class | Comparison                                                                                                                                                                                                         |
+| ----------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/ng/src/skeleton/skeleton.ts`          | COPY         | Keeps `packages/primeng/src/skeleton/skeleton.ts` empty template, host bindings, inputs, `containerStyle` branching and `ptms` call; rewritten with signal inputs (`styleClass`, `data-p` and the module omitted). |
+| `packages/react/src/skeleton/skeleton.tsx`      | COPY         | Keeps the sizing branch and `aria-hidden` div of `components/lib/skeleton/Skeleton.js`. Adds `{ style: rootStyle, children: undefined }` after `ptm('root')` in `mergeProps`.                                      |
+| `packages/react/src/skeleton/skeleton-style.ts` | REFERENCE    | Shares only the class-name facts of `components/lib/skeleton/SkeletonBase.js`; the CSS comes from `@ultimate/uix-styles/skeleton` (ADR-082).                                                                       |
+| `packages/vue/src/skeleton/Skeleton.vue`        | COPY         | Keeps `packages/primevue/src/skeleton/Skeleton.vue` single div, `inheritAttrs: false`, `ptmi('root')` and `containerStyle`; drops `data-p` and `styleClass`.                                                       |
+| `packages/vue/src/skeleton/BaseSkeleton.ts`     | COPY         | Keeps the props and defaults of `packages/primevue/src/skeleton/BaseSkeleton.vue` in a factory on `createBaseComponent`.                                                                                           |
+| `packages/uix-styles/src/skeleton/index.ts`     | COPY         | `@primeuix/styles` 2.0.3 `src/skeleton/index.ts` rules with selectors adapted to Ultimate's DOM (`packages/themes/test/utils/g3a-port.mjs`).                                                                       |
+
 ### L0b Divider source disclosure
 
 Ticket #254 (spec #167) closes the Divider Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch1/divider.md` is unchanged; this section records the reclassification. Row numbers follow the report. The Prime source was re-read at `.vendor-extracted/{ng,react,vue}/divider` and `@primeuix/styles` 2.0.3 before any change.
@@ -1040,3 +1064,80 @@ Ticket #262 (spec #167) adds `UMessages` for React (`@ultimate/react/messages`),
 - **Manifest:** `docs/architecture/provenance/react.json`.
 - **Framework-local style (ADR-082):** only React ships a Messages family, so there is no stylesheet for the three frameworks to share.
 - **Reference defects not reproduced:** PrimeReact types `buttonIcon` while reading `buttonicon` (`createPassThrough` matches case-insensitively, so both work); `closeButtonProps` is absent from the API; class names emit `u-message*` matching `UMessage`.
+
+### L0b Splitter source disclosure
+
+Ticket #270 (spec #167) closes the Splitter Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). Divergences are recorded in ADR-117. The frozen report `docs/architecture/research/phase4/batch3/splitter.md` is unchanged; the row-by-row record and browser check are in `docs/architecture/research/phase4/batch3/splitter-ticket-270.md`.
+
+- The structural CSS moved from the three style modules to `@ultimate/uix-styles/splitter` (ADR-082), and React now consumes the Aura tokens through it (ADR-067).
+- **Manifests:** `docs/architecture/provenance/{ng,react,vue,uix-styles}.json`. The eight Splitter files previously listed in `known-missing.json` now have records.
+
+#### Splitter source comparison (ADR-064)
+
+| Ultimate file                                   | Source class | Comparison                                                                                                                                                                         |
+| ----------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/splitter/splitter.ts`          | COPY         | Retains the resize, keyboard repeat, state save/restore, nested detection and pass-through sections of `packages/primeng/src/splitter/splitter.ts`.                                |
+| `packages/react/src/splitter/splitter.tsx`      | COPY         | Retains the resize, keyboard handling, state, separator ARIA and nested detection of `components/lib/splitter/Splitter.js`, rewritten with a `panels` prop.                        |
+| `packages/vue/src/splitter/Splitter.vue`        | COPY         | Retains the drag, keyboard repeat, state, `resetState` and nested detection of `packages/primevue/src/splitter/Splitter.vue`.                                                      |
+| `packages/vue/src/splitter/BaseSplitter.ts`     | COPY         | Retains the props of `packages/primevue/src/splitter/BaseSplitter.vue` and adds `panels`.                                                                                          |
+| `packages/uix-styles/src/splitter/index.ts`     | COPY         | `@primeuix/styles` 2.0.3 `src/splitter/index.ts` rules with selectors adapted to Ultimate's DOM (`packages/themes/test/utils/g3b-port.mjs`).                                       |
+| `packages/react/src/splitter/splitter-style.ts` | REFERENCE    | Imports `@ultimate/uix-styles/splitter` (ADR-082) and maps Ultimate DOM class slots vs `components/lib/splitter/SplitterBase.js`.                                                  |
+| `packages/{ng,react,vue}/src/splitter/index.ts` | ORIGINAL     | Barrels that re-export Ultimate files only. The same-named pinned paths searched: `packages/primeng/src/splitter/`, `components/lib/splitter/`, `packages/primevue/src/splitter/`. |
+
+### L0b ScrollPanel source disclosure
+
+Ticket #268 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. The frozen report `docs/architecture/research/phase4/batch2/scrollpanel.md` is unchanged; the row-by-row record and browser measurements are in `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`.
+
+- `pt` section names follow each Prime baseline (ADR-077).
+- State classes are skipped when `unstyled` in Angular and Vue, and added in React, as each baseline does.
+- React's layout rules now follow PrimeReact's `ScrollPanelBase`; the shared stylesheet uses Ultimate's `scrollpanel` design tokens for colours.
+- React's shared `scrollpanel` preset key registers the `dt()` values while the component identity remains `scroll-panel` (ADR-115).
+- Angular's host `display: block` follows PrimeNG's `ScrollPanelStyle` and comes from the shared style module (ADR-115).
+- Source classes (ADR-064), recorded in the ticket evidence file:
+  - `packages/uix-styles/src/scrollpanel/index.ts`: COPY, `adapted`. Combines the pinned PrimeNG, PrimeReact and PrimeVue structural ScrollPanel rules under Ultimate selectors.
+  - `packages/{ng,vue}/src/scroll-panel/scroll-panel-style.ts`: legacy G3-B entries, REFERENCE, `reference-derived`, kept unchanged under ADR-064 D6. Their active CSS now comes from the shared module, so these classifications describe history only.
+  - `packages/react/src/scroll-panel/scroll-panel-style.ts`: COPY, `adapted` (ADR-064 rule 2: the class-map contract retains PrimeReact `ScrollPanelBase.js` expression).
+  - `packages/{ng,react,vue}/src/scroll-panel/scroll-panel-gaps.spec.*`: ORIGINAL, `authored`.
+
+### L0b Steps source disclosure
+
+Ticket #272 (spec #167) closes the Steps Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch7/steps.md` is unchanged; this table records the reclassification.
+
+- **Angular `steps.ts`.** Adds `UStepsItem extends UMenuItem` (`styleClass`, `style`), the `styleClass`/`style` inputs, route-derived active state for `routerLink` items, Space activation and a roving tab stop. No `pt` wiring (ADR-077, PrimeNG Steps has none).
+- **React `steps.tsx`.** Adds `UStepsItem` (`target`, `className`, `style`, `template`), native root attributes, `unstyled`, `pt`/`ptOptions`, the item index in the `command` payload, Space activation, and a roving tab stop. `steps-style.ts` uses the shared Aura-token CSS.
+- **Vue `Steps.vue`.** Adds `update:activeStep`, function-valued `label`/`visible`/`disabled`, the `item` slot, item `class`/`style`, `pt` sections and root attributes through `ptmi`, Space activation and a roving tab stop.
+- **Shared style (ADR-082).** The Steps CSS moved to `@ultimate/uix-styles/steps` (`packages/uix-styles/src/steps/index.ts`, recorded in `docs/architecture/provenance/uix-styles.json`); the three style modules keep only their class maps.
+  - **ADR-064 §3 source comparison (`COPY`).** Compared against the pinned `@primeuix/styles` 2.0.3 `src/steps/index.ts` fixture (`packages/themes/test/fixtures/primeuix-styles-g3c1.json`, `modules.steps`) using `packages/themes/test/utils/g3c1-port.mjs`: 13 of the 14 upstream rule groups and all `dt('steps.*')` declarations are copied verbatim. The only differences are selector renames (`.p-` → `.u-`, `.p-disabled` → `.u-steps-item-disabled`), moving the focus-visible selector to `.u-steps-item:not(.u-steps-item-disabled) .u-steps-item-link:focus-visible` (`PX-C2`), omitting `.p-steps:not(.p-readonly) .p-steps-item { cursor: pointer; }` (`FX-C4`), and keeping the disabled rule without base `disabled` role styling (`PX-C1`).
+- **Not done.** PrimeVue's step-change event and per-item `id`/`tabindex` are not in any report row.
+- **Row-by-row reclassification (ticket rows only).** C = matches the pinned oracle or a recorded divergence, P = partial, N-A = not applicable, `—` = unchanged.
+
+| Row | Capability                             | Angular | React | Vue | Evidence                                                                                 |
+| --- | -------------------------------------- | ------- | ----- | --- | ---------------------------------------------------------------------------------------- |
+| 2   | Flat model and active-index input      | —       | —     | C   | Vue keeps an internal `d_activeStep` that follows the prop                               |
+| 3   | Active state follows interaction       | —       | —     | C   | Vue: click updates the step and emits `update:activeStep`                                |
+| 6   | Per-item `command` callback            | —       | C     | —   | React payload includes `index`                                                           |
+| 8   | Route-derived active state             | C       | —     | —   | Ng uses `Router.isActive` for `routerLink` items                                         |
+| 10  | Function-valued fields                 | —       | —     | C   | Vue evaluates `label`, `visible` and `disabled`                                          |
+| 11  | Custom per-item rendering              | N-A     | C     | C   | PrimeNG has no item template. React `item.template`, Vue `item` slot                     |
+| 12  | Per-item icon                          | —       | C     | —   | React renders `item.icon`                                                                |
+| 13  | Per-item class and style               | C       | C     | C   | Ng `styleClass`/`style`, React `className`/`style`, Vue `class`/`style`                  |
+| 15  | Enter and Space activation             | C       | C     | C   | Space clicks the focused link and does not scroll                                        |
+| 16  | Roving tab stop                        | C       | C     | C   | Focused, else active, else first enabled step                                            |
+| 19  | Root id, aria-label, native attributes | C       | C     | C   | Ng: the host element carries them, as in PrimeNG                                         |
+| 20  | Consumer root class and style          | C       | C     | C   | Ng `styleClass`/`style`, React and Vue root `class`/`style`                              |
+| 22  | Aura token-driven styling              | C       | C     | C   | `packages/themes/test/steps-token-refs.test.ts`. The Ng and Vue gap was a false positive |
+| 23  | `pt`                                   | —       | C     | C   | Sections for root, list, item, link, number and label                                    |
+| 24  | `ptOptions`                            | —       | P     | P   | Instance options wired; global PT source remains deferred (ADR-080)                      |
+| 25  | `unstyled`                             | C       | C     | C   | Component classes dropped, consumer classes kept                                         |
+| 26  | Per-instance `dt`                      | C       | —     | C   | Scoped variables from the base component. PrimeReact has no `dt`                         |
+
+### StyleClass (#273)
+
+Ticket #273 (spec #167) adds `resizeSelector` to the Angular and Vue StyleClass directives. The row-by-row record is `docs/architecture/research/phase4/batch7/styleclass-ticket-273.md`; the frozen report `styleclass.md` is unchanged. React has no production change.
+
+| File                                          | Class (ADR-064)  | Comparison                                                                                                                                                       |
+| --------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/style-class/style-class.ts`  | COPY (`adapted`) | `primeng-21.1.9:packages/primeng/src/styleclass/styleclass.ts`: same enter, leave, bind and unbind structure and the same outside-click and resize control flow. |
+| `packages/vue/src/style-class/style-class.ts` | COPY (`adapted`) | `primevue-4.5.5:packages/primevue/src/styleclass/StyleClass.js`: same enter, leave, bind and unbind structure and the same resize control flow.                  |
+
+- **Manifest:** `docs/architecture/provenance/ng.json` and `vue.json`.

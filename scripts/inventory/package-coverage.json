@@ -233,6 +233,10 @@
       "title": "13 InPlace: close the Phase 4 gap rows"
     },
     {
+      "number": 270,
+      "title": "24 Splitter: close the Phase 4 gap rows"
+    },
+    {
       "number": 261,
       "title": "15 Message: close the Phase 4 gap rows"
     },
@@ -1371,6 +1375,10 @@
       "tickets": [259]
     },
     {
+      "id": "package.ultimate.uix-styles.splitter",
+      "tickets": [270]
+    },
+    {
       "id": "package.ultimate.uix-styles.inputgroup",
       "tickets": [146]
     },
@@ -1445,6 +1453,10 @@
     {
       "id": "package.ultimate.uix-styles.stepper",
       "tickets": [271]
+    },
+    {
+      "id": "package.ultimate.uix-styles.steps",
+      "tickets": [146]
     },
     {
       "id": "package.ultimate.uix-styles.table",

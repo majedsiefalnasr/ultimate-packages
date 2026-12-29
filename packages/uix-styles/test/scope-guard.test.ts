@@ -22,12 +22,14 @@ import { style as paginatorStyle } from "../src/paginator";
 import { style as progressspinnerStyle } from "../src/progressspinner";
 import { style as ratingStyle } from "../src/rating";
 import { style as sliderStyle } from "../src/slider";
+import { style as scrollpanelStyle } from "../src/scrollpanel";
 import { style as tableStyle } from "../src/table";
 import { style as tagStyle } from "../src/tag";
 import { style as toggleswitchStyle } from "../src/toggleswitch";
 import { style as radiobuttonStyle } from "../src/radiobutton";
 import { style as tooltipStyle } from "../src/tooltip";
 import { style as virtualscrollerStyle } from "../src/virtualscroller";
+import { style as skeletonStyle } from "../src/skeleton";
 
 const ALLOWED_SELECTOR_PREFIXES = [
   ".u-disabled",
@@ -75,12 +77,14 @@ describe("component style modules alongside base", () => {
         "colorpicker",
         "dialog",
         "divider",
+        "skeleton",
         "editor",
         "floatlabel",
         "iconfield",
         "iftalabel",
         "imagecompare",
         "inplace",
+        "splitter",
         "inputgroup",
         "inputnumber",
         "inputtext",
@@ -91,10 +95,12 @@ describe("component style modules alongside base", () => {
         "organizationchart",
         "paginator",
         "progressbar",
+        "steps",
         "progressspinner",
         "radiobutton",
         "rating",
         "ripple",
+        "scrollpanel",
         "slider",
         "table",
         "tag",
@@ -192,7 +198,14 @@ describe("component style modules alongside base", () => {
     expect(virtualscrollerStyle).not.toMatch(/\.p-virtualscroller/);
   });
 
+  it("scrollpanel style uses only .u-scroll-panel* selectors", () => {
+    expect(scrollpanelStyle).not.toMatch(/\.p-scrollpanel/);
+  });
   it("progressspinner style uses only .u-progress-spinner* selectors", () => {
     expect(progressspinnerStyle).not.toMatch(/\.p-progressspinner/);
+  });
+
+  it("skeleton style uses only .u-skeleton* selectors", () => {
+    expect(skeletonStyle).not.toMatch(/\.p-skeleton/);
   });
 });

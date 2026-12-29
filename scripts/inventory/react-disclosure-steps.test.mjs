@@ -26,9 +26,9 @@ test("React disclosure and step navigation reconciles every scoped file and actu
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 27);
-  assert.equal(new Set(accounted).size, 27);
-  assert.equal(input.dispositions.length, 12);
+  assert.equal(listed.length, 28);
+  assert.equal(new Set(accounted).size, 28);
+  assert.equal(input.dispositions.length, 13);
   const manifest = JSON.parse(read("packages/react/package.json"));
   for (const family of families) {
     assert.ok(read("packages/react/src/index.ts").includes(`export * from "./${family}";`));

@@ -10,7 +10,7 @@ Displays a loading placeholder.
 
 ## Framework surface
 
-Props: shape (string, default "rectangle"), animation (string, default "wave"), borderRadius (string, default undefined), size (string, default undefined), width (string, default "100%"), height (string, default "1rem"). Emits: none. Slots: none.
+Props: shape (string, default "rectangle"), animation (string, default "wave"), borderRadius (string, default undefined), size (string, default undefined), width (string, default "100%"), height (string, default "1rem"), plus inherited unstyled, dt, pt and ptOptions; native attributes reach the root. Emits: none. Slots: none.
 
 ## Public exports
 

@@ -2,7 +2,7 @@
 
 **Stepper refresh (#271)** — [angular.stepper](angular.stepper.md) describes the current Stepper source. The JSON revision and earlier verification results retain their historical scope. [Validation](validation.md) retains its historical scoped revision and result; scoped inventory tests pass against the current checkout.
 
-Start with the [generated index](index.md) and [scoped validation](validation.md). Four family records account for all 34 scoped files: 22 owned runtime, barrel, composition, public type and local style sources, plus 12 supporting specs, stories and generated API pages explicitly excluded with reasons. Family folders are workload boundaries, not component counts: 19 public names (components and public interfaces, including the two Stepper template contexts) are exposed through both root and secondary entries (38 entry-qualified exports).
+Start with the [generated index](index.md) and [scoped validation](validation.md). Four family records account for all 35 scoped files: 22 owned runtime, barrel, composition, public type and local style sources, plus 13 supporting specs, stories and generated API pages explicitly excluded with reasons. Family folders are workload boundaries, not component counts: 20 public names (components and public interfaces, including the two Stepper template contexts) are exposed through both root and secondary entries (40 entry-qualified exports).
 
 ## Authorship and source boundaries
 

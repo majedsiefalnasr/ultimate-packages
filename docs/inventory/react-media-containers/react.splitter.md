@@ -10,7 +10,7 @@ Arrange configured content panels and resize adjacent panels with mouse, touch o
 
 ## Framework surface
 
-USplitter and USplitterProps expose panels:USplitterPanelConfig[], layout horizontal|vertical (default horizontal), gutterSize (4 pixels), step (5), onResizeStart, onResizeEnd and className. USplitterPanelConfig contains content:React.ReactNode and optional minSize percentage; USplitterResizeEvent contains originalEvent:Event and sizes:number[]. It initializes equal panelSizes once from panels and uses config-driven panel content, not a public USplitterPanel component. Private pointFrom reads mouse coordinates or changedTouches[0]. Drag starts capture root dimensions and neighbouring sizes; document mousemove/mouseup and touchmove/touchend update percentage sizes with minSize guards and emit resize-end. Keyboard Left/Right steps horizontal sizes; Down decreases and Up increases the preceding vertical panel; repeat runs every 40ms until keyup, which emits resize-end. Each repeated keyboard step also emits resize-start. Panels are keyed by index and use flexBasis calc with gutter subtraction. Focusable gutter handles have role separator, aria-orientation from layout and aria-valuenow. No persistence or exported gutter component is declared. splitterStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName splitter; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented.
+USplitter is a forwardRef component whose USplitterHandle ref exposes getElement(). USplitterProps extends the root HTMLAttributes and declares panels:USplitterPanelConfig[], layout (default horizontal), gutterSize (4), step (5), onResizeStart, onResizeEnd, stateKey, stateStorage (default session), unstyled, pt (root, panel, gutter, gutterHandler) and ptOptions. USplitterPanelConfig holds content, size, minSize and attrs; panel content is config-driven, with no public USplitterPanel component. Sizes come from size with equal-share fallback, re-initialize when the configured sizes change, and are saved on resize end; saved sizes are restored on mount and take precedence when the sizes, panel count or stateKey change. A panel whose content holds a USplitter at any depth gets u-splitter-panel-nested. A resize keeps the adjacent pair's total and clamps each side to its minSize. The focusable gutter handle has role separator, inverted aria-orientation as PrimeReact does, aria-controls, aria-label, aria-labelledby and aria-value*. Arrows move the gutter (ArrowDown grows the panel above a vertical one), repeating every 40ms until keyup; Home, End and Enter move to the limits. The local splitterStyleModule takes its css from @ultimate/uix-styles/splitter and is not barrel-exported. Each family barrel exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication.
 
 ## Public exports
 
@@ -22,6 +22,8 @@ USplitter and USplitterProps expose panels:USplitterPanelConfig[], layout horizo
 @ultimate/react/splitter#USplitterPanelConfig
 @ultimate/react#USplitterResizeEvent
 @ultimate/react/splitter#USplitterResizeEvent
+@ultimate/react#USplitterHandle
+@ultimate/react/splitter#USplitterHandle
 
 ## Owned source and evidence
 
@@ -39,8 +41,8 @@ packages/react-core/src/base/component-base.ts: import { useComponentStyle } fro
 packages/themes/src/presets/aura/index.ts:     splitter,
 .github/workflows/ci.yml: run: pnpm run test
 package.json: "test:scripts": "node --test scripts/provenance/*.test.mjs"
-packages/react/src/splitter/splitter.tsx: panels.map(() => 100 / panels.length)
-packages/react/src/splitter/splitter.tsx: repeatTimerRef.current = setInterval(repeat, 40);
+packages/react/src/splitter/splitter.tsx: const configuredSizes
+packages/react/src/splitter/splitter.tsx: setInterval(move, 40)
 ```
 
 ## Relationships

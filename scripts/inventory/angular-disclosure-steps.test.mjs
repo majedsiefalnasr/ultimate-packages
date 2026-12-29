@@ -24,8 +24,8 @@ test("Angular disclosure and steps reconciles all scoped files and public export
     .split("\n")
     .sort();
   assert.deepEqual(result.facts.files, tracked);
-  assert.equal(result.facts.files.length, 34);
-  assert.equal(result.facts.exports.length, 38);
+  assert.equal(result.facts.files.length, 35);
+  assert.equal(result.facts.exports.length, 40);
   const manifest = JSON.parse(readFileSync("packages/ng/package.json", "utf8"));
   const rootBarrel = readFileSync("packages/ng/src/index.ts", "utf8");
   for (const family of families) {
@@ -74,8 +74,11 @@ test("owned source declarations, composition members and interfaces have authore
         ? ["package.ultimate.ng-core.basecomponent", "package.ultimate.ng-core.api"]
         : ["package.ultimate.ng-core.basecomponent"]
     );
-    assert.ok(
-      !record.relationships.some((id) => id.includes("uix-styles") || id.includes("metadata"))
+    assert.deepEqual(
+      record.relationships.filter((id) => id.includes("uix-styles") || id.includes("metadata")),
+      record.id === "angular.steps"
+        ? ["package.ultimate.uix-styles.steps", "package.ultimate.component-metadata.records"]
+        : []
     );
     assert.ok(
       record.evidence.some(

@@ -2713,3 +2713,64 @@ Status: Accepted (user ruling, 2026-12-26)
 10. **Angular Android revert target.** The value to restore is read on `beforeinput`. PrimeNG starts from an empty string, so a first invalid keystroke in a pre-filled field clears it, which is a reference defect.
 
 **Consequences.** `useKeyFilter` and `v-key-filter` now test a single typed key, as their oracles do, so an anchored whole-value regular expression such as `/^\d{3}$/` no longer works as a key filter there. Vue `validateOnly` now blocks keys and paste that would produce an invalid value.
+
+## ADR-117 — Splitter: Prime-parity sizing, keyboard and persistence with recorded divergences (L0b, ticket #270)
+
+Status: Accepted (ticket #270; approved by the user and merged with its pull request)
+
+**Context.** Ticket #270 closes the Splitter Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise. The three Prime splitters differ from each other, and the old Ultimate clamp did not keep the size of a gutter's two panels.
+
+**Decision.**
+
+1. **Resize clamp.** A resize keeps the total of the two panels next to the gutter. Each side is clamped to its own minimum, and nothing moves when the total is smaller than both minimums. PrimeNG and PrimeReact reject such a move instead of clamping it, and PrimeVue clamps against `100 - otherMin`, which is wrong with three or more panels. PrimeNG's use of `minSizes[0]` and `minSizes[1]` for every gutter is not copied.
+2. **Vertical keyboard direction.** `ArrowDown` grows the panel above the gutter, as in all three Prime splitters. Ultimate previously did the opposite.
+3. **Step unit.** `step` stays a percentage of the splitter. Prime treats it as pixels.
+4. **Panel configuration.** Panels are configured by directive in Angular and by the `panels` prop in React and Vue (`size`, `minSize`, `attrs`). There are no `SplitterPanel` components.
+5. **Pass-through sections.** `root`, `panel`, `gutter` and `gutterHandle`. React keeps PrimeReact's name `gutterHandler`, and uses one `panel` section where PrimeReact has `splitterpanel.root` per panel.
+6. **Separator ARIA.** React follows PrimeReact: the separator is the handle and its `aria-orientation` is the opposite of `layout`. Angular and Vue follow their own oracles, where it equals `layout`.
+7. **Persistence.** `stateKey` and `stateStorage` (`session` by default) save on resize end and restore on mount and when the panel count changes, so panels that arrive after mount keep their saved sizes. Stored data that does not parse or does not match the panel count is ignored.
+8. **Size changes.** In React and Vue, changing the configured sizes applies the saved sizes when they fit and the configured ones otherwise, as PrimeVue does; Vue `resetState()` does the same. PrimeReact ignores such changes after mount, and Ultimate applies them because panels are a prop. A new `stateKey` or `stateStorage` in React loads its saved sizes, as in PrimeReact. In Angular, changing `panelSizes` applies the new sizes, as PrimeNG does.
+9. **Nested splitters.** Angular marks every panel of a splitter that contains a splitter, as PrimeNG does (`nestedState` belongs to the splitter, not the panel). React marks a panel when a splitter sits anywhere inside it, as PrimeReact does; it reads the DOM after render (the root carries `data-u-splitter`), so server markup has no nested class. Vue marks a panel only when a splitter is a direct child of its slot content, as PrimeVue does. The frameworks differ from each other because each follows its own Prime source.
+
+**Consequences.** Vertical keyboard resizing now moves the other way. React's separator orientation changes from `layout` to its opposite, and React panel `tabIndex`, `aria-label` and `aria-labelledby` apply to the handle.
+
+## ADR-114 — ScrollPanel: `#content` template only, no `pTemplate`; inline display decision superseded (L0b, ticket #268)
+
+Status: Accepted (user approval, 2026-12-27)
+
+**Context.** Ticket #268 closes the ScrollPanel Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise, and Q7 requires an ADR for any row classified `I`.
+
+**Decision.**
+
+1. **Named content template.** Angular accepts the named `#content` template only. PrimeNG's `pTemplate="content"` form is not supported, following the `pTemplate` exclusion recorded in ADR-089 (Toolbar).
+2. **Angular host `display: block`.** Set inline through a host binding, not in the style module. The style module is pinned to the upstream `@primeuix` rules, and the theme fidelity test (C3) rejects extra rules. A consumer class therefore cannot override it.
+
+**Consequences.** Row 6 is classified complete against the `#content` template. Consumers who need PrimeNG's `pTemplate` form must use `#content`. The inline host style is a recorded divergence from PrimeNG's stylesheet rule.
+
+## ADR-115 — ScrollPanel uses one shared structural style module (amends ADR-114; L0b, ticket #268)
+
+Status: Accepted (user approval, 2026-12-27)
+
+**Context.** ADR-082 requires a shared `@ultimate/uix-styles` module when a family is first touched, unless the framework DOMs need distinct styles. ScrollPanel uses the same structural DOM in Angular, React and Vue. Ticket #268's browser check also found that the Angular host needed `display: block` for `max-height` sizing.
+
+**Decision.** Move ScrollPanel structural CSS to `@ultimate/uix-styles/scrollpanel` and import it from all three framework style adapters. Keep the framework-specific `classes` maps local. Put the host's `display: block` rule in the shared module, so it is omitted with the module when `unstyled` is true and consumers can override it through CSS. React also registers the `scrollpanel` preset key for the shared `dt()` tokens while retaining its `scroll-panel` component identity.
+
+**Consequences.** ADR-114's decision to set Angular host `display: block` inline is superseded. The provenance manifest and ticket evidence record the shared module and framework adapters.
+
+**Evidence.** `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`.
+
+## ADR-116 — ScrollPanel `#content` template is Angular-only; Vue and React keep their own content contract (amends ADR-114; L0b, ticket #268)
+
+Status: Accepted (user approval, 2026-12-28)
+
+**Context.** PrimeVue 4.5.5 `ScrollPanel.vue` accepts a `#content` slot override. Ultimate Vue deliberately does not expose it, so its content is the default slot only. ADR-114 covers only Angular's `#content` template. Spec #167 (Q7) requires an ADR for every row classified `I`.
+
+**Decision.**
+
+1. **Angular.** Keeps the named `#content` template, as ADR-114 records.
+2. **Vue.** Renders the default slot only and does not support a `#content` slot override. Consumers pass content through the default slot.
+3. **React.** Renders `children` as its content and does not support a named content template.
+
+**Consequences.** Vue and React divergences from PrimeVue's `#content` override are recorded here. Row 6 stays complete for Angular only. Consumers migrating a PrimeVue `#content` slot to Ultimate Vue move that content to the default slot.
+
+**Evidence.** `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`; `packages/vue/src/scroll-panel/ScrollPanel.vue` (no `#content` slot override).

@@ -1321,6 +1321,9 @@ A scrollable container that replaces the native scrollbars with custom, keyboard
 - `step`: number | undefined
 - `className`: string | undefined
 - `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### Accessibility
 Roles: scrollbar
 
@@ -1405,6 +1408,9 @@ A placeholder shape shown while content loads, with an optional wave animation.
 - `width`: string | undefined
 - `height`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### Accessibility
 
 ## Slider
@@ -1478,7 +1484,11 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: "horizontal" | "vertical" | undefined
 - `gutterSize`: number | undefined
 - `step`: number | undefined
-- `className`: string | undefined
+- `stateKey`: string | undefined
+- `stateStorage`: "session" | "local" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onResizeStart` (callback-prop)
 - event `onResizeEnd` (callback-prop)
 ### Accessibility
@@ -1505,10 +1515,13 @@ Roles: tablist, tab, tabpanel, presentation
 Category: Navigation
 A row of numbered steps that shows progress through a sequence of menu items.
 ### react API
-- `model`: UMenuItem[] | undefined
+- `model`: UStepsItem[] | undefined
 - `activeIndex`: number | undefined
 - `readonly`: boolean | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onSelect` (callback-prop)
 ### Accessibility
 

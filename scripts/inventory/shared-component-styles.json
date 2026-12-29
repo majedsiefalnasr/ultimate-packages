@@ -122,6 +122,10 @@
     {
       "id": "package.ultimate.uix-styles.colorpicker",
       "record": "uixstyles.colorpicker"
+    },
+    {
+      "id": "package.ultimate.uix-styles.steps",
+      "record": "uixstyles.steps"
     }
   ],
   "packages": [
@@ -252,6 +256,10 @@
         {
           "subpath": "./ripple",
           "source": "packages/uix-styles/src/ripple/index.ts"
+        },
+        {
+          "subpath": "./steps",
+          "source": "packages/uix-styles/src/steps/index.ts"
         }
       ]
     }
@@ -1506,6 +1514,37 @@
         {
           "state": "implemented",
           "behavior": "Source implementation is present."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.steps",
+      "name": "Steps styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for Steps in Angular, React and Vue (ADR-082).",
+      "surface": "The @ultimate/uix-styles/steps subpath exports style, a CSS string. It lays out the step list, connectors, labels and numbers. The steps.* design tokens control the separator, link focus ring and active number and label colors.",
+      "files": ["packages/uix-styles/src/steps/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/steps#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/steps/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/steps/index.ts",
+          "contains": "dt('steps.separator.background')"
+        },
+        {
+          "path": "packages/uix-styles/src/steps/index.ts",
+          "contains": ".u-steps-item-active .u-steps-item-number"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The three Steps style modules import the shared CSS from @ultimate/uix-styles/steps."
         }
       ]
     }

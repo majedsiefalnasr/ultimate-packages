@@ -14,11 +14,15 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 
 ## Props
 
-- **panels** (type USplitterPanelConfig&#91;&#93;, optional)
+- **panels** (type USplitterPanelConfig&#91;&#93;, required)
 - **layout** (type "horizontal" &#124; "vertical" &#124; undefined, optional, default "horizontal")
 - **gutterSize** (type number &#124; undefined, optional, default 4)
 - **step** (type number &#124; undefined, optional, default 5)
-- **className** (type string &#124; undefined, optional)
+- **stateKey** (type string &#124; undefined, optional)
+- **stateStorage** (type "session" &#124; "local" &#124; undefined, optional, default "session")
+- **unstyled** (type boolean &#124; undefined, optional)
+- **pt** (type PassThrough &#124; undefined, optional)
+- **ptOptions** (type PassThroughOptions &#124; undefined, optional)
 
 ## Events
 

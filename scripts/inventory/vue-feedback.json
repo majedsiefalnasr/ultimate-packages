@@ -296,7 +296,7 @@
       "name": "Vue USkeleton",
       "framework": "vue",
       "purpose": "Displays a loading placeholder.",
-      "surface": "Props: shape (string, default \"rectangle\"), animation (string, default \"wave\"), borderRadius (string, default undefined), size (string, default undefined), width (string, default \"100%\"), height (string, default \"1rem\"). Emits: none. Slots: none.",
+      "surface": "Props: shape (string, default \"rectangle\"), animation (string, default \"wave\"), borderRadius (string, default undefined), size (string, default undefined), width (string, default \"100%\"), height (string, default \"1rem\"), plus inherited unstyled, dt, pt and ptOptions; native attributes reach the root. Emits: none. Slots: none.",
       "files": [
         "packages/vue/src/skeleton/BaseSkeleton.ts",
         "packages/vue/src/skeleton/Skeleton.vue",
@@ -675,7 +675,7 @@
       "name": "Vue style-class",
       "framework": "vue",
       "purpose": "Applies and removes style classes through a Vue directive.",
-      "surface": "Directive value: UStyleClassOptions | undefined. Options: selector, enterFromClass, enterActiveClass, enterToClass, leaveFromClass, leaveActiveClass, leaveToClass, toggleClass, hideOnOutsideClick, hideOnEscape, hideOnResize (all optional; string for class/selector fields, boolean for hide flags). Component props/emits/slots: not applicable; this is a directive.",
+      "surface": "Directive value: UStyleClassOptions | undefined. Options: selector, enterFromClass, enterActiveClass, enterToClass, leaveFromClass, leaveActiveClass, leaveToClass, toggleClass, hideOnOutsideClick, hideOnEscape, hideOnResize, resizeSelector (all optional; string for class/selector fields, boolean for hide flags). hideOnResize observes the resizeSelector element with ResizeObserver (first callback ignored), else listens for window resize. Component props/emits/slots: not applicable; this is a directive.",
       "files": [
         "packages/vue/src/style-class/index.ts",
         "packages/vue/src/style-class/style-class.ts"
@@ -693,7 +693,11 @@
           "contains": "export"
         }
       ],
-      "relationships": ["package.ultimate.vue.style-class", "package.ultimate.vue-core.directive"],
+      "relationships": [
+        "package.ultimate.vue.style-class",
+        "package.ultimate.vue-core.directive",
+        "package.ultimate.uix-utils.dom"
+      ],
       "claims": [
         {
           "state": "implemented",

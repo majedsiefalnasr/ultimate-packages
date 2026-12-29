@@ -164,6 +164,50 @@
     {
       "path": "packages/react/src/scroll-panel/scroll-panel.stories.tsx",
       "reason": "Supporting test or story; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/scroll-panel/scroll-panel-gaps.spec.tsx",
+      "reason": "Supporting test or story; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/scroll-panel/scroll-panel.api.mdx",
+      "reason": "Supporting test or story; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/carousel/carousel.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/galleria/galleria.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/image/image.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/card/card-gaps.spec.tsx",
+      "reason": "Supporting gap-row behavioral tests for this family; presence does not imply passing execution."
+    },
+    {
+      "path": "packages/react/src/card/card.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/panel/panel.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/fieldset/fieldset.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/splitter/splitter.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/divider/divider.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
     }
   ],
   "pending": [
@@ -580,7 +624,9 @@
         "@ultimate/react#UCard",
         "@ultimate/react/card#UCard",
         "@ultimate/react#UCardProps",
-        "@ultimate/react/card#UCardProps"
+        "@ultimate/react/card#UCardProps",
+        "@ultimate/react#UCardRegion",
+        "@ultimate/react/card#UCardRegion"
       ],
       "evidence": [
         {
@@ -847,7 +893,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Arrange configured content panels and resize adjacent panels with mouse, touch or keyboard gutters.",
-      "surface": "USplitter and USplitterProps expose panels:USplitterPanelConfig[], layout horizontal|vertical (default horizontal), gutterSize (4 pixels), step (5), onResizeStart, onResizeEnd and className. USplitterPanelConfig contains content:React.ReactNode and optional minSize percentage; USplitterResizeEvent contains originalEvent:Event and sizes:number[]. It initializes equal panelSizes once from panels and uses config-driven panel content, not a public USplitterPanel component. Private pointFrom reads mouse coordinates or changedTouches[0]. Drag starts capture root dimensions and neighbouring sizes; document mousemove/mouseup and touchmove/touchend update percentage sizes with minSize guards and emit resize-end. Keyboard Left/Right steps horizontal sizes; Down decreases and Up increases the preceding vertical panel; repeat runs every 40ms until keyup, which emits resize-end. Each repeated keyboard step also emits resize-start. Panels are keyed by index and use flexBasis calc with gutter subtraction. Focusable gutter handles have role separator, aria-orientation from layout and aria-valuenow. No persistence or exported gutter component is declared. splitterStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName splitter; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented.",
+      "surface": "USplitter is a forwardRef component whose USplitterHandle ref exposes getElement(). USplitterProps extends the root HTMLAttributes and declares panels:USplitterPanelConfig[], layout (default horizontal), gutterSize (4), step (5), onResizeStart, onResizeEnd, stateKey, stateStorage (default session), unstyled, pt (root, panel, gutter, gutterHandler) and ptOptions. USplitterPanelConfig holds content, size, minSize and attrs; panel content is config-driven, with no public USplitterPanel component. Sizes come from size with equal-share fallback, re-initialize when the configured sizes change, are restored from web storage on mount and saved on resize end. A panel whose content directly holds a USplitter gets u-splitter-panel-nested. A resize keeps the adjacent pair's total and clamps each side to its minSize. The focusable gutter handle has role separator, inverted aria-orientation as PrimeReact does, aria-controls, aria-label, aria-labelledby and aria-value*. Arrows move the gutter (ArrowDown grows the panel above a vertical one), repeating every 40ms until keyup; Home, End and Enter move to the limits. The local splitterStyleModule takes its css from @ultimate/uix-styles/splitter and is not barrel-exported. Each family barrel exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication.",
       "files": [
         "packages/react/src/splitter/splitter-style.ts",
         "packages/react/src/splitter/splitter.tsx",
@@ -861,7 +907,9 @@
         "@ultimate/react#USplitterPanelConfig",
         "@ultimate/react/splitter#USplitterPanelConfig",
         "@ultimate/react#USplitterResizeEvent",
-        "@ultimate/react/splitter#USplitterResizeEvent"
+        "@ultimate/react/splitter#USplitterResizeEvent",
+        "@ultimate/react#USplitterHandle",
+        "@ultimate/react/splitter#USplitterHandle"
       ],
       "evidence": [
         {
@@ -902,11 +950,11 @@
         },
         {
           "path": "packages/react/src/splitter/splitter.tsx",
-          "contains": "panels.map(() => 100 / panels.length)"
+          "contains": "const configuredSizes"
         },
         {
           "path": "packages/react/src/splitter/splitter.tsx",
-          "contains": "repeatTimerRef.current = setInterval(repeat, 40);"
+          "contains": "setInterval(move, 40)"
         }
       ],
       "relationships": [
@@ -994,7 +1042,7 @@
         },
         {
           "path": "packages/react/src/divider/divider.tsx",
-          "contains": "{children != null && <div className={cx(\"content\")}>{children}</div>}"
+          "contains": "className: cx(\"content\")"
         }
       ],
       "relationships": [
@@ -1031,7 +1079,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Wrap native scrolling content with proportional draggable custom scrollbar thumbs and an imperative refresh/scroll API.",
-      "surface": "UScrollPanel is React.forwardRef<UScrollPanelHandle, UScrollPanelProps>. UScrollPanelProps exposes step (default 5), className and children. UScrollPanelHandle exposes refresh:() => void and scrollTop:(value:number) => void through useImperativeHandle; scrollTop clamps to the native scrollable height and zero. Private moveBar computes scroll ratios, sizes thumbs with a minimum 10 percent and uses requestAnimationFrame to set positions; ratios >=1 hide the bar. Scroll, resize and mouseenter update bars. Mouse dragging installs document listeners and updates native scroll position using delta/ratio; cleanup removes listeners, cancels a frame and clears the timer. Focus switches keyboard orientation; matching arrows schedule one step with setTimeout(...,40), and keyup clears it. The private repeat function does not reschedule itself. Both bars are focusable role scrollbar elements with aria-orientation, aria-valuenow and aria-controls=contentId. The computed contentId is not assigned as an id to the content div. The stylesheet hides native scrollbars. No touch drag handler, exported thumb component or base factory is declared. scrollPanelStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName scroll-panel; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented.",
+      "surface": "UScrollPanel is React.forwardRef<UScrollPanelHandle, UScrollPanelProps>. UScrollPanelProps extends React.HTMLAttributes<HTMLDivElement> and adds step (default 5), unstyled, pt and ptOptions; other root attributes are forwarded to the root element. Pass-through parts are root, wrapper, content, barx and bary. UScrollPanelHandle exposes refresh, scrollTop, getElement, getContent, getXBar and getYBar through useImperativeHandle. The root height is recalculated on mount so that max-height constrains the panel; scrollTop clamps to the native scrollable height and zero. Private moveBar computes scroll ratios, sizes thumbs with a minimum 10 percent and uses requestAnimationFrame to set positions; ratios >=1 hide the bar. Scroll, resize and mouseenter update bars. Mouse dragging installs document listeners and updates native scroll position using delta/ratio; cleanup removes listeners, cancels a frame and clears the timer. Focus switches keyboard orientation; matching arrows schedule one step with setTimeout(...,40), and keyup clears it. The private repeat function does not reschedule itself. Both bars are focusable role scrollbar elements with aria-orientation, aria-valuenow and aria-controls=contentId. The computed contentId is not assigned as an id to the content div. The shared @ultimate/uix-styles/scrollpanel module hides native scrollbars and provides the structural layout. No touch drag handler, exported thumb component or base factory is declared. scrollPanelStyleModule imports shared structural CSS from @ultimate/uix-styles/scrollpanel, keeps its classes local, and is consumed by useComponentBase with componentName scroll-panel plus the scrollpanel token preset key; it is exported from the style file but not the family barrel. @ultimate/component-metadata records the family. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
       "files": [
         "packages/react/src/scroll-panel/scroll-panel-style.ts",
         "packages/react/src/scroll-panel/scroll-panel.tsx",
@@ -1088,7 +1136,11 @@
         },
         {
           "path": "packages/react/src/scroll-panel/scroll-panel.tsx",
-          "contains": "aria-controls={contentId}"
+          "contains": "\"aria-controls\": contentId"
+        },
+        {
+          "path": "packages/uix-styles/src/scrollpanel/index.ts",
+          "contains": "export const style"
         }
       ],
       "relationships": [
@@ -1099,7 +1151,7 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Inspected component, public types, owned composition and local style sources exist. Source interpretation and supporting spec presence are not passing runtime verification."
+          "behavior": "Inspected component, public types, owned composition, shared structural CSS and the framework-specific style adapter exist. Source interpretation and supporting spec presence are not passing runtime verification."
         },
         {
           "state": "verified",

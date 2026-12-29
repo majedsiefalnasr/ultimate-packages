@@ -3,9 +3,10 @@ import {
   Component,
   ViewEncapsulation,
   computed,
+  inject,
   input,
 } from "@angular/core";
-import { UBaseComponent } from "@ultimate/ng-core";
+import { UBaseComponent, UBind } from "@ultimate/ng-core";
 import { skeletonStyleModule } from "./skeleton-style";
 
 /**
@@ -27,6 +28,7 @@ import { skeletonStyleModule } from "./skeleton-style";
   template: ``,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  hostDirectives: [UBind],
   host: {
     "[class]": "cx('root', { shape: shape(), animation: animation() })",
     "[style]": "containerStyle()",
@@ -50,7 +52,11 @@ export class USkeleton extends UBaseComponent {
   /** Height of the element. */
   height = input<string>("1rem");
 
+  private readonly bindDirective = inject(UBind, { self: true });
+
   protected readonly containerStyle = computed(() => {
+    // Like PrimeNG, `unstyled` drops the inline sizing too.
+    if (this.$unstyled()) return {};
     const size = this.size();
     const borderRadius = this.borderRadius();
     if (size) {
@@ -58,4 +64,8 @@ export class USkeleton extends UBaseComponent {
     }
     return { width: this.width(), height: this.height(), borderRadius };
   });
+
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
 }

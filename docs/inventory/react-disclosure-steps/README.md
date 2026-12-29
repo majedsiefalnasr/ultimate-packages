@@ -4,7 +4,7 @@
 
 ## Read and maintain
 
-Start with the [generated index](index.md) and [scoped reconciliation](validation.md). Four family records (accordion, tabs, stepper, steps) account for all 27 scoped files: 15 owned implementation, barrel and style files; 12 supporting specs, stories and generated API pages explicitly excluded with reasons. The 15 owned files expose 36 public exports. A family folder is not treated as a component count; tabs owns two public components (UTabView, UTabMenu) plus the UTabPanel composition marker.
+Start with the [generated index](index.md) and [scoped reconciliation](validation.md). Four family records (accordion, tabs, stepper, steps) account for all 28 scoped files: 15 owned implementation, barrel and style files; 13 supporting specs, stories and generated API pages explicitly excluded with reasons. The 15 owned files expose 40 public exports. A family folder is not treated as a component count; tabs owns two public components (UTabView, UTabMenu) plus the UTabPanel composition marker.
 
 Authored input: `scripts/inventory/react-disclosure-steps.json`. The existing pilot schema, generator and coverage/reference checks are reused unchanged. Edit authored input, not generated detail pages. Root and secondary entries expose the same named barrel surface; root links are verified against direct root-barrel anchors. Declared dist exports do not prove npm publication or built artifact availability. No pilot record covers these families, so no duplicate pilot identity was introduced.
 

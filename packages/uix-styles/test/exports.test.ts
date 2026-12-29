@@ -19,10 +19,21 @@ describe("package exports", () => {
     expect(existsSync(join(__dirname, "..", "dist", "imagecompare", "index.d.mts"))).toBe(true);
   });
 
+  it("exports scrollpanel as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/scrollpanel");
+    expect(style).toContain(".u-scroll-panel-content-container");
+    expect(existsSync(join(__dirname, "..", "dist", "scrollpanel", "index.d.mts"))).toBe(true);
+  });
+
   it("exports divider as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/divider");
     expect(style).toContain(".u-divider-horizontal");
     expect(existsSync(join(__dirname, "..", "dist", "divider", "index.d.mts"))).toBe(true);
+  });
+  it("exports skeleton as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/skeleton");
+    expect(style).toContain(".u-skeleton-wave::after");
+    expect(existsSync(join(__dirname, "..", "dist", "skeleton", "index.d.mts"))).toBe(true);
   });
   it("exports message as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/message");
@@ -51,6 +62,12 @@ describe("package exports", () => {
     );
   });
 
+  it("exports splitter as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/splitter");
+    expect(style).toContain(".u-splitter-gutter");
+    expect(existsSync(join(__dirname, "..", "dist", "splitter", "index.d.mts"))).toBe(true);
+  });
+
   it("exports inplace as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/inplace");
     expect(style).toContain(".u-inplace-display");
@@ -61,5 +78,11 @@ describe("package exports", () => {
     const { style } = await import("@ultimate/uix-styles/progressbar");
     expect(style).toContain(".u-progress-bar");
     expect(existsSync(join(__dirname, "..", "dist", "progressbar", "index.d.mts"))).toBe(true);
+  });
+
+  it("exports steps as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/steps");
+    expect(style).toContain(".u-steps-list");
+    expect(existsSync(join(__dirname, "..", "dist", "steps", "index.d.mts"))).toBe(true);
   });
 });
