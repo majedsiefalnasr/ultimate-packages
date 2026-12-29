@@ -1,25 +1,25 @@
 # Splitter — ticket #270 current-source verification
 
-This ticket-specific record supplements the frozen Phase 4 report at `splitter.md`, which remains unchanged. Row numbers follow the report. Oracles: PrimeNG 21.1.9, PrimeReact 10.9.9, PrimeVue 4.5.5. Divergences are recorded in ADR-114.
+This ticket-specific record supplements the frozen Phase 4 report at `splitter.md`, which remains unchanged. Row numbers follow the report. Oracles: PrimeNG 21.1.9, PrimeReact 10.9.9, PrimeVue 4.5.5. Divergences are recorded in ADR-117.
 
 ## Current classifications
 
-C = matches the pinned oracle or a recorded divergence, P = partial, N/A = not applicable in that framework's pinned oracle, `—` = not a ticket row for that framework. Cells marked `C (ADR-114)` are provisional until ADR-114 moves from Proposed to Accepted (spec #167 Q1).
+C = matches the pinned oracle or a recorded divergence, P = partial, N/A = not applicable in that framework's pinned oracle, `—` = not a ticket row for that framework. Cells marked `C (ADR-117)` are provisional until ADR-117 moves from Proposed to Accepted (spec #167 Q1).
 
 | Row | Capability              | Angular     | React       | Vue         |
 | --- | ----------------------- | ----------- | ----------- | ----------- |
-| 2   | Initial panel sizes     | C (ADR-114) | C (ADR-114) | C (ADR-114) |
-| 3   | Minimum sizes in resize | C (ADR-114) | C (ADR-114) | C (ADR-114) |
+| 2   | Initial panel sizes     | C (ADR-117) | C (ADR-117) | C (ADR-117) |
+| 3   | Minimum sizes in resize | C (ADR-117) | C (ADR-117) | C (ADR-117) |
 | 4   | Mouse and touch drag    | C           | —           | C           |
-| 5   | Keyboard resizing       | C (ADR-114) | C (ADR-114) | C (ADR-114) |
+| 5   | Keyboard resizing       | C (ADR-117) | C (ADR-117) | C (ADR-117) |
 | 7   | Event during resize     | N/A         | N/A         | C           |
 | 8   | Persist/restore sizes   | C           | C           | C           |
 | 9   | `resetState`            | —           | —           | C           |
-| 10  | Per-panel attrs/style   | C           | C (ADR-114) | C (ADR-114) |
-| 11  | Separator semantics     | —           | C (ADR-114) | —           |
-| 12  | Nested splitters        | C (ADR-114) | C (ADR-114) | C (ADR-114) |
+| 10  | Per-panel attrs/style   | C           | C (ADR-117) | C (ADR-117) |
+| 11  | Separator semantics     | —           | C (ADR-117) | —           |
+| 12  | Nested splitters        | C (ADR-117) | C (ADR-117) | C (ADR-117) |
 | 13  | Root element handle     | —           | C           | —           |
-| 14  | `pt`                    | C           | C (ADR-114) | C           |
+| 14  | `pt`                    | C           | C (ADR-117) | C           |
 | 15  | `unstyled`              | C           | C           | C           |
 | 16  | Root id/style/attrs     | —           | C           | —           |
 | 17  | `ptOptions`             | P (ADR-080) | P (ADR-080) | P (ADR-080) |
@@ -49,6 +49,6 @@ What changed in the baselines, reviewed against the previous images:
 
 ## Limits
 
-- Nested marking follows each framework's own Prime source (ADR-114 item 9): Angular marks every panel of a splitter that holds a splitter, React marks a panel with a splitter anywhere inside it, and Vue marks a panel only when a splitter is a direct child of its slot content.
+- Nested marking follows each framework's own Prime source (ADR-117 item 9): Angular marks every panel of a splitter that holds a splitter, React marks a panel with a splitter anywhere inside it, and Vue marks a panel only when a splitter is a direct child of its slot content.
 - In React, as in PrimeReact, a tap on a gutter can emit a second resize start and end pair through the browser's emulated mouse events. Angular and Vue cancel the touch, as their oracles do.
 - React clears a running keyboard repeat timer and document drag listeners on unmount, so a later mouseup writes no storage (not a report row).

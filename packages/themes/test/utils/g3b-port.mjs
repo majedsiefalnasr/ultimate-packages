@@ -184,7 +184,9 @@ export const BASE_SOURCES = [
 ];
 
 /** D4 — Spec §5.5 PX-B6: inline-role rules, exact text, after the D1 groups. */
-export const INLINE_ROLE = {};
+export const INLINE_ROLE = {
+  scrollpanel: [".u-scroll-panel{display: block;position: relative;}"],
+};
 
 /** D5 — Spec §5.5 PX-B9: the only retained Ultimate-only rules, exact text, last. */
 export const RETAINED = {
@@ -256,10 +258,9 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
-  // The divider, inplace and splitter CSS are shared by all frameworks (ADR-082).
-  if (key === "splitter") return path.join(REPO, "packages/uix-styles/src/splitter/index.ts");
-  if (key === "divider") return path.join(REPO, "packages/uix-styles/src/divider/index.ts");
-  if (key === "inplace") return path.join(REPO, "packages/uix-styles/src/inplace/index.ts");
+  // The divider, inplace, scrollpanel and splitter CSS are shared by all frameworks (ADR-082).
+  if (["divider", "inplace", "scrollpanel", "splitter"].includes(key))
+    return path.join(REPO, `packages/uix-styles/src/${key}/index.ts`);
   return path.join(REPO, "packages", fw, "src", DIRS[key], `${DIRS[key]}-style.ts`);
 }
 

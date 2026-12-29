@@ -22,6 +22,7 @@ import { style as paginatorStyle } from "../src/paginator";
 import { style as progressspinnerStyle } from "../src/progressspinner";
 import { style as ratingStyle } from "../src/rating";
 import { style as sliderStyle } from "../src/slider";
+import { style as scrollpanelStyle } from "../src/scrollpanel";
 import { style as tableStyle } from "../src/table";
 import { style as tagStyle } from "../src/tag";
 import { style as toggleswitchStyle } from "../src/toggleswitch";
@@ -98,6 +99,7 @@ describe("component style modules alongside base", () => {
         "radiobutton",
         "rating",
         "ripple",
+        "scrollpanel",
         "slider",
         "table",
         "tag",
@@ -195,6 +197,9 @@ describe("component style modules alongside base", () => {
     expect(virtualscrollerStyle).not.toMatch(/\.p-virtualscroller/);
   });
 
+  it("scrollpanel style uses only .u-scroll-panel* selectors", () => {
+    expect(scrollpanelStyle).not.toMatch(/\.p-scrollpanel/);
+  });
   it("progressspinner style uses only .u-progress-spinner* selectors", () => {
     expect(progressspinnerStyle).not.toMatch(/\.p-progressspinner/);
   });

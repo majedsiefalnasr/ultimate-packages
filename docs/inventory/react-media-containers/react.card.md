@@ -18,6 +18,8 @@ UCard is React.forwardRef<HTMLDivElement, UCardProps>. UCardProps exposes header
 @ultimate/react/card#UCard
 @ultimate/react#UCardProps
 @ultimate/react/card#UCardProps
+@ultimate/react#UCardRegion
+@ultimate/react/card#UCardRegion
 
 ## Owned source and evidence
 

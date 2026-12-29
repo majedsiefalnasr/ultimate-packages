@@ -35,7 +35,7 @@ packages/react-core/src/base/component-base.ts: import { useComponentStyle } fro
 packages/themes/src/presets/aura/index.ts:     divider,
 .github/workflows/ci.yml: run: pnpm run test
 package.json: "test:scripts": "node --test scripts/provenance/*.test.mjs"
-packages/react/src/divider/divider.tsx: {children != null && <div className={cx("content")}>{children}</div>}
+packages/react/src/divider/divider.tsx: className: cx("content")
 ```
 
 ## Relationships
