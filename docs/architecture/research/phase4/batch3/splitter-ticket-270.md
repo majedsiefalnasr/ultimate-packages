@@ -40,6 +40,13 @@ Local Playwright (`npx playwright test packages/ng/e2e/splitter.spec.ts packages
 
 The affected G3-B layout and accessibility checks also passed locally. In the Linux Playwright image (`mcr.microsoft.com/playwright:v1.63.0-jammy`), 9 approved G3-B Splitter visual baselines were updated (`Ng-Splitter-Default` × 3, `Vue-Splitter-Default` × 3, `Vue-Splitter-Vertical` × 3; `Ng-Splitter-Vertical` × 3 matched byte-for-byte). A subsequent run without `--update-snapshots` passed 15/15 for Angular and 15/15 for Vue across Chromium, Firefox and WebKit.
 
+What changed in the baselines, reviewed against the previous images:
+
+- **Vue Default and Vertical (6 images):** the previous Vue splitter rendered at roughly 26–48 px tall instead of the story's 200 px. The old `USplitter` dropped the `style="height: 200px"` passed by the story; the new root applies it (`ptmi('root')` on the root element). The new images show two equal-height panels with no clipping.
+- **Angular Default (3 images):** the splitter measures 200 px in Chromium (`box-sizing: border-box`). The lower border moved about 2 px relative to the previous baseline; the cause of the previous 202 px value was not traced.
+- **Angular Vertical (3 images):** unchanged; the three files still match the previous baselines.
+- No gutter handle is visible in either the old or the new Default images, so the baselines do not cover the handle appearance.
+
 ## Limits
 
 - Nested marking follows each framework's own Prime source (ADR-114 item 9): Angular marks every panel of a splitter that holds a splitter, React marks a panel with a splitter anywhere inside it, and Vue marks a panel only when a splitter is a direct child of its slot content.
