@@ -1,16 +1,31 @@
 import * as React from "react";
-import { useComponentBase } from "@ultimate/react-core";
+import {
+  createPassThrough,
+  useComponentBase,
+  useMergeProps,
+  type PassThrough,
+  type PassThroughOptions,
+} from "@ultimate/react-core";
 import { scrollPanelStyleModule } from "./scroll-panel-style";
 
-export interface UScrollPanelProps {
+export interface UScrollPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   step?: number;
   className?: string;
   children?: React.ReactNode;
+  /** Drops the component classes. */
+  unstyled?: boolean;
+  /** Attributes for the panel's elements by section: root, wrapper, content, barx, bary. */
+  pt?: PassThrough;
+  ptOptions?: PassThroughOptions;
 }
 
 export interface UScrollPanelHandle {
   refresh: () => void;
   scrollTop: (value: number) => void;
+  getElement: () => HTMLDivElement | null;
+  getContent: () => HTMLDivElement | null;
+  getXBar: () => HTMLDivElement | null;
+  getYBar: () => HTMLDivElement | null;
 }
 
 let uid = 0;
@@ -21,7 +36,7 @@ let uid = 0;
  * real source (all 3 frameworks): extends the bare `ComponentBase` tier
  * (no CVA) — a cross-browser custom scrollbar. Real source's own mechanism
  * is faithfully ported: the native content `<div>` scrolls normally (with
- * its native scrollbar hidden via CSS), while two absolutely-positioned
+ * its native scrollbar hidden via CSS), while two relatively-positioned
  * "thumb" bars (`barX`/`barY`) mirror the native scroll position/ratio,
  * sized proportionally and repositioned on every `scroll`/`resize`/
  * `mouseenter` event via `requestAnimationFrame`. Both thumbs support
@@ -35,11 +50,15 @@ let uid = 0;
  * than upstream" precedent as every sibling component.
  */
 export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelProps>(
-  function UScrollPanel({ step = 5, className, children }, ref) {
+  function UScrollPanel(props, ref) {
+    const { step = 5, className, children, unstyled, pt, ptOptions, ...rest } = props;
     const { cx } = useComponentBase({
       componentName: "scroll-panel",
       styleModule: scrollPanelStyleModule,
+      unstyled,
+      additionalPresetKeys: ["scrollpanel"],
     });
+    const mergeProps = useMergeProps();
 
     const containerRef = React.useRef<HTMLDivElement>(null);
     const contentRef = React.useRef<HTMLDivElement>(null);
@@ -91,7 +110,9 @@ export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelPro
           const xBarLeft = Math.abs(
             (content.scrollLeft * (100 - xBarWidth)) / (totalWidth - ownWidth || 1)
           );
-          xBar.style.cssText = `width:${xBarWidth}%; inset-inline-start:${xBarLeft}%; bottom:${bottom}px;`;
+          xBar.style.width = `${xBarWidth}%`;
+          xBar.style.insetInlineStart = `${xBarLeft}%`;
+          xBar.style.bottom = `${bottom}px`;
         }
 
         if (scrollYRatio.current >= 1) {
@@ -100,7 +121,9 @@ export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelPro
           yBar.classList.remove("u-scroll-panel-bar-hidden");
           const yBarHeight = Math.max(scrollYRatio.current * 100, 10);
           const yBarTop = (content.scrollTop * (100 - yBarHeight)) / (totalHeight - ownHeight || 1);
-          yBar.style.cssText = `height:${yBarHeight}%; top: calc(${yBarTop}% - ${xBar.clientHeight}px); inset-inline-end:${right}px;`;
+          yBar.style.height = `${yBarHeight}%`;
+          yBar.style.top = `calc(${yBarTop}% - ${xBar.clientHeight}px)`;
+          yBar.style.insetInlineEnd = `${right}px`;
         }
       });
     }, []);
@@ -227,7 +250,31 @@ export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelPro
       event.preventDefault();
     };
 
+    // A root with only `max-height` has no height to give the viewport; size it once on mount.
+    const calculateContainerHeight = () => {
+      const container = containerRef.current;
+      const content = contentRef.current;
+      const xBar = xBarRef.current;
+      if (!container || !content || !xBar) return;
+      const containerStyles = window.getComputedStyle(container);
+      const xBarHeight = parseInt(window.getComputedStyle(xBar).height, 10);
+      const vertical =
+        parseFloat(containerStyles.paddingTop) +
+        parseFloat(containerStyles.paddingBottom) +
+        parseFloat(containerStyles.borderTopWidth) +
+        parseFloat(containerStyles.borderBottomWidth);
+      const pureContainerHeight = container.offsetHeight - vertical - xBarHeight;
+
+      if (containerStyles.maxHeight !== "none" && pureContainerHeight === 0) {
+        container.style.height =
+          content.offsetHeight + xBarHeight > parseInt(containerStyles.maxHeight, 10)
+            ? containerStyles.maxHeight
+            : `${content.offsetHeight + vertical}px`;
+      }
+    };
+
     React.useEffect(() => {
+      calculateContainerHeight();
       moveBar();
       const onResize = () => moveBar();
       window.addEventListener("resize", onResize);
@@ -248,47 +295,75 @@ export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelPro
         const scrollableHeight = content.scrollHeight - content.clientHeight;
         content.scrollTop = value > scrollableHeight ? scrollableHeight : Math.max(value, 0);
       },
+      getElement: () => containerRef.current,
+      getContent: () => contentRef.current,
+      getXBar: () => xBarRef.current,
+      getYBar: () => yBarRef.current,
     }));
 
+    const { ptm } = createPassThrough("ScrollPanel", {
+      props: { ...props, pt, ptOptions },
+      state: { orientation },
+    });
+
+    const ptRoot = ptm("root");
+    const rootProps = mergeProps(
+      { className: [cx("root"), className].filter(Boolean).join(" ") },
+      rest,
+      ptRoot
+    );
+    // `useMergeProps` replaces `style`; keep the caller's next to `pt.root.style`.
+    const ptRootStyle = ptRoot?.style as React.CSSProperties | undefined;
+    if (ptRootStyle) rootProps.style = { ...rest.style, ...ptRootStyle };
+
+    const barProps = {
+      tabIndex: 0,
+      role: "scrollbar",
+      "aria-controls": contentId,
+      onKeyDown,
+      onKeyUp: clearTimer,
+      onFocus,
+      onBlur,
+    };
+
     return (
-      <div ref={containerRef} className={[cx("root"), className].filter(Boolean).join(" ")}>
-        <div className={cx("contentContainer")}>
+      <div ref={containerRef} {...rootProps}>
+        <div {...mergeProps({ className: cx("contentContainer") }, ptm("wrapper"))}>
           <div
             ref={contentRef}
-            className={cx("content")}
-            onScroll={onScroll}
-            onMouseEnter={moveBar}
+            {...mergeProps(
+              { className: cx("content"), onScroll, onMouseEnter: moveBar },
+              ptm("content")
+            )}
           >
             {children}
           </div>
         </div>
         <div
           ref={xBarRef}
-          className={cx("barX")}
-          tabIndex={0}
-          role="scrollbar"
-          aria-orientation="horizontal"
-          aria-valuenow={lastScrollLeft}
-          aria-controls={contentId}
-          onMouseDown={onXBarMouseDown}
-          onKeyDown={onKeyDown}
-          onKeyUp={clearTimer}
-          onFocus={onFocus}
-          onBlur={onBlur}
+          {...mergeProps(
+            {
+              ...barProps,
+              className: cx("barX"),
+              "aria-orientation": "horizontal",
+              "aria-valuenow": lastScrollLeft,
+              onMouseDown: onXBarMouseDown,
+            },
+            ptm("barx")
+          )}
         />
         <div
           ref={yBarRef}
-          className={cx("barY")}
-          tabIndex={0}
-          role="scrollbar"
-          aria-orientation="vertical"
-          aria-valuenow={lastScrollTop}
-          aria-controls={contentId}
-          onMouseDown={onYBarMouseDown}
-          onKeyDown={onKeyDown}
-          onKeyUp={clearTimer}
-          onFocus={onFocus}
-          onBlur={onBlur}
+          {...mergeProps(
+            {
+              ...barProps,
+              className: cx("barY"),
+              "aria-orientation": "vertical",
+              "aria-valuenow": lastScrollTop,
+              onMouseDown: onYBarMouseDown,
+            },
+            ptm("bary")
+          )}
         />
       </div>
     );

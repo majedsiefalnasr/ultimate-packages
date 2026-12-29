@@ -2529,6 +2529,9 @@ A scrollable container that replaces the native scrollbars with custom, keyboard
 - `step`: number | undefined
 - `className`: string | undefined
 - `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `step`: Number
 ### Accessibility
