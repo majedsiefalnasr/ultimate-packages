@@ -10,6 +10,7 @@ import {
   model,
 } from "@angular/core";
 import { UBaseComponent, UBind, U_PARENT_INSTANCE } from "@ultimate/ng-core";
+import type { MotionOptions } from "@ultimate/uix-motion";
 import { UStepItem } from "./step-item";
 import { stepperStyleModule } from "./stepper-style";
 
@@ -57,6 +58,8 @@ export class UStepper extends UBaseComponent {
   value = model<number | undefined>(undefined);
   /** When enabled, prevents activating a step ahead of the active one without going through the ones in between. */
   linear = input(false, { transform: booleanAttribute });
+  /** Vertical panel transitions. Explicit options take precedence over pt.motion. */
+  motionOptions = input<MotionOptions | undefined>(undefined);
 
   /** Vertical step items, in template order. */
   private readonly stepItems = contentChildren(UStepItem, { descendants: true });

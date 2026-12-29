@@ -22,6 +22,7 @@ frameworks: [ng, react, vue]
 
 - `value`: number | undefined
 - `linear`: boolean (default: false)
+- `motionOptions`: MotionOptions | undefined
 
 ### react props
 

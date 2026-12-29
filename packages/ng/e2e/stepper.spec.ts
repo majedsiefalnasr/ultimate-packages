@@ -1,6 +1,26 @@
 import { expect, test } from "@playwright/test";
 import { storyUrl } from "./accessibility-envelope";
 
+test("Ng/Stepper draws a visible connector between each pair of horizontal headers", async ({
+  page,
+}) => {
+  await page.goto(storyUrl("ng-stepper--default"));
+  const tabs = page.getByRole("tab");
+  const connectors = page.locator(".u-step-list .u-stepper-separator");
+  await expect(tabs).toHaveCount(3);
+  await expect(connectors).toHaveCount(2);
+  for (const i of [0, 1]) {
+    await expect(connectors.nth(i)).toBeVisible();
+    const left = await tabs.nth(i).boundingBox();
+    const line = await connectors.nth(i).boundingBox();
+    const right = await tabs.nth(i + 1).boundingBox();
+    expect(line!.x).toBeGreaterThanOrEqual(left!.x + left!.width);
+    expect(line!.x + line!.width).toBeLessThanOrEqual(right!.x);
+    expect(line!.y).toBeGreaterThan(left!.y);
+    expect(line!.y + line!.height).toBeLessThan(left!.y + left!.height);
+  }
+});
+
 /** Real-browser check of focus and keyboard activation (#271, rows 8 and 10). */
 test.describe("Ng/Stepper keyboard and vertical layout", () => {
   for (const [name, story] of [

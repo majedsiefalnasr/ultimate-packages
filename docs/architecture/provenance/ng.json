@@ -1425,13 +1425,13 @@
     "originalPath": "packages/primeng/src/stepper/stepper.ts",
     "ultimateDestination": "packages/ng/src/stepper/stepper.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeNG 21.1.9 stepper.ts Stepper statements (value model, linear input, stepItems content query, updateValue, isStepActive), adapted to UBaseComponent and UBind, with a computed last step item for the vertical separators. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeNG 21.1.9 stepper.ts Stepper statements (value model, linear and motionOptions inputs, stepItems content query, updateValue, isStepActive), adapted to UBaseComponent and UBind, with a computed last step item for the vertical separators. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
   },
   {
     "originalPath": "packages/primeng/src/stepper/stepper.ts",
     "ultimateDestination": "packages/ng/src/stepper/step.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeNG 21.1.9 stepper.ts statements for step activity and disabled logic (active = isStepActive(value); disabled = !active && (linear || disabled)), adapted to UBaseComponent, UBind pt sections, #content context and tab IDs. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeNG 21.1.9 stepper.ts statements for step activity and disabled logic (active = isStepActive(value); disabled = !active && (linear || disabled)), adapted to UBaseComponent, UBind pt sections, #content context, tab IDs and automatic horizontal separators. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
   },
   {
     "originalPath": "packages/primeng/src/stepper/stepper.ts",
@@ -1443,7 +1443,7 @@
     "originalPath": "packages/primeng/src/stepper/stepper.ts",
     "ultimateDestination": "packages/ng/src/stepper/step-list.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 StepList style and pass-through host. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 StepList child query and pass-through host. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
   },
   {
     "originalPath": "packages/primeng/src/stepper/stepper.ts",

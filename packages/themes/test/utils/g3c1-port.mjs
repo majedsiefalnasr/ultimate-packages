@@ -3,7 +3,7 @@
  * for the Navigation port (breadcrumb, dock, steps, stepper, tabs), in the
  * Spec §8 categories:
  *   D1 ported component groups (with the §4 selector mapping),
- *   D2 omitted component groups (FX-C1..FX-C6),
+ *   D2 omitted component groups (FX-C1..FX-C5),
  *   D3 C-7 base-role rules (disabled; never for steps, PX-C1),
  *   D5 C-8 retained Ultimate-only rules (R-C1..R-C3).
  * D4 (inline roles) and D6 (base exclusions) are empty in C1.

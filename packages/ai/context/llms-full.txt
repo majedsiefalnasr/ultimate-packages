@@ -2907,6 +2907,7 @@ A step sequence in which one step at a time is active and shows its panel.
 ### ng API
 - `value`: number | undefined
 - `linear`: boolean
+- `motionOptions`: MotionOptions | undefined
 ### react API
 - `activeStep`: number | undefined
 - `linear`: boolean | undefined

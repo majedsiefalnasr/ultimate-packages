@@ -32,6 +32,7 @@ export const STEPPER_METADATA: ComponentMetadata = {
       props: [
         { name: "value", type: "number | undefined", required: false },
         { name: "linear", type: "boolean", default: "false", required: false },
+        { name: "motionOptions", type: "MotionOptions | undefined", required: false },
       ],
       events: [],
     },

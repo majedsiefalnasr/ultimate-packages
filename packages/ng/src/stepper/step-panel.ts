@@ -145,8 +145,9 @@ export class UStepPanel extends UBaseComponent implements OnDestroy {
     const options = {
       ...this.ptm("motion"),
       ...this.pcStepper.ptm("motion"),
-      name: "u-collapsible",
+      ...this.pcStepper.motionOptions(),
     };
+    options.name ??= "u-collapsible";
     if (this.motion) this.motion.update(this.el.nativeElement, options);
     else this.motion = createMotion(this.el.nativeElement, options);
     if (active) {

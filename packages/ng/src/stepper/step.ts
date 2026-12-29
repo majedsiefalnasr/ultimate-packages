@@ -13,6 +13,8 @@ import {
 import { UBaseComponent, UBind, U_PARENT_INSTANCE } from "@ultimate/ng-core";
 import { UStepper } from "./stepper";
 import { injectStepContext } from "./step-item";
+import { UStepList } from "./step-list";
+import { UStepperSeparator } from "./stepper-separator";
 import { stepperStyleModule } from "./stepper-style";
 
 /** Context of the `#content` template that replaces a `u-step`'s header button. */
@@ -39,7 +41,7 @@ export interface UStepContentTemplateContext {
 @Component({
   standalone: true,
   selector: "u-step",
-  imports: [NgTemplateOutlet, UBind],
+  imports: [NgTemplateOutlet, UBind, UStepperSeparator],
   template: `
     @if (contentTemplate(); as content) {
       <ng-container *ngTemplateOutlet="content; context: templateContext()"></ng-container>
@@ -63,6 +65,9 @@ export interface UStepContentTemplateContext {
         ></span>
       </button>
     }
+    @if (showSeparator()) {
+      <u-stepper-separator />
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -81,6 +86,13 @@ export class UStep extends UBaseComponent {
   protected override readonly styleModule = stepperStyleModule;
 
   private readonly pcStepper = inject(UStepper);
+  private readonly stepList = inject(UStepList, { optional: true });
+  protected readonly showSeparator = computed(() => {
+    const steps = this.stepList?.steps();
+    if (!steps) return false;
+    const index = steps.indexOf(this);
+    return index >= 0 && index < steps.length - 1;
+  });
   private readonly bindDirective = inject(UBind, { self: true });
 
   /** Value of this step in horizontal mode; inside a UStepItem the item's value is used instead. */

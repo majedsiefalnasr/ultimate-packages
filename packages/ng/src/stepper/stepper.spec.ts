@@ -55,6 +55,34 @@ describe("Stepper family (UStepper/UStepList/UStep/UStepPanels/UStepPanel)", () 
     expect(panels[2].hidden).toBe(true);
   });
 
+  it("connects consecutive horizontal steps, including custom headers, as the list changes", () => {
+    TestBed.overrideTemplate(
+      TestHostComponent,
+      `
+      <u-stepper [value]="1">
+        <u-step-list>
+          <u-step [value]="1"><ng-template #content><button>Custom</button></ng-template></u-step>
+          @if (value === 1) {
+            <u-step [value]="2">Two</u-step>
+            <u-step [value]="3">Three</u-step>
+          }
+        </u-step-list>
+      </u-stepper>
+    `
+    );
+    const fixture = setup();
+    const connectors = () =>
+      Array.from(
+        (fixture.nativeElement as HTMLElement).querySelectorAll("u-step"),
+        (step) => step.querySelectorAll(':scope > .u-stepper-separator[aria-hidden="true"]').length
+      );
+    expect(connectors()).toEqual([1, 1, 0]);
+    fixture.componentInstance.value = 2;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(connectors()).toEqual([0]);
+  });
+
   it("marks the active step with aria-current and data-u-active", () => {
     const fixture = setup();
     const steps: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll("u-step"));
@@ -124,7 +152,7 @@ describe("Stepper family (UStepper/UStepList/UStep/UStepPanels/UStepPanel)", () 
   standalone: true,
   imports: [UStepper, UStepItem, UStep, UStepPanel],
   template: `
-    <u-stepper [(value)]="value" [pt]="pt">
+    <u-stepper [(value)]="value" [pt]="pt" [motionOptions]="motionOptions">
       @for (step of [1, 2]; track step) {
         <u-step-item [value]="step" [pt]="{ root: { 'data-item': '1' } }">
           <u-step
@@ -156,6 +184,7 @@ describe("Stepper family (UStepper/UStepList/UStep/UStepPanels/UStepPanel)", () 
 class VerticalHostComponent {
   value: number | undefined = 1;
   pt = { root: { "data-root": "1" }, motion: { onEnter: vi.fn() } };
+  motionOptions?: { onEnter: () => void };
 }
 
 @Component({
@@ -340,6 +369,21 @@ describe("Stepper family — Phase 4 gap rows (#271)", () => {
     fixture.detectChanges();
     expect(fixture.componentInstance.value).toBe(2);
     expect(all(".go")[1].textContent?.trim()).toBe("2:true");
+  });
+
+  it("prefers motionOptions over pt.motion and falls back when cleared", async () => {
+    const { fixture, all } = setupVertical();
+    const host = fixture.componentInstance;
+    const onEnter = vi.fn();
+    host.motionOptions = { onEnter };
+    all(".go")[0].click();
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(onEnter).toHaveBeenCalledTimes(1));
+    expect(host.pt.motion.onEnter).not.toHaveBeenCalled();
+    host.motionOptions = undefined;
+    all(".go")[1].click();
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(host.pt.motion.onEnter).toHaveBeenCalledTimes(1));
   });
 
   it("uses the stepper's current pt.motion when entering a vertical panel", async () => {
