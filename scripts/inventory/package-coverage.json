@@ -232,7 +232,10 @@
       "number": 259,
       "title": "13 InPlace: close the Phase 4 gap rows"
     },
-    { "number": 270, "title": "24 Splitter: close the Phase 4 gap rows" },
+    {
+      "number": 270,
+      "title": "24 Splitter: close the Phase 4 gap rows"
+    },
     {
       "number": 261,
       "title": "15 Message: close the Phase 4 gap rows"
@@ -260,6 +263,10 @@
     {
       "number": 267,
       "title": "21 Ripple: close the Phase 4 gap rows"
+    },
+    {
+      "number": 271,
+      "title": "25 Stepper: close the Phase 4 gap rows"
     }
   ],
   "ownership": [
@@ -1442,6 +1449,10 @@
     {
       "id": "package.ultimate.uix-styles.progressspinner",
       "tickets": [266]
+    },
+    {
+      "id": "package.ultimate.uix-styles.stepper",
+      "tickets": [271]
     },
     {
       "id": "package.ultimate.uix-styles.steps",

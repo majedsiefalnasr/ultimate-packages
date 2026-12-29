@@ -246,6 +246,10 @@
           "source": "packages/uix-styles/src/virtualscroller/index.ts"
         },
         {
+          "subpath": "./stepper",
+          "source": "packages/uix-styles/src/stepper/index.ts"
+        },
+        {
           "subpath": "./message",
           "source": "packages/uix-styles/src/message/index.ts"
         },
@@ -1413,6 +1417,45 @@
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.stepper",
+      "name": "Stepper styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for horizontal and vertical steppers in Angular, React and Vue (ADR-082).",
+      "surface": "See [authored signatures and interpretation](README.md). The subpath @ultimate/uix-styles/stepper exports the named string constant style. Its CSS template uses dt('stepper.…') placeholders for the header, focus ring, title, number, separators, panels and transition duration. The .u-step-list selector lays out horizontal headers. Vertical .u-step-item groups use a grid panel, content wrapper and a separator with an RTL offset. The final .u-step-panel[hidden] rule hides inactive panels even under the grid layout. React adds header position rules in its own style adapter.",
+      "files": ["packages/uix-styles/src/stepper/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/stepper#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/stepper/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/stepper/index.ts",
+          "contains": "dt('stepper.step.header.focus.ring.width')"
+        },
+        {
+          "path": "packages/uix-styles/src/stepper/index.ts",
+          "contains": ".u-step-item .u-step-panel{display: grid;"
+        },
+        {
+          "path": "packages/uix-styles/src/stepper/index.ts",
+          "contains": ".u-step-panel[hidden]{display: none;}"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The Angular, React and Vue Stepper adapters import this shared style (#271)."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory refresh checked source and generated views only. It does not verify rendered styles."
         }
       ]
     },

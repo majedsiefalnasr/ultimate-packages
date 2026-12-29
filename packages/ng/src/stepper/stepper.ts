@@ -3,10 +3,15 @@ import {
   Component,
   ViewEncapsulation,
   booleanAttribute,
+  computed,
+  contentChildren,
+  inject,
   input,
   model,
 } from "@angular/core";
-import { UBaseComponent } from "@ultimate/ng-core";
+import { UBaseComponent, UBind, U_PARENT_INSTANCE } from "@ultimate/ng-core";
+import type { MotionOptions } from "@ultimate/uix-motion";
+import { UStepItem } from "./step-item";
 import { stepperStyleModule } from "./stepper-style";
 
 /**
@@ -36,6 +41,8 @@ import { stepperStyleModule } from "./stepper-style";
   template: `<ng-content></ng-content>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [{ provide: U_PARENT_INSTANCE, useExisting: UStepper }],
+  hostDirectives: [UBind],
   host: {
     "[class]": "cx('stepperRoot')",
     role: "tablist",
@@ -45,10 +52,37 @@ export class UStepper extends UBaseComponent {
   protected override readonly componentName = "stepper";
   protected override readonly styleModule = stepperStyleModule;
 
+  private readonly bindDirective = inject(UBind, { self: true });
+
   /** Active step's value. */
   value = model<number | undefined>(undefined);
   /** When enabled, prevents activating a step ahead of the active one without going through the ones in between. */
   linear = input(false, { transform: booleanAttribute });
+  /** Vertical panel transitions. Explicit options take precedence over pt.motion. */
+  motionOptions = input<MotionOptions | undefined>(undefined);
+
+  /** Vertical step items, in template order. */
+  private readonly stepItems = contentChildren(UStepItem, { descendants: true });
+  /** The last vertical step item; its panel draws no separator. */
+  readonly lastStepItem = computed(() =>
+    this.stepItems()
+      .filter((item) => item.owningStepper === this)
+      .at(-1)
+  );
+
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
+
+  /** Header tab ID for a step value; UStep and UStepPanel share it so their ARIA links match. */
+  headerIdFor(value: number | undefined): string | undefined {
+    return value === undefined ? undefined : `${this.$attrSelector}_step_${value}`;
+  }
+
+  /** Panel ID for a step value; UStep and UStepPanel share it so their ARIA links match. */
+  panelIdFor(value: number | undefined): string | undefined {
+    return value === undefined ? undefined : `${this.$attrSelector}_steppanel_${value}`;
+  }
 
   /** Programmatically activates a step by value — mirrors real PrimeNG's `updateValue`. */
   updateValue(value: number): void {

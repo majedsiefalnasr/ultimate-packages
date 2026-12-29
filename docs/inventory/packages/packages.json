@@ -2889,6 +2889,14 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/e2e/splitter.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/e2e/stepper.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/e2e/table.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -3989,6 +3997,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/src/scroll-panel/scroll-panel-gaps.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/src/scroll-panel/scroll-panel.api.mdx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4799,6 +4811,18 @@
         },
         {
           "path": "packages/react/e2e/scroller.spec.tsx-snapshots/React-Scroller-Loading-story-visual-regression-1-react-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/skeleton.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/splitter.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/stepper.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -5791,6 +5815,10 @@
         },
         {
           "path": "packages/react/src/ripple/ripple.stories.tsx",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/src/scroll-panel/scroll-panel-gaps.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6888,11 +6916,23 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/scrollpanel.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/skeleton.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/slider.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
           "path": "packages/uix-styles/test/splitter.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/stepper.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6940,7 +6980,7 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         }
       ],
-      "build": "tsup && node scripts/rename-dts.mjs",
+      "build": "tsup && tsc --declaration --emitDeclarationOnly --outDir dist && node scripts/rename-dts.mjs",
       "coverage": {
         "id": "package.ultimate.uix-styles",
         "tickets": [
@@ -9247,6 +9287,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/e2e/splitter.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/e2e/stepper.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -10236,6 +10280,10 @@
         },
         {
           "path": "packages/vue/src/ripple/ripple.stories.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/src/scroll-panel/scroll-panel-gaps.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -15261,6 +15309,24 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.scrollpanel",
+      "package": "package.ultimate.uix-styles",
+      "name": "scrollpanel",
+      "files": [
+        "packages/uix-styles/src/scrollpanel/index.ts"
+      ],
+      "coverage": null
+    },
+    {
+      "id": "package.ultimate.uix-styles.skeleton",
+      "package": "package.ultimate.uix-styles",
+      "name": "skeleton",
+      "files": [
+        "packages/uix-styles/src/skeleton/index.ts"
+      ],
+      "coverage": null
+    },
+    {
       "id": "package.ultimate.uix-styles.slider",
       "package": "package.ultimate.uix-styles",
       "name": "slider",
@@ -15285,6 +15351,20 @@
         "id": "package.ultimate.uix-styles.splitter",
         "tickets": [
           270
+        ]
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles.stepper",
+      "package": "package.ultimate.uix-styles",
+      "name": "stepper",
+      "files": [
+        "packages/uix-styles/src/stepper/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.stepper",
+        "tickets": [
+          271
         ]
       }
     },
@@ -20072,6 +20152,30 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./scrollpanel",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./scrollpanel",
+      "source": "packages/uix-styles/src/scrollpanel/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/scrollpanel/index.d.mts",
+        "import": "./dist/scrollpanel/index.mjs",
+        "default": "./dist/scrollpanel/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./skeleton",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./skeleton",
+      "source": "packages/uix-styles/src/skeleton/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/skeleton/index.d.mts",
+        "import": "./dist/skeleton/index.mjs",
+        "default": "./dist/skeleton/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./editor",
       "package": "package.ultimate.uix-styles",
       "subpath": "./editor",
@@ -20081,6 +20185,18 @@
         "types": "./dist/editor/index.d.mts",
         "import": "./dist/editor/index.mjs",
         "default": "./dist/editor/index.mjs"
+      }
+    },
+    {
+      "id": "package.ultimate.uix-styles:./stepper",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./stepper",
+      "source": "packages/uix-styles/src/stepper/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/stepper/index.d.mts",
+        "import": "./dist/stepper/index.mjs",
+        "default": "./dist/stepper/index.mjs"
       }
     },
     {
@@ -22914,6 +23030,11 @@
     {
       "id": "package.ultimate.uix-styles.splitter",
       "batch": "#270",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.stepper",
+      "batch": "#271",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

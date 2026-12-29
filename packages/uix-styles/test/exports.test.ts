@@ -42,6 +42,12 @@ describe("package exports", () => {
     expect(existsSync(join(__dirname, "..", "dist", "message", "index.d.mts"))).toBe(true);
   });
 
+  it("exports stepper as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/stepper");
+    expect(style).toContain(".u-step-panel-content-wrapper");
+    expect(existsSync(join(__dirname, "..", "dist", "stepper", "index.d.mts"))).toBe(true);
+  });
+
   it("exports ripple as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/ripple");
     expect(style).toContain(".u-ink");

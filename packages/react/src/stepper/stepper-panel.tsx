@@ -1,4 +1,5 @@
 import * as React from "react";
+import type { PassThrough, PassThroughOptions } from "@ultimate/react-core";
 
 export interface UStepperPanelRenderProps {
   index: number;
@@ -7,11 +8,33 @@ export interface UStepperPanelRenderProps {
   nextCallback: (event: React.SyntheticEvent) => void;
 }
 
+export interface UStepperPanelHeaderTemplateProps {
+  index: number;
+  active: boolean;
+  disabled: boolean;
+  /** Put this on the header element: the content pane is labelled by it. */
+  id: string;
+  /** Id of the content pane this header controls. */
+  ariaControls: string;
+  /** Activates this step, honouring `linear` and `disabled`. */
+  clickCallback: (event: React.SyntheticEvent) => void;
+}
+
 export interface UStepperPanelProps {
   /** Title of the step header. */
   header?: React.ReactNode;
+  /**
+   * Replaces the header button of this step. The replacement must be a focusable
+   * tab (for example a `button`) carrying `role="tab"`, the provided `id` and
+   * `ariaControls`, and `disabled`/`tabIndex={-1}` while `disabled` is true.
+   */
+  headerTemplate?: (props: UStepperPanelHeaderTemplateProps) => React.ReactNode;
   /** Whether this step is disabled. */
   disabled?: boolean;
+  /** Attributes merged onto this step's sections. */
+  pt?: PassThrough;
+  /** Overrides the stepper's pass-through options for this panel. */
+  ptOptions?: PassThroughOptions;
   /** Static content, or a render-prop function receiving `prevCallback`/`nextCallback` for validation-gated progression. */
   children?: React.ReactNode | ((props: UStepperPanelRenderProps) => React.ReactNode);
 }

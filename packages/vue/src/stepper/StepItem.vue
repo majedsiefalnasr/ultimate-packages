@@ -1,5 +1,9 @@
 <template>
-  <div :class="cx('stepItemRoot', { active: isActive })" :data-u-active="isActive">
+  <div
+    v-bind="ptmi('root')"
+    :class="cx('stepItemRoot', { active: isActive })"
+    :data-u-active="isActive"
+  >
     <slot></slot>
   </div>
 </template>

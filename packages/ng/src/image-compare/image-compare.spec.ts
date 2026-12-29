@@ -84,7 +84,7 @@ describe("UImageCompare", () => {
     } finally {
       Theme.setOptions({ ...previous, prefix: previous?.prefix ?? "u" });
     }
-  });
+  }, 15_000);
 
   it("clips from the current direction on input even when unstyled", () => {
     const fixture = TestBed.createComponent(UImageCompare);

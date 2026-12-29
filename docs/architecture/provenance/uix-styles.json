@@ -57,19 +57,19 @@
     "originalPath": ".vendor-extracted/uix-styles-components/src/virtualscroller/index.ts",
     "ultimateDestination": "packages/uix-styles/src/virtualscroller/index.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 virtualscroller module (loader mask/icon dt() token references only — upstream's virtualscroller style module has no structural/layout CSS of its own, unlike badge/button/checkbox/dialog/menu/tooltip); .p-virtualscroller-loader/.p-virtualscroller-loading-icon class-name string literals renamed to .u-scroller-loader/.u-scroller-loading-icon to match Phase 2's Ultimate namespace decision. Consumed by all three frameworks' scroller-style.ts modules (packages/ng, packages/react, packages/vue) via ${virtualscrollerStyle} interpolation."
+    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 virtualscroller module (loader mask/icon dt() token references only \u2014 upstream's virtualscroller style module has no structural/layout CSS of its own, unlike badge/button/checkbox/dialog/menu/tooltip); .p-virtualscroller-loader/.p-virtualscroller-loading-icon class-name string literals renamed to .u-scroller-loader/.u-scroller-loading-icon to match Phase 2's Ultimate namespace decision. Consumed by all three frameworks' scroller-style.ts modules (packages/ng, packages/react, packages/vue) via ${virtualscrollerStyle} interpolation."
   },
   {
     "originalPath": ".vendor-extracted/uix-styles-components/src/paginator/index.ts",
     "ultimateDestination": "packages/uix-styles/src/paginator/index.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 paginator module (root/content/first/prev/next/last/page structural CSS with dt() token references); .p-paginator* class-name string literals renamed to .u-paginator* to match Phase 2's Ultimate namespace decision. Consumed by all three frameworks' paginator-style.ts modules (packages/ng, packages/react, packages/vue) via ${paginatorStyle}/${paginatorCss} interpolation. Exports only a plain style: string (no pre-shaped classes resolver), same shape as the base/badge/button/checkbox/dialog/menu/tooltip modules — each consuming framework's own paginator-style.ts authors its own classes map locally, matching button-style.ts's established pattern (see each framework's own provenance entry)."
+    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 paginator module (root/content/first/prev/next/last/page structural CSS with dt() token references); .p-paginator* class-name string literals renamed to .u-paginator* to match Phase 2's Ultimate namespace decision. Consumed by all three frameworks' paginator-style.ts modules (packages/ng, packages/react, packages/vue) via ${paginatorStyle}/${paginatorCss} interpolation. Exports only a plain style: string (no pre-shaped classes resolver), same shape as the base/badge/button/checkbox/dialog/menu/tooltip modules \u2014 each consuming framework's own paginator-style.ts authors its own classes map locally, matching button-style.ts's established pattern (see each framework's own provenance entry)."
   },
   {
     "originalPath": ".vendor-extracted/uix-styles-components/src/datatable/index.ts",
     "ultimateDestination": "packages/uix-styles/src/table/index.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 datatable module (root/table/thead/tbody/row structural CSS with dt() token references); .p-datatable* class-name string literals renamed to .u-table* to match Phase 2's Ultimate namespace decision. Exports only a plain style: string (no pre-shaped classes resolver), same shape as the base/badge/button/checkbox/dialog/menu/tooltip/paginator modules — each consuming framework's own table-style.ts authors its own classes map locally, matching button-style.ts's/paginator-style.ts's established pattern (see each framework's own provenance entry). Consumed by all three frameworks' table-style.ts modules (packages/ng, packages/react, packages/vue) via ${tableStyle}/${tableCss} interpolation."
+    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 datatable module (root/table/thead/tbody/row structural CSS with dt() token references); .p-datatable* class-name string literals renamed to .u-table* to match Phase 2's Ultimate namespace decision. Exports only a plain style: string (no pre-shaped classes resolver), same shape as the base/badge/button/checkbox/dialog/menu/tooltip/paginator modules \u2014 each consuming framework's own table-style.ts authors its own classes map locally, matching button-style.ts's/paginator-style.ts's established pattern (see each framework's own provenance entry). Consumed by all three frameworks' table-style.ts modules (packages/ng, packages/react, packages/vue) via ${tableStyle}/${tableCss} interpolation."
   },
   {
     "originalPath": "src/inputnumber/index.ts",
@@ -274,5 +274,11 @@
     "ultimateDestination": "packages/uix-styles/src/splitter/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 splitter rules with selectors adapted to Ultimate's DOM. Shared by the three splitter style modules (ADR-082, ADR-117). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Splitter source disclosure\"."
+  },
+  {
+    "originalPath": "src/stepper/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/stepper/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Adapted from checksum-verified @primeuix/styles 2.0.3 Stepper CSS: selectors and tokens are mapped to Ultimate's u- and dt() names and aligned to Ultimate framework markup. Shared by Angular, React and Vue per ADR-082. Source comparison is documented in docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
   }
 ]

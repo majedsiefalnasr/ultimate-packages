@@ -47,7 +47,7 @@ describe("G3-C1 upstream fixture and data model (Spec §8)", () => {
   });
 
   it.each(FRAMEWORKS as Fw[])(
-    "%s: D1 + D2 = 90, disjoint, per-key counts pinned (ng 79 + 11, vue 81 + 9)",
+    "%s: D1 + D2 = 90, disjoint, per-key counts pinned (81 + 9)",
     (fw) => {
       let upstream = 0;
       let ported = 0;
@@ -75,14 +75,14 @@ describe("G3-C1 upstream fixture and data model (Spec §8)", () => {
     }
   );
 
-  it("D2 tags are exactly FX-C1..FX-C6; FX-C6 is Angular-only", () => {
+  it("D2 tags are exactly FX-C1..FX-C5", () => {
     const tags = (fw: Fw) =>
       new Set(
         Object.values((OMITTED as Record<Fw, Record<string, Record<number, string>>>)[fw]).flatMap(
           (m) => Object.values(m)
         )
       );
-    expect([...tags("ng")].sort()).toEqual(["FX-C1", "FX-C2", "FX-C3", "FX-C4", "FX-C5", "FX-C6"]);
+    expect([...tags("ng")].sort()).toEqual(["FX-C1", "FX-C2", "FX-C3", "FX-C4", "FX-C5"]);
     expect([...tags("vue")].sort()).toEqual(["FX-C1", "FX-C2", "FX-C3", "FX-C4", "FX-C5"]);
   });
 
@@ -158,12 +158,13 @@ describe("G3-C1 upstream fixture and data model (Spec §8)", () => {
     }
   });
 
-  it("D5 is exactly R-C1, R-C2 (dock) and R-C3 (Angular stepper)", () => {
+  it("D5 is exactly R-C1, R-C2 (dock) and R-C3 (stepper)", () => {
     expect(Object.keys((RETAINED as Rules).ng).sort()).toEqual(["dock", "stepper"]);
-    expect(Object.keys((RETAINED as Rules).vue)).toEqual(["dock"]);
+    expect(Object.keys((RETAINED as Rules).vue).sort()).toEqual(["dock", "stepper"]);
     expect((RETAINED as Rules).ng.dock).toEqual((RETAINED as Rules).vue.dock);
     expect((RETAINED as Rules).ng.dock).toHaveLength(2);
     expect((RETAINED as Rules).ng.stepper).toEqual([".u-step-panel[hidden] { display: none; }"]);
+    expect((RETAINED as Rules).vue.stepper).toEqual((RETAINED as Rules).ng.stepper);
   });
 
   it("D5 never redeclares a D1 property on the same selector", () => {

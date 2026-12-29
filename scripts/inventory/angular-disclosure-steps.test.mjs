@@ -25,7 +25,7 @@ test("Angular disclosure and steps reconciles all scoped files and public export
     .sort();
   assert.deepEqual(result.facts.files, tracked);
   assert.equal(result.facts.files.length, 35);
-  assert.equal(result.facts.exports.length, 36);
+  assert.equal(result.facts.exports.length, 40);
   const manifest = JSON.parse(readFileSync("packages/ng/package.json", "utf8"));
   const rootBarrel = readFileSync("packages/ng/src/index.ts", "utf8");
   for (const family of families) {

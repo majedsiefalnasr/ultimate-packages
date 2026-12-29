@@ -10,7 +10,7 @@ Compound horizontal and vertical step navigation.
 
 ## Framework surface
 
-UStepper, UStepList, UStep, UStepItem, UStepPanels and UStepPanel are public compositions; createBaseStepper declares value (String or Number, undefined) and linear (false). UStepper provides $pcStepper, syncs d_value and emits update:value on change. UStepList registers children and refreshes separators. UStep requires value and accepts disabled (false); its disabled expression is !active && (linear || disabled), so active stays enabled and linear blocks non-active headers. UStep has role=tab with native button behavior; no explicit arrow-key handler. UStepItem requires value and provides vertical grouping. UStepPanel requires value, stays mounted with v-show, and exposes default scoped slot {active, activateCallback}; callback invokes updateValue without linear gating. UStepPanels wraps its default slot. UStepperSeparator is internal, not a barrel export; stepperStyleModule is source-only. No named part factories or public interfaces are declared. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import or component-metadata record exists for this scoped family.
+UStepper (role=tablist) provides $pcStepper, syncs d_value and emits update:value on change. createBaseStepper declares value (String or Number, initially undefined) and linear=false. UStepList registers headers and updates separators. UStep and UStepPanel take optional values; inside UStepItem the item's value is used. UStep accepts disabled=false. Its presentation wrapper marks the active step with aria-current=step. The native button (role=tab) is disabled without a value or when !active && (linear || disabled). UStepPanel (role=tabpanel) associates itself with the header by aria-labelledby; the tab's aria-controls references this panel by ID. UStepPanels wraps the default slot. UStepPanel stays mounted with v-show and exposes active and activateCallback in its scoped slot. The callback updates the value directly, bypassing linear gating. UStepItem groups vertical steps. Styled vertical panels use u-collapsible enter and leave hooks. UStepItem requires value and forwards it to its UStep and UStepPanel. The internal UStepperSeparator reads pt.separator from UStepper. The Options API components inherit instance `pt`, `ptOptions`, `unstyled` and per-instance `dt` through createBaseComponent. ptmi merges root attributes and ptm supplies section attributes. The source-only stepperStyleModule imports @ultimate/uix-styles/stepper and uses the Aura stepper key. A component-metadata record defines the root UStepper props and events (value, linear, update:value); child components, slots, projected templates and inherited base-component inputs (pt, ptOptions, unstyled, dt) are deliberately not recorded there.
 
 ## Public exports
 
@@ -44,7 +44,7 @@ packages/vue/src/stepper/stepper-style.ts
 
 ```text
 packages/vue/src/stepper/index.ts: UStepper
-packages/vue/src/stepper/Step.vue: return !this.active && (this.$pcStepper.isStepDisabled() || this.disabled);
+packages/vue/src/stepper/Step.vue: !this.active && (this.$pcStepper.isStepDisabled() || this.disabled)
 packages/vue/src/stepper/StepPanel.vue: :activateCallback="activate"
 packages/vue/src/index.ts: export * from "./stepper";
 .github/workflows/ci.yml: run: pnpm run test
@@ -52,6 +52,11 @@ packages/themes/src/presets/aura/index.ts:     stepper,
 packages/vue-core/src/base/base-component.ts: registerComponentStyle(componentName, styleModule);
 package.json: "test": "pnpm --filter @ultimate/themes run test && pnpm -r --filter '!@ultimate/themes' --if-present run test"
 packages/vue/package.json: "test": "vitest run"
+packages/vue/src/stepper/Step.vue: :aria-controls="panelId"
+packages/vue/src/stepper/StepPanel.vue: :id="panelId"
+packages/vue/src/stepper/StepPanel.vue: name: "u-collapsible"
+packages/vue/src/stepper/stepper-style.ts: import { style } from "@ultimate/uix-styles/stepper";
+packages/component-metadata/src/records/stepper.ts: export const STEPPER_METADATA: ComponentMetadata = {
 ```
 
 ## Relationships
@@ -66,7 +71,7 @@ package.ultimate.themes.presets (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "The documented public entries and family implementation are source-present."
+    "behavior": "Source inspection for #271 confirms the Stepper API, shared style import and metadata record. The recorded product runs apply to their historical revision."
   },
   {
     "state": "verified",

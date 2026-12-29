@@ -10,7 +10,7 @@ Value-linked wizard headers and content panels with consumer-controlled navigati
 
 ## Framework surface
 
-UStepper (u-stepper, role=tablist) owns value = model<number | undefined>(undefined), including valueChange, and linear=false (booleanAttribute). Public updateValue(value: number) sets value without gating; isStepActive(value: number) compares equality. UStepList (u-step-list) and UStepPanels (u-step-panels) are stateless projection wrappers. UStepItem (u-step-item) requires numeric value, injects UStepper and exposes active styling for vertical grouping. UStep (u-step) requires numeric value and disabled=false; projects title beside the value number in a button. Exact disabled condition is !active && (linear || disabled): linear disables every non-active step, not only future steps; the active step remains enabled even when disabled input is true. Button click calls updateValue; native button activation, not custom arrow roving. UStepPanel (u-step-panel, exportAs uStepPanel) requires numeric value and hides inactive projected content with [hidden]; public activate(value: number) delegates directly to parent, with validation/gating left to the consumer. UStepperSeparator (u-stepper-separator) is empty visual projection-free connector with aria-hidden=true. All seven classes are public components. stepperStyleModule is source-only with inline active?/disabled? resolver parameters, no named class-parameter interface; CSS explicitly hides .u-step-panel[hidden]. All owned components extend UBaseComponent; inherited dt?: Record<string,unknown> and unstyled?: boolean inputs exist. Base ngOnInit registers theme variables and local structural CSS under componentName=stepper; local dt() token CSS and Aura stepper registration establish an indirect theme relationship, not a direct themes import or rendered-theme proof. No direct UIX style import, owned factories, base classes, hooks, separate directives or dedicated component-metadata record were found. No metadata relationship is inferred from names. Consumer availability: @ultimate/ng#UStepper, @ultimate/ng/stepper#UStepper, @ultimate/ng#UStepList, @ultimate/ng/stepper#UStepList, @ultimate/ng#UStepItem, @ultimate/ng/stepper#UStepItem, @ultimate/ng#UStep, @ultimate/ng/stepper#UStep, @ultimate/ng#UStepPanels, @ultimate/ng/stepper#UStepPanels, @ultimate/ng#UStepPanel, @ultimate/ng/stepper#UStepPanel, @ultimate/ng#UStepperSeparator, @ultimate/ng/stepper#UStepperSeparator. Manifest dist targets declare consumer entries, not verified publication/build artifacts. All remaining local css/classes constants, signals, DI references, DOM handlers and private/protected helpers in owned files belong to this family, not independent public products. Prime source comments are neutral provenance references only.
+UStepper (u-stepper, role=tablist) owns value = model<number | undefined>(undefined), valueChange and linear=false. updateValue(value: number) sets the model directly and isStepActive(value: number) compares values. UStepList tracks the order of its direct steps. UStep inserts a separator after each horizontal header except the last, including custom headers. UStepPanels projects its children. UStepItem groups a header and panel vertically. UStep and UStepPanel use the internal injectStepContext helper to read the enclosing UStepItem value in vertical mode or their own value in horizontal mode. A missing value disables the header and hides the panel. UStep marks the active host with aria-current=step. Its default button (role=tab) shows the number and projected title. The disabled input defaults to false. With a value, the button uses !active && (linear || disabled). The button references UStepPanel (role=tabpanel, exportAs uStepPanel) through aria-controls. The panel references the button through aria-labelledby. Inactive panels stay mounted with [hidden]. In a styled vertical group, u-collapsible motion delays hiding until leave completes. The optional motionOptions input overrides stepper pt.motion, which overrides panel pt.motion. Both #content templates expose active, value and activateCallback. UStepContentTemplateContext activates the header's own value and UStepPanelContentTemplateContext accepts a target value, like activate(value: number). These callbacks update the model directly. UStepperSeparator has aria-hidden=true. All seven public components extend UBaseComponent and expose pt, ptOptions, unstyled and per-instance dt. UBind applies host and section attributes. The source-only stepperStyleModule uses @ultimate/uix-styles/stepper with the Aura stepper key. The root and @ultimate/ng/stepper barrels export the components and both template context types.
 
 ## Public exports
 
@@ -28,6 +28,10 @@ UStepper (u-stepper, role=tablist) owns value = model<number | undefined>(undefi
 @ultimate/ng/stepper#UStepPanel
 @ultimate/ng#UStepperSeparator
 @ultimate/ng/stepper#UStepperSeparator
+@ultimate/ng#UStepContentTemplateContext
+@ultimate/ng/stepper#UStepContentTemplateContext
+@ultimate/ng#UStepPanelContentTemplateContext
+@ultimate/ng/stepper#UStepPanelContentTemplateContext
 
 ## Owned source and evidence
 
@@ -45,7 +49,7 @@ packages/ng/src/stepper/stepper.ts
 packages/ng/src/stepper/index.ts: export { UStepper } from "./stepper";
 packages/ng/src/index.ts: export * from "@ultimate/ng/stepper";
 packages/ng/package.json: "./stepper"
-packages/ng/src/stepper/stepper-style.ts: export const stepperStyleModule = { css, classes };
+packages/ng/src/stepper/stepper-style.ts: export const stepperStyleModule = { css: style, classes };
 packages/ng-core/src/basecomponent/base-component.ts: registerThemeVariables(sheet, this.componentName);
 packages/themes/src/presets/aura/index.ts:     stepper,
 packages/ng/src/stepper/step-item.ts: export class UStepItem extends UBaseComponent
@@ -55,6 +59,13 @@ packages/ng/src/stepper/step-panels.ts: export class UStepPanels extends UBaseCo
 packages/ng/src/stepper/step.ts: export class UStep extends UBaseComponent
 packages/ng/src/stepper/stepper-separator.ts: export class UStepperSeparator extends UBaseComponent
 packages/ng/src/stepper/stepper.ts: export class UStepper extends UBaseComponent
+packages/ng/src/stepper/step.ts: export interface UStepContentTemplateContext {
+packages/ng/src/stepper/step-panel.ts: export interface UStepPanelContentTemplateContext {
+packages/ng/src/stepper/step-panel.ts: options.name ??= "u-collapsible";
+packages/ng/src/stepper/stepper.ts: motionOptions = input<MotionOptions | undefined>(undefined);
+packages/ng/src/stepper/step.ts: @if (showSeparator())
+packages/ng/src/stepper/stepper-style.ts: import { style } from "@ultimate/uix-styles/stepper";
+packages/component-metadata/src/records/stepper.ts: export const STEPPER_METADATA: ComponentMetadata = {
 ```
 
 ## Relationships
@@ -68,7 +79,7 @@ package.ultimate.themes.presets (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Source implementation, public composition/types and local style adapters exist; source evidence alone is not execution."
+    "behavior": "Source inspection for #271 confirms the Stepper API, shared style import and metadata record. The recorded product runs apply to their historical revision."
   },
   {
     "state": "verified",
