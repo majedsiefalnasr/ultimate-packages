@@ -2716,7 +2716,7 @@ Status: Accepted (user ruling, 2026-12-26)
 
 ## ADR-114 — Splitter: Prime-parity sizing, keyboard and persistence with recorded divergences (L0b, ticket #270)
 
-Status: Proposed (ticket #270; accepted when its pull request merges)
+Status: Accepted (ticket #270; approved by the user and merged with its pull request)
 
 **Context.** Ticket #270 closes the Splitter Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise. The three Prime splitters differ from each other, and the old Ultimate clamp did not keep the size of a gutter's two panels.
 
