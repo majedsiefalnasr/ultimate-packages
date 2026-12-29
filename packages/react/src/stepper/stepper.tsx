@@ -55,6 +55,8 @@ function StepContent({ active, animate, motionOptions, elementProps, children }:
   if (previousActive !== active) {
     setPreviousActive(active);
     setPhase(animate ? (active ? "enter" : "leave") : null);
+  } else if (!animate && phase !== null) {
+    setPhase(null);
   }
 
   React.useEffect(() => {
@@ -62,7 +64,6 @@ function StepContent({ active, animate, motionOptions, elementProps, children }:
     if (!phase || !animate || !ref.current) {
       motionRef.current?.cancel();
       motionRef.current = undefined;
-      if (!active) setPhase(null);
       return;
     }
     const motion = createMotion(ref.current, {

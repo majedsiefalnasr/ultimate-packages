@@ -16,46 +16,45 @@ test.describe("React/Stepper keyboard and vertical layout", () => {
       await expect(tabs).toHaveCount(3);
       // WebKit only Tabs to buttons with Alt held, its platform default.
       const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
-
-      // A final hidden state alone also passes when there is no transition.
-      const animations = await page.getByRole("tablist").evaluateHandle((root) => {
+      const second = await tabs.nth(1).getAttribute("aria-controls");
+      const secondPanel = page.locator(`[id="${second}"]`);
+      // Observe the same panel entering and leaving, so the first panel's exit can't satisfy Space.
+      const animationEvents = await secondPanel.evaluateHandle((panel) => {
         const names: string[] = [];
-        root.addEventListener("animationstart", (event) => {
-          if ((event.target as Element).getAttribute("role") === "tabpanel") {
-            names.push((event as AnimationEvent).animationName);
-          }
+        panel.addEventListener("animationstart", (event) => {
+          if (event.target === panel) names.push((event as AnimationEvent).animationName);
         });
         return names;
       });
+
       await tabs.nth(0).focus();
       // Vertical content sits between the headers in the DOM; it has nothing focusable.
       await page.keyboard.press(tab);
       await expect(tabs.nth(1)).toBeFocused();
       await page.keyboard.press("Enter");
+      if (name === "vertical") {
+        await expect
+          .poll(() => animationEvents.jsonValue())
+          .toContain("u-animate-collapsible-expand");
+      }
       await expect(tabs.nth(1)).toBeFocused();
       await expect(page.locator('[role="tabpanel"]:visible')).toHaveCount(1);
-      const second = await tabs.nth(1).getAttribute("aria-controls");
-      await expect(page.locator(`[id="${second}"]`)).toBeVisible();
+      await expect(secondPanel).toBeVisible();
 
       await page.keyboard.press(tab);
       await expect(tabs.nth(2)).toBeFocused();
       await page.keyboard.press("Space");
-      const third = await tabs.nth(2).getAttribute("aria-controls");
-      await expect(page.locator(`[id="${third}"]`)).toBeVisible();
-      await expect(page.locator(`[id="${second}"]`)).toBeHidden();
-      await expect(tabs.nth(2)).toBeFocused();
       if (name === "vertical") {
         await expect
-          .poll(() => animations.jsonValue())
-          .toEqual(
-            expect.arrayContaining([
-              "u-animate-collapsible-expand",
-              "u-animate-collapsible-collapse",
-            ])
-          );
+          .poll(() => animationEvents.jsonValue())
+          .toContain("u-animate-collapsible-collapse");
       } else {
-        expect(await animations.jsonValue()).toEqual([]);
+        await expect.poll(() => animationEvents.jsonValue()).toEqual([]);
       }
+      const third = await tabs.nth(2).getAttribute("aria-controls");
+      await expect(page.locator(`[id="${third}"]`)).toBeVisible();
+      await expect(secondPanel).toBeHidden();
+      await expect(tabs.nth(2)).toBeFocused();
     });
   }
 
