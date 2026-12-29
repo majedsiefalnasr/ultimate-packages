@@ -172,6 +172,42 @@
     {
       "path": "packages/react/src/scroll-panel/scroll-panel.api.mdx",
       "reason": "Supporting test or story; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/carousel/carousel.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/galleria/galleria.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/image/image.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/card/card-gaps.spec.tsx",
+      "reason": "Supporting gap-row behavioral tests for this family; presence does not imply passing execution."
+    },
+    {
+      "path": "packages/react/src/card/card.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/panel/panel.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/fieldset/fieldset.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/splitter/splitter.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/react/src/divider/divider.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
     }
   ],
   "pending": [
@@ -588,7 +624,9 @@
         "@ultimate/react#UCard",
         "@ultimate/react/card#UCard",
         "@ultimate/react#UCardProps",
-        "@ultimate/react/card#UCardProps"
+        "@ultimate/react/card#UCardProps",
+        "@ultimate/react#UCardRegion",
+        "@ultimate/react/card#UCardRegion"
       ],
       "evidence": [
         {
@@ -1002,7 +1040,7 @@
         },
         {
           "path": "packages/react/src/divider/divider.tsx",
-          "contains": "{children != null && <div className={cx(\"content\")}>{children}</div>}"
+          "contains": "className: cx(\"content\")"
         }
       ],
       "relationships": [
@@ -1039,7 +1077,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Wrap native scrolling content with proportional draggable custom scrollbar thumbs and an imperative refresh/scroll API.",
-      "surface": "UScrollPanel is React.forwardRef<UScrollPanelHandle, UScrollPanelProps>. UScrollPanelProps extends React.HTMLAttributes<HTMLDivElement> and adds step (default 5), unstyled, pt and ptOptions; other root attributes are forwarded to the root element. Pass-through parts are root, wrapper, content, barx and bary. UScrollPanelHandle exposes refresh, scrollTop, getElement, getContent, getXBar and getYBar through useImperativeHandle. The root height is recalculated on mount so that max-height constrains the panel; scrollTop clamps to the native scrollable height and zero. Private moveBar computes scroll ratios, sizes thumbs with a minimum 10 percent and uses requestAnimationFrame to set positions; ratios >=1 hide the bar. Scroll, resize and mouseenter update bars. Mouse dragging installs document listeners and updates native scroll position using delta/ratio; cleanup removes listeners, cancels a frame and clears the timer. Focus switches keyboard orientation; matching arrows schedule one step with setTimeout(...,40), and keyup clears it. The private repeat function does not reschedule itself. Both bars are focusable role scrollbar elements with aria-orientation, aria-valuenow and aria-controls=contentId. The computed contentId is not assigned as an id to the content div. The shared @ultimate/uix-styles/scrollpanel module hides native scrollbars and provides the structural layout. No touch drag handler, exported thumb component or base factory is declared. scrollPanelStyleModule imports shared structural CSS from @ultimate/uix-styles/scrollpanel, keeps its classes local, and is consumed by useComponentBase with componentName scroll-panel plus the scrollpanel token preset key; it is exported from the style file but not the family barrel. @ultimate/uix-styles/scrollpanel provides the shared structural CSS; @ultimate/component-metadata records the family. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UScrollPanel is React.forwardRef<UScrollPanelHandle, UScrollPanelProps>. UScrollPanelProps extends React.HTMLAttributes<HTMLDivElement> and adds step (default 5), unstyled, pt and ptOptions; other root attributes are forwarded to the root element. Pass-through parts are root, wrapper, content, barx and bary. UScrollPanelHandle exposes refresh, scrollTop, getElement, getContent, getXBar and getYBar through useImperativeHandle. The root height is recalculated on mount so that max-height constrains the panel; scrollTop clamps to the native scrollable height and zero. Private moveBar computes scroll ratios, sizes thumbs with a minimum 10 percent and uses requestAnimationFrame to set positions; ratios >=1 hide the bar. Scroll, resize and mouseenter update bars. Mouse dragging installs document listeners and updates native scroll position using delta/ratio; cleanup removes listeners, cancels a frame and clears the timer. Focus switches keyboard orientation; matching arrows schedule one step with setTimeout(...,40), and keyup clears it. The private repeat function does not reschedule itself. Both bars are focusable role scrollbar elements with aria-orientation, aria-valuenow and aria-controls=contentId. The computed contentId is not assigned as an id to the content div. The shared @ultimate/uix-styles/scrollpanel module hides native scrollbars and provides the structural layout. No touch drag handler, exported thumb component or base factory is declared. scrollPanelStyleModule imports shared structural CSS from @ultimate/uix-styles/scrollpanel, keeps its classes local, and is consumed by useComponentBase with componentName scroll-panel plus the scrollpanel token preset key; it is exported from the style file but not the family barrel. @ultimate/component-metadata records the family. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
       "files": [
         "packages/react/src/scroll-panel/scroll-panel-style.ts",
         "packages/react/src/scroll-panel/scroll-panel.tsx",

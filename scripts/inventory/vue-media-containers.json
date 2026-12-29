@@ -193,6 +193,42 @@
     {
       "path": "packages/vue/src/scroll-panel/scroll-panel.api.mdx",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence alone is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/carousel/carousel.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/vue/src/galleria/galleria.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/vue/src/image/image.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/vue/src/card/card-gaps.spec.ts",
+      "reason": "Supporting gap-row behavioral tests for this family; presence does not imply passing execution."
+    },
+    {
+      "path": "packages/vue/src/card/card.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/vue/src/panel/panel.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/vue/src/fieldset/fieldset.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/vue/src/splitter/splitter.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
+    },
+    {
+      "path": "packages/vue/src/divider/divider.api.mdx",
+      "reason": "Generated API documentation rendered from component-metadata; not a runtime record or product source."
     }
   ],
   "pending": [
