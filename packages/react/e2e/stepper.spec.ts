@@ -18,12 +18,15 @@ test.describe("React/Stepper keyboard and vertical layout", () => {
       const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
       const second = await tabs.nth(1).getAttribute("aria-controls");
       const secondPanel = page.locator(`[id="${second}"]`);
-      // Observe the same panel entering and leaving, so the first panel's exit can't satisfy Space.
-      const animationEvents = await secondPanel.evaluateHandle((panel) => {
+      // Observe computed animations on the same panel; WebKit can miss animationstart
+      // for a class-applied animation even though the CSS animation is active.
+      const animationNames = await secondPanel.evaluateHandle((panel) => {
         const names: string[] = [];
-        panel.addEventListener("animationstart", (event) => {
-          if (event.target === panel) names.push((event as AnimationEvent).animationName);
+        const observer = new MutationObserver(() => {
+          const name = getComputedStyle(panel).animationName;
+          if (name !== "none") names.push(name);
         });
+        observer.observe(panel, { attributes: true, attributeFilter: ["class"] });
         return names;
       });
 
@@ -34,7 +37,7 @@ test.describe("React/Stepper keyboard and vertical layout", () => {
       await page.keyboard.press("Enter");
       if (name === "vertical") {
         await expect
-          .poll(() => animationEvents.jsonValue())
+          .poll(() => animationNames.jsonValue())
           .toContain("u-animate-collapsible-expand");
       }
       await expect(tabs.nth(1)).toBeFocused();
@@ -46,10 +49,10 @@ test.describe("React/Stepper keyboard and vertical layout", () => {
       await page.keyboard.press("Space");
       if (name === "vertical") {
         await expect
-          .poll(() => animationEvents.jsonValue())
+          .poll(() => animationNames.jsonValue())
           .toContain("u-animate-collapsible-collapse");
       } else {
-        await expect.poll(() => animationEvents.jsonValue()).toEqual([]);
+        await expect.poll(() => animationNames.jsonValue()).toEqual([]);
       }
       const third = await tabs.nth(2).getAttribute("aria-controls");
       await expect(page.locator(`[id="${third}"]`)).toBeVisible();
