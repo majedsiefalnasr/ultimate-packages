@@ -1,5 +1,6 @@
 <template>
   <div
+    v-bind="ptmi('root', ptParams)"
     :class="cx('stepRoot', { active, disabled: isStepDisabled })"
     role="presentation"
     data-u-step
@@ -8,15 +9,18 @@
     :data-u-disabled="isStepDisabled"
   >
     <button
+      v-bind="ptm('header', ptParams)"
+      :id="headerId"
       type="button"
       :class="cx('stepHeader')"
       role="tab"
+      :aria-controls="panelId"
       :disabled="isStepDisabled"
       :tabindex="isStepDisabled ? -1 : undefined"
       @click="onStepClick"
     >
-      <span :class="cx('stepNumber')">{{ value }}</span>
-      <span :class="cx('stepTitle')"><slot></slot></span>
+      <span v-bind="ptm('number', ptParams)" :class="cx('stepNumber')">{{ activeValue }}</span>
+      <span v-bind="ptm('title', ptParams)" :class="cx('stepTitle')"><slot></slot></span>
     </button>
     <UStepperSeparator v-if="isSeparatorVisible" />
   </div>
@@ -42,9 +46,10 @@ export default {
   inject: {
     $pcStepper: { from: "$pcStepper" },
     $pcStepList: { from: "$pcStepList", default: null },
+    $pcStepItem: { from: "$pcStepItem", default: null },
   },
   props: {
-    value: { type: [String, Number], required: true },
+    value: { type: [String, Number], default: undefined },
     disabled: { type: Boolean, default: false },
   },
   data() {
@@ -61,21 +66,41 @@ export default {
     this.$pcStepList?.unregisterStep(this);
   },
   computed: {
+    activeValue() {
+      return this.$pcStepper.stepValueFor(this.$pcStepItem, this.value);
+    },
     active() {
-      return this.$pcStepper.isStepActive(this.value);
+      return this.activeValue !== undefined && this.$pcStepper.isStepActive(this.activeValue);
     },
     isStepDisabled() {
-      return !this.active && (this.$pcStepper.isStepDisabled() || this.disabled);
+      return (
+        this.activeValue === undefined ||
+        (!this.active && (this.$pcStepper.isStepDisabled() || this.disabled))
+      );
+    },
+    /** Vertical when inside a UStepItem; horizontal when used standalone. */
+    isVertical() {
+      return !!this.$pcStepItem;
+    },
+    headerId() {
+      return this.$pcStepper.headerIdFor(this.activeValue);
+    },
+    panelId() {
+      return this.$pcStepper.panelIdFor(this.activeValue);
+    },
+    ptParams() {
+      return { context: { active: this.active, disabled: this.isStepDisabled } };
     },
   },
   methods: {
     onStepClick() {
-      this.$pcStepper.updateValue(this.value);
+      this.$pcStepper.updateValue(this.activeValue);
     },
     // Mirrors PrimeVue 4.5.5 Step.vue:43-49: inside a step list, every step
-    // except the last shows a separator after its header.
+    // except the last shows a separator after its header. Horizontal only;
+    // vertical mode delegates the separator to UStepPanel.
     updateSeparator() {
-      if (!this.$el || !this.$pcStepList?.$el) {
+      if (!this.$el || !this.$pcStepList?.$el || this.isVertical) {
         this.isSeparatorVisible = false;
         return;
       }

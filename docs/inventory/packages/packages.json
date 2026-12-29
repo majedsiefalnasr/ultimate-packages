@@ -2889,6 +2889,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/e2e/stepper.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/e2e/table.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4795,6 +4799,10 @@
         },
         {
           "path": "packages/react/e2e/scroller.spec.tsx-snapshots/React-Scroller-Loading-story-visual-regression-1-react-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/stepper.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6877,6 +6885,10 @@
         },
         {
           "path": "packages/uix-styles/test/slider.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/stepper.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -15251,6 +15263,20 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.stepper",
+      "package": "package.ultimate.uix-styles",
+      "name": "stepper",
+      "files": [
+        "packages/uix-styles/src/stepper/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.stepper",
+        "tickets": [
+          271
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.table",
       "package": "package.ultimate.uix-styles",
       "name": "table",
@@ -20020,6 +20046,18 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./stepper",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./stepper",
+      "source": "packages/uix-styles/src/stepper/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/stepper/index.d.mts",
+        "import": "./dist/stepper/index.mjs",
+        "default": "./dist/stepper/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./message",
       "package": "package.ultimate.uix-styles",
       "subpath": "./message",
@@ -22833,6 +22871,11 @@
     {
       "id": "package.ultimate.uix-styles.slider",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.stepper",
+      "batch": "#271",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

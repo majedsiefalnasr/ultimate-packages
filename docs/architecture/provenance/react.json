@@ -1024,5 +1024,59 @@
     "ultimateDestination": "packages/react/src/messages/messages.stories.tsx",
     "modificationStatus": "authored",
     "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored Storybook stories for UMessages (React). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/stepper/Stepper.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeReact 10.9.9 Stepper.js statements for previous/next callback bounds and linear header gating, adapted to typed props, useId ids, pt sections and the vertical motion. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepperpanel/StepperPanel.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper-panel.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. Reimplements the PrimeReact StepperPanel marker with typed header, header template, disabled, panel pt/ptOptions and render-function content. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/StepperBase.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Maps PrimeReact Stepper classes; structural CSS is shared from @ultimate/uix-styles/stepper per ADR-082. ADR-082 exception (framework-local rules): the headerPosition top/right/bottom/left layout rules stay in this file because headerPosition is a PrimeReact-only API that Angular and Vue do not offer, so the three frameworks cannot share one stylesheet for it. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/package.json",
+    "ultimateDestination": "packages/react/src/stepper/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. PrimeReact publishes Stepper and StepperPanel as separate package entries. Ultimate exports both components and their TypeScript types from one module. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/Stepper.spec.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper.spec.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. PrimeReact tests selection, external control, change events and navigation buttons. Ultimate uses separate Vitest fixtures and assertions for header callbacks, pass-through, layout and motion. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/stepper/stepper.stories.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064), ticket #271. Authored React Stepper default, linear, vertical and header-position examples. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/StepperContent.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeReact 10.9.9 StepperContent.js tabpanel attributes (id, role, aria-labelledby) and the index/active/previous/next content callback shape, adapted to typed render-function children, panels that stay mounted while hidden, and u-collapsible motion through createMotion. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/StepperHeader.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeReact 10.9.9 StepperHeader.js button attributes (id, role, type, tabIndex, aria-controls) and the number and title spans, adapted to typed props, a native disabled attribute and a header template that receives the tab IDs. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/StepperSeparator.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeReact 10.9.9 StepperSeparator.js aria-hidden span and its pt section, inlined in the Stepper render without the separator template. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
   }
 ]

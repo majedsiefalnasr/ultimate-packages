@@ -71,7 +71,7 @@ const OMIT_SHARED = {
   steps: { 13: "FX-C4" },
 };
 export const OMITTED = {
-  ng: { ...OMIT_SHARED, stepper: { 6: "FX-C5", 23: "FX-C6", 24: "FX-C6" } },
+  ng: { ...OMIT_SHARED, stepper: { 6: "FX-C5" } },
   vue: { ...OMIT_SHARED, stepper: { 6: "FX-C5" } },
 };
 
@@ -80,11 +80,11 @@ export const COUNTS = {
   breadcrumb: [11, 10, 10],
   dock: [17, 11, 11],
   steps: [15, 14, 14],
-  stepper: [28, 25, 27],
+  stepper: [28, 27, 27],
   tabs: [19, 19, 19],
 };
 export const TOTALS = {
-  ng: { upstream: 90, ported: 79, omitted: 11 },
+  ng: { upstream: 90, ported: 81, omitted: 9 },
   vue: { upstream: 90, ported: 81, omitted: 9 },
 };
 
@@ -121,9 +121,10 @@ const DOCK_RETAINED = [
   ".u-dock-item-link { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: bottom center; }",
   '.u-dock-item-link:hover, .u-dock-item-link[data-u-active="true"] { transform: scale(1.5); }',
 ];
+const STEPPER_RETAINED = [".u-step-panel[hidden] { display: none; }"];
 export const RETAINED = {
-  ng: { dock: DOCK_RETAINED, stepper: [".u-step-panel[hidden] { display: none; }"] },
-  vue: { dock: DOCK_RETAINED },
+  ng: { dock: DOCK_RETAINED, stepper: STEPPER_RETAINED },
+  vue: { dock: DOCK_RETAINED, stepper: STEPPER_RETAINED },
 };
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -178,6 +179,8 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
+  // Stepper structural CSS is shared by the frameworks (ADR-082, #271).
+  if (key === "stepper") return path.join(REPO, "packages/uix-styles/src/stepper/index.ts");
   return path.join(REPO, "packages", fw, "src", key, `${key}-style.ts`);
 }
 

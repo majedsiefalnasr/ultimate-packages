@@ -1642,5 +1642,65 @@
     "ultimateDestination": "packages/vue/src/progress-bar/BaseProgressBar.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064; #265). Shares the public value (default null), showValue and mode props as interface facts in a defineComponent factory extending createBaseComponent; unit is Ultimate's own. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/stepper/BaseStepper.vue",
+    "ultimateDestination": "packages/vue/src/stepper/BaseStepper.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeVue 4.5.5 stepper/BaseStepper.vue prop declarations (value, linear), adapted to createBaseComponent and the Ultimate style module. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/stepper/Stepper.vue",
+    "ultimateDestination": "packages/vue/src/stepper/Stepper.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 Stepper.vue state statements (d_value, value watcher, updateValue, isStepActive, isStepDisabled), adapted to a per-instance useId stepperId and root pt forwarding. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/step/Step.vue",
+    "ultimateDestination": "packages/vue/src/stepper/Step.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 step/Step.vue's template structure, ARIA attributes and isStepDisabled logic; the script is rewritten (no BaseStep, asChild, isCompleted, dataP or getPTOptions), with activeValue retained to forward a parent UStepItem's value, reciprocal per-instance IDs, u- class slots and pt sections added. Ambiguity resolves to COPY. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/stepitem/StepItem.vue",
+    "ultimateDestination": "packages/vue/src/stepper/StepItem.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 stepitem/StepItem.vue template and isActive statement, with root pt forwarding. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/steplist/StepList.vue",
+    "ultimateDestination": "packages/vue/src/stepper/StepList.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 steplist/StepList.vue registration structure, with root pt forwarding. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/steppanel/StepPanel.vue",
+    "ultimateDestination": "packages/vue/src/stepper/StepPanel.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 steppanel/StepPanel.vue visibility and transition > contentWrapper > separator + content structure, with tabpanel labelling and pt sections. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/steppanels/StepPanels.vue",
+    "ultimateDestination": "packages/vue/src/stepper/StepPanels.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 steppanels/StepPanels.vue container template, with root pt forwarding. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/stepper/package.json",
+    "ultimateDestination": "packages/vue/src/stepper/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. PrimeVue points its package entry at Stepper.vue. Ultimate exports the component family and createBaseStepper from one TypeScript module. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/stepper/stepper.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064), ticket #271. Authored component tests for ARIA associations, motion, pt, ptOptions, unstyled and per-instance dt. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/stepper/stepper.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064), ticket #271. Authored Vue usage stories. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
   }
 ]

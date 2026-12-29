@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from "@angular/core";
-import { UBaseComponent } from "@ultimate/ng-core";
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject } from "@angular/core";
+import { UBaseComponent, UBind, U_PARENT_INSTANCE } from "@ultimate/ng-core";
 import { stepperStyleModule } from "./stepper-style";
 
 /**
@@ -13,6 +13,8 @@ import { stepperStyleModule } from "./stepper-style";
   template: `<ng-content></ng-content>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [{ provide: U_PARENT_INSTANCE, useExisting: UStepPanels }],
+  hostDirectives: [UBind],
   host: {
     "[class]": "cx('stepPanelsRoot')",
   },
@@ -20,4 +22,10 @@ import { stepperStyleModule } from "./stepper-style";
 export class UStepPanels extends UBaseComponent {
   protected override readonly componentName = "stepper";
   protected override readonly styleModule = stepperStyleModule;
+
+  private readonly bindDirective = inject(UBind, { self: true });
+
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
 }

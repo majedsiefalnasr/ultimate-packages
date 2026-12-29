@@ -1,5 +1,5 @@
 <template>
-  <div :class="cx('stepListRoot')">
+  <div v-bind="ptmi('root')" :class="cx('stepListRoot')">
     <slot></slot>
   </div>
 </template>

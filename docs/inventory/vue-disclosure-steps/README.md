@@ -1,6 +1,8 @@
 # Vue compound disclosure and step navigation (#130)
 
-Start with the [generated index](index.md) and [scoped validation](validation.md). Seven family records account for all 43 tracked scoped files: 35 owned source/barrel files and eight excluded supporting specs/stories. The family boundaries contain 16 public components, seven public factories and the public accordion style module: 24 named symbols exposed by both root and secondary entries, for 48 entry-qualified exports. Folder counts are not component counts.
+**Stepper refresh (#271)** — [vue.stepper](vue.stepper.md) describes the current Stepper source. The JSON revision and earlier verification results retain their historical scope. [Validation](validation.md) retains its historical scoped revision and result; scoped inventory tests pass against the current checkout.
+
+Start with the [generated index](index.md) and [scoped validation](validation.md). Seven family records account for all 50 tracked scoped files: 35 owned source/barrel files and 15 excluded supporting specs, stories and generated API pages. The family boundaries contain 16 public components, seven public factories and the public accordion style module: 24 named symbols exposed by both root and secondary entries, for 48 entry-qualified exports. Folder counts are not component counts.
 
 ## Authorship and boundaries
 

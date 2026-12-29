@@ -1384,5 +1384,65 @@
     "ultimateDestination": "packages/ng/src/progress-bar/progress-bar.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064, conservative; #265). Keeps PrimeNG 21.1.9 ProgressBar's template structure (value div with label div, content template context $implicit, indeterminate value div), host ARIA bindings, unit default and the color and valueStyleClass inputs; rewritten as signal inputs on UBaseComponent with UBind pt wiring. aria-level and the deprecated styleClass are not ported. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/stepper.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeNG 21.1.9 stepper.ts Stepper statements (value model, linear input, stepItems content query, updateValue, isStepActive), adapted to UBaseComponent and UBind, with a computed last step item for the vertical separators. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/step.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeNG 21.1.9 stepper.ts statements for step activity and disabled logic (active = isStepActive(value); disabled = !active && (linear || disabled)), adapted to UBaseComponent, UBind pt sections, #content context and tab IDs. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/step-item.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 stepper.ts StepItem template and active statement (pcStepper.value() === value()), adapted to UBaseComponent and UBind. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/step-list.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 StepList style and pass-through host. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/step-panel.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 stepper.ts StepPanel active statement, #content context shape and contentWrapper > separator + content structure, adapted to UBaseComponent and UBind, reciprocal tab/panel IDs, a separator rule based on the last step item, and u-collapsible motion through createMotion. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/step-panels.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 StepPanels structural container and pass-through host. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/stepper-separator.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 StepperSeparator host and pass-through section. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/public_api.ts",
+    "ultimateDestination": "packages/ng/src/stepper/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. PrimeNG exports the component and style modules with wildcards. Ultimate names seven components and two template context types from separate files. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.spec.ts",
+    "ultimateDestination": "packages/ng/src/stepper/stepper.spec.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. PrimeNG tests component inputs, IDs and navigation. Ultimate uses its own TestBed hosts and assertions for nested steppers, motion, pass-through and ARIA relationships. Shared Angular testing calls are framework APIs. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/stepper/stepper.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064), ticket #271. Authored Angular Stepper usage and verification stories. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
   }
 ]

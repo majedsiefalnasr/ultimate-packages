@@ -38,3 +38,31 @@ export const Linear: Story = {
     </UStepper>
   ),
 };
+
+const steps = [
+  <UStepperPanel key="1" header="Personal">
+    Personal details
+  </UStepperPanel>,
+  <UStepperPanel key="2" header="Payment">
+    Payment details
+  </UStepperPanel>,
+  <UStepperPanel key="3" header="Confirmation">
+    Confirmation
+  </UStepperPanel>,
+];
+
+export const Vertical: Story = {
+  render: () => <UStepper orientation="vertical">{steps}</UStepper>,
+};
+
+export const HeaderPositions: Story = {
+  render: () => (
+    <>
+      {(["top", "right", "bottom", "left"] as const).map((position) => (
+        <UStepper key={position} headerPosition={position}>
+          {steps}
+        </UStepper>
+      ))}
+    </>
+  ),
+};

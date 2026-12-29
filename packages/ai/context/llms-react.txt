@@ -1490,8 +1490,13 @@ A step sequence in which one step at a time is active and shows its panel.
 ### react API
 - `activeStep`: number | undefined
 - `linear`: boolean | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `headerPosition`: "top" | "right" | "bottom" | "left" | undefined
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onChangeStep` (callback-prop)
 ### Accessibility
 Roles: tablist, tab, tabpanel, presentation

@@ -1,15 +1,33 @@
+import { NgTemplateOutlet } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
+  TemplateRef,
   ViewEncapsulation,
   booleanAttribute,
   computed,
+  contentChild,
   inject,
   input,
 } from "@angular/core";
-import { UBaseComponent } from "@ultimate/ng-core";
+import { UBaseComponent, UBind, U_PARENT_INSTANCE } from "@ultimate/ng-core";
 import { UStepper } from "./stepper";
+import { injectStepContext } from "./step-item";
 import { stepperStyleModule } from "./stepper-style";
+
+/** Context of the `#content` template that replaces a `u-step`'s header button. */
+export interface UStepContentTemplateContext {
+  /** Activates this step. */
+  activateCallback: () => void;
+  value: number | undefined;
+  active: boolean;
+  /** Generated header ID; apply it to the replacement element referenced by the panel's `aria-labelledby`. */
+  id: string | undefined;
+  /** Generated panel ID; apply it to the replacement element's `aria-controls`. */
+  ariaControls: string | undefined;
+  /** Whether the replacement header is disabled (render it non-focusable). */
+  disabled: boolean;
+}
 
 /**
  * Ultimate-owned adaptation of PrimeNG's `Step` component (see
@@ -21,20 +39,35 @@ import { stepperStyleModule } from "./stepper-style";
 @Component({
   standalone: true,
   selector: "u-step",
+  imports: [NgTemplateOutlet, UBind],
   template: `
-    <button
-      type="button"
-      [class]="cx('stepHeader')"
-      [disabled]="isStepDisabled()"
-      [attr.tabindex]="isStepDisabled() ? -1 : undefined"
-      (click)="onStepClick()"
-    >
-      <span [class]="cx('stepNumber')">{{ value() }}</span>
-      <span [class]="cx('stepTitle')"><ng-content></ng-content></span>
-    </button>
+    @if (contentTemplate(); as content) {
+      <ng-container *ngTemplateOutlet="content; context: templateContext()"></ng-container>
+    } @else {
+      <button
+        type="button"
+        role="tab"
+        [uBind]="ptm('header', ptParams())"
+        [class]="cx('stepHeader')"
+        [attr.id]="headerId()"
+        [attr.aria-controls]="panelId()"
+        [disabled]="isStepDisabled()"
+        [attr.tabindex]="isStepDisabled() ? -1 : undefined"
+        (click)="onStepClick()"
+      >
+        <span [uBind]="ptm('number', ptParams())" [class]="cx('stepNumber')">{{
+          stepValue()
+        }}</span>
+        <span [uBind]="ptm('title', ptParams())" [class]="cx('stepTitle')"
+          ><ng-content></ng-content
+        ></span>
+      </button>
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [{ provide: U_PARENT_INSTANCE, useExisting: UStep }],
+  hostDirectives: [UBind],
   host: {
     "[class]": "cx('stepRoot', { active: active(), disabled: isStepDisabled() })",
     role: "presentation",
@@ -48,18 +81,50 @@ export class UStep extends UBaseComponent {
   protected override readonly styleModule = stepperStyleModule;
 
   private readonly pcStepper = inject(UStepper);
+  private readonly bindDirective = inject(UBind, { self: true });
 
-  /** Value of this step — must match a `UStepPanel`'s own `value` to link them. */
-  value = input.required<number>();
+  /** Value of this step in horizontal mode; inside a UStepItem the item's value is used instead. */
+  value = input<number | undefined>(undefined);
+  protected readonly stepValue = injectStepContext(this.pcStepper, this.value).value;
   /** Whether this step is explicitly disabled. */
   disabled = input(false, { transform: booleanAttribute });
 
-  protected readonly active = computed(() => this.pcStepper.isStepActive(this.value()));
-  protected readonly isStepDisabled = computed(
-    () => !this.active() && (this.pcStepper.linear() || this.disabled())
+  protected readonly contentTemplate = contentChild<TemplateRef<UStepContentTemplateContext>>(
+    "content",
+    { descendants: false }
   );
 
+  protected readonly active = computed(() => {
+    const v = this.stepValue();
+    return v !== undefined && this.pcStepper.isStepActive(v);
+  });
+  protected readonly isStepDisabled = computed(
+    () =>
+      this.stepValue() === undefined ||
+      (!this.active() && (this.pcStepper.linear() || this.disabled()))
+  );
+
+  private readonly activateCallback = (): void => this.onStepClick();
+  protected readonly templateContext = computed<UStepContentTemplateContext>(() => ({
+    activateCallback: this.activateCallback,
+    value: this.stepValue(),
+    active: this.active(),
+    id: this.headerId(),
+    ariaControls: this.panelId(),
+    disabled: this.isStepDisabled(),
+  }));
+  protected readonly headerId = computed(() => this.pcStepper.headerIdFor(this.stepValue()));
+  protected readonly panelId = computed(() => this.pcStepper.panelIdFor(this.stepValue()));
+  protected readonly ptParams = computed(() => ({
+    context: { active: this.active(), disabled: this.isStepDisabled() },
+  }));
+
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"], this.ptParams()));
+  }
+
   protected onStepClick(): void {
-    this.pcStepper.updateValue(this.value());
+    const v = this.stepValue();
+    if (v !== undefined) this.pcStepper.updateValue(v);
   }
 }

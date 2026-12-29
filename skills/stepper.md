@@ -27,8 +27,13 @@ frameworks: [ng, react, vue]
 
 - `activeStep`: number | undefined
 - `linear`: boolean | undefined (default: false)
+- `orientation`: "horizontal" | "vertical" | undefined (default: horizontal)
+- `headerPosition`: "top" | "right" | "bottom" | "left" | undefined (default: right)
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### react events
 
@@ -56,7 +61,7 @@ frameworks: [ng, react, vue]
 <!-- ultimate:generated:start section="accessibility-guidance" -->
 
 Roles: tablist, tab, tabpanel, presentation
-ARIA attributes: aria-current
+ARIA attributes: aria-current, aria-controls, aria-labelledby, aria-hidden
 
 <!-- ultimate:generated:end section="accessibility-guidance" -->
 
