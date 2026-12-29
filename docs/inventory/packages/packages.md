@@ -580,6 +580,7 @@ Coverage: #146
 - package.ultimate.uix-styles.rating: #146 (pending)
 - package.ultimate.uix-styles.ripple: #267 (pending)
 - package.ultimate.uix-styles.slider: #146 (pending)
+- package.ultimate.uix-styles.splitter: #270 (pending)
 - package.ultimate.uix-styles.steps: #146 (pending)
 - package.ultimate.uix-styles.table: #146 (pending)
 - package.ultimate.uix-styles.tag: #146 (pending)
@@ -625,6 +626,7 @@ Coverage: #146
 - Entry ./message: packages/uix-styles/src/message/index.ts (manifest)
 - Entry ./organizationchart: packages/uix-styles/src/organizationchart/index.ts (manifest)
 - Entry ./progressspinner: packages/uix-styles/src/progressspinner/index.ts (manifest)
+- Entry ./splitter: packages/uix-styles/src/splitter/index.ts (manifest)
 - Entry ./inplace: packages/uix-styles/src/inplace/index.ts (manifest)
 
 ## @ultimate/uix-utils

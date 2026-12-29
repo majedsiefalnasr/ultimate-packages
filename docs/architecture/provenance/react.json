@@ -1054,5 +1054,23 @@
     "ultimateDestination": "packages/react/src/skeleton/skeleton-style.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064, #269). Only the class-name facts (shape and animation modifiers) are shared; the CSS is imported from @ultimate/uix-styles/skeleton (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/splitter/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064; PROVENANCE.md, Splitter source comparison). Ultimate barrel re-exporting Ultimate files."
+  },
+  {
+    "originalPath": "components/lib/splitter/SplitterBase.js",
+    "ultimateDestination": "packages/react/src/splitter/splitter-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, #270). Imports the shared @ultimate/uix-styles/splitter structural CSS (ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Splitter source comparison\"."
+  },
+  {
+    "originalPath": "components/lib/splitter/Splitter.js",
+    "ultimateDestination": "packages/react/src/splitter/splitter.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, Splitter source comparison). Adapted from PrimeReact 10.9.9 Splitter.js: resize, keyboard handling, state persistence, separator ARIA and nested detection. ADR-117: pair-total clamp, percentage step, panels configured by prop."
   }
 ]

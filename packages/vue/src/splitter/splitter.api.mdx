@@ -18,8 +18,11 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - **layout** (type String, optional, default "horizontal")
 - **gutterSize** (type Number, optional, default 4)
 - **step** (type Number, optional, default 5)
+- **stateKey** (type String, optional, default null)
+- **stateStorage** (type String, optional, default "session")
 
 ## Events
 
+- **resize** (emit, semantic id resize): &#123; originalEvent, sizes &#125; after each size change.
 - **resizestart** (emit, semantic id resizeStart): &#123; originalEvent, sizes &#125; with the panel sizes.
 - **resizeend** (emit, semantic id resizeEnd): &#123; originalEvent, sizes &#125; with the panel sizes.

@@ -204,6 +204,11 @@
       "import": "./dist/progressspinner/index.mjs",
       "default": "./dist/progressspinner/index.mjs"
     },
+    "./splitter": {
+      "types": "./dist/splitter/index.d.mts",
+      "import": "./dist/splitter/index.mjs",
+      "default": "./dist/splitter/index.mjs"
+    },
     "./inplace": {
       "types": "./dist/inplace/index.d.mts",
       "import": "./dist/inplace/index.mjs",
@@ -216,7 +221,7 @@
     "THIRD-PARTY-NOTICES.md"
   ],
   "scripts": {
-    "build": "tsup && node scripts/rename-dts.mjs",
+    "build": "tsup && tsc --declaration --emitDeclarationOnly --outDir dist && node scripts/rename-dts.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit"

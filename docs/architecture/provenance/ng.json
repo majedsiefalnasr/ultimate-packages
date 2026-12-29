@@ -561,7 +561,7 @@
     "originalPath": "src/splitter/index.ts",
     "ultimateDestination": "packages/ng/src/splitter/splitter-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B — reference, not verbatim copy) from @primeuix/styles@2.0.3 splitter, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B8, PX-B9, FX-B6."
+    "modificationDescription": "Thin adapter importing the shared @ultimate/uix-styles/splitter structural CSS (ADR-082, ADR-117, ticket #270) and defining Angular's class map; originally ported from @primeuix/styles@2.0.3 splitter per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B8, PX-B9."
   },
   {
     "originalPath": "src/toolbar/index.ts",
@@ -1408,5 +1408,17 @@
     "ultimateDestination": "packages/ng/src/style-class/style-class.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064). Angular signal inputs, `u` prefix, four selector keywords, native listeners; `resizeSelector` with a ResizeObserver path (#273). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"StyleClass (#273)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/splitter/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064; PROVENANCE.md, Splitter source comparison). Ultimate barrel re-exporting Ultimate files."
+  },
+  {
+    "originalPath": "packages/primeng/src/splitter/splitter.ts",
+    "ultimateDestination": "packages/ng/src/splitter/splitter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, Splitter source comparison). Adapted from PrimeNG 21.1.9 splitter.ts: resize, keyboard repeat, state persistence, nested detection and pass-through sections. ADR-117: pair-total clamp, percentage step, directive-based panels."
   }
 ]

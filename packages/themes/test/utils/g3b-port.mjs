@@ -93,19 +93,20 @@ const SHARED = {
     ["prefix", ".p-scrollpanel", ".u-scroll-panel"],
   ],
 };
+const SPLITTER = [
+  ["prefix", ".p-splitterpanel", ".u-splitter-panel"],
+  ["class", ".p-splitter-resizing", "[data-resizing]"],
+];
 export const MAPPING = {
   ng: {
     ...SHARED,
     accordion: ACCORDION_NG,
-    splitter: [
-      ["prefix", ".p-splitterpanel", ".u-splitter-panel"],
-      ["class", ".p-splitter-resizing", "[data-resizing]"],
-    ],
+    splitter: SPLITTER,
   },
   vue: {
     ...SHARED,
     accordion: ACCORDION_VUE,
-    splitter: [["prefix", ".p-splitterpanel", ".u-splitter-panel"]],
+    splitter: SPLITTER,
   },
 };
 
@@ -119,12 +120,10 @@ export const OMITTED = {
     ...OMIT_SHARED,
     card: { 2: "FX-B2" },
     panel: { 6: "FX-B1", 8: "FX-B5" },
-    splitter: { 13: "FX-B6" },
   },
   vue: {
     ...OMIT_SHARED,
     panel: { 6: "FX-B1" },
-    splitter: { 6: "FX-B7", 7: "FX-B7", 13: "FX-B6" },
   },
 };
 
@@ -138,10 +137,13 @@ export const COUNTS = {
   inplace: [4, 4, 4],
   panel: [8, 6, 7],
   scrollpanel: [10, 10, 10],
-  splitter: [14, 13, 11],
+  splitter: [14, 14, 14],
   toolbar: [2, 2, 2],
 };
-export const TOTALS = { upstream: 89, ported: 83, omitted: 6 };
+export const TOTALS = {
+  ng: { upstream: 89, ported: 84, omitted: 5 },
+  vue: { upstream: 89, ported: 86, omitted: 3 },
+};
 
 const DISABLED_ROLE = (sel) => [
   `${sel}, ${sel} * { cursor: default; pointer-events: none; user-select: none; }`,
@@ -256,8 +258,8 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
-  // The divider, inplace and scrollpanel CSS are shared by all frameworks (ADR-082).
-  if (["divider", "inplace", "scrollpanel"].includes(key))
+  // The divider, inplace, scrollpanel and splitter CSS are shared by all frameworks (ADR-082).
+  if (["divider", "inplace", "scrollpanel", "splitter"].includes(key))
     return path.join(REPO, `packages/uix-styles/src/${key}/index.ts`);
   return path.join(REPO, "packages", fw, "src", DIRS[key], `${DIRS[key]}-style.ts`);
 }

@@ -1001,6 +1001,25 @@ Ticket #262 (spec #167) adds `UMessages` for React (`@ultimate/react/messages`),
 - **Framework-local style (ADR-082):** only React ships a Messages family, so there is no stylesheet for the three frameworks to share.
 - **Reference defects not reproduced:** PrimeReact types `buttonIcon` while reading `buttonicon` (`createPassThrough` matches case-insensitively, so both work); `closeButtonProps` is absent from the API; class names emit `u-message*` matching `UMessage`.
 
+### L0b Splitter source disclosure
+
+Ticket #270 (spec #167) closes the Splitter Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). Divergences are recorded in ADR-117. The frozen report `docs/architecture/research/phase4/batch3/splitter.md` is unchanged; the row-by-row record and browser check are in `docs/architecture/research/phase4/batch3/splitter-ticket-270.md`.
+
+- The structural CSS moved from the three style modules to `@ultimate/uix-styles/splitter` (ADR-082), and React now consumes the Aura tokens through it (ADR-067).
+- **Manifests:** `docs/architecture/provenance/{ng,react,vue,uix-styles}.json`. The eight Splitter files previously listed in `known-missing.json` now have records.
+
+#### Splitter source comparison (ADR-064)
+
+| Ultimate file                                   | Source class | Comparison                                                                                                                                                                         |
+| ----------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/splitter/splitter.ts`          | COPY         | Retains the resize, keyboard repeat, state save/restore, nested detection and pass-through sections of `packages/primeng/src/splitter/splitter.ts`.                                |
+| `packages/react/src/splitter/splitter.tsx`      | COPY         | Retains the resize, keyboard handling, state, separator ARIA and nested detection of `components/lib/splitter/Splitter.js`, rewritten with a `panels` prop.                        |
+| `packages/vue/src/splitter/Splitter.vue`        | COPY         | Retains the drag, keyboard repeat, state, `resetState` and nested detection of `packages/primevue/src/splitter/Splitter.vue`.                                                      |
+| `packages/vue/src/splitter/BaseSplitter.ts`     | COPY         | Retains the props of `packages/primevue/src/splitter/BaseSplitter.vue` and adds `panels`.                                                                                          |
+| `packages/uix-styles/src/splitter/index.ts`     | COPY         | `@primeuix/styles` 2.0.3 `src/splitter/index.ts` rules with selectors adapted to Ultimate's DOM (`packages/themes/test/utils/g3b-port.mjs`).                                       |
+| `packages/react/src/splitter/splitter-style.ts` | REFERENCE    | Imports `@ultimate/uix-styles/splitter` (ADR-082) and maps Ultimate DOM class slots vs `components/lib/splitter/SplitterBase.js`.                                                  |
+| `packages/{ng,react,vue}/src/splitter/index.ts` | ORIGINAL     | Barrels that re-export Ultimate files only. The same-named pinned paths searched: `packages/primeng/src/splitter/`, `components/lib/splitter/`, `packages/primevue/src/splitter/`. |
+
 ### L0b ScrollPanel source disclosure
 
 Ticket #268 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. The frozen report `docs/architecture/research/phase4/batch2/scrollpanel.md` is unchanged; the row-by-row record and browser measurements are in `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`.

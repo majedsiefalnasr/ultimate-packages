@@ -6892,6 +6892,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/uix-styles/test/splitter.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/uix-styles/test/steps.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -15271,6 +15275,20 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.splitter",
+      "package": "package.ultimate.uix-styles",
+      "name": "splitter",
+      "files": [
+        "packages/uix-styles/src/splitter/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.splitter",
+        "tickets": [
+          270
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.steps",
       "package": "package.ultimate.uix-styles",
       "name": "steps",
@@ -20102,6 +20120,18 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./splitter",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./splitter",
+      "source": "packages/uix-styles/src/splitter/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/splitter/index.d.mts",
+        "import": "./dist/splitter/index.mjs",
+        "default": "./dist/splitter/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./inplace",
       "package": "package.ultimate.uix-styles",
       "subpath": "./inplace",
@@ -22879,6 +22909,11 @@
     {
       "id": "package.ultimate.uix-styles.slider",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.splitter",
+      "batch": "#270",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

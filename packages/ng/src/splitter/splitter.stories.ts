@@ -19,6 +19,18 @@ export const Default: Story = {
   }),
 };
 
+/** Three panels: a gutter's two panels keep their own total (#270). */
+export const ThreePanels: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [USplitterPanel] },
+    template: `<u-splitter style="height: 200px; display: flex;">
+      <ng-template uSplitterPanel [uSplitterPanelMinSize]="10">One</ng-template>
+      <ng-template uSplitterPanel [uSplitterPanelMinSize]="10">Two</ng-template>
+      <ng-template uSplitterPanel [uSplitterPanelMinSize]="10">Three</ng-template>
+    </u-splitter>`,
+  }),
+};
+
 /** GAP-064 G3-B verification story (Spec §8 C5): vertical layout. */
 export const Vertical: Story = {
   render: () => ({

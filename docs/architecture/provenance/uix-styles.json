@@ -268,5 +268,11 @@
     "ultimateDestination": "packages/uix-styles/src/skeleton/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064, #269). @primeuix/styles 2.0.3 skeleton rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs). Shared by the three skeleton style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+  },
+  {
+    "originalPath": "src/splitter/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/splitter/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 splitter rules with selectors adapted to Ultimate's DOM. Shared by the three splitter style modules (ADR-082, ADR-117). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Splitter source disclosure\"."
   }
 ]
