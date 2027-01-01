@@ -2774,3 +2774,23 @@ Status: Accepted (user approval, 2026-12-28)
 **Consequences.** Vue and React divergences from PrimeVue's `#content` override are recorded here. Row 6 stays complete for Angular only. Consumers migrating a PrimeVue `#content` slot to Ultimate Vue move that content to the default slot.
 
 **Evidence.** `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`; `packages/vue/src/scroll-panel/ScrollPanel.vue` (no `#content` slot override).
+
+## ADR-118 — Tooltip: Prime-parity options on a directive (Angular, Vue) and a composition component (React) (L0b, ticket #277)
+
+Status: Proposed (ticket #277; accepted when its pull request is approved and merged)
+
+**Context.** Ticket #277 closes the Tooltip Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise.
+
+**Decision.**
+
+1. **Trigger event default.** Angular and Vue keep showing on hover and focus (`"both"`), where PrimeNG and PrimeVue default to hover only, so keyboard users keep getting the tooltip without opting in. Angular adds `uTooltipEvent`; Vue adds the `event` binding option and the `.focus` modifier. React keeps PrimeReact's `"hover"` default.
+2. **Placement.** All three frameworks place the tooltip with `alignTooltip` from `@ultimate/uix-utils/dom`: the requested side, then the other sides, then the requested side again. It positions relative to the tooltip's containing block, so `appendTo` targets that are positioned still line up.
+3. **Default side.** Vue now defaults to `right`, as PrimeVue does; it used to place the tooltip below the target. Angular keeps `top` (PrimeNG defaults to `right`).
+4. **Pass-through names.** The Angular directive uses the base `pt`, `ptOptions`, `unstyled` and `dt` inputs, as ADR-095 (InputMask) records for directives, not `pTooltipPT`. Vue takes `pt`, `ptOptions`, `unstyled` and `dt` in the binding value. React has no `dt`, like PrimeReact. Sections are `root`, `arrow` and `text`.
+5. **Escaping.** Angular takes a string or a `TemplateRef`, with `uTooltipEscape`. React takes a `ReactNode` and has no raw-HTML mode, as PrimeReact has none in its typed API.
+6. **Vue Escape and auto-hide.** The Phase 4 report classified both as complete, but the source had no Escape handler and `autoHide: false` never hid the tooltip. Both now follow PrimeVue.
+7. **Not ported.** `life`, `positionStyle`, `positionTop`/`positionLeft`, `tooltipStyleClass`, `tooltipOptions`, React `data-pr-*` overrides, `showOnDisabled`, `at`/`my`, touch events, and hiding on window resize or scroll. None of them is a Phase 4 gap row.
+
+**Consequences.** Vue tooltips move from below the target to its right. React tooltips are now visible: they were rendered off screen before. Tooltip visual baselines change in all three frameworks.
+
+**Evidence.** `docs/architecture/research/phase4/batch7/tooltip-ticket-277.md`.

@@ -157,7 +157,7 @@ test("inputs, outputs, services, overlay, timers, accessibility and cleanup fact
       "directive",
       "aria-describedby",
       "ComponentIdGenerator",
-      "no vertical",
+      "alignTooltip",
       "TOOLTIP_METADATA",
       "tooltipStyleModule",
     ],

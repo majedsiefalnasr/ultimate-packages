@@ -1141,3 +1141,9 @@ Ticket #273 (spec #167) adds `resizeSelector` to the Angular and Vue StyleClass 
 | `packages/vue/src/style-class/style-class.ts` | COPY (`adapted`) | `primevue-4.5.5:packages/primevue/src/styleclass/StyleClass.js`: same enter, leave, bind and unbind structure and the same resize control flow.                  |
 
 - **Manifest:** `docs/architecture/provenance/ng.json` and `vue.json`.
+
+### Tooltip (#277)
+
+- **Manifest:** `docs/architecture/provenance/{ng,react,vue,uix-utils}.json`.
+- `packages/uix-utils/src/dom/methods/alignTooltip.ts` is Ultimate-written. It follows the side fallback order and arrow sides of the pinned PrimeNG and PrimeVue tooltips and retains none of their statements.
+- The existing Angular, React and Vue tooltip entries record the ADR-118 additions. Their classifications are unchanged.

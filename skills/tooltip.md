@@ -20,8 +20,18 @@ frameworks: [ng, react, vue]
 
 ### ng props
 
-- `uTooltip`: string | undefined
+- `uTooltip`: string | TemplateRef<unknown> | undefined
 - `uTooltipPosition`: "top" | "bottom" | "left" | "right" (default: "top")
+- `uTooltipEvent`: "hover" | "focus" | "both" (default: "both")
+- `uTooltipShowDelay`: number (default: 0)
+- `uTooltipHideDelay`: number (default: 0)
+- `uTooltipEscape`: boolean (default: true)
+- `uTooltipAutoHide`: boolean (default: true)
+- `uTooltipHideOnEscape`: boolean (default: true)
+- `uTooltipAppendTo`: "body" | "target" | HTMLElement (default: "body")
+- `uTooltipZIndex`: "auto" | number (default: "auto")
+- `uTooltipFitContent`: boolean (default: true)
+- `uTooltipShowOnEllipsis`: boolean (default: false)
 - `uTooltipDisabled`: boolean (default: false)
 
 ### react props
@@ -36,8 +46,16 @@ frameworks: [ng, react, vue]
 - `closeOnEscape`: boolean (default: false)
 - `autoZIndex`: boolean (default: true)
 - `baseZIndex`: number | undefined
+- `autoHide`: boolean (default: true)
+- `mouseTrack`: boolean (default: false)
+- `mouseTrackLeft`: number (default: 5)
+- `mouseTrackTop`: number (default: 5)
+- `appendTo`: HTMLElement | "self" | (() => HTMLElement) | undefined
 - `id`: string | undefined
 - `className`: string | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `unstyled`: boolean | undefined
 
 ### vue props
 
@@ -50,6 +68,12 @@ frameworks: [ng, react, vue]
 - `showDelay`: number (default: 0)
 - `hideDelay`: number (default: 0)
 - `autoHide`: boolean (default: true)
+- `event`: "hover" | "focus" | "both" (default: "both")
+- `position`: "top" | "bottom" | "left" | "right" (default: "right")
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `unstyled`: boolean | undefined
+- `dt`: Record<string, unknown> | undefined
 
 <!-- ultimate:generated:end section="allowed-apis" -->
 

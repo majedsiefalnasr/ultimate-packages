@@ -1427,6 +1427,12 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `showDelay`: number
 - `hideDelay`: number
 - `autoHide`: boolean
+- `event`: "hover" | "focus" | "both"
+- `position`: "top" | "bottom" | "left" | "right"
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `unstyled`: boolean | undefined
+- `dt`: Record<string, unknown> | undefined
 
 ## TriStateCheckbox
 Category: Form
