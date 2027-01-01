@@ -10,7 +10,7 @@ Displays an interactive command terminal.
 
 ## Framework surface
 
-UTerminal is a function; UTerminalProps welcomeMessage, prompt="$", className. Enter submits nonempty input via terminalEventBus command, appends history and clears input; ArrowUp wraps history. Container clicks focus input; renders scroll to bottom. Responses update the latest existing command; clear event empties commands and history index. Listeners unregister on unmount. Responses have aria-live polite. terminalStyleModule is source-only; bus is separately inventoried. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt.
+UTerminal is React.forwardRef<HTMLDivElement, UTerminalProps>; UTerminalProps extends React.HTMLAttributes<HTMLDivElement> and adds welcomeMessage, prompt="$", className, unstyled, pt and ptOptions. Root HTML attributes, ref, and composed onClick reach the root element. Pass-through sections follow PrimeReact 10.9.9: root, welcomeMessage, content, commands, prompt, command, response, container, commandText. Enter submits nonempty input via terminalEventBus command, appends history and clears input; ArrowUp wraps history. Container clicks focus input; renders scroll to bottom. Responses update the latest existing command; clear event empties commands and history index. Listeners unregister on unmount. Responses have aria-live polite. terminalStyleModule imports shared structural CSS from @ultimate/uix-styles/terminal (ADR-082) with canonical .u-terminal-* classes; bus is separately inventoried. Styled using useComponentBase with Aura terminal design tokens; @ultimate/component-metadata records the family.
 
 ## Public exports
 

@@ -22,12 +22,16 @@ frameworks: [ng, react, vue]
 
 - `welcomeMessage`: string | undefined
 - `prompt`: string (default: "$")
+- `autofocus`: boolean (default: true)
 
 ### react props
 
 - `welcomeMessage`: string | undefined
 - `prompt`: string | undefined (default: "$")
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### vue props
 
