@@ -1383,6 +1383,10 @@ Stacked notification messages that appear in a screen corner and close after a d
 - `group`: String
 - `position`: String
 - `life`: Number
+- `appendTo`: String | Object
+- `baseZIndex`: Number
+- `autoZIndex`: Boolean
+- `breakpoints`: Object
 ### Accessibility
 Roles: alert
 

@@ -1175,3 +1175,17 @@ Compared against the checksum-verified archives (`pnpm run vendor:fetch`).
 
 - **Browser evidence.** `packages/{ng,react,vue}/e2e/scroller.spec.ts(x)` checks rows 2, 11, 13 and 21 in Chromium.
 - **Reference defect.** The loader mask and icon-size tokens have no Aura token module and stay C.
+
+### Toast (#276)
+
+Ticket #276 (spec #167) closes the open Phase 4 Toast rows in Angular, React and Vue, and extracts the shared Toast structural CSS into `@ultimate/uix-styles/toast` (ADR-082). The row-by-row record is `docs/architecture/research/phase4/batch7/toast-ticket-276.md`; the frozen report `docs/architecture/research/phase4/batch7/toast.md` is unchanged.
+
+| File                                     | Class (ADR-064)  | Comparison                                                                                                                                                    |
+| ---------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/uix-styles/src/toast/index.ts` | COPY (`adapted`) | `@primeuix/styles@2.0.3` `src/toast/index.ts`: selectors, `dt()` tokens and enter/leave keyframes adapted to Ultimate's `u-` prefix.                          |
+| `packages/ng/src/toast/toast.ts`         | COPY (`adapted`) | `primeng-21.1.9` `toast/toast.ts`: adds templates, pause-on-hover, motion, `ZIndex`, `breakpoints`, duplicate suppression, `pt` bindings and `\|\|` zero-life |
+| `packages/react/src/toast/toast.tsx`     | COPY (`adapted`) | `primereact-10.9.9` `toast/Toast.js`: adds `remove()`, `content`, pause-on-hover, motion, `Portal`, `useZIndex`, root attrs, `pt`/`ptOptions`, `unstyled`     |
+| `packages/vue/src/toast/Toast.vue`       | COPY (`adapted`) | `primevue-4.5.5` `toast/Toast.vue`: adds `#message`/`#container`, pause-on-hover, `<transition-group>`, `UPortal`, `ZIndex`, `breakpoints`, `$attrs`, `pt`    |
+
+- **Manifest:** `docs/architecture/provenance/uix-styles.json`, `ng.json`, `react.json` and `vue.json`. The `toast-style.ts` files are REFERENCE entries (shared CSS import plus Ultimate class slots); the `known-missing.json` rows for the files above are removed.
+- **Behavior notes:** Angular and React restart the full life on mouse leave (PrimeNG, PrimeReact); Vue resumes the remaining time (PrimeVue). With `baseZIndex` 0, Angular and Vue layer from 1100 (Prime `zIndex.modal`) and React from the 1200 toast bucket.

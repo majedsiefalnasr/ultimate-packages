@@ -57,3 +57,33 @@ export const AllSeverities: Story = {
   decorators: [moduleMetadata({ imports: [ToastAllSeveritiesStory] })],
   render: () => ({ template: `<u-toast-all-severities-story></u-toast-all-severities-story>` }),
 };
+
+@Component({
+  standalone: true,
+  selector: "u-toast-breakpoints-story",
+  imports: [UToast],
+  template: `<u-toast [breakpoints]="breakpoints" [baseZIndex]="2000"></u-toast>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class ToastBreakpointsStory implements AfterViewInit {
+  private readonly toast = inject(UToastService);
+  protected readonly breakpoints = {
+    "920px": { width: "100%", right: "0", left: "0", maxWidth: "100%" },
+  };
+
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      this.toast.add({
+        severity: "info",
+        summary: "Responsive",
+        detail: "Viewport breakpoint check",
+        sticky: true,
+      });
+    });
+  }
+}
+
+export const Breakpoints: Story = {
+  decorators: [moduleMetadata({ imports: [ToastBreakpointsStory] })],
+  render: () => ({ template: `<u-toast-breakpoints-story></u-toast-breakpoints-story>` }),
+};

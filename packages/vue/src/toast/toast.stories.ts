@@ -38,3 +38,24 @@ export const AllSeverities: Story = {
     template: `<UToast />`,
   }),
 };
+
+export const Breakpoints: Story = {
+  render: () => ({
+    components: { UToast },
+    setup() {
+      const breakpoints = {
+        "920px": { width: "100%", right: "0", left: "0", maxWidth: "100%" },
+      };
+      onMounted(() => {
+        toastEventBus.emit("add", {
+          severity: "info",
+          summary: "Responsive",
+          detail: "Viewport breakpoint check",
+          sticky: true,
+        });
+      });
+      return { breakpoints };
+    },
+    template: `<UToast :breakpoints="breakpoints" :baseZIndex="2000" />`,
+  }),
+};
