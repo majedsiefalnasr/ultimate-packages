@@ -59,4 +59,70 @@ describe("UTerminal", () => {
     expect(document.activeElement).toBe(input);
     wrapper.unmount();
   });
+
+  it("forwards root attributes via ptmi('root')", () => {
+    const wrapper = mount(UTerminal, {
+      attrs: { id: "cli", "data-testid": "term", "aria-label": "Console" },
+    });
+    expect(wrapper.attributes("id")).toBe("cli");
+    expect(wrapper.attributes("data-testid")).toBe("term");
+    expect(wrapper.attributes("aria-label")).toBe("Console");
+  });
+
+  it("applies pt attributes using PrimeVue section names and respects ptOptions", async () => {
+    const wrapper = mount(UTerminal, {
+      props: {
+        welcomeMessage: "Hi",
+        pt: {
+          root: { "data-test": "root", class: "pt-root" },
+          welcomeMessage: { "data-test": "welcome" },
+          content: { "data-test": "content" },
+          commands: { "data-test": "commands" },
+          prompt: { "data-test": "prompt" },
+          command: { "data-test": "command" },
+          response: { "data-test": "response" },
+          container: { "data-test": "container" },
+          commandText: { "data-test": "commandText" },
+        },
+        ptOptions: { mergeProps: true },
+      },
+    });
+    const input = wrapper.find(".u-terminal-prompt-value");
+    await input.setValue("help");
+    await input.trigger("keydown", { key: "Enter" });
+    expect(wrapper.attributes("data-test")).toBe("root");
+    expect(wrapper.classes()).toContain("u-terminal");
+    expect(wrapper.classes()).toContain("pt-root");
+    expect(wrapper.find(".u-terminal-welcome-message").attributes("data-test")).toBe("welcome");
+    expect(wrapper.find(".u-terminal-command-list").attributes("data-test")).toBe("content");
+    expect(wrapper.find(".u-terminal-command").attributes("data-test")).toBe("commands");
+    expect(
+      wrapper.find(".u-terminal-command .u-terminal-prompt-label").attributes("data-test")
+    ).toBe("prompt");
+    expect(wrapper.find(".u-terminal-command-value").attributes("data-test")).toBe("command");
+    expect(wrapper.find(".u-terminal-command-response").attributes("data-test")).toBe("response");
+    expect(wrapper.find(".u-terminal-prompt").attributes("data-test")).toBe("container");
+    expect(
+      wrapper.find(".u-terminal-prompt .u-terminal-prompt-label").attributes("data-test")
+    ).toBe("prompt");
+    expect(input.attributes("data-test")).toBe("commandText");
+  });
+
+  it("renders without component classes when unstyled is true", () => {
+    const wrapper = mount(UTerminal, { props: { welcomeMessage: "Hi", unstyled: true } });
+    expect(wrapper.classes()).not.toContain("u-terminal");
+    expect(wrapper.find("input").classes()).not.toContain("u-terminal-prompt-value");
+  });
+
+  it("scopes per-instance dt tokens onto the root element", () => {
+    const wrapper = mount(UTerminal, {
+      props: { dt: { background: "#112233" } },
+      attachTo: document.body,
+    });
+    const hasScopedAttr = Array.from((wrapper.element as HTMLElement).attributes).some((attr) =>
+      attr.name.startsWith("pc")
+    );
+    expect(hasScopedAttr).toBe(true);
+    wrapper.unmount();
+  });
 });

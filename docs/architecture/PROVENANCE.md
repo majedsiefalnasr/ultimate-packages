@@ -1176,6 +1176,19 @@ Compared against the checksum-verified archives (`pnpm run vendor:fetch`).
 - **Browser evidence.** `packages/{ng,react,vue}/e2e/scroller.spec.ts(x)` checks rows 2, 11, 13 and 21 in Chromium.
 - **Reference defect.** The loader mask and icon-size tokens have no Aura token module and stay C.
 
+### Terminal (#274)
+
+Ticket #274 (spec #167) moves Terminal structural CSS into `@ultimate/uix-styles/terminal` (ADR-082), defaults Angular `autofocus` to `true` to match PrimeNG 21.1.9, aligns Vue and React `pt` section names with PrimeVue 4.5.5 and PrimeReact 10.9.9 (ADR-077), and updates metadata and inventory records. The row-by-row record is `docs/architecture/research/phase4/batch7/terminal-ticket-274.md`; the frozen report `terminal.md` is unchanged.
+
+| File                                            | Class (ADR-064)  | Comparison                                                                                                                                      |
+| ----------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/uix-styles/src/terminal/index.ts`     | COPY (`adapted`) | `@primeuix/styles@2.0.3:src/terminal/index.ts`: adapted to Ultimate `.u-terminal*` selectors per GAP-064 G3-A (`g3a-port.mjs`, PX-A5 retained). |
+| `packages/ng/src/terminal/terminal-style.ts`    | COPY (`adapted`) | Consumes `@ultimate/uix-styles/terminal` with the Angular class map.                                                                            |
+| `packages/vue/src/terminal/terminal-style.ts`   | COPY (`adapted`) | Consumes `@ultimate/uix-styles/terminal` with the Vue class map.                                                                                |
+| `packages/react/src/terminal/terminal-style.ts` | COPY (`adapted`) | Consumes `@ultimate/uix-styles/terminal` with canonical `.u-terminal-*` classes; `pt` section names follow PrimeReact 10.9.9.                   |
+
+- **Manifest:** `docs/architecture/provenance/uix-styles.json`, `ng.json`, `vue.json` and `react.json`.
+
 ### Toast (#276)
 
 Ticket #276 (spec #167) closes the open Phase 4 Toast rows in Angular, React and Vue, and extracts the shared Toast structural CSS into `@ultimate/uix-styles/toast` (ADR-082). The row-by-row record is `docs/architecture/research/phase4/batch7/toast-ticket-276.md`; the frozen report `docs/architecture/research/phase4/batch7/toast.md` is unchanged.

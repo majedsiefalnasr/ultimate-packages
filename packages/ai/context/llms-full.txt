@@ -3211,10 +3211,14 @@ A command-line style surface that shows a prompt and the responses to entered co
 ### ng API
 - `welcomeMessage`: string | undefined
 - `prompt`: string
+- `autofocus`: boolean
 ### react API
 - `welcomeMessage`: string | undefined
 - `prompt`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `welcomeMessage`: String
 - `prompt`: String
