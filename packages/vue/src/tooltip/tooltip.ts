@@ -64,7 +64,12 @@ function normalizeBinding(
   value: string | TooltipBindingValue | undefined,
   modifiers: Modifiers
 ): TooltipBindingValue {
-  const options = typeof value === "string" ? { value } : value;
+  // An option passed as `undefined` keeps the default or the modifier.
+  const options: Partial<TooltipBindingValue> = Object.fromEntries(
+    Object.entries((typeof value === "string" ? { value } : value) ?? {}).filter(
+      ([, option]) => option !== undefined
+    )
+  );
   return {
     escape: true,
     fitContent: true,
@@ -74,8 +79,21 @@ function normalizeBinding(
     event: modifiers.focus ? "focus" : "both",
     position: SIDES.find((side) => modifiers[side]) ?? "right",
     ...options,
-    value: options?.value ?? "",
+    value: options.value ?? "",
   };
+}
+
+// Object literals in a template are new on every render, so compare contents.
+function isSame(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true;
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") return false;
+  const keys = Object.keys(a);
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((key) =>
+      isSame((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key])
+    )
+  );
 }
 
 function addOwnedDescribedBy(el: HTMLElement, id: string): void {
@@ -254,8 +272,10 @@ export const tooltipDirective = createDirective<string | TooltipBindingValue | u
       bind(el, normalizeBinding(binding.value, binding.modifiers ?? {}));
     },
     updated(el, binding) {
+      const next = normalizeBinding(binding.value, binding.modifiers ?? {});
+      if (isSame(stateByElement.get(el)?.binding, next)) return;
       unbind(el);
-      bind(el, normalizeBinding(binding.value, binding.modifiers ?? {}));
+      bind(el, next);
     },
     unmounted(el) {
       unbind(el);

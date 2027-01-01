@@ -270,4 +270,36 @@ describe("UTooltip options", () => {
 
     await waitFor(() => expect(panel()).not.toBeNull());
   });
+
+  it("keeps the inline styles it needs when pt sets a root style", async () => {
+    await show({ pt: { root: { style: { color: "red" } } } });
+
+    expect(panel()!.style.color).toBe("red");
+    expect(panel()!.style.display).toBe("inline-block");
+    expect(panel()!.style.position).toBe("absolute");
+  });
+
+  it.each([{ content: "" }, { disabled: true }])(
+    "closes when %o arrives while open",
+    async (next) => {
+      const view = await show();
+
+      view.rerender(<Host {...next} />);
+
+      await waitFor(() => expect(panel()).toBeNull());
+      expect(target().getAttribute("aria-describedby")).toBeNull();
+      view.rerender(<Host />);
+      expect(panel()).toBeNull();
+    }
+  );
+
+  it("centres the arrow on the pointer side when mouseTrack is set", async () => {
+    await show({ mouseTrack: true, position: "top" });
+    const arrow = panel()!.querySelector<HTMLElement>(".u-tooltip-arrow")!;
+    arrow.style.left = "3px";
+
+    fireEvent.mouseMove(target(), { clientX: 100, clientY: 50 });
+
+    expect(arrow.style.left).toBe("50%");
+  });
 });

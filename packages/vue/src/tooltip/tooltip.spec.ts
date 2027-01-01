@@ -188,3 +188,29 @@ describe("v-tooltip options", () => {
     ).toHaveLength(1);
   });
 });
+
+describe("tooltipDirective updates", () => {
+  const panel = () => document.querySelector<HTMLElement>('[role="tooltip"]');
+  const Host = {
+    directives: { tooltip: tooltipDirective },
+    props: { label: String, tip: String, position: String },
+    template: `<button v-tooltip.bottom="{ value: tip, position, autoHide: undefined }">{{ label }}</button>`,
+  };
+
+  it("stays open through an unrelated re-render and ignores undefined options", async () => {
+    const wrapper = mount(Host, { attachTo: document.body, props: { label: "a", tip: "Tip" } });
+    await wrapper.trigger("mouseenter");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(panel()!.className).toContain("u-tooltip-bottom");
+    expect(panel()!.style.pointerEvents).toBe("none");
+
+    const open = panel();
+    await wrapper.setProps({ label: "b" });
+    expect(panel()).toBe(open);
+
+    await wrapper.setProps({ tip: "Changed" });
+    expect(panel()).toBeNull();
+    wrapper.unmount();
+  });
+});

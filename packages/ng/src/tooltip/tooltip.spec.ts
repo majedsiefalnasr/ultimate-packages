@@ -1,6 +1,7 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { ComponentIdGenerator } from "@ultimate/ng-core";
+import { ZIndex } from "@ultimate/uix-utils/zindex";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { UTooltip } from "./tooltip";
 
@@ -212,6 +213,7 @@ describe("UTooltip", () => {
       [pt]="pt()"
       [unstyled]="unstyled()"
       [dt]="dt()"
+      [uTooltipDisabled]="disabled()"
     >
       Target
     </button>
@@ -233,6 +235,7 @@ class OptionsHost {
   pt = signal<Record<string, unknown>>({});
   unstyled = signal(false);
   dt = signal<Record<string, unknown>>({});
+  disabled = signal(false);
 }
 
 describe("UTooltip options", () => {
@@ -424,5 +427,30 @@ describe("UTooltip options", () => {
     themed.fire("mouseenter");
     expect(scoped()).toHaveLength(1);
     themed.fixture.destroy();
+  });
+
+  it("hides an open tooltip when it becomes disabled", () => {
+    const { fixture, fire } = setup();
+    fire("mouseenter");
+
+    fixture.componentInstance.disabled.set(true);
+    fixture.detectChanges();
+
+    expect(panel()).toBeNull();
+    fixture.destroy();
+  });
+
+  it("leaves other z-index entries alone for an explicit z-index", () => {
+    const other = document.createElement("div");
+    ZIndex.set("tooltip", other, 1100);
+    const value = Number(other.style.zIndex);
+    const { fixture, fire } = setup((host) => host.zIndex.set(value));
+
+    fire("mouseenter");
+    fire("mouseleave");
+
+    expect(ZIndex.getCurrent("tooltip")).toBe(value);
+    ZIndex.clear(other);
+    fixture.destroy();
   });
 });

@@ -49,7 +49,9 @@ const SIDES: TooltipSide[] = ["top", "bottom", "left", "right"];
 
 function resolveTargetElement(target: UTooltipProps["target"]): HTMLElement | null {
   if (typeof target === "string") return document.querySelector<HTMLElement>(target);
-  if (Array.isArray(target)) return document.querySelector<HTMLElement>(target[0]);
+  if (Array.isArray(target)) {
+    return target.length ? document.querySelector<HTMLElement>(target[0]) : null;
+  }
   if (target instanceof HTMLElement) return target;
   return target.current;
 }
@@ -147,6 +149,11 @@ export function UTooltip({
     if (side === "bottom") top = y + mouseTrackTop;
     left = Math.max(0, Math.min(left, viewport.width - box.width));
 
+    // The arrow follows the pointer's side of the tooltip, not the target's centre.
+    const arrow = arrowRef.current;
+    if (arrow && (side === "top" || side === "bottom")) arrow.style.left = "50%";
+    if (arrow && (side === "left" || side === "right")) arrow.style.top = "50%";
+
     panel.style.left = `${parseFloat(panel.style.left) + left - box.left}px`;
     panel.style.top = `${parseFloat(panel.style.top) + top - box.top}px`;
   }
@@ -160,6 +167,11 @@ export function UTooltip({
       if (!autoHide && panelRef.current?.contains(e.relatedTarget as Node | null)) return;
       hide();
     };
+    // Recorded on entry too, so a new hover never starts at the last exit point.
+    const onMouseEnter = (e: MouseEvent) => {
+      pointer.current = { x: e.clientX, y: e.clientY };
+      show();
+    };
     const onMouseMove = (e: MouseEvent) => {
       pointer.current = { x: e.clientX, y: e.clientY };
       align();
@@ -167,7 +179,10 @@ export function UTooltip({
 
     const listeners: [string, EventListener][] = [];
     if (event !== "focus") {
-      listeners.push(["mouseenter", show], ["mouseleave", onMouseLeave as EventListener]);
+      listeners.push(
+        ["mouseenter", onMouseEnter as EventListener],
+        ["mouseleave", onMouseLeave as EventListener]
+      );
       if (mouseTrack) listeners.push(["mousemove", onMouseMove as EventListener]);
     }
     if (event !== "hover") listeners.push(["focus", show], ["blur", hide]);
@@ -187,6 +202,13 @@ export function UTooltip({
   );
 
   React.useEffect(() => {
+    if (!disabled && content) return;
+    clearTimeout(showTimeout.current);
+    clearTimeout(hideTimeout.current);
+    setVisible(false);
+  }, [disabled, content]);
+
+  React.useEffect(() => {
     if (!visible) return;
     const el = resolveTargetElement(target);
     if (!el) return;
@@ -200,7 +222,7 @@ export function UTooltip({
       if (remaining.length > 0) el.setAttribute("aria-describedby", remaining.join(" "));
       else el.removeAttribute("aria-describedby");
     };
-  }, [visible, panelId]);
+  }, [visible, panelId, target]);
 
   React.useLayoutEffect(() => {
     if (visible) align();
@@ -211,9 +233,12 @@ export function UTooltip({
     if (!visible || !autoZIndex || !panel) return;
     setZIndex("tooltip", panel, baseZIndex);
     return () => clearZIndex(panel);
-  }, [visible]);
+  }, [visible, autoZIndex, baseZIndex]);
 
   if (!content) return null;
+
+  // `mergeProps` replaces `style`, so a pass-through style is merged here.
+  const { style: rootStyle, ...rootPt } = (ptm("root") ?? {}) as Record<string, unknown>;
 
   const panel = (
     <div
@@ -230,6 +255,7 @@ export function UTooltip({
             display: "inline-block",
             width: "fit-content",
             pointerEvents: autoHide ? "none" : "auto",
+            ...(rootStyle as React.CSSProperties),
           },
           onMouseEnter: () => clearTimeout(hideTimeout.current),
           onMouseLeave: (e: React.MouseEvent) => {
@@ -240,7 +266,7 @@ export function UTooltip({
             if (!(next instanceof Node && el?.contains(next))) hide();
           },
         },
-        ptm("root")
+        rootPt
       )}
     >
       <div ref={arrowRef} {...mergeProps({ className: cx("arrow") }, ptm("arrow"))} />

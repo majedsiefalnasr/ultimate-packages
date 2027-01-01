@@ -4,9 +4,11 @@ import {
   TemplateRef,
   ViewContainerRef,
   booleanAttribute,
+  effect,
   inject,
   input,
   numberAttribute,
+  untracked,
 } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { alignTooltip, setAttributes, type TooltipSide } from "@ultimate/uix-utils/dom";
@@ -84,6 +86,15 @@ export class UTooltip extends UBaseComponent {
   private unlistenEscape: (() => void) | null = null;
   private showTimer?: ReturnType<typeof setTimeout>;
   private hideTimer?: ReturnType<typeof setTimeout>;
+  private ownsZIndex = false;
+
+  private readonly closeWhenDisabled = effect(() => {
+    if (!this.uTooltipDisabled()) return;
+    untracked(() => {
+      this.clearTimers();
+      this.hide();
+    });
+  });
 
   protected activate(trigger: "hover" | "focus"): void {
     if (!this.listensTo(trigger)) {
@@ -166,6 +177,7 @@ export class UTooltip extends UBaseComponent {
     const zIndex = this.uTooltipZIndex();
     if (zIndex === "auto") {
       ZIndex.set("tooltip", container, 1100);
+      this.ownsZIndex = true;
     } else {
       container.style.zIndex = String(zIndex);
     }
@@ -182,8 +194,10 @@ export class UTooltip extends UBaseComponent {
   private hide(): void {
     this.unlistenEscape?.();
     this.unlistenEscape = null;
-    if (this.container) {
+    // Only clear what was registered: `clear` drops every entry with this value.
+    if (this.container && this.ownsZIndex) {
       ZIndex.clear(this.container);
+      this.ownsZIndex = false;
     }
     this.detachDescribedBy();
     this.remove();
