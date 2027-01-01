@@ -1358,6 +1358,7 @@ A list of events along a line, vertical or horizontal, with content, marker and 
 - `value`: Array
 - `align`: String
 - `layout`: String
+- `dataKey`: String
 
 ## Toast
 Category: Overlay

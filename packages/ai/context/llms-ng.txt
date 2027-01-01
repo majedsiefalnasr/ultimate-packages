@@ -1289,7 +1289,7 @@ Category: Data
 A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
 ### ng API
 - `value`: T[]
-- `align`: "left" | "right" | "top" | "bottom"
+- `align`: "left" | "right" | "top" | "bottom" | "alternate"
 - `layout`: "vertical" | "horizontal"
 
 ## Toast
