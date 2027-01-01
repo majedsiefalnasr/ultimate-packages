@@ -10,7 +10,7 @@ Displays an interactive command terminal.
 
 ## Framework surface
 
-UTerminal is a function; UTerminalProps welcomeMessage, prompt="$", className. Enter submits nonempty input via terminalEventBus command, appends history and clears input; ArrowUp wraps history. Container clicks focus input; renders scroll to bottom. Responses update the latest existing command; clear event empties commands and history index. Listeners unregister on unmount. Responses have aria-live polite. terminalStyleModule is source-only; bus is separately inventoried. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt. Its style module imports @ultimate/uix-styles/terminal. Metadata: TERMINAL_METADATA.
+UTerminal is a function; UTerminalProps welcomeMessage, prompt="$", className. Enter submits nonempty input via terminalEventBus command, appends history and clears input; ArrowUp wraps history. Container clicks focus input; renders scroll to bottom. Responses update the latest existing command; clear event empties commands and history index. Listeners unregister on unmount. Responses have aria-live polite. terminalStyleModule is source-only; bus is separately inventoried. Styled using useComponentBase and the shared @ultimate/uix-styles/terminal CSS; props do not expose dt, unstyled or pt. Its style module imports @ultimate/uix-styles/terminal. Metadata: TERMINAL_METADATA.
 
 ## Public exports
 

@@ -10,7 +10,7 @@ Switches between display and editable content.
 
 ## Framework surface
 
-UInplace is a function; UInplaceProps active=false, disabled=false, preventClick=false, onToggle, onOpen, onClose, display, children(closeCallback), className. Controlled iff onToggle supplied; otherwise active initializes internal state. Disabled gates opening and closing; preventClick gates click and Enter/NumpadEnter. A close callback without an event skips onClose and supplies undefined as the controlled toggle originalEvent. Render-prop composition has no separate marker components. inplaceStyleModule is source-only. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt. Exports UInplaceHandle. Its style module imports @ultimate/uix-styles/inplace. Metadata: INPLACE_METADATA.
+UInplace is a function; UInplaceProps active=false, disabled=false, preventClick=false, onToggle, onOpen, onClose, display, children(closeCallback), className. Controlled iff onToggle supplied; otherwise active initializes internal state. Disabled gates opening and closing; preventClick gates click and Enter/NumpadEnter. A close callback without an event skips onClose and supplies undefined as the controlled toggle originalEvent. Render-prop composition has no separate marker components. inplaceStyleModule is source-only. Styled using useComponentBase and @ultimate/uix-styles/inplace CSS extended with local close-button rules; props do not expose dt, unstyled or pt. Exports UInplaceHandle. Its style module imports @ultimate/uix-styles/inplace. Metadata: INPLACE_METADATA.
 
 ## Public exports
 

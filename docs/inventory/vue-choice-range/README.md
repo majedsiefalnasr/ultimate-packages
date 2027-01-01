@@ -20,7 +20,8 @@ aliases, never same-ticket pending entries. `vue.select-button` links
 `package.ultimate.vue.toggle-button`, an alias of the in-ticket `vue.toggle-button`
 record it composes. Foundation (`vue-core` base and styling, plus icons for checkbox;
 #150) and theme presets (#151) remain explicitly pending. Other pending targets are
-linked only where source imports them: `uix-styles.checkbox` (#146, checkbox only),
+linked only where source imports them: each family's own `uix-styles` module (`checkbox` #146, `checkboxgroup`, `radiobutton`,
+`toggleswitch`, `rating`, `slider` and `knob`), `uix-utils.root`,
 `component-metadata.records` (#153, every family), `vue.ripple` (#142, toggle-button) and `uix-utils.object` (#144,
 toggle-button). All eight families have Aura registry keys, but four differ from the
 component names: `radiobutton`, `selectbutton`, `togglebutton` and `toggleswitch`

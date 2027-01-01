@@ -882,7 +882,9 @@ test("props, defaults and conditions recorded from source hold", () => {
     "fitContent",
   ])
     assert.ok(has("tooltip", term), term);
-  assert.ok(/fitContent/.test(tt));
+  assert.ok(
+    /if \(binding\.fitContent !== false\) panel\.style\.width \|\|= "fit-content";/.test(tt)
+  );
   assert.ok(/binding\.id \?\? uuid\("u_tooltip"\)/.test(tt));
   // Dialog conditions.
   const d = csrc("dialog");

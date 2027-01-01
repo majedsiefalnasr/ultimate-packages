@@ -145,7 +145,7 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
     assert.equal(
       record.relationships.includes("package.ultimate.uix-styles.checkbox"),
       record.id === "vue.checkbox",
-      `${record.id}: only checkbox-style.ts imports uix-styles`
+      `${record.id}: only vue.checkbox links the checkbox styles`
     );
   }
   assert.ok(by("vue.toggle-button").relationships.includes("package.ultimate.vue.ripple"));

@@ -69,6 +69,7 @@ test("isDocsOnlyPath: Markdown under code, skills, tooling or config directories
     "apps/playground-vue/README.md",
     "skills/x/SKILL.md",
     "tooling/prime-reference/ng/README.md",
+    "docs/inventory/ai/README.md",
     ".github/x.md",
     ".husky/x.md",
   ]) {
