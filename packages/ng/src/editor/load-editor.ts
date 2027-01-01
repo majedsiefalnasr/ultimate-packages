@@ -99,8 +99,7 @@ export function allowsDataImages(editor: Editor): boolean {
 }
 
 /**
- * The command behind each toolbar control. Code names the control, so a
- * misspelling is a type error instead of a control that stays disabled.
+ * The command behind each toolbar control, checked against Tiptap command types.
  */
 export const TOOLBAR_COMMANDS = {
   heading: "setHeading",
@@ -130,6 +129,8 @@ const TEXT_STYLE_CONTROLS: UEditorControl[] = ["fontFamily", "color", "backgroun
  */
 export function supportsControl(editor: Editor | null, control: UEditorControl): boolean {
   if (!editor) return false;
+  if (!Object.hasOwn(TOOLBAR_COMMANDS, control)) return false;
+  if (control === "heading" && !("setParagraph" in editor.commands)) return false;
   if (TEXT_STYLE_CONTROLS.includes(control) && !editor.schema.marks["textStyle"]) return false;
   return TOOLBAR_COMMANDS[control] in editor.commands;
 }

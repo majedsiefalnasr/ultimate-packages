@@ -418,6 +418,17 @@ describe("UEditor (Vue) disabled features", () => {
     );
   const FEATURES: [string, () => AnyExtension, string[]][] = [
     ["heading", () => StarterKit.configure({ heading: false }), ["Heading level"]],
+    [
+      "paragraph",
+      () =>
+        StarterKit.configure({
+          paragraph: false,
+          orderedList: false,
+          bulletList: false,
+          listItem: false,
+        }),
+      ["Heading level", "Ordered list", "Bullet list"],
+    ],
     ["fontFamily", () => TextStyleKit.configure({ fontFamily: false }), ["Font family"]],
     ["bold", () => StarterKit.configure({ bold: false }), ["Bold"]],
     ["italic", () => StarterKit.configure({ italic: false }), ["Italic"]],
