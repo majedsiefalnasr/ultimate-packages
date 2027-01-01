@@ -129,7 +129,7 @@ const TEXT_STYLE_CONTROLS: UEditorControl[] = ["fontFamily", "color", "backgroun
  */
 export function supportsControl(editor: Editor | null, control: UEditorControl): boolean {
   if (!editor) return false;
-  if (!Object.hasOwn(TOOLBAR_COMMANDS, control)) return false;
+  if (!Object.prototype.hasOwnProperty.call(TOOLBAR_COMMANDS, control)) return false;
   if (control === "heading" && !("setParagraph" in editor.commands)) return false;
   if (TEXT_STYLE_CONTROLS.includes(control) && !editor.schema.marks["textStyle"]) return false;
   return TOOLBAR_COMMANDS[control] in editor.commands;
