@@ -23,8 +23,6 @@ import { UToolbar } from "./toolbar";
  * registry is reset before every test, as in G3-A.
  */
 const KEY_ATTR = "data-u-style";
-/** Style keys with unresolved references; #344 removed the last one. */
-const UNRESOLVED: Record<string, string[]> = {};
 
 type Render = () => VNode;
 const PANELS: Array<[string, string, boolean]> = [
@@ -369,10 +367,10 @@ describe("GAP-064 G3-B — Vue", () => {
     });
 
     it.each(c.mounts.map((node, i) => ({ i, node })))(
-      "resolves every variable except the Spec §5.6 list (C2) mount $i",
+      "resolves every variable (C2) mount $i",
       async ({ node }) => {
         await render(node);
-        expect(unresolved(c.key)).toEqual(UNRESOLVED[c.key] ?? []);
+        expect(unresolved(c.key)).toEqual([]);
         expect(cssFor(c.key)).toContain(`var(--u-${c.key}-`);
       }
     );

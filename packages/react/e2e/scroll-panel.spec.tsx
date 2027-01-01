@@ -75,8 +75,11 @@ test("React/ScrollPanel: a max-height panel sizes its viewport and scrolls", asy
   expect((await root.boundingBox())!.height).toBeLessThanOrEqual(152);
   const content = page.locator(".u-scroll-panel-content");
   expect(await content.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  const bar = page.locator(".u-scroll-panel-bar-y");
+  await expect(bar).not.toHaveClass(/u-scroll-panel-bar-hidden/);
+  await expect(bar).toHaveCSS("opacity", "0");
   await content.hover();
-  await expect(page.locator(".u-scroll-panel-bar-y")).not.toHaveClass(/u-scroll-panel-bar-hidden/);
+  await expect(bar).toHaveCSS("opacity", "1");
 });
 
 test("React/ScrollPanel: pt.root.style merges with the caller's style", async ({ page }) => {

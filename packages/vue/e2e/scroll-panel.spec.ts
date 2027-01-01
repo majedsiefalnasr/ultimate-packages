@@ -75,8 +75,11 @@ test("Vue/ScrollPanel: a max-height panel sizes its viewport and scrolls", async
   expect((await root.boundingBox())!.height).toBeLessThanOrEqual(152);
   const content = page.locator(".u-scroll-panel-content");
   expect(await content.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  const bar = page.locator(".u-scroll-panel-bar-y");
+  await expect(bar).not.toHaveClass(/u-scroll-panel-bar-hidden/);
+  await expect(bar).toHaveCSS("opacity", "0");
   await content.hover();
-  await expect(page.locator(".u-scroll-panel-bar-y")).not.toHaveClass(/u-scroll-panel-bar-hidden/);
+  await expect(bar).toHaveCSS("opacity", "1");
 });
 
 test("Vue/ScrollPanel: pass-through overrides bar attributes and unstyled adds no state classes", async ({
@@ -86,9 +89,12 @@ test("Vue/ScrollPanel: pass-through overrides bar attributes and unstyled adds n
   const barX = bars.first();
   await expect(barX).toHaveAttribute("aria-label", "Horizontal");
   await expect(barX).toHaveAttribute("tabindex", "-1");
-  await expect(barX).toHaveAttribute("data-p-scrollpanel-hidden", "true");
-  await barX.dispatchEvent("mousedown");
-  await expect(barX).toHaveAttribute("data-p-scrollpanel-grabbed", "true");
-  for (const name of ["hidden", "grabbed"])
-    await expect(barX).not.toHaveClass(new RegExp(`u-scroll-panel-bar-${name}`));
+  for (const bar of await bars.all()) {
+    await expect(bar).toHaveAttribute("data-p-scrollpanel-hidden", "true");
+    await bar.dispatchEvent("mousedown");
+    await expect(bar).toHaveAttribute("data-p-scrollpanel-grabbed", "true");
+    for (const name of ["hidden", "grabbed"])
+      await expect(bar).not.toHaveClass(new RegExp(`u-scroll-panel-bar-${name}`));
+    await bar.dispatchEvent("mouseup");
+  }
 });

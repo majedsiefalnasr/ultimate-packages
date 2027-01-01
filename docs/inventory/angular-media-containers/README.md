@@ -32,4 +32,4 @@ Image reuses `src` for the preview and does not bind `alt` on that preview image
 
 Panel and Fieldset use an internal collapsed-state override after the first user toggle and remove collapsed body markup with `@if`. A non-toggleable Fieldset's content region references a toggle-button ID that does not exist. Splitter uses template directives, equal initial sizes and pointer/keyboard resize; its destroy callback clears the repeat timer and removes mouse and touch listeners.
 
-ScrollPanel's keyboard timer schedules a single 40 ms timeout per keydown. Its shared focus CSS references `scrollpanel.barfocus.ring.width/offset`, apparently a typo for `scrollpanel.bar.focus.ring.*`. These are source observations, not browser-verified behavior.
+ScrollPanel's keyboard timer schedules a single 40 ms timeout per keydown. Its shared focus CSS references the `scrollpanel.bar.focus.ring.*` tokens (#344). These are source observations, not browser-verified behavior.

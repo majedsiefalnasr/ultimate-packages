@@ -79,3 +79,5 @@ These are inherited Prime defects and are not parity requirements:
 
 - Angular and React leave the content element without the id that `aria-controls` references.
 - The `scrollpanel.barfocus.ring.*` tokens do not resolve, so the bar focus ring is the browser default or incomplete.
+
+Update: follow-up #344 fixed both.
