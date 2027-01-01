@@ -1315,6 +1315,12 @@
   },
   {
     "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/editor/tiptap-types.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored local aliases for the optional Tiptap 3 types, so the public UEditor declarations type-check without the peers (#343)."
+  },
+  {
+    "originalPath": "n/a",
     "ultimateDestination": "packages/ng/src/editor/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel for @ultimate/ng/editor."
@@ -1342,6 +1348,12 @@
     "ultimateDestination": "packages/ng/editor/ng-package.json",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored secondary entry point for @ultimate/ng/editor."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/scripts/guard-optional-peer-types.mjs",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored post-build step adding @ts-ignore guards to the Tiptap imports in the bundled Editor declarations (#343)."
   },
   {
     "originalPath": "packages/primeng/src/message/message.ts",

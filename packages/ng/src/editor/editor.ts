@@ -22,7 +22,7 @@ import {
 } from "@angular/core";
 import { CommonModule, isPlatformServer } from "@angular/common";
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
-import type { AnyExtension, Editor } from "@tiptap/core";
+import type { AnyExtension, Editor } from "./tiptap-types";
 import { UBaseComponent, UBind } from "@ultimate/ng-core";
 import { editorStyleModule } from "./editor-style";
 import {
@@ -30,6 +30,7 @@ import {
   buildEditorExtensions,
   loadEditor,
   sanitizeEditorUrl,
+  supportsCommand,
   type LoadedEditorModules,
 } from "./load-editor";
 
@@ -111,7 +112,7 @@ export interface UEditorFocusEvent {
           <span [class]="cx('formats')" [uBind]="ptm('formats')">
             <select
               [class]="cx('select')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('setHeading')"
               aria-label="Heading level"
               [value]="activeHeading()"
               [uBind]="ptm('header')"
@@ -123,7 +124,7 @@ export interface UEditorFocusEvent {
             </select>
             <select
               [class]="cx('select')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('setFontFamily')"
               aria-label="Font family"
               [value]="activeFont()"
               [uBind]="ptm('font')"
@@ -139,7 +140,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('toggleBold')"
               aria-label="Bold"
               [attr.aria-pressed]="isFormatActive('bold')"
               [uBind]="ptm('bold')"
@@ -150,7 +151,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('toggleItalic')"
               aria-label="Italic"
               [attr.aria-pressed]="isFormatActive('italic')"
               [uBind]="ptm('italic')"
@@ -161,7 +162,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('toggleUnderline')"
               aria-label="Underline"
               [attr.aria-pressed]="isFormatActive('underline')"
               [uBind]="ptm('underline')"
@@ -175,7 +176,7 @@ export interface UEditorFocusEvent {
             <input
               type="color"
               [class]="cx('colorInput')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('setColor')"
               aria-label="Text color"
               [uBind]="ptm('color')"
               (input)="onColorChange($event)"
@@ -183,7 +184,7 @@ export interface UEditorFocusEvent {
             <input
               type="color"
               [class]="cx('colorInput')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('setBackgroundColor')"
               aria-label="Background color"
               [uBind]="ptm('background')"
               (input)="onBackgroundChange($event)"
@@ -194,7 +195,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('toggleOrderedList')"
               aria-label="Ordered list"
               [attr.aria-pressed]="isFormatActive('orderedList')"
               [uBind]="ptm('list')"
@@ -205,7 +206,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('toggleBulletList')"
               aria-label="Bullet list"
               [attr.aria-pressed]="isFormatActive('bulletList')"
               [uBind]="ptm('list')"
@@ -217,7 +218,7 @@ export interface UEditorFocusEvent {
               <button
                 type="button"
                 [class]="cx('button')"
-                [disabled]="isReadOnly()"
+                [disabled]="isReadOnly() || !supports('setTextAlign')"
                 [attr.aria-label]="option.label"
                 [attr.aria-pressed]="activeAlign() === option.value"
                 [uBind]="ptm('align')"
@@ -232,7 +233,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('setLink')"
               aria-label="Link"
               [attr.aria-pressed]="isFormatActive('link')"
               [uBind]="ptm('link')"
@@ -243,7 +244,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('setImage')"
               aria-label="Image"
               [uBind]="ptm('image')"
               (click)="openInputBar('image')"
@@ -253,7 +254,7 @@ export interface UEditorFocusEvent {
             <button
               type="button"
               [class]="cx('button')"
-              [disabled]="isReadOnly()"
+              [disabled]="isReadOnly() || !supports('toggleCodeBlock')"
               aria-label="Code block"
               [attr.aria-pressed]="isFormatActive('codeBlock')"
               [uBind]="ptm('codeBlock')"
@@ -596,6 +597,11 @@ export class UEditor
         console.error(MISSING_PEER);
       }
     );
+  }
+
+  protected supports(command: string): boolean {
+    this.toolbarTick();
+    return supportsCommand(this.editorInstance, command);
   }
 
   protected activeHeading(): string {

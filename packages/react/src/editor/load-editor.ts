@@ -1,13 +1,6 @@
-import type { Editor, Extensions } from "@tiptap/core";
+import type { Editor, Extensions, LoadedEditorModules } from "./tiptap-types";
 
-/** Loaded Tiptap 3 optional peer modules used by `UEditor`. */
-export interface LoadedEditorModules {
-  Editor: typeof import("@tiptap/core").Editor;
-  StarterKit: typeof import("@tiptap/starter-kit").default;
-  TextStyleKit: typeof import("@tiptap/extension-text-style").TextStyleKit;
-  TextAlign: typeof import("@tiptap/extension-text-align").default;
-  Image: typeof import("@tiptap/extension-image").default;
-}
+export type { LoadedEditorModules };
 
 // Bundlers only tolerate an uninstalled optional peer when the `import()` carries its own `.catch()`.
 function rethrow(error: unknown): never {
@@ -98,4 +91,17 @@ export function allowsDataImages(editor: Editor): boolean {
   return editor.extensionManager.extensions.some(
     (extension) => extension.name === "image" && extension.options.allowBase64 === true
   );
+}
+
+// These write the `textStyle` mark, which can be turned off separately from them.
+const TEXT_STYLE_COMMANDS = ["setFontFamily", "setColor", "setBackgroundColor"];
+
+/**
+ * Whether a toolbar command can run. `false` once the extensions turn its feature
+ * off; `true` while the editor is still loading.
+ */
+export function supportsCommand(editor: Editor | null, command: string): boolean {
+  if (!editor) return true;
+  if (TEXT_STYLE_COMMANDS.includes(command) && !editor.schema.marks["textStyle"]) return false;
+  return command in editor.commands;
 }

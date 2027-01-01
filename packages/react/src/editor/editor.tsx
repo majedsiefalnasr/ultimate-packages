@@ -6,13 +6,14 @@ import {
   type PassThrough,
   type PassThroughOptions,
 } from "@ultimate/react-core";
-import type { AnyExtension, Editor } from "@tiptap/core";
+import type { AnyExtension, Editor } from "./tiptap-types";
 import { editorStyleModule } from "./editor-style";
 import {
   allowsDataImages,
   buildEditorExtensions,
   loadEditor,
   sanitizeEditorUrl,
+  supportsCommand,
 } from "./load-editor";
 
 export interface UEditorTextChangeEvent {
@@ -251,6 +252,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
         editorRef.current = editor;
         setIsEmpty(editor.isEmpty);
+        bumpToolbar();
         syncSurfaceAttributes(editor, init.readOnly, init.placeholder);
         callbacksRef.current.onLoad?.(editor);
       },
@@ -319,6 +321,8 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
 
   const isFormatActive = (name: UEditorCommand | "link") =>
     Boolean(editor && editor.isActive(name));
+
+  const supports = (command: string) => supportsCommand(editor, command);
 
   const runCommand = (name: UEditorCommand) => {
     const instance = editorRef.current;
@@ -469,7 +473,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                   {...mergeProps(
                     {
                       className: cx("select"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("setHeading"),
                       "aria-label": "Heading level",
                       value: activeHeading,
                       onChange: onHeadingChange,
@@ -485,7 +489,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                   {...mergeProps(
                     {
                       className: cx("select"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("setFontFamily"),
                       "aria-label": "Font family",
                       value: activeFont,
                       onChange: onFontChange,
@@ -505,7 +509,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                     {
                       type: "button",
                       className: cx("button"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("toggleBold"),
                       "aria-label": "Bold",
                       "aria-pressed": isFormatActive("bold"),
                       onClick: () => runCommand("bold"),
@@ -520,7 +524,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                     {
                       type: "button",
                       className: cx("button"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("toggleItalic"),
                       "aria-label": "Italic",
                       "aria-pressed": isFormatActive("italic"),
                       onClick: () => runCommand("italic"),
@@ -535,7 +539,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                     {
                       type: "button",
                       className: cx("button"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("toggleUnderline"),
                       "aria-label": "Underline",
                       "aria-pressed": isFormatActive("underline"),
                       onClick: () => runCommand("underline"),
@@ -553,7 +557,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                     {
                       type: "color",
                       className: cx("colorInput"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("setColor"),
                       "aria-label": "Text color",
                       onChange: onColorChange,
                     },
@@ -565,7 +569,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                     {
                       type: "color",
                       className: cx("colorInput"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("setBackgroundColor"),
                       "aria-label": "Background color",
                       onChange: onBackgroundChange,
                     },
@@ -580,7 +584,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                     {
                       type: "button",
                       className: cx("button"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("toggleOrderedList"),
                       "aria-label": "Ordered list",
                       "aria-pressed": isFormatActive("orderedList"),
                       onClick: () => runCommand("orderedList"),
@@ -595,7 +599,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                     {
                       type: "button",
                       className: cx("button"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("toggleBulletList"),
                       "aria-label": "Bullet list",
                       "aria-pressed": isFormatActive("bulletList"),
                       onClick: () => runCommand("bulletList"),
@@ -612,7 +616,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                       {
                         type: "button",
                         className: cx("button"),
-                        disabled: readOnly,
+                        disabled: readOnly || !supports("setTextAlign"),
                         "aria-label": option.label,
                         "aria-pressed": activeAlign === option.value,
                         onClick: () => setAlign(option.value),
@@ -631,7 +635,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                     {
                       type: "button",
                       className: cx("button"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("setLink"),
                       "aria-label": "Link",
                       "aria-pressed": isFormatActive("link"),
                       onClick: () => openInputBar("link"),
@@ -646,7 +650,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                     {
                       type: "button",
                       className: cx("button"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("setImage"),
                       "aria-label": "Image",
                       onClick: () => openInputBar("image"),
                     },
@@ -660,7 +664,7 @@ export const UEditor = React.forwardRef<UEditorHandle, UEditorProps>(function UE
                     {
                       type: "button",
                       className: cx("button"),
-                      disabled: readOnly,
+                      disabled: readOnly || !supports("toggleCodeBlock"),
                       "aria-label": "Code block",
                       "aria-pressed": isFormatActive("codeBlock"),
                       onClick: () => runCommand("codeBlock"),

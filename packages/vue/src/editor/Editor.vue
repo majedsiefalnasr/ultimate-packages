@@ -11,7 +11,7 @@
         <span :class="cx('formats')" v-bind="ptm('formats')">
           <select
             :class="cx('select')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('setHeading')"
             aria-label="Heading level"
             :value="activeHeading"
             v-bind="ptm('header')"
@@ -23,7 +23,7 @@
           </select>
           <select
             :class="cx('select')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('setFontFamily')"
             aria-label="Font family"
             :value="activeFont"
             v-bind="ptm('font')"
@@ -39,7 +39,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('toggleBold')"
             aria-label="Bold"
             :aria-pressed="isFormatActive('bold')"
             v-bind="ptm('bold')"
@@ -50,7 +50,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('toggleItalic')"
             aria-label="Italic"
             :aria-pressed="isFormatActive('italic')"
             v-bind="ptm('italic')"
@@ -61,7 +61,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('toggleUnderline')"
             aria-label="Underline"
             :aria-pressed="isFormatActive('underline')"
             v-bind="ptm('underline')"
@@ -75,7 +75,7 @@
           <input
             type="color"
             :class="cx('colorInput')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('setColor')"
             aria-label="Text color"
             v-bind="ptm('color')"
             @input="onColorChange($event)"
@@ -83,7 +83,7 @@
           <input
             type="color"
             :class="cx('colorInput')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('setBackgroundColor')"
             aria-label="Background color"
             v-bind="ptm('background')"
             @input="onBackgroundChange($event)"
@@ -94,7 +94,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('toggleOrderedList')"
             aria-label="Ordered list"
             :aria-pressed="isFormatActive('orderedList')"
             v-bind="ptm('list')"
@@ -105,7 +105,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('toggleBulletList')"
             aria-label="Bullet list"
             :aria-pressed="isFormatActive('bulletList')"
             v-bind="ptm('list')"
@@ -118,7 +118,7 @@
             :key="option.value"
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('setTextAlign')"
             :aria-label="option.label"
             :aria-pressed="activeAlign === option.value"
             v-bind="ptm('align')"
@@ -132,7 +132,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('setLink')"
             aria-label="Link"
             :aria-pressed="isFormatActive('link')"
             v-bind="ptm('link')"
@@ -143,7 +143,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('setImage')"
             aria-label="Image"
             v-bind="ptm('image')"
             @click="openInputBar('image')"
@@ -153,7 +153,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('toggleCodeBlock')"
             aria-label="Code block"
             :aria-pressed="isFormatActive('codeBlock')"
             v-bind="ptm('codeBlock')"
@@ -235,6 +235,7 @@ import {
   buildEditorExtensions,
   loadEditor,
   sanitizeEditorUrl,
+  supportsCommand,
 } from "./load-editor";
 
 const ALIGNMENTS = [
@@ -427,6 +428,10 @@ export default {
           );
         }
       );
+    },
+    supports(command) {
+      void this.toolbarTick;
+      return supportsCommand(this.editorInstance, command);
     },
     isFormatActive(name, attrs) {
       void this.toolbarTick;

@@ -99,3 +99,16 @@ export function allowsDataImages(editor: Editor): boolean {
     (extension) => extension.name === "image" && extension.options.allowBase64 === true
   );
 }
+
+// These write the `textStyle` mark, which can be turned off separately from them.
+const TEXT_STYLE_COMMANDS = ["setFontFamily", "setColor", "setBackgroundColor"];
+
+/**
+ * Whether a toolbar command can run. `false` once the extensions turn its feature
+ * off; `true` while the editor is still loading.
+ */
+export function supportsCommand(editor: Editor | null, command: string): boolean {
+  if (!editor) return true;
+  if (TEXT_STYLE_COMMANDS.includes(command) && !editor.schema.marks["textStyle"]) return false;
+  return command in editor.commands;
+}

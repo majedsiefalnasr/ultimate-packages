@@ -853,6 +853,12 @@
   },
   {
     "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/editor/tiptap-types.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored local aliases for the optional Tiptap 3 types, so the public UEditor declarations type-check without the peers (#343)."
+  },
+  {
+    "originalPath": "n/a",
     "ultimateDestination": "packages/react/src/editor/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel for @ultimate/react/editor."

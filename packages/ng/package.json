@@ -379,7 +379,8 @@
     "vitest": "4.0.8"
   },
   "scripts": {
-    "build": "ng-packagr -p ng-package.json",
+    "build": "ng-packagr -p ng-package.json && node scripts/guard-optional-peer-types.mjs",
+    "validate": "node ../../scripts/validate-optional-editor-types.mjs",
     "test": "ng test --project=ng",
     "test:coverage": "ng test --project=ng --coverage",
     "typecheck": "tsc --noEmit",

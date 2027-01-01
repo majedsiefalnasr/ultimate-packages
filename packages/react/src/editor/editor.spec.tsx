@@ -1,7 +1,7 @@
 import * as React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render } from "@testing-library/react";
-import { Editor } from "@tiptap/core";
+import { Editor, Extension } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
 import { TextStyleKit } from "@tiptap/extension-text-style";
 import TextAlign from "@tiptap/extension-text-align";
@@ -371,6 +371,81 @@ describe("UEditor (React) second review regressions", () => {
     fireEvent.click(bold);
     expect(onClick).toHaveBeenCalled();
     expect(editor.getHTML()).toContain("<strong>a</strong>");
+    unmount();
+  });
+});
+
+describe("UEditor (React) disabled features", () => {
+  const TOOLBAR = [
+    "Heading level",
+    "Font family",
+    "Bold",
+    "Italic",
+    "Underline",
+    "Text color",
+    "Background color",
+    "Ordered list",
+    "Bullet list",
+    "Align left",
+    "Align center",
+    "Align right",
+    "Justify",
+    "Link",
+    "Image",
+    "Code block",
+    "Clear formatting",
+  ];
+  const disabledLabels = (get: (label: string) => HTMLElement) =>
+    TOOLBAR.filter((label) => get(label).hasAttribute("disabled"));
+
+  it("disables the toolbar control of every feature the extensions turn off", async () => {
+    const { getByLabelText, unmount } = await renderEditor({
+      extensions: [
+        StarterKit.configure({
+          heading: false,
+          bold: false,
+          italic: false,
+          underline: false,
+          orderedList: false,
+          bulletList: false,
+          codeBlock: false,
+          link: false,
+        }),
+        TextStyleKit.configure({ color: false, fontFamily: false, backgroundColor: false }),
+        Extension.create({ name: "textAlign" }),
+        Extension.create({ name: "image" }),
+      ],
+    });
+    expect(disabledLabels(getByLabelText)).toEqual([
+      "Heading level",
+      "Font family",
+      "Bold",
+      "Italic",
+      "Underline",
+      "Text color",
+      "Background color",
+      "Ordered list",
+      "Bullet list",
+      "Align left",
+      "Align center",
+      "Align right",
+      "Justify",
+      "Link",
+      "Image",
+      "Code block",
+    ]);
+    unmount();
+  });
+
+  it("disables the text style controls when the textStyle mark is turned off", async () => {
+    const { getByLabelText, unmount } = await renderEditor({
+      extensions: [TextStyleKit.configure({ textStyle: false })],
+    });
+    expect(disabledLabels(getByLabelText)).toEqual([
+      "Font family",
+      "Text color",
+      "Background color",
+    ]);
     unmount();
   });
 });

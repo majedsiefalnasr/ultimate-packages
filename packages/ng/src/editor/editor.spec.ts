@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Editor } from "@tiptap/core";
+import { Editor, Extension } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
 import { TextStyleKit } from "@tiptap/extension-text-style";
 import TextAlign from "@tiptap/extension-text-align";
@@ -370,6 +370,78 @@ describe("UEditor (Angular) second review regressions", () => {
     expect(host.querySelector('[role="alert"]')!.textContent!.trim()).toBe(
       "Select the text to link."
     );
+    fixture.destroy();
+  });
+});
+
+describe("UEditor (Angular) disabled features", () => {
+  const TOOLBAR = [
+    "Heading level",
+    "Font family",
+    "Bold",
+    "Italic",
+    "Underline",
+    "Text color",
+    "Background color",
+    "Ordered list",
+    "Bullet list",
+    "Align left",
+    "Align center",
+    "Align right",
+    "Justify",
+    "Link",
+    "Image",
+    "Code block",
+    "Clear formatting",
+  ];
+
+  it("disables the toolbar control of every feature the extensions turn off", async () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: U_EDITOR_LOADER, useValue: realMods }],
+    });
+    const fixture = TestBed.createComponent(UEditor);
+    fixture.componentRef.setInput("extensions", [
+      StarterKit.configure({
+        heading: false,
+        bold: false,
+        italic: false,
+        underline: false,
+        orderedList: false,
+        bulletList: false,
+        codeBlock: false,
+        link: false,
+      }),
+      TextStyleKit.configure({ color: false, fontFamily: false, backgroundColor: false }),
+      Extension.create({ name: "textAlign" }),
+      Extension.create({ name: "image" }),
+    ]);
+    fixture.detectChanges();
+    await flush();
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(
+      TOOLBAR.filter((label) =>
+        host.querySelector(`[aria-label="${label}"]`)!.hasAttribute("disabled")
+      )
+    ).toEqual(TOOLBAR.filter((label) => label !== "Clear formatting"));
+    fixture.destroy();
+  });
+
+  it("disables the text style controls when the textStyle mark is turned off", async () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: U_EDITOR_LOADER, useValue: realMods }],
+    });
+    const fixture = TestBed.createComponent(UEditor);
+    fixture.componentRef.setInput("extensions", [TextStyleKit.configure({ textStyle: false })]);
+    fixture.detectChanges();
+    await flush();
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(
+      TOOLBAR.filter((label) =>
+        host.querySelector(`[aria-label="${label}"]`)!.hasAttribute("disabled")
+      )
+    ).toEqual(["Font family", "Text color", "Background color"]);
     fixture.destroy();
   });
 });

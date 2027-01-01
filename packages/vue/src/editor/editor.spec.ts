@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
 import { defineComponent, h } from "vue";
-import { Editor } from "@tiptap/core";
+import { Editor, Extension } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
 import { TextStyleKit } from "@tiptap/extension-text-style";
 import TextAlign from "@tiptap/extension-text-align";
@@ -371,6 +371,66 @@ describe("UEditor (Vue) second review regressions", () => {
     await wrapper.find('[aria-label="Link URL"]').setValue("https://new.example");
     await wrapper.find('[aria-label="Apply URL"]').trigger("click");
     expect(wrapper.find('[role="alert"]').text()).toBe("Select the text to link.");
+    wrapper.unmount();
+  });
+});
+
+describe("UEditor (Vue) disabled features", () => {
+  const TOOLBAR = [
+    "Heading level",
+    "Font family",
+    "Bold",
+    "Italic",
+    "Underline",
+    "Text color",
+    "Background color",
+    "Ordered list",
+    "Bullet list",
+    "Align left",
+    "Align center",
+    "Align right",
+    "Justify",
+    "Link",
+    "Image",
+    "Code block",
+    "Clear formatting",
+  ];
+
+  it("disables the toolbar control of every feature the extensions turn off", async () => {
+    const wrapper = await mountEditor({
+      extensions: [
+        StarterKit.configure({
+          heading: false,
+          bold: false,
+          italic: false,
+          underline: false,
+          orderedList: false,
+          bulletList: false,
+          codeBlock: false,
+          link: false,
+        }),
+        TextStyleKit.configure({ color: false, fontFamily: false, backgroundColor: false }),
+        Extension.create({ name: "textAlign" }),
+        Extension.create({ name: "image" }),
+      ],
+    });
+    expect(
+      TOOLBAR.filter(
+        (label) => wrapper.find(`[aria-label="${label}"]`).attributes("disabled") !== undefined
+      )
+    ).toEqual(TOOLBAR.filter((label) => label !== "Clear formatting"));
+    wrapper.unmount();
+  });
+
+  it("disables the text style controls when the textStyle mark is turned off", async () => {
+    const wrapper = await mountEditor({
+      extensions: [TextStyleKit.configure({ textStyle: false })],
+    });
+    expect(
+      TOOLBAR.filter(
+        (label) => wrapper.find(`[aria-label="${label}"]`).attributes("disabled") !== undefined
+      )
+    ).toEqual(["Font family", "Text color", "Background color"]);
     wrapper.unmount();
   });
 });
