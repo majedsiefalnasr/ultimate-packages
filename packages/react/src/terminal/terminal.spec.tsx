@@ -3,6 +3,7 @@ import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, expect, it, afterEach } from "vitest";
 import { UTerminal } from "./terminal";
 import { terminalEventBus } from "./terminal-event-bus";
+import { terminalStyleModule } from "./terminal-style";
 
 describe("UTerminal", () => {
   afterEach(() => {
@@ -60,5 +61,61 @@ describe("UTerminal", () => {
     fireEvent.keyDown(input, { key: "Enter" });
     fireEvent.keyDown(input, { key: "ArrowUp" });
     expect(input.value).toBe("ls");
+  });
+
+  it("forwards root HTML attributes and ref to the root element", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    const { container } = render(
+      <UTerminal ref={ref} id="cli" data-testid="term" aria-label="Console" />
+    );
+    const root = container.firstChild as HTMLElement;
+    expect(ref.current).toBe(root);
+    expect(root.id).toBe("cli");
+    expect(root.getAttribute("data-testid")).toBe("term");
+    expect(root.getAttribute("aria-label")).toBe("Console");
+  });
+
+  it("applies pt attributes and respects ptOptions", () => {
+    const { container } = render(
+      <UTerminal
+        welcomeMessage="Hi"
+        pt={{
+          root: { "data-test": "root", className: "pt-root" },
+          welcomeMessage: { "data-test": "welcome" },
+          commandText: { "data-test": "input" },
+        }}
+        ptOptions={{ mergeProps: true }}
+      />
+    );
+    const root = container.firstChild as HTMLElement;
+    expect(root.getAttribute("data-test")).toBe("root");
+    expect(root.classList.contains("u-terminal")).toBe(true);
+    expect(root.classList.contains("pt-root")).toBe(true);
+    expect(container.querySelector(".u-terminal-welcome-message")?.getAttribute("data-test")).toBe(
+      "welcome"
+    );
+    expect(container.querySelector(".u-terminal-command-text")?.getAttribute("data-test")).toBe(
+      "input"
+    );
+  });
+
+  it("renders without component classes when unstyled is true", () => {
+    const { container } = render(<UTerminal welcomeMessage="Hi" unstyled />);
+    const root = container.firstChild as HTMLElement;
+    expect(root.classList.contains("u-terminal")).toBe(false);
+    expect(container.querySelector("input")?.classList.contains("u-terminal-command-text")).toBe(
+      false
+    );
+  });
+
+  it("uses Aura terminal design tokens in its style module", () => {
+    expect(terminalStyleModule.css).toContain("dt('terminal.background')");
+    expect(terminalStyleModule.css).toContain("dt('terminal.color')");
+    expect(terminalStyleModule.css).toContain("dt('terminal.border.color')");
+    expect(terminalStyleModule.css).toContain("dt('terminal.padding')");
+    expect(terminalStyleModule.css).toContain("dt('terminal.border.radius')");
+    expect(terminalStyleModule.css).toContain("dt('terminal.height')");
+    expect(terminalStyleModule.css).toContain("dt('terminal.prompt.gap')");
+    expect(terminalStyleModule.css).toContain("dt('terminal.command.response.margin')");
   });
 });

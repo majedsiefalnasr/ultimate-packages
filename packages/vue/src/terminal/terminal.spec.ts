@@ -59,4 +59,50 @@ describe("UTerminal", () => {
     expect(document.activeElement).toBe(input);
     wrapper.unmount();
   });
+
+  it("forwards root attributes via ptmi('root')", () => {
+    const wrapper = mount(UTerminal, {
+      attrs: { id: "cli", "data-testid": "term", "aria-label": "Console" },
+    });
+    expect(wrapper.attributes("id")).toBe("cli");
+    expect(wrapper.attributes("data-testid")).toBe("term");
+    expect(wrapper.attributes("aria-label")).toBe("Console");
+  });
+
+  it("applies pt attributes and respects ptOptions", () => {
+    const wrapper = mount(UTerminal, {
+      props: {
+        welcomeMessage: "Hi",
+        pt: {
+          root: { "data-test": "root", class: "pt-root" },
+          welcomeMessage: { "data-test": "welcome" },
+          promptValue: { "data-test": "input" },
+        },
+        ptOptions: { mergeProps: true },
+      },
+    });
+    expect(wrapper.attributes("data-test")).toBe("root");
+    expect(wrapper.classes()).toContain("u-terminal");
+    expect(wrapper.classes()).toContain("pt-root");
+    expect(wrapper.find(".u-terminal-welcome-message").attributes("data-test")).toBe("welcome");
+    expect(wrapper.find(".u-terminal-prompt-value").attributes("data-test")).toBe("input");
+  });
+
+  it("renders without component classes when unstyled is true", () => {
+    const wrapper = mount(UTerminal, { props: { welcomeMessage: "Hi", unstyled: true } });
+    expect(wrapper.classes()).not.toContain("u-terminal");
+    expect(wrapper.find("input").classes()).not.toContain("u-terminal-prompt-value");
+  });
+
+  it("scopes per-instance dt tokens onto the root element", () => {
+    const wrapper = mount(UTerminal, {
+      props: { dt: { background: "#112233" } },
+      attachTo: document.body,
+    });
+    const hasScopedAttr = Array.from((wrapper.element as HTMLElement).attributes).some((attr) =>
+      attr.name.startsWith("pc")
+    );
+    expect(hasScopedAttr).toBe(true);
+    wrapper.unmount();
+  });
 });

@@ -80,4 +80,87 @@ describe("UTerminal", () => {
     expect(document.activeElement).toBe(input);
     fixture.nativeElement.remove();
   });
+
+  it("focuses the input on mount when autofocus is true", () => {
+    @Component({
+      standalone: true,
+      imports: [UTerminal],
+      template: `<u-terminal autofocus></u-terminal>`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    document.body.appendChild(fixture.nativeElement);
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector(".u-terminal-prompt-value");
+    expect(input.hasAttribute("autofocus")).toBe(true);
+    expect(document.activeElement).toBe(input);
+    fixture.nativeElement.remove();
+  });
+
+  it("does not focus the input on mount by default", () => {
+    @Component({ standalone: true, imports: [UTerminal], template: `<u-terminal></u-terminal>` })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    document.body.appendChild(fixture.nativeElement);
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector(".u-terminal-prompt-value");
+    expect(input.hasAttribute("autofocus")).toBe(false);
+    expect(document.activeElement).not.toBe(input);
+    fixture.nativeElement.remove();
+  });
+
+  it("applies pt attributes and respects ptOptions", () => {
+    @Component({
+      standalone: true,
+      imports: [UTerminal],
+      template: `<u-terminal
+        welcomeMessage="Hi"
+        [pt]="{
+          root: { 'data-test': 'root', class: 'pt-root' },
+          welcomeMessage: { 'data-test': 'welcome' },
+          promptValue: { 'data-test': 'input' },
+        }"
+        [ptOptions]="{ mergeProps: true }"
+      ></u-terminal>`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement.querySelector("u-terminal");
+    expect(host.getAttribute("data-test")).toBe("root");
+    expect(host.classList.contains("u-terminal")).toBe(true);
+    expect(host.classList.contains("pt-root")).toBe(true);
+    expect(host.querySelector(".u-terminal-welcome-message")?.getAttribute("data-test")).toBe(
+      "welcome"
+    );
+    expect(host.querySelector(".u-terminal-prompt-value")?.getAttribute("data-test")).toBe("input");
+  });
+
+  it("renders without component classes when unstyled is true", () => {
+    @Component({
+      standalone: true,
+      imports: [UTerminal],
+      template: `<u-terminal welcomeMessage="Hi" [unstyled]="true"></u-terminal>`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement.querySelector("u-terminal");
+    expect(host.classList.contains("u-terminal")).toBe(false);
+    expect(host.querySelector("input")?.classList.contains("u-terminal-prompt-value")).toBe(false);
+  });
+
+  it("scopes per-instance dt tokens onto the host element", () => {
+    @Component({
+      standalone: true,
+      imports: [UTerminal],
+      template: `<u-terminal [dt]="{ background: '#112233' }"></u-terminal>`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement.querySelector("u-terminal");
+    const hasScopedAttr = Array.from(host.attributes).some((attr) => attr.name.startsWith("pc"));
+    expect(hasScopedAttr).toBe(true);
+  });
 });

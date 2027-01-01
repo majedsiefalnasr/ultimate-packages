@@ -1,12 +1,24 @@
 import * as React from "react";
-import { useComponentBase } from "@ultimate/react-core";
+import {
+  createPassThrough,
+  useComponentBase,
+  useMergeProps,
+  type PassThrough,
+  type PassThroughOptions,
+} from "@ultimate/react-core";
 import { terminalEventBus, type UTerminalCommand } from "./terminal-event-bus";
 import { terminalStyleModule } from "./terminal-style";
 
-export interface UTerminalProps {
+export interface UTerminalProps extends React.HTMLAttributes<HTMLDivElement> {
   welcomeMessage?: string;
   prompt?: string;
   className?: string;
+  /** Drops the component classes and skips style registration. */
+  unstyled?: boolean;
+  /** Attributes for the terminal's elements by section. */
+  pt?: PassThrough;
+  /** How `pt` sections and props are merged. */
+  ptOptions?: PassThroughOptions;
 }
 
 /**
@@ -22,98 +34,137 @@ export interface UTerminalProps {
  * `terminalEventBus.emit("response", text)`.
  *
  * This port keeps real source's up-arrow command-history recall
- * (`ArrowUp` cycling through prior commands) and Enter-to-submit behavior.
- * Deliberately excludes real source's `pt`/passthrough system — same
- * "smaller surface than upstream" precedent as every sibling component.
+ * (`ArrowUp` cycling through prior commands), Enter-to-submit behavior,
+ * root attribute forwarding, `unstyled`, and `pt`/`ptOptions`.
  */
-export function UTerminal({
-  welcomeMessage,
-  prompt = "$",
-  className,
-}: UTerminalProps): React.ReactNode {
-  const { cx } = useComponentBase({ componentName: "terminal", styleModule: terminalStyleModule });
-  const [commandText, setCommandText] = React.useState("");
-  const [commands, setCommands] = React.useState<UTerminalCommand[]>([]);
-  const [historyIndex, setHistoryIndex] = React.useState(0);
-  const inputRef = React.useRef<HTMLInputElement>(null);
-  const containerRef = React.useRef<HTMLDivElement>(null);
+export const UTerminal = React.forwardRef<HTMLDivElement, UTerminalProps>(
+  function UTerminal(props, ref) {
+    const { welcomeMessage, prompt = "$", className, unstyled, pt, ptOptions, ...rest } = props;
+    const { cx } = useComponentBase({
+      componentName: "terminal",
+      styleModule: terminalStyleModule,
+      unstyled,
+    });
+    const { ptm } = createPassThrough("terminal", { props: { ...props, pt, ptOptions } });
+    const mergeProps = useMergeProps();
+    const [commandText, setCommandText] = React.useState("");
+    const [commands, setCommands] = React.useState<UTerminalCommand[]>([]);
+    const [historyIndex, setHistoryIndex] = React.useState(0);
+    const inputRef = React.useRef<HTMLInputElement>(null);
+    const containerRef = React.useRef<HTMLDivElement | null>(null);
 
-  React.useEffect(() => {
-    const onResponse = (response: unknown) => {
-      setCommands((prev) => {
-        if (prev.length === 0) return prev;
-        const next = [...prev];
-        next[next.length - 1] = { ...next[next.length - 1], response: response as string };
-        return next;
-      });
-    };
-    const onClear = () => {
-      setCommands([]);
-      setHistoryIndex(0);
-    };
-    terminalEventBus.on("response", onResponse);
-    terminalEventBus.on("clear", onClear);
-    return () => {
-      terminalEventBus.off("response", onResponse);
-      terminalEventBus.off("clear", onClear);
-    };
-  }, []);
+    const setContainerRef = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        containerRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref]
+    );
 
-  React.useEffect(() => {
-    if (containerRef.current) {
-      containerRef.current.scrollTop = containerRef.current.scrollHeight;
-    }
-  });
+    React.useEffect(() => {
+      const onResponse = (response: unknown) => {
+        setCommands((prev) => {
+          if (prev.length === 0) return prev;
+          const next = [...prev];
+          next[next.length - 1] = { ...next[next.length - 1], response: response as string };
+          return next;
+        });
+      };
+      const onClear = () => {
+        setCommands([]);
+        setHistoryIndex(0);
+      };
+      terminalEventBus.on("response", onResponse);
+      terminalEventBus.on("clear", onClear);
+      return () => {
+        terminalEventBus.off("response", onResponse);
+        terminalEventBus.off("clear", onClear);
+      };
+    }, []);
 
-  const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "ArrowUp") {
-      if (commands.length) {
-        const prevIndex = historyIndex - 1 < 0 ? commands.length - 1 : historyIndex - 1;
-        setHistoryIndex(prevIndex);
-        setCommandText(commands[prevIndex].text);
+    React.useEffect(() => {
+      if (containerRef.current) {
+        containerRef.current.scrollTop = containerRef.current.scrollHeight;
       }
-      return;
-    }
-    if (event.key === "Enter" && commandText) {
-      const text = commandText;
-      setCommands((prev) => [...prev, { text }]);
-      setHistoryIndex((prev) => prev + 1);
-      setCommandText("");
-      terminalEventBus.emit("command", text);
-    }
-  };
+    });
 
-  return (
-    <div
-      ref={containerRef}
-      className={[cx("root"), className].filter(Boolean).join(" ")}
-      onClick={() => inputRef.current?.focus()}
-    >
-      {welcomeMessage && <div className={cx("welcomeMessage")}>{welcomeMessage}</div>}
-      <div className={cx("content")}>
-        {commands.map((command, index) => (
-          // matches real source's own text+index key
-          <div key={`${command.text}_${index}`} className={cx("command")}>
-            <span className={cx("prompt")}>{prompt}&nbsp;</span>
-            <span>{command.text}</span>
-            <div className={cx("response")} aria-live="polite">
-              {command.response}
-            </div>
+    const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+      if (event.key === "ArrowUp") {
+        if (commands.length) {
+          const prevIndex = historyIndex - 1 < 0 ? commands.length - 1 : historyIndex - 1;
+          setHistoryIndex(prevIndex);
+          setCommandText(commands[prevIndex].text);
+        }
+        return;
+      }
+      if (event.key === "Enter" && commandText) {
+        const text = commandText;
+        setCommands((prev) => [...prev, { text }]);
+        setHistoryIndex((prev) => prev + 1);
+        setCommandText("");
+        terminalEventBus.emit("command", text);
+      }
+    };
+
+    return (
+      <div
+        ref={setContainerRef}
+        {...mergeProps(
+          {
+            className: [cx("root"), className].filter(Boolean).join(" "),
+            onClick: () => inputRef.current?.focus(),
+          },
+          rest,
+          ptm("root")
+        )}
+      >
+        {welcomeMessage && (
+          <div {...mergeProps({ className: cx("welcomeMessage") }, ptm("welcomeMessage"))}>
+            {welcomeMessage}
           </div>
-        ))}
+        )}
+        <div {...mergeProps({ className: cx("content") }, ptm("content"))}>
+          {commands.map((command, index) => (
+            // matches real source's own text+index key
+            <div
+              key={`${command.text}_${index}`}
+              {...mergeProps({ className: cx("command") }, ptm("command"))}
+            >
+              <span {...mergeProps({ className: cx("prompt") }, ptm("prompt"))}>
+                {prompt}&nbsp;
+              </span>
+              <span {...mergeProps({}, ptm("commandValue"))}>{command.text}</span>
+              <div
+                {...mergeProps(
+                  { className: cx("response"), "aria-live": "polite" },
+                  ptm("response")
+                )}
+              >
+                {command.response}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div {...mergeProps({ className: cx("container") }, ptm("container"))}>
+          <span {...mergeProps({ className: cx("prompt") }, ptm("prompt"))}>{prompt}&nbsp;</span>
+          <input
+            ref={inputRef}
+            {...mergeProps(
+              {
+                type: "text",
+                autoComplete: "off",
+                className: cx("commandText"),
+                value: commandText,
+                onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+                  setCommandText(e.target.value),
+                onKeyDown,
+              },
+              ptm("commandText")
+            )}
+          />
+        </div>
       </div>
-      <div className={cx("container")}>
-        <span className={cx("prompt")}>{prompt}&nbsp;</span>
-        <input
-          ref={inputRef}
-          type="text"
-          autoComplete="off"
-          className={cx("commandText")}
-          value={commandText}
-          onChange={(e) => setCommandText(e.target.value)}
-          onKeyDown={onKeyDown}
-        />
-      </div>
-    </div>
-  );
-}
+    );
+  }
+);
