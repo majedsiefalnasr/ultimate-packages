@@ -23,7 +23,7 @@ Family aliases (`package.ultimate.ng.<family>`) resolve to the records; none are
 same-ticket pending. Identities owned by other tickets (ng-core base classes,
 overlay, fluid, themes presets, uix-styles inputtext, uix-utils classnames) stay
 explicitly pending with their owning ticket in validation; relationships here do not
-complete those tickets. No dedicated component-metadata record exists for these families.
+complete those tickets. Every family here has a component-metadata record, and each record links it.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:
 

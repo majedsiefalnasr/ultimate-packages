@@ -21,9 +21,7 @@ unchanged. Identities owned by other tickets (ng-core base classes and overlay, 
 presets) stay explicitly pending with their owning ticket in validation; relationships here
 do not complete those tickets. The Aura registry keys were checked against
 `packages/themes/src/presets/aura/index.ts`; `multiselect` and `cascadeselect` differ from
-the folder and selector names. No component-metadata record exists for any of the five
-families, and no `@ultimate/uix-styles` export exists for them, so neither relationship is
-linked.
+the folder and selector names. Every family here has a component-metadata record, and each record links it. No `@ultimate/uix-styles` export exists for these families, so none is linked.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:
 

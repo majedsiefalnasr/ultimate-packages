@@ -10,7 +10,7 @@ Header and content container with optional collapse controls and footer.
 
 ## Framework surface
 
-UPanel and createBasePanel are public; source-only panelStyleModule. Props header (null), toggleable (false), collapsed (false), showHeader (true). Slots header, default and footer. Emits before-toggle with {originalEvent,collapsed:old}, update:collapsed with the new boolean, and after-toggle with {originalEvent,collapsed:new}. The collapsed prop is watched; content renders when !toggleable || !d_collapsed. Composes UButton from ../button with pi pi-plus/minus icon strings (owned by #109). Generated headerId/contentId connect content aria-labelledby to the string header span; a header slot does not receive that span id. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.
+UPanel and createBasePanel are public; source-only panelStyleModule. Props header (null), toggleable (false), collapsed (false), showHeader (true). Slots header, default and footer. Emits before-toggle with {originalEvent,collapsed:old}, update:collapsed with the new boolean, and after-toggle with {originalEvent,collapsed:new}. The collapsed prop is watched; content renders when !toggleable || !d_collapsed. Composes UButton from ../button with pi pi-plus/minus icon strings (owned by #109). Generated headerId/contentId connect content aria-labelledby to the string header span; a header slot does not receive that span id. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: PANEL_METADATA.
 
 ## Public exports
 
@@ -46,6 +46,7 @@ package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.vue.button (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

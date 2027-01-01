@@ -17,3 +17,6 @@ package.ultimate.vue-core.styling: ticket-150: Reconciled cross-batch identity; 
 package.ultimate.vue.menu: ticket-127: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
 package.ultimate.vue.ripple: ticket-142: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
 package.ultimate.vue.tooltip: ticket-124: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.uix-styles.avatar: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.chip: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.tag: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

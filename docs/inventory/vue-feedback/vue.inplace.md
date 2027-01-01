@@ -10,7 +10,7 @@ Switches between display and editable content.
 
 ## Framework surface
 
-Props: active (boolean, default false), disabled (boolean, default false), preventClick (boolean, default false). Emits: open(event), close(event), update:active(boolean). Slots: display (no slot props), content (closeCallback function).
+Props: active (boolean, default false), disabled (boolean, default false), preventClick (boolean, default false). Emits: open(event), close(event), update:active(boolean). Slots: display (no slot props), content (closeCallback function). Its style module imports @ultimate/uix-styles/inplace. Metadata: INPLACE_METADATA.
 
 ## Public exports
 
@@ -35,6 +35,8 @@ packages/vue/src/inplace/index.ts: export
 package.ultimate.vue.inplace → [vue.inplace](vue.inplace.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
+package.ultimate.uix-styles.inplace (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

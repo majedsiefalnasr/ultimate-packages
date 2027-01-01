@@ -10,7 +10,7 @@ Marks a projected subtree as a fluid ancestor for participating inputs.
 
 ## Framework surface
 
-UFluid; selector u-fluid; standalone OnPush component extending UBaseComponent with UBind host directive, ng-content and root class resolved through fluidStyleModule (u-fluid). Provides U_FLUID_ANCESTOR=true and U_PARENT_INSTANCE=UFluid. Inherits pt, ptOptions, unstyled and per-instance dt; forwards host/root pass-through through UBind. No local CSS rule sets arbitrary descendant width; participating controls apply their own fluid classes. No dedicated Aura component key is registered. Fluid is present in Angular and Vue metadata; PrimeReact has no Fluid. Consumer availability is the root and matching secondary manifest entry.
+UFluid; selector u-fluid; standalone OnPush component extending UBaseComponent with UBind host directive, ng-content and root class resolved through fluidStyleModule (u-fluid). Provides U_FLUID_ANCESTOR=true and U_PARENT_INSTANCE=UFluid. Inherits pt, ptOptions, unstyled and per-instance dt; forwards host/root pass-through through UBind. No local CSS rule sets arbitrary descendant width; participating controls apply their own fluid classes. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Fluid is present in Angular and Vue metadata; PrimeReact has no Fluid. Metadata: FLUID_METADATA.
 
 ## Public exports
 
@@ -37,6 +37,7 @@ packages/ng-core/src/base-input/fluid-ancestor.token.ts: U_FLUID_ANCESTOR
 ## Relationships
 
 package.ultimate.ng-core.base-input (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

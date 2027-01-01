@@ -10,7 +10,7 @@ Confirmation popup that listens on the confirmation event bus and renders a pane
 
 ## Framework surface
 
-UConfirmPopup is an Options API component rendered through UPortal (v-if confirmation, no appendTo). Barrel exports: only UConfirmPopup; createBaseConfirmPopup and confirmPopupStyleModule are not re-exported. componentName confirmpopup differs from the family directory confirm-popup; Aura registry key confirmpopup. Prop and default: group = undefined. No emits are declared. The component subscribes to confirmationEventBus confirm and close events in mounted and unsubscribes both in beforeUnmount; a confirm event is accepted when options.key equal to the group prop. Escape calls reject (OVERLAY_PANEL priority, display-order group overlay-panel, sharing the Escape registry). The outside click and resize hide without calling reject; the document click and window resize listeners are bound after the confirmation is positioned and removed in hide and on unmount. Accept and reject return focus to the target. Panel role alertdialog without aria-modal or labelling. The ZIndex entry is not reverted on hide: the overlay z-index is set in align and cleared only on unmount, when the content ref is null once hidden. confirm-popup-style.ts is an untyped style module; u-confirmpopup-message has no CSS rule. This family has no @ultimate/uix-styles entry and keeps its css locally.
+UConfirmPopup is an Options API component rendered through UPortal (v-if confirmation, no appendTo). Barrel exports: only UConfirmPopup; createBaseConfirmPopup and confirmPopupStyleModule are not re-exported. componentName confirmpopup differs from the family directory confirm-popup; Aura registry key confirmpopup. Prop and default: group = undefined. No emits are declared. The component subscribes to confirmationEventBus confirm and close events in mounted and unsubscribes both in beforeUnmount; a confirm event is accepted when options.key equal to the group prop. Escape calls reject (OVERLAY_PANEL priority, display-order group overlay-panel, sharing the Escape registry). The outside click and resize hide without calling reject; the document click and window resize listeners are bound after the confirmation is positioned and removed in hide and on unmount. Accept and reject return focus to the target. Panel role alertdialog without aria-modal or labelling. The ZIndex entry is not reverted on hide: the overlay z-index is set in align and cleared only on unmount, when the content ref is null once hidden. confirm-popup-style.ts is an untyped style module; u-confirmpopup-message has no CSS rule. This family has no @ultimate/uix-styles entry and keeps its css locally. Metadata: CONFIRM_POPUP_METADATA.
 
 ## Public exports
 
@@ -44,6 +44,7 @@ package.ultimate.vue-core.zindex (pending cross-batch)
 package.ultimate.vue-core.service (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.uix-utils.escape (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

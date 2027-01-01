@@ -10,7 +10,7 @@ Accessible group wrapper whose shared CSS overlaps child avatars with logical, s
 
 ## Framework surface
 
-UAvatarGroup and UAvatarGroupProps forward HTMLSpanElement ref. children, className, unstyled, pt and ptOptions are declared, and the remaining HTMLSpanElement attributes spread onto the root (role is not a prop). span role=group wraps children unchanged, and pt.root reaches it through ptm. avatarGroupStyleModule supplies the root class resolver; flex layout and the overlap come from the shared CSS, with logical margin-inline-start offsets from the avatar.group tokens (ADR-087). It has no compound member, custom public hook or base factory. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/avatar-group. The manifest advertises dist entry/type paths; this does not prove a built or published package. useComponentBase from @ultimate/react-core owns cx class resolution and delegates mounting/style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The CSS is the shared @ultimate/uix-styles/avatar module (ADR-082, ADR-087). No dedicated avatar-group key in Aura registry; the offsets use the avatar namespace tokens. No dedicated record for this family is present in the current metadata registry; no metadata association is inferred from its name.
+UAvatarGroup and UAvatarGroupProps forward HTMLSpanElement ref. children, className, unstyled, pt and ptOptions are declared, and the remaining HTMLSpanElement attributes spread onto the root (role is not a prop). span role=group wraps children unchanged, and pt.root reaches it through ptm. avatarGroupStyleModule supplies the root class resolver; flex layout and the overlap come from the shared CSS, with logical margin-inline-start offsets from the avatar.group tokens (ADR-087). It has no compound member, custom public hook or base factory. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/avatar-group. The manifest advertises dist entry/type paths; this does not prove a built or published package. useComponentBase from @ultimate/react-core owns cx class resolution and delegates mounting/style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The CSS is the shared @ultimate/uix-styles/avatar module (ADR-082, ADR-087). No dedicated avatar-group key in Aura registry; the offsets use the avatar namespace tokens. Metadata: AVATAR_GROUP_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,8 @@ package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 react.avatar
+package.ultimate.uix-styles.avatar (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

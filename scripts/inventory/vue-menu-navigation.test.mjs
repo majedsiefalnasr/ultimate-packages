@@ -36,7 +36,7 @@ test("Vue navigation reconciles every scoped source and public entry", () => {
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 60);
+  assert.equal(listed.length, 69);
   assert.equal(new Set(accounted).size, listed.length);
   const manifest = JSON.parse(read("packages/vue/package.json"));
   for (const f of families) {

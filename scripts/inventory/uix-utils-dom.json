@@ -126,7 +126,8 @@
         "packages/uix-utils/src/dom/methods/setAttributes.ts",
         "packages/uix-utils/src/dom/methods/setCSSProperty.ts",
         "packages/uix-utils/src/dom/methods/toElement.ts",
-        "packages/uix-utils/src/dom/methods/alignTooltip.ts"
+        "packages/uix-utils/src/dom/methods/alignTooltip.ts",
+        "packages/uix-utils/src/dom/methods/getFocusTrapBoundary.ts"
       ],
       "availability": "public",
       "exports": [
@@ -313,7 +314,9 @@
         "@ultimate/uix-utils#TooltipSide",
         "@ultimate/uix-utils/dom#alignTooltip",
         "@ultimate/uix-utils/dom#AlignTooltipOptions",
-        "@ultimate/uix-utils/dom#TooltipSide"
+        "@ultimate/uix-utils/dom#TooltipSide",
+        "@ultimate/uix-utils#getFocusTrapBoundary",
+        "@ultimate/uix-utils/dom#getFocusTrapBoundary"
       ],
       "evidence": [
         {

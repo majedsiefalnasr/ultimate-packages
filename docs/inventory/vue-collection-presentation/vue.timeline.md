@@ -10,7 +10,7 @@ Display-only chain of events with marker, connector and opposite and content slo
 
 ## Framework surface
 
-UTimeline and createBaseTimeline (componentName timeline, extending createBaseComponent directly as a display component). Props: value, align (default left, including alternate), layout (default vertical) and dataKey; inheritAttrs is false. Renders an ordered list. Scoped slots opposite, marker, connector and content receive {item, index}; the marker and connector fall back to default divs and no connector renders after the last event. Events are keyed by the dataKey field when set, else by index. Root and sections carry data-p; pt sections event, eventOpposite, eventSeparator, eventMarker, eventConnector and eventContent receive {index, count} context. timelineStyleModule holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082). createBaseTimeline is the only base factory exported by any family barrel in this scope. The barrel exposes the component and createBaseTimeline at the root and family subpath, and declared dist paths do not establish publication. The Aura preset registration does not prove rendered appearance.
+UTimeline and createBaseTimeline (componentName timeline, extending createBaseComponent directly as a display component). Props: value, align (default left, including alternate), layout (default vertical) and dataKey; inheritAttrs is false. Renders an ordered list. Scoped slots opposite, marker, connector and content receive {item, index}; the marker and connector fall back to default divs and no connector renders after the last event. Events are keyed by the dataKey field when set, else by index. Root and sections carry data-p; pt sections event, eventOpposite, eventSeparator, eventMarker, eventConnector and eventContent receive {index, count} context. timelineStyleModule holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082). createBaseTimeline is the only base factory exported by any family barrel in this scope. The barrel exposes the component and createBaseTimeline at the root and family subpath, and declared dist paths do not establish publication. The Aura preset registration does not prove rendered appearance. Metadata: TIMELINE_METADATA.
 
 ## Public exports
 
@@ -46,6 +46,8 @@ packages/vue/src/timeline/Timeline.vue: inheritAttrs: false
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.timeline (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

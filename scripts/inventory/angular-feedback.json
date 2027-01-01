@@ -326,6 +326,41 @@
       "id": "package.ultimate.uix-utils.zindex",
       "batch": "ticket-144",
       "reason": "External reconciled owner; source relationship is described here without completing that ticket."
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressbar",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressspinner",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.skeleton",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.terminal",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.inplace",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.ripple",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
   "ownership": {
@@ -392,7 +427,7 @@
       "name": "Angular UProgressBar",
       "framework": "angular",
       "purpose": "Determinate or indeterminate progress indicator.",
-      "surface": "UProgressBar; Inputs value:number|null|undefined (no default), showValue:boolean=true, unit:string=\"%\", mode:\"determinate\"|\"indeterminate\"=\"determinate\", color:string, valueStyleClass:string, plus pt, ptOptions, unstyled and dt inherited from UBaseComponent. A #content template replaces the label text. The default label text is hidden without a value and at 0; aria-valuenow is set whenever value is set, with min=0/max=100. No outputs. Standalone OnPush component, selector u-progress-bar. CSS comes from @ultimate/uix-styles/progressbar; componentName \"progressbar\".",
+      "surface": "UProgressBar; Inputs value:number|null|undefined (no default), showValue:boolean=true, unit:string=\"%\", mode:\"determinate\"|\"indeterminate\"=\"determinate\", color:string, valueStyleClass:string, plus pt, ptOptions, unstyled and dt inherited from UBaseComponent. A #content template replaces the label text. The default label text is hidden without a value and at 0; aria-valuenow is set whenever value is set, with min=0/max=100. No outputs. Standalone OnPush component, selector u-progress-bar. CSS comes from @ultimate/uix-styles/progressbar; componentName \"progressbar\". The style module exports progressBarStyleModule. Metadata: PROGRESS_BAR_METADATA.",
       "files": [
         "packages/ng/src/progress-bar/index.ts",
         "packages/ng/src/progress-bar/progress-bar.ts",
@@ -444,7 +479,9 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.progressbar",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -473,7 +510,7 @@
       "name": "Angular UProgressSpinner",
       "framework": "angular",
       "purpose": "Indeterminate SVG activity indicator.",
-      "surface": "UProgressSpinner; Inputs strokeWidth:string=\"2\", fill:string=\"none\", animationDuration:string=\"2s\", ariaLabel:string|undefined. Role progressbar with aria-busy=true; SVG circle animates continuously. No determinate value or outputs. CSS comes from @ultimate/uix-styles/progressspinner and requests progressspinner.colorOne/Two/Three/Four tokens. pt and ptOptions bind the host, root, spin and circle parts. Standalone OnPush component, selector u-progress-spinner, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only progressSpinnerStyleModule exports css/classes; it is not barrel-exported and imports its css from @ultimate/uix-styles/progressspinner. componentName \"progressspinner\" selects the Aura components key progressspinner; base initialization registers theme variables and styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UProgressSpinner; Inputs strokeWidth:string=\"2\", fill:string=\"none\", animationDuration:string=\"2s\", ariaLabel:string|undefined. Role progressbar with aria-busy=true; SVG circle animates continuously. No determinate value or outputs. CSS comes from @ultimate/uix-styles/progressspinner and requests progressspinner.colorOne/Two/Three/Four tokens. pt and ptOptions bind the host, root, spin and circle parts. Standalone OnPush component, selector u-progress-spinner, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only progressSpinnerStyleModule exports css/classes; it is not barrel-exported and imports its css from @ultimate/uix-styles/progressspinner. componentName \"progressspinner\" selects the Aura components key progressspinner; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Metadata: PROGRESS_SPINNER_METADATA.",
       "files": [
         "packages/ng/src/progress-spinner/index.ts",
         "packages/ng/src/progress-spinner/progress-spinner.ts",
@@ -528,7 +565,9 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.progressspinner",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -557,7 +596,7 @@
       "name": "Angular UMeterGroup",
       "framework": "angular",
       "purpose": "Multiple proportional meter segments with a legend.",
-      "surface": "UMeterGroup; inputs value:UMeterItem[]=[], min=0, max=100, orientation=\"horizontal\"|\"vertical\", labelPosition=\"start\"|\"end\" (default end), labelOrientation=\"horizontal\"|\"vertical\" (default horizontal), plus inherited dt, unstyled, pt and ptOptions. Templates #label, #meter, #icon, #start and #end. The host carries role=meter and the range attributes; aria-valuenow is the sum scaled to min/max. #meter runs for every item; the default segment only for positive values. percentages is the cumulative raw sum. A vertical meter fixes its host height after the first render. No outputs. componentName \"metergroup\" selects the Aura key metergroup.",
+      "surface": "UMeterGroup; inputs value:UMeterItem[]=[], min=0, max=100, orientation=\"horizontal\"|\"vertical\", labelPosition=\"start\"|\"end\" (default end), labelOrientation=\"horizontal\"|\"vertical\" (default horizontal), plus inherited dt, unstyled, pt and ptOptions. Templates #label, #meter, #icon, #start and #end. The host carries role=meter and the range attributes; aria-valuenow is the sum scaled to min/max. #meter runs for every item; the default segment only for positive values. percentages is the cumulative raw sum. A vertical meter fixes its host height after the first render. No outputs. componentName \"metergroup\" selects the Aura key metergroup. The style module exports meterGroupStyleModule. Metadata: METER_GROUP_METADATA.",
       "files": [
         "packages/ng/src/meter-group/index.ts",
         "packages/ng/src/meter-group/meter-group.ts",
@@ -618,7 +657,8 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -647,7 +687,7 @@
       "name": "Angular USkeleton",
       "framework": "angular",
       "purpose": "Decorative placeholder for loading content.",
-      "surface": "USkeleton; Inputs shape:\"rectangle\"|\"circle\"=\"rectangle\", animation:\"wave\"|\"none\"=\"wave\", borderRadius?:string, size?:string, width:string=\"100%\", height:string=\"1rem\". size overrides both dimensions. Empty template, host aria-hidden=true; no outputs. Standalone OnPush component, selector u-skeleton, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined, unstyled:boolean|undefined, pt and ptOptions; pt host and root sections reach the host, and unstyled also drops the inline sizing. Owned source-only skeletonStyleModule exports css/classes; it is not barrel-exported and takes its css from @ultimate/uix-styles/skeleton. componentName \"skeleton\" selects the Aura components key skeleton; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "USkeleton; Inputs shape:\"rectangle\"|\"circle\"=\"rectangle\", animation:\"wave\"|\"none\"=\"wave\", borderRadius?:string, size?:string, width:string=\"100%\", height:string=\"1rem\". size overrides both dimensions. Empty template, host aria-hidden=true; no outputs. Standalone OnPush component, selector u-skeleton, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined, unstyled:boolean|undefined, pt and ptOptions; pt host and root sections reach the host, and unstyled also drops the inline sizing. Owned source-only skeletonStyleModule exports css/classes; it is not barrel-exported and takes its css from @ultimate/uix-styles/skeleton. componentName \"skeleton\" selects the Aura components key skeleton; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Metadata: SKELETON_METADATA.",
       "files": [
         "packages/ng/src/skeleton/index.ts",
         "packages/ng/src/skeleton/skeleton.ts",
@@ -699,7 +739,9 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.skeleton",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -728,7 +770,7 @@
       "name": "Angular UTerminal",
       "framework": "angular",
       "purpose": "Command-entry display connected to the Angular terminal service.",
-      "surface": "UTerminal; Inputs welcomeMessage?:string and prompt:string=\"$\". Enter on nonempty input appends an owned TerminalCommand {text:string;response?:string}, calls UTerminalService.sendCommand and clears the input. The response subscription updates the latest command and ignores responses before a command exists; it unsubscribes on destroy. Host click focuses the input; responses use aria-live=polite. No component outputs; service commandHandler/responseHandler are the communication seam, owned externally by ng-core. Internal command state, input handlers and TerminalCommand are attributed to this record. Standalone OnPush component, selector u-terminal, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only terminalStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName \"terminal\" selects the Aura components key terminal; base initialization registers theme variables and styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UTerminal; Inputs welcomeMessage?:string and prompt:string=\"$\". Enter on nonempty input appends an owned TerminalCommand {text:string;response?:string}, calls UTerminalService.sendCommand and clears the input. The response subscription updates the latest command and ignores responses before a command exists; it unsubscribes on destroy. Host click focuses the input; responses use aria-live=polite. No component outputs; service commandHandler/responseHandler are the communication seam, owned externally by ng-core. Internal command state, input handlers and TerminalCommand are attributed to this record. Standalone OnPush component, selector u-terminal, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only terminalStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName \"terminal\" selects the Aura components key terminal; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Its style module imports @ultimate/uix-styles/terminal. Metadata: TERMINAL_METADATA.",
       "files": [
         "packages/ng/src/terminal/index.ts",
         "packages/ng/src/terminal/terminal.ts",
@@ -785,7 +827,9 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.ng-core.terminal-service"
+        "package.ultimate.ng-core.terminal-service",
+        "package.ultimate.uix-styles.terminal",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -814,7 +858,7 @@
       "name": "Angular UInplace",
       "framework": "angular",
       "purpose": "Switches projected display content to an editable content template.",
-      "surface": "UInplace; Inputs active=false, disabled=false, preventClick=false with booleanAttribute; outputs onActivate/onDeactivate:Event|undefined. Projects [displayContent] when inactive and direct-child #content TemplateRef when active. Exported UInplaceContentContext has closeCallback:(event?:Event)=>void. Private activate(event?:Event) and deactivate(event?:Event) implement template interaction, set an internal override after first use and emit; disabled blocks both. preventClick is checked in click/callback paths, while Enter calls activate directly. Display div role=button tabindex=0 and host aria-live=polite. No separate public display/content component or factory. Standalone OnPush component, selector u-inplace, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only inplaceStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName \"inplace\" selects the Aura components key inplace; base initialization registers theme variables and styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UInplace; Inputs active=false, disabled=false, preventClick=false with booleanAttribute; outputs onActivate/onDeactivate:Event|undefined. Projects [displayContent] when inactive and direct-child #content TemplateRef when active. Exported UInplaceContentContext has closeCallback:(event?:Event)=>void. Private activate(event?:Event) and deactivate(event?:Event) implement template interaction, set an internal override after first use and emit; disabled blocks both. preventClick is checked in click/callback paths, while Enter calls activate directly. Display div role=button tabindex=0 and host aria-live=polite. No separate public display/content component or factory. Standalone OnPush component, selector u-inplace, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only inplaceStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName \"inplace\" selects the Aura components key inplace; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Its style module imports @ultimate/uix-styles/inplace. Metadata: INPLACE_METADATA.",
       "files": [
         "packages/ng/src/inplace/index.ts",
         "packages/ng/src/inplace/inplace.ts",
@@ -875,7 +919,9 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.inplace",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -904,7 +950,7 @@
       "name": "Angular UScrollTop",
       "framework": "angular",
       "purpose": "Button that scrolls the window or its parent to the top.",
-      "surface": "UScrollTop; Inputs target:\"window\"|\"parent\"=\"window\", threshold:number=400 (numberAttribute), behavior:\"auto\"|\"smooth\"=\"smooth\", buttonAriaLabel:string=\"Scroll to top\"; outputs onShow/onHide:void. Composes real UButton. The template's protected onClick() scrolls the selected target; there is no public scrollToTop method. Listener installed on init; visibility checks scroll position > threshold after scroll events, without an initial scroll-position check. An effect emits initial onHide and subsequent visibility events and queues overlay ZIndex.set. Destroy removes the scroll listener. ngOnInit overrides the base without calling super.ngOnInit, so inherited style registration is not invoked there. Local structural style uses componentName \"scroll-top\", which has no Aura component key. Standalone OnPush component, selector u-scroll-top, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only scrollTopStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is root-only; the package manifest has no ./scroll-top export.",
+      "surface": "UScrollTop; Inputs target:\"window\"|\"parent\"=\"window\", threshold:number=400 (numberAttribute), behavior:\"auto\"|\"smooth\"=\"smooth\", buttonAriaLabel:string=\"Scroll to top\"; outputs onShow/onHide:void. Composes real UButton. The template's protected onClick() scrolls the selected target; there is no public scrollToTop method. Listener installed on init; visibility checks scroll position > threshold after scroll events, without an initial scroll-position check. An effect emits initial onHide and subsequent visibility events and queues overlay ZIndex.set. Destroy removes the scroll listener. ngOnInit overrides the base without calling super.ngOnInit, so inherited style registration is not invoked there. Local structural style uses componentName \"scroll-top\", which has no Aura component key. Standalone OnPush component, selector u-scroll-top, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only scrollTopStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. Consumer availability is root-only; the package manifest has no ./scroll-top export. Metadata: SCROLL_TOP_METADATA.",
       "files": [
         "packages/ng/src/scroll-top/index.ts",
         "packages/ng/src/scroll-top/scroll-top.ts",
@@ -966,7 +1012,8 @@
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng.button",
         "package.ultimate.uix-utils.dom",
-        "package.ultimate.uix-utils.zindex"
+        "package.ultimate.uix-utils.zindex",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -995,7 +1042,7 @@
       "name": "Angular URipple",
       "framework": "angular",
       "purpose": "Config-gated pointer ripple directive.",
-      "surface": "URipple; Selector [uRipple]; no inputs or outputs. Host class u-ripple. Injects UltimateConfig, browser-guards its effect and creates/removes the ink span according to config.ripple() (off by default). Registers Aura ripple variables, the shared base and box-model rules and the @ultimate/uix-styles/ripple CSS through ngCoreStyleSheetFor, and only the hidden-accessible rule when unstyled. Mousedown listener runs outside Angular. Ink span is aria-hidden with role=presentation; animationend and a 401ms fallback remove the active state. Destroy removes the ripple and clears the timer. DOM helpers, listeners and timeout belong to this record; there is no base component. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "URipple; Selector [uRipple]; no inputs or outputs. Host class u-ripple. Injects UltimateConfig, browser-guards its effect and creates/removes the ink span according to config.ripple() (off by default). Registers Aura ripple variables, the shared base and box-model rules and the @ultimate/uix-styles/ripple CSS through ngCoreStyleSheetFor, and only the hidden-accessible rule when unstyled. Mousedown listener runs outside Angular. Ink span is aria-hidden with role=presentation; animationend and a 401ms fallback remove the active state. Destroy removes the ripple and clears the timer. DOM helpers, listeners and timeout belong to this record; there is no base component. Consumer availability is the root and matching secondary manifest entry. Metadata: RIPPLE_METADATA.",
       "files": ["packages/ng/src/ripple/index.ts", "packages/ng/src/ripple/ripple.ts"],
       "availability": "public",
       "exports": ["@ultimate/ng#URipple", "@ultimate/ng/ripple#URipple"],
@@ -1041,7 +1088,12 @@
           "contains": "export"
         }
       ],
-      "relationships": ["package.ultimate.ng-core.config", "package.ultimate.uix-utils.dom"],
+      "relationships": [
+        "package.ultimate.ng-core.config",
+        "package.ultimate.uix-utils.dom",
+        "package.ultimate.uix-styles.ripple",
+        "package.ultimate.component-metadata.records"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -1069,7 +1121,7 @@
       "name": "Angular UAutoFocus",
       "framework": "angular",
       "purpose": "Optionally focuses a host or first focusable descendant after view initialization.",
-      "surface": "UAutoFocus; Selector [uAutoFocus]; autofocus:boolean=false aliases uAutoFocus with booleanAttribute. Writes the native autofocus attribute, browser-guards deferred focus, chooses first focusable descendant or host, and sets its internal focused flag. No outputs, forms provider, base component or local style module; deferred timer is not explicitly cancelled on destroy. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UAutoFocus; Selector [uAutoFocus]; autofocus:boolean=false aliases uAutoFocus with booleanAttribute. Writes the native autofocus attribute, browser-guards deferred focus, chooses first focusable descendant or host, and sets its internal focused flag. No outputs, forms provider, base component or local style module; deferred timer is not explicitly cancelled on destroy. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: AUTO_FOCUS_METADATA.",
       "files": ["packages/ng/src/autofocus/index.ts", "packages/ng/src/autofocus/auto-focus.ts"],
       "availability": "public",
       "exports": ["@ultimate/ng#UAutoFocus", "@ultimate/ng/autofocus#UAutoFocus"],
@@ -1111,7 +1163,10 @@
           "contains": "export"
         }
       ],
-      "relationships": ["package.ultimate.uix-utils.dom"],
+      "relationships": [
+        "package.ultimate.uix-utils.dom",
+        "package.ultimate.component-metadata.records"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -1139,7 +1194,7 @@
       "name": "Angular UFluid",
       "framework": "angular",
       "purpose": "Marks a projected subtree as a fluid ancestor for participating inputs.",
-      "surface": "UFluid; selector u-fluid; standalone OnPush component extending UBaseComponent with UBind host directive, ng-content and root class resolved through fluidStyleModule (u-fluid). Provides U_FLUID_ANCESTOR=true and U_PARENT_INSTANCE=UFluid. Inherits pt, ptOptions, unstyled and per-instance dt; forwards host/root pass-through through UBind. No local CSS rule sets arbitrary descendant width; participating controls apply their own fluid classes. No dedicated Aura component key is registered. Fluid is present in Angular and Vue metadata; PrimeReact has no Fluid. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UFluid; selector u-fluid; standalone OnPush component extending UBaseComponent with UBind host directive, ng-content and root class resolved through fluidStyleModule (u-fluid). Provides U_FLUID_ANCESTOR=true and U_PARENT_INSTANCE=UFluid. Inherits pt, ptOptions, unstyled and per-instance dt; forwards host/root pass-through through UBind. No local CSS rule sets arbitrary descendant width; participating controls apply their own fluid classes. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Fluid is present in Angular and Vue metadata; PrimeReact has no Fluid. Metadata: FLUID_METADATA.",
       "files": ["packages/ng/src/fluid/index.ts", "packages/ng/src/fluid/fluid.ts"],
       "availability": "public",
       "exports": ["@ultimate/ng#UFluid", "@ultimate/ng/fluid#UFluid"],
@@ -1181,7 +1236,10 @@
           "contains": "U_FLUID_ANCESTOR"
         }
       ],
-      "relationships": ["package.ultimate.ng-core.base-input"],
+      "relationships": [
+        "package.ultimate.ng-core.base-input",
+        "package.ultimate.component-metadata.records"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -1209,7 +1267,7 @@
       "name": "Angular UKeyFilter",
       "framework": "angular",
       "purpose": "Filters keypress and pasted characters on an input host.",
-      "surface": "UKeyFilter; Selector [uKeyFilter]. pattern:RegExp|UKeyFilterPattern|undefined aliases uKeyFilter; validateOnly:boolean=false has no boolean transform. Exported UKeyFilterPattern is \"pint\"|\"int\"|\"pnum\"|\"money\"|\"num\"|\"hex\"|\"email\"|\"alpha\"|\"alphanum\". Source-only DEFAULT_MASKS and handlers belong here. Keypress checks existingValue+key, bypassing modifiers, control keys, legacy Safari key codes or validateOnly; paste tests the whole text when the regex has a {n} quantifier, otherwise each character. Android filters on input instead of keypress and reverts to the value read on beforeinput. An NG_VALIDATORS provider reports validatePattern when validateOnly and the value fails. No outputs, base component or styling integration (ADR-113). No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UKeyFilter; Selector [uKeyFilter]. pattern:RegExp|UKeyFilterPattern|undefined aliases uKeyFilter; validateOnly:boolean=false has no boolean transform. Exported UKeyFilterPattern is \"pint\"|\"int\"|\"pnum\"|\"money\"|\"num\"|\"hex\"|\"email\"|\"alpha\"|\"alphanum\". Source-only DEFAULT_MASKS and handlers belong here. Keypress checks existingValue+key, bypassing modifiers, control keys, legacy Safari key codes or validateOnly; paste tests the whole text when the regex has a {n} quantifier, otherwise each character. Android filters on input instead of keypress and reverts to the value read on beforeinput. An NG_VALIDATORS provider reports validatePattern when validateOnly and the value fails. No outputs, base component or styling integration (ADR-113). No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: KEY_FILTER_METADATA.",
       "files": ["packages/ng/src/key-filter/index.ts", "packages/ng/src/key-filter/key-filter.ts"],
       "availability": "public",
       "exports": [
@@ -1256,7 +1314,7 @@
           "contains": "components:"
         }
       ],
-      "relationships": [],
+      "relationships": ["package.ultimate.component-metadata.records"],
       "claims": [
         {
           "state": "implemented",
@@ -1284,7 +1342,7 @@
       "name": "Angular UStyleClass",
       "framework": "angular",
       "purpose": "Applies caller-supplied transition and toggle classes to a selected target.",
-      "surface": "UStyleClass; Selector [uStyleClass]. selector?:string aliases uStyleClass; enterFromClass/enterActiveClass/enterToClass/leaveFromClass/leaveActiveClass/leaveToClass/toggleClass?:string; hideOnOutsideClick/hideOnEscape/hideOnResize=false; resizeSelector?:string. hideOnResize observes the resizeSelector element with ResizeObserver (first callback ignored), else listens for window resize. First click caches target selected by @next/@prev/@parent/@grandparent or document.querySelector. toggleClass toggles directly; otherwise offsetParent===null chooses enter versus leave, with animationend cleanup. Destroy clears target and outside/escape/resize listeners but does not invoke stored enter/leave animation-listener cleanup functions. Target resolution, class mutation and listeners are owned helpers; no outputs, base component, local CSS or theme module. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UStyleClass; Selector [uStyleClass]. selector?:string aliases uStyleClass; enterFromClass/enterActiveClass/enterToClass/leaveFromClass/leaveActiveClass/leaveToClass/toggleClass?:string; hideOnOutsideClick/hideOnEscape/hideOnResize=false; resizeSelector?:string. hideOnResize observes the resizeSelector element with ResizeObserver (first callback ignored), else listens for window resize. First click caches target selected by @next/@prev/@parent/@grandparent or document.querySelector. toggleClass toggles directly; otherwise offsetParent===null chooses enter versus leave, with animationend cleanup. Destroy clears target and outside/escape/resize listeners but does not invoke stored enter/leave animation-listener cleanup functions. Target resolution, class mutation and listeners are owned helpers; no outputs, base component, local CSS or theme module. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: STYLE_CLASS_METADATA.",
       "files": [
         "packages/ng/src/style-class/index.ts",
         "packages/ng/src/style-class/style-class.ts"
@@ -1325,7 +1383,10 @@
           "contains": "components:"
         }
       ],
-      "relationships": ["package.ultimate.uix-utils.dom"],
+      "relationships": [
+        "package.ultimate.uix-utils.dom",
+        "package.ultimate.component-metadata.records"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -1353,7 +1414,7 @@
       "name": "Angular UAnimateOnScroll",
       "framework": "angular",
       "purpose": "Applies caller-defined classes through intersection observers.",
-      "surface": "UAnimateOnScroll; Selector [uAnimateOnScroll]; inputs enterClass?/leaveClass?:string, root:HTMLElement|null=null, rootMargin?:string, threshold:number=0.5 with numberAttribute, once:boolean=false with booleanAttribute. Browser-guards deferred observer setup; initially hides via opacity when enterClass is given. Observer uses threshold() || 0.5, so zero becomes 0.5. The initial intersecting callback can enter at any top position; subsequent entry/exit handling requires boundingClientRect.top>0. Repeated mode attaches a reset observer after animationend; its reset also checks top>0. Destroy unobserves observers and removes the animation listener but does not cancel deferred setup timeout. Observer state and renderer helpers belong here; no outputs, base component, local stylesheet or theme module. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UAnimateOnScroll; Selector [uAnimateOnScroll]; inputs enterClass?/leaveClass?:string, root:HTMLElement|null=null, rootMargin?:string, threshold:number=0.5 with numberAttribute, once:boolean=false with booleanAttribute. Browser-guards deferred observer setup; initially hides via opacity when enterClass is given. Observer uses threshold() || 0.5, so zero becomes 0.5. The initial intersecting callback can enter at any top position; subsequent entry/exit handling requires boundingClientRect.top>0. Repeated mode attaches a reset observer after animationend; its reset also checks top>0. Destroy unobserves observers and removes the animation listener but does not cancel deferred setup timeout. Observer state and renderer helpers belong here; no outputs, base component, local stylesheet or theme module. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: ANIMATE_ON_SCROLL_METADATA.",
       "files": [
         "packages/ng/src/animate-on-scroll/index.ts",
         "packages/ng/src/animate-on-scroll/animate-on-scroll.ts"
@@ -1397,7 +1458,7 @@
           "contains": "components:"
         }
       ],
-      "relationships": [],
+      "relationships": ["package.ultimate.component-metadata.records"],
       "claims": [
         {
           "state": "implemented",

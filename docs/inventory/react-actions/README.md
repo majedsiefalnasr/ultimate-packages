@@ -60,7 +60,7 @@ explicit request. Standards: existing inventory API/schema reused, no pipeline
 or product changes, no new dependencies, English artifacts and scoped staging.
 Spec: actual props and refs read directly; native attribute inheritance is
 button-only; icon contracts, toolbar composition, local versus token styles,
-metadata absence and splitbutton theme naming are explicit. Each discovered
+metadata links and splitbutton theme naming are explicit. Each discovered
 file is owned or excluded and each public runtime/type alias accounted for.
 Deterministic byte-exact generation and preserved authorship are tested. Product
 runner failure is disclosed, not promoted to passing evidence. Owner review is

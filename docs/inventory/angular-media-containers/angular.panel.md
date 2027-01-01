@@ -10,7 +10,7 @@ Header/body/footer container with optional collapse controls and toggle events.
 
 ## Framework surface
 
-UPanel inputs header?:string, toggleable=false, collapsed=false, showHeader=true. Outputs collapsedChange:boolean, onBeforeToggle:{originalEvent:Event;collapsed:boolean}, onAfterToggle:{originalEvent:Event;collapsed:boolean}. Projection selects [header], default content and [footer]. UButton with pi pi-plus/pi-minus toggles body presence through @if; onBeforeToggle reports the current collapsed state and onAfterToggle the resulting state. The private toggledCollapsed signal overrides the input after the first toggle. uuid generates header/content IDs for aria-controls and content role=region aria-labelledby. The aria-label/controls/expanded bindings are on the u-button custom host, not the inner native button. Owned source-only panelStyleModule exports css/classes. Consumer availability is @ultimate/ng#UPanel only: the local barrel is root-reexported and package.json has no ./panel secondary entry. Selector u-panel; standalone OnPush component with ViewEncapsulation.None, componentName "panel", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers panel: panel; no scoped record is registered in packages/component-metadata/src/index.ts.
+UPanel inputs header?:string, toggleable=false, collapsed=false, showHeader=true. Outputs collapsedChange:boolean, onBeforeToggle:{originalEvent:Event;collapsed:boolean}, onAfterToggle:{originalEvent:Event;collapsed:boolean}. Projection selects [header], default content and [footer]. UButton with pi pi-plus/pi-minus toggles body presence through @if; onBeforeToggle reports the current collapsed state and onAfterToggle the resulting state. The private toggledCollapsed signal overrides the input after the first toggle. uuid generates header/content IDs for aria-controls and content role=region aria-labelledby. The aria-label/controls/expanded bindings are on the u-button custom host, not the inner native button. Owned source-only panelStyleModule exports css/classes. Consumer availability is @ultimate/ng#UPanel only: the local barrel is root-reexported and package.json has no ./panel secondary entry. Selector u-panel; standalone OnPush component with ViewEncapsulation.None, componentName "panel", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers panel: panel. Metadata: PANEL_METADATA.
 
 ## Public exports
 
@@ -41,6 +41,7 @@ package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.uix-utils.uuid (pending cross-batch)
 package.ultimate.ng.button (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

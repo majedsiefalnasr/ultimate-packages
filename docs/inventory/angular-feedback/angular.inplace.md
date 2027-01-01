@@ -10,7 +10,7 @@ Switches projected display content to an editable content template.
 
 ## Framework surface
 
-UInplace; Inputs active=false, disabled=false, preventClick=false with booleanAttribute; outputs onActivate/onDeactivate:Event|undefined. Projects [displayContent] when inactive and direct-child #content TemplateRef when active. Exported UInplaceContentContext has closeCallback:(event?:Event)=>void. Private activate(event?:Event) and deactivate(event?:Event) implement template interaction, set an internal override after first use and emit; disabled blocks both. preventClick is checked in click/callback paths, while Enter calls activate directly. Display div role=button tabindex=0 and host aria-live=polite. No separate public display/content component or factory. Standalone OnPush component, selector u-inplace, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only inplaceStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName "inplace" selects the Aura components key inplace; base initialization registers theme variables and styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.
+UInplace; Inputs active=false, disabled=false, preventClick=false with booleanAttribute; outputs onActivate/onDeactivate:Event|undefined. Projects [displayContent] when inactive and direct-child #content TemplateRef when active. Exported UInplaceContentContext has closeCallback:(event?:Event)=>void. Private activate(event?:Event) and deactivate(event?:Event) implement template interaction, set an internal override after first use and emit; disabled blocks both. preventClick is checked in click/callback paths, while Enter calls activate directly. Display div role=button tabindex=0 and host aria-live=polite. No separate public display/content component or factory. Standalone OnPush component, selector u-inplace, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only inplaceStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName "inplace" selects the Aura components key inplace; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Its style module imports @ultimate/uix-styles/inplace. Metadata: INPLACE_METADATA.
 
 ## Public exports
 
@@ -43,6 +43,8 @@ packages/ng/src/inplace/inplace.ts: export interface UInplaceContentContext
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.inplace (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -10,7 +10,7 @@ CSS grouping wrapper for adjacent action buttons; children remain independently 
 
 ## Framework surface
 
-UButtonGroup and UButtonGroupProps forward HTMLSpanElement ref. Props are children?:ReactNode and className?:string only, not arbitrary native span attributes. Renders span role=group. buttonGroupStyleModule owns inline-flex, adjoining border suppression, fixed 6px outer corners and focus stacking. No standalone hook, base factory or compound static members; children are the public composition seam. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/button-group. The manifest advertises dist entry/type paths; this does not prove a built or published package. useComponentBase from @ultimate/react-core owns cx class resolution and delegates mounting/style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is registered; no scoped style module imports @ultimate/uix-styles. Comments claiming missing shared modules are historical, not availability evidence. No dedicated button-group key in Aura registry; local CSS composes button classes. No dedicated record for this family is present in the current metadata registry; no metadata association is inferred from its name.
+UButtonGroup and UButtonGroupProps forward HTMLSpanElement ref. Props are children?:ReactNode and className?:string only, not arbitrary native span attributes. Renders span role=group. buttonGroupStyleModule owns inline-flex, adjoining border suppression, fixed 6px outer corners and focus stacking. No standalone hook, base factory or compound static members; children are the public composition seam. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/button-group. The manifest advertises dist entry/type paths; this does not prove a built or published package. useComponentBase from @ultimate/react-core owns cx class resolution and delegates mounting/style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is registered; no scoped style module imports @ultimate/uix-styles. Comments claiming missing shared modules are historical, not availability evidence. No dedicated button-group key in Aura registry; local CSS composes button classes. Metadata: BUTTON_GROUP_METADATA.
 
 ## Public exports
 
@@ -38,6 +38,7 @@ package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 react.button
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

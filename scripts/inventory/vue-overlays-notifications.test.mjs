@@ -91,16 +91,16 @@ test("every enumerated source file is owned or excluded with a reason, and nothi
   const accounted = [...ownedFiles(), ...input.dispositions.map((d) => d.path)];
   assert.deepEqual([...accounted].sort(), [...listed].sort());
   assert.equal(new Set(accounted).size, accounted.length);
-  assert.equal(listed.length, 67);
+  assert.equal(listed.length, 76);
   assert.equal(ownedFiles().length, 43);
-  assert.equal(input.dispositions.length, 24);
+  assert.equal(input.dispositions.length, 33);
   for (const d of input.dispositions) assert.ok(d.reason.length > 20, d.path);
   assert.deepEqual(
     input.dispositions
       .map((d) => d.path)
-      .filter((p) => !/\.(spec|stories)\.ts$/.test(p))
+      .filter((p) => !/\.(spec|stories)\.ts$|\.api\.mdx$/.test(p))
       .sort(),
-    ["packages/vue/src/dialog/dialog.api.mdx", "packages/vue/src/tooltip/tooltip.api.mdx"]
+    []
   );
   // Every file is a component, base, style, barrel, directive, spec, story or generated API page.
   for (const file of listed)
@@ -243,13 +243,14 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   // Portal, focus trap, ripple.
   assert.deepEqual(
     only((f) => /<UPortal/.test(dflt(f))),
-    ["dialog", "drawer", "popover", "confirm-popup"]
+    ["dialog", "drawer", "popover", "confirm-popup", "toast"]
   );
   assert.deepEqual(withTerm("rendered through UPortal"), [
     "dialog",
     "drawer",
     "popover",
     "confirm-popup",
+    "toast",
   ]);
   assert.deepEqual(
     only((f) => /<UPortal v-if="confirmation">/.test(dflt(f))),
@@ -257,7 +258,7 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   );
   assert.deepEqual(
     only((f) => /appendTo/.test(dflt(f))),
-    ["dialog", "drawer", "popover"]
+    ["dialog", "drawer", "popover", "toast"]
   );
   assert.deepEqual(
     only((f) => /v-focustrap/.test(dflt(f))),
@@ -286,7 +287,7 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   assert.ok(/callback: \(\) => this\.close\(\)/.test(dflt("drawer")));
   assert.deepEqual(
     only((f) => /tooltip/.test(f) && /Escape/.test(dflt(f))),
-    []
+    ["tooltip"]
   );
   // z-index, scroll lock, motion, ids.
   assert.deepEqual(
@@ -307,15 +308,15 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   );
   assert.deepEqual(
     only((f) => /<transition/.test(dflt(f))),
-    ["dialog"]
+    ["dialog", "toast", "message"]
   );
   assert.deepEqual(
     only((f) => /setTimeout/.test(dflt(f))),
-    ["tooltip", "toast", "message"]
+    ["tooltip", "toast", "message", "block-ui"]
   );
   assert.deepEqual(
     only((f) => /clearTimeout/.test(dflt(f))),
-    ["tooltip", "toast", "message"]
+    ["tooltip", "toast", "message", "block-ui"]
   );
   assert.deepEqual(
     only((f) => /aria-live/.test(dflt(f))),
@@ -330,7 +331,7 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   );
   assert.deepEqual(
     [live.toast, live.message, live["inline-message"]],
-    [["assertive"], ["polite"], ["polite"]]
+    [["assertive"], ["assertive"], ["polite"]]
   );
   assert.deepEqual(
     only((f) => /document\.(add|remove)EventListener/.test(dflt(f))),
@@ -376,12 +377,13 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
     "confirm-dialog": ["alertdialog"],
     "confirm-popup": ["alertdialog"],
     "dynamic-dialog": [],
-    tooltip: ["tooltip"],
+    tooltip: [],
     toast: ["alert"],
     message: ["alert"],
     "inline-message": ["alert"],
     "block-ui": [],
   });
+  assert.ok(/setAttribute\("role", "tooltip"\)/.test(dflt("tooltip")));
   assert.ok(/:role="role"/.test(dflt("dialog")));
   assert.deepEqual(
     only((f) => /aria-label/.test(dflt(f))),
@@ -417,14 +419,12 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
     ["toast", "message", "inline-message", "block-ui"]
   );
   assert.deepEqual(withTerm("inheritAttrs false with no $attrs binding"), [
-    "toast",
-    "message",
     "inline-message",
     "block-ui",
   ]);
   assert.deepEqual(
     only((f) => /\$attrs/.test(read(`${dir(f)}/${componentFile[f]}`))),
-    []
+    ["toast"]
   );
   // Event buses, composed dialog, direct DOM positioning.
   assert.deepEqual(
@@ -437,7 +437,7 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   );
   assert.deepEqual(
     only((f) => /style\.(top|left)/.test(dflt(f))),
-    ["popover", "confirm-popup", "tooltip"]
+    ["popover", "confirm-popup"]
   );
   assert.deepEqual(
     only((f) => /\.on\(/.test(dflt(f)) && !/\.off\(/.test(dflt(f))),
@@ -533,10 +533,10 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   // Entries reverted on hide: dialog (afterLeave), tooltip (hideTooltip), block-ui (unblock).
   assert.ok(/onAfterLeave\(\) \{\s*if \(this\.autoZIndex\) clearZIndex/.test(dflt("dialog")));
   assert.ok(/clearZIndex\(state\.panel\);\s*state\.panel\.remove\(\)/.test(dflt("tooltip")));
-  assert.ok(/unblock\(\) \{[\s\S]*?clearZIndex\(this\.\$refs\.mask\);/.test(dflt("block-ui")));
+  assert.ok(/removeMask\(\) \{[\s\S]*?clearZIndex\(this\.\$refs\.mask\);/.test(dflt("block-ui")));
   assert.ok(has("block-ui", "clearZIndex is not gated by autoZIndex"));
   assert.ok(has("block-ui", 'the z-index key is the string literal "modal"'));
-  assert.ok(/setZIndex\("modal", this\.\$refs\.mask/.test(dflt("block-ui")));
+  assert.ok(/setZIndex\("modal", mask,/.test(dflt("block-ui")));
   // Popover: dismissable gates only the document click; the early return skips the selfClick reset.
   assert.ok(
     /documentClickListener = \(event\) => \{\s*if \(!this\.dismissable\) return;/.test(
@@ -601,8 +601,8 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   assert.ok(has("toast", "remove(message) with the original options object removes nothing"));
   assert.ok(/entry\.life \?\? this\.life/.test(dflt("toast")));
   assert.ok(/\(message\?\.group \?\? null\) !== this\.group/.test(dflt("toast")));
-  assert.ok(!/useZIndex|Z_INDEX_KEYS|<UPortal/.test(dflt("toast")));
-  assert.ok(has("toast", "no UPortal and no useZIndex"));
+  assert.ok(/ZIndex/.test(dflt("toast")) && /<UPortal/.test(src("toast")));
+  assert.ok(has("toast", "z-index comes from ZIndex in uix-utils"));
   // Message: timer dismissal does not emit close.
   assert.ok(/this\.visible = false;\s*\}, this\.life\)/.test(dflt("message")));
   assert.ok(has("message", "timer dismissal does not emit close"));
@@ -628,7 +628,9 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   assert.ok(/mounted\(\) \{\s*if \(this\.blocked\) this\.block\(\);/.test(dflt("block-ui")));
   assert.ok(has("block-ui", "blocked at mount runs block() and emits blocked"));
   assert.ok(
-    /beforeUnmount\(\) \{\s*if \(this\.blocked\) \{[\s\S]*?\}\s*\},/.test(dflt("block-ui"))
+    /beforeUnmount\(\) \{\s*this\.clearLeave\(\);\s*this\.releaseLock\(\);\s*clearZIndex/.test(
+      dflt("block-ui")
+    )
   );
   assert.ok(has("block-ui", "unmount while blocked emits no unblocked"));
   // Dialog internals.
@@ -649,27 +651,25 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   assert.ok(
     /mouseenter/.test(tt) && /mouseleave/.test(tt) && /"focus"/.test(tt) && /"blur"/.test(tt)
   );
-  assert.ok(/updated\(el, binding\) \{\s*unbind\(el\);\s*bind\(el,/.test(tt));
-  assert.ok(has("tooltip", "updated unbinds and rebinds, which removes an open panel"));
-  assert.ok(/state\.onEnter = \(\) => \{\s*clearTimeout\(state\.hideTimer\);/.test(tt));
-  assert.ok(!/clearTimeout\(state\.showTimer\);\s*state\.showTimer =/.test(tt));
-  assert.ok(has("tooltip", "onEnter does not clear showTimer"));
+  assert.ok(/if \(isSame\(stateByElement\.get\(el\)\?\.binding, next\)\) return;/.test(tt));
+  assert.ok(has("tooltip", "updated rebinds only when the normalized binding changes"));
+  assert.ok(/clearTimeout\(state\.showTimer\);\s*state\.showTimer =/.test(tt));
+  assert.ok(has("tooltip", "Scheduling a show or a hide clears both timers"));
   assert.ok(
-    !/state\.panel\)/.test(
+    /hideTooltip\(el, state\);/.test(
       tt.slice(tt.indexOf("function showTooltip"), tt.indexOf("function hideTooltip"))
     )
   );
-  assert.ok(has("tooltip", "showTooltip does not check for an existing panel"));
-  assert.ok(/if \(binding\.autoHide === false\) return;/.test(tt));
-  assert.ok(has("tooltip", "autoHide false leaves the panel until unbind"));
+  assert.ok(has("tooltip", "showTooltip removes an open panel before creating one"));
+  assert.ok(/binding\.autoHide === false && state\.panel\?\.contains\(next\)/.test(tt));
+  assert.ok(has("tooltip", "autoHide false keeps the panel while the pointer is over it"));
   assert.ok(
     /innerHTML = binding\.value/.test(tt) && has("tooltip", "escape false assigns innerHTML")
   );
-  assert.ok(!/\.classes|cx\(/.test(tt));
-  assert.ok(has("tooltip", "never reads tooltipStyleModule.classes"));
-  assert.ok(!/u-tooltip-(right|left|top|bottom|arrow)/.test(tt));
-  assert.ok(has("tooltip", "u-tooltip-arrow and the position classes are never applied"));
-  assert.ok(/rect\.bottom \+ window\.scrollY \+ 4/.test(tt));
+  assert.ok(/const \{ classes \} = tooltipStyleModule;/.test(tt));
+  assert.ok(has("tooltip", "takes the arrow and text classes from tooltipStyleModule.classes"));
+  assert.ok(/classList\.add\(`u-tooltip-\$\{side\}`\)/.test(tt));
+  assert.ok(has("tooltip", "adds the u-tooltip-<side> class for the resolved side"));
   assert.ok(!/resize|scroll"/.test(tt.replace(/scrollY|scrollX/g, "")));
   assert.ok(has("tooltip", "No resize or scroll handling"));
 });
@@ -699,8 +699,9 @@ test("style modules, class usage and CSS rules recorded in surfaces match every 
   const result = {};
   for (const f of styled) {
     const text = style(f);
-    let css = text.match(/const css = \/\*css\*\/ `([\s\S]*?)`;/)[1];
-    if (f === "dialog") css += read("packages/uix-styles/src/dialog/index.ts");
+    const shared = ["toast", "message"].includes(f);
+    let css = shared ? "" : text.match(/const css = \/\*css\*\/ `([\s\S]*?)`;/)[1];
+    if (shared || f === "dialog") css += read(`packages/uix-styles/src/${f}/index.ts`);
     const tail = text.slice(text.indexOf("const classes"));
     const keys = [...tail.matchAll(/^ {2}(\w+):/gm)].map((m) => m[1]);
     const unusedKeys = keys.filter((k) => !new RegExp(`cx\\('${k}'`).test(src(f)));
@@ -715,7 +716,12 @@ test("style modules, class usage and CSS rules recorded in surfaces match every 
   assert.deepEqual(result["confirm-dialog"].noRule, ["u-confirmdialog"]);
   assert.deepEqual(result["confirm-popup"].noRule, ["u-confirmpopup-message"]);
   assert.deepEqual(result["dynamic-dialog"].noRule, ["u-dynamic-dialog"]);
-  for (const f of ["popover", "toast", "message", "inline-message", "block-ui"])
+  // The block-ui motion classes come from the shared base styles.
+  assert.deepEqual(result["block-ui"].noRule, [
+    "u-overlay-mask-leave-active",
+    "u-overlay-mask-enter-active",
+  ]);
+  for (const f of ["popover", "toast", "message", "inline-message"])
     assert.deepEqual(result[f].noRule, [], f);
   assert.deepEqual(
     only((f) => f !== "tooltip" && result[f].unusedKeys.length > 0),
@@ -729,20 +735,18 @@ test("style modules, class usage and CSS rules recorded in surfaces match every 
   assert.ok(
     has("dynamic-dialog", "u-dynamic-dialog") && has("dynamic-dialog", "cx('root') is never called")
   );
-  // u-overlay-mask appears only in the Angular and Vue dialog style files.
+  // Among the Vue overlay families, dialog and block-ui use the shared u-overlay-mask classes.
   assert.deepEqual(
-    readGitFiles(["packages"]).filter(
-      (p) => /\.(ts|css|mjs|json)$/.test(p) && read(p).includes("u-overlay-mask")
-    ),
-    ["packages/ng/src/dialog/dialog-style.ts", "packages/vue/src/dialog/dialog-style.ts"]
+    only((f) => /u-overlay-mask/.test(style(f))),
+    ["dialog", "block-ui"]
   );
   // Tooltip: every class has a rule in uix-styles, but the directive applies only two.
   const tcss = read("packages/uix-styles/src/tooltip/index.ts");
   for (const c of ["u-tooltip", "u-tooltip-text", "u-tooltip-arrow", "u-tooltip-right"])
     assert.ok(new RegExp(`\\.${c}(?![\\w-])`).test(tcss), c);
   assert.ok(
-    /class: "u-tooltip-text"/.test(src("tooltip")) &&
-      /class: \["u-tooltip", binding\.class\]/.test(src("tooltip"))
+    /section === "root" \? "u-tooltip" : classes\[section\]/.test(src("tooltip")) &&
+      /classList\.add\(`u-tooltip-\$\{side\}`\)/.test(src("tooltip"))
   );
   // Block UI selectors in order and positions.
   const blockCss = style("block-ui").match(/const css = \/\*css\*\/ `([\s\S]*?)`;/)[1];
@@ -767,7 +771,9 @@ test("style modules, class usage and CSS rules recorded in surfaces match every 
   );
   assert.ok(has("block-ui", "The fullScreen mask is positioned fixed by the document rule"));
   // Toast stylesheet fixes z-index and position.
-  assert.ok(/\.u-toast\{position: fixed;z-index: 1200;/.test(style("toast")));
+  assert.ok(
+    /\.u-toast\{position: fixed;z-index: 1200;/.test(read("packages/uix-styles/src/toast/index.ts"))
+  );
   assert.ok(has("toast", "position: fixed and z-index 1200"));
   // Toast class resolvers return joined strings; message and inline-message return arrays.
   assert.ok(/\]\.join\(" "\)/.test(style("toast")));
@@ -778,7 +784,10 @@ test("style modules, class usage and CSS rules recorded in surfaces match every 
     []
   );
   // Computed counts quoted in surfaces.
-  assert.equal([...style("toast").matchAll(/dt\('toast\./g)].length > 0, true);
+  assert.equal(
+    [...read("packages/uix-styles/src/toast/index.ts").matchAll(/dt\('toast\./g)].length > 0,
+    true
+  );
 });
 
 test("props, defaults and conditions recorded from source hold", () => {
@@ -819,7 +828,14 @@ test("props, defaults and conditions recorded from source hold", () => {
     popover: ["dismissable = true", 'appendTo = "body"'],
     "confirm-dialog": ["group = undefined"],
     "confirm-popup": ["group = undefined"],
-    toast: ["group = null", 'position = "top-right"', "life = 3000"],
+    toast: [
+      "group = null",
+      'position = "top-right"',
+      "life = 3000",
+      'appendTo = "self"',
+      "baseZIndex = 0",
+      "autoZIndex = true",
+    ],
     message: [
       'severity = "info"',
       "closable = false",
@@ -855,10 +871,7 @@ test("props, defaults and conditions recorded from source hold", () => {
   // Tooltip binding defaults.
   const tt = src("tooltip");
   assert.ok(
-    /return \{ value, escape: true, showDelay: 0, hideDelay: 0, autoHide: true \}/.test(tt) &&
-      /escape: true,\s*showDelay: 0,\s*hideDelay: 0,\s*autoHide: true,\s*\.\.\.value,\s*value: value\?\.value \?\? "",/.test(
-        tt
-      )
+    /escape: true,\s*fitContent: true,\s*autoHide: true,\s*showDelay: 0,\s*hideDelay: 0,/.test(tt)
   );
   for (const term of [
     "escape = true",
@@ -869,7 +882,7 @@ test("props, defaults and conditions recorded from source hold", () => {
     "fitContent",
   ])
     assert.ok(has("tooltip", term), term);
-  assert.ok(/binding\.fitContent === false \? undefined : "fit-content"/.test(tt));
+  assert.ok(/fitContent/.test(tt));
   assert.ok(/binding\.id \?\? uuid\("u_tooltip"\)/.test(tt));
   // Dialog conditions.
   const d = csrc("dialog");
@@ -908,12 +921,7 @@ test("props, defaults and conditions recorded from source hold", () => {
   );
   assert.ok(has("dialog", "event facts list update:visible, show and hide and omit after-hide"));
   const tm = "packages/component-metadata/src/records/tooltip.ts";
-  assert.ok(read(tm).includes("tooltip.ts:150-161"));
-  assert.equal(lineOf("packages/vue/src/tooltip/tooltip.ts", "  hooks: {"), 167);
-  assert.ok(
-    has("tooltip", "hooks block starts at line 167") && has("tooltip", "tooltip.ts:150-161")
-  );
-  assert.ok(has("tooltip", "events: [] matches the absence of emits in a directive"));
+  assert.ok(read(tm).includes("events: []"));
 });
 
 test("foundation, theme, metadata and external links follow source and ticket boundaries", () => {
@@ -955,23 +963,23 @@ test("foundation, theme, metadata and external links follow source and ticket bo
     "inline-message",
     "block-ui",
   ]);
-  // Metadata records exist for dialog and tooltip only.
+  // Every family has a metadata record.
   const withMetadata = families.filter((f) =>
     existsSync(`packages/component-metadata/src/records/${f}.ts`)
   );
-  assert.deepEqual(withMetadata, ["dialog", "tooltip"]);
+  assert.deepEqual(withMetadata, families);
   assert.deepEqual(
     only((f) => by(f).relationships.includes("package.ultimate.component-metadata.records")),
     withMetadata
   );
-  // uix-styles has entries for dialog and tooltip only, and exactly those are imported.
+  // uix-styles has entries for four families, and exactly those are imported.
   const styleDirs = families.filter((f) => existsSync(`packages/uix-styles/src/${f}/index.ts`));
-  assert.deepEqual(styleDirs, ["dialog", "tooltip"]);
+  assert.deepEqual(styleDirs, ["dialog", "tooltip", "toast", "message"]);
   assert.deepEqual(
     only((f) =>
       ownedFiles().some((p) => p.startsWith(dir(f)) && /@ultimate\/uix-styles/.test(code(read(p))))
     ),
-    ["dialog", "tooltip"]
+    ["dialog", "tooltip", "toast", "message"]
   );
   assert.deepEqual(withTerm("has no @ultimate/uix-styles entry"), [
     "drawer",
@@ -979,8 +987,6 @@ test("foundation, theme, metadata and external links follow source and ticket bo
     "confirm-dialog",
     "confirm-popup",
     "dynamic-dialog",
-    "toast",
-    "message",
     "inline-message",
     "block-ui",
   ]);
@@ -1007,13 +1013,14 @@ test("foundation, theme, metadata and external links follow source and ticket bo
     "confirm-popup": ["@ultimate/uix-utils/escape", "@ultimate/vue-core"],
     "dynamic-dialog": ["../dialog/Dialog.vue", "@ultimate/vue-core"],
     tooltip: [
+      "@ultimate/uix-styled",
       "@ultimate/uix-styles/tooltip",
       "@ultimate/uix-utils/dom",
       "@ultimate/uix-utils/uuid",
       "@ultimate/vue-core",
     ],
-    toast: ["@ultimate/vue-core"],
-    message: ["@ultimate/vue-core"],
+    toast: ["@ultimate/uix-styles/toast", "@ultimate/uix-utils", "@ultimate/vue-core"],
+    message: ["@ultimate/uix-styles/message", "@ultimate/vue-core"],
     "inline-message": ["@ultimate/vue-core"],
     "block-ui": ["@ultimate/vue-core"],
   });
@@ -1055,6 +1062,10 @@ test("foundation, theme, metadata and external links follow source and ticket bo
     "@ultimate/uix-utils/uuid": "package.ultimate.uix-utils.uuid",
     "@ultimate/uix-styles/dialog": "package.ultimate.uix-styles.dialog",
     "@ultimate/uix-styles/tooltip": "package.ultimate.uix-styles.tooltip",
+    "@ultimate/uix-styles/toast": "package.ultimate.uix-styles.toast",
+    "@ultimate/uix-styles/message": "package.ultimate.uix-styles.message",
+    "@ultimate/uix-styled": "package.ultimate.uix-styled",
+    "@ultimate/uix-utils": "package.ultimate.uix-utils",
     "../ripple": "package.ultimate.vue.ripple",
     "../dialog/Dialog.vue": "package.ultimate.vue.dialog",
   };

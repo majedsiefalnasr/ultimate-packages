@@ -10,7 +10,7 @@ Load and render an accumulating sequence of data items.
 
 ## Framework surface
 
-UDataScrollerProps<T> exposes value, rows, inline, lazy, loader, buffer, scrollHeight, header, footer, itemTemplate, emptyMessage, onLazyLoad and className. UDataScrollerRef exposes load and reset, and UDataScrollerLazyLoadEvent supplies first and rows. UDataScroller loads an accumulating slice, or delegates lazy loading through the callback; loader disables its scroll listener. It does not compose UScroller. dataScrollerStyleModule supplies local CSS and classes. dataScrollerStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/data-scroller expose the same named barrel surface; declared dist artifacts do not prove publication. Aura has no matching family registration at this revision. No dedicated component-metadata record exists for this family at the inspected revision. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.
+UDataScrollerProps<T> exposes value, rows, inline, lazy, loader, buffer, scrollHeight, header, footer, itemTemplate, emptyMessage, onLazyLoad and className. UDataScrollerRef exposes load and reset, and UDataScrollerLazyLoadEvent supplies first and rows. UDataScroller loads an accumulating slice, or delegates lazy loading through the callback; loader disables its scroll listener. It does not compose UScroller. dataScrollerStyleModule supplies local CSS and classes. dataScrollerStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/data-scroller expose the same named barrel surface; declared dist artifacts do not prove publication. Aura has no matching family registration at this revision. Prime mentions in source comments are provenance context only; no parity or gap judgment is made. Metadata: DATA_SCROLLER_METADATA.
 
 ## Public exports
 
@@ -44,6 +44,7 @@ package.json: "test:scripts": "node --test scripts/provenance/*.test.mjs"
 package.ultimate.react.data-scroller → [react.data-scroller](react.data-scroller.md) (reconciled family alias)
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

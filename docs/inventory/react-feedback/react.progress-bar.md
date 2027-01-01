@@ -10,7 +10,7 @@ Displays a determinate or indeterminate progress indicator.
 
 ## Framework surface
 
-UProgressBar is forwardRef<HTMLDivElement>; UProgressBarProps value (number or null, no default), showValue=true, unit="%", mode="determinate" or "indeterminate", displayValueTemplate, color, className, unstyled, pt (root, value, label, container), ptOptions, and native div attributes. The label is hidden without a value; the determinate fill is value percent wide, with no inline width without a value. Indeterminate mode renders a container around the value. role=progressbar with min 0, max 100 and aria-valuenow whenever value is set. CSS comes from @ultimate/uix-styles/progressbar; componentName "progressbar". No per-instance dt (ADR-085).
+UProgressBar is forwardRef<HTMLDivElement>; UProgressBarProps value (number or null, no default), showValue=true, unit="%", mode="determinate" or "indeterminate", displayValueTemplate, color, className, unstyled, pt (root, value, label, container), ptOptions, and native div attributes. The label is hidden without a value; the determinate fill is value percent wide, with no inline width without a value. Indeterminate mode renders a container around the value. role=progressbar with min 0, max 100 and aria-valuenow whenever value is set. CSS comes from @ultimate/uix-styles/progressbar; componentName "progressbar". No per-instance dt (ADR-085). The style module exports progressBarStyleModule. Metadata: PROGRESS_BAR_METADATA.
 
 ## Public exports
 
@@ -35,6 +35,8 @@ packages/react/src/progress-bar/progress-bar.spec.tsx: describe(
 
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.progressbar (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

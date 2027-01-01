@@ -10,7 +10,7 @@ Icon-adornment wrapper pair positioned by CSS around a slotted input.
 
 ## Framework surface
 
-UIconField (IconField.vue) and UInputIcon (InputIcon.vue) with createBaseIconField (BaseIconField.ts) and createBaseInputIcon (BaseInputIcon.ts), plus iconFieldStyleModule and inputIconStyleModule (icon-field-style.ts). Base chain: createBaseComponent directly (componentNames iconfield and inputicon); both declare no props and no emits, and there is no iconPosition prop. Both set inheritAttrs: false and bind ptmi('root') on the root. UIconField is a root div rendering the default slot; UInputIcon is a root span rendering the default slot with aria-hidden="true" placed before the bound attributes, so an aria-hidden attribute or a pt entry replaces it. Leading or trailing placement is resolved by .u-input-icon:first-child and :last-child CSS against DOM order, and the padding rules key on u-inputtext and p-inputwrapper through the shared @ultimate/uix-styles/iconfield module (ADR-082, ADR-091). inputIconStyleModule has an empty css string; the shared CSS lives in iconFieldStyleModule. The Aura registry key for this family is iconfield; there is no inputicon key.
+UIconField (IconField.vue) and UInputIcon (InputIcon.vue) with createBaseIconField (BaseIconField.ts) and createBaseInputIcon (BaseInputIcon.ts), plus iconFieldStyleModule and inputIconStyleModule (icon-field-style.ts). Base chain: createBaseComponent directly (componentNames iconfield and inputicon); both declare no props and no emits, and there is no iconPosition prop. Both set inheritAttrs: false and bind ptmi('root') on the root. UIconField is a root div rendering the default slot; UInputIcon is a root span rendering the default slot with aria-hidden="true" placed before the bound attributes, so an aria-hidden attribute or a pt entry replaces it. Leading or trailing placement is resolved by .u-input-icon:first-child and :last-child CSS against DOM order, and the padding rules key on u-inputtext and p-inputwrapper through the shared @ultimate/uix-styles/iconfield module (ADR-082, ADR-091). inputIconStyleModule has an empty css string; the shared CSS lives in iconFieldStyleModule. The Aura registry key for this family is iconfield; there is no inputicon key. Metadata: ICON_FIELD_METADATA.
 
 ## Public exports
 
@@ -49,6 +49,8 @@ package.ultimate.vue.icon-field → [vue.icon-field](vue.icon-field.md) (reconci
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.iconfield (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

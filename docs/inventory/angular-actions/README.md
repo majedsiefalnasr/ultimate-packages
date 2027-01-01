@@ -54,6 +54,5 @@ Standards: reuse the existing public inventory seam; no new dependency, product
 change, API migration or unrelated files. Fixed generated whitespace so Prettier
 and byte-exact generation agree. Spec: every scoped source has one ownership or
 reasoned disposition; source-only declarations and toolbar composition are
-interpreted; public aliases, local/shared styling, actual theme keys and the
-button-only metadata association are distinguished. No parity/gap classifications.
+interpreted; public aliases, local/shared styling, actual theme keys and the metadata associations are distinguished. No parity/gap classifications.
 Owner review remains separate from this implementation review.

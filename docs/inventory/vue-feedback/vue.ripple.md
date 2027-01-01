@@ -10,7 +10,7 @@ Adds a ripple effect through a Vue directive.
 
 ## Framework surface
 
-v-ripple registered as rippleDirective. Directive value: optional RippleBindingValue { pt, ptOptions } applied to the ink (root section) when it is created. Gated by ultimateConfig.ripple (off by default). Adds host class u-ripple and data-u-ripple, appends an aria-hidden ink span, listens for mousedown and clears the active state on animationend or after 401ms. Registers the shared ripple CSS through ripple-style. Component props/emits/slots: not applicable; this is a directive.
+v-ripple registered as rippleDirective. Directive value: optional RippleBindingValue { pt, ptOptions } applied to the ink (root section) when it is created. Gated by ultimateConfig.ripple (off by default). Adds host class u-ripple and data-u-ripple, appends an aria-hidden ink span, listens for mousedown and clears the active state on animationend or after 401ms. Registers the shared ripple CSS through ripple-style. Component props/emits/slots: not applicable; this is a directive. Its style module imports @ultimate/uix-styles/ripple. Metadata: RIPPLE_METADATA.
 
 ## Public exports
 
@@ -32,6 +32,8 @@ packages/vue/src/ripple/index.ts: export
 package.ultimate.vue.ripple → [vue.ripple](vue.ripple.md) (reconciled family alias)
 package.ultimate.vue-core.directive (pending cross-batch)
 package.ultimate.uix-utils.dom (pending cross-batch)
+package.ultimate.uix-styles.ripple (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

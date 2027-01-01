@@ -10,7 +10,7 @@ Provides a scroll-to-top button after a threshold.
 
 ## Framework surface
 
-UScrollTop is forwardRef<HTMLButtonElement>; UScrollTopProps target="window" or "parent", threshold=400, behavior="smooth" or "auto", buttonAriaLabel="Scroll to top", onShow, onHide, className. Initially hidden; visibility changes on scroll only when position exceeds threshold. Parent target uses a hidden reference span. Click invokes target.scroll({top:0,behavior}). Composes UButton and useZIndex; effect sets overlay z-index on show, while a hidden conditional ref may be null on hide and no explicit unmount clear exists. scrollTopStyleModule is source-only. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt.
+UScrollTop is forwardRef<HTMLButtonElement>; UScrollTopProps target="window" or "parent", threshold=400, behavior="smooth" or "auto", buttonAriaLabel="Scroll to top", onShow, onHide, className. Initially hidden; visibility changes on scroll only when position exceeds threshold. Parent target uses a hidden reference span. Click invokes target.scroll({top:0,behavior}). Composes UButton and useZIndex; effect sets overlay z-index on show, while a hidden conditional ref may be null on hide and no explicit unmount clear exists. scrollTopStyleModule is source-only. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt. Metadata: SCROLL_TOP_METADATA.
 
 ## Public exports
 
@@ -36,6 +36,7 @@ packages/react/src/scroll-top/scroll-top.spec.tsx: describe(
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.zindex (pending cross-batch)
 package.ultimate.react.button (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

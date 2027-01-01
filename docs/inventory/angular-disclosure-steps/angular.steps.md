@@ -10,7 +10,7 @@ Flat workflow progress indicator with optional command and router selection.
 
 ## Framework surface
 
-USteps (u-steps) extends UBaseComponent. Inputs include model (UStepsItem[] = []), activeIndex (0), readonly (true), styleClass, style and inherited dt and unstyled. UStepsItem extends UMenuItem with styleClass and style for each rendered li. Native attributes stay on the host. The internal link template renders the original one-based model number and label. The longest matching visible routerLink determines aria-current. With a router and no match, activeIndex applies only to a plain step. Enabled links use roving focus with ArrowLeft, ArrowRight, Home and End. Enter and Space activate the link. A writable selection emits onSelect and invokes item.command with originalEvent, item and index. The stepsStyleModule adapter imports the shared Steps CSS.
+USteps (u-steps) extends UBaseComponent. Inputs include model (UStepsItem[] = []), activeIndex (0), readonly (true), styleClass, style and inherited dt and unstyled. UStepsItem extends UMenuItem with styleClass and style for each rendered li. Native attributes stay on the host. The internal link template renders the original one-based model number and label. The longest matching visible routerLink determines aria-current. With a router and no match, activeIndex applies only to a plain step. Enabled links use roving focus with ArrowLeft, ArrowRight, Home and End. Enter and Space activate the link. A writable selection emits onSelect and invokes item.command with originalEvent, item and index. The stepsStyleModule adapter imports the shared Steps CSS. Its style module imports @ultimate/uix-styles/steps. Metadata: STEPS_METADATA.
 
 ## Public exports
 

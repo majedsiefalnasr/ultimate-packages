@@ -10,7 +10,7 @@ Displays circular progress indication.
 
 ## Framework surface
 
-Props: strokeWidth (string, default "2"), fill (string, default "none"), animationDuration (string, default "2s"), ariaLabel (string, default null), plus inherited pt, ptOptions, unstyled and dt. pt covers root, spin and circle. CSS comes from @ultimate/uix-styles/progressspinner. Emits: none. Slots: none.
+Props: strokeWidth (string, default "2"), fill (string, default "none"), animationDuration (string, default "2s"), ariaLabel (string, default null), plus inherited pt, ptOptions, unstyled and dt. pt covers root, spin and circle. CSS comes from @ultimate/uix-styles/progressspinner. Emits: none. Slots: none. Metadata: PROGRESS_SPINNER_METADATA.
 
 ## Public exports
 
@@ -35,6 +35,8 @@ packages/vue/src/progress-spinner/index.ts: export
 package.ultimate.vue.progress-spinner → [vue.progress-spinner](vue.progress-spinner.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
+package.ultimate.uix-styles.progressspinner (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

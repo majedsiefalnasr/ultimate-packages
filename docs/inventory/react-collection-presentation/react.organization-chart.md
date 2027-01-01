@@ -10,7 +10,7 @@ Render a hierarchy of labelled nodes as an expandable tree with optional single 
 
 ## Framework surface
 
-UOrganizationChart renders UOrganizationChartProps: value (OrganizationChartNodeData[]), selectionMode (SelectionMode type imported from @ultimate/uix-data), selection (a node, an array of nodes or null), onSelectionChange and className, inside a div with role tree, aria-label Organization chart and aria-multiselectable for multiple. OrganizationChartNodeData has optional label, className, expanded, selectable and children. The internal non-exported OrganizationChartNode keeps local expanded state initialised from node.expanded, renders role treeitem with aria-expanded and aria-selected, and a toggle button with aria-label "Toggle <label>" showing + or -; children render in a role group. Selection is by node identity: single mode toggles one node or null, multiple mode adds or removes the node in an array; Enter and Space select, nodes with selectable false are skipped, and nodes are keyed by index. organizationChartStyleModule is the local StyleModule using useComponentBase with componentName organization-chart. The root barrel and the family subpath expose the same named surface; declared dist paths do not establish publication. The style module is a source-only local StyleModule exported from its style file and not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision; the Aura organization-chart preset is registered through packages/themes/src/presets/aura/organization-chart.ts. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.
+UOrganizationChart renders UOrganizationChartProps: value (OrganizationChartNodeData[]), selectionMode (SelectionMode type imported from @ultimate/uix-data), selection (a node, an array of nodes or null), onSelectionChange and className, inside a div with role tree, aria-label Organization chart and aria-multiselectable for multiple. OrganizationChartNodeData has optional label, className, expanded, selectable and children. The internal non-exported OrganizationChartNode keeps local expanded state initialised from node.expanded, renders role treeitem with aria-expanded and aria-selected, and a toggle button with aria-label "Toggle <label>" showing + or -; children render in a role group. Selection is by node identity: single mode toggles one node or null, multiple mode adds or removes the node in an array; Enter and Space select, nodes with selectable false are skipped, and nodes are keyed by index. organizationChartStyleModule is the local StyleModule using useComponentBase with componentName organization-chart. The root barrel and the family subpath expose the same named surface; declared dist paths do not establish publication. The style module is a source-only local StyleModule exported from its style file and not from the family barrel. The Aura organization-chart preset is registered through packages/themes/src/presets/aura/organization-chart.ts. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Exports UOrganizationChartNodeEvent, UOrganizationChartTogglerIconOptions, and UOrganizationChartRef. Its style module imports @ultimate/uix-styles/organizationchart. Metadata: ORGANIZATION_CHART_METADATA.
 
 ## Public exports
 
@@ -20,6 +20,12 @@ UOrganizationChart renders UOrganizationChartProps: value (OrganizationChartNode
 @ultimate/react/organization-chart#UOrganizationChartProps
 @ultimate/react#OrganizationChartNodeData
 @ultimate/react/organization-chart#OrganizationChartNodeData
+@ultimate/react#UOrganizationChartNodeEvent
+@ultimate/react#UOrganizationChartTogglerIconOptions
+@ultimate/react#UOrganizationChartRef
+@ultimate/react/organization-chart#UOrganizationChartNodeEvent
+@ultimate/react/organization-chart#UOrganizationChartTogglerIconOptions
+@ultimate/react/organization-chart#UOrganizationChartRef
 
 ## Owned source and evidence
 
@@ -33,7 +39,7 @@ packages/react/src/organization-chart/organization-chart.tsx: componentName: "or
 packages/react/src/index.ts: export * from "./organization-chart";
 packages/react/package.json: "./organization-chart": {
 packages/react/src/organization-chart/organization-chart-style.ts: export const organizationChartStyleModule
-packages/react/src/organization-chart/organization-chart.tsx: export function UOrganizationChart
+packages/react/src/organization-chart/organization-chart.tsx: export const UOrganizationChart = React.forwardRef<UOrganizationChartRef, UOrganizationChartProps>(
 packages/react-core/src/base/component-base.ts: import { useComponentStyle } from "../styling/use-component-style";
 packages/themes/src/presets/aura/index.ts: organizationchart: organizationChart,
 .github/workflows/ci.yml: run: pnpm run test
@@ -47,6 +53,8 @@ package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.uix-data.root (pending cross-batch)
+package.ultimate.uix-styles.organizationchart (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

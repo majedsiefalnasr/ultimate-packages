@@ -10,7 +10,7 @@ Container for a projected label and control using the inline top-aligned label l
 
 ## Framework surface
 
-Component selector u-ifta-label; standalone, OnPush, ViewEncapsulation.None; extends UBaseComponent; template projects content; no own inputs or outputs. Host class cx('root') = 'u-ifta-label'. The root is bound through the UBind host directive (ptms host and root in ngAfterViewChecked) and the component provides itself as U_PARENT_INSTANCE. componentName iftalabel; Theme identity iftalabel matches the Aura components registry. The style module is the shared @ultimate/uix-styles/iftalabel module (ADR-082, ADR-092) plus one Angular-only rule, .u-ifta-label:has(.ng-invalid.ng-dirty) label; it selects descendants by the classes the siblings emit (u-inputtext, u-textarea, u-input-icon, p-invalid and p-inputwrapper-focus). No component emits p-inputwrapper-focus yet, so the focus colour reaches plain inputs and textareas only. Public API: UIftaLabel (class). Owned source-only declaration: iftaLabelStyleModule (no class-parameter interface). Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier; it extends UBaseComponent so it inherits dt, unstyled and pt. No dedicated component-metadata record exists in the current records directory. Also exposed via @ultimate/ng/ifta-label. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.
+Component selector u-ifta-label; standalone, OnPush, ViewEncapsulation.None; extends UBaseComponent; template projects content; no own inputs or outputs. Host class cx('root') = 'u-ifta-label'. The root is bound through the UBind host directive (ptms host and root in ngAfterViewChecked) and the component provides itself as U_PARENT_INSTANCE. componentName iftalabel; Theme identity iftalabel matches the Aura components registry. The style module is the shared @ultimate/uix-styles/iftalabel module (ADR-082, ADR-092) plus one Angular-only rule, .u-ifta-label:has(.ng-invalid.ng-dirty) label; it selects descendants by the classes the siblings emit (u-inputtext, u-textarea, u-input-icon, p-invalid and p-inputwrapper-focus). No component emits p-inputwrapper-focus yet, so the focus colour reaches plain inputs and textareas only. Public API: UIftaLabel (class). Owned source-only declaration: iftaLabelStyleModule (no class-parameter interface). Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier; it extends UBaseComponent so it inherits dt, unstyled and pt. Also exposed via @ultimate/ng/ifta-label. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Metadata: IFTA_LABEL_METADATA.
 
 ## Public exports
 
@@ -38,6 +38,8 @@ packages/ng/package.json: "test": "ng test --project=ng"
 package.ultimate.ng.ifta-label → [angular.ifta-label](angular.ifta-label.md) (reconciled family alias)
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.iftalabel (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

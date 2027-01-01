@@ -10,7 +10,7 @@ Displays a spinning progress indicator.
 
 ## Framework surface
 
-UProgressSpinner is forwardRef<UProgressSpinnerRef> with handle { props, getElement }; UProgressSpinnerProps strokeWidth="2", fill="none", animationDuration="2s", ariaLabel, unstyled, pt, ptOptions, plus native div attributes. A busy progressbar contains an SVG circle; animationDuration applies to the SVG; pt covers root, spin and circle. progressSpinnerStyleModule is source-only classes plus the shared @ultimate/uix-styles/progressspinner CSS (100px, four-colour dt() tokens), styled through useComponentBase.
+UProgressSpinner is forwardRef<UProgressSpinnerRef> with handle { props, getElement }; UProgressSpinnerProps strokeWidth="2", fill="none", animationDuration="2s", ariaLabel, unstyled, pt, ptOptions, plus native div attributes. A busy progressbar contains an SVG circle; animationDuration applies to the SVG; pt covers root, spin and circle. progressSpinnerStyleModule is source-only classes plus the shared @ultimate/uix-styles/progressspinner CSS (100px, four-colour dt() tokens), styled through useComponentBase. Metadata: PROGRESS_SPINNER_METADATA.
 
 ## Public exports
 
@@ -37,6 +37,8 @@ packages/react/src/progress-spinner/progress-spinner.spec.tsx: describe(
 
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.progressspinner (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

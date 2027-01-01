@@ -10,7 +10,7 @@ Multiple proportional meter segments with a legend.
 
 ## Framework surface
 
-UMeterGroup; inputs value:UMeterItem[]=[], min=0, max=100, orientation="horizontal"|"vertical", labelPosition="start"|"end" (default end), labelOrientation="horizontal"|"vertical" (default horizontal), plus inherited dt, unstyled, pt and ptOptions. Templates #label, #meter, #icon, #start and #end. The host carries role=meter and the range attributes; aria-valuenow is the sum scaled to min/max. #meter runs for every item; the default segment only for positive values. percentages is the cumulative raw sum. A vertical meter fixes its host height after the first render. No outputs. componentName "metergroup" selects the Aura key metergroup.
+UMeterGroup; inputs value:UMeterItem[]=[], min=0, max=100, orientation="horizontal"|"vertical", labelPosition="start"|"end" (default end), labelOrientation="horizontal"|"vertical" (default horizontal), plus inherited dt, unstyled, pt and ptOptions. Templates #label, #meter, #icon, #start and #end. The host carries role=meter and the range attributes; aria-valuenow is the sum scaled to min/max. #meter runs for every item; the default segment only for positive values. percentages is the cumulative raw sum. A vertical meter fixes its host height after the first render. No outputs. componentName "metergroup" selects the Aura key metergroup. The style module exports meterGroupStyleModule. Metadata: METER_GROUP_METADATA.
 
 ## Public exports
 
@@ -43,6 +43,7 @@ packages/ng/src/meter-group/meter-group.ts: export interface UMeterItem
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

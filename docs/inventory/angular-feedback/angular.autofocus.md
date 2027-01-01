@@ -10,7 +10,7 @@ Optionally focuses a host or first focusable descendant after view initializatio
 
 ## Framework surface
 
-UAutoFocus; Selector [uAutoFocus]; autofocus:boolean=false aliases uAutoFocus with booleanAttribute. Writes the native autofocus attribute, browser-guards deferred focus, chooses first focusable descendant or host, and sets its internal focused flag. No outputs, forms provider, base component or local style module; deferred timer is not explicitly cancelled on destroy. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.
+UAutoFocus; Selector [uAutoFocus]; autofocus:boolean=false aliases uAutoFocus with booleanAttribute. Writes the native autofocus attribute, browser-guards deferred focus, chooses first focusable descendant or host, and sets its internal focused flag. No outputs, forms provider, base component or local style module; deferred timer is not explicitly cancelled on destroy. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: AUTO_FOCUS_METADATA.
 
 ## Public exports
 
@@ -37,6 +37,7 @@ packages/uix-utils/src/dom/index.ts: export
 ## Relationships
 
 package.ultimate.uix-utils.dom (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

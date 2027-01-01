@@ -10,7 +10,7 @@ Button that scrolls the window or its parent to the top.
 
 ## Framework surface
 
-UScrollTop; Inputs target:"window"|"parent"="window", threshold:number=400 (numberAttribute), behavior:"auto"|"smooth"="smooth", buttonAriaLabel:string="Scroll to top"; outputs onShow/onHide:void. Composes real UButton. The template's protected onClick() scrolls the selected target; there is no public scrollToTop method. Listener installed on init; visibility checks scroll position > threshold after scroll events, without an initial scroll-position check. An effect emits initial onHide and subsequent visibility events and queues overlay ZIndex.set. Destroy removes the scroll listener. ngOnInit overrides the base without calling super.ngOnInit, so inherited style registration is not invoked there. Local structural style uses componentName "scroll-top", which has no Aura component key. Standalone OnPush component, selector u-scroll-top, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only scrollTopStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is root-only; the package manifest has no ./scroll-top export.
+UScrollTop; Inputs target:"window"|"parent"="window", threshold:number=400 (numberAttribute), behavior:"auto"|"smooth"="smooth", buttonAriaLabel:string="Scroll to top"; outputs onShow/onHide:void. Composes real UButton. The template's protected onClick() scrolls the selected target; there is no public scrollToTop method. Listener installed on init; visibility checks scroll position > threshold after scroll events, without an initial scroll-position check. An effect emits initial onHide and subsequent visibility events and queues overlay ZIndex.set. Destroy removes the scroll listener. ngOnInit overrides the base without calling super.ngOnInit, so inherited style registration is not invoked there. Local structural style uses componentName "scroll-top", which has no Aura component key. Standalone OnPush component, selector u-scroll-top, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only scrollTopStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. Consumer availability is root-only; the package manifest has no ./scroll-top export. Metadata: SCROLL_TOP_METADATA.
 
 ## Public exports
 
@@ -43,6 +43,7 @@ package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.ng.button (pending cross-batch)
 package.ultimate.uix-utils.dom (pending cross-batch)
 package.ultimate.uix-utils.zindex (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

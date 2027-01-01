@@ -10,7 +10,7 @@ Modal or non-modal dialog shell: a controlled visible input renders a mask and p
 
 ## Framework surface
 
-Selector u-dialog; componentName dialog; extends UBaseComponent. Inputs: visible (false), header, closable (true), closeOnEscape (true), modal (true) and role ('dialog' or 'alertdialog', default 'dialog'). Outputs: visibleChange (boolean), onShow and onHide. Injects ComponentIdGenerator without a default: the app must provide it (ng-core ComponentIdGenerator has no providedIn), otherwise construction throws NullInjectorError. The aria-labelledby id is `${next('u_dialog')}_header`. Template: while renderMask is true a mask div with uOverlay (appendTo body) wraps a root div carrying [attr.role], [attr.aria-modal]=modal() and aria-labelledby only when header is set; inside it a uFocusTrap div bound with [uFocusTrapDisabled]=!modal(). The header block, including the title span and the close button, is rendered only inside @if (header()), so with no header there is no close button even when closable is true. The footer div is always rendered and projects [dialogFooter]. visibleChange is the only close channel: close() and the Escape callback emit visibleChange(false); the component never sets visible itself, so the consumer controls it. There is no mask-click dismissal, and no drag, resize, maximize or position input. Visibility effect: on the server it only mirrors visible into renderMask. In the browser every run calls syncEscapeRegistration (displayOrderRegistry plus escapeRegistry.register with ESCAPE_PRIORITIES.DIALOG, whose callback emits visibleChange(false) only when closeOnEscape is true, so only the highest-ordered registered dialog receives Escape) and syncScrollLock (scroll lock: scrollLockRegistry.register while visible, unregister otherwise, with a Math.random id). On opening it records document.activeElement, sets renderMask and, after the next render, runs an enter motion (createMotion name u-dialog, onShow emitted when it resolves unless destroyed; onShow is emitted immediately when no root element exists). On closing it runs the leave motion (renderMask is cleared immediately when no motion instance exists, otherwise after it resolves unless destroyed), restores focus to the recorded element and emits onHide synchronously, before the leave motion finishes. The dialog does not move focus into itself when opened; focus entry is left to the content, and the focus trap only wraps Tab at the edges (ng-core, not read here beyond its call site). ngOnDestroy unregisters escape and display order if registered and always calls scrollLockRegistry.unregister; destroyRef.onDestroy only sets a destroyed flag. Style module: dialog-style.ts imports the CSS from @ultimate/uix-styles/dialog and exports DialogClassesParams ({modal?}) and dialogStyleModule; the classes object names resizeHandle (p-resizable-handle) and pcMaximizeButton that this template does not render. Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./dialog manifest subpath and no packages/ng/dialog secondary entry-point directory. Metadata: DIALOG_METADATA exists in packages/component-metadata/src/records/dialog.ts with this component as its source path, and dialog.api.mdx is a generated page excluded from this record's files. Aura registry key: dialog.
+Selector u-dialog; componentName dialog; extends UBaseComponent. Inputs: visible (false), header, closable (true), closeOnEscape (true), modal (true) and role ('dialog' or 'alertdialog', default 'dialog'). Outputs: visibleChange (boolean), onShow and onHide. The inherited pt and ptOptions inputs exist but this template applies no pass-through section; dt and unstyled are inherited from UBaseComponent. Injects ComponentIdGenerator without a default: the app must provide it (ng-core ComponentIdGenerator has no providedIn), otherwise construction throws NullInjectorError. The aria-labelledby id is `${next('u_dialog')}_header`. Template: while renderMask is true a mask div with uOverlay (appendTo body) wraps a root div carrying [attr.role], [attr.aria-modal]=modal() and aria-labelledby only when header is set; inside it a uFocusTrap div bound with [uFocusTrapDisabled]=!modal(). The header block, including the title span and the close button, is rendered only inside @if (header()), so with no header there is no close button even when closable is true. The footer div is always rendered and projects [dialogFooter]. visibleChange is the only close channel: close() and the Escape callback emit visibleChange(false); the component never sets visible itself, so the consumer controls it. There is no mask-click dismissal, and no drag, resize, maximize or position input. Visibility effect: on the server it only mirrors visible into renderMask. In the browser every run calls syncEscapeRegistration (displayOrderRegistry plus escapeRegistry.register with ESCAPE_PRIORITIES.DIALOG, whose callback emits visibleChange(false) only when closeOnEscape is true, so only the highest-ordered registered dialog receives Escape) and syncScrollLock (scroll lock: scrollLockRegistry.register while visible, unregister otherwise, with a Math.random id). On opening it records document.activeElement, sets renderMask and, after the next render, runs an enter motion (createMotion name u-dialog, onShow emitted when it resolves unless destroyed; onShow is emitted immediately when no root element exists). On closing it runs the leave motion (renderMask is cleared immediately when no motion instance exists, otherwise after it resolves unless destroyed), restores focus to the recorded element and emits onHide synchronously, before the leave motion finishes. The dialog does not move focus into itself when opened; focus entry is left to the content, and the ng-core uFocusTrap directive, while enabled, adds two hidden focusable sentinel spans and wraps Tab and Shift+Tab at the edges; it does not focus anything on open. close() is protected (used by the close button), not public API. ngOnDestroy unregisters escape and display order if registered and always calls scrollLockRegistry.unregister; destroyRef.onDestroy only sets a destroyed flag. Style module: dialog-style.ts imports the CSS from @ultimate/uix-styles/dialog and exports DialogClassesParams ({modal?}) and dialogStyleModule; the classes object names resizeHandle (p-resizable-handle) and pcMaximizeButton that this template does not render. Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./dialog manifest subpath and no packages/ng/dialog secondary entry-point directory. Metadata: DIALOG_METADATA exists in packages/component-metadata/src/records/dialog.ts with this component as its source path (the record's own content was not audited here); dialog.api.mdx is a generated page excluded from this record's files. Aura registry key: dialog.
 
 ## Public exports
 
@@ -40,6 +40,8 @@ packages/ng/src/dialog/index.ts: export { UDialog }
 packages/themes/src/presets/aura/index.ts:     dialog,
 .github/workflows/ci.yml: run: pnpm run test
 packages/ng/package.json: "test": "ng test --project=ng"
+packages/component-metadata/src/records/dialog.ts: packages/ng/src/dialog/dialog.ts
+.github/workflows/ci.yml: run: node --test scripts/inventory/*.test.mjs
 ```
 
 ## Relationships
@@ -56,6 +58,8 @@ package.ultimate.uix-motion.config (pending cross-batch)
 package.ultimate.uix-styles.dialog (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.ng-core.icons (pending cross-batch)
+package.ultimate.uix-styles.base (pending cross-batch)
 
 ## Verification
 
@@ -63,19 +67,19 @@ package.ultimate.themes.presets (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+    "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
   },
   {
     "state": "not-run",
     "behavior": "Bounded Angular product suite for the dialog family was not executed for this inventory.",
     "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/dialog/*.spec.ts'",
     "outcome": "not-run",
-    "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-    "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+    "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+    "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
   }

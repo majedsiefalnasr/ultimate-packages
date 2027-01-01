@@ -23,7 +23,7 @@ The root exports, manifest secondary entries and tsup inputs are checked indepen
 Reconciled `package.ultimate.vue.<family>` identities alias local records; none are deferred
 to this ticket. Foundation dependencies remain pending under #150, themes #151, metadata
 #153, ripple #142, DOM utilities #143, escape utilities #144 and shared menu CSS #146.
-Only menu has a dedicated metadata record; its Vue event model is selective (focus/blur
+Every family here has a component-metadata record, and each record links it. Menu's Vue event model is selective (focus/blur
 are not modeled). All nine Aura registry keys exist; hyphens are removed for multiword
 keys. Base/style registration provides the indirect theme dependency. Other source imports
 are linked only where used; no invented UButton, router, focus trap or motion dependencies

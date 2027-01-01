@@ -10,7 +10,7 @@ Defers child rendering until intersection.
 
 ## Framework surface
 
-UDeferredContent is a function; UDeferredContentProps children, onLoad, className. A wrapper renders immediately; IntersectionObserver loads children and calls onLoad on first intersection, disconnecting then and on cleanup. Effect depends on loaded, not onLoad; no fallback for missing IntersectionObserver. Tests mock the observer. No local style module or useComponentBase.
+UDeferredContent is a function; UDeferredContentProps children, onLoad, className. A wrapper renders immediately; IntersectionObserver loads children and calls onLoad on first intersection, disconnecting then and on cleanup. Effect depends on loaded, not onLoad; no fallback for missing IntersectionObserver. Tests mock the observer. No local style module or useComponentBase. Exports UDeferredContentRef. Metadata: DEFERRED_CONTENT_METADATA.
 
 ## Public exports
 
@@ -18,6 +18,8 @@ UDeferredContent is a function; UDeferredContentProps children, onLoad, classNam
 @ultimate/react/deferred-content#UDeferredContent
 @ultimate/react#UDeferredContentProps
 @ultimate/react/deferred-content#UDeferredContentProps
+@ultimate/react#UDeferredContentRef
+@ultimate/react/deferred-content#UDeferredContentRef
 
 ## Owned source and evidence
 
@@ -32,7 +34,7 @@ packages/react/src/deferred-content/deferred-content.spec.tsx: describe(
 
 ## Relationships
 
-None recorded.
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

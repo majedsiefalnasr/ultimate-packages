@@ -10,7 +10,7 @@ Paged media collection with item slots, navigators, indicators and optional auto
 
 ## Framework surface
 
-UCarousel and createBaseCarousel are public; source-only carouselStyleModule. Props value (readonly array, default []), page (0), numVisible (1), numScroll (1), circular (false), showIndicators and showNavigators (true), autoplayInterval (0), orientation (horizontal). Emits update:page(index) and page-change({page:index}); item slot receives {data,index}. Page prop is watched. navBackward()/navForward() stop autoplay; indicator navigation does not. Autoplay wraps at the last page regardless of circular. The translate3d item window uses region/group roles and aria-hidden. Source-only CarouselRootParams {vertical?:boolean} and CarouselIndicatorParams {active?:boolean} are style parameter interfaces. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.
+UCarousel and createBaseCarousel are public; source-only carouselStyleModule. Props value (readonly array, default []), page (0), numVisible (1), numScroll (1), circular (false), showIndicators and showNavigators (true), autoplayInterval (0), orientation (horizontal). Emits update:page(index) and page-change({page:index}); item slot receives {data,index}. Page prop is watched. navBackward()/navForward() stop autoplay; indicator navigation does not. Autoplay wraps at the last page regardless of circular. The translate3d item window uses region/group roles and aria-hidden. Source-only CarouselRootParams {vertical?:boolean} and CarouselIndicatorParams {active?:boolean} are style parameter interfaces. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: CAROUSEL_METADATA.
 
 ## Public exports
 
@@ -45,6 +45,7 @@ packages/vue/src/carousel/Carousel.vue: navBackward() {
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { inventory } from "./pilot.mjs";
 
@@ -116,14 +116,7 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
       "live-region",
       "optionIcon",
     ],
-    "tri-state-checkbox": [
-      "mixed",
-      "u-hidden-accessible",
-      "aria-live",
-      "UTimesIcon",
-      "readOnly",
-      "sibling",
-    ],
+    "tri-state-checkbox": ["mixed", "u-hidden-accessible", "aria-live", "UTimesIcon", "readOnly"],
     rating: ["stars", 'role="radio"', "1 star", "cancel", "getElement", "pointerDown"],
     slider: [
       "onSlideEnd",
@@ -163,7 +156,7 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
   for (const record of load().records)
     assert.equal(
       record.relationships.includes("package.ultimate.component-metadata.records"),
-      record.id === "react.checkbox",
+      existsSync(`packages/component-metadata/src/records/${record.id.slice("react.".length)}.ts`),
       `${record.id}: metadata link`
     );
   assert.ok(

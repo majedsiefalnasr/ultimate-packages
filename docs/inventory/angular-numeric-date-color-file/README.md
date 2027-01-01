@@ -28,10 +28,7 @@ ticket in validation: ng-core base classes and overlay (ticket 148), `ng.fluid` 
 relationships here do not complete those tickets. The Aura registry keys were checked
 against `packages/themes/src/presets/aura/index.ts`: they are `inputnumber`, `datepicker`,
 `colorpicker` and `fileupload`, which differ from the hyphenated folder and selector names.
-No component-metadata record exists for any of the four families. Only input-number has
-an `@ultimate/uix-styles` export (`inputnumber`) and is linked to it. color-picker imports
-the shared `@ultimate/uix-styles/colorpicker` module (ADR-104); the dependency is described
-in its surface and not linked, as in the choice-range Knob record. date-picker and
+Every family here has a component-metadata record, and each record links it. Input-number is linked to `@ultimate/uix-styles/inputnumber` and color-picker to `@ultimate/uix-styles/colorpicker`. The color-picker import follows ADR-104. date-picker and
 file-upload have no dedicated export, so no uix-styles relationship is linked for them.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:

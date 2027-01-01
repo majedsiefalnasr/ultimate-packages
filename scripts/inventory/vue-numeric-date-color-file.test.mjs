@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import ts from "typescript";
 import { inventory } from "./pilot.mjs";
 
@@ -245,18 +245,18 @@ test("props, emits, model, overlay, accessibility, math, upload and source-only 
   assert.ok(base("date-picker").includes("extends: createBaseInput()"));
   assert.ok(base("color-picker").includes("extends: createBaseEditableHolder({"));
   assert.ok(base("file-upload").includes("createBaseComponent({"));
-  // Aura registry keys and metadata: names differ from keys; no metadata records.
+  // Aura registry keys and metadata: names differ from keys.
   const registry = readFileSync("packages/themes/src/presets/aura/index.ts", "utf8");
-  const records = readdirSync("packages/component-metadata/src/records");
   for (const f of families) {
     const key = f.replace(/-/g, "");
     assert.ok(new RegExp(`^\\s+${key}: \\w+,$`, "m").test(registry), `${f} registry key`);
     assert.ok(by(`vue.${f}`).relationships.includes("package.ultimate.themes.presets"), f);
-    assert.ok(
-      !by(`vue.${f}`).relationships.includes("package.ultimate.component-metadata.records"),
+    assert.equal(
+      by(`vue.${f}`).relationships.includes("package.ultimate.component-metadata.records"),
+      existsSync(`packages/component-metadata/src/records/${f}.ts`),
       f
     );
-    assert.ok(!records.includes(`${f}.ts`), f);
+    assert.match(by(`vue.${f}`).surface, /Metadata: [A-Z_]+_METADATA\./, f);
     assert.ok(by(`vue.${f}`).relationships.includes("package.ultimate.vue-core.base"), f);
     assert.ok(by(`vue.${f}`).relationships.includes("package.ultimate.vue-core.styling"), f);
   }

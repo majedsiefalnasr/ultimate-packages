@@ -10,7 +10,7 @@ Display-only chain of events with a marker, connector and optional opposite and 
 
 ## Framework surface
 
-Selector u-timeline; standalone generic UTimeline<T=unknown>, OnPush, ViewEncapsulation.None, componentName "timeline", implements UBlockableUI (getBlockableElement returns the first child, else the host). Inputs value: T[]=[], align: "left"|"right"|"top"|"bottom"|"alternate"="left", layout: "vertical"|"horizontal"="vertical". No outputs. @ContentChild template references #content, #opposite and #marker receive the event as implicit context; the marker falls back to a default div and a connector renders for every event except the last. Root and sections carry data-p. pt sections event, eventOpposite, eventSeparator, eventMarker, eventConnector and eventContent are applied through the UBind host directive and ptm, with host and root applied after view checks. The style module holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082), which branches on align and layout. Consumer availability: @ultimate/ng#UTimeline, @ultimate/ng/timeline#UTimeline. Extends UBaseComponent with inherited dt and unstyled. Aura registers this component's preset through the themes package; that relationship does not prove runtime completeness.
+Selector u-timeline; standalone generic UTimeline<T=unknown>, OnPush, ViewEncapsulation.None, componentName "timeline", implements UBlockableUI (getBlockableElement returns the first child, else the host). Inputs value: T[]=[], align: "left"|"right"|"top"|"bottom"|"alternate"="left", layout: "vertical"|"horizontal"="vertical". No outputs. @ContentChild template references #content, #opposite and #marker receive the event as implicit context; the marker falls back to a default div and a connector renders for every event except the last. Root and sections carry data-p. pt sections event, eventOpposite, eventSeparator, eventMarker, eventConnector and eventContent are applied through the UBind host directive and ptm, with host and root applied after view checks. The style module holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082), which branches on align and layout. Consumer availability: @ultimate/ng#UTimeline, @ultimate/ng/timeline#UTimeline. Extends UBaseComponent with inherited dt and unstyled. Aura registers this component's preset through the themes package; that relationship does not prove runtime completeness. The style module exports timelineStyleModule. Renders custom slot templates via ngTemplateOutlet. Declares no outputs. Metadata: TIMELINE_METADATA.
 
 ## Public exports
 
@@ -37,6 +37,8 @@ packages/themes/src/presets/aura/index.ts:     timeline,
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.timeline (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

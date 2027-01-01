@@ -21,10 +21,7 @@ and, for file-upload only, `react.progress-bar` (#141), because file-upload impo
 `UProgressBar`. Links are recorded only where source supports them. The Aura registry
 (`packages/themes/src/presets/aura/index.ts`) has keys `inputnumber`, `datepicker`,
 `colorpicker` and `fileupload`; the componentNames `input-number`, `date-picker` and
-`file-upload` differ from those keys, while color-picker uses `colorpicker`. No
-component-metadata record exists for any of the four families, so no metadata relationship
-is recorded. Only color-picker imports `@ultimate/uix-styles` (`./colorpicker`); the
-dependency is described in its surface and not linked, as in the choice-range Knob record.
+`file-upload` differ from those keys, while color-picker uses `colorpicker`. Every family here has a component-metadata record, and each record links it. Only color-picker imports `@ultimate/uix-styles` (`./colorpicker`); the dependency is linked in its record.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:
 

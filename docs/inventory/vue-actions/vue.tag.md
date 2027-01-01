@@ -10,7 +10,7 @@ Status or category display with optional CSS-class icon.
 
 ## Framework surface
 
-severity, value:string|null, icon(undefined), rounded(false) props. span contains a conditional icon wrapper holding the icon slot (default: aria-hidden i) and a label default slot falling back to value. severity also accepts warning, which maps to warn (ADR-108). inheritAttrs:false; the root binds ptmi('root'), so consumer class, style and attributes reach it; the icon and label sections take pt; no own events or model interface. UTag and createBaseTag are named exports from both @ultimate/vue and @ultimate/vue/tag. createBaseTag is a public zero-argument Options-API base factory, extending createBaseComponent({componentName,styleModule}), not a Composition API hook. cx class resolution and mounted registerComponentStyle belong to vue-core, not this record. tagStyleModule and local css/classes resolvers are owned source-only style/helper/type declarations; no style subpath is advertised. CSS is the shared @ultimate/uix-styles/tag module (ADR-082, ADR-108). Aura registry has the tag token namespace. No dedicated metadata record for this family exists in the current metadata registry. Declared manifest dist entry/type paths establish intended consumer availability, not built artifacts or publication. No standalone scoped composable or directive implementation is exported.
+severity, value:string|null, icon(undefined), rounded(false) props. span contains a conditional icon wrapper holding the icon slot (default: aria-hidden i) and a label default slot falling back to value. severity also accepts warning, which maps to warn (ADR-108). inheritAttrs:false; the root binds ptmi('root'), so consumer class, style and attributes reach it; the icon and label sections take pt; no own events or model interface. UTag and createBaseTag are named exports from both @ultimate/vue and @ultimate/vue/tag. createBaseTag is a public zero-argument Options-API base factory, extending createBaseComponent({componentName,styleModule}), not a Composition API hook. cx class resolution and mounted registerComponentStyle belong to vue-core, not this record. tagStyleModule and local css/classes resolvers are owned source-only style/helper/type declarations; no style subpath is advertised. CSS is the shared @ultimate/uix-styles/tag module (ADR-082, ADR-108). Aura registry has the tag token namespace. Declared manifest dist entry/type paths establish intended consumer availability, not built artifacts or publication. No standalone scoped composable or directive implementation is exported. Metadata: TAG_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,8 @@ package.ultimate.vue.tag → [vue.tag](vue.tag.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.tag (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

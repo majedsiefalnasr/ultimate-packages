@@ -10,7 +10,7 @@ Composition pair joining projected controls and addons into one connected group.
 
 ## Framework surface
 
-Two standalone OnPush components in one file. UInputGroup selector u-input-group extends UBaseComponent, projects content, no inputs or outputs, host class u-input-group. UInputGroupAddon selector u-input-group-addon extends UBaseComponent, projects content, declares inlineStyle: Record<string, unknown>|null|undefined bound to host [style], host class u-input-group-addon. Both bind the host through the UBind host directive (ptms host and root in ngAfterViewChecked), so pt, ptOptions, unstyled and per-instance dt apply (ADR-093). componentNames inputgroup and inputgroupaddon; the Aura components registry has inputgroup but no inputgroupaddon key. The group style module owns the CSS: the shared @ultimate/uix-styles/inputgroup module (ADR-082, ADR-093), which also lays out nested .u-icon-field, .u-float-label and .u-ifta-label, plus the Angular-only rules for the u-button and u-input-mask host elements; the addon style module has empty css. Public API: UInputGroup, UInputGroupAddon (classes). Owned source-only declarations: inputGroupStyleModule, inputGroupAddonStyleModule; no class-parameter interface. Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier. No dedicated component-metadata record exists in the current records directory. Also exposed via @ultimate/ng/input-group. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.
+Two standalone OnPush components in one file. UInputGroup selector u-input-group extends UBaseComponent, projects content, no inputs or outputs, host class u-input-group. UInputGroupAddon selector u-input-group-addon extends UBaseComponent, projects content, declares inlineStyle: Record<string, unknown>|null|undefined bound to host [style], host class u-input-group-addon. Both bind the host through the UBind host directive (ptms host and root in ngAfterViewChecked), so pt, ptOptions, unstyled and per-instance dt apply (ADR-093). componentNames inputgroup and inputgroupaddon; the Aura components registry has inputgroup but no inputgroupaddon key. The group style module owns the CSS: the shared @ultimate/uix-styles/inputgroup module (ADR-082, ADR-093), which also lays out nested .u-icon-field, .u-float-label and .u-ifta-label, plus the Angular-only rules for the u-button and u-input-mask host elements; the addon style module has empty css. Public API: UInputGroup, UInputGroupAddon (classes). Owned source-only declarations: inputGroupStyleModule, inputGroupAddonStyleModule; no class-parameter interface. Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier. Also exposed via @ultimate/ng/input-group. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Metadata: INPUT_GROUP_METADATA.
 
 ## Public exports
 
@@ -47,6 +47,8 @@ package.ultimate.themes.presets (pending cross-batch)
 angular.icon-field
 angular.float-label
 angular.ifta-label
+package.ultimate.uix-styles.inputgroup (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

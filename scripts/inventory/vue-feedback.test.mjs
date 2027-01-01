@@ -223,21 +223,32 @@ test("Vue directive relationships follow actual imports and package ownership", 
   const input = load();
   const coverage = JSON.parse(readFileSync(input.ownership.path, "utf8")).ownership;
   const expected = {
-    "vue.deferred-content": ["package.ultimate.vue.deferred-content"],
+    "vue.deferred-content": [
+      "package.ultimate.vue.deferred-content",
+      "package.ultimate.component-metadata.records",
+    ],
     "vue.ripple": [
       "package.ultimate.vue.ripple",
       "package.ultimate.vue-core.directive",
       "package.ultimate.uix-utils.dom",
+      "package.ultimate.uix-styles.ripple",
+      "package.ultimate.component-metadata.records",
     ],
-    "vue.key-filter": ["package.ultimate.vue.key-filter", "package.ultimate.vue-core.directive"],
+    "vue.key-filter": [
+      "package.ultimate.vue.key-filter",
+      "package.ultimate.vue-core.directive",
+      "package.ultimate.component-metadata.records",
+    ],
     "vue.style-class": [
       "package.ultimate.vue.style-class",
       "package.ultimate.vue-core.directive",
       "package.ultimate.uix-utils.dom",
+      "package.ultimate.component-metadata.records",
     ],
     "vue.animate-on-scroll": [
       "package.ultimate.vue.animate-on-scroll",
       "package.ultimate.vue-core.directive",
+      "package.ultimate.component-metadata.records",
     ],
   };
   for (const [id, relationships] of Object.entries(expected)) {

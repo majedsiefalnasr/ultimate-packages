@@ -10,7 +10,7 @@ Content-projecting action group; adjoining borders are CSS composition, not impo
 
 ## Framework surface
 
-No own inputs or outputs; projects arbitrary content inside span role=group. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/button-group. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS and classes are local, not imported from a shared style entry. No matching Aura component registry entry; fixed local layout CSS is not a theme-token relationship. No dedicated component-metadata record exists in the current records directory. Owned source-only declarations: buttonGroupStyleModule.
+No own inputs or outputs; projects arbitrary content inside span role=group. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/button-group. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS and classes are local, not imported from a shared style entry. No matching Aura component registry entry; fixed local layout CSS is not a theme-token relationship. Owned source-only declarations: buttonGroupStyleModule. Metadata: BUTTON_GROUP_METADATA.
 
 ## Public exports
 
@@ -38,6 +38,7 @@ packages/ng/package.json: "test": "ng test --project=ng"
 package.ultimate.ng.button-group → [angular.button-group](angular.button-group.md) (reconciled family alias)
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 angular.button
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

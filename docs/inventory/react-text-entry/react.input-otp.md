@@ -10,7 +10,7 @@ Fixed-length one-time-code entry made of per-character inputs.
 
 ## Framework surface
 
-UInputOtp, UInputOtpProps and UInputOtpChangeEvent{originalEvent,value}. Props: value default empty string, length default 4, mask, integerOnly, disabled, readOnly, invalid, onChange(event), className; no native spread. forwardRef<HTMLDivElement>: the ref targets the root div, not an input. Renders length native inputs with aria-label "Character N" (Character 1..length); mask switches type to password, integerOnly sets inputMode numeric. Each input has a no-op React onChange (() => {}); state flows through onInput, key and paste handlers (paste splits across slots). Tokens are derived from value. Module helpers findNextInput/findPrevInput are not exported. inputOtpStyleModule: root u-inputotp u-component and an input class function (u-inputotp-input, -invalid). Aura key inputotp. Exports from @ultimate/react and @ultimate/react/input-otp. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.
+UInputOtp, UInputOtpProps and UInputOtpChangeEvent{originalEvent,value}. Props: value default empty string, length default 4, mask, integerOnly, disabled, readOnly, invalid, onChange(event), className; no native spread. forwardRef<HTMLDivElement>: the ref targets the root div, not an input. Renders length native inputs with aria-label "Character N" (Character 1..length); mask switches type to password, integerOnly sets inputMode numeric. Each input has a no-op React onChange (() => {}); state flows through onInput, key and paste handlers (paste splits across slots). Tokens are derived from value. Module helpers findNextInput/findPrevInput are not exported. inputOtpStyleModule: root u-inputotp u-component and an input class function (u-inputotp-input, -invalid). Aura key inputotp. Exports from @ultimate/react and @ultimate/react/input-otp. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: INPUT_OTP_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,7 @@ package.ultimate.react.input-otp → [react.input-otp](react.input-otp.md) (reco
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

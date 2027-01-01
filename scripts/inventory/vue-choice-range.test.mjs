@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { inventory } from "./pilot.mjs";
 
@@ -139,8 +139,8 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
     );
     assert.equal(
       record.relationships.includes("package.ultimate.component-metadata.records"),
-      record.id === "vue.checkbox",
-      `${record.id}: only the checkbox has a metadata record`
+      existsSync(`packages/component-metadata/src/records/${record.id.slice("vue.".length)}.ts`),
+      `${record.id}: metadata link`
     );
     assert.equal(
       record.relationships.includes("package.ultimate.uix-styles.checkbox"),

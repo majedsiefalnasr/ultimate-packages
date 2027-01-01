@@ -10,7 +10,7 @@ Filters keyboard input through a Vue directive.
 
 ## Framework surface
 
-Directive value: RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined; UKeyFilterOptions has optional pattern (RegExp | UKeyFilterPattern) and validateOnly (boolean). A preset may also be chosen by modifier (v-key-filter.int). The host is an input or textarea, or the first one inside the bound element. Only the typed key is tested, and paste per character; with validateOnly both are tested as the value they would produce. Without validateOnly, input and composition end drop a rejected last character and resync v-model (ADR-113). Component props/emits/slots: not applicable; this is a directive.
+Directive value: RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined; UKeyFilterOptions has optional pattern (RegExp | UKeyFilterPattern) and validateOnly (boolean). A preset may also be chosen by modifier (v-key-filter.int). The host is an input or textarea, or the first one inside the bound element. Only the typed key is tested, and paste per character; with validateOnly both are tested as the value they would produce. Without validateOnly, input and composition end drop a rejected last character and resync v-model (ADR-113). Component props/emits/slots: not applicable; this is a directive. Metadata: KEY_FILTER_METADATA.
 
 ## Public exports
 
@@ -34,6 +34,7 @@ packages/vue/src/key-filter/index.ts: export
 
 package.ultimate.vue.key-filter → [vue.key-filter](vue.key-filter.md) (reconciled family alias)
 package.ultimate.vue-core.directive (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

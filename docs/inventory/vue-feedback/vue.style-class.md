@@ -10,7 +10,7 @@ Applies and removes style classes through a Vue directive.
 
 ## Framework surface
 
-Directive value: UStyleClassOptions | undefined. Options: selector, enterFromClass, enterActiveClass, enterToClass, leaveFromClass, leaveActiveClass, leaveToClass, toggleClass, hideOnOutsideClick, hideOnEscape, hideOnResize, resizeSelector (all optional; string for class/selector fields, boolean for hide flags). hideOnResize observes the resizeSelector element with ResizeObserver (first callback ignored), else listens for window resize. Component props/emits/slots: not applicable; this is a directive.
+Directive value: UStyleClassOptions | undefined. Options: selector, enterFromClass, enterActiveClass, enterToClass, leaveFromClass, leaveActiveClass, leaveToClass, toggleClass, hideOnOutsideClick, hideOnEscape, hideOnResize, resizeSelector (all optional; string for class/selector fields, boolean for hide flags). hideOnResize observes the resizeSelector element with ResizeObserver (first callback ignored), else listens for window resize. Component props/emits/slots: not applicable; this is a directive. Metadata: STYLE_CLASS_METADATA.
 
 ## Public exports
 
@@ -33,6 +33,7 @@ packages/vue/src/style-class/index.ts: export
 package.ultimate.vue.style-class → [vue.style-class](vue.style-class.md) (reconciled family alias)
 package.ultimate.vue-core.directive (pending cross-batch)
 package.ultimate.uix-utils.dom (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

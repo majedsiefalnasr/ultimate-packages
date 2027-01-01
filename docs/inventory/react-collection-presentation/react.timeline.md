@@ -10,7 +10,7 @@ Display-only chain of events with a marker, connector and optional opposite and 
 
 ## Framework surface
 
-UTimeline<T = unknown> (React.forwardRef exposing UTimelineHandle { getElement }) renders UTimelineProps<T>: value, align left|right|top|bottom|alternate (default left), layout vertical|horizontal (default vertical), dataKey (resolved via resolveFieldData), content/opposite/marker slots (UTimelineSlot<T>: static ReactNode or (item, index) => ReactNode), className, unstyled, pt, ptOptions, and native HTMLDivElement attributes forwarded to root. pt sections are root, event, opposite, separator, marker, connector and content, applied with createPassThrough and mergeProps. Events are keyed by the dataKey field when set, else by index, and a falsy marker result shows the default marker. timelineStyleModule holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082).
+UTimeline<T = unknown> (React.forwardRef exposing UTimelineHandle { getElement }) renders UTimelineProps<T>: value, align left|right|top|bottom|alternate (default left), layout vertical|horizontal (default vertical), dataKey (resolved via resolveFieldData), content/opposite/marker slots (UTimelineSlot<T>: static ReactNode or (item, index) => ReactNode), className, unstyled, pt, ptOptions, and native HTMLDivElement attributes forwarded to root. pt sections are root, event, opposite, separator, marker, connector and content, applied with createPassThrough and mergeProps. Events are keyed by the dataKey field when set, else by index, and a falsy marker result shows the default marker. timelineStyleModule holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082). Metadata: TIMELINE_METADATA.
 
 ## Public exports
 
@@ -47,6 +47,8 @@ package.json: "test:scripts": "node --test scripts/provenance/*.test.mjs"
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.timeline (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

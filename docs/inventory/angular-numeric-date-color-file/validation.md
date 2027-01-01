@@ -16,3 +16,5 @@ package.ultimate.ng.fluid: ticket-140: Reconciled cross-batch identity; source r
 package.ultimate.ng.progress-bar: ticket-140: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
 package.ultimate.themes.presets: ticket-151: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
 package.ultimate.uix-styles.inputnumber: ticket-146: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.component-metadata.records: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.colorpicker: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

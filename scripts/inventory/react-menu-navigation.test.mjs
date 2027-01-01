@@ -35,9 +35,9 @@ test("React navigation reconciles every scoped file and actual public entry", ()
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 51);
-  assert.equal(new Set(accounted).size, 51);
-  assert.equal(input.dispositions.length, 19);
+  assert.equal(listed.length, 60);
+  assert.equal(new Set(accounted).size, 60);
+  assert.equal(input.dispositions.length, 28);
   const manifest = JSON.parse(read("packages/react/package.json"));
   for (const family of families) {
     assert.ok(read("packages/react/src/index.ts").includes(`export * from "./${family}";`));

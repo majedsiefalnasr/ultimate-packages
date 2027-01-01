@@ -23,8 +23,7 @@ pending, linked only where source imports or registry keys support it: the
 Aura registry has no inputmask, mention or inputicon key, so input-mask does
 not link presets; mention links them because it registers the Aura
 `autocomplete` key as an additional preset key (#207, ADR-105). Mention also
-links the input-textarea record, whose `UInputTextarea` it renders. No
-metadata record exists for these families.
+links the input-textarea record, whose `UInputTextarea` it renders. Every family here has a component-metadata record, and each record links it.
 
 Source facts recorded without repair include: `filled` class params never passed
 (input-text, input-textarea; password does pass it); `clearIcon` class unused; input-chips

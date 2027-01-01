@@ -10,7 +10,7 @@ Defers content activation until it approaches the viewport.
 
 ## Framework surface
 
-Props: none. Emits: load. Slots: default (no slot props; rendered after the observed container intersects).
+Props: none. Emits: load. Slots: default (no slot props; rendered after the observed container intersects). Metadata: DEFERRED_CONTENT_METADATA.
 
 ## Public exports
 
@@ -21,6 +21,7 @@ Props: none. Emits: load. Slots: default (no slot props; rendered after the obse
 
 packages/vue/src/deferred-content/DeferredContent.vue
 packages/vue/src/deferred-content/index.ts
+packages/vue/src/deferred-content/BaseDeferredContent.ts
 
 ```text
 packages/vue/src/deferred-content/index.ts: export
@@ -29,6 +30,7 @@ packages/vue/src/deferred-content/index.ts: export
 ## Relationships
 
 package.ultimate.vue.deferred-content → [vue.deferred-content](vue.deferred-content.md) (reconciled family alias)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

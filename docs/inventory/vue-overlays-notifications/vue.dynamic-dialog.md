@@ -10,7 +10,7 @@ Host component that listens on the dialog event bus and renders one UDialog per 
 
 ## Framework surface
 
-UDynamicDialog is an Options API host component with no props and no emits. Barrel exports: only UDynamicDialog; createBaseDynamicDialog and dynamicDialogStyleModule are not re-exported. componentName dynamic-dialog. No Aura registry key exists for dynamic-dialog and no preset file exists for it. It subscribes to dialogEventBus open and close events in mounted and unsubscribes in beforeUnmount, keeps instances in data and filters by toRaw identity on close. It renders one UDialog per instance with visible fixed to true; only header, modal, closeOnEscape and inputValues are forwarded from instance.options (footer, position, dismissableMask, closable, blockScroll, appendTo and data are not). A dialog visibility change calls instance.close(). dynamic-dialog-style.ts is an untyped style module with empty css; cx('root') is never called and u-dynamic-dialog has no CSS rule. This family has no @ultimate/uix-styles entry and keeps its css locally.
+UDynamicDialog is an Options API host component with no props and no emits. Barrel exports: only UDynamicDialog; createBaseDynamicDialog and dynamicDialogStyleModule are not re-exported. componentName dynamic-dialog. No Aura registry key exists for dynamic-dialog and no preset file exists for it. It subscribes to dialogEventBus open and close events in mounted and unsubscribes in beforeUnmount, keeps instances in data and filters by toRaw identity on close. It renders one UDialog per instance with visible fixed to true; only header, modal, closeOnEscape and inputValues are forwarded from instance.options (footer, position, dismissableMask, closable, blockScroll, appendTo and data are not). A dialog visibility change calls instance.close(). dynamic-dialog-style.ts is an untyped style module with empty css; cx('root') is never called and u-dynamic-dialog has no CSS rule. This family has no @ultimate/uix-styles entry and keeps its css locally. Metadata: DYNAMIC_DIALOG_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,7 @@ package.ultimate.vue.dynamic-dialog → [vue.dynamic-dialog](vue.dynamic-dialog.
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.service (pending cross-batch)
 package.ultimate.vue.dialog → [vue.dialog](vue.dialog.md) (reconciled family alias)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

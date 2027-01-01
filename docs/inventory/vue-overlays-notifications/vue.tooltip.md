@@ -10,7 +10,7 @@ Directive that shows a body-appended tooltip panel for the host element on hover
 
 ## Framework surface
 
-v-tooltip is a directive (no component, no plugin install): tooltipDirective is created with createDirective and has mounted, updated and unmounted hooks. Barrel exports: tooltipDirective and type TooltipBindingValue; tooltipStyleModule is not re-exported. The binding is a string or an object with value, disabled, escape, class, fitContent, id, showDelay, hideDelay, autoHide, event, position, pt, ptOptions, unstyled and dt; the .focus, .top, .bottom, .left and .right modifiers set event and position. The panel has role=tooltip, an arrow and a text section and is linked to the host through aria-describedby. Placement uses alignTooltip from uix-utils. Escape on the host hides the panel. escape false assigns innerHTML; otherwise textContent is used. Aura registry key tooltip. tooltip-style.ts is a typed StyleModule over the uix-styles tooltip stylesheet. Metadata: TOOLTIP_METADATA.
+v-tooltip is a directive (no component, no plugin install): tooltipDirective is created with createDirective and has mounted, updated and unmounted hooks. Barrel exports: tooltipDirective and type TooltipBindingValue; tooltipStyleModule is not re-exported. The binding is a string or an object with value, disabled, escape, class, fitContent, id, showDelay, hideDelay, autoHide, event, position, pt, ptOptions, unstyled and dt; the .focus, .top, .bottom, .left and .right modifiers set event and position. The panel has role=tooltip, an arrow and a text section and is linked to the host through aria-describedby. Placement uses alignTooltip from uix-utils. Escape on the host hides the panel. escape false assigns innerHTML; otherwise textContent is used. Aura registry key tooltip. tooltip-style.ts is a typed StyleModule over the uix-styles tooltip stylesheet. Metadata: TOOLTIP_METADATA. The dt prop is applied through createScopedTheme from @ultimate/uix-styled. Binding defaults: escape = true, fitContent = true, autoHide = true, showDelay = 0, hideDelay = 0, event "both" ("focus" with the .focus modifier) and position "right"; the string shorthand sets value, and an option passed as undefined keeps the default. updated rebinds only when the normalized binding changes. Scheduling a show or a hide clears both timers, and showTooltip removes an open panel before creating one. autoHide false keeps the panel while the pointer is over it. The panel takes the arrow and text classes from tooltipStyleModule.classes and adds the u-tooltip-<side> class for the resolved side. No resize or scroll handling.
 
 ## Public exports
 
@@ -49,6 +49,7 @@ package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.uix-utils.dom (pending cross-batch)
 package.ultimate.uix-utils.uuid (pending cross-batch)
 package.ultimate.uix-styles.tooltip (pending cross-batch)
+package.ultimate.uix-styled (pending cross-batch)
 
 ## Verification
 

@@ -6,7 +6,7 @@ Start with the [generated index](index.md) and [scoped reconciliation](validatio
 
 The authored input is `scripts/inventory/react-table-viewport.json`. Edit it rather than generated detail pages. The pilot generator reconciles public barrel exports, source ownership, evidence and relationships. Root and secondary package entry points expose the same named surface; declared distribution paths do not establish publication. `UTableSortEvent` and the style modules are source exports that the family barrels do not expose.
 
-Table composes paginator and scroller. All four use React core base and styling; table, paginator and scroller use shared UIX data and style sources, and table also uses UIX object utilities. Aura registers paginator; no matching registration was found for the other three. Component metadata references the React table, paginator and scroller sources; no dedicated data-scroller metadata record was found. External identities remain pending under their owning tickets. Metadata and theme registrations do not establish runtime integration or rendered appearance. Prime references in source are provenance context, without parity judgments.
+Table composes paginator and scroller. All four use React core base and styling; table, paginator and scroller use shared UIX data and style sources, and table also uses UIX object utilities. Aura registers paginator; no matching registration was found for the other three. Component metadata records exist for all four families. External identities remain pending under their owning tickets. Metadata and theme registrations do not establish runtime integration or rendered appearance. Prime references in source are provenance context, without parity judgments.
 
 ## Executed inventory verification
 

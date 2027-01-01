@@ -10,7 +10,7 @@ Non-form status/category label with severity classes, optional icon and children
 
 ## Framework surface
 
-UTag and UTagProps forward HTMLSpanElement ref. Props: severity:success|secondary|info|warn|warning|danger|contrast (warning maps to warn), value?:string, icon?:ReactNode, rounded?:boolean (default false), children?:ReactNode, className, style, pt, ptOptions, unstyled, and the other HTMLAttributes of the span, which reach the root. Not a form control. children ?? value supplies label content; icon renders separately. tagStyleModule owns local severity/rounded class resolution and imports the shared @ultimate/uix-styles/tag CSS (no --u-tag-* fallback variables); no custom public hook, factory or compound component members. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/tag. The manifest advertises dist entry/type paths; this does not prove a built or published package. useComponentBase from @ultimate/react-core owns cx class resolution and delegates mounting/style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The style module imports @ultimate/uix-styles/tag (ADR-082, ADR-108), so the CSS reads the Aura tag tokens. The root, icon and label sections take pt and ptOptions; children replace value (ADR-108). No dedicated record for this family is present in the current metadata registry; no metadata association is inferred from its name.
+UTag and UTagProps forward HTMLSpanElement ref. Props: severity:success|secondary|info|warn|warning|danger|contrast (warning maps to warn), value?:string, icon?:ReactNode, rounded?:boolean (default false), children?:ReactNode, className, style, pt, ptOptions, unstyled, and the other HTMLAttributes of the span, which reach the root. Not a form control. children ?? value supplies label content; icon renders separately. tagStyleModule owns local severity/rounded class resolution and imports the shared @ultimate/uix-styles/tag CSS (no --u-tag-* fallback variables); no custom public hook, factory or compound component members. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/tag. The manifest advertises dist entry/type paths; this does not prove a built or published package. useComponentBase from @ultimate/react-core owns cx class resolution and delegates mounting/style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The style module imports @ultimate/uix-styles/tag (ADR-082, ADR-108), so the CSS reads the Aura tag tokens. The root, icon and label sections take pt and ptOptions; children replace value (ADR-108). Metadata: TAG_METADATA.
 
 ## Public exports
 
@@ -37,6 +37,8 @@ package.ultimate.react.tag → [react.tag](react.tag.md) (reconciled family alia
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.tag (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

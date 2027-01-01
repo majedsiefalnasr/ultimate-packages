@@ -108,7 +108,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Single native text input with v-model, value-derived filled state, invalid/variant/size/fluid classes, pass-through, unstyled, per-instance dt and focus/blur emits.",
-      "surface": "UInputText (Options API SFC InputText.vue, name \"UInputText\", inheritAttrs false) and createBaseInputText (BaseInputText.ts) plus inputTextStyleModule and InputTextClassesParams (input-text-style.ts). Base factory chain: createBaseInputText extends createBaseInput({ componentName: 'inputtext', styleModule }) (vue-core base-input forwards the options to createBaseEditableHolder and createBaseComponent: size, fluid, variant props, resolvedVariant, resolvedFluid, modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), so cx, style registration, unstyled, per-instance dt and pt come from the base chain and the factory shadows nothing. Declared props: disabled, invalid, name, placeholder (plus inherited size small|large, fluid, variant, modelValue, defaultValue, unstyled, dt, pt, ptOptions). Emits focus and blur (native event); update:modelValue and value-change come from writeValue on every native input event. Template: one input type=\"text\" bound to dValue with aria-invalid, data-p and v-bind ptmi('root', { context: { filled, disabled } }); no slots. styleParams passes invalid, fluid (resolvedFluid), filled (the editable holder's value-derived filled), variantFilled (resolvedVariant === \"filled\") and size; the root resolver renders u-inputtext u-component with p-filled, p-invalid, p-variant-filled, u-inputtext-fluid, u-inputtext-sm and u-inputtext-lg. dataP is cn() over invalid, fluid, variant-derived filled and the size token. The CSS is the shared @ultimate/uix-styles/inputtext module (ADR-082), registered under the Aura key inputtext. Ancestor fluid detection needs a Fluid provider that Vue does not ship; the explicit fluid prop works. The forms integration (formField) is not implemented (separate Vue Forms spec). The decisions for this family are in ADR-086.",
+      "surface": "UInputText (Options API SFC InputText.vue, name \"UInputText\", inheritAttrs false) and createBaseInputText (BaseInputText.ts) plus inputTextStyleModule and InputTextClassesParams (input-text-style.ts). Base factory chain: createBaseInputText extends createBaseInput({ componentName: 'inputtext', styleModule }) (vue-core base-input forwards the options to createBaseEditableHolder and createBaseComponent: size, fluid, variant props, resolvedVariant, resolvedFluid, modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue), so cx, style registration, unstyled, per-instance dt and pt come from the base chain and the factory shadows nothing. Declared props: disabled, invalid, name, placeholder (plus inherited size small|large, fluid, variant, modelValue, defaultValue, unstyled, dt, pt, ptOptions). Emits focus and blur (native event); update:modelValue and value-change come from writeValue on every native input event. Template: one input type=\"text\" bound to dValue with aria-invalid, data-p and v-bind ptmi('root', { context: { filled, disabled } }); no slots. styleParams passes invalid, fluid (resolvedFluid), filled (the editable holder's value-derived filled), variantFilled (resolvedVariant === \"filled\") and size; the root resolver renders u-inputtext u-component with p-filled, p-invalid, p-variant-filled, u-inputtext-fluid, u-inputtext-sm and u-inputtext-lg. dataP is cn() over invalid, fluid, variant-derived filled and the size token. The CSS is the shared @ultimate/uix-styles/inputtext module (ADR-082), registered under the Aura key inputtext. Ancestor fluid detection needs a Fluid provider that Vue does not ship; the explicit fluid prop works. The forms integration (formField) is not implemented (separate Vue Forms spec). The decisions for this family are in ADR-086. Metadata: INPUT_TEXT_METADATA.",
       "files": [
         "packages/vue/src/input-text/BaseInputText.ts",
         "packages/vue/src/input-text/InputText.vue",
@@ -167,7 +167,9 @@
         "package.ultimate.vue.input-text",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.inputtext",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -196,7 +198,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Native textarea with v-model, invalid/variant/fluid/size state classes and optional auto-resize.",
-      "surface": "UTextarea (Textarea.vue, name \"UTextarea\") and createBaseTextarea (BaseTextarea.ts) plus textareaStyleModule and TextareaClassesParams (textarea-style.ts). Base factory chain: createBaseTextarea extends createBaseInput({ componentName: \"textarea\", styleModule }) (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because the base receives the component name and style module, unstyled, per-instance dt, pt and style registration come from the base chain and the factory no longer shadows cx() or mounted(). Declared props: autoResize, disabled, invalid, name, placeholder. Emits focus and blur; v-model through writeValue on input; no slots. inheritAttrs is false and the root binds ptmi('root') so other attributes, such as rows, reach the textarea. Template: one textarea with a template ref, a data-p token and aria-invalid from invalid. autoResize: a ResizeObserver is created in mounted only when autoResize is true at mount time and ResizeObserver exists; updated() and onInput also call resize(), which returns when the element has no offsetParent, then shrinks or grows style.height from scrollHeight; beforeUnmount disconnects the observer. styleParams passes invalid, fluid, filled (value-derived), variantFilled, autoResize and size. The style module is the shared @ultimate/uix-styles/textarea CSS (ADR-082); root class u-textarea u-component plus p-filled, p-invalid, p-variant-filled, u-textarea-fluid, u-textarea-resizable and u-textarea-sm or u-textarea-lg. Style module registered as textarea.",
+      "surface": "UTextarea (Textarea.vue, name \"UTextarea\") and createBaseTextarea (BaseTextarea.ts) plus textareaStyleModule and TextareaClassesParams (textarea-style.ts). Base factory chain: createBaseTextarea extends createBaseInput({ componentName: \"textarea\", styleModule }) (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because the base receives the component name and style module, unstyled, per-instance dt, pt and style registration come from the base chain and the factory no longer shadows cx() or mounted(). Declared props: autoResize, disabled, invalid, name, placeholder. Emits focus and blur; v-model through writeValue on input; no slots. inheritAttrs is false and the root binds ptmi('root') so other attributes, such as rows, reach the textarea. Template: one textarea with a template ref, a data-p token and aria-invalid from invalid. autoResize: a ResizeObserver is created in mounted only when autoResize is true at mount time and ResizeObserver exists; updated() and onInput also call resize(), which returns when the element has no offsetParent, then shrinks or grows style.height from scrollHeight; beforeUnmount disconnects the observer. styleParams passes invalid, fluid, filled (value-derived), variantFilled, autoResize and size. The style module is the shared @ultimate/uix-styles/textarea CSS (ADR-082); root class u-textarea u-component plus p-filled, p-invalid, p-variant-filled, u-textarea-fluid, u-textarea-resizable and u-textarea-sm or u-textarea-lg. Style module registered as textarea. Metadata: TEXTAREA_METADATA.",
       "files": [
         "packages/vue/src/textarea/BaseTextarea.ts",
         "packages/vue/src/textarea/Textarea.vue",
@@ -247,7 +249,9 @@
         "package.ultimate.vue.textarea",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.textarea",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -276,7 +280,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Masked text input with token mask, slot character, auto-clear and unmask options.",
-      "surface": "UInputMask (InputMask.vue, name \"UInputMask\") and createBaseInputMask (BaseInputMask.ts) plus inputMaskStyleModule (input-mask-style.ts). Base factory chain: createBaseInputMask extends createBaseInput({ componentName: \"inputmask\", styleModule }) (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); cx, style registration, unstyled, pt and dt come from the base chain, and no local cx or mounted shadows it. Declared props: slotChar (\"_\"), id, mask, placeholder, autoClear (true), unmask (false), readonly, disabled, invalid, name. inheritAttrs is false. Emits focus, blur, keydown, keypress, complete ({ originalEvent, value }) and paste; v-model through writeValue (unmask writes raw characters instead of the formatted buffer). The template renders a nested UInputText with id, value (currentVal), cx('root'), readonly, disabled, invalid, size, name, variant, placeholder, fluid (resolvedFluid), unstyled and pt (merging ptm('pcInputText').root with ptmi('root')), so the root element is the native input carrying the InputText classes plus u-inputmask. The mask logic is a port of PrimeVue 4.5.5: tokens 9 digit, a letter, * alphanumeric, ? marks the remainder optional, anything else is a literal; Backspace and Delete shift the remaining characters across separators; Escape restores the value held at focus; Enter blurs; keys are read from event.key; keypress ignores ctrl, alt and meta chords and non-character keys; onInput returns while a composition is open and compositionend finalizes it; paste only emits paste and the browser's input event reformats; an Android Chrome branch exists; mask and slotChar watchers re-initialize; timers are cleared before unmount. Without a mask the component is a plain input. An uncontrolled instance also stores its own value. formField.onBlur (Vue Forms) is not carried. inputMaskStyleModule has empty css and the root class u-inputmask, because the nested UInputText registers the shared InputText CSS. Mobile and IME paths are tested with simulated events only. The Aura preset registry has no inputmask key.",
+      "surface": "UInputMask (InputMask.vue, name \"UInputMask\") and createBaseInputMask (BaseInputMask.ts) plus inputMaskStyleModule (input-mask-style.ts). Base factory chain: createBaseInputMask extends createBaseInput({ componentName: \"inputmask\", styleModule }) (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); cx, style registration, unstyled, pt and dt come from the base chain, and no local cx or mounted shadows it. Declared props: slotChar (\"_\"), id, mask, placeholder, autoClear (true), unmask (false), readonly, disabled, invalid, name. inheritAttrs is false. Emits focus, blur, keydown, keypress, complete ({ originalEvent, value }) and paste; v-model through writeValue (unmask writes raw characters instead of the formatted buffer). The template renders a nested UInputText with id, value (currentVal), cx('root'), readonly, disabled, invalid, size, name, variant, placeholder, fluid (resolvedFluid), unstyled and pt (merging ptm('pcInputText').root with ptmi('root')), so the root element is the native input carrying the InputText classes plus u-inputmask. The mask logic is a port of PrimeVue 4.5.5: tokens 9 digit, a letter, * alphanumeric, ? marks the remainder optional, anything else is a literal; Backspace and Delete shift the remaining characters across separators; Escape restores the value held at focus; Enter blurs; keys are read from event.key; keypress ignores ctrl, alt and meta chords and non-character keys; onInput returns while a composition is open and compositionend finalizes it; paste only emits paste and the browser's input event reformats; an Android Chrome branch exists; mask and slotChar watchers re-initialize; timers are cleared before unmount. Without a mask the component is a plain input. An uncontrolled instance also stores its own value. formField.onBlur (Vue Forms) is not carried. inputMaskStyleModule has empty css and the root class u-inputmask, because the nested UInputText registers the shared InputText CSS. Mobile and IME paths are tested with simulated events only. The Aura preset registry has no inputmask key. Tracks partialPosition in data(). Metadata: INPUT_MASK_METADATA.",
       "files": [
         "packages/vue/src/input-mask/BaseInputMask.ts",
         "packages/vue/src/input-mask/InputMask.vue",
@@ -330,7 +334,8 @@
       "relationships": [
         "package.ultimate.vue.input-mask",
         "package.ultimate.vue-core.base",
-        "package.ultimate.vue-core.styling"
+        "package.ultimate.vue-core.styling",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -359,7 +364,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "One-time-code entry rendering one native input per character with paste and arrow-key navigation.",
-      "surface": "UInputOtp (InputOtp.vue, name \"UInputOtp\") and createBaseInputOtp (BaseInputOtp.ts) plus inputOtpStyleModule (input-otp-style.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. The inherited size prop is never read by the template. Declared props: readonly, tabindex, length (4), mask, integerOnly, disabled, invalid, name. Emits change ({ originalEvent, value }), focus and blur; keydown is not emitted. v-model writes the joined token string once per edit through writeValue. Template: a root div containing length native inputs (type password when mask, inputmode numeric when integerOnly) each carrying name and aria-invalid; no per-input aria-label is rendered. Typing moves focus to the next segment; Arrow keys and Backspace on an empty segment navigate; the keydown filter for integerOnly uses /^[0-9]$/ while handlePaste uses !isNaN(Number(pastedCode)), a looser check. onClick selects through an untracked setTimeout of 1 ms. Segment class u-input-otp-input only; the u-input-text class is not applied. Style module registered as inputotp.",
+      "surface": "UInputOtp (InputOtp.vue, name \"UInputOtp\") and createBaseInputOtp (BaseInputOtp.ts) plus inputOtpStyleModule (input-otp-style.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. The inherited size prop is never read by the template. Declared props: readonly, tabindex, length (4), mask, integerOnly, disabled, invalid, name. Emits change ({ originalEvent, value }), focus and blur; keydown is not emitted. v-model writes the joined token string once per edit through writeValue. Template: a root div containing length native inputs (type password when mask, inputmode numeric when integerOnly) each carrying name and aria-invalid; no per-input aria-label is rendered. Typing moves focus to the next segment; Arrow keys and Backspace on an empty segment navigate; the keydown filter for integerOnly uses /^[0-9]$/ while handlePaste uses !isNaN(Number(pastedCode)), a looser check. onClick selects through an untracked setTimeout of 1 ms. Segment class u-input-otp-input only; the u-input-text class is not applied. Style module registered as inputotp. Metadata: INPUT_OTP_METADATA.",
       "files": [
         "packages/vue/src/input-otp/BaseInputOtp.ts",
         "packages/vue/src/input-otp/InputOtp.vue",
@@ -410,7 +415,8 @@
         "package.ultimate.vue.input-otp",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -439,7 +445,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Password input with strength feedback overlay and optional visibility toggle.",
-      "surface": "UPassword (Password.vue, name \"UPassword\") and createBasePassword (BasePassword.ts) plus passwordStyleModule and PasswordClassesParams (password-style.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. The inherited size prop is never read by the template. Declared props: feedback (true), toggleMask, promptLabel, weakLabel, mediumLabel, strongLabel, mediumRegex, strongRegex, placeholder, disabled, inputId, ariaLabel, ariaLabelledby, appendTo (\"body\"). It declares no invalid or name prop and the template renders no aria-invalid. Emits change (the native event, not a { originalEvent, value } object), focus and blur; v-model through writeValue. Template: root div (cx root with filled, fluid, disabled, so p-filled is applied), input, optional toggle svg icons with role=\"button\" and aria-label but only an @click handler (no tabindex or key handler), an overlay with role=\"dialog\" rendered through Portal (UPortal from vue-core overlay) when feedback is on and the overlay is visible, and an always-rendered u-hidden-accessible aria-live span. Strength: strongRegex 3, mediumRegex 2, otherwise 1; Escape is detected on keyup via event.code. The clearIcon class is defined in the style module but no template uses it. The root also emits u-component. Style module registered as password.",
+      "surface": "UPassword (Password.vue, name \"UPassword\") and createBasePassword (BasePassword.ts) plus passwordStyleModule and PasswordClassesParams (password-style.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. The inherited size prop is never read by the template. Declared props: feedback (true), toggleMask, promptLabel, weakLabel, mediumLabel, strongLabel, mediumRegex, strongRegex, placeholder, disabled, inputId, ariaLabel, ariaLabelledby, appendTo (\"body\"). It declares no invalid or name prop and the template renders no aria-invalid. Emits change (the native event, not a { originalEvent, value } object), focus and blur; v-model through writeValue. Template: root div (cx root with filled, fluid, disabled, so p-filled is applied), input, optional toggle svg icons with role=\"button\" and aria-label but only an @click handler (no tabindex or key handler), an overlay with role=\"dialog\" rendered through Portal (UPortal from vue-core overlay) when feedback is on and the overlay is visible, and an always-rendered u-hidden-accessible aria-live span. Strength: strongRegex 3, mediumRegex 2, otherwise 1; Escape is detected on keyup via event.code. The clearIcon class is defined in the style module but no template uses it. The root also emits u-component. Style module registered as password. Metadata: PASSWORD_METADATA.",
       "files": [
         "packages/vue/src/password/BasePassword.ts",
         "packages/vue/src/password/Password.vue",
@@ -495,7 +501,8 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.vue-core.overlay"
+        "package.ultimate.vue-core.overlay",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -524,7 +531,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Chip list input that turns typed or pasted text into array entries.",
-      "surface": "UInputChips (InputChips.vue, name \"UInputChips\") and createBaseInputChips (BaseInputChips.ts) plus inputChipsStyleModule (input-chips-style.ts). Base chain: createBaseInputChips extends createBaseComponent directly (not createBaseInput), so there is no dValue, writeValue or value-change; modelValue (Array) and update:modelValue are implemented manually in the SFC. Declared props: modelValue, max, separator (typed String or Object but used as a string), addOnBlur (default null), allowDuplicate (true), placeholder, invalid, disabled, inputId, ariaLabelledby, ariaLabel. inheritAttrs is false and the template has no $attrs binding, so fallthrough attributes are dropped. Emits update:modelValue, add, remove, focus, blur. The add event carries { originalEvent, value } where value is the full new array, and it is emitted from Enter, the separator key, paste and blur-add (when addOnBlur is true), unlike the React inventory; remove carries the removed item. Template: ul role=\"listbox\" with li role=\"option\" chips, an inline remove button with aria-label, and a text input li disabled when disabled or maxed out; no chip sub-component is used. Paste splits on the separator using non-global replace for the escape sequences and does not enforce max (Enter and the separator key do). onContainerBlur sets focusedIndex to -1 whereas other paths use null. styleParams passes filled but the root resolver only reads disabled, invalid and focused. Style module registered as inputchips.",
+      "surface": "UInputChips (InputChips.vue, name \"UInputChips\") and createBaseInputChips (BaseInputChips.ts) plus inputChipsStyleModule (input-chips-style.ts). Base chain: createBaseInputChips extends createBaseComponent directly (not createBaseInput), so there is no dValue, writeValue or value-change; modelValue (Array) and update:modelValue are implemented manually in the SFC. Declared props: modelValue, max, separator (typed String or Object but used as a string), addOnBlur (default null), allowDuplicate (true), placeholder, invalid, disabled, inputId, ariaLabelledby, ariaLabel. inheritAttrs is false and the template has no $attrs binding, so fallthrough attributes are dropped. Emits update:modelValue, add, remove, focus, blur. The add event carries { originalEvent, value } where value is the full new array, and it is emitted from Enter, the separator key, paste and blur-add (when addOnBlur is true), unlike the React inventory; remove carries the removed item. Template: ul role=\"listbox\" with li role=\"option\" chips, an inline remove button with aria-label, and a text input li disabled when disabled or maxed out; no chip sub-component is used. Paste splits on the separator using non-global replace for the escape sequences and does not enforce max (Enter and the separator key do). onContainerBlur sets focusedIndex to -1 whereas other paths use null. styleParams passes filled but the root resolver only reads disabled, invalid and focused. Style module registered as inputchips. Metadata: INPUT_CHIPS_METADATA.",
       "files": [
         "packages/vue/src/input-chips/BaseInputChips.ts",
         "packages/vue/src/input-chips/InputChips.vue",
@@ -579,7 +586,8 @@
         "package.ultimate.vue.input-chips",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -608,7 +616,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Label wrapper that floats a slotted label by CSS :has selectors.",
-      "surface": "UFloatLabel (FloatLabel.vue, name \"UFloatLabel\") and createBaseFloatLabel (BaseFloatLabel.ts) plus floatLabelStyleModule (float-label-style.ts). Base chain: createBaseComponent directly, componentName floatlabel, no v-model. Declared prop: variant (String, default \"over\"; in, over and on are styled but the value is not validated). No emits. Template: a root span rendering the default slot, class cx('root', { variant }) and v-bind ptmi('root') with inheritAttrs false, so pt, ptOptions and the fall-through attributes reach the root; unstyled and dt come from the base chain, and every instance already provides itself as $parentInstance through the vue-core pass-through mixin ($pcFloatLabel has no consumer and is not provided, ADR-090). The float behavior is pure CSS :has() with no JavaScript focus or value tracking. The CSS is the shared @ultimate/uix-styles/floatlabel module (ADR-082); it keys the float state on the classes the sibling fields emit (u-inputtext, u-textarea, p-filled, p-invalid, p-inputwrapper-filled and -focus), so the filled and invalid label states apply to UInputText and UTextarea. Style module registered as floatlabel.",
+      "surface": "UFloatLabel (FloatLabel.vue, name \"UFloatLabel\") and createBaseFloatLabel (BaseFloatLabel.ts) plus floatLabelStyleModule (float-label-style.ts). Base chain: createBaseComponent directly, componentName floatlabel, no v-model. Declared prop: variant (String, default \"over\"; in, over and on are styled but the value is not validated). No emits. Template: a root span rendering the default slot, class cx('root', { variant }) and v-bind ptmi('root') with inheritAttrs false, so pt, ptOptions and the fall-through attributes reach the root; unstyled and dt come from the base chain, and every instance already provides itself as $parentInstance through the vue-core pass-through mixin ($pcFloatLabel has no consumer and is not provided, ADR-090). The float behavior is pure CSS :has() with no JavaScript focus or value tracking. The CSS is the shared @ultimate/uix-styles/floatlabel module (ADR-082); it keys the float state on the classes the sibling fields emit (u-inputtext, u-textarea, p-filled, p-invalid, p-inputwrapper-filled and -focus), so the filled and invalid label states apply to UInputText and UTextarea. Style module registered as floatlabel. Metadata: FLOAT_LABEL_METADATA.",
       "files": [
         "packages/vue/src/float-label/BaseFloatLabel.ts",
         "packages/vue/src/float-label/FloatLabel.vue",
@@ -655,7 +663,9 @@
         "package.ultimate.vue.float-label",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.floatlabel",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -684,7 +694,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Label wrapper positioning a slotted label above the input by CSS.",
-      "surface": "UIftaLabel (IftaLabel.vue, name \"UIftaLabel\") and createBaseIftaLabel (BaseIftaLabel.ts) plus iftaLabelStyleModule (ifta-label-style.ts). Base chain: createBaseComponent directly, componentName iftalabel; no props, no emits, no v-model. Template: a root span rendering the default slot, with inheritAttrs: false and ptmi('root') bound on the root. Every instance provides itself as $parentInstance through the vue-core pass-through mixin. Behavior is pure CSS :has() from the shared @ultimate/uix-styles/iftalabel module (ADR-082, ADR-092): the invalid selector .u-ifta-label:has(.p-invalid) label matches UInputText and UTextarea, and the padding rules target u-inputtext, u-textarea and the select classes. No component emits p-inputwrapper-focus yet, so the focus colour reaches plain inputs and textareas only. Style module registered as iftalabel.",
+      "surface": "UIftaLabel (IftaLabel.vue, name \"UIftaLabel\") and createBaseIftaLabel (BaseIftaLabel.ts) plus iftaLabelStyleModule (ifta-label-style.ts). Base chain: createBaseComponent directly, componentName iftalabel; no props, no emits, no v-model. Template: a root span rendering the default slot, with inheritAttrs: false and ptmi('root') bound on the root. Every instance provides itself as $parentInstance through the vue-core pass-through mixin. Behavior is pure CSS :has() from the shared @ultimate/uix-styles/iftalabel module (ADR-082, ADR-092): the invalid selector .u-ifta-label:has(.p-invalid) label matches UInputText and UTextarea, and the padding rules target u-inputtext, u-textarea and the select classes. No component emits p-inputwrapper-focus yet, so the focus colour reaches plain inputs and textareas only. Style module registered as iftalabel. Metadata: IFTA_LABEL_METADATA.",
       "files": [
         "packages/vue/src/ifta-label/BaseIftaLabel.ts",
         "packages/vue/src/ifta-label/IftaLabel.vue",
@@ -727,7 +737,9 @@
         "package.ultimate.vue.ifta-label",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.iftalabel",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -756,7 +768,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Icon-adornment wrapper pair positioned by CSS around a slotted input.",
-      "surface": "UIconField (IconField.vue) and UInputIcon (InputIcon.vue) with createBaseIconField (BaseIconField.ts) and createBaseInputIcon (BaseInputIcon.ts), plus iconFieldStyleModule and inputIconStyleModule (icon-field-style.ts). Base chain: createBaseComponent directly (componentNames iconfield and inputicon); both declare no props and no emits, and there is no iconPosition prop. Both set inheritAttrs: false and bind ptmi('root') on the root. UIconField is a root div rendering the default slot; UInputIcon is a root span rendering the default slot with aria-hidden=\"true\" placed before the bound attributes, so an aria-hidden attribute or a pt entry replaces it. Leading or trailing placement is resolved by .u-input-icon:first-child and :last-child CSS against DOM order, and the padding rules key on u-inputtext and p-inputwrapper through the shared @ultimate/uix-styles/iconfield module (ADR-082, ADR-091). inputIconStyleModule has an empty css string; the shared CSS lives in iconFieldStyleModule. The Aura registry key for this family is iconfield; there is no inputicon key.",
+      "surface": "UIconField (IconField.vue) and UInputIcon (InputIcon.vue) with createBaseIconField (BaseIconField.ts) and createBaseInputIcon (BaseInputIcon.ts), plus iconFieldStyleModule and inputIconStyleModule (icon-field-style.ts). Base chain: createBaseComponent directly (componentNames iconfield and inputicon); both declare no props and no emits, and there is no iconPosition prop. Both set inheritAttrs: false and bind ptmi('root') on the root. UIconField is a root div rendering the default slot; UInputIcon is a root span rendering the default slot with aria-hidden=\"true\" placed before the bound attributes, so an aria-hidden attribute or a pt entry replaces it. Leading or trailing placement is resolved by .u-input-icon:first-child and :last-child CSS against DOM order, and the padding rules key on u-inputtext and p-inputwrapper through the shared @ultimate/uix-styles/iconfield module (ADR-082, ADR-091). inputIconStyleModule has an empty css string; the shared CSS lives in iconFieldStyleModule. The Aura registry key for this family is iconfield; there is no inputicon key. Metadata: ICON_FIELD_METADATA.",
       "files": [
         "packages/vue/src/icon-field/BaseIconField.ts",
         "packages/vue/src/icon-field/BaseInputIcon.ts",
@@ -813,7 +825,9 @@
         "package.ultimate.vue.icon-field",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.iconfield",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -842,7 +856,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Layout wrapper pair joining inputs and addons into one bordered group by CSS.",
-      "surface": "UInputGroup (InputGroup.vue) and UInputGroupAddon (InputGroupAddon.vue) with createBaseInputGroup (BaseInputGroup.ts) and createBaseInputGroupAddon (BaseInputGroupAddon.ts), plus inputGroupStyleModule and inputGroupAddonStyleModule (input-group-style.ts). Base chain: createBaseComponent directly (componentName inputgroup and inputgroupaddon); both declare no props and no emits. Template: each is a root div rendering the default slot, with inheritAttrs: false and ptmi('root') bound on the root. inputGroupAddonStyleModule has an empty css string; the shared CSS is in inputGroupStyleModule and comes from the shared @ultimate/uix-styles/inputgroup module (ADR-082, ADR-093), keyed on the classes the sibling fields emit (u-inputtext, p-inputwrapper, p-inputwrapper-focus and p-focus) and on the u-icon-field, u-float-label and u-ifta-label wrappers. The Aura registry key for this family is inputgroup; there is no inputgroupaddon key.",
+      "surface": "UInputGroup (InputGroup.vue) and UInputGroupAddon (InputGroupAddon.vue) with createBaseInputGroup (BaseInputGroup.ts) and createBaseInputGroupAddon (BaseInputGroupAddon.ts), plus inputGroupStyleModule and inputGroupAddonStyleModule (input-group-style.ts). Base chain: createBaseComponent directly (componentName inputgroup and inputgroupaddon); both declare no props and no emits. Template: each is a root div rendering the default slot, with inheritAttrs: false and ptmi('root') bound on the root. inputGroupAddonStyleModule has an empty css string; the shared CSS is in inputGroupStyleModule and comes from the shared @ultimate/uix-styles/inputgroup module (ADR-082, ADR-093), keyed on the classes the sibling fields emit (u-inputtext, p-inputwrapper, p-inputwrapper-focus and p-focus) and on the u-icon-field, u-float-label and u-ifta-label wrappers. The Aura registry key for this family is inputgroup; there is no inputgroupaddon key. Metadata: INPUT_GROUP_METADATA.",
       "files": [
         "packages/vue/src/input-group/BaseInputGroup.ts",
         "packages/vue/src/input-group/BaseInputGroupAddon.ts",
@@ -903,7 +917,9 @@
         "package.ultimate.vue.input-group",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.inputgroup",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1007,6 +1023,46 @@
     {
       "path": "packages/vue/src/input-group/input-group.stories.ts",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/input-text/input-text.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/textarea/textarea.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/input-mask/input-mask.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/input-otp/input-otp.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/password/password.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/input-chips/input-chips.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/float-label/float-label.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/ifta-label/ifta-label.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/icon-field/icon-field.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/input-group/input-group.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     }
   ],
   "pending": [
@@ -1029,6 +1085,41 @@
       "id": "package.ultimate.themes.presets",
       "batch": "ticket-151",
       "reason": "Detailed inventory remains owned by [#151](https://github.com/majedsiefalnasr/ultimate-packages/issues/151). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.inputtext",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.textarea",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.floatlabel",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.iftalabel",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.iconfield",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.inputgroup",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
   "aliases": [

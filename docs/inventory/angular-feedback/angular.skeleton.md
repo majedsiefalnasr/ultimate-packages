@@ -10,7 +10,7 @@ Decorative placeholder for loading content.
 
 ## Framework surface
 
-USkeleton; Inputs shape:"rectangle"|"circle"="rectangle", animation:"wave"|"none"="wave", borderRadius?:string, size?:string, width:string="100%", height:string="1rem". size overrides both dimensions. Empty template, host aria-hidden=true; no outputs. Standalone OnPush component, selector u-skeleton, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined, unstyled:boolean|undefined, pt and ptOptions; pt host and root sections reach the host, and unstyled also drops the inline sizing. Owned source-only skeletonStyleModule exports css/classes; it is not barrel-exported and takes its css from @ultimate/uix-styles/skeleton. componentName "skeleton" selects the Aura components key skeleton; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry.
+USkeleton; Inputs shape:"rectangle"|"circle"="rectangle", animation:"wave"|"none"="wave", borderRadius?:string, size?:string, width:string="100%", height:string="1rem". size overrides both dimensions. Empty template, host aria-hidden=true; no outputs. Standalone OnPush component, selector u-skeleton, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined, unstyled:boolean|undefined, pt and ptOptions; pt host and root sections reach the host, and unstyled also drops the inline sizing. Owned source-only skeletonStyleModule exports css/classes; it is not barrel-exported and takes its css from @ultimate/uix-styles/skeleton. componentName "skeleton" selects the Aura components key skeleton; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Metadata: SKELETON_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,8 @@ packages/themes/src/presets/aura/index.ts: skeleton
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.skeleton (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

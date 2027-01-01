@@ -10,7 +10,7 @@ Compound disclosure content region.
 
 ## Framework surface
 
-UAccordionContent injects accordion and panel. createBaseAccordionContent declares no additional props and shares accordionStyleModule. Its default slot renders in a role=region with v-show: inactive content remains mounted. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import or component-metadata record exists for this scoped family.
+UAccordionContent injects accordion and panel. createBaseAccordionContent declares no additional props and shares accordionStyleModule. Its default slot renders in a role=region with v-show: inactive content remains mounted. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import exists for this scoped family. Metadata: ACCORDION_CONTENT_METADATA.
 
 ## Public exports
 
@@ -42,6 +42,7 @@ package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 vue.accordion
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

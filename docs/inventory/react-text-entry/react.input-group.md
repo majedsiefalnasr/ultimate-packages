@@ -10,7 +10,7 @@ Layout wrapper joining an input with addons, buttons and icons, plus the addon d
 
 ## Framework surface
 
-UInputGroup, UInputGroupAddon, UInputGroupProps and UInputGroupAddonProps{unstyled, pt, ptOptions, className, children and the remaining div attributes}. Both are forwardRef<HTMLDivElement> and render one root div that merges its own class, the remaining props and ptm('root') through createPassThrough and useMergeProps. Root classes are u-input-group and u-input-group-addon. The shared CSS is the @ultimate/uix-styles/inputgroup module (ADR-082), registered by UInputGroup's style module; the addon style module has empty css. componentNames are inputgroup and inputgroupaddon; the Aura registry has inputgroup but no inputgroupaddon key. PrimeReact ships no InputGroup component, only the p-inputgroup CSS pattern, so these components are an Ultimate addition (ADR-094). Exports from @ultimate/react and @ultimate/react/input-group. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package.
+UInputGroup, UInputGroupAddon, UInputGroupProps and UInputGroupAddonProps{unstyled, pt, ptOptions, className, children and the remaining div attributes}. Both are forwardRef<HTMLDivElement> and render one root div that merges its own class, the remaining props and ptm('root') through createPassThrough and useMergeProps. Root classes are u-input-group and u-input-group-addon. The shared CSS is the @ultimate/uix-styles/inputgroup module (ADR-082), registered by UInputGroup's style module; the addon style module has empty css. componentNames are inputgroup and inputgroupaddon; the Aura registry has inputgroup but no inputgroupaddon key. PrimeReact ships no InputGroup component, only the p-inputgroup CSS pattern, so these components are an Ultimate addition (ADR-094). Exports from @ultimate/react and @ultimate/react/input-group. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package. Exports inputGroupStyleModule and inputGroupAddonStyleModule. Metadata: INPUT_GROUP_METADATA.
 
 ## Public exports
 
@@ -41,6 +41,8 @@ packages/react/package.json: "./input-group": {
 
 package.ultimate.react.input-group → [react.input-group](react.input-group.md) (reconciled family alias)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.inputgroup (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

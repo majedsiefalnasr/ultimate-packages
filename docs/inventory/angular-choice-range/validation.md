@@ -16,3 +16,7 @@ package.ultimate.uix-styles.checkbox: ticket-146: Reconciled cross-batch identit
 package.ultimate.uix-styles.radiobutton: ticket-146: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
 package.ultimate.ng-core.icons: ticket-148: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
 package.ultimate.uix-utils.object: ticket-144: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.uix-styles.knob: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.rating: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.slider: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.toggleswitch: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

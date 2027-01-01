@@ -10,7 +10,7 @@ Config-driven resizable panels with mouse, touch and keyboard gutters.
 
 ## Framework surface
 
-USplitter and createBaseSplitter are public; source-only splitterStyleModule. Props panels (default []), layout (horizontal), gutterSize (4), step (5), stateKey (null) and stateStorage (session), plus inherited pt, ptOptions, unstyled and dt. Emits resizestart, resize and resizeend with {originalEvent,sizes}. Default scoped slot receives {item,index}. Panels are configuration objects {size,minSize,attrs}; there is no SplitterPanel composition component. Sizes come from size with equal-share fallback, re-initialize when the configured sizes change, and are saved on resize end; saved sizes are restored on mount and take precedence over configured ones; resetState() reloads the saved sizes, or the configured ones without any. A panel whose slot content is a USplitter gets u-splitter-panel-nested. pt sections are root, panel, gutter and gutterHandle; other attributes fall through to the root. A resize keeps the adjacent pair's total and clamps each side to its minSize. Horizontal drag is inverted in right-to-left. Arrows move the gutter (ArrowDown grows the panel above a vertical one), repeating every 40ms until keyup. Unmount cleans listeners and timer. The local style module takes its css from @ultimate/uix-styles/splitter. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication.
+USplitter and createBaseSplitter are public; source-only splitterStyleModule. Props panels (default []), layout (horizontal), gutterSize (4), step (5), stateKey (null) and stateStorage (session), plus inherited pt, ptOptions, unstyled and dt. Emits resizestart, resize and resizeend with {originalEvent,sizes}. Default scoped slot receives {item,index}. Panels are configuration objects {size,minSize,attrs}; there is no SplitterPanel composition component. Sizes come from size with equal-share fallback, re-initialize when the configured sizes change, are restored from web storage and saved on resize end; resetState() reapplies the configured sizes. A panel whose slot content is a USplitter gets u-splitter-panel-nested. pt sections are root, panel, gutter and gutterHandle; other attributes fall through to the root. A resize keeps the adjacent pair's total and clamps each side to its minSize. Horizontal drag is inverted in right-to-left. Arrows move the gutter (ArrowDown grows the panel above a vertical one), repeating every 40ms until keyup. Unmount cleans listeners and timer. The local style module takes its css from @ultimate/uix-styles/splitter. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. Uses setInterval for repeated gutter arrow-key resizing. Metadata: SPLITTER_METADATA.
 
 ## Public exports
 
@@ -45,6 +45,8 @@ packages/vue/src/splitter/Splitter.vue: this.repeatTimer = setInterval(repeat, 4
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.splitter (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -10,7 +10,7 @@ Displays terminal output and accepts command input.
 
 ## Framework surface
 
-Props: welcomeMessage (string, default undefined), prompt (string, default "$"). Inherits dt, unstyled, pt and ptOptions from createBaseComponent; root attributes are forwarded via ptmi('root'), and pass-through sections follow PrimeVue 4.5.5: root, welcomeMessage, content, commands, prompt, command, response, container, commandText. terminalStyleModule imports shared structural CSS from @ultimate/uix-styles/terminal (ADR-082). Emits: none on the component; the event bus emits command(string) and receives response(string) and clear. Slots: none. @ultimate/component-metadata records the family.
+Props: welcomeMessage (string, default undefined), prompt (string, default "$"). Emits: none on the component; the event bus emits command(string) and receives response(string) and clear. Slots: none. Its style module imports @ultimate/uix-styles/terminal. Metadata: TERMINAL_METADATA.
 
 ## Public exports
 
@@ -38,6 +38,8 @@ packages/vue/src/terminal/index.ts: export
 package.ultimate.vue.terminal → [vue.terminal](vue.terminal.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
+package.ultimate.uix-styles.terminal (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

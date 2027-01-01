@@ -10,7 +10,7 @@ Indeterminate SVG activity indicator.
 
 ## Framework surface
 
-UProgressSpinner; Inputs strokeWidth:string="2", fill:string="none", animationDuration:string="2s", ariaLabel:string|undefined. Role progressbar with aria-busy=true; SVG circle animates continuously. No determinate value or outputs. CSS comes from @ultimate/uix-styles/progressspinner and requests progressspinner.colorOne/Two/Three/Four tokens. pt and ptOptions bind the host, root, spin and circle parts. Standalone OnPush component, selector u-progress-spinner, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only progressSpinnerStyleModule exports css/classes; it is not barrel-exported and imports its css from @ultimate/uix-styles/progressspinner. componentName "progressspinner" selects the Aura components key progressspinner; base initialization registers theme variables and styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.
+UProgressSpinner; Inputs strokeWidth:string="2", fill:string="none", animationDuration:string="2s", ariaLabel:string|undefined. Role progressbar with aria-busy=true; SVG circle animates continuously. No determinate value or outputs. CSS comes from @ultimate/uix-styles/progressspinner and requests progressspinner.colorOne/Two/Three/Four tokens. pt and ptOptions bind the host, root, spin and circle parts. Standalone OnPush component, selector u-progress-spinner, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only progressSpinnerStyleModule exports css/classes; it is not barrel-exported and imports its css from @ultimate/uix-styles/progressspinner. componentName "progressspinner" selects the Aura components key progressspinner; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Metadata: PROGRESS_SPINNER_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,8 @@ packages/themes/src/presets/aura/index.ts: progressspinner
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.progressspinner (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

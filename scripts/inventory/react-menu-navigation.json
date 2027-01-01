@@ -168,6 +168,42 @@
     {
       "path": "packages/react/src/speed-dial/speed-dial.stories.tsx",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/context-menu/context-menu.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/breadcrumb/breadcrumb.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/mega-menu/mega-menu.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/menubar/menubar.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/panel-menu/panel-menu.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/tiered-menu/tiered-menu.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/dock/dock.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/speed-dial/speed-dial.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/breadcrumb/breadcrumb-gaps.spec.tsx",
+      "reason": "Behavioral test source, not an additional public API or executed verification."
     }
   ],
   "pending": [
@@ -396,7 +432,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Flat right-click command menu with local or document-wide activation.",
-      "surface": "UContextMenu forwards UContextMenuHandle exposing show(React.MouseEvent) and hide(). UContextMenuProps requires model: UContextMenuItem[] and optionally global=false, onShow, onHide, onItemSelect and children. UContextMenuItem has optional label, ReactNode icon, command({originalEvent,item}), disabled, separator, visible and url; no nested items. Local mode wraps children in a div with onContextMenu; global mode binds document contextmenu and does not render children. show prevents default/propagation, resets focusedIndex, sets visible and calls onShow, then schedules pageX/pageY positioning in a microtask; the position function adds one pixel, clamps after viewport overflow and sets menu z-index only if its ref exists. Portal rendering and this scheduling are implementation evidence, not proof positioning succeeds. useEventListener binds outside clicks, useResizeListener dismisses on resize and useGlobalEscapeKey/useDisplayOrder/ESCAPE_PRIORITIES handles Escape. Cleanup unbinds and calls clearZIndex. The list has role menu; anchors tabIndex=-1, hover focus bookkeeping and aria-disabled; there is no list keyboard-navigation handler. Separator handling precedes visible filtering. Selection runs item.command, onItemSelect then hide/onHide. contextMenuStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/context-menu expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers contextmenu: contextMenu; its preset key differs from componentName \"context-menu\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision.",
+      "surface": "UContextMenu forwards UContextMenuHandle exposing show(React.MouseEvent) and hide(). UContextMenuProps requires model: UContextMenuItem[] and optionally global=false, onShow, onHide, onItemSelect and children. UContextMenuItem has optional label, ReactNode icon, command({originalEvent,item}), disabled, separator, visible and url; no nested items. Local mode wraps children in a div with onContextMenu; global mode binds document contextmenu and does not render children. show prevents default/propagation, resets focusedIndex, sets visible and calls onShow, then schedules pageX/pageY positioning in a microtask; the position function adds one pixel, clamps after viewport overflow and sets menu z-index only if its ref exists. Portal rendering and this scheduling are implementation evidence, not proof positioning succeeds. useEventListener binds outside clicks, useResizeListener dismisses on resize and useGlobalEscapeKey/useDisplayOrder/ESCAPE_PRIORITIES handles Escape. Cleanup unbinds and calls clearZIndex. The list has role menu; anchors tabIndex=-1, hover focus bookkeeping and aria-disabled; there is no list keyboard-navigation handler. Separator handling precedes visible filtering. Selection runs item.command, onItemSelect then hide/onHide. contextMenuStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/context-menu expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers contextmenu: contextMenu; its preset key differs from componentName \"context-menu\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Metadata: CONTEXT_MENU_METADATA.",
       "files": [
         "packages/react/src/context-menu/context-menu-style.ts",
         "packages/react/src/context-menu/context-menu.tsx",
@@ -482,7 +518,8 @@
         "package.ultimate.react-core.overlay",
         "package.ultimate.react-core.escape",
         "package.ultimate.react-core.zindex",
-        "package.ultimate.react-core.hooks"
+        "package.ultimate.react-core.hooks",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -512,7 +549,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Ordered breadcrumb navigation trail with an optional home link.",
-      "surface": "UBreadcrumb forwards an HTMLElement ref to nav. UBreadcrumbProps: model defaults [], home, homeAriaLabel, onItemClick({originalEvent,item}), className. model/home reuse public UMenuItem as a type only; UBreadcrumb does not compose UMenu. Visible entries render an ol with chevron separators. Disabled clicks prevent default; enabled clicks call item.command then onItemClick and suppress navigation/propagation without a url. isCurrent is a non-exported component-local helper comparing url with window.location.pathname under an SSR guard. aria-current=page is applied to model links, not the home link (despite the source comment describing both). homeAriaLabel labels the home anchor. No custom hooks, factories, provider or directive are declared. breadcrumbStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/breadcrumb expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers breadcrumb; its preset key matches componentName \"breadcrumb\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision.",
+      "surface": "UBreadcrumb forwards an HTMLElement ref to nav. UBreadcrumbProps: model defaults [], home, homeAriaLabel, onItemClick({originalEvent,item}), className. model/home reuse public UMenuItem as a type only; UBreadcrumb does not compose UMenu. Visible entries render an ol with chevron separators. Disabled clicks prevent default; enabled clicks call item.command then onItemClick and suppress navigation/propagation without a url. isCurrent is a non-exported component-local helper comparing url with window.location.pathname under an SSR guard. aria-current=page is applied to model links, not the home link (despite the source comment describing both). homeAriaLabel labels the home anchor. No custom hooks, factories, provider or directive are declared. breadcrumbStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/breadcrumb expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers breadcrumb; its preset key matches componentName \"breadcrumb\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Exports UBreadcrumbTemplateOptions, UBreadcrumbItem, and UBreadcrumbHandle. Metadata: BREADCRUMB_METADATA.",
       "files": [
         "packages/react/src/breadcrumb/breadcrumb-style.ts",
         "packages/react/src/breadcrumb/breadcrumb.tsx",
@@ -555,19 +592,19 @@
         },
         {
           "path": "packages/react/src/breadcrumb/breadcrumb.tsx",
-          "contains": "export interface UBreadcrumbProps {"
+          "contains": "export interface UBreadcrumbProps extends Omit<"
         },
         {
           "path": "packages/react/src/breadcrumb/breadcrumb.tsx",
-          "contains": "export const UBreadcrumb = React.forwardRef<HTMLElement, UBreadcrumbProps>(function UBreadcrumb("
+          "contains": "export const UBreadcrumb = React.forwardRef<UBreadcrumbHandle, UBreadcrumbProps>("
         },
         {
           "path": "packages/react/src/breadcrumb/breadcrumb.tsx",
-          "contains": "aria-current={isCurrent(item.url)}"
+          "contains": "\"aria-current\": isCurrent(item.url),"
         },
         {
           "path": "packages/react/src/breadcrumb/breadcrumb.tsx",
-          "contains": "aria-label={homeAriaLabel}"
+          "contains": "\"aria-label\": isHome ? homeAriaLabel : undefined,"
         },
         {
           "path": ".github/workflows/ci.yml",
@@ -583,7 +620,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "react.menu"
+        "react.menu",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -613,7 +651,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Horizontal command bar with multi-column grouped overlays.",
-      "surface": "UMegaMenu forwards an HTMLElement ref to nav. UMegaMenuProps: model defaults [], ariaLabel, onItemSelect({originalEvent,item}), className. Public UMegaMenuItem extends Omit<UMenuItem,\"items\"> with items?: UMegaMenuGroup[][]; public UMegaMenuGroup extends the same omission with flat items?: UMenuItem[]. UMegaMenuColumnGroup and UMegaMenuColumnGroupProps are source-only, not barrel exports. Their props are group, cx(key,params?) and onItemSelect. Root openItem tracks object identity; hover opens, click toggles groups, leaf command then callback selects, and column selection closes. Root ArrowRight/Left wraps enabled items; Enter/Space opens then an effect focuses the first column leaf; Escape closes/refocuses from bubbling descendants. Column ArrowDown/Up wraps enabled leaves, leaving Escape to root. Rendering uses menubar/menu/menuitem roles, aria-haspopup/expanded/disabled and in-tree CSS overlays, not Portal. Every enabled root/leaf anchor has tabIndex=0, not a single roving tab stop. Local CSS supplies absolute overlay placement and flex columns. megaMenuStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/mega-menu expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers megamenu: megaMenu; its preset key differs from componentName \"mega-menu\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision.",
+      "surface": "UMegaMenu forwards an HTMLElement ref to nav. UMegaMenuProps: model defaults [], ariaLabel, onItemSelect({originalEvent,item}), className. Public UMegaMenuItem extends Omit<UMenuItem,\"items\"> with items?: UMegaMenuGroup[][]; public UMegaMenuGroup extends the same omission with flat items?: UMenuItem[]. UMegaMenuColumnGroup and UMegaMenuColumnGroupProps are source-only, not barrel exports. Their props are group, cx(key,params?) and onItemSelect. Root openItem tracks object identity; hover opens, click toggles groups, leaf command then callback selects, and column selection closes. Root ArrowRight/Left wraps enabled items; Enter/Space opens then an effect focuses the first column leaf; Escape closes/refocuses from bubbling descendants. Column ArrowDown/Up wraps enabled leaves, leaving Escape to root. Rendering uses menubar/menu/menuitem roles, aria-haspopup/expanded/disabled and in-tree CSS overlays, not Portal. Every enabled root/leaf anchor has tabIndex=0, not a single roving tab stop. Local CSS supplies absolute overlay placement and flex columns. megaMenuStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/mega-menu expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers megamenu: megaMenu; its preset key differs from componentName \"mega-menu\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Metadata: MEGA_MENU_METADATA.",
       "files": [
         "packages/react/src/mega-menu/index.ts",
         "packages/react/src/mega-menu/mega-menu-column.tsx",
@@ -706,7 +744,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "react.menu"
+        "react.menu",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -736,7 +775,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Horizontal command bar with recursive positioned submenus.",
-      "surface": "UMenubar forwards an HTMLElement ref to nav; UMenubarProps: model defaults [], ariaLabel, onItemSelect({originalEvent,item}), className. UMenuItem is a type-only dependency, not UMenu composition. UMenubarSub and UMenubarSubProps are source-only, not barrel exports. Props: items, root, cx(key,params?), onItemSelect. Each recursive level stores openItem and focusFirstOnOpen; pointer hover opens groups, click toggles groups or calls command then onItemSelect for leaves. Root ArrowRight/Left and submenu ArrowDown/Up wrap enabled siblings; Enter/Space opens groups and an effect focuses the first child; Escape closes the innermost open level and refocuses its trigger. A direct-child ITEM_LINK_SELECTOR limits event ownership; list-level handlers receive bubbling descendants. Separators precede visible filtering. Nested lists always mount and CSS display/open selectors control visibility; enabled anchors each have tabIndex=0. Roles menubar/menu/menuitem and aria-haspopup/expanded/disabled are present; no Portal, outside-click dismissal or global Escape hook. menubarStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/menubar expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers menubar; its preset key matches componentName \"menubar\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision.",
+      "surface": "UMenubar forwards an HTMLElement ref to nav; UMenubarProps: model defaults [], ariaLabel, onItemSelect({originalEvent,item}), className. UMenuItem is a type-only dependency, not UMenu composition. UMenubarSub and UMenubarSubProps are source-only, not barrel exports. Props: items, root, cx(key,params?), onItemSelect. Each recursive level stores openItem and focusFirstOnOpen; pointer hover opens groups, click toggles groups or calls command then onItemSelect for leaves. Root ArrowRight/Left and submenu ArrowDown/Up wrap enabled siblings; Enter/Space opens groups and an effect focuses the first child; Escape closes the innermost open level and refocuses its trigger. A direct-child ITEM_LINK_SELECTOR limits event ownership; list-level handlers receive bubbling descendants. Separators precede visible filtering. Nested lists always mount and CSS display/open selectors control visibility; enabled anchors each have tabIndex=0. Roles menubar/menu/menuitem and aria-haspopup/expanded/disabled are present; no Portal, outside-click dismissal or global Escape hook. menubarStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/menubar expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers menubar; its preset key matches componentName \"menubar\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Metadata: MENUBAR_METADATA.",
       "files": [
         "packages/react/src/menubar/index.ts",
         "packages/react/src/menubar/menubar-style.ts",
@@ -816,7 +855,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "react.menu"
+        "react.menu",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -846,7 +886,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Recursive expand-in-place accordion navigation.",
-      "surface": "UPanelMenu forwards HTMLDivElement; UPanelMenuProps: model defaults [], multiple=false, onItemSelect({originalEvent,item}), className. UPanelMenuList and UPanelMenuListProps are source-only, not barrel exports. Props: items, expandedItems: Set<UMenuItem>, multiple, cx(key,params?), onToggle(item,siblings), onItemSelect. Root replaces an identity-keyed Set<UMenuItem>; single mode removes sibling entries before adding the current item, not all descendants. Recursive lists share expandedItems and callbacks; multiple is threaded through but exclusivity is implemented at root. Groups toggle without leaf callbacks; leaves call command then onItemSelect. ArrowDown/Up wraps visible enabled siblings; Enter/Space toggles groups without moving focus; no Escape handler. Lists have role tree and items treeitem with aria-expanded; nested lists mount only when expanded. Source observation: every list including the root uses u-panelmenu-submenu whose local CSS is display: none; only an expanded parent item selector displays a child list. No rendered visibility success is claimed or repaired. panelMenuStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/panel-menu expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers panelmenu: panelMenu; its preset key differs from componentName \"panel-menu\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision.",
+      "surface": "UPanelMenu forwards HTMLDivElement; UPanelMenuProps: model defaults [], multiple=false, onItemSelect({originalEvent,item}), className. UPanelMenuList and UPanelMenuListProps are source-only, not barrel exports. Props: items, expandedItems: Set<UMenuItem>, multiple, cx(key,params?), onToggle(item,siblings), onItemSelect. Root replaces an identity-keyed Set<UMenuItem>; single mode removes sibling entries before adding the current item, not all descendants. Recursive lists share expandedItems and callbacks; multiple is threaded through but exclusivity is implemented at root. Groups toggle without leaf callbacks; leaves call command then onItemSelect. ArrowDown/Up wraps visible enabled siblings; Enter/Space toggles groups without moving focus; no Escape handler. Lists have role tree and items treeitem with aria-expanded; nested lists mount only when expanded. Source observation: every list including the root uses u-panelmenu-submenu whose local CSS is display: none; only an expanded parent item selector displays a child list. No rendered visibility success is claimed or repaired. panelMenuStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/panel-menu expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers panelmenu: panelMenu; its preset key differs from componentName \"panel-menu\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Metadata: PANEL_MENU_METADATA.",
       "files": [
         "packages/react/src/panel-menu/index.ts",
         "packages/react/src/panel-menu/panel-menu-list.tsx",
@@ -930,7 +970,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "react.menu"
+        "react.menu",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -960,7 +1001,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Vertical recursive menu, inline or imperatively toggled popup.",
-      "surface": "UTieredMenu forwards UTieredMenuHandle with toggle(), show(), hide(). UTieredMenuProps: model defaults [], popup=false, onItemSelect({originalEvent,item}), onShow, onHide, className. Visibility initializes !popup; show/hide invoke callbacks inside guarded state updaters. Popup hidden returns null; document keydown Escape is registered only while popup and visible. Leaf selection calls onItemSelect then hides popup. UTieredMenuSub and UTieredMenuSubProps are source-only, not barrel exports: items, root, cx(key,params?), onItemSelect. Each recursive level tracks openItem; ArrowDown/Up wraps enabled siblings at every depth, ArrowRight/Enter/Space opens and defers first-child focus, Escape closes/refocuses the innermost group via bubbling. Hover opens; groups toggle on click; leaves run command then selection callback. Separators precede visible filtering. All enabled anchors have tabIndex=0; menu/menuitem roles and aria-haspopup/expanded/disabled are present. No Portal, target positioning, z-index hook or outside-click listener; popup local CSS stays at top/left -9999px. Nested menus always mount with CSS controlling display. tieredMenuStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/tiered-menu expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers tieredmenu: tieredMenu; its preset key differs from componentName \"tiered-menu\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision.",
+      "surface": "UTieredMenu forwards UTieredMenuHandle with toggle(), show(), hide(). UTieredMenuProps: model defaults [], popup=false, onItemSelect({originalEvent,item}), onShow, onHide, className. Visibility initializes !popup; show/hide invoke callbacks inside guarded state updaters. Popup hidden returns null; document keydown Escape is registered only while popup and visible. Leaf selection calls onItemSelect then hides popup. UTieredMenuSub and UTieredMenuSubProps are source-only, not barrel exports: items, root, cx(key,params?), onItemSelect. Each recursive level tracks openItem; ArrowDown/Up wraps enabled siblings at every depth, ArrowRight/Enter/Space opens and defers first-child focus, Escape closes/refocuses the innermost group via bubbling. Hover opens; groups toggle on click; leaves run command then selection callback. Separators precede visible filtering. All enabled anchors have tabIndex=0; menu/menuitem roles and aria-haspopup/expanded/disabled are present. No Portal, target positioning, z-index hook or outside-click listener; popup local CSS stays at top/left -9999px. Nested menus always mount with CSS controlling display. tieredMenuStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/tiered-menu expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers tieredmenu: tieredMenu; its preset key differs from componentName \"tiered-menu\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Metadata: TIERED_MENU_METADATA.",
       "files": [
         "packages/react/src/tiered-menu/index.ts",
         "packages/react/src/tiered-menu/tiered-menu-style.ts",
@@ -1046,7 +1087,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "react.menu"
+        "react.menu",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1076,7 +1118,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Positioned icon command dock with hover magnification.",
-      "surface": "UDock forwards HTMLDivElement. UDockProps: model defaults [], position defaults bottom (top/left/right also allowed), ariaLabel, onItemSelect({originalEvent,item}), className. UMenuItem is reused as a type only. Hidden items are omitted; disabled clicks prevent default; enabled selection calls onItemSelect before item.command and prevents navigation without url. Icons are joined into className strings rather than rendered as ReactNode children. hoveredIndex drives active class/data-u-active; local CSS scale(1.5) supplies magnification and position classes orient the list. ArrowRight/Left applies horizontally, ArrowDown/Up vertically; Home/End jumps to enabled edges, movement wraps enabled visible entries. Anchors have role menuitem and aria-label/disabled but no disabled tabIndex override; list role menu has ariaLabel. Local CSS disabled selectors require data-u-disabled on li, but the renderer sets no such attribute on li; it emits aria-disabled on anchors. No Portal, imperative API or custom hook declaration. dockStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/dock expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers dock; its preset key matches componentName \"dock\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision.",
+      "surface": "UDock forwards HTMLDivElement. UDockProps: model defaults [], position defaults bottom (top/left/right also allowed), ariaLabel, onItemSelect({originalEvent,item}), className. UMenuItem is reused as a type only. Hidden items are omitted; disabled clicks prevent default; enabled selection calls onItemSelect before item.command and prevents navigation without url. Icons are joined into className strings rather than rendered as ReactNode children. hoveredIndex drives active class/data-u-active; local CSS scale(1.5) supplies magnification and position classes orient the list. ArrowRight/Left applies horizontally, ArrowDown/Up vertically; Home/End jumps to enabled edges, movement wraps enabled visible entries. Anchors have role menuitem and aria-label/disabled but no disabled tabIndex override; list role menu has ariaLabel. Local CSS disabled selectors require data-u-disabled on li, but the renderer sets no such attribute on li; it emits aria-disabled on anchors. No Portal, imperative API or custom hook declaration. dockStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/dock expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers dock; its preset key matches componentName \"dock\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Metadata: DOCK_METADATA.",
       "files": [
         "packages/react/src/dock/dock-style.ts",
         "packages/react/src/dock/dock.tsx",
@@ -1147,7 +1189,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "react.menu"
+        "react.menu",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1177,7 +1220,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Floating action toggle with linear or circular secondary actions.",
-      "surface": "USpeedDial forwards USpeedDialHandle with show()/hide(). USpeedDialProps: model defaults [], icon, direction=up, type=linear, radius=0, transitionDelay=30ms, mask=false, disabled=false, closeOnEscape=true, ariaLabel, onVisibleChange(boolean), onClick(MouseEvent), onShow, onHide, className. Public USpeedDialDirection allows up/down/left/right/up-left/up-right/down-left/down-right; USpeedDialType allows linear/circle/semi-circle/quarter-circle. The native toggle button (not UButton) has aria-expanded/haspopup/label and disabled; imperative show is not disabled-guarded. State updater callbacks emit visibility and show/hide once per transition. Document Escape hides while open; optional mask click hides. Every model entry remains mounted as a native menuitem button; disabled uses the native attribute, closed state tabIndex=-1. Keyboard movement wraps eligible visible enabled actions on an axis chosen by direction. Hidden entries receive a u-speeddial-item-hidden class, but local CSS targets data-u-hidden, which is not emitted. Local CSS has transitions but no open/closed transform or opacity rule. Inline positions use trigonometry for circle variants with radius fallback model.length*20; semi steps divide by (length-1) and quarter steps by 2*(length-1), with no single-item guard. transitionDelay reverses on close. Item click calls command then hide; url is not consumed. No Portal, UButton, overlay foundation or motion hook is imported. speedDialStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/speed-dial expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers speeddial: speedDial; its preset key differs from componentName \"speed-dial\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision.",
+      "surface": "USpeedDial forwards USpeedDialHandle with show()/hide(). USpeedDialProps: model defaults [], icon, direction=up, type=linear, radius=0, transitionDelay=30ms, mask=false, disabled=false, closeOnEscape=true, ariaLabel, onVisibleChange(boolean), onClick(MouseEvent), onShow, onHide, className. Public USpeedDialDirection allows up/down/left/right/up-left/up-right/down-left/down-right; USpeedDialType allows linear/circle/semi-circle/quarter-circle. The native toggle button (not UButton) has aria-expanded/haspopup/label and disabled; imperative show is not disabled-guarded. State updater callbacks emit visibility and show/hide once per transition. Document Escape hides while open; optional mask click hides. Every model entry remains mounted as a native menuitem button; disabled uses the native attribute, closed state tabIndex=-1. Keyboard movement wraps eligible visible enabled actions on an axis chosen by direction. Hidden entries receive a u-speeddial-item-hidden class, but local CSS targets data-u-hidden, which is not emitted. Local CSS has transitions but no open/closed transform or opacity rule. Inline positions use trigonometry for circle variants with radius fallback model.length*20; semi steps divide by (length-1) and quarter steps by 2*(length-1), with no single-item guard. transitionDelay reverses on close. Item click calls command then hide; url is not consumed. No Portal, UButton, overlay foundation or motion hook is imported. speedDialStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. Each family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/speed-dial expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers speeddial: speedDial; its preset key differs from componentName \"speed-dial\"; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Metadata: SPEED_DIAL_METADATA.",
       "files": [
         "packages/react/src/speed-dial/index.ts",
         "packages/react/src/speed-dial/speed-dial-style.ts",
@@ -1270,7 +1313,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "react.menu"
+        "react.menu",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {

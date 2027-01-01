@@ -198,6 +198,8 @@ The DOM barrel exposes 84 method defaults and five helper defaults as named expo
 @ultimate/uix-utils/dom#alignTooltip
 @ultimate/uix-utils/dom#AlignTooltipOptions
 @ultimate/uix-utils/dom#TooltipSide
+@ultimate/uix-utils#getFocusTrapBoundary
+@ultimate/uix-utils/dom#getFocusTrapBoundary
 
 ## Owned source and evidence
 
@@ -292,6 +294,7 @@ packages/uix-utils/src/dom/methods/setAttributes.ts
 packages/uix-utils/src/dom/methods/setCSSProperty.ts
 packages/uix-utils/src/dom/methods/toElement.ts
 packages/uix-utils/src/dom/methods/alignTooltip.ts
+packages/uix-utils/src/dom/methods/getFocusTrapBoundary.ts
 
 ```text
 packages/uix-utils/src/dom/index.ts: export { default as absolutePosition } from "./methods/absolutePosition";

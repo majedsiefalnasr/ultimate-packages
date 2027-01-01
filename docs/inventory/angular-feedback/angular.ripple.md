@@ -10,7 +10,7 @@ Config-gated pointer ripple directive.
 
 ## Framework surface
 
-URipple; Selector [uRipple]; no inputs or outputs. Host class u-ripple. Injects UltimateConfig, browser-guards its effect and creates/removes the ink span according to config.ripple() (off by default). Registers Aura ripple variables, the shared base and box-model rules and the @ultimate/uix-styles/ripple CSS through ngCoreStyleSheetFor, and only the hidden-accessible rule when unstyled. Mousedown listener runs outside Angular. Ink span is aria-hidden with role=presentation; animationend and a 401ms fallback remove the active state. Destroy removes the ripple and clears the timer. DOM helpers, listeners and timeout belong to this record; there is no base component. Consumer availability is the root and matching secondary manifest entry.
+URipple; Selector [uRipple]; no inputs or outputs. Host class u-ripple. Injects UltimateConfig, browser-guards its effect and creates/removes the ink span according to config.ripple() (off by default). Registers Aura ripple variables, the shared base and box-model rules and the @ultimate/uix-styles/ripple CSS through ngCoreStyleSheetFor, and only the hidden-accessible rule when unstyled. Mousedown listener runs outside Angular. Ink span is aria-hidden with role=presentation; animationend and a 401ms fallback remove the active state. Destroy removes the ripple and clears the timer. DOM helpers, listeners and timeout belong to this record; there is no base component. Consumer availability is the root and matching secondary manifest entry. Metadata: RIPPLE_METADATA.
 
 ## Public exports
 
@@ -39,6 +39,8 @@ packages/uix-utils/src/dom/index.ts: export
 
 package.ultimate.ng-core.config (pending cross-batch)
 package.ultimate.uix-utils.dom (pending cross-batch)
+package.ultimate.uix-styles.ripple (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

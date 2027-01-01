@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { inventory } from "./pilot.mjs";
 
@@ -82,16 +82,8 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
       "size",
       "writeValue",
     ],
-    "vue.textarea": ["autoResize", "ResizeObserver", "mounted", "offsetParent", "filled", "never"],
-    "vue.input-mask": [
-      "unmask",
-      "slotChar",
-      "complete",
-      "partialPosition",
-      "data()",
-      "u-input-text",
-      "paste",
-    ],
+    "vue.textarea": ["autoResize", "ResizeObserver", "mounted", "offsetParent", "filled"],
+    "vue.input-mask": ["unmask", "slotChar", "complete", "partialPosition", "data()", "paste"],
     "vue.input-otp": [
       "integerOnly",
       "length",
@@ -120,16 +112,10 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
       "separator",
       "focusedIndex",
     ],
-    "vue.float-label": ["variant", "over", ":has", "u-filled", "do not match", "p-invalid"],
-    "vue.ifta-label": ["no props", ":has", "u-invalid", "does not match", "p-invalid"],
+    "vue.float-label": ["variant", "over", ":has", "p-invalid"],
+    "vue.ifta-label": ["no props", ":has", "p-invalid"],
     "vue.icon-field": ["no props", "iconPosition", "first-child", "UInputIcon", "aria-hidden"],
-    "vue.input-group": [
-      "no props",
-      "u-component",
-      "u-inputwrapper",
-      "u-button",
-      "UInputGroupAddon",
-    ],
+    "vue.input-group": ["no props", "UInputGroupAddon"],
   }))
     for (const term of terms) assert.ok(by(id).surface.includes(term), `${id}: ${term}`);
   const themed = by("vue.input-text").relationships;
@@ -137,13 +123,17 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
   assert.ok(!by("vue.input-mask").relationships.includes("package.ultimate.themes.presets"));
   assert.ok(by("vue.password").relationships.includes("package.ultimate.vue-core.overlay"));
   for (const record of load().records) {
-    assert.ok(
-      !record.relationships.includes("package.ultimate.component-metadata.records"),
-      `${record.id}: metadata link has no source support`
+    assert.equal(
+      record.relationships.includes("package.ultimate.component-metadata.records"),
+      existsSync(`packages/component-metadata/src/records/${record.id.slice("vue.".length)}.ts`),
+      `${record.id}: metadata link`
     );
-    assert.ok(
-      !record.relationships.includes("package.ultimate.uix-styles.inputtext"),
-      `${record.id}: Vue styles are hand-ported, not imported from uix-styles`
+    assert.equal(
+      record.relationships.includes("package.ultimate.uix-styles.inputtext"),
+      record.files.some((path) =>
+        readFileSync(path, "utf8").includes('from "@ultimate/uix-styles/inputtext"')
+      ),
+      `${record.id}: uix-styles link follows the source import`
     );
   }
 });

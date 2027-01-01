@@ -4,15 +4,7 @@ Scope: vue-overlays-notifications; source revision: ce6cb351653cbbb19cc0b0246942
 
 Global completeness: not asserted.
 
-disposition: packages/vue/src/drawer/drawer.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/vue/src/popover/popover.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/vue/src/confirm-dialog/confirm-dialog.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/vue/src/confirm-popup/confirm-popup.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/vue/src/dynamic-dialog/dynamic-dialog.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/vue/src/toast/toast.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/vue/src/inline-message/inline-message.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/vue/src/block-ui/block-ui.api.mdx: Expected exactly one record owner or reasoned disposition
-evidence: vue.block-ui: packages/vue/src/block-ui/BlockUI.vue: Source anchor not found
+Scoped reconciliation passed.
 
 Pending references:
 package.ultimate.vue-core.base: ticket-150: Detailed inventory remains owned by [#150](https://github.com/majedsiefalnasr/ultimate-packages/issues/150). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
@@ -34,3 +26,7 @@ package.ultimate.uix-utils.dom: ticket-143: Detailed inventory remains owned by 
 package.ultimate.uix-utils.escape: ticket-144: Detailed inventory remains owned by [#144](https://github.com/majedsiefalnasr/ultimate-packages/issues/144). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
 package.ultimate.uix-utils.uuid: ticket-144: Detailed inventory remains owned by [#144](https://github.com/majedsiefalnasr/ultimate-packages/issues/144). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
 package.ultimate.vue.ripple: ticket-142: Detailed inventory remains owned by [#142](https://github.com/majedsiefalnasr/ultimate-packages/issues/142). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+package.ultimate.uix-styles.toast: ticket-276: Detailed inventory remains owned by [#276](https://github.com/majedsiefalnasr/ultimate-packages/issues/276). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+package.ultimate.uix-styles.message: ticket-261: Detailed inventory remains owned by [#261](https://github.com/majedsiefalnasr/ultimate-packages/issues/261). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+package.ultimate.uix-utils: ticket-143: Detailed inventory remains owned by [#143](https://github.com/majedsiefalnasr/ultimate-packages/issues/143). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+package.ultimate.uix-styled: ticket-145: Detailed inventory remains owned by [#145](https://github.com/majedsiefalnasr/ultimate-packages/issues/145). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.

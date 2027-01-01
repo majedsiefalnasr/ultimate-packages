@@ -10,7 +10,7 @@ Image with optional preview overlay, rotation and zoom controls.
 
 ## Framework surface
 
-UImage inputs src?:string, alt?:string, width?:string, height?:string, preview=false. Outputs onShow:void, onHide:void, onImageError:Event. No projected content or public template override. A plain img binds src/alt/width/height and error; preview adds a native Zoom image button, then an @if mask with UOverlay appendTo="body", dialog aria-modal, UFocusTrap toolbar, rotate-right/left, zoom-out/in and UTimesIcon close controls. Preview img reuses src without an alt binding. Protected rotate methods adjust 90 degrees; scale starts at 1 with step 0.1, min 0.5 and max 1.5; disabled comparisons test the next value <=min or >=max, so boundary values are not reached through these buttons. Mask click, local Escape or the shared escapeRegistry/displayOrderRegistry at ESCAPE_PRIORITIES.IMAGE close the preview, reset rotate/scale and emit onHide; opening emits onShow and queues close-button focus. Source-only imageDisplayOrderUid allocates registry IDs and destroy unregisters them. Owned source-only imageStyleModule exports css/classes. Selector u-image; standalone OnPush component with ViewEncapsulation.None, componentName "image", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers image: image; no scoped record is registered in packages/component-metadata/src/index.ts.
+UImage inputs src?:string, alt?:string, width?:string, height?:string, preview=false. Outputs onShow:void, onHide:void, onImageError:Event. No projected content or public template override. A plain img binds src/alt/width/height and error; preview adds a native Zoom image button, then an @if mask with UOverlay appendTo="body", dialog aria-modal, UFocusTrap toolbar, rotate-right/left, zoom-out/in and UTimesIcon close controls. Preview img reuses src without an alt binding. Protected rotate methods adjust 90 degrees; scale starts at 1 with step 0.1, min 0.5 and max 1.5; disabled comparisons test the next value <=min or >=max, so boundary values are not reached through these buttons. Mask click, local Escape or the shared escapeRegistry/displayOrderRegistry at ESCAPE_PRIORITIES.IMAGE close the preview, reset rotate/scale and emit onHide; opening emits onShow and queues close-button focus. Source-only imageDisplayOrderUid allocates registry IDs and destroy unregisters them. Owned source-only imageStyleModule exports css/classes. Selector u-image; standalone OnPush component with ViewEncapsulation.None, componentName "image", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers image: image. Metadata: IMAGE_METADATA.
 
 ## Public exports
 
@@ -44,6 +44,7 @@ package.ultimate.ng-core.overlay (pending cross-batch)
 package.ultimate.ng-core.focus-trap (pending cross-batch)
 package.ultimate.ng-core.icons (pending cross-batch)
 package.ultimate.uix-utils.escape (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -23,8 +23,7 @@ same-ticket pending. Identities owned by other tickets (ng-core base classes, th
 presets, uix-styles checkbox, component-metadata records) stay explicitly pending with
 their owning ticket in validation; relationships here do not complete those tickets.
 Theme links to the Aura registry keys were checked against
-`packages/themes/src/presets/aura/index.ts`. Only checkbox has a component-metadata
-record; the other seven records state that none exists.
+`packages/themes/src/presets/aura/index.ts`. Every family here has a component-metadata record, and each record links it.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:
 

@@ -250,6 +250,26 @@
       "id": "package.ultimate.react.button",
       "batch": "ticket-108",
       "reason": "External reconciled identity already inventoried by the completed #108 scope (react-actions); this batch describes its source relationship without duplicating the owning record."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.splitter",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.divider",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.scrollpanel",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
   "ownership": {
@@ -301,7 +321,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Slide a caller-rendered collection through a horizontal or vertical viewport with page navigation, indicators and optional autoplay.",
-      "surface": "UCarousel<T> and UCarouselProps<T> expose required value and itemTemplate(item, index) => React.ReactNode; numVisible (default 1), numScroll (1), circular (false), showIndicators (true), showNavigators (true), autoplayInterval (0), orientation horizontal|vertical (horizontal), page, onPageChange and className. UCarouselPageEvent contains page:number. page is controlled when defined; otherwise internal state starts at zero. totalPages uses Math.ceil((value.length - numVisible) / numScroll) + 1 for nonempty value; no normalization of sizing props is applied. goToPage rejects out-of-range or unchanged pages and emits {page}. Previous/Next buttons wrap only when circular; autoplay wraps to zero regardless of circular. A translate3d transform shifts the entire item list by page*numScroll*(100/numVisible), with a 500ms CSS transform transition. Every item is rendered and keyed by index, receives role group and aria-hidden based on the visible window. The outer div has role region; content aria-live is polite during autoplay and off otherwise; indicator buttons expose Page N and aria-current. There are no exported composition components. carouselStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName carousel; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented.",
+      "surface": "UCarousel<T> and UCarouselProps<T> expose required value and itemTemplate(item, index) => React.ReactNode; numVisible (default 1), numScroll (1), circular (false), showIndicators (true), showNavigators (true), autoplayInterval (0), orientation horizontal|vertical (horizontal), page, onPageChange and className. UCarouselPageEvent contains page:number. page is controlled when defined; otherwise internal state starts at zero. totalPages uses Math.ceil((value.length - numVisible) / numScroll) + 1 for nonempty value; no normalization of sizing props is applied. goToPage rejects out-of-range or unchanged pages and emits {page}. Previous/Next buttons wrap only when circular; autoplay wraps to zero regardless of circular. A translate3d transform shifts the entire item list by page*numScroll*(100/numVisible), with a 500ms CSS transform transition. Every item is rendered and keyed by index, receives role group and aria-hidden based on the visible window. The outer div has role region; content aria-live is polite during autoplay and off otherwise; indicator buttons expose Page N and aria-current. There are no exported composition components. carouselStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName carousel; it is exported from the style file but not the family barrel. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. No family @ultimate/uix-styles entry exists in this revision. Metadata: CAROUSEL_METADATA.",
       "files": [
         "packages/react/src/carousel/carousel-style.ts",
         "packages/react/src/carousel/carousel.tsx",
@@ -364,7 +384,8 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -395,7 +416,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Present one caller-rendered item with optional thumbnail selection, navigation, autoplay and fullscreen overlay.",
-      "surface": "UGalleria<T> and UGalleriaProps<T> expose required value and itemTemplate(item), optional thumbnailTemplate(item), activeIndex (default 0), onActiveIndexChange(index), showItemNavigators (true), showThumbnails (true), circular (false), autoplayInterval (0), fullScreen (false), fullScreenActive, onFullScreenActiveChange(active) and className. Internal active index initializes from activeIndex; isActiveIndexControlled checks onActiveIndexChange plus activeIndexProp after its default has made it defined. Consequently supplying the callback alone also selects the controlled branch with index zero. Navigation checks range, updates internal state only in uncontrolled mode and emits the numeric index. Previous/Next use circular wraparound; autoplay wraps to zero regardless of circular. Thumbnail rendering falls back to itemTemplate; role button li elements support Enter/Space and aria-current. The content key handler supports ArrowLeft/ArrowRight, Home/End and Escape to close active fullscreen, ignoring editable descendants via private isEditableTarget. fullScreenActive is independently controlled when defined, otherwise internal; no opening control is rendered, and the internal state starts false. The fullscreen branch composes Portal, FocusTrap autoFocus and UTimesIcon from React core; Close emits false and the mask has role dialog. The inline branch has role region. These parts are imported dependencies, not owned Galleria exports; no separate GalleriaItem or GalleriaThumbnails is exported. galleriaStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName galleria; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented.",
+      "surface": "UGalleria<T> and UGalleriaProps<T> expose required value and itemTemplate(item), optional thumbnailTemplate(item), activeIndex (default 0), onActiveIndexChange(index), showItemNavigators (true), showThumbnails (true), circular (false), autoplayInterval (0), fullScreen (false), fullScreenActive, onFullScreenActiveChange(active) and className. Internal active index initializes from activeIndex; isActiveIndexControlled checks onActiveIndexChange plus activeIndexProp after its default has made it defined. Consequently supplying the callback alone also selects the controlled branch with index zero. Navigation checks range, updates internal state only in uncontrolled mode and emits the numeric index. Previous/Next use circular wraparound; autoplay wraps to zero regardless of circular. Thumbnail rendering falls back to itemTemplate; role button li elements support Enter/Space and aria-current. The content key handler supports ArrowLeft/ArrowRight, Home/End and Escape to close active fullscreen, ignoring editable descendants via private isEditableTarget. fullScreenActive is independently controlled when defined, otherwise internal; no opening control is rendered, and the internal state starts false. The fullscreen branch composes Portal, FocusTrap autoFocus and UTimesIcon from React core; Close emits false and the mask has role dialog. The inline branch has role region. These parts are imported dependencies, not owned Galleria exports; no separate GalleriaItem or GalleriaThumbnails is exported. galleriaStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName galleria; it is exported from the style file but not the family barrel. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. No family @ultimate/uix-styles entry exists in this revision. Metadata: GALLERIA_METADATA.",
       "files": [
         "packages/react/src/galleria/galleria-style.ts",
         "packages/react/src/galleria/galleria.tsx",
@@ -471,7 +492,8 @@
         "package.ultimate.themes.presets",
         "package.ultimate.react-core.overlay",
         "package.ultimate.react-core.focus-trap",
-        "package.ultimate.react-core.icons"
+        "package.ultimate.react-core.icons",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -502,7 +524,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Display an image with optional modal preview, rotation and zoom controls.",
-      "surface": "UImage and UImageProps expose src, alt, width:string, height:string, preview (default false), onShow(), onHide(), onImageError(React.SyntheticEvent<HTMLImageElement>) and className. The base img receives src/alt/width/height and onError. A Zoom image button opens internal maskVisible and previewVisible, emits onShow and queues focus to Close. The overlay composes Portal, FocusTrap autoFocus and UTimesIcon; useDisplayOrder(\"image\", maskVisible) and useGlobalEscapeKey use [ESCAPE_PRIORITIES.IMAGE, displayOrder]. The mask has role dialog and aria-modal, closes on mask click and also handles Escape locally. Toolbar/image clicks stop propagation. Rotate left/right change by 90 degrees; private ZOOM_STEP=0.1, ZOOM_MIN=0.5 and ZOOM_MAX=1.5 use <=/>= boundary guards, so boundary values are not deliberately set by the step controls. close resets rotation to zero and scale to one and calls onHide. The preview img receives src and transform but not the base img alt or onImageError. The eye glyph is inline SVG. There are no exported preview composition members. imageStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName image; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented.",
+      "surface": "UImage and UImageProps expose src, alt, width:string, height:string, preview (default false), onShow(), onHide(), onImageError(React.SyntheticEvent<HTMLImageElement>) and className. The base img receives src/alt/width/height and onError. A Zoom image button opens internal maskVisible and previewVisible, emits onShow and queues focus to Close. The overlay composes Portal, FocusTrap autoFocus and UTimesIcon; useDisplayOrder(\"image\", maskVisible) and useGlobalEscapeKey use [ESCAPE_PRIORITIES.IMAGE, displayOrder]. The mask has role dialog and aria-modal, closes on mask click and also handles Escape locally. Toolbar/image clicks stop propagation. Rotate left/right change by 90 degrees; private ZOOM_STEP=0.1, ZOOM_MIN=0.5 and ZOOM_MAX=1.5 use <=/>= boundary guards, so boundary values are not deliberately set by the step controls. close resets rotation to zero and scale to one and calls onHide. The preview img receives src and transform but not the base img alt or onImageError. The eye glyph is inline SVG. There are no exported preview composition members. imageStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName image; it is exported from the style file but not the family barrel. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. No family @ultimate/uix-styles entry exists in this revision. Metadata: IMAGE_METADATA.",
       "files": [
         "packages/react/src/image/image-style.ts",
         "packages/react/src/image/image.tsx",
@@ -583,7 +605,8 @@
         "package.ultimate.react-core.overlay",
         "package.ultimate.react-core.focus-trap",
         "package.ultimate.react-core.icons",
-        "package.ultimate.react-core.escape"
+        "package.ultimate.react-core.escape",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -614,7 +637,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Group content into optional header, title, subtitle and footer regions around body content.",
-      "surface": "UCard is React.forwardRef<HTMLDivElement, UCardProps>. UCardProps exposes header, title, subTitle, footer and children as React.ReactNode, plus className. The ref targets the outer div. Header is outside body; title, subtitle, content and footer render inside body. Each optional region uses a truthiness condition, so numeric zero does not produce that region. There are no callbacks, factories or exported Card region components. cardStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName card; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. A0 (#170, ADR-077): UCardProps also takes pt (sections root, header, body, title, subTitle, content, footer) and ptOptions, resolved by createPassThrough from @ultimate/react-core and merged into each region through useMergeProps.",
+      "surface": "UCard is React.forwardRef<HTMLDivElement, UCardProps>. UCardProps exposes header, title, subTitle, footer and children as React.ReactNode, plus className. The ref targets the outer div. Header is outside body; title, subtitle, content and footer render inside body. Each optional region uses a truthiness condition, so numeric zero does not produce that region. There are no callbacks, factories or exported Card region components. cardStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName card; it is exported from the style file but not the family barrel. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. A0 (#170, ADR-077): UCardProps also takes pt (sections root, header, body, title, subTitle, content, footer) and ptOptions, resolved by createPassThrough from @ultimate/react-core and merged into each region through useMergeProps. Exports UCardRegion. No family @ultimate/uix-styles entry exists in this revision. Metadata: CARD_METADATA.",
       "files": [
         "packages/react/src/card/card-style.ts",
         "packages/react/src/card/card.tsx",
@@ -673,7 +696,8 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -704,7 +728,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Container with header, body and footer regions and optional content collapse.",
-      "surface": "UPanel is React.forwardRef<HTMLDivElement, UPanelProps>. UPanelProps exposes header, footer and children React nodes, toggleable (default false), collapsed (false), showHeader (true), onToggle({originalEvent:React.SyntheticEvent, value:boolean}) and className. Internal collapsedState initializes from collapsed; supplying onToggle makes collapsed controlled. The header title is rendered only when header is truthy, and showHeader gates the entire header including the toggle. The toggle composes UButton from ../button, owned by #108, with secondary/text/rounded settings, aria-controls, aria-expanded and a pi pi-plus/pi pi-minus i element. Module-level private uid generates header/content IDs. Content and footer are conditionally unmounted when toggleable and collapsed; the content container has role region and aria-labelledby pointing to headerId even if no title is rendered. No exported header/footer composition members or base factory exist. panelStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName panel; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented.",
+      "surface": "UPanel is React.forwardRef<HTMLDivElement, UPanelProps>. UPanelProps exposes header, footer and children React nodes, toggleable (default false), collapsed (false), showHeader (true), onToggle({originalEvent:React.SyntheticEvent, value:boolean}) and className. Internal collapsedState initializes from collapsed; supplying onToggle makes collapsed controlled. The header title is rendered only when header is truthy, and showHeader gates the entire header including the toggle. The toggle composes UButton from ../button, owned by #108, with secondary/text/rounded settings, aria-controls, aria-expanded and a pi pi-plus/pi pi-minus i element. Module-level private uid generates header/content IDs. Content and footer are conditionally unmounted when toggleable and collapsed; the content container has role region and aria-labelledby pointing to headerId even if no title is rendered. No exported header/footer composition members or base factory exist. panelStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName panel; it is exported from the style file but not the family barrel. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. No family @ultimate/uix-styles entry exists in this revision. Metadata: PANEL_METADATA.",
       "files": [
         "packages/react/src/panel/panel-style.ts",
         "packages/react/src/panel/panel.tsx",
@@ -770,7 +794,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.react.button"
+        "package.ultimate.react.button",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -801,7 +826,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Group child content with a legend and optional expand/collapse control.",
-      "surface": "UFieldset is React.forwardRef<HTMLFieldSetElement, UFieldsetProps>. UFieldsetProps exposes legend and children React nodes, toggleable (default false), collapsed (false), onToggle({originalEvent:React.SyntheticEvent, value:boolean}) and className. Supplying onToggle makes collapse controlled; otherwise collapsedState initializes from collapsed. Non-toggleable forces collapsed false. Private module uid generates header/content IDs. A native fieldset/legend contains either a legend label or a button with +/− text glyphs, aria-controls and aria-expanded. Its key handler handles Enter, NumpadEnter and Space; toggle prevents the event default. Content is conditionally unmounted when collapsed and has role region and aria-labelledby headerId; that header ID is assigned only to the toggle button. The non-toggleable branch has no element with headerId although its content still references it. There are no exported legend or toggle components. fieldsetStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName fieldset; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented.",
+      "surface": "UFieldset is React.forwardRef<HTMLFieldSetElement, UFieldsetProps>. UFieldsetProps exposes legend and children React nodes, toggleable (default false), collapsed (false), onToggle({originalEvent:React.SyntheticEvent, value:boolean}) and className. Supplying onToggle makes collapse controlled; otherwise collapsedState initializes from collapsed. Non-toggleable forces collapsed false. Private module uid generates header/content IDs. A native fieldset/legend contains either a legend label or a button with +/− text glyphs, aria-controls and aria-expanded. Its key handler handles Enter, NumpadEnter and Space; toggle prevents the event default. Content is conditionally unmounted when collapsed and has role region and aria-labelledby headerId; that header ID is assigned only to the toggle button. The non-toggleable branch has no element with headerId although its content still references it. There are no exported legend or toggle components. fieldsetStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName fieldset; it is exported from the style file but not the family barrel. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. No family @ultimate/uix-styles entry exists in this revision. Metadata: FIELDSET_METADATA.",
       "files": [
         "packages/react/src/fieldset/fieldset-style.ts",
         "packages/react/src/fieldset/fieldset.tsx",
@@ -862,7 +887,8 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -893,7 +919,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Arrange configured content panels and resize adjacent panels with mouse, touch or keyboard gutters.",
-      "surface": "USplitter is a forwardRef component whose USplitterHandle ref exposes getElement(). USplitterProps extends the root HTMLAttributes and declares panels:USplitterPanelConfig[], layout (default horizontal), gutterSize (4), step (5), onResizeStart, onResizeEnd, stateKey, stateStorage (default session), unstyled, pt (root, panel, gutter, gutterHandler) and ptOptions. USplitterPanelConfig holds content, size, minSize and attrs; panel content is config-driven, with no public USplitterPanel component. Sizes come from size with equal-share fallback, re-initialize when the configured sizes change, are restored from web storage on mount and saved on resize end. A panel whose content directly holds a USplitter gets u-splitter-panel-nested. A resize keeps the adjacent pair's total and clamps each side to its minSize. The focusable gutter handle has role separator, inverted aria-orientation as PrimeReact does, aria-controls, aria-label, aria-labelledby and aria-value*. Arrows move the gutter (ArrowDown grows the panel above a vertical one), repeating every 40ms until keyup; Home, End and Enter move to the limits. The local splitterStyleModule takes its css from @ultimate/uix-styles/splitter and is not barrel-exported. Each family barrel exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication.",
+      "surface": "USplitter is a forwardRef component whose USplitterHandle ref exposes getElement(). USplitterProps extends the root HTMLAttributes and declares panels:USplitterPanelConfig[], layout (default horizontal), gutterSize (4), step (5), onResizeStart, onResizeEnd, stateKey, stateStorage (default session), unstyled, pt (root, panel, gutter, gutterHandler) and ptOptions. USplitterPanelConfig holds content, size, minSize and attrs; panel content is config-driven, with no public USplitterPanel component. Sizes come from size with equal-share fallback, re-initialize when the configured sizes change, are restored from web storage on mount and saved on resize end. A panel whose content directly holds a USplitter gets u-splitter-panel-nested. A resize keeps the adjacent pair's total and clamps each side to its minSize. The focusable gutter handle has role separator, inverted aria-orientation as PrimeReact does, aria-controls, aria-label, aria-labelledby and aria-value*. Arrows move the gutter (ArrowDown grows the panel above a vertical one), repeating every 40ms until keyup; Home, End and Enter move to the limits. The local splitterStyleModule takes its css from @ultimate/uix-styles/splitter and is not barrel-exported. Each family barrel exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Exports USplitterResizeEvent. Metadata: SPLITTER_METADATA.",
       "files": [
         "packages/react/src/splitter/splitter-style.ts",
         "packages/react/src/splitter/splitter.tsx",
@@ -960,7 +986,9 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.splitter",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -991,7 +1019,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Separate sections with a horizontal or vertical rule and optional child content.",
-      "surface": "UDivider is React.forwardRef<HTMLDivElement, UDividerProps>. UDividerProps exposes layout horizontal|vertical (default horizontal), children:React.ReactNode and className. The forwarded root div has role separator and aria-orientation=layout. A content div renders when children != null, including numeric zero. The local CSS uses a solid border pseudo-element; there are no type or align props, callbacks, base factories or exported label components. dividerStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName divider; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented.",
+      "surface": "UDivider is React.forwardRef<HTMLDivElement, UDividerProps>. UDividerProps exposes layout horizontal|vertical (default horizontal), children:React.ReactNode and className. The forwarded root div has role separator and aria-orientation=layout. A content div renders when children != null, including numeric zero. The local CSS uses a solid border pseudo-element; there are no type or align props, callbacks, base factories or exported label components. dividerStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName divider; it is exported from the style file but not the family barrel. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. The style module exports dividerRootStyle. Its style module imports @ultimate/uix-styles/divider. Metadata: DIVIDER_METADATA.",
       "files": [
         "packages/react/src/divider/divider-style.ts",
         "packages/react/src/divider/divider.tsx",
@@ -1048,7 +1076,9 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.divider",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1079,7 +1109,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Wrap native scrolling content with proportional draggable custom scrollbar thumbs and an imperative refresh/scroll API.",
-      "surface": "UScrollPanel is React.forwardRef<UScrollPanelHandle, UScrollPanelProps>. UScrollPanelProps extends React.HTMLAttributes<HTMLDivElement> and adds step (default 5), unstyled, pt and ptOptions; other root attributes are forwarded to the root element. Pass-through parts are root, wrapper, content, barx and bary. UScrollPanelHandle exposes refresh, scrollTop, getElement, getContent, getXBar and getYBar through useImperativeHandle. The root height is recalculated on mount so that max-height constrains the panel; scrollTop clamps to the native scrollable height and zero. Private moveBar computes scroll ratios, sizes thumbs with a minimum 10 percent and uses requestAnimationFrame to set positions; ratios >=1 hide the bar. Scroll, resize and mouseenter update bars. Mouse dragging installs document listeners and updates native scroll position using delta/ratio; cleanup removes listeners, cancels a frame and clears the timer. Focus switches keyboard orientation; matching arrows schedule one step with setTimeout(...,40), and keyup clears it. The private repeat function does not reschedule itself. Both bars are focusable role scrollbar elements with aria-orientation, aria-valuenow and aria-controls=contentId. The computed contentId is not assigned as an id to the content div. The shared @ultimate/uix-styles/scrollpanel module hides native scrollbars and provides the structural layout. No touch drag handler, exported thumb component or base factory is declared. scrollPanelStyleModule imports shared structural CSS from @ultimate/uix-styles/scrollpanel, keeps its classes local, and is consumed by useComponentBase with componentName scroll-panel plus the scrollpanel token preset key; it is exported from the style file but not the family barrel. @ultimate/component-metadata records the family. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UScrollPanel is React.forwardRef<UScrollPanelHandle, UScrollPanelProps>. UScrollPanelProps extends React.HTMLAttributes<HTMLDivElement> and adds step (default 5), unstyled, pt and ptOptions; other root attributes are forwarded to the root element. Pass-through parts are root, wrapper, content, barx and bary. UScrollPanelHandle exposes refresh, scrollTop, getElement, getContent, getXBar and getYBar through useImperativeHandle. The root height is recalculated on mount so that max-height constrains the panel; scrollTop clamps to the native scrollable height and zero. Private moveBar computes scroll ratios, sizes thumbs with a minimum 10 percent and uses requestAnimationFrame to set positions; ratios >=1 hide the bar. Scroll, resize and mouseenter update bars. Mouse dragging installs document listeners and updates native scroll position using delta/ratio; cleanup removes listeners, cancels a frame and clears the timer. Focus switches keyboard orientation; matching arrows schedule one step with setTimeout(...,40), and keyup clears it. The private repeat function does not reschedule itself. Both bars are focusable role scrollbar elements with aria-orientation, aria-valuenow and aria-controls=contentId. The computed contentId is not assigned as an id to the content div. The shared @ultimate/uix-styles/scrollpanel module hides native scrollbars and provides the structural layout. No touch drag handler, exported thumb component or base factory is declared. scrollPanelStyleModule imports shared structural CSS from @ultimate/uix-styles/scrollpanel, keeps its classes local, and is consumed by useComponentBase with componentName scroll-panel plus the scrollpanel token preset key; it is exported from the style file but not the family barrel. @ultimate/component-metadata records the family. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Metadata: SCROLL_PANEL_METADATA.",
       "files": [
         "packages/react/src/scroll-panel/scroll-panel-style.ts",
         "packages/react/src/scroll-panel/scroll-panel.tsx",
@@ -1146,7 +1176,9 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.scrollpanel",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {

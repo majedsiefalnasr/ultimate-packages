@@ -10,7 +10,7 @@ Image thumbnail with optional preview overlay, rotation and zoom controls.
 
 ## Framework surface
 
-UImage and createBaseImage are public; source-only imageStyleModule. Props src, alt, width and height (nullable strings), preview (false). Emits show, hide and imageError; declares no slots. Preview uses a portal dialog with focusTrapDirective, TimesIcon, createGlobalEscapeKeyMixin and createDisplayOrderMixin from @ultimate/vue-core plus ESCAPE_PRIORITIES from @ultimate/uix-utils/escape. Mask click and Escape close it; opening focuses the close button. Rotate controls change by 90 degrees; zoom changes by 0.1 with guards at 0.5 and 1.5. Closing resets rotation and scale. The thumbnail binds alt; the preview image does not. The local mask style uses z-index 1100. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.
+UImage and createBaseImage are public; source-only imageStyleModule. Props src, alt, width and height (nullable strings), preview (false). Emits show, hide and imageError; declares no slots. Preview uses a portal dialog with focusTrapDirective, TimesIcon, createGlobalEscapeKeyMixin and createDisplayOrderMixin from @ultimate/vue-core plus ESCAPE_PRIORITIES from @ultimate/uix-utils/escape. Mask click and Escape close it; opening focuses the close button. Rotate controls change by 90 degrees; zoom changes by 0.1 with guards at 0.5 and 1.5. Closing resets rotation and scale. The thumbnail binds alt; the preview image does not. The local mask style uses z-index 1100. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: IMAGE_METADATA.
 
 ## Public exports
 
@@ -50,6 +50,7 @@ package.ultimate.vue-core.overlay (pending cross-batch)
 package.ultimate.vue-core.focus-trap (pending cross-batch)
 package.ultimate.vue-core.escape (pending cross-batch)
 package.ultimate.uix-utils.escape (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -10,7 +10,7 @@ Model-driven step navigation.
 
 ## Framework surface
 
-USteps extends createBaseSteps with model ([]), activeStep (0), readonly (true) and inherited dt, unstyled, pt and ptOptions. Root attributes pass through to nav. Items support function-valued visible, disabled and label fields, class and style. The item slot receives item, index, active, label and props. The active li carries aria-current="step". ArrowRight, ArrowLeft, Home and End move the roving tab stop. Enter and Space activate the focused link. Enabled writable selections emit select and call item.command with originalEvent, item and the original model index. Internal selection follows activeStep and emits update:activeStep when interaction changes the index. The stepsStyleModule adapter imports the shared Steps CSS.
+USteps extends createBaseSteps with model ([]), activeStep (0), readonly (true) and inherited dt, unstyled, pt and ptOptions. Root attributes pass through to nav. Items support function-valued visible, disabled and label fields, class and style. The item slot receives item, index, active, label and props. The active li carries aria-current="step". ArrowRight, ArrowLeft, Home and End move the roving tab stop. Enter and Space activate the focused link. Enabled writable selections emit select and call item.command with originalEvent, item and the original model index. Internal selection follows activeStep and emits update:activeStep when interaction changes the index. The stepsStyleModule adapter imports the shared Steps CSS. Its style module imports @ultimate/uix-styles/steps. Metadata: STEPS_METADATA.
 
 ## Public exports
 

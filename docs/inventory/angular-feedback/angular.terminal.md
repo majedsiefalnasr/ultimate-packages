@@ -10,7 +10,7 @@ Command-entry display connected to the Angular terminal service.
 
 ## Framework surface
 
-UTerminal; Inputs welcomeMessage?:string, prompt:string="$", and autofocus:boolean=true. Enter on nonempty input appends an owned TerminalCommand {text:string;response?:string}, calls UTerminalService.sendCommand and clears the input. The response subscription updates the latest command and ignores responses before a command exists; it unsubscribes on destroy. Host click focuses the input; autofocus focuses the input on mount when true; responses use aria-live=polite. No component outputs; service commandHandler/responseHandler are the communication seam, owned externally by ng-core. Internal command state, input handlers and TerminalCommand are attributed to this record. Standalone OnPush component, selector u-terminal, extends UBaseComponent with inherited dt, unstyled, pt and ptOptions inputs (pass-through parts follow PrimeNG 21.1.9: host, root, welcomeMessage, commandList, command, promptLabel, commandValue, commandResponse, prompt, promptValue). Owned source-only terminalStyleModule imports shared structural CSS from @ultimate/uix-styles/terminal (ADR-082) and keeps its classes local. componentName "terminal" selects the Aura components key terminal; base initialization registers theme variables and styles. @ultimate/component-metadata records the family. Consumer availability is the root and matching secondary manifest entry.
+UTerminal; Inputs welcomeMessage?:string and prompt:string="$". Enter on nonempty input appends an owned TerminalCommand {text:string;response?:string}, calls UTerminalService.sendCommand and clears the input. The response subscription updates the latest command and ignores responses before a command exists; it unsubscribes on destroy. Host click focuses the input; responses use aria-live=polite. No component outputs; service commandHandler/responseHandler are the communication seam, owned externally by ng-core. Internal command state, input handlers and TerminalCommand are attributed to this record. Standalone OnPush component, selector u-terminal, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only terminalStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName "terminal" selects the Aura components key terminal; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Its style module imports @ultimate/uix-styles/terminal. Metadata: TERMINAL_METADATA.
 
 ## Public exports
 
@@ -42,6 +42,8 @@ packages/ng-core/src/terminal-service/terminal-service.ts: export class UTermina
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.ng-core.terminal-service (pending cross-batch)
+package.ultimate.uix-styles.terminal (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

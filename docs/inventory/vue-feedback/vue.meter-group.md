@@ -10,7 +10,7 @@ Displays grouped meter values.
 
 ## Framework surface
 
-Props value=[], min=0, max=100, orientation="horizontal", labelPosition="end", labelOrientation="horizontal", plus inherited dt, unstyled, pt and ptOptions. Slots label, meter, start and end. Emits: none. The root carries role=meter and forwards attributes; aria-valuenow is the sum scaled to min/max. The meter slot runs for every item; the default segment only when the rounded percent is positive. percentages is the cumulative raw sum.
+Props: value=[], min=0, max=100, orientation="horizontal", labelPosition="end", labelOrientation="horizontal", plus inherited dt, unstyled, pt and ptOptions. Slots: label, meter, start and end. Emits: none. The root carries role=meter and forwards attributes; aria-valuenow is the sum scaled to min/max. The meter slot runs for every item; the default segment only when the rounded percent is positive. percentages is the cumulative raw sum. Slots: label, start, end, meter, icon. value (readonly unknown[] array of { label, color, value, icon }). Metadata: METER_GROUP_METADATA.
 
 ## Public exports
 
@@ -35,6 +35,7 @@ packages/vue/src/meter-group/index.ts: export
 package.ultimate.vue.meter-group → [vue.meter-group](vue.meter-group.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

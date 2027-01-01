@@ -15,3 +15,8 @@ package.ultimate.ng.button: ticket-107: External reconciled identity; this batch
 package.ultimate.themes.presets: ticket-151: External reconciled identity; this batch describes its source relationship without completing the owning ticket.
 package.ultimate.uix-utils.escape: ticket-144: External reconciled identity; this batch describes its source relationship without completing the owning ticket.
 package.ultimate.uix-utils.uuid: ticket-144: External reconciled identity; this batch describes its source relationship without completing the owning ticket.
+package.ultimate.component-metadata.records: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.imagecompare: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.splitter: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.divider: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.scrollpanel: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

@@ -12,14 +12,14 @@ Edit `scripts/inventory/vue-numeric-date-color-file.json`, not generated details
 existing pilot pipeline is reused unchanged. Families: input-number, date-picker,
 color-picker and file-upload. Each record owns its SFC component, its `createBase*`
 factory (a public export) and its style module (color-picker's imports the shared
-`@ultimate/uix-styles/colorpicker` CSS, not linked, as in the choice-range Knob record). Specs and stories are explicit
+`@ultimate/uix-styles/colorpicker` CSS, which its record links). Specs and stories are explicit
 supporting-file exclusions; every other scoped file has an owner.
 
 Root and secondary entries resolve to the same records; #121 family identities are
 aliases, never same-ticket pending entries. Foundation (`vue-core` base and styling,
 plus overlay for the two families that compose `UPortal`; #150), theme presets (#151)
 and the `vue.progress-bar` record that file-upload imports (#142) remain explicitly
-pending. No `component-metadata` record exists for these families, so none is linked.
+pending. Every family here has a component-metadata record, and each record links it.
 Aura registry keys exist for all four families and differ from the hyphenated
 names: `inputnumber`, `datepicker`, `colorpicker` and `fileupload`, which are also the
 registered style names.

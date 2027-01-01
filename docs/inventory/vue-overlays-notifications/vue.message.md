@@ -10,7 +10,7 @@ Inline severity message with optional close button, optional automatic dismissal
 
 ## Framework surface
 
-UMessage is an Options API component with inheritAttrs false; attributes reach the root through ptmi("root"). Barrel exports: UMessage and createBaseMessage. Declared emits: close with { originalEvent }, emitted by the close button and the container closeCallback. Props: severity = "info", closable = false, life = null, icon, closeIcon, closeAriaLabel = "Close", plus the inherited pt, ptOptions, unstyled and dt. life is read once on mount; timer dismissal does not emit close. Slots: default, container (closeCallback), icon and closeicon. The root has role=alert, aria-live=assertive, aria-atomic=true and is wrapped in <transition name="u-message" appear>. Default icon classes map info, success, warn and error. Style module message-style.ts imports @ultimate/uix-styles/message.
+UMessage is an Options API component with inheritAttrs false; attributes reach the root through ptmi("root"). Barrel exports: UMessage and createBaseMessage. Declared emits: close with { originalEvent }, emitted by the close button and the container closeCallback. Props: severity = "info", closable = false, life = null, icon = undefined, closeIcon = undefined, closeAriaLabel = "Close", plus the inherited pt, ptOptions, unstyled and dt. life is read once on mount; timer dismissal does not emit close. Slots: default, container (closeCallback), icon and closeicon. The root has role=alert, aria-live=assertive, aria-atomic=true and is wrapped in <transition name="u-message" appear>. Default icon classes map info, success, warn and error. message-style.ts is an untyped style module that imports @ultimate/uix-styles/message. Exports messageStyleModule. Uses componentName message and Aura registry key message. Metadata: MESSAGE_METADATA. secondary and contrast severities have no default icon.
 
 ## Public exports
 
@@ -41,6 +41,8 @@ packages/vue/package.json: "test": "vitest run"
 package.ultimate.vue.message → [vue.message](vue.message.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.message (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

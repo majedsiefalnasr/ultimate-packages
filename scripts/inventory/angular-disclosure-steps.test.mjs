@@ -76,9 +76,12 @@ test("owned source declarations, composition members and interfaces have authore
     );
     assert.deepEqual(
       record.relationships.filter((id) => id.includes("uix-styles") || id.includes("metadata")),
-      record.id === "angular.steps"
-        ? ["package.ultimate.uix-styles.steps", "package.ultimate.component-metadata.records"]
-        : []
+      record.id === "angular.steps" || record.id === "angular.stepper"
+        ? [
+            `package.ultimate.uix-styles.${record.id.slice("angular.".length)}`,
+            "package.ultimate.component-metadata.records",
+          ]
+        : ["package.ultimate.component-metadata.records"]
     );
     assert.ok(
       record.evidence.some(

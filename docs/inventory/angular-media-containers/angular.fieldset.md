@@ -10,7 +10,7 @@ Native fieldset container with optional collapsible legend controls.
 
 ## Framework surface
 
-UFieldset inputs legend?:string, toggleable=false and collapsed=false; output collapsedChange:boolean. Native fieldset/legend markup, a toggleable native legend button and default ng-content; no public composition directive or named template. Click and Enter/Space toggle, plus/minus text marks state, and @if removes collapsed content. Private toggledCollapsed overrides the collapsed input after the first toggle. uuid supplies content ID used by aria-controls; the rendered content container always has role=region and aria-labelledby referencing the toggle-button ID. Owned source-only fieldsetStyleModule exports css/classes. Selector u-fieldset; standalone OnPush component with ViewEncapsulation.None, componentName "fieldset", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers fieldset: fieldset; no scoped record is registered in packages/component-metadata/src/index.ts.
+UFieldset inputs legend?:string, toggleable=false and collapsed=false; output collapsedChange:boolean. Native fieldset/legend markup, a toggleable native legend button and default ng-content; no public composition directive or named template. Click and Enter/Space toggle, plus/minus text marks state, and @if removes collapsed content. Private toggledCollapsed overrides the collapsed input after the first toggle. uuid supplies content ID used by aria-controls; the rendered content container always has role=region and aria-labelledby referencing the toggle-button ID. Owned source-only fieldsetStyleModule exports css/classes. Selector u-fieldset; standalone OnPush component with ViewEncapsulation.None, componentName "fieldset", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers fieldset: fieldset. Metadata: FIELDSET_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,7 @@ packages/ng/src/fieldset/fieldset.ts: protected readonly isCollapsed = computed(
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.uix-utils.uuid (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

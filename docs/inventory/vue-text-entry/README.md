@@ -21,9 +21,7 @@ aliases, never same-ticket pending entries. Foundation (`vue-core` base, styling
 overlay; #150) and theme presets (#151) remain explicitly pending, linked only where
 source imports or registry keys support it: the Aura registry has no inputmask key, so
 `vue.input-mask` does not link presets; `vue.password` also links `vue-core` overlay
-because it imports `Portal`. No metadata record exists for these families, and the
-Vue style modules are hand-ported rather than imported from `uix-styles`, so neither
-is linked.
+because it imports `Portal`. Every family here has a component-metadata record, and each record links it. The input-text, textarea, float-label, ifta-label, icon-field and input-group style modules import `@ultimate/uix-styles`.
 
 Source facts recorded without repair include: textarea never passes `filled`
 (`p-filled` is not applied); input-mask's template does not apply `u-input-text`,

@@ -23,8 +23,7 @@ are aliases, never same-ticket pending entries. Pending identities owned elsewhe
 supports them: the Aura registry has no inputswitch, multistatecheckbox or
 tristatecheckbox key, so those three records do not link presets; the
 radio-button, select-button and toggle-button componentNames differ from the
-registry keys radiobutton, selectbutton and togglebutton. Only checkbox has a
-metadata record (`CHECKBOX_METADATA`). select-button links to toggle-button and
+registry keys radiobutton, selectbutton and togglebutton. Every family here has a component-metadata record, and each record links it. select-button links to toggle-button and
 checkbox links to the pending tooltip identity because source imports them.
 
 Regenerate and validate from the checkout root under Node 24.15.0:

@@ -10,7 +10,7 @@ Native fieldset and legend with optional collapsible content.
 
 ## Framework surface
 
-UFieldset and createBaseFieldset are public; source-only fieldsetStyleModule. Props legend (null), toggleable (false), collapsed (false). Native fieldset/legend with default slot, no legend override slot. Emits update:collapsed(boolean) and toggle({originalEvent,value:newCollapsed}). The collapsed prop is watched. The toggle button uses plus/minus text and Enter/NumpadEnter/Space handling, aria-controls and aria-expanded. Content renders when !toggleable || !d_collapsed. The content region aria-labelledby references headerId, which is assigned only to the toggle button. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.
+UFieldset and createBaseFieldset are public; source-only fieldsetStyleModule. Props legend (null), toggleable (false), collapsed (false). Native fieldset/legend with default slot, no legend override slot. Emits update:collapsed(boolean) and toggle({originalEvent,value:newCollapsed}). The collapsed prop is watched. The toggle button uses plus/minus text and Enter/NumpadEnter/Space handling, aria-controls and aria-expanded. Content renders when !toggleable || !d_collapsed. The content region aria-labelledby references headerId, which is assigned only to the toggle button. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: FIELDSET_METADATA.
 
 ## Public exports
 
@@ -45,6 +45,7 @@ packages/vue/src/fieldset/Fieldset.vue: "update:collapsed"
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

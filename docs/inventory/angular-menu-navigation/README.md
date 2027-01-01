@@ -6,7 +6,7 @@ Start with the [generated index](index.md) and [scoped reconciliation](validatio
 
 Authored input: `scripts/inventory/angular-menu-navigation.json`. Schema and generator are the existing pilot implementation. Edit authored input, not generated detail pages. The generator discovers all files under the nine declared roots and reconciles selected root/subpath exports. Root links are supported by direct root-barrel anchors; this is not a new full-package resolver. Menu has a root export; the other scoped families also have manifest subpaths. No existing pilot record covers these families, so no duplicate pilot identity was introduced. Package identities are aliased locally for #125; genuinely external identities remain pending with their owning ticket.
 
-The descriptions report inspected source, not Prime parity or a product defect audit. For example, TieredMenu's popup CSS position is described without claiming rendered positioning works; Breadcrumb's standalone source helper is distinguished from its component-local comparison. Metadata evidence is provided for MENU_METADATA, without assuming that matching names elsewhere establish metadata integration. Theme relations cite the actual Aura preset registration, not rendered styling success.
+The descriptions report inspected source, not Prime parity or a product defect audit. For example, TieredMenu's popup CSS position is described without claiming rendered positioning works; Breadcrumb's standalone source helper is distinguished from its component-local comparison. Every family here has a component-metadata record, and each record links it. Theme relations cite the actual Aura preset registration, not rendered styling success.
 
 ## Executed inventory verification
 

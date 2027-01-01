@@ -10,7 +10,7 @@ Horizontal or vertical separator with optional centered slot content.
 
 ## Framework surface
 
-UDivider and createBaseDivider are public; source-only dividerStyleModule. Prop layout (horizontal). Optional default slot; no own emits, type or align prop. Separator role and aria-orientation follow layout. Local CSS draws a solid line and centers slot content. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.
+UDivider and createBaseDivider are public; source-only dividerStyleModule. Prop layout (horizontal). Optional default slot; no own emits, type or align prop. Separator role and aria-orientation follow layout. Local CSS draws a solid line and centers slot content. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. The style module exports dividerRootStyle. Its style module imports @ultimate/uix-styles/divider. Metadata: DIVIDER_METADATA.
 
 ## Public exports
 
@@ -45,6 +45,8 @@ packages/vue/src/divider/Divider.vue: :aria-orientation="layout"
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.divider (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

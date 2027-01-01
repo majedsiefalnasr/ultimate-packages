@@ -10,7 +10,7 @@ Card structure with named header, caption, content and footer slots.
 
 ## Framework surface
 
-UCard and createBaseCard are public; source-only cardStyleModule. No own props or emits. Named slots header, title, subtitle, content and footer; no default slot. Caption is conditional on title/subtitle; body and content wrappers are always rendered. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. A0 (#170, ADR-077): UCard is the Vue passthrough pilot. Through createBaseComponent it takes the pt and ptOptions props and the pt:section:attribute attributes; the root binds ptmi('root') and each region binds ptm(section).
+UCard and createBaseCard are public; source-only cardStyleModule. No own props or emits. Named slots header, title, subtitle, content and footer; no default slot. Caption is conditional on title/subtitle; body and content wrappers are always rendered. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. A0 (#170, ADR-077): UCard is the Vue passthrough pilot. Through createBaseComponent it takes the pt and ptOptions props and the pt:section:attribute attributes; the root binds ptmi('root') and each region binds ptm(section). Metadata: CARD_METADATA.
 
 ## Public exports
 
@@ -45,6 +45,7 @@ packages/vue/src/card/Card.vue: <slot name="subtitle" />
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -10,7 +10,7 @@ Group content into optional header, title, subtitle and footer regions around bo
 
 ## Framework surface
 
-UCard is React.forwardRef<HTMLDivElement, UCardProps>. UCardProps exposes header, title, subTitle, footer and children as React.ReactNode, plus className. The ref targets the outer div. Header is outside body; title, subtitle, content and footer render inside body. Each optional region uses a truthiness condition, so numeric zero does not produce that region. There are no callbacks, factories or exported Card region components. cardStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName card; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. A0 (#170, ADR-077): UCardProps also takes pt (sections root, header, body, title, subTitle, content, footer) and ptOptions, resolved by createPassThrough from @ultimate/react-core and merged into each region through useMergeProps.
+UCard is React.forwardRef<HTMLDivElement, UCardProps>. UCardProps exposes header, title, subTitle, footer and children as React.ReactNode, plus className. The ref targets the outer div. Header is outside body; title, subtitle, content and footer render inside body. Each optional region uses a truthiness condition, so numeric zero does not produce that region. There are no callbacks, factories or exported Card region components. cardStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName card; it is exported from the style file but not the family barrel. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. A0 (#170, ADR-077): UCardProps also takes pt (sections root, header, body, title, subTitle, content, footer) and ptOptions, resolved by createPassThrough from @ultimate/react-core and merged into each region through useMergeProps. Exports UCardRegion. No family @ultimate/uix-styles entry exists in this revision. Metadata: CARD_METADATA.
 
 ## Public exports
 
@@ -45,6 +45,7 @@ packages/react/src/card/card.tsx: <div {...mergeProps({ className: cx("content")
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

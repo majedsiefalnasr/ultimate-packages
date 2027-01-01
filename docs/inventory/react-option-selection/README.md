@@ -22,8 +22,7 @@ identities owned elsewhere: `react-core` base and styling (#149) and theme prese
 (#151). Links are recorded only where source supports them. The Aura registry
 (`packages/themes/src/presets/aura/index.ts`) has keys `autocomplete`, `select` and
 `listbox`; the componentNames `multi-select` and `cascade-select` differ from the
-registry keys `multiselect` and `cascadeselect`. No component-metadata record exists for
-any of the five families, so no metadata relationship is recorded. No scoped component
+registry keys `multiselect` and `cascadeselect`. Every family here has a component-metadata record, and each record links it. No scoped component
 imports icons, tooltip or the scroller, so none of those is linked.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:

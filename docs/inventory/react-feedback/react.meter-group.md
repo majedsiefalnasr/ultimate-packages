@@ -10,7 +10,7 @@ Displays meter segments and labels.
 
 ## Framework surface
 
-UMeterGroup is forwardRef<HTMLDivElement>; props value=[], min=0, max=100, orientation, labelPosition (default end), labelOrientation (default horizontal), labelList, meter, start, end, unstyled, pt, ptOptions, className and native div attributes. UMeterItem has optional label, color, icon, meterTemplate and numeric value. role=meter; aria-valuenow is the raw sum. Every item renders a segment. componentName "metergroup" selects the Aura key metergroup.
+UMeterGroup is forwardRef<HTMLDivElement>; props value=[], min=0, max=100, orientation, labelPosition (default end), labelOrientation (default horizontal), labelList, meter, start, end, unstyled, pt, ptOptions, className and native div attributes. UMeterItem has optional label, color, icon, meterTemplate and numeric value. role=meter; aria-valuenow is the raw sum. Every item renders a segment. componentName "metergroup" selects the Aura key metergroup. Exports meterGroupStyleModule, UMeterItemTemplateOptions, UMeterGroupContentOptions, UMeterGroupLabelListOptions, and UMeterGroupProps. Metadata: METER_GROUP_METADATA.
 
 ## Public exports
 
@@ -43,6 +43,7 @@ packages/react/src/meter-group/meter-group.spec.tsx: describe(
 
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

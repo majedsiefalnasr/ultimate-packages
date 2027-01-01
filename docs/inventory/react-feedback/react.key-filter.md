@@ -10,7 +10,7 @@ Filters input keypress and paste events.
 
 ## Framework surface
 
-useKeyFilter(inputRef, options) returns void. UseKeyFilterOptions accepts pattern?: RegExp | UKeyFilterPattern, validateOnly=false, when=true and onValidate?(valid, event). UKeyFilterPattern presets are pint, int, pnum, money, num, hex, email, alpha and alphanum, each tested against one character. Enabled effects attach keypress, beforeinput, paste and input listeners to an input or textarea and remove them on cleanup. Only the typed key is tested; modifiers and named keys bypass; Android uses beforeinput instead of keypress; validateOnly leaves keys and paste alone and reports the whole value through onValidate. Stateful custom regex lastIndex is not reset. No local style module or useComponentBase.
+useKeyFilter(inputRef, options) returns void. UseKeyFilterOptions accepts pattern?: RegExp | UKeyFilterPattern, validateOnly=false, when=true and onValidate?(valid, event). UKeyFilterPattern presets are pint, int, pnum, money, num, hex, email, alpha and alphanum, each tested against one character. Enabled effects attach keypress, beforeinput, paste and input listeners to an input or textarea and remove them on cleanup. Only the typed key is tested; modifiers and named keys bypass; Android uses beforeinput instead of keypress; validateOnly leaves keys and paste alone and reports the whole value through onValidate. Stateful custom regex lastIndex is not reset. No local style module or useComponentBase. Metadata: KEY_FILTER_METADATA.
 
 ## Public exports
 
@@ -34,7 +34,7 @@ packages/react/src/key-filter/key-filter.spec.tsx: describe(
 
 ## Relationships
 
-None recorded.
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

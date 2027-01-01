@@ -10,7 +10,7 @@ Displays a loading placeholder.
 
 ## Framework surface
 
-Props: shape (string, default "rectangle"), animation (string, default "wave"), borderRadius (string, default undefined), size (string, default undefined), width (string, default "100%"), height (string, default "1rem"), plus inherited unstyled, dt, pt and ptOptions; native attributes reach the root. Emits: none. Slots: none.
+Props: shape (string, default "rectangle"), animation (string, default "wave"), borderRadius (string, default undefined), size (string, default undefined), width (string, default "100%"), height (string, default "1rem"), plus inherited unstyled, dt, pt and ptOptions; native attributes reach the root. Emits: none. Slots: none. Its style module imports @ultimate/uix-styles/skeleton. Metadata: SKELETON_METADATA.
 
 ## Public exports
 
@@ -33,6 +33,8 @@ packages/vue/src/skeleton/index.ts: export
 package.ultimate.vue.skeleton → [vue.skeleton](vue.skeleton.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
+package.ultimate.uix-styles.skeleton (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

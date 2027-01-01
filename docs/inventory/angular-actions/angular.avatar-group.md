@@ -10,7 +10,7 @@ Projected identity group; overlap is CSS-only with logical, size-specific offset
 
 ## Framework surface
 
-No own inputs/outputs; ng-content wrapper, no public child collection. hostDirectives [UBind]; ngAfterViewChecked applies ptms(['host','root']), so pt reaches the host. Inherits dt, unstyled, pt and ptOptions from UBaseComponent (ADR-077, ADR-085); ptOptions has no visible effect until the global pt source exists (ADR-080). Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/avatar-group. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS is the shared @ultimate/uix-styles/avatar module (ADR-082, ADR-087), with logical margin-inline-start offsets from the avatar.group tokens. No matching Aura component registry entry for the group name; the offsets use the avatar namespace tokens. No dedicated component-metadata record exists in the current records directory. Owned source-only declarations: avatarGroupStyleModule.
+No own inputs/outputs; ng-content wrapper, no public child collection. hostDirectives [UBind]; ngAfterViewChecked applies ptms(['host','root']), so pt reaches the host. Inherits dt, unstyled, pt and ptOptions from UBaseComponent (ADR-077, ADR-085); ptOptions has no visible effect until the global pt source exists (ADR-080). Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/avatar-group. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS is the shared @ultimate/uix-styles/avatar module (ADR-082, ADR-087), with logical margin-inline-start offsets from the avatar.group tokens. No matching Aura component registry entry for the group name; the offsets use the avatar namespace tokens. Owned source-only declarations: avatarGroupStyleModule. Metadata: AVATAR_GROUP_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,8 @@ packages/ng/src/avatar-group/avatar-group-style.ts: @ultimate/uix-styles/avatar
 package.ultimate.ng.avatar-group → [angular.avatar-group](angular.avatar-group.md) (reconciled family alias)
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 angular.avatar
+package.ultimate.uix-styles.avatar (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

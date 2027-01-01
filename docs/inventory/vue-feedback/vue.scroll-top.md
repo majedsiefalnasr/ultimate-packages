@@ -10,7 +10,7 @@ Provides a control to scroll the page to the top.
 
 ## Framework surface
 
-Props: target (string, default "window"), threshold (number, default 400), behavior (string, default "smooth"), buttonAriaLabel (string, default "Scroll to top"). Emits: show, hide. Slots: none.
+Props: target (string, default "window"), threshold (number, default 400), behavior (string, default "smooth"), buttonAriaLabel (string, default "Scroll to top"). Emits: show, hide. Slots: none. Metadata: SCROLL_TOP_METADATA.
 
 ## Public exports
 
@@ -35,6 +35,7 @@ packages/vue/src/scroll-top/index.ts: export
 package.ultimate.vue.scroll-top → [vue.scroll-top](vue.scroll-top.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

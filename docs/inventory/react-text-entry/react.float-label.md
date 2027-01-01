@@ -10,7 +10,7 @@ Wrapper span that hosts a floating label variant around an input.
 
 ## Framework surface
 
-UFloatLabel and UFloatLabelProps (extends React.HTMLAttributes<HTMLSpanElement>; variant?:in|on|over (default over), unstyled?, pt?, ptOptions?). forwardRef<HTMLSpanElement>. Renders a span that merges the remaining props, the root class and ptm('root') around children. floatLabelStyleModule root class function yields u-float-label with -over/-on/-in. The CSS is the shared @ultimate/uix-styles/floatlabel module (ADR-082), so it reads the Aura floatlabel tokens and matches Angular and Vue; it keys the float state on the classes the sibling fields emit (u-inputtext, u-textarea, p-filled, p-invalid), so the filled and invalid label states apply to UInputText. React has no per-instance dt (PrimeReact has none). The decisions are in ADR-090. Aura key floatlabel; componentName floatlabel. Exports from @ultimate/react and @ultimate/react/float-label. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The style module imports @ultimate/uix-styles/floatlabel. The manifest advertises dist entry/type paths; this does not prove a built or published package.
+UFloatLabel and UFloatLabelProps (extends React.HTMLAttributes<HTMLSpanElement>; variant?:in|on|over (default over), unstyled?, pt?, ptOptions?). forwardRef<HTMLSpanElement>. Renders a span that merges the remaining props, the root class and ptm('root') around children. floatLabelStyleModule root class function yields u-float-label with -over/-on/-in. The CSS is the shared @ultimate/uix-styles/floatlabel module (ADR-082), so it reads the Aura floatlabel tokens and matches Angular and Vue; it keys the float state on the classes the sibling fields emit (u-inputtext, u-textarea, p-filled, p-invalid), so the filled and invalid label states apply to UInputText. React has no per-instance dt (PrimeReact has none). The decisions are in ADR-090. Aura key floatlabel; componentName floatlabel. Exports from @ultimate/react and @ultimate/react/float-label. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The style module imports @ultimate/uix-styles/floatlabel. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: FLOAT_LABEL_METADATA.
 
 ## Public exports
 
@@ -38,6 +38,8 @@ package.ultimate.react.float-label → [react.float-label](react.float-label.md)
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.floatlabel (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

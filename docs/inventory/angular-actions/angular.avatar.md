@@ -10,7 +10,7 @@ Person identity rendered as projected content, label, icon or image; a failed im
 
 ## Framework surface
 
-label/icon/image/ariaLabel string inputs; projected ng-content is shown first, then label, else icon, else image; size normal|large|xlarge default normal; shape square|circle default square; onImageError(Event) output only emits, with no fallback or failed state (ADR-087). hostDirectives [UBind]; ngAfterViewChecked applies ptms(['host','root']), and the label, icon and image elements bind ptm through uBind. Inherits dt, unstyled, pt and ptOptions from UBaseComponent (ADR-077, ADR-085); ptOptions has no visible effect until the global pt source exists (ADR-080). Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/avatar. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS is the shared @ultimate/uix-styles/avatar module (ADR-082, ADR-087); the local avatarStyleModule supplies the class resolvers. Theme identity avatar matches componentName and Aura components registry; dt() resolves those token references via base registration. No dedicated component-metadata record exists in the current records directory. Owned source-only declarations: AvatarClassesParams, avatarStyleModule. AvatarClassesParams describes hasImage/shape/size for the root classes.
+label/icon/image/ariaLabel string inputs; projected ng-content is shown first, then label, else icon, else image; size normal|large|xlarge default normal; shape square|circle default square; onImageError(Event) output only emits, with no fallback or failed state (ADR-087). hostDirectives [UBind]; ngAfterViewChecked applies ptms(['host','root']), and the label, icon and image elements bind ptm through uBind. Inherits dt, unstyled, pt and ptOptions from UBaseComponent (ADR-077, ADR-085); ptOptions has no visible effect until the global pt source exists (ADR-080). Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/avatar. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS is the shared @ultimate/uix-styles/avatar module (ADR-082, ADR-087); the local avatarStyleModule supplies the class resolvers. Theme identity avatar matches componentName and Aura components registry; dt() resolves those token references via base registration. Owned source-only declarations: AvatarClassesParams, avatarStyleModule. AvatarClassesParams describes hasImage/shape/size for the root classes. Metadata: AVATAR_METADATA.
 
 ## Public exports
 
@@ -42,6 +42,8 @@ packages/ng/src/avatar/avatar-style.ts: @ultimate/uix-styles/avatar
 package.ultimate.ng.avatar → [angular.avatar](angular.avatar.md) (reconciled family alias)
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.avatar (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

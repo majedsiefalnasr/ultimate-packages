@@ -10,7 +10,7 @@ Horizontal or vertical semantic separator with projected content.
 
 ## Framework surface
 
-UDivider input layout:"horizontal"|"vertical"="horizontal"; no outputs. Default ng-content inside a content div; host role=separator and aria-orientation track layout. No public composition class or template directive. Owned source-only dividerStyleModule exports css/classes. Selector u-divider; standalone OnPush component with ViewEncapsulation.None, componentName "divider", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers divider: divider; no scoped record is registered in packages/component-metadata/src/index.ts.
+UDivider input layout:"horizontal"|"vertical"="horizontal"; no outputs. Default ng-content inside a content div; host role=separator and aria-orientation track layout. No public composition class or template directive. Owned source-only dividerStyleModule exports css/classes. Selector u-divider; standalone OnPush component with ViewEncapsulation.None, componentName "divider", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers divider: divider. The style module exports dividerRootStyle. Its style module imports @ultimate/uix-styles/divider. Metadata: DIVIDER_METADATA.
 
 ## Public exports
 
@@ -38,6 +38,8 @@ packages/component-metadata/src/index.ts: export const ALL_COMPONENTS: Component
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.divider (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

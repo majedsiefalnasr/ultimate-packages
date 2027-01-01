@@ -10,7 +10,7 @@ Separate sections with a horizontal or vertical rule and optional child content.
 
 ## Framework surface
 
-UDivider is React.forwardRef<HTMLDivElement, UDividerProps>. UDividerProps exposes layout horizontal|vertical (default horizontal), children:React.ReactNode and className. The forwarded root div has role separator and aria-orientation=layout. A content div renders when children != null, including numeric zero. The local CSS uses a solid border pseudo-element; there are no type or align props, callbacks, base factories or exported label components. dividerStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName divider; it is exported from the style file but not the family barrel. No family @ultimate/uix-styles entry or component-metadata record exists in this revision. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented.
+UDivider is React.forwardRef<HTMLDivElement, UDividerProps>. UDividerProps exposes layout horizontal|vertical (default horizontal), children:React.ReactNode and className. The forwarded root div has role separator and aria-orientation=layout. A content div renders when children != null, including numeric zero. The local CSS uses a solid border pseudo-element; there are no type or align props, callbacks, base factories or exported label components. dividerStyleModule is a source-only local {css, classes} object consumed by useComponentBase with componentName divider; it is exported from the style file but not the family barrel. Each family barrel explicitly exports the component and public types; root and family subpath expose the same named surface. Declared dist paths do not establish publication. Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Props are explicitly declared; no arbitrary native-attribute spread is implemented. The style module exports dividerRootStyle. Its style module imports @ultimate/uix-styles/divider. Metadata: DIVIDER_METADATA.
 
 ## Public exports
 
@@ -43,6 +43,8 @@ packages/react/src/divider/divider.tsx: className: cx("content")
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.divider (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -10,7 +10,7 @@ Default command plus secondary popup commands; imports UButton and UMenu, forwar
 
 ## Framework surface
 
-model: UMenuItem[] default []; label/icon/severity strings; iconPos left|right|top|bottom default left; text/outlined/disabled boolean false; size small|large. Outputs onClick(MouseEvent), onShow/onHide(void). Menu ViewChild is private. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Root @ultimate/ng re-exports this component. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS and classes are local, not imported from a shared style entry. Theme identity splitbutton matches componentName and Aura components registry; dt() resolves those token references via base registration. No dedicated component-metadata record exists in the current records directory. Owned source-only declarations: splitButtonStyleModule.
+model: UMenuItem[] default []; label/icon/severity strings; iconPos left|right|top|bottom default left; text/outlined/disabled boolean false; size small|large. Outputs onClick(MouseEvent), onShow/onHide(void). Menu ViewChild is private. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Root @ultimate/ng re-exports this component. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS and classes are local, not imported from a shared style entry. Theme identity splitbutton matches componentName and Aura components registry; dt() resolves those token references via base registration. Owned source-only declarations: splitButtonStyleModule. Metadata: SPLIT_BUTTON_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,7 @@ package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 angular.button
 package.ultimate.ng.menu (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

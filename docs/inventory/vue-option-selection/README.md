@@ -18,8 +18,7 @@ every other scoped file has an owner.
 Root and secondary entries resolve to the same records; #118 family identities are
 aliases, never same-ticket pending entries. Foundation (`vue-core` base and styling,
 plus overlay for the four families that compose `UPortal`; #150) and theme presets
-(#151) remain explicitly pending. No `component-metadata` record exists for these
-families, so none is linked. Aura registry keys exist for all five families; two
+(#151) remain explicitly pending. Every family here has a component-metadata record, and each record links it. Aura registry keys exist for all five families; two
 differ from the component names: `multiselect` (multi-select) and `cascadeselect`
 (cascade-select), which are also the registered style names.
 

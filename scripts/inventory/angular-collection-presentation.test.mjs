@@ -24,7 +24,7 @@ test("Angular collection presentation reconciles all scoped files and public exp
     .split("\n")
     .sort();
   assert.deepEqual(result.facts.files, tracked);
-  assert.equal(result.facts.files.length, 20);
+  assert.equal(result.facts.files.length, 24);
   assert.equal(result.facts.exports.length, 6);
   const manifest = JSON.parse(readFileSync("packages/ng/package.json", "utf8"));
   const rootBarrel = readFileSync("packages/ng/src/index.ts", "utf8");

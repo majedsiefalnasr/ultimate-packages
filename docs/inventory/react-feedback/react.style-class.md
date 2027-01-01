@@ -10,7 +10,7 @@ Applies classes and transitions to a target on trigger interaction.
 
 ## Framework surface
 
-useStyleClass(triggerRef, options) returns void. UseStyleClassOptions selector supports @next, @prev, @parent, @grandparent or a document selector, plus enterFromClass, enterActiveClass, enterToClass, leaveFromClass, leaveActiveClass, leaveToClass, toggleClass, hideOnOutsideClick, hideOnEscape, hideOnResize. Dismissal flags default false. Target is cached on first click. toggleClass toggles directly; otherwise offsetParent determines enter or leave. Active animations wait for animationend; immediate branches remove From and add To. Dismissal listeners apply to enter/leave. Cleanup removes trigger/document/window listeners and resets target, but not in-flight animationend listeners or animating flag. No local style module or useComponentBase.
+useStyleClass(triggerRef, options) returns void. UseStyleClassOptions selector supports @next, @prev, @parent, @grandparent or a document selector, plus enterFromClass, enterActiveClass, enterToClass, leaveFromClass, leaveActiveClass, leaveToClass, toggleClass, hideOnOutsideClick, hideOnEscape, hideOnResize. Dismissal flags default false. Target is cached on first click. toggleClass toggles directly; otherwise offsetParent determines enter or leave. Active animations wait for animationend; immediate branches remove From and add To. Dismissal listeners apply to enter/leave. Cleanup removes trigger/document/window listeners and resets target, but not in-flight animationend listeners or animating flag. No local style module or useComponentBase. Metadata: STYLE_CLASS_METADATA.
 
 ## Public exports
 
@@ -32,7 +32,7 @@ packages/react/src/style-class/style-class.spec.tsx: describe(
 
 ## Relationships
 
-None recorded.
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

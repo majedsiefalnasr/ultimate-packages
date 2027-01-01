@@ -10,7 +10,7 @@ Layout wrapper pair joining inputs and addons into one bordered group by CSS.
 
 ## Framework surface
 
-UInputGroup (InputGroup.vue) and UInputGroupAddon (InputGroupAddon.vue) with createBaseInputGroup (BaseInputGroup.ts) and createBaseInputGroupAddon (BaseInputGroupAddon.ts), plus inputGroupStyleModule and inputGroupAddonStyleModule (input-group-style.ts). Base chain: createBaseComponent directly (componentName inputgroup and inputgroupaddon); both declare no props and no emits. Template: each is a root div rendering the default slot, with inheritAttrs: false and ptmi('root') bound on the root. inputGroupAddonStyleModule has an empty css string; the shared CSS is in inputGroupStyleModule and comes from the shared @ultimate/uix-styles/inputgroup module (ADR-082, ADR-093), keyed on the classes the sibling fields emit (u-inputtext, p-inputwrapper, p-inputwrapper-focus and p-focus) and on the u-icon-field, u-float-label and u-ifta-label wrappers. The Aura registry key for this family is inputgroup; there is no inputgroupaddon key.
+UInputGroup (InputGroup.vue) and UInputGroupAddon (InputGroupAddon.vue) with createBaseInputGroup (BaseInputGroup.ts) and createBaseInputGroupAddon (BaseInputGroupAddon.ts), plus inputGroupStyleModule and inputGroupAddonStyleModule (input-group-style.ts). Base chain: createBaseComponent directly (componentName inputgroup and inputgroupaddon); both declare no props and no emits. Template: each is a root div rendering the default slot, with inheritAttrs: false and ptmi('root') bound on the root. inputGroupAddonStyleModule has an empty css string; the shared CSS is in inputGroupStyleModule and comes from the shared @ultimate/uix-styles/inputgroup module (ADR-082, ADR-093), keyed on the classes the sibling fields emit (u-inputtext, p-inputwrapper, p-inputwrapper-focus and p-focus) and on the u-icon-field, u-float-label and u-ifta-label wrappers. The Aura registry key for this family is inputgroup; there is no inputgroupaddon key. Metadata: INPUT_GROUP_METADATA.
 
 ## Public exports
 
@@ -50,6 +50,8 @@ package.ultimate.vue.input-group → [vue.input-group](vue.input-group.md) (reco
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.inputgroup (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

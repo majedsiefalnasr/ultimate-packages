@@ -10,7 +10,7 @@ Wrapper that overlays its content with a blocking mask, optionally fixed to the 
 
 ## Framework surface
 
-UBlockUI is an Options API component with inheritAttrs false with no $attrs binding. Barrel exports: UBlockUI and createBaseBlockUI; blockUiStyleModule and BlockUIMaskParams are exported from block-ui-style.ts but not re-exported. componentName blockui differs from the family directory block-ui; Aura registry key blockui. Declared emits: blocked and unblocked. Props and defaults: blocked = false, fullScreen = false, baseZIndex = 0, autoZIndex = true. A module-level counter instanceCount builds the scroll lock id per instance. blocked at mount runs block() and emits blocked; the blocked watcher calls block() and unblock(). block() registers the scroll lock when fullScreen and sets the z-index after nextTick when autoZIndex, the z-index key is the string literal "modal"; unblock() clears the z-index while the mask is still rendered and clearZIndex is not gated by autoZIndex. unmount while blocked emits no unblocked. The root has aria-busy bound to blocked; the mask has no role or aria-hidden. The fullScreen mask is positioned fixed by the document rule; the stylesheet gives the mask position fixed, then absolute in a later rule, then fixed again only for the document variant. block-ui-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally.
+UBlockUI is an Options API component with inheritAttrs false with no $attrs binding. Barrel exports: UBlockUI and createBaseBlockUI; blockUiStyleModule and BlockUIMaskParams are exported from block-ui-style.ts but not re-exported. componentName blockui differs from the family directory block-ui; Aura registry key blockui. Declared emits: blocked and unblocked. Props and defaults: blocked = false, fullScreen = false, baseZIndex = 0, autoZIndex = true. A module-level counter instanceCount builds the scroll lock id per instance. blocked at mount runs block() and emits blocked; the blocked watcher calls block() and unblock(). block() registers the scroll lock when fullScreen and sets the z-index after nextTick when autoZIndex, the z-index key is the string literal "modal"; unblock() releases the scroll lock and starts the leave animation; removeMask() clears the z-index once the animation ends (or after a 300 ms fallback) and then emits unblocked, and clearZIndex is not gated by autoZIndex. unmount while blocked emits no unblocked. The root has aria-busy bound to blocked; the mask has no role or aria-hidden. The fullScreen mask is positioned fixed by the document rule; the stylesheet gives the mask position fixed, then absolute in a later rule, then fixed again only for the document variant. block-ui-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally. Metadata: BLOCK_UI_METADATA. The u-overlay-mask-enter-active and u-overlay-mask-leave-active motion classes have no rule in block-ui-style.ts; they come from the shared base styles.
 
 ## Public exports
 
@@ -30,7 +30,7 @@ packages/vue/src/block-ui/index.ts
 packages/vue/src/block-ui/index.ts: export { default as UBlockUI }
 packages/vue/src/block-ui/BlockUI.vue: emits: ["blocked", "unblocked"]
 packages/vue/src/block-ui/BlockUI.vue: instanceCount
-packages/vue/src/block-ui/BlockUI.vue: :aria-busy="blocked"
+packages/vue/src/block-ui/BlockUI.vue: :aria-busy="isBlocked"
 packages/vue/src/index.ts: export * from "./block-ui";
 packages/vue/package.json: "./block-ui": {
 .github/workflows/ci.yml: run: pnpm run test
@@ -44,6 +44,7 @@ package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.zindex (pending cross-batch)
 package.ultimate.vue-core.scroll-lock (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

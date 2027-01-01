@@ -10,7 +10,7 @@ One-time-code entry rendering one native input per character with paste and arro
 
 ## Framework surface
 
-UInputOtp (InputOtp.vue, name "UInputOtp") and createBaseInputOtp (BaseInputOtp.ts) plus inputOtpStyleModule (input-otp-style.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. The inherited size prop is never read by the template. Declared props: readonly, tabindex, length (4), mask, integerOnly, disabled, invalid, name. Emits change ({ originalEvent, value }), focus and blur; keydown is not emitted. v-model writes the joined token string once per edit through writeValue. Template: a root div containing length native inputs (type password when mask, inputmode numeric when integerOnly) each carrying name and aria-invalid; no per-input aria-label is rendered. Typing moves focus to the next segment; Arrow keys and Backspace on an empty segment navigate; the keydown filter for integerOnly uses /^[0-9]$/ while handlePaste uses !isNaN(Number(pastedCode)), a looser check. onClick selects through an untracked setTimeout of 1 ms. Segment class u-input-otp-input only; the u-input-text class is not applied. Style module registered as inputotp.
+UInputOtp (InputOtp.vue, name "UInputOtp") and createBaseInputOtp (BaseInputOtp.ts) plus inputOtpStyleModule (input-otp-style.ts). Base factory chain: createBaseX extends createBaseInput (vue-core base-input: size, fluid, variant props, resolvedVariant, resolvedFluid) over createBaseEditableHolder (modelValue, defaultValue, update:modelValue, value-change, dValue, writeValue); because createBaseInput takes no arguments, the factory shadows cx() and mounted() locally over its own style module. The inherited size prop is never read by the template. Declared props: readonly, tabindex, length (4), mask, integerOnly, disabled, invalid, name. Emits change ({ originalEvent, value }), focus and blur; keydown is not emitted. v-model writes the joined token string once per edit through writeValue. Template: a root div containing length native inputs (type password when mask, inputmode numeric when integerOnly) each carrying name and aria-invalid; no per-input aria-label is rendered. Typing moves focus to the next segment; Arrow keys and Backspace on an empty segment navigate; the keydown filter for integerOnly uses /^[0-9]$/ while handlePaste uses !isNaN(Number(pastedCode)), a looser check. onClick selects through an untracked setTimeout of 1 ms. Segment class u-input-otp-input only; the u-input-text class is not applied. Style module registered as inputotp. Metadata: INPUT_OTP_METADATA.
 
 ## Public exports
 
@@ -43,6 +43,7 @@ package.ultimate.vue.input-otp → [vue.input-otp](vue.input-otp.md) (reconciled
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -10,7 +10,7 @@ Applies caller-defined classes through intersection observers.
 
 ## Framework surface
 
-UAnimateOnScroll; Selector [uAnimateOnScroll]; inputs enterClass?/leaveClass?:string, root:HTMLElement|null=null, rootMargin?:string, threshold:number=0.5 with numberAttribute, once:boolean=false with booleanAttribute. Browser-guards deferred observer setup; initially hides via opacity when enterClass is given. Observer uses threshold() || 0.5, so zero becomes 0.5. The initial intersecting callback can enter at any top position; subsequent entry/exit handling requires boundingClientRect.top>0. Repeated mode attaches a reset observer after animationend; its reset also checks top>0. Destroy unobserves observers and removes the animation listener but does not cancel deferred setup timeout. Observer state and renderer helpers belong here; no outputs, base component, local stylesheet or theme module. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.
+UAnimateOnScroll; Selector [uAnimateOnScroll]; inputs enterClass?/leaveClass?:string, root:HTMLElement|null=null, rootMargin?:string, threshold:number=0.5 with numberAttribute, once:boolean=false with booleanAttribute. Browser-guards deferred observer setup; initially hides via opacity when enterClass is given. Observer uses threshold() || 0.5, so zero becomes 0.5. The initial intersecting callback can enter at any top position; subsequent entry/exit handling requires boundingClientRect.top>0. Repeated mode attaches a reset observer after animationend; its reset also checks top>0. Destroy unobserves observers and removes the animation listener but does not cancel deferred setup timeout. Observer state and renderer helpers belong here; no outputs, base component, local stylesheet or theme module. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: ANIMATE_ON_SCROLL_METADATA.
 
 ## Public exports
 
@@ -35,7 +35,7 @@ packages/themes/src/presets/aura/index.ts: components:
 
 ## Relationships
 
-None recorded.
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -96,6 +96,26 @@
     {
       "path": "packages/react/src/timeline/timeline.stories.tsx",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/data-view/data-view.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/order-list/order-list.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/organization-chart/organization-chart.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/pick-list/pick-list.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/timeline/timeline.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     }
   ],
   "pending": [
@@ -123,6 +143,21 @@
       "id": "package.ultimate.react.paginator",
       "batch": "ticket-132",
       "reason": "External reconciled identity already inventoried by the completed #132 scope; this batch describes its source relationship without completing the owning ticket."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.organizationchart",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.timeline",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
   "ownership": {
@@ -158,7 +193,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Present a collection through a caller-supplied item renderer in list or grid layout, with optional paging, sorting, lazy-load notification, loading and empty states.",
-      "surface": "UDataView<T = unknown> renders UDataViewProps<T>: value, itemTemplate (item, layout) => React.ReactNode, layout list|grid (default list), paginator, first, rows, totalRecords, rowsPerPageOptions, paginatorPosition top|bottom|both (default bottom), alwaysShowPaginator (default true), currentPageReportTemplate (default \"{first} to {last} of {totalRecords}\" with {currentPage}, {totalPages} and {rows} also substituted), sortField, sortOrder 1|-1, lazy, loading, loadingIcon (default \"Loading\", rendered in a span with role status), emptyMessage (default \"No results found\"), dataKey, trackBy, onPageChange (PaginatorPageChangeEvent), onLazyLoad ({first, rows, sortField, sortOrder}, fired from an effect when lazy) and className. Non-lazy data is sorted by sortField via the non-exported helpers field() and compare() and sliced by first/rows when paginator is on; lazy data is passed through and the record count falls back to value length. Grid renders div role list/listitem, list renders ul/li, and an empty collection renders emptyMessage. It composes UPaginator from ../paginator/paginator (identity owned by #132) and a rows-per-page select plus an aria-live page report. It declares no filter. dataViewStyleModule is the local StyleModule using useComponentBase with componentName data-view. The root barrel and the family subpath expose the same named surface; declared dist paths do not establish publication. The style module is a source-only local StyleModule exported from its style file and not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UDataView<T = unknown> renders UDataViewProps<T>: value, itemTemplate (item, layout) => React.ReactNode, layout list|grid (default list), paginator, first, rows, totalRecords, rowsPerPageOptions, paginatorPosition top|bottom|both (default bottom), alwaysShowPaginator (default true), currentPageReportTemplate (default \"{first} to {last} of {totalRecords}\" with {currentPage}, {totalPages} and {rows} also substituted), sortField, sortOrder 1|-1, lazy, loading, loadingIcon (default \"Loading\", rendered in a span with role status), emptyMessage (default \"No results found\"), dataKey, trackBy, onPageChange (PaginatorPageChangeEvent), onLazyLoad ({first, rows, sortField, sortOrder}, fired from an effect when lazy) and className. Non-lazy data is sorted by sortField via the non-exported helpers field() and compare() and sliced by first/rows when paginator is on; lazy data is passed through and the record count falls back to value length. Grid renders div role list/listitem, list renders ul/li, and an empty collection renders emptyMessage. It composes UPaginator from ../paginator/paginator (identity owned by #132) and a rows-per-page select plus an aria-live page report. It declares no filter. dataViewStyleModule is the local StyleModule using useComponentBase with componentName data-view. The root barrel and the family subpath expose the same named surface; declared dist paths do not establish publication. The style module is a source-only local StyleModule exported from its style file and not from the family barrel. This family has no @ultimate/uix-styles entry. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Metadata: DATA_VIEW_METADATA.",
       "files": [
         "packages/react/src/data-view/data-view-style.ts",
         "packages/react/src/data-view/data-view.tsx",
@@ -220,7 +255,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.react.paginator"
+        "package.ultimate.react.paginator",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -251,7 +287,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Reorderable single list with move up/top/down/bottom controls, optional filtering, multi-selection and optional drag-and-drop.",
-      "surface": "UOrderList<T = unknown> renders UOrderListProps<T>: value, onChange (receives a new array), itemTemplate (item) => React.ReactNode, autoOptionFocus (default true), focusOnHover, tabIndex (default 0), listStyle, dataKey, filter, filterBy (comma-separated paths), filterMatchMode, filterLocale, dragdrop, breakpoint (default 960px) and className. The MatchMode union (contains, startsWith, endsWith, equals, notEquals, in, lt, lte, gt, gte), field() and matches() are non-exported module-level helpers. Four buttons labelled Move up, Move top, Move down and Move bottom (data-move attribute) are disabled when nothing is selected; selection is internal state keyed by identity from dataKey or the item itself. up/down shift selected items past unselected neighbours; top/bottom gather the selection before or after the rest. The list is a ul with role listbox and li role option, supports click, Enter/Space, ArrowUp/ArrowDown and Home/End, and with dragdrop uses HTML5 drag events and a drop that reorders and clears selection. The optional filter is an input with role searchbox and aria-label Filter source. A style element generated with React.useId writes a responsive max-width rule from breakpoint. It implements its own list markup and does not import UListbox. orderListStyleModule is the local StyleModule using useComponentBase with componentName order-list. The root barrel and the family subpath expose the same named surface; declared dist paths do not establish publication. The style module is a source-only local StyleModule exported from its style file and not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UOrderList<T = unknown> renders UOrderListProps<T>: value, onChange (receives a new array), itemTemplate (item) => React.ReactNode, autoOptionFocus (default true), focusOnHover, tabIndex (default 0), listStyle, dataKey, filter, filterBy (comma-separated paths), filterMatchMode, filterLocale, dragdrop, breakpoint (default 960px) and className. The MatchMode union (contains, startsWith, endsWith, equals, notEquals, in, lt, lte, gt, gte), field() and matches() are non-exported module-level helpers. Four buttons labelled Move up, Move top, Move down and Move bottom (data-move attribute) are disabled when nothing is selected; selection is internal state keyed by identity from dataKey or the item itself. up/down shift selected items past unselected neighbours; top/bottom gather the selection before or after the rest. The list is a ul with role listbox and li role option, supports click, Enter/Space, ArrowUp/ArrowDown and Home/End, and with dragdrop uses HTML5 drag events and a drop that reorders and clears selection. The optional filter is an input with role searchbox and aria-label Filter source. A style element generated with React.useId writes a responsive max-width rule from breakpoint. It implements its own list markup and does not import UListbox. orderListStyleModule is the local StyleModule using useComponentBase with componentName order-list. The root barrel and the family subpath expose the same named surface; declared dist paths do not establish publication. The style module is a source-only local StyleModule exported from its style file and not from the family barrel. This family has no @ultimate/uix-styles entry. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Metadata: ORDER_LIST_METADATA.",
       "files": [
         "packages/react/src/order-list/order-list-style.ts",
         "packages/react/src/order-list/order-list.tsx",
@@ -308,7 +344,8 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -339,7 +376,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Render a hierarchy of labelled nodes as an expandable tree with optional single or multiple node selection.",
-      "surface": "UOrganizationChart renders UOrganizationChartProps: value (OrganizationChartNodeData[]), selectionMode (SelectionMode type imported from @ultimate/uix-data), selection (a node, an array of nodes or null), onSelectionChange and className, inside a div with role tree, aria-label Organization chart and aria-multiselectable for multiple. OrganizationChartNodeData has optional label, className, expanded, selectable and children. The internal non-exported OrganizationChartNode keeps local expanded state initialised from node.expanded, renders role treeitem with aria-expanded and aria-selected, and a toggle button with aria-label \"Toggle <label>\" showing + or -; children render in a role group. Selection is by node identity: single mode toggles one node or null, multiple mode adds or removes the node in an array; Enter and Space select, nodes with selectable false are skipped, and nodes are keyed by index. organizationChartStyleModule is the local StyleModule using useComponentBase with componentName organization-chart. The root barrel and the family subpath expose the same named surface; declared dist paths do not establish publication. The style module is a source-only local StyleModule exported from its style file and not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision; the Aura organization-chart preset is registered through packages/themes/src/presets/aura/organization-chart.ts. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UOrganizationChart renders UOrganizationChartProps: value (OrganizationChartNodeData[]), selectionMode (SelectionMode type imported from @ultimate/uix-data), selection (a node, an array of nodes or null), onSelectionChange and className, inside a div with role tree, aria-label Organization chart and aria-multiselectable for multiple. OrganizationChartNodeData has optional label, className, expanded, selectable and children. The internal non-exported OrganizationChartNode keeps local expanded state initialised from node.expanded, renders role treeitem with aria-expanded and aria-selected, and a toggle button with aria-label \"Toggle <label>\" showing + or -; children render in a role group. Selection is by node identity: single mode toggles one node or null, multiple mode adds or removes the node in an array; Enter and Space select, nodes with selectable false are skipped, and nodes are keyed by index. organizationChartStyleModule is the local StyleModule using useComponentBase with componentName organization-chart. The root barrel and the family subpath expose the same named surface; declared dist paths do not establish publication. The style module is a source-only local StyleModule exported from its style file and not from the family barrel. The Aura organization-chart preset is registered through packages/themes/src/presets/aura/organization-chart.ts. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Exports UOrganizationChartNodeEvent, UOrganizationChartTogglerIconOptions, and UOrganizationChartRef. Its style module imports @ultimate/uix-styles/organizationchart. Metadata: ORGANIZATION_CHART_METADATA.",
       "files": [
         "packages/react/src/organization-chart/organization-chart-style.ts",
         "packages/react/src/organization-chart/organization-chart.tsx",
@@ -351,7 +388,13 @@
         "@ultimate/react#UOrganizationChartProps",
         "@ultimate/react/organization-chart#UOrganizationChartProps",
         "@ultimate/react#OrganizationChartNodeData",
-        "@ultimate/react/organization-chart#OrganizationChartNodeData"
+        "@ultimate/react/organization-chart#OrganizationChartNodeData",
+        "@ultimate/react#UOrganizationChartNodeEvent",
+        "@ultimate/react#UOrganizationChartTogglerIconOptions",
+        "@ultimate/react#UOrganizationChartRef",
+        "@ultimate/react/organization-chart#UOrganizationChartNodeEvent",
+        "@ultimate/react/organization-chart#UOrganizationChartTogglerIconOptions",
+        "@ultimate/react/organization-chart#UOrganizationChartRef"
       ],
       "evidence": [
         {
@@ -376,7 +419,7 @@
         },
         {
           "path": "packages/react/src/organization-chart/organization-chart.tsx",
-          "contains": "export function UOrganizationChart"
+          "contains": "export const UOrganizationChart = React.forwardRef<UOrganizationChartRef, UOrganizationChartProps>("
         },
         {
           "path": "packages/react-core/src/base/component-base.ts",
@@ -403,7 +446,9 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-data.root"
+        "package.ultimate.uix-data.root",
+        "package.ultimate.uix-styles.organizationchart",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -434,7 +479,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Dual-list transfer control that moves items between a source and a target list with per-side reordering, optional filtering and optional drag-and-drop.",
-      "surface": "UPickList<T = unknown> renders UPickListProps<T>: source, target, onSourceChange, onTargetChange, itemTemplate (item) => React.ReactNode, showSourceFilter and showTargetFilter (default true), showSourceControls and showTargetControls (default true), sourceHeader (default Source) and targetHeader (default Target), sourceStyle, targetStyle, dataKey, filter, filterBy, filterMatchMode, filterLocale, dragdrop, metaKeySelection, breakpoint (default 960px) and className. MatchMode, Direction and Side are non-exported types; field() and matches() are non-exported helpers where matches takes a string query and the in mode splits it on commas. Four transfer buttons (To Target, All To Target, To Source, All To Source) call transfer(), which emits both sides and clears selection; each side has Move up/top/down/bottom controls that emit that side's reordered array. Each side is a ul with role listbox and li role option; selection is internal, with metaKeySelection reducing plain clicks to one item unless ctrl or meta is held; keyboard supports Enter/Space, arrows and Home/End; dragdrop reorders within a side or moves across sides. Filter inputs are type search with aria-label Filter source or Filter target. A useId-keyed style element writes a responsive rule from breakpoint. It implements its own list markup and does not import UListbox. pickListStyleModule is the local StyleModule using useComponentBase with componentName pick-list. The root barrel and the family subpath expose the same named surface; declared dist paths do not establish publication. The style module is a source-only local StyleModule exported from its style file and not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UPickList<T = unknown> renders UPickListProps<T>: source, target, onSourceChange, onTargetChange, itemTemplate (item) => React.ReactNode, showSourceFilter and showTargetFilter (default true), showSourceControls and showTargetControls (default true), sourceHeader (default Source) and targetHeader (default Target), sourceStyle, targetStyle, dataKey, filter, filterBy, filterMatchMode, filterLocale, dragdrop, metaKeySelection, breakpoint (default 960px) and className. MatchMode, Direction and Side are non-exported types; field() and matches() are non-exported helpers where matches takes a string query and the in mode splits it on commas. Four transfer buttons (To Target, All To Target, To Source, All To Source) call transfer(), which emits both sides and clears selection; each side has Move up/top/down/bottom controls that emit that side's reordered array. Each side is a ul with role listbox and li role option; selection is internal, with metaKeySelection reducing plain clicks to one item unless ctrl or meta is held; keyboard supports Enter/Space, arrows and Home/End; dragdrop reorders within a side or moves across sides. Filter inputs are type search with aria-label Filter source or Filter target. A useId-keyed style element writes a responsive rule from breakpoint. It implements its own list markup and does not import UListbox. pickListStyleModule is the local StyleModule using useComponentBase with componentName pick-list. The root barrel and the family subpath expose the same named surface; declared dist paths do not establish publication. The style module is a source-only local StyleModule exported from its style file and not from the family barrel. This family has no @ultimate/uix-styles entry. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Metadata: PICK_LIST_METADATA.",
       "files": [
         "packages/react/src/pick-list/pick-list-style.ts",
         "packages/react/src/pick-list/pick-list.tsx",
@@ -491,7 +536,8 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -522,7 +568,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Display-only chain of events with a marker, connector and optional opposite and content slots in vertical or horizontal layout.",
-      "surface": "UTimeline<T = unknown> (React.forwardRef exposing UTimelineHandle { getElement }) renders UTimelineProps<T>: value, align left|right|top|bottom|alternate (default left), layout vertical|horizontal (default vertical), dataKey (resolved via resolveFieldData), content/opposite/marker slots (UTimelineSlot<T>: static ReactNode or (item, index) => ReactNode), className, unstyled, pt, ptOptions, and native HTMLDivElement attributes forwarded to root. pt sections are root, event, opposite, separator, marker, connector and content, applied with createPassThrough and mergeProps. Events are keyed by the dataKey field when set, else by index, and a falsy marker result shows the default marker. timelineStyleModule holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082).",
+      "surface": "UTimeline<T = unknown> (React.forwardRef exposing UTimelineHandle { getElement }) renders UTimelineProps<T>: value, align left|right|top|bottom|alternate (default left), layout vertical|horizontal (default vertical), dataKey (resolved via resolveFieldData), content/opposite/marker slots (UTimelineSlot<T>: static ReactNode or (item, index) => ReactNode), className, unstyled, pt, ptOptions, and native HTMLDivElement attributes forwarded to root. pt sections are root, event, opposite, separator, marker, connector and content, applied with createPassThrough and mergeProps. Events are keyed by the dataKey field when set, else by index, and a falsy marker result shows the default marker. timelineStyleModule holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082). Metadata: TIMELINE_METADATA.",
       "files": [
         "packages/react/src/timeline/timeline-style.ts",
         "packages/react/src/timeline/timeline.tsx",
@@ -583,7 +629,9 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.timeline",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {

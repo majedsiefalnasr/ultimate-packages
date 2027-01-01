@@ -125,7 +125,7 @@
       "name": "Vue UProgressBar",
       "framework": "vue",
       "purpose": "Displays determinate or indeterminate progress.",
-      "surface": "Props: value (number, default null), showValue (boolean, default true), unit (string, default \"%\"), mode (string, default \"determinate\"), plus pt, ptOptions, unstyled and dt from the base component. Emits: none. Slots: default (replaces the label text). The label is hidden without a value and at 0; aria-valuenow is set whenever value is set. Native attributes reach the root; pt sections are root, value and label.",
+      "surface": "Props: value (number, default null), showValue (boolean, default true), unit (string, default \"%\"), mode (string, default \"determinate\"), plus pt, ptOptions, unstyled and dt from the base component. Emits: none. Slots: default (replaces the label text). The label is hidden without a value and at 0; aria-valuenow is set whenever value is set. Native attributes reach the root; pt sections are root, value and label. Props include value (number, default 0). Its style module imports @ultimate/uix-styles/progressbar. Metadata: PROGRESS_BAR_METADATA.",
       "files": [
         "packages/vue/src/progress-bar/BaseProgressBar.ts",
         "packages/vue/src/progress-bar/ProgressBar.vue",
@@ -148,7 +148,9 @@
       "relationships": [
         "package.ultimate.vue.progress-bar",
         "package.ultimate.vue-core.base",
-        "package.ultimate.vue-core.styling"
+        "package.ultimate.vue-core.styling",
+        "package.ultimate.uix-styles.progressbar",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -182,7 +184,7 @@
       "name": "Vue UProgressSpinner",
       "framework": "vue",
       "purpose": "Displays circular progress indication.",
-      "surface": "Props: strokeWidth (string, default \"2\"), fill (string, default \"none\"), animationDuration (string, default \"2s\"), ariaLabel (string, default null), plus inherited pt, ptOptions, unstyled and dt. pt covers root, spin and circle. CSS comes from @ultimate/uix-styles/progressspinner. Emits: none. Slots: none.",
+      "surface": "Props: strokeWidth (string, default \"2\"), fill (string, default \"none\"), animationDuration (string, default \"2s\"), ariaLabel (string, default null), plus inherited pt, ptOptions, unstyled and dt. pt covers root, spin and circle. CSS comes from @ultimate/uix-styles/progressspinner. Emits: none. Slots: none. Metadata: PROGRESS_SPINNER_METADATA.",
       "files": [
         "packages/vue/src/progress-spinner/BaseProgressSpinner.ts",
         "packages/vue/src/progress-spinner/ProgressSpinner.vue",
@@ -205,7 +207,9 @@
       "relationships": [
         "package.ultimate.vue.progress-spinner",
         "package.ultimate.vue-core.base",
-        "package.ultimate.vue-core.styling"
+        "package.ultimate.vue-core.styling",
+        "package.ultimate.uix-styles.progressspinner",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -239,7 +243,7 @@
       "name": "Vue UMeterGroup",
       "framework": "vue",
       "purpose": "Displays grouped meter values.",
-      "surface": "Props value=[], min=0, max=100, orientation=\"horizontal\", labelPosition=\"end\", labelOrientation=\"horizontal\", plus inherited dt, unstyled, pt and ptOptions. Slots label, meter, start and end. Emits: none. The root carries role=meter and forwards attributes; aria-valuenow is the sum scaled to min/max. The meter slot runs for every item; the default segment only when the rounded percent is positive. percentages is the cumulative raw sum.",
+      "surface": "Props: value=[], min=0, max=100, orientation=\"horizontal\", labelPosition=\"end\", labelOrientation=\"horizontal\", plus inherited dt, unstyled, pt and ptOptions. Slots: label, meter, start and end. Emits: none. The root carries role=meter and forwards attributes; aria-valuenow is the sum scaled to min/max. The meter slot runs for every item; the default segment only when the rounded percent is positive. percentages is the cumulative raw sum. Slots: label, start, end, meter, icon. value (readonly unknown[] array of { label, color, value, icon }). Metadata: METER_GROUP_METADATA.",
       "files": [
         "packages/vue/src/meter-group/BaseMeterGroup.ts",
         "packages/vue/src/meter-group/MeterGroup.vue",
@@ -262,7 +266,8 @@
       "relationships": [
         "package.ultimate.vue.meter-group",
         "package.ultimate.vue-core.base",
-        "package.ultimate.vue-core.styling"
+        "package.ultimate.vue-core.styling",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -296,7 +301,7 @@
       "name": "Vue USkeleton",
       "framework": "vue",
       "purpose": "Displays a loading placeholder.",
-      "surface": "Props: shape (string, default \"rectangle\"), animation (string, default \"wave\"), borderRadius (string, default undefined), size (string, default undefined), width (string, default \"100%\"), height (string, default \"1rem\"), plus inherited unstyled, dt, pt and ptOptions; native attributes reach the root. Emits: none. Slots: none.",
+      "surface": "Props: shape (string, default \"rectangle\"), animation (string, default \"wave\"), borderRadius (string, default undefined), size (string, default undefined), width (string, default \"100%\"), height (string, default \"1rem\"), plus inherited unstyled, dt, pt and ptOptions; native attributes reach the root. Emits: none. Slots: none. Its style module imports @ultimate/uix-styles/skeleton. Metadata: SKELETON_METADATA.",
       "files": [
         "packages/vue/src/skeleton/BaseSkeleton.ts",
         "packages/vue/src/skeleton/Skeleton.vue",
@@ -314,7 +319,9 @@
       "relationships": [
         "package.ultimate.vue.skeleton",
         "package.ultimate.vue-core.base",
-        "package.ultimate.vue-core.styling"
+        "package.ultimate.vue-core.styling",
+        "package.ultimate.uix-styles.skeleton",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -348,7 +355,7 @@
       "name": "Vue UTerminal",
       "framework": "vue",
       "purpose": "Displays terminal output and accepts command input.",
-      "surface": "Props: welcomeMessage (string, default undefined), prompt (string, default \"$\"). Emits: none on the component; the event bus emits command(string) and receives response(string) and clear. Slots: none.",
+      "surface": "Props: welcomeMessage (string, default undefined), prompt (string, default \"$\"). Emits: none on the component; the event bus emits command(string) and receives response(string) and clear. Slots: none. Its style module imports @ultimate/uix-styles/terminal. Metadata: TERMINAL_METADATA.",
       "files": [
         "packages/vue/src/terminal/BaseTerminal.ts",
         "packages/vue/src/terminal/Terminal.vue",
@@ -374,7 +381,9 @@
       "relationships": [
         "package.ultimate.vue.terminal",
         "package.ultimate.vue-core.base",
-        "package.ultimate.vue-core.styling"
+        "package.ultimate.vue-core.styling",
+        "package.ultimate.uix-styles.terminal",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -408,7 +417,7 @@
       "name": "Vue UInplace",
       "framework": "vue",
       "purpose": "Switches between display and editable content.",
-      "surface": "Props: active (boolean, default false), disabled (boolean, default false), preventClick (boolean, default false). Emits: open(event), close(event), update:active(boolean). Slots: display (no slot props), content (closeCallback function).",
+      "surface": "Props: active (boolean, default false), disabled (boolean, default false), preventClick (boolean, default false). Emits: open(event), close(event), update:active(boolean). Slots: display (no slot props), content (closeCallback function). Its style module imports @ultimate/uix-styles/inplace. Metadata: INPLACE_METADATA.",
       "files": [
         "packages/vue/src/inplace/BaseInplace.ts",
         "packages/vue/src/inplace/Inplace.vue",
@@ -431,7 +440,9 @@
       "relationships": [
         "package.ultimate.vue.inplace",
         "package.ultimate.vue-core.base",
-        "package.ultimate.vue-core.styling"
+        "package.ultimate.vue-core.styling",
+        "package.ultimate.uix-styles.inplace",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -465,7 +476,7 @@
       "name": "Vue UScrollTop",
       "framework": "vue",
       "purpose": "Provides a control to scroll the page to the top.",
-      "surface": "Props: target (string, default \"window\"), threshold (number, default 400), behavior (string, default \"smooth\"), buttonAriaLabel (string, default \"Scroll to top\"). Emits: show, hide. Slots: none.",
+      "surface": "Props: target (string, default \"window\"), threshold (number, default 400), behavior (string, default \"smooth\"), buttonAriaLabel (string, default \"Scroll to top\"). Emits: show, hide. Slots: none. Metadata: SCROLL_TOP_METADATA.",
       "files": [
         "packages/vue/src/scroll-top/BaseScrollTop.ts",
         "packages/vue/src/scroll-top/ScrollTop.vue",
@@ -488,7 +499,8 @@
       "relationships": [
         "package.ultimate.vue.scroll-top",
         "package.ultimate.vue-core.base",
-        "package.ultimate.vue-core.styling"
+        "package.ultimate.vue-core.styling",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -522,10 +534,11 @@
       "name": "Vue UDeferredContent",
       "framework": "vue",
       "purpose": "Defers content activation until it approaches the viewport.",
-      "surface": "Props: none. Emits: load. Slots: default (no slot props; rendered after the observed container intersects).",
+      "surface": "Props: none. Emits: load. Slots: default (no slot props; rendered after the observed container intersects). Metadata: DEFERRED_CONTENT_METADATA.",
       "files": [
         "packages/vue/src/deferred-content/DeferredContent.vue",
-        "packages/vue/src/deferred-content/index.ts"
+        "packages/vue/src/deferred-content/index.ts",
+        "packages/vue/src/deferred-content/BaseDeferredContent.ts"
       ],
       "availability": "public",
       "exports": [
@@ -538,7 +551,10 @@
           "contains": "export"
         }
       ],
-      "relationships": ["package.ultimate.vue.deferred-content"],
+      "relationships": [
+        "package.ultimate.vue.deferred-content",
+        "package.ultimate.component-metadata.records"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -571,7 +587,7 @@
       "name": "Vue ripple",
       "framework": "vue",
       "purpose": "Adds a ripple effect through a Vue directive.",
-      "surface": "v-ripple registered as rippleDirective. Directive value: optional RippleBindingValue { pt, ptOptions } applied to the ink (root section) when it is created. Gated by ultimateConfig.ripple (off by default). Adds host class u-ripple and data-u-ripple, appends an aria-hidden ink span, listens for mousedown and clears the active state on animationend or after 401ms. Registers the shared ripple CSS through ripple-style. Component props/emits/slots: not applicable; this is a directive.",
+      "surface": "v-ripple registered as rippleDirective. Directive value: optional RippleBindingValue { pt, ptOptions } applied to the ink (root section) when it is created. Gated by ultimateConfig.ripple (off by default). Adds host class u-ripple and data-u-ripple, appends an aria-hidden ink span, listens for mousedown and clears the active state on animationend or after 401ms. Registers the shared ripple CSS through ripple-style. Component props/emits/slots: not applicable; this is a directive. Its style module imports @ultimate/uix-styles/ripple. Metadata: RIPPLE_METADATA.",
       "files": [
         "packages/vue/src/ripple/index.ts",
         "packages/vue/src/ripple/ripple.ts",
@@ -588,7 +604,9 @@
       "relationships": [
         "package.ultimate.vue.ripple",
         "package.ultimate.vue-core.directive",
-        "package.ultimate.uix-utils.dom"
+        "package.ultimate.uix-utils.dom",
+        "package.ultimate.uix-styles.ripple",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -622,7 +640,7 @@
       "name": "Vue key-filter",
       "framework": "vue",
       "purpose": "Filters keyboard input through a Vue directive.",
-      "surface": "Directive value: RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined; UKeyFilterOptions has optional pattern (RegExp | UKeyFilterPattern) and validateOnly (boolean). A preset may also be chosen by modifier (v-key-filter.int). The host is an input or textarea, or the first one inside the bound element. Only the typed key is tested, and paste per character; with validateOnly both are tested as the value they would produce. Without validateOnly, input and composition end drop a rejected last character and resync v-model (ADR-113). Component props/emits/slots: not applicable; this is a directive.",
+      "surface": "Directive value: RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined; UKeyFilterOptions has optional pattern (RegExp | UKeyFilterPattern) and validateOnly (boolean). A preset may also be chosen by modifier (v-key-filter.int). The host is an input or textarea, or the first one inside the bound element. Only the typed key is tested, and paste per character; with validateOnly both are tested as the value they would produce. Without validateOnly, input and composition end drop a rejected last character and resync v-model (ADR-113). Component props/emits/slots: not applicable; this is a directive. Metadata: KEY_FILTER_METADATA.",
       "files": [
         "packages/vue/src/key-filter/index.ts",
         "packages/vue/src/key-filter/key-filter.ts"
@@ -642,7 +660,11 @@
           "contains": "export"
         }
       ],
-      "relationships": ["package.ultimate.vue.key-filter", "package.ultimate.vue-core.directive"],
+      "relationships": [
+        "package.ultimate.vue.key-filter",
+        "package.ultimate.vue-core.directive",
+        "package.ultimate.component-metadata.records"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -675,7 +697,7 @@
       "name": "Vue style-class",
       "framework": "vue",
       "purpose": "Applies and removes style classes through a Vue directive.",
-      "surface": "Directive value: UStyleClassOptions | undefined. Options: selector, enterFromClass, enterActiveClass, enterToClass, leaveFromClass, leaveActiveClass, leaveToClass, toggleClass, hideOnOutsideClick, hideOnEscape, hideOnResize, resizeSelector (all optional; string for class/selector fields, boolean for hide flags). hideOnResize observes the resizeSelector element with ResizeObserver (first callback ignored), else listens for window resize. Component props/emits/slots: not applicable; this is a directive.",
+      "surface": "Directive value: UStyleClassOptions | undefined. Options: selector, enterFromClass, enterActiveClass, enterToClass, leaveFromClass, leaveActiveClass, leaveToClass, toggleClass, hideOnOutsideClick, hideOnEscape, hideOnResize, resizeSelector (all optional; string for class/selector fields, boolean for hide flags). hideOnResize observes the resizeSelector element with ResizeObserver (first callback ignored), else listens for window resize. Component props/emits/slots: not applicable; this is a directive. Metadata: STYLE_CLASS_METADATA.",
       "files": [
         "packages/vue/src/style-class/index.ts",
         "packages/vue/src/style-class/style-class.ts"
@@ -696,7 +718,8 @@
       "relationships": [
         "package.ultimate.vue.style-class",
         "package.ultimate.vue-core.directive",
-        "package.ultimate.uix-utils.dom"
+        "package.ultimate.uix-utils.dom",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -730,7 +753,7 @@
       "name": "Vue animate-on-scroll",
       "framework": "vue",
       "purpose": "Toggles animation classes based on viewport visibility.",
-      "surface": "Directive value: AnimateOnScrollValue | undefined. Options: enterClass (string), leaveClass (string), root (HTMLElement | null), rootMargin (string), threshold (number), once (boolean); all optional. Component props/emits/slots: not applicable; this is a directive.",
+      "surface": "Directive value: AnimateOnScrollValue | undefined. Options: enterClass (string), leaveClass (string), root (HTMLElement | null), rootMargin (string), threshold (number), once (boolean); all optional. Component props/emits/slots: not applicable; this is a directive. Metadata: ANIMATE_ON_SCROLL_METADATA.",
       "files": [
         "packages/vue/src/animate-on-scroll/animate-on-scroll.ts",
         "packages/vue/src/animate-on-scroll/index.ts"
@@ -750,7 +773,8 @@
       ],
       "relationships": [
         "package.ultimate.vue.animate-on-scroll",
-        "package.ultimate.vue-core.directive"
+        "package.ultimate.vue-core.directive",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -884,6 +908,38 @@
     {
       "path": "packages/vue/src/animate-on-scroll/animate-on-scroll.stories.ts",
       "reason": "Storybook demonstration source; not a package API declaration."
+    },
+    {
+      "path": "packages/vue/src/progress-bar/progress-bar.api.mdx",
+      "reason": "Storybook demonstration source; not a package API declaration."
+    },
+    {
+      "path": "packages/vue/src/progress-spinner/progress-spinner.api.mdx",
+      "reason": "Storybook demonstration source; not a package API declaration."
+    },
+    {
+      "path": "packages/vue/src/meter-group/meter-group.api.mdx",
+      "reason": "Storybook demonstration source; not a package API declaration."
+    },
+    {
+      "path": "packages/vue/src/skeleton/skeleton.api.mdx",
+      "reason": "Storybook demonstration source; not a package API declaration."
+    },
+    {
+      "path": "packages/vue/src/terminal/terminal.api.mdx",
+      "reason": "Storybook demonstration source; not a package API declaration."
+    },
+    {
+      "path": "packages/vue/src/inplace/inplace.api.mdx",
+      "reason": "Storybook demonstration source; not a package API declaration."
+    },
+    {
+      "path": "packages/vue/src/scroll-top/scroll-top.api.mdx",
+      "reason": "Storybook demonstration source; not a package API declaration."
+    },
+    {
+      "path": "packages/vue/src/deferred-content/deferred-content.api.mdx",
+      "reason": "Storybook demonstration source; not a package API declaration."
     }
   ],
   "pending": [
@@ -946,6 +1002,36 @@
       "id": "package.ultimate.vue-core.zindex",
       "batch": "ticket-150",
       "reason": "Detailed inventory remains owned by [#150](https://github.com/majedsiefalnasr/ultimate-packages/issues/150). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressbar",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressspinner",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.skeleton",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.terminal",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.inplace",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.ripple",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
   "aliases": [

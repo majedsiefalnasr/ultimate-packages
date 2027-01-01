@@ -10,7 +10,7 @@ Displays determinate or indeterminate progress.
 
 ## Framework surface
 
-Props: value (number, default null), showValue (boolean, default true), unit (string, default "%"), mode (string, default "determinate"), plus pt, ptOptions, unstyled and dt from the base component. Emits: none. Slots: default (replaces the label text). The label is hidden without a value and at 0; aria-valuenow is set whenever value is set. Native attributes reach the root; pt sections are root, value and label.
+Props: value (number, default null), showValue (boolean, default true), unit (string, default "%"), mode (string, default "determinate"), plus pt, ptOptions, unstyled and dt from the base component. Emits: none. Slots: default (replaces the label text). The label is hidden without a value and at 0; aria-valuenow is set whenever value is set. Native attributes reach the root; pt sections are root, value and label. Props include value (number, default 0). Its style module imports @ultimate/uix-styles/progressbar. Metadata: PROGRESS_BAR_METADATA.
 
 ## Public exports
 
@@ -35,6 +35,8 @@ packages/vue/src/progress-bar/index.ts: export
 package.ultimate.vue.progress-bar → [vue.progress-bar](vue.progress-bar.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
+package.ultimate.uix-styles.progressbar (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -10,7 +10,7 @@ Switches between display and editable content.
 
 ## Framework surface
 
-UInplace is a function; UInplaceProps active=false, disabled=false, preventClick=false, onToggle, onOpen, onClose, display, children(closeCallback), className. Controlled iff onToggle supplied; otherwise active initializes internal state. Disabled gates opening and closing; preventClick gates click and Enter/NumpadEnter. A close callback without an event skips onClose and supplies undefined as the controlled toggle originalEvent. Render-prop composition has no separate marker components. inplaceStyleModule is source-only. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt.
+UInplace is a function; UInplaceProps active=false, disabled=false, preventClick=false, onToggle, onOpen, onClose, display, children(closeCallback), className. Controlled iff onToggle supplied; otherwise active initializes internal state. Disabled gates opening and closing; preventClick gates click and Enter/NumpadEnter. A close callback without an event skips onClose and supplies undefined as the controlled toggle originalEvent. Render-prop composition has no separate marker components. inplaceStyleModule is source-only. Styled using useComponentBase and local CSS; props do not expose dt, unstyled or pt. Exports UInplaceHandle. Its style module imports @ultimate/uix-styles/inplace. Metadata: INPLACE_METADATA.
 
 ## Public exports
 
@@ -18,6 +18,8 @@ UInplace is a function; UInplaceProps active=false, disabled=false, preventClick
 @ultimate/react/inplace#UInplace
 @ultimate/react#UInplaceProps
 @ultimate/react/inplace#UInplaceProps
+@ultimate/react#UInplaceHandle
+@ultimate/react/inplace#UInplaceHandle
 
 ## Owned source and evidence
 
@@ -35,6 +37,8 @@ packages/react/src/inplace/inplace.spec.tsx: describe(
 
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.inplace (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

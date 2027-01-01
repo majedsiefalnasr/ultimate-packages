@@ -10,7 +10,7 @@ Compound disclosure selection root.
 
 ## Framework surface
 
-UAccordion provides $pcAccordion and owns selection state. createBaseAccordion declares value (String, Number or readonly unknown[], undefined), multiple (false) and selectOnFocus (false). A prop watcher synchronizes d_value; updateValue toggles single or multiple selection and emits update:value, then tab-open or tab-close with {originalEvent: undefined, index: newValue}; index is a value, not position. Default slot composes the separate panel, header and content entries. accordionStyleModule is publicly exported and shared by all four base factories; its local dt() CSS and class keys root, panel, header, toggleicon, contentRoot and content support cx. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import or component-metadata record exists for this scoped family.
+UAccordion provides $pcAccordion and owns selection state. createBaseAccordion declares value (String, Number or readonly unknown[], undefined), multiple (false) and selectOnFocus (false). A prop watcher synchronizes d_value; updateValue toggles single or multiple selection and emits update:value, then tab-open or tab-close with {originalEvent: undefined, index: newValue}; index is a value, not position. Default slot composes the separate panel, header and content entries. accordionStyleModule is publicly exported and shared by all four base factories; its local dt() CSS and class keys root, panel, header, toggleicon, contentRoot and content support cx. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import exists for this scoped family. Metadata: ACCORDION_METADATA.
 
 ## Public exports
 
@@ -48,6 +48,7 @@ package.ultimate.themes.presets (pending cross-batch)
 vue.accordion-panel
 vue.accordion-header
 vue.accordion-content
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

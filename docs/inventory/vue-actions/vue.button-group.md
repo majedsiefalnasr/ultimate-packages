@@ -10,7 +10,7 @@ Groups supplied buttons visually without creating or managing their state.
 
 ## Framework surface
 
-No own props or events. span role=group projects default slot. inheritAttrs:false does not forward arbitrary attrs. CSS adjoining borders, fixed 6px outer corners and focus stacking implement composition with UButton; no compound static members. UButtonGroup and createBaseButtonGroup are named exports from both @ultimate/vue and @ultimate/vue/button-group. createBaseButtonGroup is a public zero-argument Options-API base factory, extending createBaseComponent({componentName,styleModule}), not a Composition API hook. cx class resolution and mounted registerComponentStyle belong to vue-core, not this record. buttonGroupStyleModule and local css/classes resolvers are owned source-only style/helper/type declarations; no style subpath is advertised. CSS is authored locally; historical comments about missing shared styles are not treated as current availability evidence. No dedicated Aura registry key is inferred for this grouping wrapper. No dedicated metadata record for this family exists in the current metadata registry. Declared manifest dist entry/type paths establish intended consumer availability, not built artifacts or publication. No standalone scoped composable or directive implementation is exported.
+No own props or events. span role=group projects default slot. inheritAttrs:false does not forward arbitrary attrs. CSS adjoining borders, fixed 6px outer corners and focus stacking implement composition with UButton; no compound static members. UButtonGroup and createBaseButtonGroup are named exports from both @ultimate/vue and @ultimate/vue/button-group. createBaseButtonGroup is a public zero-argument Options-API base factory, extending createBaseComponent({componentName,styleModule}), not a Composition API hook. cx class resolution and mounted registerComponentStyle belong to vue-core, not this record. buttonGroupStyleModule and local css/classes resolvers are owned source-only style/helper/type declarations; no style subpath is advertised. CSS is authored locally; historical comments about missing shared styles are not treated as current availability evidence. No dedicated Aura registry key is inferred for this grouping wrapper. Declared manifest dist entry/type paths establish intended consumer availability, not built artifacts or publication. No standalone scoped composable or directive implementation is exported. Metadata: BUTTON_GROUP_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,7 @@ package.ultimate.vue.button-group → [vue.button-group](vue.button-group.md) (r
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 vue.button
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

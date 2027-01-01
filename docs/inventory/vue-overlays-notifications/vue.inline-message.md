@@ -10,7 +10,7 @@ Compact inline severity message with a default severity icon and a default slot.
 
 ## Framework surface
 
-UInlineMessage is an Options API component with inheritAttrs false with no $attrs binding. Barrel exports: UInlineMessage and createBaseInlineMessage; inlineMessageStyleModule is not re-exported. componentName inlinemessage differs from the family directory inline-message; Aura registry key inlinemessage. Props and defaults: severity = "error", icon = undefined. No emits, timers or close button. The default icon map is identical to UMessage; secondary and contrast severities have no default icon. role alert with aria-live polite. inline-message-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally.
+UInlineMessage is an Options API component with inheritAttrs false with no $attrs binding. Barrel exports: UInlineMessage and createBaseInlineMessage; inlineMessageStyleModule is not re-exported. componentName inlinemessage differs from the family directory inline-message; Aura registry key inlinemessage. Props and defaults: severity = "error", icon = undefined. No emits, timers or close button. The default icon map is identical to UMessage; secondary and contrast severities have no default icon. role alert with aria-live polite. inline-message-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally. Metadata: INLINE_MESSAGE_METADATA.
 
 ## Public exports
 
@@ -41,6 +41,7 @@ packages/vue/package.json: "test": "vitest run"
 package.ultimate.vue.inline-message → [vue.inline-message](vue.inline-message.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

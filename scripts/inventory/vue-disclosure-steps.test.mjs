@@ -102,7 +102,8 @@ test("owned declarations, compositions and contracts have consumer interpretatio
       );
     } else if (record.id === "vue.stepper") {
       assert.ok(record.surface.includes("@ultimate/uix-styles/stepper"));
-      assert.ok(record.surface.includes("component-metadata record"));
+      assert.ok(record.surface.includes("Metadata: STEPPER_METADATA."));
+      assert.ok(record.relationships.includes("package.ultimate.component-metadata.records"));
       assert.ok(record.files.some((path) => read(path).includes("@ultimate/uix-styles/stepper")));
     } else {
       assert.ok(record.surface.includes("No direct UIX style-module import"));

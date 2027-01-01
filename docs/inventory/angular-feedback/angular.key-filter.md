@@ -10,7 +10,7 @@ Filters keypress and pasted characters on an input host.
 
 ## Framework surface
 
-UKeyFilter; Selector [uKeyFilter]. pattern:RegExp|UKeyFilterPattern|undefined aliases uKeyFilter; validateOnly:boolean=false has no boolean transform. Exported UKeyFilterPattern is "pint"|"int"|"pnum"|"money"|"num"|"hex"|"email"|"alpha"|"alphanum". Source-only DEFAULT_MASKS and handlers belong here. Keypress checks existingValue+key, bypassing modifiers, control keys, legacy Safari key codes or validateOnly; paste tests the whole text when the regex has a {n} quantifier, otherwise each character. Android filters on input instead of keypress and reverts to the value read on beforeinput. An NG_VALIDATORS provider reports validatePattern when validateOnly and the value fails. No outputs, base component or styling integration (ADR-113). No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry.
+UKeyFilter; Selector [uKeyFilter]. pattern:RegExp|UKeyFilterPattern|undefined aliases uKeyFilter; validateOnly:boolean=false has no boolean transform. Exported UKeyFilterPattern is "pint"|"int"|"pnum"|"money"|"num"|"hex"|"email"|"alpha"|"alphanum". Source-only DEFAULT_MASKS and handlers belong here. Keypress checks existingValue+key, bypassing modifiers, control keys, legacy Safari key codes or validateOnly; paste tests the whole text when the regex has a {n} quantifier, otherwise each character. Android filters on input instead of keypress and reverts to the value read on beforeinput. An NG_VALIDATORS provider reports validatePattern when validateOnly and the value fails. No outputs, base component or styling integration (ADR-113). No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: KEY_FILTER_METADATA.
 
 ## Public exports
 
@@ -38,7 +38,7 @@ packages/themes/src/presets/aura/index.ts: components:
 
 ## Relationships
 
-None recorded.
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

@@ -10,7 +10,7 @@ Determinate or indeterminate progress indicator.
 
 ## Framework surface
 
-UProgressBar; Inputs value:number|null|undefined (no default), showValue:boolean=true, unit:string="%", mode:"determinate"|"indeterminate"="determinate", color:string, valueStyleClass:string, plus pt, ptOptions, unstyled and dt inherited from UBaseComponent. A #content template replaces the label text. The default label text is hidden without a value and at 0; aria-valuenow is set whenever value is set, with min=0/max=100. No outputs. Standalone OnPush component, selector u-progress-bar. CSS comes from @ultimate/uix-styles/progressbar; componentName "progressbar".
+UProgressBar; Inputs value:number|null|undefined (no default), showValue:boolean=true, unit:string="%", mode:"determinate"|"indeterminate"="determinate", color:string, valueStyleClass:string, plus pt, ptOptions, unstyled and dt inherited from UBaseComponent. A #content template replaces the label text. The default label text is hidden without a value and at 0; aria-valuenow is set whenever value is set, with min=0/max=100. No outputs. Standalone OnPush component, selector u-progress-bar. CSS comes from @ultimate/uix-styles/progressbar; componentName "progressbar". The style module exports progressBarStyleModule. Metadata: PROGRESS_BAR_METADATA.
 
 ## Public exports
 
@@ -40,6 +40,8 @@ packages/themes/src/presets/aura/index.ts: progressbar
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.uix-styles.progressbar (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

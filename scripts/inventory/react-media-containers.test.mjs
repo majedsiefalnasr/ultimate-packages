@@ -36,12 +36,12 @@ test("React media and containers reconciles every scoped file and actual public 
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 45);
-  assert.equal(new Set(accounted).size, 45);
-  assert.equal(input.dispositions.length, 18);
+  assert.equal(listed.length, 56);
+  assert.equal(new Set(accounted).size, 56);
+  assert.equal(input.dispositions.length, 29);
   assert.equal(input.records.length, 9);
-  assert.equal(input.records.flatMap((r) => r.exports).length, 44);
-  assert.equal(new Set(input.records.flatMap((r) => r.exports)).size, 44);
+  assert.equal(input.records.flatMap((r) => r.exports).length, 48);
+  assert.equal(new Set(input.records.flatMap((r) => r.exports)).size, 48);
   const manifest = JSON.parse(read("packages/react/package.json"));
   for (const family of families) {
     assert.ok(read("packages/react/src/index.ts").includes(`export * from "./${family}";`));

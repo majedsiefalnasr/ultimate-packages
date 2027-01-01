@@ -1,22 +1,10 @@
 # Scoped validation
 
-Scope: angular-overlays-notifications; source revision: 02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b
+Scope: angular-overlays-notifications; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
-export: @ultimate/ng/block-ui#UBlockableUI: Expected exactly one public record
-export: @ultimate/ng#UBlockableUI: Expected exactly one public record
-disposition: packages/ng/src/drawer/drawer.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/ng/src/popover/popover.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/ng/src/confirm-dialog/confirm-dialog.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/ng/src/confirm-popup/confirm-popup.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/ng/src/dynamic-dialog/dynamic-dialog.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/ng/src/toast/toast.api.mdx: Expected exactly one record owner or reasoned disposition
-disposition: packages/ng/src/block-ui/block-ui.api.mdx: Expected exactly one record owner or reasoned disposition
-evidence: angular.block-ui: packages/ng/src/block-ui/block-ui.ts: Source anchor not found
-evidence: angular.block-ui: packages/ng/src/block-ui/block-ui.ts: Source anchor not found
-evidence: angular.block-ui: packages/ng/src/block-ui/block-ui.ts: Source anchor not found
-evidence: angular.block-ui: packages/ng/src/block-ui/block-ui.ts: Source anchor not found
+Scoped reconciliation passed.
 
 Pending references:
 package.ultimate.component-metadata.records: ticket-153: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
@@ -36,3 +24,9 @@ package.ultimate.uix-utils.dom: ticket-143: Reconciled cross-batch identity; sou
 package.ultimate.uix-utils.escape: ticket-144: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
 package.ultimate.uix-utils.scroll-lock: ticket-144: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
 package.ultimate.uix-utils.zindex: ticket-144: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.uix-styles.toast: ticket-276: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.ng-core.bind: ticket-148: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.ng-core.icons: ticket-148: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.uix-utils.uuid: ticket-144: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.uix-styles.base: ticket-146: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.
+package.ultimate.uix-styles.message: ticket-261: Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket.

@@ -10,7 +10,7 @@ Authored input: `scripts/inventory/react-disclosure-steps.json`. The existing pi
 
 UAccordionPanel, UAccordionTabEvent, UTabPanelProps, UStepperPanelProps and UStepperPanelRenderProps are public types. UTabPanel and UStepperPanel are public marker components that render nothing; their props are read by the parent. AccordionClassesParams and the four `*StyleModule` constants are source-only, not barrel exports. UMenuItem is reused through type-only imports from `../menu` (UTabMenu, USteps) without composing UMenu. No separate base classes, factories, hooks, directives or provider/context sources exist in these roots.
 
-Foundation links follow actual imports: react-core base/styling for all four. Aura preset registration (accordion, stepper, steps, tabs) is recorded separately from rendered theme behavior. No component-metadata record exists for these families, so no metadata relationship is claimed. External foundation and theme identities remain pending under #149 and #151. No UIX source dependency is invented. Prime mentions are source-comment provenance only; this inventory makes no parity or gap judgment.
+Foundation links follow actual imports: react-core base/styling for all four. Aura preset registration (accordion, stepper, steps, tabs) is recorded separately from rendered theme behavior. Every family here has a component-metadata record, and each record links it. External foundation and theme identities remain pending under #149 and #151. No UIX source dependency is invented. Prime mentions are source-comment provenance only; this inventory makes no parity or gap judgment.
 
 ## Executed inventory verification
 

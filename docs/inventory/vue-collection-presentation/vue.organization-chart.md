@@ -10,7 +10,7 @@ Render a hierarchy of labelled nodes as an expandable tree with optional single 
 
 ## Framework surface
 
-UOrganizationChart (public component) and source-only createBaseOrganizationChart (componentName organizationchart); source-only organizationChartStyleModule. Props: value, selectionKeys (object), selectionMode (SelectionMode type imported from @ultimate/uix-data in the base factory), collapsible and collapsedKeys. Emits update:selectionKeys and update:collapsedKeys. The SFC uses a render function with h(): root role tree with aria-label Organization chart, nodes with role treeitem, aria-expanded and aria-selected, a toggle button with aria-label "Toggle <label>" showing a minus or plus sign, Enter and Space selection, and local collapsedKeys state. The base factory carries GAP-082 eslint-disable comments. The SFC extends its base factory from the family Base file, which is source-only and not exported from the family barrel; the factory extends createBaseComponent from @ultimate/vue-core. The barrel exposes only the component at the root and at the family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.
+UOrganizationChart (public component) and source-only createBaseOrganizationChart (componentName organizationchart); source-only organizationChartStyleModule. Props: value, selectionKeys (object), selectionMode (SelectionMode type imported from @ultimate/uix-data in the base factory), collapsible and collapsedKeys. Emits update:selectionKeys and update:collapsedKeys. The SFC uses a render function with h(): root role tree with aria-label Organization chart, nodes with role treeitem, aria-expanded and aria-selected, a toggle button with aria-label "Toggle <label>" showing a minus or plus sign, Enter and Space selection, and local collapsedKeys state. The base factory carries GAP-082 eslint-disable comments. The SFC extends its base factory from the family Base file, which is source-only and not exported from the family barrel; the factory extends createBaseComponent from @ultimate/vue-core. The barrel exposes only the component at the root and at the family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Its style module imports @ultimate/uix-styles/organizationchart. Metadata: ORGANIZATION_CHART_METADATA.
 
 ## Public exports
 
@@ -36,7 +36,7 @@ packages/themes/src/presets/aura/index.ts: organizationchart: organizationChart,
 .github/workflows/ci.yml: run: pnpm run test
 package.json: "test:scripts": "node --test scripts/provenance/*.test.mjs"
 packages/vue/src/organization-chart/BaseOrganizationChart.ts: import type { SelectionMode } from "@ultimate/uix-data";
-packages/vue/src/organization-chart/OrganizationChart.vue: import { h } from "vue";
+packages/vue/src/organization-chart/OrganizationChart.vue: import { h, mergeProps } from "vue";
 packages/vue/src/organization-chart/OrganizationChart.vue: update:selectionKeys
 ```
 
@@ -46,6 +46,8 @@ package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.uix-data.root (pending cross-batch)
+package.ultimate.uix-styles.organizationchart (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 

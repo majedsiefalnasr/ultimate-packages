@@ -10,7 +10,7 @@ Toggles animation classes based on viewport visibility.
 
 ## Framework surface
 
-Directive value: AnimateOnScrollValue | undefined. Options: enterClass (string), leaveClass (string), root (HTMLElement | null), rootMargin (string), threshold (number), once (boolean); all optional. Component props/emits/slots: not applicable; this is a directive.
+Directive value: AnimateOnScrollValue | undefined. Options: enterClass (string), leaveClass (string), root (HTMLElement | null), rootMargin (string), threshold (number), once (boolean); all optional. Component props/emits/slots: not applicable; this is a directive. Metadata: ANIMATE_ON_SCROLL_METADATA.
 
 ## Public exports
 
@@ -32,6 +32,7 @@ packages/vue/src/animate-on-scroll/index.ts: export
 
 package.ultimate.vue.animate-on-scroll → [vue.animate-on-scroll](vue.animate-on-scroll.md) (reconciled family alias)
 package.ultimate.vue-core.directive (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 
