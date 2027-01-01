@@ -280,5 +280,11 @@
     "ultimateDestination": "packages/uix-styles/src/stepper/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064), ticket #271. Adapted from checksum-verified @primeuix/styles 2.0.3 Stepper CSS: selectors and tokens are mapped to Ultimate's u- and dt() names and aligned to Ultimate framework markup. Shared by Angular, React and Vue per ADR-082. Source comparison is documented in docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "src/toast/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/toast/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #276. Adapted from @primeuix/styles 2.0.3 Toast CSS: selectors, tokens, and enter/leave keyframes are mapped to Ultimate's u- and dt() names and shared by Angular, React and Vue per ADR-082. Source comparison is documented in docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
   }
 ]

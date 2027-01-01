@@ -10,7 +10,7 @@ Notification stack fed by UToastService: messages whose key matches this instanc
 
 ## Framework surface
 
-Selector u-toast; componentName toast; extends UBaseComponent. Inputs: key, position (seven values; default 'top-right') and life (default 3000, numberAttribute). No outputs. Injects UToastService (ng-core, providedIn root) and DestroyRef. The constructor subscribes to messageObserver (single or array; keeps only messages with m.key === this.key(), so undefined matches undefined) and to clearObserver (clears all when the key is null or equals this.key()). Each pushed entry gets an id from the module-level nextId counter shared by every UToast instance, and unless entry.sticky is set a setTimeout(remove, entry.life ?? this.life()) is stored in a timers Map; because of ?? a life of 0 schedules a zero-delay timeout. remove(id) drops the entry and clears its timer; destroyRef.onDestroy unsubscribes both subscriptions and clears all timers. Template: one div per message with class from severity, role=alert, aria-live=assertive and aria-atomic=true; summary and detail divs only when set; a close button (type=button, literal aria-label 'Close', rendered as ×) unless message.closable is false. There is no pause on hover, no icon, no template slot and no close output. Style module: toast-style.ts holds a local CSS string covering six severities and seven positions (fixed positioning) and exports toastStyleModule only. Entry points: exported from the @ultimate/ng/toast manifest subpath and re-exported by the root barrel packages/ng/src/index.ts. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. There is no component-metadata record for this family, so no metadata relationship is linked. Aura registry key: toast.
+Selector u-toast; componentName toast; extends UBaseComponent with UBind as a host directive. Inputs: key, position (seven values; default 'top-right'), life (3000), baseZIndex (0), autoZIndex (true), breakpoints, preventOpenDuplicates, preventDuplicates and motionOptions. No outputs. Messages come from UToastService (add and clear, filtered by key). A non-sticky message uses entry.life || life || 3000; hover stops the timer and leaving restarts the full life. Enter and leave motion runs through @ultimate/uix-motion; clear plays the leave motion. With baseZIndex 0 the ZIndex layer starts at 1100. Templates: #message replaces the text and keeps the close button; #headless replaces the whole message. pt/ptOptions, unstyled and dt come from the Ultimate base. Style: shared @ultimate/uix-styles/toast CSS plus local class slots. Aura registry key: toast.
 
 ## Public exports
 
@@ -27,9 +27,9 @@ packages/ng/src/toast/toast-style.ts
 packages/ng/src/toast/toast.ts: export class UToast extends UBaseComponent
 packages/ng/src/toast/toast.ts: let nextId = 0;
 packages/ng/src/toast/toast.ts: const accepted = list.filter((m) => m.key === this.key());
-packages/ng/src/toast/toast.ts: const timer = setTimeout(() => this.remove(id), entry.life ?? this.life());
+packages/ng/src/toast/toast.ts: const duration = entry.life || this.life() || 3000;
 packages/ng/src/toast/toast.ts: aria-live="assertive"
-packages/ng/src/toast/toast.ts: this.timers.forEach((timer) => clearTimeout(timer));
+packages/ng/src/toast/toast.ts: if (state.timer !== undefined) clearTimeout(state.timer);
 packages/ng/src/toast/toast-style.ts: export const toastStyleModule
 packages/ng/package.json: "./toast": {
 packages/ng/src/toast/index.ts: export { UToast }

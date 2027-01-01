@@ -158,4 +158,150 @@ describe("UToast", () => {
     ]);
     wrapper.unmount();
   });
+
+  it("supports custom #message and #container slots with closeCallback", async () => {
+    const msgWrapper = mount(UToast, {
+      slots: {
+        message: `<template #message="{ message, closeCallback }">
+          <span class="custom-msg">{{ message.summary }}</span>
+          <button type="button" class="custom-close" @click="closeCallback">Dismiss</button>
+        </template>`,
+      },
+    });
+    toastEventBus.emit("add", { summary: "Custom", sticky: true });
+    await msgWrapper.vm.$nextTick();
+    expect(msgWrapper.find(".custom-msg").text()).toBe("Custom");
+    expect(msgWrapper.find(".u-toast-close-button").exists()).toBe(true);
+    await msgWrapper.find(".custom-close").trigger("click");
+    expect(msgWrapper.find(".u-toast-message").exists()).toBe(false);
+    msgWrapper.unmount();
+
+    const containerWrapper = mount(UToast, {
+      slots: {
+        container: `<template #container="{ message, closeCallback }">
+          <div class="headless-msg">{{ message.summary }}</div>
+          <button type="button" class="headless-close" @click="closeCallback">Close</button>
+        </template>`,
+      },
+    });
+    toastEventBus.emit("add", { summary: "Headless", sticky: true });
+    await containerWrapper.vm.$nextTick();
+    expect(containerWrapper.find(".headless-msg").text()).toBe("Headless");
+    expect(containerWrapper.find(".u-toast-message-content").exists()).toBe(false);
+    await containerWrapper.find(".headless-close").trigger("click");
+    expect(containerWrapper.find(".u-toast-message").exists()).toBe(false);
+    containerWrapper.unmount();
+  });
+
+  it("pauses auto-dismiss on mouseenter and resumes remaining time on mouseleave", async () => {
+    const wrapper = mount(UToast);
+    toastEventBus.emit("add", { summary: "Hover", life: 3000 });
+    await wrapper.vm.$nextTick();
+
+    const message = wrapper.find(".u-toast-message");
+    vi.advanceTimersByTime(1000);
+    await message.trigger("mouseenter");
+    vi.advanceTimersByTime(5000);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find(".u-toast-message").exists()).toBe(true);
+
+    await message.trigger("mouseleave");
+    vi.advanceTimersByTime(1999);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find(".u-toast-message").exists()).toBe(true);
+
+    vi.advanceTimersByTime(1);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find(".u-toast-message").exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("supports Portal placement (appendTo) and managed ZIndex stacking", async () => {
+    const target = document.createElement("div");
+    document.body.appendChild(target);
+    const wrapper = mount(UToast, {
+      props: { appendTo: target, baseZIndex: 1800 },
+      global: { stubs: { "transition-group": false } },
+    });
+    await wrapper.vm.$nextTick();
+
+    const root = target.querySelector(".u-toast") as HTMLElement;
+    expect(root).toBeTruthy();
+    expect(root.style.zIndex).toBe("");
+
+    toastEventBus.emit("add", { summary: "Portal", sticky: true });
+    await wrapper.vm.$nextTick();
+    expect(Number(root.style.zIndex)).toBeGreaterThan(1800);
+
+    toastEventBus.emit("remove-all");
+    await wrapper.vm.$nextTick();
+    // The layer is held until the leave transition finishes.
+    expect(root.style.zIndex).not.toBe("");
+    await vi.advanceTimersByTimeAsync(100);
+    expect(root.style.zIndex).toBe("");
+
+    wrapper.unmount();
+    target.remove();
+  });
+
+  it("injects and cleans up responsive breakpoint styles", () => {
+    const wrapper = mount(UToast, {
+      props: { breakpoints: { "920px": { width: "100%", right: "0", left: "0" } } },
+    });
+    const attr = Array.from(wrapper.find(".u-toast").element.attributes).find((a) =>
+      a.name.startsWith("u-toast-bp")
+    );
+    expect(attr).toBeTruthy();
+
+    const styleEl = document.head.querySelector(`style[data-u-toast-breakpoints="${attr!.name}"]`);
+    expect(styleEl?.textContent).toContain("@media screen and (max-width: 920px)");
+    expect(styleEl?.textContent).toContain("width: 100% !important;");
+
+    wrapper.unmount();
+    expect(
+      document.head.querySelector(`style[data-u-toast-breakpoints="${attr!.name}"]`)
+    ).toBeFalsy();
+  });
+
+  it("forwards consumer attributes, pt, ptOptions, unstyled, and dt", async () => {
+    const wrapper = mount(UToast, {
+      attrs: { id: "vue-toast", "data-custom": "yes" },
+      props: {
+        unstyled: true,
+        pt: { root: { "data-pt-root": "yes" }, message: { "data-pt-msg": "yes" } },
+        ptOptions: { mergeSections: true },
+        dt: { toast: { width: "18rem" } },
+      },
+    });
+    toastEventBus.emit("add", { summary: "PT", sticky: true });
+    await wrapper.vm.$nextTick();
+
+    const root = wrapper.find("#vue-toast").element as HTMLElement;
+    const message = wrapper.find("[data-pt-msg='yes']").element as HTMLElement;
+    expect(root.getAttribute("data-custom")).toBe("yes");
+    expect(root.getAttribute("data-pt-root")).toBe("yes");
+    expect(root.classList.contains("u-toast")).toBe(false);
+    expect(message).toBeTruthy();
+    expect(message.classList.contains("u-toast-message")).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("does not start a timer when message life is 0 (PrimeVue parity)", async () => {
+    const wrapper = mount(UToast);
+    toastEventBus.emit("add", { summary: "Zero", life: 0 });
+    await wrapper.vm.$nextTick();
+    vi.advanceTimersByTime(10000);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find(".u-toast-message").exists()).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("stacks at the Prime modal layer when baseZIndex is not set", async () => {
+    const wrapper = mount(UToast);
+    toastEventBus.emit("add", { summary: "Layer", sticky: true });
+    await wrapper.vm.$nextTick();
+    const root = wrapper.find(".u-toast").element as HTMLElement;
+    expect(Number(root.style.zIndex)).toBeGreaterThan(1100);
+    wrapper.unmount();
+  });
 });
