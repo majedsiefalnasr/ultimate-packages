@@ -42,6 +42,12 @@ describe("package exports", () => {
     expect(existsSync(join(__dirname, "..", "dist", "message", "index.d.mts"))).toBe(true);
   });
 
+  it("exports timeline as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/timeline");
+    expect(style).toContain(".u-timeline-event-connector");
+    expect(existsSync(join(__dirname, "..", "dist", "timeline", "index.d.mts"))).toBe(true);
+  });
+
   it("exports stepper as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/stepper");
     expect(style).toContain(".u-step-panel-content-wrapper");

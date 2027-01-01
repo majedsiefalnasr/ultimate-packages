@@ -1663,12 +1663,16 @@ Category: Data
 A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
 ### react API
 - `value`: T[]
-- `align`: "left" | "right" | "top" | "bottom" | undefined
+- `align`: "left" | "right" | "top" | "bottom" | "alternate" | undefined
 - `layout`: "vertical" | "horizontal" | undefined
-- `content`: ((item: T) => React.ReactNode) | undefined
-- `opposite`: ((item: T) => React.ReactNode) | undefined
-- `marker`: ((item: T) => React.ReactNode) | undefined
+- `dataKey`: string | undefined
+- `content`: UTimelineSlot<T> | undefined
+- `opposite`: UTimelineSlot<T> | undefined
+- `marker`: UTimelineSlot<T> | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ## Toast
 Category: Overlay

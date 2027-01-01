@@ -1202,3 +1202,22 @@ Ticket #276 (spec #167) closes the open Phase 4 Toast rows in Angular, React and
 
 - **Manifest:** `docs/architecture/provenance/uix-styles.json`, `ng.json`, `react.json` and `vue.json`. The `toast-style.ts` files are REFERENCE entries (shared CSS import plus Ultimate class slots); the `known-missing.json` rows for the files above are removed.
 - **Behavior notes:** Angular and React restart the full life on mouse leave (PrimeNG, PrimeReact); Vue resumes the remaining time (PrimeVue). With `baseZIndex` 0, Angular and Vue layer from 1100 (Prime `zIndex.modal`) and React from the 1200 toast bucket.
+
+### Timeline (#275)
+
+Ticket #275 (spec #167) closes the historical Phase 4 Timeline gap rows across Angular, React, and Vue. The row-by-row reconciliation and Angular row 8 host probe record are in `docs/architecture/research/phase4/batch3/timeline-ticket-275.md`; the frozen report `timeline.md` is unchanged.
+
+| File                                               | Class (ADR-064)                        | Comparison                                                                                                                                                                          |
+| -------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/uix-styles/src/timeline/index.ts`        | COPY (`adapted`)                       | `@primeuix/styles@2.0.3` `timeline`: all 30 upstream rules including `left`/`right`/`alternate`/`bottom` alignment; shared by all three frameworks (ADR-082).                       |
+| `packages/{ng,vue}/src/timeline/timeline-style.ts` | `reference-derived` (existing entries) | Locally authored classes consuming the shared CSS.                                                                                                                                  |
+| `packages/react/src/timeline/timeline-style.ts`    | `reimplemented-with-reference`         | Locally authored classes with reference to `TimelineBase.js`, consuming the shared CSS.                                                                                             |
+| `packages/ng/src/timeline/timeline.ts`             | COPY (`adapted`)                       | `primeng-21.1.9:packages/primeng/src/timeline/timeline.ts`: `value`/`align`/`layout`, `data-p`, `getBlockableElement()`, `UBind` `pt` sections and `host`/`root` `ptms`.            |
+| `packages/ng/src/timeline/index.ts`                | `reimplemented-with-reference`         | Exports `UTimeline` standalone component.                                                                                                                                           |
+| `packages/react/src/timeline/timeline.tsx`         | COPY (`adapted`)                       | `primereact-10.9.9:components/lib/timeline/Timeline.js`: `dataKey`, static-or-renderer slots `(item, index)`, `forwardRef` `getElement()`, root attrs, `pt`/`ptOptions`/`unstyled`. |
+| `packages/react/src/timeline/index.ts`             | `reimplemented-with-reference`         | Exports `UTimeline`, `UTimelineHandle`, `UTimelineProps`, and `UTimelineSlot`.                                                                                                      |
+| `packages/vue/src/timeline/BaseTimeline.ts`        | COPY (`adapted`)                       | `primevue-4.5.5:packages/primevue/src/timeline/BaseTimeline.vue`: `value`/`align`/`layout`/`dataKey` props on `createBaseComponent`.                                                |
+| `packages/vue/src/timeline/Timeline.vue`           | COPY (`adapted`)                       | `primevue-4.5.5:packages/primevue/src/timeline/Timeline.vue`: `<ol>`/`<li>`, `dataKey`, `{ item, index }` slots, `#connector` slot, `data-p`, `ptmi`/`getPTOptions`.                |
+| `packages/vue/src/timeline/index.ts`               | `reimplemented-with-reference`         | Exports `UTimeline` and `createBaseTimeline`.                                                                                                                                       |
+
+- **Manifest:** `docs/architecture/provenance/ng.json`, `react.json`, `vue.json` and `uix-styles.json` (8 timeline entries removed from `known-missing.json`).

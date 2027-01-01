@@ -489,7 +489,7 @@
     "originalPath": "src/timeline/index.ts",
     "ultimateDestination": "packages/ng/src/timeline/timeline-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 timeline, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A3."
+    "modificationDescription": "Style module for UTimeline: locally authored classes that consume the structural CSS from @ultimate/uix-styles/timeline (ADR-082, ticket #275). The CSS and its @primeuix/styles 2.0.3 provenance are recorded in uix-styles.json."
   },
   {
     "originalPath": "src/terminal/index.ts",
@@ -1486,5 +1486,17 @@
     "ultimateDestination": "packages/ng/src/toast/toast.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064), ticket #276. Retains PrimeNG 21.1.9 Toast message service routing, duplicate suppression, life/sticky timers with restart on mouse leave and ZIndex layering; adds templates, motion, breakpoints and pass-through on Ultimate bases. Source comparison: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/timeline/timeline.ts",
+    "ultimateDestination": "packages/ng/src/timeline/timeline.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #275. Adapts PrimeNG 21.1.9 timeline.ts (value/align/layout including alternate, data-p, getBlockableElement(), UBind pt sections and host/root ptms) to UBaseComponent and @for template syntax. Source comparison: docs/architecture/PROVENANCE.md, \"Timeline (#275)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/timeline/public_api.ts",
+    "ultimateDestination": "packages/ng/src/timeline/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #275. Exports UTimeline standalone component without PrimeNG TimelineModule."
   }
 ]

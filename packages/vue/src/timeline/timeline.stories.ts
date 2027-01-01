@@ -29,3 +29,44 @@ export const Horizontal: Story = {
     </UTimeline>`,
   }),
 };
+
+export const Alignments: Story = {
+  render: () => ({
+    components: { UTimeline },
+    setup: () => ({
+      events: [
+        { status: "Ordered", date: "10:00" },
+        { status: "Shipped", date: "12:00" },
+        { status: "Delivered", date: "16:00" },
+      ],
+    }),
+    template: `
+      <div style="display: grid; gap: 2rem; width: 640px;">
+        <UTimeline data-testid="tl-left" :value="events" align="left">
+          <template #opposite="{ item }">{{ item.date }}</template>
+          <template #content="{ item }">{{ item.status }}</template>
+        </UTimeline>
+        <UTimeline data-testid="tl-right" :value="events" align="right">
+          <template #opposite="{ item }">{{ item.date }}</template>
+          <template #content="{ item }">{{ item.status }}</template>
+        </UTimeline>
+        <UTimeline data-testid="tl-alternate" :value="events" align="alternate">
+          <template #opposite="{ item }">{{ item.date }}</template>
+          <template #content="{ item }">{{ item.status }}</template>
+        </UTimeline>
+        <UTimeline data-testid="tl-h-top" :value="events" layout="horizontal" align="top">
+          <template #opposite="{ item }">{{ item.date }}</template>
+          <template #content="{ item }">{{ item.status }}</template>
+        </UTimeline>
+        <UTimeline data-testid="tl-h-bottom" :value="events" layout="horizontal" align="bottom">
+          <template #opposite="{ item }">{{ item.date }}</template>
+          <template #content="{ item }">{{ item.status }}</template>
+        </UTimeline>
+        <UTimeline data-testid="tl-h-alternate" :value="events" layout="horizontal" align="alternate">
+          <template #opposite="{ item }">{{ item.date }}</template>
+          <template #content="{ item }">{{ item.status }}</template>
+        </UTimeline>
+      </div>
+    `,
+  }),
+};
