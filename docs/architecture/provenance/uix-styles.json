@@ -255,7 +255,7 @@
     "originalPath": "src/scrollpanel/index.ts",
     "ultimateDestination": "packages/uix-styles/src/scrollpanel/index.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 ScrollPanel structural rules; selectors are adapted to Ultimate DOM classes and combined with the framework-specific pinned ScrollPanel rules recorded below. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 ScrollPanel structural rules; selectors are adapted to Ultimate DOM classes and combined with the framework-specific pinned ScrollPanel rules recorded below. #344 fixes the bar focus ring token names, shows a keyboard-focused bar and gives the host display rule zero specificity. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
   },
   {
     "originalPath": "src/steps/index.ts",

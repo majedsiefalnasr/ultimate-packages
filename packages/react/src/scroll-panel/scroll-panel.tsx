@@ -332,7 +332,7 @@ export const UScrollPanel = React.forwardRef<UScrollPanelHandle, UScrollPanelPro
           <div
             ref={contentRef}
             {...mergeProps(
-              { className: cx("content"), onScroll, onMouseEnter: moveBar },
+              { id: contentId, className: cx("content"), onScroll, onMouseEnter: moveBar },
               ptm("content")
             )}
           >

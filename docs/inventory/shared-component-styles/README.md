@@ -20,7 +20,6 @@ Every style module exports one named string constant, `style`, a `/*css*/` templ
 
 ## Source observations retained without repair
 
-- `packages/uix-styles/src/scrollpanel/index.ts` references `dt('scrollpanel.barfocus.ring.width')` and `dt('scrollpanel.barfocus.ring.offset')` (missing the dot between `bar` and `focus`, unlike the other three `scrollpanel.bar.focus.ring.*` placeholders).
 - No component under `packages/{angular,react,vue}/src` currently emits `p-inputwrapper-focus`, which `iftalabel` and `inputgroup` target.
 
 ## Types and runtime
