@@ -95,8 +95,8 @@
     "packages/ng/src/terminal/index.ts",
     "packages/ng/src/terminal/terminal.ts",
     "packages/ng/src/tiered-menu/index.ts",
+
     "packages/ng/src/toast/index.ts",
-    "packages/ng/src/toast/toast.ts",
     "packages/ng/src/toggle-button/index.ts",
     "packages/ng/src/toggle-button/toggle-button-style.ts",
     "packages/ng/src/toggle-button/toggle-button.ts"
@@ -231,15 +231,13 @@
     "packages/react/src/tabs/tabs-style.ts",
     "packages/react/src/terminal/index.ts",
     "packages/react/src/terminal/terminal-event-bus.ts",
-    "packages/react/src/terminal/terminal-style.ts",
     "packages/react/src/terminal/terminal.tsx",
     "packages/react/src/tiered-menu/index.ts",
     "packages/react/src/tiered-menu/tiered-menu-style.ts",
     "packages/react/src/tiered-menu/tiered-menu-sub.tsx",
     "packages/react/src/tiered-menu/tiered-menu.tsx",
+
     "packages/react/src/toast/index.ts",
-    "packages/react/src/toast/toast-style.ts",
-    "packages/react/src/toast/toast.tsx",
     "packages/react/src/toggle-button/index.ts",
     "packages/react/src/toggle-button/toggle-button-style.ts",
     "packages/react/src/toggle-button/toggle-button.tsx"
@@ -408,8 +406,7 @@
     "packages/vue/src/terminal/terminal-event-bus.ts",
     "packages/vue/src/tiered-menu/TieredMenu.vue",
     "packages/vue/src/tiered-menu/index.ts",
-    "packages/vue/src/toast/BaseToast.ts",
-    "packages/vue/src/toast/Toast.vue",
+
     "packages/vue/src/toast/index.ts",
     "packages/vue/src/toggle-button/BaseToggleButton.ts",
     "packages/vue/src/toggle-button/ToggleButton.vue",

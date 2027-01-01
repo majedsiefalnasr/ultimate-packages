@@ -76,13 +76,7 @@ export const NOT_RENDERED = {
     "p-message-leave-active",
   ],
   inlinemessage: ["p-inlinemessage-icon-only"],
-  toast: [
-    "p-toast-message-icon",
-    "p-toast-close-icon",
-    "p-toast-message-enter-active",
-    "p-toast-message-leave-active",
-    "p-toast-message-leave-to",
-  ],
+  toast: ["p-toast-message-icon", "p-toast-close-icon"],
 };
 
 /** §5.3 parity-exception selector rewrites PX-A1..A3, applied before renaming; a rewritten group is "adapted". */
@@ -135,7 +129,7 @@ export const COUNTS = {
   terminal: [5, 1],
   message: [25, 28],
   inlinemessage: [15, 1],
-  toast: [37, 5],
+  toast: [40, 2],
 };
 
 /** Whitespace normalisation only; never touches parentheses or operators (calc() stays valid). */
@@ -255,9 +249,9 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
-  // The progressbar and timeline CSS is shared by all frameworks (ADR-082).
-  if (key === "progressbar" || key === "timeline")
-    return path.join(REPO, `packages/uix-styles/src/${key}/index.ts`);
+  // These families share structural CSS across the frameworks (ADR-082).
+  if (key === "progressbar" || key === "toast" || key === "timeline")
+    return path.join(REPO, "packages/uix-styles/src", key, "index.ts");
   return path.join(REPO, "packages", fw, "src", DIRS[key], `${DIRS[key]}-style.ts`);
 }
 

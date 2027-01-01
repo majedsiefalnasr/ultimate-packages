@@ -494,8 +494,8 @@
   {
     "originalPath": "src/terminal/index.ts",
     "ultimateDestination": "packages/ng/src/terminal/terminal-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 terminal, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A5, FX-A4."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #274. Framework style adapter retains the PrimeNG Terminal class map; structural CSS moved to @ultimate/uix-styles/terminal (ADR-082), derived from @primeuix/styles@2.0.3 terminal (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs; exceptions PX-A5, FX-A4). Source comparison: docs/architecture/PROVENANCE.md, \"Terminal (#274)\"."
   },
   {
     "originalPath": "packages/primeng/src/message/style/messagestyle.ts",
@@ -506,8 +506,8 @@
   {
     "originalPath": "src/toast/index.ts",
     "ultimateDestination": "packages/ng/src/toast/toast-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 toast, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A4, FX-A7."
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared structural CSS from @ultimate/uix-styles/toast (ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
   },
   {
     "originalPath": "src/accordion/index.ts",
@@ -1480,6 +1480,12 @@
     "ultimateDestination": "packages/ng/src/stepper/stepper.stories.ts",
     "modificationStatus": "authored",
     "modificationDescription": "ORIGINAL (ADR-064), ticket #271. Authored Angular Stepper usage and verification stories. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/toast/toast.ts",
+    "ultimateDestination": "packages/ng/src/toast/toast.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #276. Retains PrimeNG 21.1.9 Toast message service routing, duplicate suppression, life/sticky timers with restart on mouse leave and ZIndex layering; adds templates, motion, breakpoints and pass-through on Ultimate bases. Source comparison: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
   },
   {
     "originalPath": "packages/primeng/src/timeline/timeline.ts",
