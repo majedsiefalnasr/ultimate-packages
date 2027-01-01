@@ -1419,7 +1419,7 @@
     "originalPath": "packages/primeng/src/styleclass/styleclass.ts",
     "ultimateDestination": "packages/ng/src/style-class/style-class.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064). Angular signal inputs, `u` prefix, four selector keywords, native listeners; `resizeSelector` with a ResizeObserver path (#273). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"StyleClass (#273)\"."
+    "modificationDescription": "COPY (ADR-064). Angular signal inputs, `u` prefix, upstream selector keywords via `getTargetElement` (#345), native listeners; `resizeSelector` with a ResizeObserver path (#273). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"StyleClass (#273)\"."
   },
   {
     "originalPath": "n/a",
