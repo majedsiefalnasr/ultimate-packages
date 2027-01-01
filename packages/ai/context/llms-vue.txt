@@ -1091,15 +1091,32 @@ A floating button that appears after the user scrolls and scrolls back to the to
 
 ## Scroller
 Category: Data
-A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
+A virtual-scroll windowing component that renders only the items currently within (plus a tolerated buffer around) the visible viewport, supporting vertical, horizontal and two-axis scrolling, lazy loading, custom loaders, and programmatic scroll positioning.
 ### vue API
 - `items`: Array
-- `itemSize`: Number
+- `itemSize`: Number | Array
 - `numToleratedItems`: Number
 - `disabled`: Boolean
 - `loading`: Boolean
 - `lazy`: Boolean
+- `scrollHeight`: String
+- `scrollWidth`: String
+- `orientation`: String
+- `columns`: Array
+- `delay`: Number
+- `resizeDelay`: Number
+- `step`: Number
+- `loaderDisabled`: Boolean
+- `showLoader`: Boolean
+- `showSpacer`: Boolean
+- `appendOnly`: Boolean
+- `inline`: Boolean
+- `autoSize`: Boolean
+- `tabindex`: Number
+- `trackBy`: Function
 - event `lazy-load` (emit)
+- event `scroll` (emit)
+- event `scroll-index-change` (emit)
 
 ## Select
 Category: Form
@@ -1358,6 +1375,7 @@ A list of events along a line, vertical or horizontal, with content, marker and 
 - `value`: Array
 - `align`: String
 - `layout`: String
+- `dataKey`: String
 
 ## Toast
 Category: Overlay

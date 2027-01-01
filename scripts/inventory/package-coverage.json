@@ -267,6 +267,10 @@
     {
       "number": 271,
       "title": "25 Stepper: close the Phase 4 gap rows"
+    },
+    {
+      "number": 275,
+      "title": "29 Timeline: close the Phase 4 gap rows"
     }
   ],
   "ownership": [
@@ -1957,6 +1961,10 @@
     {
       "id": "package.ultimate.vue-core.zindex",
       "tickets": [150]
+    },
+    {
+      "id": "package.ultimate.uix-styles.timeline",
+      "tickets": [275]
     }
   ]
 }

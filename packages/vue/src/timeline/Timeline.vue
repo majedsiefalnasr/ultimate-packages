@@ -1,20 +1,44 @@
 <template>
-  <div :class="cx('root', { layout, align })">
-    <div v-for="(event, index) of value" :key="index" :class="cx('event')">
-      <div :class="cx('eventOpposite')">
-        <slot name="opposite" :item="event"></slot>
+  <ol :class="cx('root', { layout, align })" v-bind="ptmi('root')" :data-p="dataP">
+    <li
+      v-for="(event, index) of value"
+      :key="getKey(event, index)"
+      :class="cx('event')"
+      v-bind="getPTOptions('event', index)"
+      :data-p="dataP"
+    >
+      <div
+        :class="cx('eventOpposite')"
+        v-bind="getPTOptions('eventOpposite', index)"
+        :data-p="dataP"
+      >
+        <slot name="opposite" :item="event" :index="index"></slot>
       </div>
-      <div :class="cx('eventSeparator')">
-        <slot name="marker" :item="event">
-          <div :class="cx('eventMarker')"></div>
+      <div
+        :class="cx('eventSeparator')"
+        v-bind="getPTOptions('eventSeparator', index)"
+        :data-p="dataP"
+      >
+        <slot name="marker" :item="event" :index="index">
+          <div
+            :class="cx('eventMarker')"
+            v-bind="getPTOptions('eventMarker', index)"
+            :data-p="dataP"
+          ></div>
         </slot>
-        <div v-if="index !== value.length - 1" :class="cx('eventConnector')"></div>
+        <slot v-if="index !== value.length - 1" name="connector" :item="event" :index="index">
+          <div
+            :class="cx('eventConnector')"
+            v-bind="getPTOptions('eventConnector', index)"
+            :data-p="dataP"
+          ></div>
+        </slot>
       </div>
-      <div :class="cx('eventContent')">
-        <slot name="content" :item="event"></slot>
+      <div :class="cx('eventContent')" v-bind="getPTOptions('eventContent', index)" :data-p="dataP">
+        <slot name="content" :item="event" :index="index"></slot>
       </div>
-    </div>
-  </div>
+    </li>
+  </ol>
 </template>
 
 <script>
@@ -24,17 +48,37 @@
 // v-model/writeValue) — a display component visualizing a series of
 // chained events, never a form control.
 //
-// This port keeps real source's `value`/`align`/`layout` surface and its
-// three content slots (opposite/marker/content), realized here as scoped
-// slots receiving `{ item: event }` — matching real PrimeVue's own
-// `#opposite="slotProps"`/`#marker="slotProps"`/`#content="slotProps"`
-// scoped-slot shape exactly (Option B: same mechanism, Ultimate-owned
-// prop name `item` instead of upstream's `$implicit`-equivalent context).
+// Keeps PrimeVue's semantic `<ol>`/`<li>` markup, `value`/`align`/`layout`/
+// `dataKey` surface, scoped slots (`opposite`, `marker`, `connector`,
+// `content`) receiving `{ item, index }`, `data-p`, and `pt`/`ptOptions`/
+// `unstyled`/`dt` via `createBaseComponent`.
+import { cn, resolveFieldData } from "@ultimate/uix-utils";
 import { createBaseTimeline } from "./BaseTimeline";
 
 export default {
   name: "UTimeline",
   extends: createBaseTimeline(),
   inheritAttrs: false,
+  methods: {
+    getKey(item, index) {
+      return this.dataKey ? resolveFieldData(item, this.dataKey) : index;
+    },
+    getPTOptions(key, index) {
+      return this.ptm(key, {
+        context: {
+          index,
+          count: this.value.length,
+        },
+      });
+    },
+  },
+  computed: {
+    dataP() {
+      return cn({
+        [this.layout]: this.layout,
+        [this.align]: this.align,
+      });
+    },
+  },
 };
 </script>

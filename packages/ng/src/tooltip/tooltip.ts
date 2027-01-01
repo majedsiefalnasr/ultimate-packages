@@ -23,7 +23,7 @@ const SIDES: TooltipSide[] = ["top", "bottom", "left", "right"];
  * source: `packages/primeng/src/tooltip/tooltip.ts`).
  *
  * The trigger event defaults to `"both"` (hover and focus), where PrimeNG
- * defaults to `"hover"` (ADR-118). The host's `aria-describedby` gets the
+ * defaults to `"hover"` (ADR-119). The host's `aria-describedby` gets the
  * tooltip id while the tooltip is shown, which PrimeNG does not do.
  *
  * Pass-through uses the base `pt`/`ptOptions` inputs with the `root`, `arrow`

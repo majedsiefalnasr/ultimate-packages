@@ -1,45 +1,36 @@
 import { style as virtualscrollerStyle } from "@ultimate/uix-styles/virtualscroller";
 
 /**
- * `UBaseComponent`-shaped style module for `UScroller`. Composes Task 1's
- * ported `@ultimate/uix-styles/virtualscroller` tokens (loader mask/icon
- * styling) with this component's own structural layout CSS, following
- * `button-style.ts`'s established `${importedStyle}` interpolation pattern.
+ * `UBaseComponent`-shaped style module for `UScroller`. Consumes the shared
+ * `@ultimate/uix-styles/virtualscroller` stylesheet (ADR-082).
  */
-const css = /*css*/ `
-    ${virtualscrollerStyle}
+const css = virtualscrollerStyle;
 
-    .u-scroller {
-        overflow: auto;
-        position: relative;
-    }
-    .u-scroller-content {
-        position: absolute;
-        width: 100%;
-    }
-    .u-scroller-item {
-        position: absolute;
-        width: 100%;
-    }
-    .u-scroller-loader {
-        position: sticky;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-    }
-`;
-
-/**
- * Class-name-slot resolver for `UScroller`. Real PrimeNG loader class names
- * (`.p-virtualscroller-loader`/`.p-virtualscroller-loading-icon`) renamed
- * `.p-*`→`.u-*`.
- */
 const classes = {
-  root: () => "u-scroller u-component",
-  content: () => "u-scroller-content",
+  root: (params?: Record<string, unknown>) => [
+    "u-scroller u-component",
+    {
+      "u-scroller-inline": Boolean(params?.inline),
+      "u-scroller-both": params?.orientation === "both",
+      "u-scroller-horizontal": params?.orientation === "horizontal",
+    },
+  ],
+  content: (params?: Record<string, unknown>) => [
+    "u-scroller-content",
+    {
+      "u-scroller-content-loading": Boolean(params?.loading),
+    },
+  ],
+  spacer: () => "u-scroller-spacer",
   item: () => "u-scroller-item",
-  loader: () => "u-scroller-loader",
+  row: () => "u-scroller-row",
+  loader: (params?: Record<string, unknown>) => [
+    "u-scroller-loader",
+    {
+      "u-scroller-loader-mask": !params?.hasLoaderTemplate,
+    },
+  ],
+  loadingIcon: () => "u-scroller-loading-icon",
 };
 
 /** `UBaseComponent`-shaped style module for `UScroller`. */

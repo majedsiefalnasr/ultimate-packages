@@ -6,11 +6,11 @@ Framework: react; availability: public
 
 ## Authored interpretation
 
-Render a windowed vertical list and support lazy loading.
+Render a windowed list or grid and support lazy loading.
 
 ## Framework surface
 
-UScrollerProps accepts items, itemSize, numToleratedItems, disabled, lazy, loading, onLazyLoad and contentTemplate. UScrollerHandle exposes scrollTo and scrollToIndex through a forwarded ref; UScrollerContentOptions describes visible items, getItemOptions, itemSize and loading. ResizeObserver measures the viewport and lazy callbacks are scheduled on scrolling. calculateLast and calculateNumItemsInViewport come from @ultimate/uix-data; scrollerStyleModule composes @ultimate/uix-styles/virtualscroller. scrollerStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/scroller expose the same named barrel surface; declared dist artifacts do not prove publication. Aura has no matching family registration at this revision. Component metadata references this React source; metadata is not runtime integration. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.
+UScrollerProps accepts items, itemSize, numToleratedItems, disabled, lazy, loading, onLazyLoad and contentTemplate. UScrollerHandle exposes scrollTo and scrollToIndex through a forwarded ref; UScrollerContentOptions describes visible items, getItemOptions, itemSize and loading. ResizeObserver measures the viewport and lazy callbacks are scheduled on scrolling. calculateLast and calculateNumItemsInViewport come from @ultimate/uix-data; scrollerStyleModule composes @ultimate/uix-styles/virtualscroller. scrollerStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/scroller expose the same named barrel surface; declared dist artifacts do not prove publication. Aura has no matching family registration at this revision. Component metadata references this React source; metadata is not runtime integration. Prime mentions in source comments are provenance context only; no parity or gap judgment is made. Ticket #278: orientation is vertical (default), horizontal or both; itemSize is a number or [row, column]; columns supplies the horizontal axis in both mode. step batches lazy ranges into pages, delay (0) debounces scroll and resizeDelay (10) debounces later resize measurements. showLoader (false) and loaderDisabled (false) control the loader independently of loading; showSpacer (true), appendOnly, inline, autoSize, tabindex (0), scrollHeight/scrollWidth and trackBy configure layout and keying. scrollInView(index, 'to-start'|'to-end', behavior) always aligns the requested item to that viewport edge (ADR-118); getRenderedRange returns first, last and viewport. Pass-through sections are root, content, item, row, spacer, loader and loadingIcon; pt, ptOptions, unstyled and dt apply. The content is translated by calculateContentTranslate and a spacer carries the total scroll size; resolveItemSize, calculateLazyRange and calculateScrollInViewPosition come from @ultimate/uix-data. Callbacks onLazyLoad, onScroll and onScrollIndexChange; contentTemplate, loaderTemplate and loadingIconTemplate; className, style and remaining root attributes are forwarded. UScrollerHandle also exposes scrollInView and getRenderedRange. Exported types: UScrollerItemOptions, UScrollerContentOptions, UScrollerIndexRange, UScrollerRangeEvent and UScrollerRenderedRange.
 
 ## Public exports
 
@@ -22,6 +22,14 @@ UScrollerProps accepts items, itemSize, numToleratedItems, disabled, lazy, loadi
 @ultimate/react/scroller#UScrollerHandle
 @ultimate/react#UScrollerContentOptions
 @ultimate/react/scroller#UScrollerContentOptions
+@ultimate/react#UScrollerItemOptions
+@ultimate/react/scroller#UScrollerItemOptions
+@ultimate/react#UScrollerIndexRange
+@ultimate/react/scroller#UScrollerIndexRange
+@ultimate/react#UScrollerRangeEvent
+@ultimate/react/scroller#UScrollerRangeEvent
+@ultimate/react#UScrollerRenderedRange
+@ultimate/react/scroller#UScrollerRenderedRange
 
 ## Owned source and evidence
 

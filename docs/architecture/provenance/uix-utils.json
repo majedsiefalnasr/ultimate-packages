@@ -39,7 +39,7 @@
     "originalPath": "packages/primeng/src/tooltip/tooltip.ts",
     "ultimateDestination": "packages/uix-utils/src/dom/methods/alignTooltip.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Ticket #277 (ADR-118): Ultimate-written tooltip placement shared by the three frameworks. Only the side fallback order and arrow sides follow the behavior observed in primeng@21.1.9 and primevue@4.5.5 tooltip sources; no upstream statements are retained."
+    "modificationDescription": "Ticket #277 (ADR-119): Ultimate-written tooltip placement shared by the three frameworks. Only the side fallback order and arrow sides follow the behavior observed in primeng@21.1.9 and primevue@4.5.5 tooltip sources; no upstream statements are retained."
   },
   {
     "originalPath": "PrimeNG 21.1.9 focustrap/focustrap.ts; PrimeReact 10.9.9 focustrap/FocusTrap.js; PrimeVue 4.5.5 focustrap/FocusTrap.js",

@@ -13,6 +13,7 @@ export function createBaseTimeline() {
       value: { type: Array as PropType<readonly unknown[]>, default: () => [] },
       align: { type: String, default: "left" },
       layout: { type: String, default: "vertical" },
+      dataKey: { type: String, default: undefined },
     },
   });
 }

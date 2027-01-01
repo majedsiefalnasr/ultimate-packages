@@ -1,6 +1,6 @@
 # Tooltip — current classification for ticket #277
 
-The Phase 4 report [`tooltip.md`](./tooltip.md) is frozen. This record holds the classification of its partial and missing rows after re-reading the current source, as Spec #167 (Q4) requires. `C` is complete, `I` is an intentional divergence recorded in ADR-118, `N` is not applicable to that Prime baseline.
+The Phase 4 report [`tooltip.md`](./tooltip.md) is frozen. This record holds the classification of its partial and missing rows after re-reading the current source, as Spec #167 (Q4) requires. `C` is complete, `I` is an intentional divergence recorded in ADR-119, `N` is not applicable to that Prime baseline.
 
 Evidence keys: **NG** `packages/ng/src/tooltip/tooltip.ts` and `tooltip.spec.ts`, **R** `packages/react/src/tooltip/tooltip.tsx` and `tooltip.spec.tsx`, **V** `packages/vue/src/tooltip/tooltip.ts` and `tooltip.spec.ts`, **E2E** each package's `e2e/tooltip.spec.ts(x)` in Chromium, Firefox and WebKit.
 
@@ -8,7 +8,7 @@ Evidence keys: **NG** `packages/ng/src/tooltip/tooltip.ts` and `tooltip.spec.ts`
 
 | Row | Capability              | Now | Evidence                                                                                |
 | --- | ----------------------- | --- | --------------------------------------------------------------------------------------- |
-| 2   | Trigger event           | I   | NG `uTooltipEvent`; default `both` (ADR-118 decision 1)                                 |
+| 2   | Trigger event           | I   | NG `uTooltipEvent`; default `both` (ADR-119 decision 1)                                 |
 | 3   | Show/hide delays        | C   | NG `uTooltipShowDelay`, `uTooltipHideDelay`                                             |
 | 4   | Placement and collision | C   | NG `alignTooltip`; E2E flip and side tests                                              |
 | 5   | Auto-hide               | C   | NG `uTooltipAutoHide`                                                                   |
@@ -39,7 +39,7 @@ Evidence keys: **NG** `packages/ng/src/tooltip/tooltip.ts` and `tooltip.spec.ts`
 
 | Row | Capability              | Now | Evidence                                                                                    |
 | --- | ----------------------- | --- | ------------------------------------------------------------------------------------------- |
-| 2   | Trigger event           | I   | V `event` option and `.focus` modifier; default `both` (ADR-118 decision 1)                 |
+| 2   | Trigger event           | I   | V `event` option and `.focus` modifier; default `both` (ADR-119 decision 1)                 |
 | 4   | Placement and collision | C   | V `position` option and modifiers, `alignTooltip`; E2E                                      |
 | 11  | Mount target, stacking  | C   | V appends to `document.body` with z-index base 1100; PrimeVue's directive has no `appendTo` |
 | 12  | Content sizing          | C   | V `fitContent`; PrimeVue 4.5.5 has no pointer tracking or ellipsis option                   |
@@ -50,6 +50,6 @@ Evidence keys: **NG** `packages/ng/src/tooltip/tooltip.ts` and `tooltip.spec.ts`
 
 ## Rows the report had as complete that were not
 
-Vue row 6 (Escape): there was no key handler. Vue row 5 (auto-hide): `autoHide: false` never hid the tooltip. Both are fixed here (ADR-118 decision 6).
+Vue row 6 (Escape): there was no key handler. Vue row 5 (auto-hide): `autoHide: false` never hid the tooltip. Both are fixed here (ADR-119 decision 6).
 
 Row 9 (`aria-describedby`) stays `N` plus a reference defect, per the 2026-11-20 ruling. It was not treated as a gap.

@@ -10,7 +10,7 @@ Display-only chain of events with marker, connector and opposite and content slo
 
 ## Framework surface
 
-UTimeline and createBaseTimeline (componentName timeline, extending createBaseComponent directly as a display component); source-only timelineStyleModule, a plain {css, classes} object. Props: value, align (default left) and layout (default vertical); inheritAttrs is false. Scoped slots opposite, marker and content receive {item}; the marker falls back to a default div, a connector renders for every event except the last, and events are keyed by index. The root class reads only layout; align is passed to the class map but has no style branch. The style file records that no @ultimate/uix-styles/timeline entry exists and that it follows the messageStyleModule precedent. createBaseTimeline is the only base factory exported by any family barrel in this scope; it extends createBaseComponent from @ultimate/vue-core. The barrel exposes the component and createBaseTimeline at the root and family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.
+UTimeline and createBaseTimeline (componentName timeline, extending createBaseComponent directly as a display component). Props: value, align (default left, including alternate), layout (default vertical) and dataKey; inheritAttrs is false. Renders an ordered list. Scoped slots opposite, marker, connector and content receive {item, index}; the marker and connector fall back to default divs and no connector renders after the last event. Events are keyed by the dataKey field when set, else by index. Root and sections carry data-p; pt sections event, eventOpposite, eventSeparator, eventMarker, eventConnector and eventContent receive {index, count} context. timelineStyleModule holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082). createBaseTimeline is the only base factory exported by any family barrel in this scope. The barrel exposes the component and createBaseTimeline at the root and family subpath, and declared dist paths do not establish publication. The Aura preset registration does not prove rendered appearance.
 
 ## Public exports
 
@@ -29,7 +29,7 @@ packages/vue/src/timeline/index.ts
 ```text
 packages/vue/src/timeline/Timeline.vue: name: "UTimeline"
 packages/vue/src/timeline/BaseTimeline.ts: createBaseTimeline
-packages/vue/src/timeline/timeline-style.ts: export const timelineStyleModule
+packages/vue/src/timeline/timeline-style.ts: export const timelineStyleModule = { css: style, classes };
 packages/vue/src/timeline/index.ts: export { default as UTimeline } from "./Timeline.vue";
 packages/vue/src/index.ts: export * from "./timeline";
 packages/vue/package.json: "./timeline": {

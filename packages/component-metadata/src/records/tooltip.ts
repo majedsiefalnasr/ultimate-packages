@@ -13,7 +13,7 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * `UBaseComponent`; the drift check reads only inputs declared on the directive.
  *
  * Tooltip is a directive in Angular and Vue and a composition component in
- * React (ADR-034, ADR-086, ADR-118). No framework emits a custom event.
+ * React (ADR-034, ADR-086, ADR-119). No framework emits a custom event.
  */
 export const TOOLTIP_METADATA: ComponentMetadata = {
   name: "Tooltip",
