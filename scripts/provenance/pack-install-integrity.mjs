@@ -30,6 +30,9 @@ import { getTransitiveClosure } from "./workspace-graph.mjs";
 
 const REPO_ROOT = join(fileURLToPath(import.meta.url), "..", "..", "..");
 const PACKAGES_DIR = join(REPO_ROOT, "packages");
+const ROOT_PACKAGE_MANAGER = JSON.parse(
+  readFileSync(join(REPO_ROOT, "package.json"), "utf8")
+).packageManager;
 
 export function toScopedName(pkgName) {
   return pkgName.startsWith("@ultimate/") ? pkgName : `@ultimate/${pkgName}`;
@@ -131,6 +134,7 @@ function buildScratchConsumer(
         name: "scratch-pack-install-consumer",
         version: "1.0.0",
         private: true,
+        ...(ROOT_PACKAGE_MANAGER ? { packageManager: ROOT_PACKAGE_MANAGER } : {}),
         dependencies: {
           [targetName]: `file:${targetTarball}`,
         },

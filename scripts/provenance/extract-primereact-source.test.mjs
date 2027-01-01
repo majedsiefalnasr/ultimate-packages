@@ -5,12 +5,22 @@ import { existsSync, readFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+const ARCHIVE = ".vendor-cache/primereact-10.9.9.tar.gz";
+
+function requireArchive() {
+  assert.ok(
+    existsSync(ARCHIVE),
+    `Missing pinned archive ${ARCHIVE}. Fetch it with: pnpm run vendor:fetch -- primereact`
+  );
+}
+
 test("extracts a real components/lib/<name> directory from the pinned tarball", () => {
+  requireArchive();
   const outDir = mkdtempSync(join(tmpdir(), "extract-primereact-test-"));
   try {
     execFileSync("node", [
       "scripts/provenance/extract-primereact-source.mjs",
-      ".vendor-cache/primereact-10.9.9.tar.gz",
+      ARCHIVE,
       "button",
       outDir,
     ]);

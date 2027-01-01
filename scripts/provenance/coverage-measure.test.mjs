@@ -27,7 +27,14 @@ const skip = pnpmAvailable ? false : "pnpm is not available on PATH";
 function makeWorkspace(scripts) {
   const root = mkdtempSync(join(tmpdir(), "coverage-measure-"));
   writeFileSync(join(root, "pnpm-workspace.yaml"), 'packages:\n  - "packages/*"\n');
-  writeFileSync(join(root, "package.json"), JSON.stringify({ name: "root", private: true }));
+  writeFileSync(
+    join(root, "package.json"),
+    JSON.stringify({
+      name: "root",
+      private: true,
+      ...(rootPackageJson.packageManager ? { packageManager: rootPackageJson.packageManager } : {}),
+    })
+  );
   for (const [name, script] of Object.entries(scripts)) {
     mkdirSync(join(root, "packages", name), { recursive: true });
     writeFileSync(
