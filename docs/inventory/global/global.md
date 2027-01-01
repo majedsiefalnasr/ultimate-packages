@@ -6,57 +6,57 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 
 ## Batches
 
-- scripts/inventory/ai.json: ticket #156; scope ai-156; revision 84805a04a25704f0d942148892b9935d41c89b7c
-- scripts/inventory/angular-actions.json: ticket #107; scope angular-actions; revision 4ad393323af126b83c46c40a53d34cdadf2070ef
-- scripts/inventory/angular-choice-range.json: ticket #113; scope angular-choice-range; revision d2e8101bf77e8e440c7166211ad5eae0e0ac6df8
-- scripts/inventory/angular-collection-presentation.json: ticket #134; scope angular-collection-presentation; revision 3864a1d23b5ef0c5601ff740c104fdec4584d14d
-- scripts/inventory/angular-core.json: ticket #148; scope angular-core-148; revision b9051a6668bf08b91654c23925a41cdcd9b84119
-- scripts/inventory/angular-disclosure-steps.json: ticket #128; scope angular-disclosure-steps; revision fcd2e02d28e0b9a678262d4731bb7ae31732d574
-- scripts/inventory/angular-feedback.json: ticket #140; scope angular-feedback; revision c531e881dfa14e18449553ecfe45b0ab17d3210a
-- scripts/inventory/angular-media-containers.json: ticket #137; scope angular-media-containers; revision cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6
-- scripts/inventory/angular-menu-navigation.json: ticket #125; scope angular-menu-navigation; revision e661ec4539053d25da39594441225520e5dd07ab
-- scripts/inventory/angular-numeric-date-color-file.json: ticket #119; scope angular-numeric-date-color-file; revision 73cc77945ad2e4213695c2d140166822dc1ad12c
-- scripts/inventory/angular-option-selection.json: ticket #116; scope angular-option-selection; revision f8fc98fc26ad56886dfe9af8714fb6b6f66e78a7
-- scripts/inventory/angular-overlays-notifications.json: ticket #122; scope angular-overlays-notifications; revision 02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b
-- scripts/inventory/angular-table-viewport.json: ticket #131; scope angular-table-viewport; revision 3864a1d23b5ef0c5601ff740c104fdec4584d14d
-- scripts/inventory/angular-text-entry.json: ticket #110; scope angular-text-entry; revision 07ced02e76e763352e806fc53006976eb0f6259d
-- scripts/inventory/cli.json: ticket #154; scope cli-154; revision bad6cc52abbeaa74c357dfcdc0a5a4338c781a86
+- scripts/inventory/ai.json: ticket #156; scope ai-156; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-actions.json: ticket #107; scope angular-actions; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-choice-range.json: ticket #113; scope angular-choice-range; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-collection-presentation.json: ticket #134; scope angular-collection-presentation; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-core.json: ticket #148; scope angular-core-148; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-disclosure-steps.json: ticket #128; scope angular-disclosure-steps; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-feedback.json: ticket #140; scope angular-feedback; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-media-containers.json: ticket #137; scope angular-media-containers; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-menu-navigation.json: ticket #125; scope angular-menu-navigation; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-numeric-date-color-file.json: ticket #119; scope angular-numeric-date-color-file; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-option-selection.json: ticket #116; scope angular-option-selection; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-overlays-notifications.json: ticket #122; scope angular-overlays-notifications; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-table-viewport.json: ticket #131; scope angular-table-viewport; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/angular-text-entry.json: ticket #110; scope angular-text-entry; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/cli.json: ticket #154; scope cli-154; revision f3918c3b79710309009e0d41bd13a1939765031d
 - scripts/inventory/component-schema.json: ticket #152; scope component-schema-152; revision 0fa34369fc5b6f0a424f932d91ef6b560a294236
-- scripts/inventory/data-motion-primitives.json: ticket #147; scope data-motion-primitives-147; revision 75271f0ae536520ff9179f33b4309e7950b7aab4
+- scripts/inventory/data-motion-primitives.json: ticket #147; scope data-motion-primitives-147; revision f3918c3b79710309009e0d41bd13a1939765031d
 - scripts/inventory/mcp.json: ticket #155; scope mcp-155; revision 642e7e27996c29dc6cca009f93a84e76ee74c9b8
-- scripts/inventory/metadata-registry.json: ticket #153; scope metadata-registry-153; revision e60b2f03cdcfdbd8bf6cdb999a346858ad619718
-- scripts/inventory/react-actions.json: ticket #108; scope react-actions; revision c7a8d706e9ebfb22ebf6cc6635a77819cce95576
-- scripts/inventory/react-choice-range.json: ticket #114; scope react-choice-range; revision 8d8d52094058993d3ca29823d1c2cd922805570e
-- scripts/inventory/react-collection-presentation.json: ticket #135; scope react-collection-presentation; revision 3864a1d23b5ef0c5601ff740c104fdec4584d14d
-- scripts/inventory/react-core.json: ticket #149; scope react-core-149; revision b9051a6668bf08b91654c23925a41cdcd9b84119
-- scripts/inventory/react-disclosure-steps.json: ticket #129; scope react-disclosure-steps; revision ac4fc25447d81612681a7a7a075ce569e0490498
-- scripts/inventory/react-feedback.json: ticket #141; scope react-feedback; revision e3add69e5d93fea60f7a0d3f96ca986c0c8c9738
-- scripts/inventory/react-media-containers.json: ticket #138; scope react-media-containers; revision cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6
-- scripts/inventory/react-menu-navigation.json: ticket #126; scope react-menu-navigation; revision af79b2ec8b18681f0163d9ede0beba387c462258
-- scripts/inventory/react-numeric-date-color-file.json: ticket #120; scope react-numeric-date-color-file; revision e99d41249677496cf6c531576dd6e1c181544883
-- scripts/inventory/react-option-selection.json: ticket #117; scope react-option-selection; revision 7845cf0f945bc5526061884f531fa9a01ba4757d
-- scripts/inventory/react-overlays-notifications.json: ticket #123; scope react-overlays-notifications; revision 7b296258f469ba37ed2367cafbf3f2dbf95398f0
-- scripts/inventory/react-table-viewport.json: ticket #132; scope react-table-viewport; revision 3864a1d23b5ef0c5601ff740c104fdec4584d14d
-- scripts/inventory/react-text-entry.json: ticket #111; scope react-text-entry; revision c49aa4e6906a9d72a1893b3fc006fce55489d0b7
+- scripts/inventory/metadata-registry.json: ticket #153; scope metadata-registry-153; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-actions.json: ticket #108; scope react-actions; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-choice-range.json: ticket #114; scope react-choice-range; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-collection-presentation.json: ticket #135; scope react-collection-presentation; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-core.json: ticket #149; scope react-core-149; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-disclosure-steps.json: ticket #129; scope react-disclosure-steps; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-feedback.json: ticket #141; scope react-feedback; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-media-containers.json: ticket #138; scope react-media-containers; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-menu-navigation.json: ticket #126; scope react-menu-navigation; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-numeric-date-color-file.json: ticket #120; scope react-numeric-date-color-file; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-option-selection.json: ticket #117; scope react-option-selection; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-overlays-notifications.json: ticket #123; scope react-overlays-notifications; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-table-viewport.json: ticket #132; scope react-table-viewport; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/react-text-entry.json: ticket #111; scope react-text-entry; revision f3918c3b79710309009e0d41bd13a1939765031d
 - scripts/inventory/root-files.json: ticket #157; scope root-files-157; revision 70b74575698fb77a72a18022b91181c66df41484
-- scripts/inventory/shared-component-styles.json: ticket #146; scope shared-component-styles-146; revision b9051a6668bf08b91654c23925a41cdcd9b84119
+- scripts/inventory/shared-component-styles.json: ticket #146; scope shared-component-styles-146; revision f3918c3b79710309009e0d41bd13a1939765031d
 - scripts/inventory/styled-runtime.json: ticket #145; scope styled-runtime-145; revision b9051a6668bf08b91654c23925a41cdcd9b84119
-- scripts/inventory/theme-contract.json: ticket #151; scope theme-contract-151; revision bced8db5905c1e1f38463c585063e110a93624ca
-- scripts/inventory/uix-utils-dom.json: ticket #143; scope uix-utils-dom-143; revision 41e8047c4ed60eed2789c89c1bb67b27469cd039
-- scripts/inventory/uix-utils-values.json: ticket #144; scope uix-utils-values-144; revision 7a06beb32487f04ccd84a765f7722ac606825c74
-- scripts/inventory/vue-actions.json: ticket #109; scope vue-actions; revision 37aa7ce8525c6f1622127eb1735ec41beb4096c5
-- scripts/inventory/vue-choice-range.json: ticket #115; scope vue-choice-range; revision 638b5a660b62be5b39a9402db09bccc2a9e9d2e4
-- scripts/inventory/vue-collection-presentation.json: ticket #136; scope vue-collection-presentation; revision 3864a1d23b5ef0c5601ff740c104fdec4584d14d
-- scripts/inventory/vue-core.json: ticket #150; scope vue-core-150; revision b771b663b3577147faded76c5720b9768f0c75bf
-- scripts/inventory/vue-disclosure-steps.json: ticket #130; scope vue-disclosure-steps; revision 3864a1d23b5ef0c5601ff740c104fdec4584d14d
-- scripts/inventory/vue-feedback.json: ticket #142; scope vue-feedback; revision fdd42818185ed77ae0c025f732310672581c1cea
-- scripts/inventory/vue-media-containers.json: ticket #139; scope vue-media-containers; revision cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6
-- scripts/inventory/vue-menu-navigation.json: ticket #127; scope vue-menu-navigation; revision c15f80a751deffcf91566d7a4353d95d73548589
-- scripts/inventory/vue-numeric-date-color-file.json: ticket #121; scope vue-numeric-date-color-file; revision 3143b1f248e72addb28087e65a31014466c5969d
-- scripts/inventory/vue-option-selection.json: ticket #118; scope vue-option-selection; revision ba145d8cfc110bae18e4787a1242d51e38da9cd1
-- scripts/inventory/vue-overlays-notifications.json: ticket #124; scope vue-overlays-notifications; revision ce6cb351653cbbb19cc0b0246942082dd0aff73d
-- scripts/inventory/vue-table-viewport.json: ticket #133; scope vue-table-viewport; revision 3864a1d23b5ef0c5601ff740c104fdec4584d14d
-- scripts/inventory/vue-text-entry.json: ticket #112; scope vue-text-entry; revision 849ec35cc57b459cf1a6fb24f83b24d4beff559a
+- scripts/inventory/theme-contract.json: ticket #151; scope theme-contract-151; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/uix-utils-dom.json: ticket #143; scope uix-utils-dom-143; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/uix-utils-values.json: ticket #144; scope uix-utils-values-144; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-actions.json: ticket #109; scope vue-actions; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-choice-range.json: ticket #115; scope vue-choice-range; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-collection-presentation.json: ticket #136; scope vue-collection-presentation; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-core.json: ticket #150; scope vue-core-150; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-disclosure-steps.json: ticket #130; scope vue-disclosure-steps; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-feedback.json: ticket #142; scope vue-feedback; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-media-containers.json: ticket #139; scope vue-media-containers; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-menu-navigation.json: ticket #127; scope vue-menu-navigation; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-numeric-date-color-file.json: ticket #121; scope vue-numeric-date-color-file; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-option-selection.json: ticket #118; scope vue-option-selection; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-overlays-notifications.json: ticket #124; scope vue-overlays-notifications; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-table-viewport.json: ticket #133; scope vue-table-viewport; revision f3918c3b79710309009e0d41bd13a1939765031d
+- scripts/inventory/vue-text-entry.json: ticket #112; scope vue-text-entry; revision f3918c3b79710309009e0d41bd13a1939765031d
 
 ## Coverage
 
@@ -74,7 +74,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.mcp: #155 -> scripts/inventory/mcp.json#mcp.root
 - package.ultimate.mcp.root: #155 -> scripts/inventory/mcp.json#mcp.root
 - package.ultimate.mcp.tools: #155 -> scripts/inventory/mcp.json#mcp.server
-- package.ultimate.ng: #107, #110, #113, #116, #119, #122, #125, #128, #131, #134, #137, #140 -> aggregate of 90 resolved families (#107, #110, #113, #116, #119, #122, #125, #128, #131, #134, #137, #140)
+- package.ultimate.ng: #107, #110, #113, #116, #119, #122, #125, #128, #131, #134, #137, #140 -> UNRESOLVED
 - package.ultimate.ng-core: #148 -> scripts/inventory/angular-core.json#ngcore.root
 - package.ultimate.ng-core.api: #148 -> scripts/inventory/angular-core.json#ngcore.api
 - package.ultimate.ng-core.base-editable-holder: #148 -> scripts/inventory/angular-core.json#ngcore.base-editable-holder
@@ -106,6 +106,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.ng.card: #137 -> scripts/inventory/angular-media-containers.json#angular.card
 - package.ultimate.ng.carousel: #137 -> scripts/inventory/angular-media-containers.json#angular.carousel
 - package.ultimate.ng.cascade-select: #116 -> scripts/inventory/angular-option-selection.json#angular.cascade-select
+- package.ultimate.ng.chart: #251 -> UNRESOLVED
 - package.ultimate.ng.checkbox: #113 -> scripts/inventory/angular-choice-range.json#angular.checkbox
 - package.ultimate.ng.chip: #107 -> scripts/inventory/angular-actions.json#angular.chip
 - package.ultimate.ng.color-picker: #119 -> scripts/inventory/angular-numeric-date-color-file.json#angular.color-picker
@@ -119,6 +120,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.ng.dock: #125 -> scripts/inventory/angular-menu-navigation.json#angular.dock
 - package.ultimate.ng.drawer: #122 -> scripts/inventory/angular-overlays-notifications.json#angular.drawer
 - package.ultimate.ng.dynamic-dialog: #122 -> scripts/inventory/angular-overlays-notifications.json#angular.dynamic-dialog
+- package.ultimate.ng.editor: #255 -> UNRESOLVED
 - package.ultimate.ng.fieldset: #137 -> scripts/inventory/angular-media-containers.json#angular.fieldset
 - package.ultimate.ng.file-upload: #119 -> scripts/inventory/angular-numeric-date-color-file.json#angular.file-upload
 - package.ultimate.ng.float-label: #110 -> scripts/inventory/angular-text-entry.json#angular.float-label
@@ -182,9 +184,10 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.ng.toggle-switch: #113 -> scripts/inventory/angular-choice-range.json#angular.toggle-switch
 - package.ultimate.ng.toolbar: #107 -> scripts/inventory/angular-actions.json#angular.toolbar
 - package.ultimate.ng.tooltip: #122 -> scripts/inventory/angular-overlays-notifications.json#angular.tooltip
-- package.ultimate.react: #108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141 -> aggregate of 89 resolved families (#108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141)
+- package.ultimate.react: #108, #111, #114, #117, #120, #123, #126, #129, #132, #135, #138, #141 -> UNRESOLVED
 - package.ultimate.react-core: #149 -> scripts/inventory/react-core.json#reactcore.root
 - package.ultimate.react-core.base: #149 -> scripts/inventory/react-core.json#reactcore.base
+- package.ultimate.react-core.config: #267 -> UNRESOLVED
 - package.ultimate.react-core.confirmation: #149 -> scripts/inventory/react-core.json#reactcore.confirmation
 - package.ultimate.react-core.escape: #149 -> scripts/inventory/react-core.json#reactcore.escape
 - package.ultimate.react-core.focus-trap: #149 -> scripts/inventory/react-core.json#reactcore.focus-trap
@@ -208,6 +211,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.react.card: #138 -> scripts/inventory/react-media-containers.json#react.card
 - package.ultimate.react.carousel: #138 -> scripts/inventory/react-media-containers.json#react.carousel
 - package.ultimate.react.cascade-select: #117 -> scripts/inventory/react-option-selection.json#react.cascade-select
+- package.ultimate.react.chart: #251 -> UNRESOLVED
 - package.ultimate.react.checkbox: #114 -> scripts/inventory/react-choice-range.json#react.checkbox
 - package.ultimate.react.chip: #108 -> scripts/inventory/react-actions.json#react.chip
 - package.ultimate.react.color-picker: #120 -> scripts/inventory/react-numeric-date-color-file.json#react.color-picker
@@ -222,6 +226,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.react.divider: #138 -> scripts/inventory/react-media-containers.json#react.divider
 - package.ultimate.react.dock: #126 -> scripts/inventory/react-menu-navigation.json#react.dock
 - package.ultimate.react.drawer: #123 -> scripts/inventory/react-overlays-notifications.json#react.drawer
+- package.ultimate.react.editor: #255 -> UNRESOLVED
 - package.ultimate.react.fieldset: #138 -> scripts/inventory/react-media-containers.json#react.fieldset
 - package.ultimate.react.file-upload: #120 -> scripts/inventory/react-numeric-date-color-file.json#react.file-upload
 - package.ultimate.react.float-label: #111 -> scripts/inventory/react-text-entry.json#react.float-label
@@ -245,6 +250,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.react.menu: #126 -> scripts/inventory/react-menu-navigation.json#react.menu
 - package.ultimate.react.menubar: #126 -> scripts/inventory/react-menu-navigation.json#react.menubar
 - package.ultimate.react.message: #123 -> scripts/inventory/react-overlays-notifications.json#react.message
+- package.ultimate.react.messages: #262 -> UNRESOLVED
 - package.ultimate.react.meter-group: #141 -> scripts/inventory/react-feedback.json#react.meter-group
 - package.ultimate.react.multi-select: #117 -> scripts/inventory/react-option-selection.json#react.multi-select
 - package.ultimate.react.multi-state-checkbox: #114 -> scripts/inventory/react-choice-range.json#react.multi-state-checkbox
@@ -260,6 +266,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.react.progress-spinner: #141 -> scripts/inventory/react-feedback.json#react.progress-spinner
 - package.ultimate.react.radio-button: #114 -> scripts/inventory/react-choice-range.json#react.radio-button
 - package.ultimate.react.rating: #114 -> scripts/inventory/react-choice-range.json#react.rating
+- package.ultimate.react.ripple: #267 -> UNRESOLVED
 - package.ultimate.react.root: #157 -> scripts/inventory/root-files.json#files
 - package.ultimate.react.scroll-panel: #138 -> scripts/inventory/react-media-containers.json#react.scroll-panel
 - package.ultimate.react.scroll-top: #141 -> scripts/inventory/react-feedback.json#react.scroll-top
@@ -319,22 +326,39 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.uix-styles.chip: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.chip
 - package.ultimate.uix-styles.colorpicker: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.colorpicker
 - package.ultimate.uix-styles.dialog: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.dialog
+- package.ultimate.uix-styles.divider: #254 -> UNRESOLVED
+- package.ultimate.uix-styles.editor: #255 -> UNRESOLVED
 - package.ultimate.uix-styles.floatlabel: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.floatlabel
 - package.ultimate.uix-styles.iconfield: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.iconfield
 - package.ultimate.uix-styles.iftalabel: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.iftalabel
+- package.ultimate.uix-styles.imagecompare: #258 -> UNRESOLVED
+- package.ultimate.uix-styles.inplace: #259 -> UNRESOLVED
 - package.ultimate.uix-styles.inputgroup: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.inputgroup
 - package.ultimate.uix-styles.inputnumber: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.inputnumber
 - package.ultimate.uix-styles.inputtext: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.inputtext
 - package.ultimate.uix-styles.knob: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.knob
 - package.ultimate.uix-styles.menu: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.menu
+- package.ultimate.uix-styles.message: #261 -> UNRESOLVED
+- package.ultimate.uix-styles.organizationchart: #264 -> UNRESOLVED
 - package.ultimate.uix-styles.paginator: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.paginator
+- package.ultimate.uix-styles.progressbar: #265 -> UNRESOLVED
+- package.ultimate.uix-styles.progressspinner: #266 -> UNRESOLVED
 - package.ultimate.uix-styles.radiobutton: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.radiobutton
 - package.ultimate.uix-styles.rating: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.rating
+- package.ultimate.uix-styles.ripple: #267 -> UNRESOLVED
 - package.ultimate.uix-styles.root: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.root
+- package.ultimate.uix-styles.scrollpanel: #268 -> UNRESOLVED
+- package.ultimate.uix-styles.skeleton: #269 -> UNRESOLVED
 - package.ultimate.uix-styles.slider: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.slider
+- package.ultimate.uix-styles.splitter: #270 -> UNRESOLVED
+- package.ultimate.uix-styles.stepper: #271 -> UNRESOLVED
+- package.ultimate.uix-styles.steps: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.steps
 - package.ultimate.uix-styles.table: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.table
 - package.ultimate.uix-styles.tag: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.tag
+- package.ultimate.uix-styles.terminal: #274 -> UNRESOLVED
 - package.ultimate.uix-styles.textarea: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.textarea
+- package.ultimate.uix-styles.timeline: #275 -> UNRESOLVED
+- package.ultimate.uix-styles.toast: #276 -> UNRESOLVED
 - package.ultimate.uix-styles.toggleswitch: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.toggleswitch
 - package.ultimate.uix-styles.tooltip: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.tooltip
 - package.ultimate.uix-styles.virtualscroller: #146 -> scripts/inventory/shared-component-styles.json#uixstyles.virtualscroller
@@ -349,9 +373,10 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.uix-utils.scroll-lock: #144 -> scripts/inventory/uix-utils-values.json#uixutils.scroll-lock
 - package.ultimate.uix-utils.uuid: #144 -> scripts/inventory/uix-utils-values.json#uixutils.uuid
 - package.ultimate.uix-utils.zindex: #144 -> scripts/inventory/uix-utils-values.json#uixutils.zindex
-- package.ultimate.vue: #109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142 -> aggregate of 96 resolved families (#109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142)
+- package.ultimate.vue: #109, #112, #115, #118, #121, #124, #127, #130, #133, #136, #139, #142 -> UNRESOLVED
 - package.ultimate.vue-core: #150 -> scripts/inventory/vue-core.json#vuecore.root
 - package.ultimate.vue-core.base: #150 -> scripts/inventory/vue-core.json#vuecore.base
+- package.ultimate.vue-core.config: #267 -> UNRESOLVED
 - package.ultimate.vue-core.directive: #150 -> scripts/inventory/vue-core.json#vuecore.directive
 - package.ultimate.vue-core.escape: #150 -> scripts/inventory/vue-core.json#vuecore.escape
 - package.ultimate.vue-core.focus-trap: #150 -> scripts/inventory/vue-core.json#vuecore.focus-trap
@@ -379,6 +404,7 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.vue.card: #139 -> scripts/inventory/vue-media-containers.json#vue.card
 - package.ultimate.vue.carousel: #139 -> scripts/inventory/vue-media-containers.json#vue.carousel
 - package.ultimate.vue.cascade-select: #118 -> scripts/inventory/vue-option-selection.json#vue.cascade-select
+- package.ultimate.vue.chart: #251 -> UNRESOLVED
 - package.ultimate.vue.checkbox: #115 -> scripts/inventory/vue-choice-range.json#vue.checkbox
 - package.ultimate.vue.checkbox-group: #115 -> scripts/inventory/vue-choice-range.json#vue.checkbox-group
 - package.ultimate.vue.chip: #109 -> scripts/inventory/vue-actions.json#vue.chip
@@ -394,9 +420,11 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 - package.ultimate.vue.dock: #127 -> scripts/inventory/vue-menu-navigation.json#vue.dock
 - package.ultimate.vue.drawer: #124 -> scripts/inventory/vue-overlays-notifications.json#vue.drawer
 - package.ultimate.vue.dynamic-dialog: #124 -> scripts/inventory/vue-overlays-notifications.json#vue.dynamic-dialog
+- package.ultimate.vue.editor: #255 -> UNRESOLVED
 - package.ultimate.vue.fieldset: #139 -> scripts/inventory/vue-media-containers.json#vue.fieldset
 - package.ultimate.vue.file-upload: #121 -> scripts/inventory/vue-numeric-date-color-file.json#vue.file-upload
 - package.ultimate.vue.float-label: #112 -> scripts/inventory/vue-text-entry.json#vue.float-label
+- package.ultimate.vue.fluid: #256 -> UNRESOLVED
 - package.ultimate.vue.galleria: #139 -> scripts/inventory/vue-media-containers.json#vue.galleria
 - package.ultimate.vue.icon-field: #112 -> scripts/inventory/vue-text-entry.json#vue.icon-field
 - package.ultimate.vue.ifta-label: #112 -> scripts/inventory/vue-text-entry.json#vue.ifta-label
@@ -462,56 +490,56 @@ Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
 
 ## References
 
-1945 references; 0 unresolved.
+2566 references; 0 unresolved.
 
-- scripts/inventory/ai.json: 18 references, 0 unresolved
-- scripts/inventory/angular-actions.json: 47 references, 0 unresolved
-- scripts/inventory/angular-choice-range.json: 55 references, 0 unresolved
-- scripts/inventory/angular-collection-presentation.json: 17 references, 0 unresolved
+- scripts/inventory/ai.json: 22 references, 0 unresolved
+- scripts/inventory/angular-actions.json: 63 references, 0 unresolved
+- scripts/inventory/angular-choice-range.json: 82 references, 0 unresolved
+- scripts/inventory/angular-collection-presentation.json: 30 references, 0 unresolved
 - scripts/inventory/angular-core.json: 34 references, 0 unresolved
-- scripts/inventory/angular-disclosure-steps.json: 12 references, 0 unresolved
-- scripts/inventory/angular-feedback.json: 29 references, 0 unresolved
-- scripts/inventory/angular-media-containers.json: 39 references, 0 unresolved
-- scripts/inventory/angular-menu-navigation.json: 49 references, 0 unresolved
-- scripts/inventory/angular-numeric-date-color-file.json: 35 references, 0 unresolved
-- scripts/inventory/angular-option-selection.json: 37 references, 0 unresolved
-- scripts/inventory/angular-overlays-notifications.json: 80 references, 0 unresolved
+- scripts/inventory/angular-disclosure-steps.json: 27 references, 0 unresolved
+- scripts/inventory/angular-feedback.json: 70 references, 0 unresolved
+- scripts/inventory/angular-media-containers.json: 58 references, 0 unresolved
+- scripts/inventory/angular-menu-navigation.json: 62 references, 0 unresolved
+- scripts/inventory/angular-numeric-date-color-file.json: 42 references, 0 unresolved
+- scripts/inventory/angular-option-selection.json: 43 references, 0 unresolved
+- scripts/inventory/angular-overlays-notifications.json: 106 references, 0 unresolved
 - scripts/inventory/angular-table-viewport.json: 26 references, 0 unresolved
-- scripts/inventory/angular-text-entry.json: 57 references, 0 unresolved
+- scripts/inventory/angular-text-entry.json: 77 references, 0 unresolved
 - scripts/inventory/cli.json: 48 references, 0 unresolved
 - scripts/inventory/component-schema.json: 11 references, 0 unresolved
 - scripts/inventory/data-motion-primitives.json: 31 references, 0 unresolved
 - scripts/inventory/mcp.json: 37 references, 0 unresolved
-- scripts/inventory/metadata-registry.json: 41 references, 0 unresolved
-- scripts/inventory/react-actions.json: 54 references, 0 unresolved
-- scripts/inventory/react-choice-range.json: 51 references, 0 unresolved
-- scripts/inventory/react-collection-presentation.json: 22 references, 0 unresolved
-- scripts/inventory/react-core.json: 35 references, 0 unresolved
-- scripts/inventory/react-disclosure-steps.json: 19 references, 0 unresolved
-- scripts/inventory/react-feedback.json: 23 references, 0 unresolved
-- scripts/inventory/react-media-containers.json: 43 references, 0 unresolved
-- scripts/inventory/react-menu-navigation.json: 62 references, 0 unresolved
-- scripts/inventory/react-numeric-date-color-file.json: 21 references, 0 unresolved
-- scripts/inventory/react-option-selection.json: 23 references, 0 unresolved
-- scripts/inventory/react-overlays-notifications.json: 83 references, 0 unresolved
-- scripts/inventory/react-table-viewport.json: 34 references, 0 unresolved
-- scripts/inventory/react-text-entry.json: 45 references, 0 unresolved
+- scripts/inventory/metadata-registry.json: 49 references, 0 unresolved
+- scripts/inventory/react-actions.json: 69 references, 0 unresolved
+- scripts/inventory/react-choice-range.json: 69 references, 0 unresolved
+- scripts/inventory/react-collection-presentation.json: 32 references, 0 unresolved
+- scripts/inventory/react-core.json: 36 references, 0 unresolved
+- scripts/inventory/react-disclosure-steps.json: 28 references, 0 unresolved
+- scripts/inventory/react-feedback.json: 50 references, 0 unresolved
+- scripts/inventory/react-media-containers.json: 59 references, 0 unresolved
+- scripts/inventory/react-menu-navigation.json: 71 references, 0 unresolved
+- scripts/inventory/react-numeric-date-color-file.json: 40 references, 0 unresolved
+- scripts/inventory/react-option-selection.json: 29 references, 0 unresolved
+- scripts/inventory/react-overlays-notifications.json: 101 references, 0 unresolved
+- scripts/inventory/react-table-viewport.json: 35 references, 0 unresolved
+- scripts/inventory/react-text-entry.json: 82 references, 0 unresolved
 - scripts/inventory/root-files.json: 0 references, 0 unresolved
-- scripts/inventory/shared-component-styles.json: 82 references, 0 unresolved
+- scripts/inventory/shared-component-styles.json: 114 references, 0 unresolved
 - scripts/inventory/styled-runtime.json: 33 references, 0 unresolved
 - scripts/inventory/theme-contract.json: 20 references, 0 unresolved
 - scripts/inventory/uix-utils-dom.json: 9 references, 0 unresolved
 - scripts/inventory/uix-utils-values.json: 4 references, 0 unresolved
-- scripts/inventory/vue-actions.json: 60 references, 0 unresolved
-- scripts/inventory/vue-choice-range.json: 58 references, 0 unresolved
-- scripts/inventory/vue-collection-presentation.json: 25 references, 0 unresolved
-- scripts/inventory/vue-core.json: 32 references, 0 unresolved
-- scripts/inventory/vue-disclosure-steps.json: 30 references, 0 unresolved
-- scripts/inventory/vue-feedback.json: 43 references, 0 unresolved
-- scripts/inventory/vue-media-containers.json: 48 references, 0 unresolved
-- scripts/inventory/vue-menu-navigation.json: 59 references, 0 unresolved
-- scripts/inventory/vue-numeric-date-color-file.json: 24 references, 0 unresolved
-- scripts/inventory/vue-option-selection.json: 28 references, 0 unresolved
-- scripts/inventory/vue-overlays-notifications.json: 93 references, 0 unresolved
+- scripts/inventory/vue-actions.json: 76 references, 0 unresolved
+- scripts/inventory/vue-choice-range.json: 74 references, 0 unresolved
+- scripts/inventory/vue-collection-presentation.json: 37 references, 0 unresolved
+- scripts/inventory/vue-core.json: 38 references, 0 unresolved
+- scripts/inventory/vue-disclosure-steps.json: 46 references, 0 unresolved
+- scripts/inventory/vue-feedback.json: 78 references, 0 unresolved
+- scripts/inventory/vue-media-containers.json: 73 references, 0 unresolved
+- scripts/inventory/vue-menu-navigation.json: 67 references, 0 unresolved
+- scripts/inventory/vue-numeric-date-color-file.json: 31 references, 0 unresolved
+- scripts/inventory/vue-option-selection.json: 34 references, 0 unresolved
+- scripts/inventory/vue-overlays-notifications.json: 111 references, 0 unresolved
 - scripts/inventory/vue-table-viewport.json: 35 references, 0 unresolved
-- scripts/inventory/vue-text-entry.json: 44 references, 0 unresolved
+- scripts/inventory/vue-text-entry.json: 67 references, 0 unresolved

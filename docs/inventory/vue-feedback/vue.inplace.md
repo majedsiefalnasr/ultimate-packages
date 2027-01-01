@@ -35,7 +35,7 @@ packages/vue/src/inplace/index.ts: export
 package.ultimate.vue.inplace → [vue.inplace](vue.inplace.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
-package.ultimate.uix-styles.inplace (pending cross-batch)
+uixstyles.inplace (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

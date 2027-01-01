@@ -235,9 +235,9 @@ test("Vue directive relationships follow actual imports and package ownership", 
       "package.ultimate.vue.ripple",
       "package.ultimate.vue-core.directive",
       "package.ultimate.uix-utils.dom",
-      "package.ultimate.uix-styles.ripple",
+      "uixstyles.ripple",
       "package.ultimate.component-metadata.records",
-      "package.ultimate.vue-core.config",
+      "vuecore.config",
       "package.ultimate.vue-core.styling",
       "package.ultimate.vue-core.base",
     ],
@@ -258,11 +258,25 @@ test("Vue directive relationships follow actual imports and package ownership", 
       "package.ultimate.component-metadata.records",
     ],
   };
+  const styles = JSON.parse(readFileSync("scripts/inventory/shared-component-styles.json", "utf8"));
+  const vueCore = JSON.parse(readFileSync("scripts/inventory/vue-core.json", "utf8"));
   for (const [id, relationships] of Object.entries(expected)) {
     const record = input.records.find((entry) => entry.id === id);
     assert.deepEqual(record.relationships, relationships, id);
     for (const relationship of relationships) {
       const owner = coverage.find((entry) => entry.id === relationship);
+      if (!owner) {
+        const canonical = styles.records.some((r) => r.id === relationship)
+          ? styles.ownership.ticket
+          : vueCore.records.some((r) => r.id === relationship)
+            ? vueCore.ownership.ticket
+            : null;
+        assert.ok(
+          canonical !== null && canonical !== 142,
+          `${id} relationship owner ${relationship}`
+        );
+        continue;
+      }
       assert.ok(owner, `${id} relationship owner ${relationship}`);
       if (relationship === `package.ultimate.vue.${id.slice("vue.".length)}`)
         assert.ok(owner.tickets.includes(142), `${relationship} remains owned by #142`);

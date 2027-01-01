@@ -32,9 +32,9 @@ packages/vue/src/ripple/index.ts: export
 package.ultimate.vue.ripple → [vue.ripple](vue.ripple.md) (reconciled family alias)
 package.ultimate.vue-core.directive (pending cross-batch)
 package.ultimate.uix-utils.dom (pending cross-batch)
-package.ultimate.uix-styles.ripple (pending cross-batch)
+uixstyles.ripple (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
-package.ultimate.vue-core.config (pending cross-batch)
+vuecore.config (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.vue-core.base (pending cross-batch)
 

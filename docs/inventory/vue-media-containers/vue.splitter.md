@@ -45,7 +45,7 @@ packages/vue/src/splitter/Splitter.vue: this.repeatTimer = setInterval(repeat, 4
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.splitter (pending cross-batch)
+uixstyles.splitter (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.uix-utils.dom (pending cross-batch)
 

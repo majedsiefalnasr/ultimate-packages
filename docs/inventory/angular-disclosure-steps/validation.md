@@ -12,7 +12,7 @@ package.ultimate.ng-core.basecomponent: ticket-148: External reconciled identity
 package.ultimate.themes.presets: ticket-151: External reconciled identity; this batch describes its source relationship without completing the owning ticket.
 package.ultimate.uix-styles.steps: ticket-146: The Steps style adapter imports the shared structural CSS.
 package.ultimate.component-metadata.records: ticket-153: The component metadata registry includes the Steps API record.
-package.ultimate.uix-styles.stepper: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.stepper: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.ng-core.bind: ticket-148: Imported by this family; detailed inventory belongs to the owning ticket.
 package.ultimate.uix-motion.root: ticket-147: Imported by this family; detailed inventory belongs to the owning ticket.
-package.ultimate.uix-utils.root: ticket-144: Imported by this family; detailed inventory belongs to the owning ticket.
+package.ultimate.uix-utils.root: ticket-157: Imported by this family; detailed inventory belongs to the owning ticket.

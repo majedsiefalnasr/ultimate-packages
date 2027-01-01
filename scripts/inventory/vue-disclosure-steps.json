@@ -167,8 +167,8 @@
       "reason": "The component metadata registry includes the Steps API record."
     },
     {
-      "id": "package.ultimate.uix-styles.stepper",
-      "batch": "packages",
+      "id": "uixstyles.stepper",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
@@ -774,7 +774,7 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.stepper",
+        "uixstyles.stepper",
         "package.ultimate.component-metadata.records",
         "package.ultimate.vue-core.motion"
       ],

@@ -37,7 +37,7 @@ packages/themes/src/presets/aura/index.ts:     timeline,
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.timeline (pending cross-batch)
+uixstyles.timeline (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.ng.block-ui (pending cross-batch)
 package.ultimate.ng-core.bind (pending cross-batch)

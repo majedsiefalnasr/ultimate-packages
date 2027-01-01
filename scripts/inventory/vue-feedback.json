@@ -149,7 +149,7 @@
         "package.ultimate.vue.progress-bar",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.uix-styles.progressbar",
+        "uixstyles.progressbar",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -198,7 +198,7 @@
         "package.ultimate.vue.progress-spinner",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.uix-styles.progressspinner",
+        "uixstyles.progressspinner",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -290,7 +290,7 @@
         "package.ultimate.vue.skeleton",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.uix-styles.skeleton",
+        "uixstyles.skeleton",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -342,7 +342,7 @@
         "package.ultimate.vue.terminal",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.uix-styles.terminal",
+        "uixstyles.terminal",
         "package.ultimate.component-metadata.records",
         "package.ultimate.uix-utils.eventbus"
       ],
@@ -392,7 +392,7 @@
         "package.ultimate.vue.inplace",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.uix-styles.inplace",
+        "uixstyles.inplace",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -529,9 +529,9 @@
         "package.ultimate.vue.ripple",
         "package.ultimate.vue-core.directive",
         "package.ultimate.uix-utils.dom",
-        "package.ultimate.uix-styles.ripple",
+        "uixstyles.ripple",
         "package.ultimate.component-metadata.records",
-        "package.ultimate.vue-core.config",
+        "vuecore.config",
         "package.ultimate.vue-core.styling",
         "package.ultimate.vue-core.base"
       ],
@@ -891,33 +891,33 @@
       "reason": "Detailed inventory remains owned by [#150](https://github.com/majedsiefalnasr/ultimate-packages/issues/150). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     },
     {
-      "id": "package.ultimate.uix-styles.progressbar",
-      "batch": "packages",
+      "id": "uixstyles.progressbar",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.progressspinner",
-      "batch": "packages",
+      "id": "uixstyles.progressspinner",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.skeleton",
-      "batch": "packages",
+      "id": "uixstyles.skeleton",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.terminal",
-      "batch": "packages",
+      "id": "uixstyles.terminal",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.inplace",
-      "batch": "packages",
+      "id": "uixstyles.inplace",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.ripple",
-      "batch": "packages",
+      "id": "uixstyles.ripple",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
@@ -926,8 +926,8 @@
       "reason": "Direct dependency used by terminal implementation."
     },
     {
-      "id": "package.ultimate.vue-core.config",
-      "batch": "ticket-267",
+      "id": "vuecore.config",
+      "batch": "ticket-150",
       "reason": "Direct dependency used by ripple implementation."
     },
     {

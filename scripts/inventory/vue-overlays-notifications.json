@@ -341,14 +341,14 @@
       "reason": "Detailed inventory remains owned by [#142](https://github.com/majedsiefalnasr/ultimate-packages/issues/142). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     },
     {
-      "id": "package.ultimate.uix-styles.toast",
-      "batch": "ticket-276",
-      "reason": "Detailed inventory remains owned by [#276](https://github.com/majedsiefalnasr/ultimate-packages/issues/276). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+      "id": "uixstyles.toast",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     },
     {
-      "id": "package.ultimate.uix-styles.message",
-      "batch": "ticket-261",
-      "reason": "Detailed inventory remains owned by [#261](https://github.com/majedsiefalnasr/ultimate-packages/issues/261). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+      "id": "uixstyles.message",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     },
     {
       "id": "package.ultimate.uix-utils",
@@ -1060,7 +1060,7 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.service",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.toast",
+        "uixstyles.toast",
         "package.ultimate.vue-core.overlay",
         "package.ultimate.uix-utils",
         "package.ultimate.component-metadata.records"
@@ -1141,7 +1141,7 @@
         "package.ultimate.vue.message",
         "package.ultimate.vue-core.base",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.message",
+        "uixstyles.message",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [

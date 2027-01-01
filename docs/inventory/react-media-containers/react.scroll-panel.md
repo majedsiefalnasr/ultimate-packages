@@ -48,7 +48,7 @@ packages/uix-styles/src/scrollpanel/index.ts: export const style
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.scrollpanel (pending cross-batch)
+uixstyles.scrollpanel (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

@@ -40,7 +40,7 @@ packages/themes/src/presets/aura/index.ts: skeleton
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.skeleton (pending cross-batch)
+uixstyles.skeleton (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.ng-core.bind (pending cross-batch)
 

@@ -51,7 +51,7 @@ packages/react/src/splitter/splitter.tsx: setInterval(move, 40)
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.splitter (pending cross-batch)
+uixstyles.splitter (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

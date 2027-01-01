@@ -35,7 +35,7 @@ packages/react/src/skeleton/skeleton.spec.tsx: describe(
 
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.skeleton (pending cross-batch)
+uixstyles.skeleton (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

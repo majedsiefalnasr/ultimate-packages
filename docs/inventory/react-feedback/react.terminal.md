@@ -38,7 +38,7 @@ packages/react/src/terminal/terminal.tsx: unstyled?: boolean;
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 react.terminal-event-bus
-package.ultimate.uix-styles.terminal (pending cross-batch)
+uixstyles.terminal (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

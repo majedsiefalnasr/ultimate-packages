@@ -322,12 +322,17 @@ test("component shape, hooks, refs and overlay behaviour recorded in surfaces ma
       .map((m) => m[1])
       .filter((name) => name !== "@ultimate/react-core");
     imported[f] = [...new Set(found)].sort();
+    const canonical = {
+      "@ultimate/uix-styles/toast": "uixstyles.toast",
+      "@ultimate/uix-styles/message": "uixstyles.message",
+    };
     assert.deepEqual(
       by(f)
-        .relationships.filter((r) => /\.uix-/.test(r))
+        .relationships.filter((r) => /\.uix-|^uixstyles\./.test(r))
         .sort(),
       imported[f]
         .map((name) => {
+          if (canonical[name]) return canonical[name];
           const [pkg, sub = "root"] = name.slice("@ultimate/".length).split("/");
           return `package.ultimate.${pkg}.${sub}`;
         })
@@ -772,11 +777,20 @@ test("foundation, theme, metadata and external links follow source and ticket bo
       coverage.some((o) => o.id === alias.id && o.tickets.length === 1 && o.tickets[0] === 123),
       alias.id
     );
+  const styles = JSON.parse(read("scripts/inventory/shared-component-styles.json"));
   for (const pending of input.pending) {
     const owner = coverage.find((o) => o.id === pending.id);
-    assert.ok(owner && !owner.tickets.includes(123), pending.id);
-    assert.equal(pending.batch, `ticket-${owner.tickets[0]}`, pending.id);
-    assert.ok(pending.reason.includes(`/issues/${owner.tickets[0]})`), pending.id);
+    const ownerTicket = owner
+      ? owner.tickets[0]
+      : styles.records.some((r) => r.id === pending.id)
+        ? styles.ownership.ticket
+        : null;
+    assert.ok(
+      ownerTicket !== null && (owner ? !owner.tickets.includes(123) : ownerTicket !== 123),
+      pending.id
+    );
+    assert.equal(pending.batch, `ticket-${ownerTicket}`, pending.id);
+    assert.ok(pending.reason.includes(`/issues/${ownerTicket})`), pending.id);
     assert.ok(
       input.records.some((r) => r.relationships.includes(pending.id)),
       `${pending.id} unused`
@@ -795,14 +809,14 @@ test("foundation, theme, metadata and external links follow source and ticket bo
   assert.deepEqual(
     input.pending
       .map((p) => p.id)
-      .filter((id) => /\.uix-/.test(id))
+      .filter((id) => /\.uix-|^uixstyles\./.test(id))
       .sort(),
     [
       "package.ultimate.uix-motion.root",
-      "package.ultimate.uix-styles.message",
-      "package.ultimate.uix-styles.toast",
       "package.ultimate.uix-styles.tooltip",
       "package.ultimate.uix-utils.dom",
+      "uixstyles.message",
+      "uixstyles.toast",
     ]
   );
   // Claims: implemented, not-run and ci-enforced only.

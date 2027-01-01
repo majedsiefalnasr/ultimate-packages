@@ -259,9 +259,13 @@ test("relationships are exactly the dependencies the family sources import", () 
       assert.ok(base.includes(sharedBaseClasses[family]));
       expected.add("uix-styles.base");
     }
+    const canonical = {
+      "uix-styles.toast": "uixstyles.toast",
+      "uix-styles.message": "uixstyles.message",
+    };
     assert.deepEqual(
       [...record.relationships].sort(),
-      [...expected].map((id) => `package.ultimate.${id}`).sort(),
+      [...expected].map((id) => canonical[id] ?? `package.ultimate.${id}`).sort(),
       record.id
     );
   }
@@ -322,9 +326,17 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
   assert.equal(input.ownership.ticket, 122);
   for (const alias of input.aliases)
     assert.deepEqual(coverage.find((o) => o.id === alias.id).tickets, [122]);
+  const styles = JSON.parse(readFileSync("scripts/inventory/shared-component-styles.json", "utf8"));
   for (const pending of input.pending) {
     const owner = coverage.find((o) => o.id === pending.id);
-    assert.ok(owner && !owner.tickets.includes(122), pending.id);
+    if (owner) assert.ok(!owner.tickets.includes(122), pending.id);
+    else {
+      assert.ok(
+        styles.records.some((r) => r.id === pending.id),
+        pending.id
+      );
+      assert.equal(styles.ownership.ticket, 146);
+    }
   }
   const aura = readFileSync("packages/themes/src/presets/aura/index.ts", "utf8");
   for (const record of input.records) {

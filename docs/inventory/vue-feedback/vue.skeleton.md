@@ -33,7 +33,7 @@ packages/vue/src/skeleton/index.ts: export
 package.ultimate.vue.skeleton → [vue.skeleton](vue.skeleton.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
-package.ultimate.uix-styles.skeleton (pending cross-batch)
+uixstyles.skeleton (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

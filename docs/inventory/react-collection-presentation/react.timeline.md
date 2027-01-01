@@ -47,7 +47,7 @@ package.json: "test:scripts": "node --test scripts/provenance/*.test.mjs"
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.timeline (pending cross-batch)
+uixstyles.timeline (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

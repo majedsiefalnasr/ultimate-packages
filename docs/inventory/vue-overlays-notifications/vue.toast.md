@@ -43,7 +43,7 @@ package.ultimate.vue.toast → [vue.toast](vue.toast.md) (reconciled family alia
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.service (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.toast (pending cross-batch)
+uixstyles.toast (pending cross-batch)
 package.ultimate.vue-core.overlay (pending cross-batch)
 package.ultimate.uix-utils (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)

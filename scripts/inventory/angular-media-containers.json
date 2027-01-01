@@ -274,23 +274,23 @@
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.imagecompare",
-      "batch": "packages",
+      "id": "uixstyles.imagecompare",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.splitter",
-      "batch": "packages",
+      "id": "uixstyles.splitter",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.divider",
-      "batch": "packages",
+      "id": "uixstyles.divider",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.scrollpanel",
-      "batch": "packages",
+      "id": "uixstyles.scrollpanel",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
@@ -683,7 +683,7 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.imagecompare",
+        "uixstyles.imagecompare",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -1022,7 +1022,7 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.splitter",
+        "uixstyles.splitter",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -1098,7 +1098,7 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.divider",
+        "uixstyles.divider",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -1187,7 +1187,7 @@
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
         "package.ultimate.uix-utils.uuid",
-        "package.ultimate.uix-styles.scrollpanel",
+        "uixstyles.scrollpanel",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [

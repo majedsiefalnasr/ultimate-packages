@@ -56,7 +56,7 @@ package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.react-core.overlay (pending cross-batch)
 package.ultimate.react-core.zindex (pending cross-batch)
-package.ultimate.uix-styles.toast (pending cross-batch)
+uixstyles.toast (pending cross-batch)
 package.ultimate.uix-motion.root (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 

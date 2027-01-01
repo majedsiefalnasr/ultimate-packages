@@ -72,7 +72,7 @@ packages/component-metadata/src/records/stepper.ts: export const STEPPER_METADAT
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.stepper (pending cross-batch)
+uixstyles.stepper (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.ng-core.bind (pending cross-batch)
 package.ultimate.uix-motion.root (pending cross-batch)

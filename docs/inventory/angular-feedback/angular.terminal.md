@@ -42,7 +42,7 @@ packages/ng-core/src/terminal-service/terminal-service.ts: export class UTermina
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.ng-core.terminal-service (pending cross-batch)
-package.ultimate.uix-styles.terminal (pending cross-batch)
+uixstyles.terminal (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.ng-core.bind (pending cross-batch)
 

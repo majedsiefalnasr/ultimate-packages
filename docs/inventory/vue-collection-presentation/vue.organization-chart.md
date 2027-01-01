@@ -46,7 +46,7 @@ package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.uix-data.root (pending cross-batch)
-package.ultimate.uix-styles.organizationchart (pending cross-batch)
+uixstyles.organizationchart (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

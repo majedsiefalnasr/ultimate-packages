@@ -35,7 +35,7 @@ packages/react/src/progress-bar/progress-bar.spec.tsx: describe(
 
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.progressbar (pending cross-batch)
+uixstyles.progressbar (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

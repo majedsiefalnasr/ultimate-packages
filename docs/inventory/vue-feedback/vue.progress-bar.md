@@ -35,7 +35,7 @@ packages/vue/src/progress-bar/index.ts: export
 package.ultimate.vue.progress-bar → [vue.progress-bar](vue.progress-bar.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
-package.ultimate.uix-styles.progressbar (pending cross-batch)
+uixstyles.progressbar (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

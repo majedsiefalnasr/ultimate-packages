@@ -16,6 +16,6 @@ package.ultimate.react-core.icons: ticket-149: Detailed inventory remains owned 
 package.ultimate.react-core.escape: ticket-149: Detailed inventory remains owned by #149; reconciled identity is linked from source evidence here, not claimed as external-ticket completion.
 package.ultimate.react.button: ticket-108: External reconciled identity already inventoried by the completed #108 scope (react-actions); this batch describes its source relationship without duplicating the owning record.
 package.ultimate.component-metadata.records: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
-package.ultimate.uix-styles.splitter: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
-package.ultimate.uix-styles.divider: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
-package.ultimate.uix-styles.scrollpanel: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.splitter: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.divider: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.scrollpanel: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

@@ -41,7 +41,7 @@ packages/vue/package.json: "test": "vitest run"
 package.ultimate.vue.message → [vue.message](vue.message.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.message (pending cross-batch)
+uixstyles.message (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

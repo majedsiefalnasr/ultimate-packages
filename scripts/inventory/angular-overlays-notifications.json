@@ -290,8 +290,8 @@
       "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
     },
     {
-      "id": "package.ultimate.uix-styles.toast",
-      "batch": "ticket-276",
+      "id": "uixstyles.toast",
+      "batch": "ticket-146",
       "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
     },
     {
@@ -315,8 +315,8 @@
       "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
     },
     {
-      "id": "package.ultimate.uix-styles.message",
-      "batch": "ticket-261",
+      "id": "uixstyles.message",
+      "batch": "ticket-146",
       "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
     }
   ],
@@ -1213,7 +1213,7 @@
         "package.ultimate.ng-core.toast-service",
         "package.ultimate.themes.presets",
         "package.ultimate.component-metadata.records",
-        "package.ultimate.uix-styles.toast",
+        "uixstyles.toast",
         "package.ultimate.ng-core.bind",
         "package.ultimate.uix-motion.config",
         "package.ultimate.uix-utils.uuid",
@@ -1330,7 +1330,7 @@
         "package.ultimate.themes.presets",
         "package.ultimate.component-metadata.records",
         "package.ultimate.ng-core.bind",
-        "package.ultimate.uix-styles.message"
+        "uixstyles.message"
       ],
       "claims": [
         {

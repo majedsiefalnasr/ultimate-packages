@@ -1063,8 +1063,8 @@ test("foundation, theme, metadata and external links follow source and ticket bo
     "@ultimate/uix-utils/uuid": "package.ultimate.uix-utils.uuid",
     "@ultimate/uix-styles/dialog": "package.ultimate.uix-styles.dialog",
     "@ultimate/uix-styles/tooltip": "package.ultimate.uix-styles.tooltip",
-    "@ultimate/uix-styles/toast": "package.ultimate.uix-styles.toast",
-    "@ultimate/uix-styles/message": "package.ultimate.uix-styles.message",
+    "@ultimate/uix-styles/toast": "uixstyles.toast",
+    "@ultimate/uix-styles/message": "uixstyles.message",
     "@ultimate/uix-styled": "package.ultimate.uix-styled",
     "@ultimate/uix-utils": "package.ultimate.uix-utils",
     "../ripple": "package.ultimate.vue.ripple",
@@ -1095,11 +1095,20 @@ test("foundation, theme, metadata and external links follow source and ticket bo
       coverage.some((o) => o.id === alias.id && o.tickets.length === 1 && o.tickets[0] === 124),
       alias.id
     );
+  const styles = JSON.parse(read("scripts/inventory/shared-component-styles.json"));
   for (const pending of input.pending) {
     const owner = coverage.find((o) => o.id === pending.id);
-    assert.ok(owner && !owner.tickets.includes(124), pending.id);
-    assert.equal(pending.batch, `ticket-${owner.tickets[0]}`, pending.id);
-    assert.ok(pending.reason.includes(`/issues/${owner.tickets[0]})`), pending.id);
+    const ownerTicket = owner
+      ? owner.tickets[0]
+      : styles.records.some((r) => r.id === pending.id)
+        ? styles.ownership.ticket
+        : null;
+    assert.ok(
+      ownerTicket !== null && (owner ? !owner.tickets.includes(124) : ownerTicket !== 124),
+      pending.id
+    );
+    assert.equal(pending.batch, `ticket-${ownerTicket}`, pending.id);
+    assert.ok(pending.reason.includes(`/issues/${ownerTicket})`), pending.id);
     assert.ok(
       input.records.some((r) => r.relationships.includes(pending.id)),
       `${pending.id} unused`

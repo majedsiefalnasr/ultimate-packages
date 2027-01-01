@@ -13,5 +13,5 @@ package.ultimate.themes.presets: ticket-151: Detailed inventory remains owned by
 package.ultimate.uix-data.root: ticket-147: Detailed inventory remains owned by #147; reconciled package identity is linked from source evidence here, not claimed as external-ticket completion.
 package.ultimate.react.paginator: ticket-132: External reconciled identity already inventoried by the completed #132 scope; this batch describes its source relationship without completing the owning ticket.
 package.ultimate.component-metadata.records: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
-package.ultimate.uix-styles.organizationchart: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
-package.ultimate.uix-styles.timeline: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.organizationchart: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.timeline: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

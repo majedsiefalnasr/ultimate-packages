@@ -48,7 +48,7 @@ packages/vue/src/image-compare/ImageCompare.vue: ThemeService.on("theme:change",
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.imagecompare (pending cross-batch)
+uixstyles.imagecompare (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.uix-styled.helpers (pending cross-batch)
 package.ultimate.uix-styled.service (pending cross-batch)

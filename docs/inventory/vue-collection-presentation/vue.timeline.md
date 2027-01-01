@@ -46,7 +46,7 @@ packages/vue/src/timeline/Timeline.vue: inheritAttrs: false
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.timeline (pending cross-batch)
+uixstyles.timeline (pending cross-batch)
 package.ultimate.uix-utils.root (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 

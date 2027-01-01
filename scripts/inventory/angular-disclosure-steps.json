@@ -128,8 +128,8 @@
       "reason": "The component metadata registry includes the Steps API record."
     },
     {
-      "id": "package.ultimate.uix-styles.stepper",
-      "batch": "packages",
+      "id": "uixstyles.stepper",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
@@ -144,7 +144,7 @@
     },
     {
       "id": "package.ultimate.uix-utils.root",
-      "batch": "ticket-144",
+      "batch": "ticket-157",
       "reason": "Imported by this family; detailed inventory belongs to the owning ticket."
     }
   ],
@@ -476,7 +476,7 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.stepper",
+        "uixstyles.stepper",
         "package.ultimate.component-metadata.records",
         "package.ultimate.ng-core.bind",
         "package.ultimate.uix-motion.root"

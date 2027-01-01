@@ -46,7 +46,7 @@ packages/uix-styles/src/scrollpanel/index.ts: export const style
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.scrollpanel (pending cross-batch)
+uixstyles.scrollpanel (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

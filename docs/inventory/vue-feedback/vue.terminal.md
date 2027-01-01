@@ -38,7 +38,7 @@ packages/vue/src/terminal/index.ts: export
 package.ultimate.vue.terminal → [vue.terminal](vue.terminal.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
-package.ultimate.uix-styles.terminal (pending cross-batch)
+uixstyles.terminal (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.uix-utils.eventbus (pending cross-batch)
 

@@ -37,7 +37,7 @@ packages/react/src/progress-spinner/progress-spinner.spec.tsx: describe(
 
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.progressspinner (pending cross-batch)
+uixstyles.progressspinner (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

@@ -39,7 +39,7 @@ packages/uix-utils/src/dom/index.ts: export
 
 package.ultimate.ng-core.config (pending cross-batch)
 package.ultimate.uix-utils.dom (pending cross-batch)
-package.ultimate.uix-styles.ripple (pending cross-batch)
+uixstyles.ripple (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.uix-styled (pending cross-batch)

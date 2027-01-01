@@ -41,7 +41,7 @@ packages/ng/src/image-compare/image-compare.ts: [uBind]="ptm('slider')"
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.imagecompare (pending cross-batch)
+uixstyles.imagecompare (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

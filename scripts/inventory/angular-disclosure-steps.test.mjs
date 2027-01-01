@@ -77,13 +77,14 @@ test("owned source declarations, composition members and interfaces have authore
           : ["package.ultimate.ng-core.basecomponent"]
     );
     assert.deepEqual(
-      record.relationships.filter((id) => id.includes("uix-styles") || id.includes("metadata")),
-      record.id === "angular.steps" || record.id === "angular.stepper"
-        ? [
-            `package.ultimate.uix-styles.${record.id.slice("angular.".length)}`,
-            "package.ultimate.component-metadata.records",
-          ]
-        : ["package.ultimate.component-metadata.records"]
+      record.relationships.filter(
+        (id) => id.includes("uix-styles") || id.startsWith("uixstyles.") || id.includes("metadata")
+      ),
+      record.id === "angular.steps"
+        ? ["package.ultimate.uix-styles.steps", "package.ultimate.component-metadata.records"]
+        : record.id === "angular.stepper"
+          ? ["uixstyles.stepper", "package.ultimate.component-metadata.records"]
+          : ["package.ultimate.component-metadata.records"]
     );
     assert.ok(
       record.evidence.some(
@@ -127,8 +128,18 @@ test("local aliases reject same-ticket deferrals and broken references", () => {
     families.map((f) => [`package.ultimate.ng.${f}`, `angular.${f}`]).sort()
   );
   const ownership = JSON.parse(readFileSync(input.ownership.path, "utf8")).ownership;
-  for (const pending of input.pending)
-    assert.ok(!ownership.find((o) => o.id === pending.id).tickets.includes(128));
+  const styles = JSON.parse(readFileSync("scripts/inventory/shared-component-styles.json", "utf8"));
+  for (const pending of input.pending) {
+    const owner = ownership.find((o) => o.id === pending.id);
+    if (owner) assert.ok(!owner.tickets.includes(128), pending.id);
+    else {
+      assert.ok(
+        styles.records.some((r) => r.id === pending.id),
+        pending.id
+      );
+      assert.equal(styles.ownership.ticket, 146);
+    }
+  }
   const deferred = load();
   const alias = deferred.aliases.shift();
   deferred.pending.push({ id: alias.id, batch: "ticket-128", reason: "Invalid local deferral" });

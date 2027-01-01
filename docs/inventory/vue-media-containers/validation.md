@@ -17,10 +17,10 @@ package.ultimate.themes.presets: ticket-151: Detailed inventory remains owned by
 package.ultimate.uix-utils.escape: ticket-144: Detailed inventory remains owned by [#144](https://github.com/majedsiefalnasr/ultimate-packages/issues/144). Reconciled identity: [package index](../packages/packages.md); this source relationship does not assert external-ticket completion.
 package.ultimate.vue.button: ticket-109: Detailed inventory remains owned by [#109](https://github.com/majedsiefalnasr/ultimate-packages/issues/109). Reconciled identity: [package index](../packages/packages.md); this source relationship does not assert external-ticket completion.
 package.ultimate.component-metadata.records: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
-package.ultimate.uix-styles.imagecompare: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
-package.ultimate.uix-styles.splitter: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
-package.ultimate.uix-styles.divider: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
-package.ultimate.uix-styles.scrollpanel: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.imagecompare: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.splitter: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.divider: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.scrollpanel: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styled.helpers: UIX styled (#145): $dt is imported directly to resolve the reveal property.
 package.ultimate.uix-styled.service: UIX styled (#145): ThemeService is imported directly to subscribe to theme changes.
 package.ultimate.uix-utils.dom: UIX DOM utilities (#143): isRTL is imported through the utility package root.

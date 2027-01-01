@@ -39,7 +39,7 @@ packages/react/src/inplace/inplace.tsx: closable = false,
 
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.inplace (pending cross-batch)
+uixstyles.inplace (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

@@ -38,7 +38,7 @@ packages/component-metadata/src/index.ts: export const ALL_COMPONENTS: Component
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.divider (pending cross-batch)
+uixstyles.divider (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

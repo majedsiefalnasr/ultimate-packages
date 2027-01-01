@@ -46,7 +46,7 @@ packages/ng/src/splitter/splitter.ts: this.repeatTimer = setInterval(repeat, 40)
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
-package.ultimate.uix-styles.splitter (pending cross-batch)
+uixstyles.splitter (pending cross-batch)
 package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification

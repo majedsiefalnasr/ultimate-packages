@@ -117,8 +117,8 @@
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.timeline",
-      "batch": "packages",
+      "id": "uixstyles.timeline",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
@@ -427,7 +427,7 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.timeline",
+        "uixstyles.timeline",
         "package.ultimate.component-metadata.records",
         "package.ultimate.ng.block-ui",
         "package.ultimate.ng-core.bind",

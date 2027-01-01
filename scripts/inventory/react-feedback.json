@@ -267,8 +267,8 @@
       "reason": "The shared EventBus is owned by its separate inventory scope."
     },
     {
-      "id": "package.ultimate.uix-styles.progressbar",
-      "batch": "packages",
+      "id": "uixstyles.progressbar",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
@@ -277,28 +277,28 @@
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.progressspinner",
-      "batch": "packages",
+      "id": "uixstyles.progressspinner",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.skeleton",
-      "batch": "packages",
+      "id": "uixstyles.skeleton",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.terminal",
-      "batch": "packages",
+      "id": "uixstyles.terminal",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.inplace",
-      "batch": "packages",
+      "id": "uixstyles.inplace",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.ripple",
-      "batch": "packages",
+      "id": "uixstyles.ripple",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
@@ -384,7 +384,7 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.progressbar",
+        "uixstyles.progressbar",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -446,7 +446,7 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.progressspinner",
+        "uixstyles.progressspinner",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -573,7 +573,7 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.skeleton",
+        "uixstyles.skeleton",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -642,7 +642,7 @@
         "package.ultimate.react-core.base",
         "package.ultimate.themes.presets",
         "react.terminal-event-bus",
-        "package.ultimate.uix-styles.terminal",
+        "uixstyles.terminal",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -712,7 +712,7 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.inplace",
+        "uixstyles.inplace",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -1055,7 +1055,7 @@
       "relationships": [
         "package.ultimate.react-core.base",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.ripple",
+        "uixstyles.ripple",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [

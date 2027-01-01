@@ -155,13 +155,13 @@
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.organizationchart",
-      "batch": "packages",
+      "id": "uixstyles.organizationchart",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
-      "id": "package.ultimate.uix-styles.timeline",
-      "batch": "packages",
+      "id": "uixstyles.timeline",
+      "batch": "ticket-146",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     },
     {
@@ -469,7 +469,7 @@
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
         "package.ultimate.uix-data.root",
-        "package.ultimate.uix-styles.organizationchart",
+        "uixstyles.organizationchart",
         "package.ultimate.component-metadata.records"
       ],
       "claims": [
@@ -666,7 +666,7 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.timeline",
+        "uixstyles.timeline",
         "package.ultimate.uix-utils.root",
         "package.ultimate.component-metadata.records"
       ],
