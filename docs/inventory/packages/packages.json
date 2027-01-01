@@ -2937,6 +2937,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/e2e/timeline.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/e2e/tooltip.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -4863,6 +4867,10 @@
         },
         {
           "path": "packages/react/e2e/table.spec.tsx-snapshots/React-Table-Sorted-story-visual-regression-1-react-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/timeline.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -6949,6 +6957,10 @@
         },
         {
           "path": "packages/uix-styles/test/textarea.test.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/uix-styles/test/timeline.test.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9332,6 +9344,10 @@
         },
         {
           "path": "packages/vue/e2e/table.spec.ts-snapshots/Vue-Table-Sorted-story-visual-regression-1-vue-webkit.png",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/vue/e2e/timeline.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -15425,6 +15441,20 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles.timeline",
+      "package": "package.ultimate.uix-styles",
+      "name": "timeline",
+      "files": [
+        "packages/uix-styles/src/timeline/index.ts"
+      ],
+      "coverage": {
+        "id": "package.ultimate.uix-styles.timeline",
+        "tickets": [
+          275
+        ]
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles.toggleswitch",
       "package": "package.ultimate.uix-styles",
       "name": "toggleswitch",
@@ -20188,6 +20218,18 @@
       }
     },
     {
+      "id": "package.ultimate.uix-styles:./timeline",
+      "package": "package.ultimate.uix-styles",
+      "subpath": "./timeline",
+      "source": "packages/uix-styles/src/timeline/index.ts",
+      "origin": "manifest",
+      "target": {
+        "types": "./dist/timeline/index.d.mts",
+        "import": "./dist/timeline/index.mjs",
+        "default": "./dist/timeline/index.mjs"
+      }
+    },
+    {
       "id": "package.ultimate.uix-styles:./stepper",
       "package": "package.ultimate.uix-styles",
       "subpath": "./stepper",
@@ -23055,6 +23097,11 @@
     {
       "id": "package.ultimate.uix-styles.textarea",
       "batch": "#146",
+      "reason": "Detailed inventory coverage pending owning ticket"
+    },
+    {
+      "id": "package.ultimate.uix-styles.timeline",
+      "batch": "#275",
       "reason": "Detailed inventory coverage pending owning ticket"
     },
     {

@@ -64,7 +64,6 @@ const PREFIX_RENAMES = {
 export const NOT_RENDERED = {
   avatar: ["p-avatar-group"],
   skeleton: ["p-skeleton-animation-none"],
-  timeline: ["p-timeline-left", "p-timeline-right", "p-timeline-alternate", "p-timeline-bottom"],
   terminal: ["p-terminal-input"],
   message: [
     "p-message-content-wrapper",
@@ -132,7 +131,7 @@ export const COUNTS = {
   progressbar: [7, 0],
   progressspinner: [4, 0],
   metergroup: [17, 0],
-  timeline: [18, 12],
+  timeline: [30, 0],
   terminal: [5, 1],
   message: [25, 28],
   inlinemessage: [15, 1],
@@ -256,8 +255,9 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
-  // The progressbar CSS is shared by all frameworks (ADR-082).
-  if (key === "progressbar") return path.join(REPO, "packages/uix-styles/src/progressbar/index.ts");
+  // The progressbar and timeline CSS is shared by all frameworks (ADR-082).
+  if (key === "progressbar" || key === "timeline")
+    return path.join(REPO, `packages/uix-styles/src/${key}/index.ts`);
   return path.join(REPO, "packages", fw, "src", DIRS[key], `${DIRS[key]}-style.ts`);
 }
 

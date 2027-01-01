@@ -92,6 +92,7 @@ describe("component style modules alongside base", () => {
         "menu",
         "message",
         "stepper",
+        "timeline",
         "organizationchart",
         "paginator",
         "progressbar",

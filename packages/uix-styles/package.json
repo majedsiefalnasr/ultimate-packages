@@ -189,6 +189,11 @@
       "import": "./dist/editor/index.mjs",
       "default": "./dist/editor/index.mjs"
     },
+    "./timeline": {
+      "types": "./dist/timeline/index.d.mts",
+      "import": "./dist/timeline/index.mjs",
+      "default": "./dist/timeline/index.mjs"
+    },
     "./stepper": {
       "types": "./dist/stepper/index.d.mts",
       "import": "./dist/stepper/index.mjs",

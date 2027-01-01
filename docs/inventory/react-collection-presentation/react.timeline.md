@@ -10,7 +10,7 @@ Display-only chain of events with a marker, connector and optional opposite and 
 
 ## Framework surface
 
-UTimeline<T = unknown> renders UTimelineProps<T>: value, align left|right|top|bottom (default left), layout vertical|horizontal (default vertical), render-prop slots content, opposite and marker (each (item) => React.ReactNode) and className. Each event renders opposite, separator and content regions; the separator uses the marker render prop or a default marker div and adds a connector for every event except the last; events are keyed by index. The root class comes from cx("root", { layout, align }) but timelineStyleModule, a local {css, classes} object, reads only layout; align is accepted without a style branch. The style file records that no @ultimate/uix-styles/timeline entry exists and cites the same local precedent as messageStyleModule. UTimelineProps is exported as a type from the family index. UTimeline uses useComponentBase with componentName timeline. The root barrel and the ./timeline subpath expose the same named surface; declared dist paths do not establish publication. No component-metadata record exists for this family in this revision. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.
+UTimeline<T = unknown> (React.forwardRef exposing UTimelineHandle { getElement }) renders UTimelineProps<T>: value, align left|right|top|bottom|alternate (default left), layout vertical|horizontal (default vertical), dataKey (resolved via resolveFieldData), content/opposite/marker slots (UTimelineSlot<T>: static ReactNode or (item, index) => ReactNode), className, unstyled, pt, ptOptions, and native HTMLDivElement attributes forwarded to root. pt sections are root, event, opposite, separator, marker, connector and content, applied with createPassThrough and mergeProps. Events are keyed by the dataKey field when set, else by index, and a falsy marker result shows the default marker. timelineStyleModule holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082).
 
 ## Public exports
 
@@ -18,6 +18,10 @@ UTimeline<T = unknown> renders UTimelineProps<T>: value, align left|right|top|bo
 @ultimate/react/timeline#UTimeline
 @ultimate/react#UTimelineProps
 @ultimate/react/timeline#UTimelineProps
+@ultimate/react#UTimelineHandle
+@ultimate/react/timeline#UTimelineHandle
+@ultimate/react#UTimelineSlot
+@ultimate/react/timeline#UTimelineSlot
 
 ## Owned source and evidence
 
@@ -30,8 +34,8 @@ packages/react/src/timeline/index.ts: export { UTimeline } from "./timeline";
 packages/react/src/timeline/timeline.tsx: componentName: "timeline"
 packages/react/src/index.ts: export * from "./timeline";
 packages/react/package.json: "./timeline": {
-packages/react/src/timeline/timeline-style.ts: export const timelineStyleModule
-packages/react/src/timeline/timeline.tsx: export function UTimeline
+packages/react/src/timeline/timeline-style.ts: export const timelineStyleModule = { css: style, classes };
+packages/react/src/timeline/timeline.tsx: export const UTimeline = React.forwardRef(UTimelineInner)
 packages/react-core/src/base/component-base.ts: import { useComponentStyle } from "../styling/use-component-style";
 packages/themes/src/presets/aura/index.ts:     timeline,
 .github/workflows/ci.yml: run: pnpm run test

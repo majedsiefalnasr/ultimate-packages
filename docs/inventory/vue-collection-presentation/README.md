@@ -26,4 +26,4 @@ Run `node --test scripts/inventory/vue-collection-presentation.test.mjs` and `no
 
 ## Source observations, not repaired
 
-Data-view declares no filter and renders items as interpolated text of `itemTemplate`. Order-list and pick-list each carry their own selection, move and identity logic. Timeline accepts `align` but its style module reads only `layout`, and its events are keyed by index. These are descriptions of the present implementation, not product repairs, parity judgments or a request to change behavior.
+Data-view declares no filter and renders items as interpolated text of `itemTemplate`. Order-list and pick-list each carry their own selection, move and identity logic. Timeline takes its structural CSS from `@ultimate/uix-styles/timeline`, which branches on `align` and `layout`, and its events are keyed by `dataKey` or index (#275). These are descriptions of the present implementation, not product repairs, parity judgments or a request to change behavior.

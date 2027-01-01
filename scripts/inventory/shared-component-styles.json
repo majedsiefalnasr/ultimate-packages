@@ -260,6 +260,10 @@
         {
           "subpath": "./steps",
           "source": "packages/uix-styles/src/steps/index.ts"
+        },
+        {
+          "subpath": "./timeline",
+          "source": "packages/uix-styles/src/timeline/index.ts"
         }
       ]
     }
@@ -1545,6 +1549,37 @@
         {
           "state": "implemented",
           "behavior": "The three Steps style modules import the shared CSS from @ultimate/uix-styles/steps."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.timeline",
+      "name": "Timeline styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for vertical and horizontal timelines in Angular, React and Vue (ADR-082).",
+      "surface": "See [authored signatures and interpretation](README.md). The subpath @ultimate/uix-styles/timeline exports the named string constant style. Its CSS template uses dt('timeline.…') placeholders for the event height, marker, connector and content padding, and covers the left, right, top, bottom and alternate alignments in both layouts.",
+      "files": ["packages/uix-styles/src/timeline/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/timeline#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/timeline/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/timeline/index.ts",
+          "contains": "dt('timeline.event.marker.size')"
+        },
+        {
+          "path": "packages/uix-styles/src/timeline/index.ts",
+          "contains": ".u-timeline-bottom .u-timeline-event{flex-direction: column-reverse;}"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The Angular, React and Vue Timeline style modules import this shared style (#275)."
         }
       ]
     }

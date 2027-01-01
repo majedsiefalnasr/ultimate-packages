@@ -31,6 +31,7 @@ Scoped sample only; not platform completeness.
 - [Table styles](uixstyles.table.md)
 - [Tag styles](uixstyles.tag.md)
 - [Textarea styles](uixstyles.textarea.md)
+- [Timeline styles](uixstyles.timeline.md)
 - [ToggleSwitch styles](uixstyles.toggleswitch.md)
 - [Tooltip styles](uixstyles.tooltip.md)
 - [Virtual scroller styles](uixstyles.virtualscroller.md)
