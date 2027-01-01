@@ -6,7 +6,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Scroller API
 
-A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
+A virtual-scroll windowing component that renders only the items currently within (plus a tolerated buffer around) the visible viewport, supporting vertical, horizontal and two-axis scrolling, lazy loading, custom loaders, and programmatic scroll positioning.
 
 - Package: @ultimate/react
 - Source: packages/react/src/scroller/scroller.tsx
@@ -23,7 +23,7 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - **scrollHeight** (type string, optional): Explicit CSS height for the scroll viewport.
 - **scrollWidth** (type string, optional): Explicit CSS width for the scroll viewport.
 - **orientation** (type 'vertical' &#124; 'horizontal' &#124; 'both', optional, default 'vertical'): Scroll axis orientation.
-- **columns** (type unknown&#91;&#93;, optional): Optional column definitions for two-axis (&#96;both&#96;) orientation.
+- **columns** (type unknown&#91;&#93;, optional): Optional column definitions for horizontal and two-axis (&#96;both&#96;) orientation.
 - **delay** (type number, optional, default 0): Scroll debounce delay in milliseconds before updating the virtual window.
 - **resizeDelay** (type number, optional, default 10): ResizeObserver debounce delay in milliseconds.
 - **loaderDisabled** (type boolean, optional, default false): When true, suppresses loader rendering even if showLoader and loading are true.
@@ -34,9 +34,9 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - **inline** (type boolean, optional, default false): Enables inline content layout mode.
 - **autoSize** (type boolean, optional, default false): Shrinks viewport dimensions to fit content when smaller than configured scrollHeight/scrollWidth.
 - **tabIndex** (type number, optional, default 0): Tab order index for the root scroll container.
-- **trackBy** (type (index: number, item: unknown) =&#62; string &#124; number, optional): Custom tracking function returning a stable key for each rendered item.
-- **loaderTemplate** (type (options: UScrollerLoaderOptions) =&#62; ReactNode, optional): Custom renderer for each loader row while loading.
-- **loadingIconTemplate** (type (options: &#123; iconClass: string &#125;) =&#62; ReactNode, optional): Custom renderer for the built-in loader mask icon.
+- **trackBy** (type (index: number, item: unknown) =&#62; unknown, optional): Custom tracking function returning a stable key for each rendered item.
+- **loaderTemplate** (type (options: UScrollerItemOptions) =&#62; ReactNode, optional): Custom renderer for each loader row while loading.
+- **loadingIconTemplate** (type () =&#62; ReactNode, optional): Custom renderer for the built-in loader mask icon.
 - **unstyled** (type boolean, optional, default false): Disables built-in Ultimate CSS classes when true.
 - **pt** (type Record&#60;string, unknown&#62;, optional): Pass-through attributes for internal DOM sections.
 - **ptOptions** (type Record&#60;string, unknown&#62;, optional): Configuration options for pass-through merging.

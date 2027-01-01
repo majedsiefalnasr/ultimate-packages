@@ -12,7 +12,7 @@ export const SCROLLER_METADATA: ComponentMetadata = {
   name: "Scroller",
   category: "Data",
   description:
-    "A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.",
+    "A virtual-scroll windowing component that renders only the items currently within (plus a tolerated buffer around) the visible viewport, supporting vertical, horizontal and two-axis scrolling, lazy loading, custom loaders, and programmatic scroll positioning.",
   schemaVersion: SCHEMA_VERSION,
   metadataVersion: 1,
   packages: {
@@ -120,7 +120,8 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           type: "unknown[] | undefined",
           default: "undefined",
           required: false,
-          description: "Optional column definitions for two-axis (`both`) orientation.",
+          description:
+            "Optional column definitions for horizontal and two-axis (`both`) orientation.",
         },
         {
           name: "delay",
@@ -191,7 +192,7 @@ export const SCROLLER_METADATA: ComponentMetadata = {
         },
         {
           name: "tabindex",
-          type: "number",
+          type: "number | undefined",
           default: "0",
           required: false,
           description: "Tab order index for the root scroll container.",
@@ -295,7 +296,8 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           name: "columns",
           type: "unknown[]",
           required: false,
-          description: "Optional column definitions for two-axis (`both`) orientation.",
+          description:
+            "Optional column definitions for horizontal and two-axis (`both`) orientation.",
         },
         {
           name: "delay",
@@ -373,19 +375,19 @@ export const SCROLLER_METADATA: ComponentMetadata = {
         },
         {
           name: "trackBy",
-          type: "(index: number, item: unknown) => string | number",
+          type: "(index: number, item: unknown) => unknown",
           required: false,
           description: "Custom tracking function returning a stable key for each rendered item.",
         },
         {
           name: "loaderTemplate",
-          type: "(options: UScrollerLoaderOptions) => ReactNode",
+          type: "(options: UScrollerItemOptions) => ReactNode",
           required: false,
           description: "Custom renderer for each loader row while loading.",
         },
         {
           name: "loadingIconTemplate",
-          type: "(options: { iconClass: string }) => ReactNode",
+          type: "() => ReactNode",
           required: false,
           description: "Custom renderer for the built-in loader mask icon.",
         },
@@ -469,7 +471,7 @@ export const SCROLLER_METADATA: ComponentMetadata = {
         {
           name: "loading",
           type: "Boolean",
-          default: "false",
+          default: "undefined",
           required: false,
           description:
             "When true, sets aria-busy on the root element and displays the loader when showLoader is also true and loaderDisabled is false.",
@@ -485,14 +487,14 @@ export const SCROLLER_METADATA: ComponentMetadata = {
         {
           name: "scrollHeight",
           type: "String",
-          default: "null",
+          default: "undefined",
           required: false,
           description: "Explicit CSS height for the scroll viewport.",
         },
         {
           name: "scrollWidth",
           type: "String",
-          default: "null",
+          default: "undefined",
           required: false,
           description: "Explicit CSS width for the scroll viewport.",
         },
@@ -508,7 +510,8 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           type: "Array",
           default: "null",
           required: false,
-          description: "Optional column definitions for two-axis (`both`) orientation.",
+          description:
+            "Optional column definitions for horizontal and two-axis (`both`) orientation.",
         },
         {
           name: "delay",
@@ -587,7 +590,7 @@ export const SCROLLER_METADATA: ComponentMetadata = {
         {
           name: "trackBy",
           type: "Function",
-          default: "null",
+          default: "undefined",
           required: false,
           description: "Custom tracking function returning a stable key for each rendered item.",
         },

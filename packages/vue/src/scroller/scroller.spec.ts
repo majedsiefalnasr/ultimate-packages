@@ -595,4 +595,98 @@ describe("UScroller Phase 4 gap features", () => {
     expect(wrapper.find(".u-scroller-loader").exists()).toBe(false);
     expect((wrapper.emitted("lazy-load")!.at(-1)![0] as { first: number }).first).toBe(20);
   });
+
+  it("clears the debounce loader when loading is explicitly false with lazy", async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(UScroller, {
+      props: {
+        items: Array.from({ length: 100 }, (_, i) => i),
+        itemSize: 20,
+        lazy: true,
+        loading: false,
+        showLoader: true,
+        delay: 50,
+        resizeDelay: 0,
+      },
+    });
+    const root = wrapper.element as HTMLElement;
+    mockViewportHeight(root, 100);
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    await wrapper.vm.$nextTick();
+
+    Object.defineProperty(root, "scrollTop", { value: 200, writable: true, configurable: true });
+    await wrapper.trigger("scroll");
+    expect(wrapper.find(".u-scroller-loader").exists()).toBe(true);
+
+    vi.advanceTimersByTime(50);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find(".u-scroller-loader").exists()).toBe(false);
+  });
+
+  it("debounces ResizeObserver updates when resizeDelay > 0", async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(UScroller, {
+      props: {
+        items: Array.from({ length: 100 }, (_, i) => i),
+        itemSize: 20,
+        resizeDelay: 40,
+      },
+    });
+    const root = wrapper.element as HTMLElement;
+    let height = 100;
+    Object.defineProperty(root, "offsetHeight", { get: () => height, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    vi.advanceTimersByTime(40);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.attributes("data-num-items-in-viewport")).toBe("5");
+
+    height = 200;
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    await wrapper.vm.$nextTick();
+    expect(wrapper.attributes("data-num-items-in-viewport")).toBe("5");
+
+    vi.advanceTimersByTime(40);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.attributes("data-num-items-in-viewport")).toBe("10");
+  });
+
+  it("keeps items anchored from index 0 in appendOnly mode and invokes trackBy", async () => {
+    const trackBy = vi.fn((_: number, item: unknown) => (item as { id: string }).id);
+    const wrapper = mount(UScroller, {
+      props: {
+        items: Array.from({ length: 50 }, (_, i) => ({ id: `row-${i}`, label: `Item ${i}` })),
+        itemSize: 20,
+        appendOnly: true,
+        trackBy,
+        resizeDelay: 0,
+      },
+    });
+    const root = wrapper.element as HTMLElement;
+    mockViewportHeight(root, 100);
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    await wrapper.vm.$nextTick();
+
+    Object.defineProperty(root, "scrollTop", { value: 200, writable: true, configurable: true });
+    await wrapper.trigger("scroll");
+    await wrapper.vm.$nextTick();
+
+    const content = wrapper.find(".u-scroller-content").element as HTMLElement;
+    const renderedItems = wrapper.findAll("[data-u-scroller-item]");
+    expect(content.style.transform).toBe("translate3d(0px, 0px, 0px)");
+    const vm = wrapper.vm as unknown as { getRenderedRange: () => { last: number } };
+    expect(renderedItems.length).toBe(vm.getRenderedRange().last);
+    expect(trackBy).toHaveBeenCalled();
+  });
 });

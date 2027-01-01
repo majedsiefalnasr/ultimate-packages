@@ -497,8 +497,8 @@ export const UScroller = React.forwardRef<UScrollerHandle, UScrollerProps>(
         if (showLoader && !loaderDisabled && isNewPosition()) setDLoading(true);
         if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
         scrollTimeoutRef.current = setTimeout(() => {
-          const requested = updateScrollRange();
-          if (!requested || loading === undefined) setDLoading(false);
+          updateScrollRange();
+          setDLoading(false);
         }, delay);
       } else {
         updateScrollRange();
@@ -533,22 +533,20 @@ export const UScroller = React.forwardRef<UScrollerHandle, UScrollerProps>(
           : columns
       : undefined;
 
-    const getItemOptions = (index: number): UScrollerItemOptions => ({
+    const createOptions = (index: number, count: number): UScrollerItemOptions => ({
       index,
-      count: items.length,
+      count,
       first: index === 0,
-      last: index === items.length - 1,
+      last: index === count - 1,
       even: index % 2 === 0,
       odd: index % 2 !== 0,
     });
 
+    const getItemOptions = (index: number): UScrollerItemOptions =>
+      createOptions(index, items.length);
+
     const getLoaderOptions = (index: number): UScrollerItemOptions => ({
-      index,
-      count: loaderCount,
-      first: index === 0,
-      last: index === loaderCount - 1,
-      even: index % 2 === 0,
-      odd: index % 2 !== 0,
+      ...createOptions(index, loaderCount),
       ...(isBoth ? { numCols: numColsInViewport } : {}),
     });
 
@@ -563,10 +561,8 @@ export const UScroller = React.forwardRef<UScrollerHandle, UScrollerProps>(
         ? {}
         : {
             transform: calculateContentTranslate(
-              firstRowState,
-              firstColState,
-              sizes.rows,
-              sizes.cols,
+              { rows: firstRowState, cols: firstColState },
+              sizes,
               orientation,
               appendOnly
             ),

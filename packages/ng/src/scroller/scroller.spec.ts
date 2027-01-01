@@ -770,6 +770,105 @@ describe("UScroller Phase 4 gap features", () => {
     fixture.detectChanges();
     expect(root.classList.contains("u-scroller")).toBe(false);
   });
+
+  it("clears the debounce loader when loading is explicitly false with lazy", async () => {
+    vi.useFakeTimers();
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput(
+      "items",
+      Array.from({ length: 100 }, (_, i) => i)
+    );
+    fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("lazy", true);
+    fixture.componentRef.setInput("loading", false);
+    fixture.componentRef.setInput("showLoader", true);
+    fixture.componentRef.setInput("delay", 50);
+    fixture.componentRef.setInput("resizeDelay", 0);
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    fixture.detectChanges();
+
+    Object.defineProperty(root, "scrollTop", { value: 200, writable: true, configurable: true });
+    root.dispatchEvent(new Event("scroll"));
+    fixture.detectChanges();
+    expect(root.querySelector(".u-scroller-loader")).not.toBeNull();
+
+    vi.advanceTimersByTime(50);
+    fixture.detectChanges();
+    expect(root.querySelector(".u-scroller-loader")).toBeNull();
+    await Promise.resolve();
+  });
+
+  it("debounces ResizeObserver updates when resizeDelay > 0", () => {
+    vi.useFakeTimers();
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput(
+      "items",
+      Array.from({ length: 100 }, (_, i) => i)
+    );
+    fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("resizeDelay", 40);
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    let height = 100;
+    Object.defineProperty(root, "offsetHeight", { get: () => height, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    vi.advanceTimersByTime(40);
+    fixture.detectChanges();
+    expect(root.getAttribute("data-num-items-in-viewport")).toBe("5");
+
+    height = 200;
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    fixture.detectChanges();
+    expect(root.getAttribute("data-num-items-in-viewport")).toBe("5");
+
+    vi.advanceTimersByTime(40);
+    fixture.detectChanges();
+    expect(root.getAttribute("data-num-items-in-viewport")).toBe("10");
+  });
+
+  it("keeps items anchored from index 0 in appendOnly mode and invokes trackBy", () => {
+    const trackBy = vi.fn((_: number, item: unknown) => (item as { id: string }).id);
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput(
+      "items",
+      Array.from({ length: 50 }, (_, i) => ({ id: `row-${i}`, label: `Item ${i}` }))
+    );
+    fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("appendOnly", true);
+    fixture.componentRef.setInput("trackBy", trackBy);
+    fixture.componentRef.setInput("resizeDelay", 0);
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    fixture.detectChanges();
+
+    Object.defineProperty(root, "scrollTop", { value: 200, writable: true, configurable: true });
+    root.dispatchEvent(new Event("scroll"));
+    fixture.detectChanges();
+
+    const content = root.querySelector(".u-scroller-content") as HTMLElement;
+    const renderedItems = root.querySelectorAll("[data-u-scroller-item]");
+    expect(content.style.transform).toBe("translate3d(0px, 0px, 0px)");
+    expect(renderedItems[0]?.textContent?.trim()).toBe("[object Object]");
+    expect(renderedItems.length).toBe(fixture.componentInstance.getRenderedRange().last);
+    expect(trackBy).toHaveBeenCalled();
+  });
 });
 
 describe("UScroller SSR safety (GAP-080)", () => {

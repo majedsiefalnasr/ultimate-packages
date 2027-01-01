@@ -147,11 +147,6 @@ export default {
     resolvedItemSize() {
       return resolveItemSize(this.itemSize, this.orientation);
     },
-    resolvedNumToleratedItems() {
-      return this.numToleratedItems !== null
-        ? this.numToleratedItems
-        : Math.ceil(this.activeNumItemsInViewport / 2);
-    },
     activeNumItemsInViewport() {
       return this.isHorizontal ? this.numColsInViewport : this.numItemsInViewport;
     },
@@ -242,10 +237,8 @@ export default {
       if (this.disabled || this.inline) return {};
       return {
         transform: calculateContentTranslate(
-          this.first,
-          this.firstCol,
-          this.resolvedItemSize.rows,
-          this.resolvedItemSize.cols,
+          { rows: this.first, cols: this.firstCol },
+          this.resolvedItemSize,
           this.orientation,
           this.appendOnly
         ),
@@ -424,10 +417,8 @@ export default {
         }
         if (this.scrollTimeout) clearTimeout(this.scrollTimeout);
         this.scrollTimeout = setTimeout(() => {
-          const requested = this.updateScrollRange();
-          if (!requested || this.loading === undefined) {
-            this.dLoading = false;
-          }
+          this.updateScrollRange();
+          this.dLoading = false;
         }, this.delay);
       } else {
         this.updateScrollRange();
@@ -583,18 +574,7 @@ export default {
     getItemKey(index, value) {
       return this.trackBy ? this.trackBy(index, value) : index;
     },
-    getItemOptions(index) {
-      return {
-        index,
-        count: this.items.length,
-        first: index === 0,
-        last: index === this.items.length - 1,
-        even: index % 2 === 0,
-        odd: index % 2 !== 0,
-      };
-    },
-    getLoaderOptions(index) {
-      const count = this.loaderIndices.length;
+    createOptions(index, count) {
       return {
         index,
         count,
@@ -602,6 +582,14 @@ export default {
         last: index === count - 1,
         even: index % 2 === 0,
         odd: index % 2 !== 0,
+      };
+    },
+    getItemOptions(index) {
+      return this.createOptions(index, this.items.length);
+    },
+    getLoaderOptions(index) {
+      return {
+        ...this.createOptions(index, this.loaderIndices.length),
         ...(this.isBoth ? { numCols: this.numColsInViewport } : {}),
       };
     },

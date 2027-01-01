@@ -1013,7 +1013,7 @@ A floating button that appears after the user scrolls and scrolls back to the to
 
 ## Scroller
 Category: Data
-A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
+A virtual-scroll windowing component that renders only the items currently within (plus a tolerated buffer around) the visible viewport, supporting vertical, horizontal and two-axis scrolling, lazy loading, custom loaders, and programmatic scroll positioning.
 ### ng API
 - `items`: unknown[]
 - `itemSize`: number | number[]
@@ -1037,7 +1037,7 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 - `appendOnly`: boolean
 - `inline`: boolean
 - `autoSize`: boolean
-- `tabindex`: number
+- `tabindex`: number | undefined
 - `trackBy`: (index: number, item: unknown) => unknown
 - event `onLazyLoad` (output)
 - event `onScroll` (output)

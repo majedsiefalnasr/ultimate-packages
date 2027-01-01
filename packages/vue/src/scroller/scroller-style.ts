@@ -1,61 +1,10 @@
 import { style as virtualscrollerStyle } from "@ultimate/uix-styles/virtualscroller";
 
-const css = /*css*/ `
-    ${virtualscrollerStyle}
-
-    .u-scroller {
-        position: relative;
-        overflow: auto;
-        contain: strict;
-        transform: translateZ(0);
-        will-change: scroll-position;
-        outline: 0 none;
-    }
-    .u-scroller-content {
-        position: absolute;
-        top: 0;
-        left: 0;
-        min-height: 100%;
-        min-width: 100%;
-        will-change: transform;
-    }
-    .u-scroller-spacer {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 1px;
-        width: 1px;
-        transform-origin: 0 0;
-        pointer-events: none;
-    }
-    .u-scroller-loader {
-        position: sticky;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-    }
-    .u-scroller-loader-mask {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .u-scroller-loading > .u-scroller-content,
-    .u-scroller-content-loading {
-        transform: none !important;
-        min-height: 0;
-        position: sticky;
-    }
-    .u-scroller-inline .u-scroller-content {
-        position: static;
-    }
-    .u-scroller-horizontal > .u-scroller-content {
-        display: flex;
-    }
-    .u-scroller-row {
-        display: flex;
-    }
-`;
+/**
+ * `UBaseComponent`-shaped style module for `UScroller`. Consumes the shared
+ * `@ultimate/uix-styles/virtualscroller` stylesheet (ADR-082).
+ */
+const css = virtualscrollerStyle;
 
 const classes = {
   root: (params?: Record<string, unknown>) => [

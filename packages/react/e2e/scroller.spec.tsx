@@ -71,6 +71,7 @@ test.describe("React/Scroller", () => {
     await page.goto(storyUrl("react-scroller--loading"));
     const root = page.locator(".u-scroller");
     await expect(root).toHaveAttribute("aria-busy", "true");
+    await expect(page.locator(".u-scroller-loader")).toBeAttached();
   });
 
   test("Loading story: visual regression", async ({ page }) => {
@@ -133,6 +134,15 @@ test.describe("React/Scroller", () => {
     const hBox = await hRoot.boundingBox();
     expect(hBox?.width).toBeCloseTo(400, 0);
     await expect(page.locator(".u-scroller-spacer")).toHaveCSS("width", "8000px");
+    await hRoot.evaluate((el) => {
+      el.scrollLeft = 400;
+      el.dispatchEvent(new Event("scroll"));
+    });
+    await expect
+      .poll(() =>
+        page.locator(".u-scroller-content").evaluate((el) => (el as HTMLElement).style.transform)
+      )
+      .toMatch(/translate3d\([1-9]\d*px, 0px, 0px\)/);
 
     await page.goto(storyUrl("react-scroller--both-axes"));
     const bRoot = page.locator(".u-scroller");
@@ -143,6 +153,16 @@ test.describe("React/Scroller", () => {
     const bSpacer = page.locator(".u-scroller-spacer");
     await expect(bSpacer).toHaveCSS("height", "1500px");
     await expect(bSpacer).toHaveCSS("width", "1600px");
+    await bRoot.evaluate((el) => {
+      el.scrollTop = 150;
+      el.scrollLeft = 320;
+      el.dispatchEvent(new Event("scroll"));
+    });
+    await expect
+      .poll(() =>
+        page.locator(".u-scroller-content").evaluate((el) => (el as HTMLElement).style.transform)
+      )
+      .toMatch(/translate3d\([1-9]\d*px, [1-9]\d*px, 0px\)/);
   });
 
   test("AutoSize story: shrinks viewport height to fit small content (Row 21)", async ({

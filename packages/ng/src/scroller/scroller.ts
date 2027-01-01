@@ -147,7 +147,7 @@ export interface UScrollerLazyLoadEvent {
               "
             ></ng-container>
           } @else if (isBoth && !hasColumns) {
-            @for (row of visibleGridRows(); track trackRow(row.index, row.value)) {
+            @for (row of visibleGridRows(); track trackItem(row.index, row.value)) {
               <div
                 data-u-scroller-row
                 [class]="cx('row')"
@@ -257,7 +257,7 @@ export class UScroller extends UBaseComponent implements AfterViewInit, OnDestro
       const itemsLen = this.items().length;
       const loading = this.loading();
       const autoSize = this.autoSize();
-      if (this.initialized && autoSize && !loading && itemsLen >= 0) {
+      if (this.initialized && autoSize && !loading && itemsLen > 0) {
         untracked(() => this.scheduleAutoSize());
       }
     });
@@ -455,10 +455,8 @@ export class UScroller extends UBaseComponent implements AfterViewInit, OnDestro
       }
       if (this.scrollTimeout) clearTimeout(this.scrollTimeout);
       this.scrollTimeout = setTimeout(() => {
-        const requested = this.updateScrollRange();
-        if (!requested || this.loading() === undefined) {
-          this._dLoading.set(false);
-        }
+        this.updateScrollRange();
+        this._dLoading.set(false);
       }, delay);
     } else {
       this.updateScrollRange();
@@ -570,12 +568,6 @@ export class UScroller extends UBaseComponent implements AfterViewInit, OnDestro
     return this.isHorizontal ? this.numColsInViewport : this.numRowsInViewport;
   }
 
-  protected get resolvedNumToleratedItems(): number {
-    const explicit = this.numToleratedItems();
-    if (explicit !== undefined) return explicit;
-    return Math.ceil(this.activeNumItemsInViewport / 2);
-  }
-
   protected get lastRow(): number {
     const liveItems = this.items();
     if (!liveItems) return 0;
@@ -646,10 +638,8 @@ export class UScroller extends UBaseComponent implements AfterViewInit, OnDestro
     }
     return {
       transform: calculateContentTranslate(
-        this._firstRow(),
-        this._firstCol(),
-        this.resolvedItemSize.rows,
-        this.resolvedItemSize.cols,
+        { rows: this._firstRow(), cols: this._firstCol() },
+        this.resolvedItemSize,
         this.orientation(),
         this.appendOnly()
       ),
@@ -757,13 +747,7 @@ export class UScroller extends UBaseComponent implements AfterViewInit, OnDestro
     return fn ? fn(index, value) : index;
   }
 
-  protected trackRow(index: number, value: unknown): unknown {
-    const fn = this.trackBy();
-    return fn ? fn(index, value) : index;
-  }
-
-  protected getItemOptions(index: number): UScrollerItemOptions {
-    const count = this.items().length;
+  private createOptions(index: number, count: number): UScrollerItemOptions {
     return {
       index,
       count,
@@ -774,15 +758,13 @@ export class UScroller extends UBaseComponent implements AfterViewInit, OnDestro
     };
   }
 
+  protected getItemOptions(index: number): UScrollerItemOptions {
+    return this.createOptions(index, this.items().length);
+  }
+
   protected getLoaderOptions(index: number): UScrollerItemOptions {
-    const count = this.loaderIndices.length;
     return {
-      index,
-      count,
-      first: index === 0,
-      last: index === count - 1,
-      even: index % 2 === 0,
-      odd: index % 2 !== 0,
+      ...this.createOptions(index, this.loaderIndices.length),
       ...(this.isBoth ? { numCols: this.numColsInViewport } : {}),
     };
   }

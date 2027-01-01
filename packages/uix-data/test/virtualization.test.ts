@@ -92,20 +92,20 @@ describe("calculateScrollInViewPosition", () => {
 
 describe("calculateContentTranslate", () => {
   it("translates along active axes only", () => {
-    expect(calculateContentTranslate(3, 2, 40, 100, "vertical", false)).toBe(
-      "translate3d(0px, 120px, 0px)"
-    );
-    expect(calculateContentTranslate(3, 2, 40, 100, "horizontal", false)).toBe(
-      "translate3d(200px, 0px, 0px)"
-    );
-    expect(calculateContentTranslate(3, 2, 40, 100, "both", false)).toBe(
-      "translate3d(200px, 120px, 0px)"
-    );
+    expect(
+      calculateContentTranslate({ rows: 3, cols: 2 }, { rows: 40, cols: 100 }, "vertical", false)
+    ).toBe("translate3d(0px, 120px, 0px)");
+    expect(
+      calculateContentTranslate({ rows: 3, cols: 2 }, { rows: 40, cols: 100 }, "horizontal", false)
+    ).toBe("translate3d(200px, 0px, 0px)");
+    expect(
+      calculateContentTranslate({ rows: 3, cols: 2 }, { rows: 40, cols: 100 }, "both", false)
+    ).toBe("translate3d(200px, 120px, 0px)");
   });
 
   it("keeps translate at origin in appendOnly mode", () => {
-    expect(calculateContentTranslate(10, 5, 40, 100, "both", true)).toBe(
-      "translate3d(0px, 0px, 0px)"
-    );
+    expect(
+      calculateContentTranslate({ rows: 10, cols: 5 }, { rows: 40, cols: 100 }, "both", true)
+    ).toBe("translate3d(0px, 0px, 0px)");
   });
 });

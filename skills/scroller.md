@@ -42,7 +42,7 @@ frameworks: [ng, react, vue]
 - `appendOnly`: boolean (default: false)
 - `inline`: boolean (default: false)
 - `autoSize`: boolean (default: false)
-- `tabindex`: number (default: 0)
+- `tabindex`: number | undefined (default: 0)
 - `trackBy`: (index: number, item: unknown) => unknown (default: undefined)
 
 ### ng events
@@ -73,9 +73,9 @@ frameworks: [ng, react, vue]
 - `inline`: boolean (default: false)
 - `autoSize`: boolean (default: false)
 - `tabIndex`: number (default: 0)
-- `trackBy`: (index: number, item: unknown) => string | number
-- `loaderTemplate`: (options: UScrollerLoaderOptions) => ReactNode
-- `loadingIconTemplate`: (options: { iconClass: string }) => ReactNode
+- `trackBy`: (index: number, item: unknown) => unknown
+- `loaderTemplate`: (options: UScrollerItemOptions) => ReactNode
+- `loadingIconTemplate`: () => ReactNode
 - `unstyled`: boolean (default: false)
 - `pt`: Record<string, unknown>
 - `ptOptions`: Record<string, unknown>
@@ -92,10 +92,10 @@ frameworks: [ng, react, vue]
 - `itemSize`: Number | Array (default: 0)
 - `numToleratedItems`: Number (default: null)
 - `disabled`: Boolean (default: false)
-- `loading`: Boolean (default: false)
+- `loading`: Boolean (default: undefined)
 - `lazy`: Boolean (default: false)
-- `scrollHeight`: String (default: null)
-- `scrollWidth`: String (default: null)
+- `scrollHeight`: String (default: undefined)
+- `scrollWidth`: String (default: undefined)
 - `orientation`: String (default: 'vertical')
 - `columns`: Array (default: null)
 - `delay`: Number (default: 0)
@@ -108,7 +108,7 @@ frameworks: [ng, react, vue]
 - `inline`: Boolean (default: false)
 - `autoSize`: Boolean (default: false)
 - `tabindex`: Number (default: 0)
-- `trackBy`: Function (default: null)
+- `trackBy`: Function (default: undefined)
 
 ### vue events
 

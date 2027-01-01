@@ -93,15 +93,13 @@ export function calculateScrollInViewPosition(
  * In `appendOnly` mode, rendered items remain anchored from index 0.
  */
 export function calculateContentTranslate(
-  firstRows: number,
-  firstCols: number,
-  itemSizeRows: number,
-  itemSizeCols: number,
+  first: ScrollerAxisSize,
+  itemSize: ScrollerAxisSize,
   orientation: ScrollerOrientation,
   appendOnly: boolean
 ): string {
   if (appendOnly) return "translate3d(0px, 0px, 0px)";
-  const x = orientation === "vertical" ? 0 : firstCols * itemSizeCols;
-  const y = orientation === "horizontal" ? 0 : firstRows * itemSizeRows;
+  const x = orientation === "vertical" ? 0 : first.cols * itemSize.cols;
+  const y = orientation === "horizontal" ? 0 : first.rows * itemSize.rows;
   return `translate3d(${x}px, ${y}px, 0px)`;
 }
