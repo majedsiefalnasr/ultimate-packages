@@ -1,85 +1,48 @@
-import { Directive, booleanAttribute, inject, input } from "@angular/core";
-import { isPlatformBrowser } from "@angular/common";
 import {
-  getOuterHeight,
-  getOuterWidth,
-  getViewport,
-  getWindowScrollLeft,
-  getWindowScrollTop,
-} from "@ultimate/uix-utils/dom";
+  Directive,
+  EmbeddedViewRef,
+  TemplateRef,
+  ViewContainerRef,
+  booleanAttribute,
+  inject,
+  input,
+  numberAttribute,
+} from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
+import { alignTooltip, setAttributes, type TooltipSide } from "@ultimate/uix-utils/dom";
 import { ZIndex } from "@ultimate/uix-utils/zindex";
 import { ComponentIdGenerator, UBaseComponent } from "@ultimate/ng-core";
 import { tooltipStyleModule } from "./tooltip-style";
 
+const SIDES: TooltipSide[] = ["top", "bottom", "left", "right"];
+
 /**
- * Ultimate-owned adaptation of PrimeNG's `Tooltip` directive (see
- * `.vendor-extracted/ng/tooltip/tooltip.ts`). Shows advisory content next to
- * its host element on hover/focus.
+ * Ultimate-owned adaptation of PrimeNG 21.1.9's `pTooltip` directive (real
+ * source: `packages/primeng/src/tooltip/tooltip.ts`).
  *
- * Deliberately excludes upstream's much larger prop surface —
- * `tooltipEvent`/`positionStyle`/`tooltipStyleClass`/`tooltipZIndex`/
- * `escape`/`showDelay`/`hideDelay`/`life`/`positionTop`/`positionLeft`/
- * `autoHide`/`fitContent`/`hideOnEscape`/`showOnEllipsis`/`tooltipOptions`/
- * `appendTo`, its `TemplateRef` content type, its touch/click/document-escape/
- * scroll/resize listener wiring, its `ConnectedOverlayScrollHandler`, its
- * `p-dialog` ancestor special-case, and its ellipsis-detection gate — none of
- * these appear in this task's Interfaces section, which defines a smaller,
- * spec-mandated signal-input surface: `uTooltip` (text), `uTooltipPosition`,
- * `uTooltipDisabled`. A future task needing delay/appendTo/escape support
- * can extend this directive's input surface then.
+ * The trigger event defaults to `"both"` (hover and focus), where PrimeNG
+ * defaults to `"hover"` (ADR-118). The host's `aria-describedby` gets the
+ * tooltip id while the tooltip is shown, which PrimeNG does not do.
  *
- * DISCREPANCY (brief vs. real extracted source): upstream's `align()` tries
- * up to 4 positions in a priority order (e.g. `top` falls back to
- * `bottom`/`right`/`left` if the first choice is out of viewport bounds, via
- * its own `isOutOfBounds()`/`getHostOffset()`/`preAlign()` helpers). This
- * task's brief (Step 5) only asks to "position it ... relative to the host
- * element per the input `uTooltipPosition`" — a single fixed position, no
- * fallback search — and `UTooltipOptions` (Task 10) only has a plain
- * `position` field with no fallback-order concept. Adapted to the brief's
- * simpler, explicit single-position contract rather than porting upstream's
- * 4-way fallback search. `getViewport()` is still used (per this task's
- * Interfaces section) for a horizontal clamp only — `align()` never lets the
- * tooltip render left of `0` or past the viewport's right edge. Vertical
- * clamping/repositioning (upstream's true out-of-bounds fallback, e.g.
- * flipping `top` to `bottom` when there's no room above the host) is NOT
- * implemented, since that reposition logic is inseparable from upstream's
- * fallback-search mechanism this task deliberately excludes.
+ * Pass-through uses the base `pt`/`ptOptions` inputs with the `root`, `arrow`
+ * and `text` sections, instead of PrimeNG's `pTooltipPT`.
  *
- * Z-index: upstream calls `ZIndexUtils.set('tooltip', this.container,
- * this.config.zIndex.tooltip)` (a global-config-driven base). This project's
- * `@ultimate/uix-utils` equivalent is the `ZIndex` singleton (`ZIndex.set(key,
- * element, baseZIndex)` / `ZIndex.clear(element)` — see
- * `packages/ng-core/src/overlay/overlay.ts` for the established call
- * pattern), used here with key `"tooltip"` and a literal base of `1100`
- * (above `UOverlay`'s `1000` overlay base, matching PrimeNG's own tokens.css
- * default stacking order where `--u-tooltip-z-index` sits above
- * `--u-overlay-z-index`) since `UltimateConfig` (Task 4's scoped-down
- * config) has no `zIndex` sub-config to read from.
+ * `uTooltipEscape="false"` renders the string as raw HTML. Only use it with
+ * content you trust.
  *
- * All DOM creation is guarded behind `isPlatformBrowser()` per the SSR
- * requirement (matching upstream's own `onAfterViewInit` guard and this
- * project's established `URipple`/`UOverlay` pattern).
- *
- * BREAKING CHANGE — requires `ComponentIdGenerator`: this directive injects
- * `ComponentIdGenerator` (from `@ultimate/ng-core`) to generate its
- * floating container's `id` in an SSR-deterministic way (GAP-006 fix,
- * Blueprint Completion 2026-09-13). The consuming application MUST provide
- * `ComponentIdGenerator` at bootstrap — same requirement `UDialog` already
- * documents and enforces, see `packages/ng/src/dialog/dialog.ts`.
- * `aria-describedby` is set on the host element while the tooltip is
- * visible, merging with (not replacing) any pre-existing token list, and
- * restored to its exact pre-show value on hide (including on destroy while
- * still visible) — mirroring `packages/react/src/tooltip/tooltip.tsx`'s
- * already-shipped merge/restore behavior for the same problem.
+ * Not ported: `life`, `positionStyle`, `positionTop`/`positionLeft`,
+ * `tooltipStyleClass`, the `tooltipOptions` object, touch events, and hiding on
+ * window resize or scroll.
  */
 @Directive({
   selector: "[uTooltip]",
   standalone: true,
   host: {
-    "(mouseenter)": "show()",
-    "(mouseleave)": "hide()",
-    "(focus)": "show()",
-    "(blur)": "hide()",
+    "(mouseenter)": "activate('hover')",
+    "(mouseleave)": "onMouseLeave($event)",
+    "(click)": "deactivate('hover')",
+    "(focus)": "activate('focus')",
+    "(blur)": "deactivate('focus')",
   },
 })
 export class UTooltip extends UBaseComponent {
@@ -87,34 +50,138 @@ export class UTooltip extends UBaseComponent {
   protected override readonly styleModule = tooltipStyleModule;
 
   /** Content of the tooltip. */
-  uTooltip = input<string>();
-  /** Position of the tooltip. */
-  uTooltipPosition = input<"top" | "bottom" | "left" | "right">("top");
+  uTooltip = input<string | TemplateRef<unknown>>();
+  /** Preferred side. Another side is used when this one leaves the viewport. */
+  uTooltipPosition = input<TooltipSide>("top");
+  /** Events that show the tooltip. */
+  uTooltipEvent = input<"hover" | "focus" | "both">("both");
+  /** Delay before showing, in milliseconds. */
+  uTooltipShowDelay = input(0, { transform: numberAttribute });
+  /** Delay before hiding, in milliseconds. */
+  uTooltipHideDelay = input(0, { transform: numberAttribute });
+  /** When false, a string is rendered as raw HTML. */
+  uTooltipEscape = input(true, { transform: booleanAttribute });
+  /** When false, the tooltip stays open while the pointer is over it. */
+  uTooltipAutoHide = input(true, { transform: booleanAttribute });
+  /** Hides the tooltip on the Escape key. */
+  uTooltipHideOnEscape = input(true, { transform: booleanAttribute });
+  /** Element the tooltip is appended to. `"target"` is the host element. */
+  uTooltipAppendTo = input<"body" | "target" | HTMLElement>("body");
+  /** `"auto"` stacks with the other overlays; a number sets `z-index` as is. */
+  uTooltipZIndex = input<"auto" | number>("auto");
+  /** Sizes the tooltip to its content. */
+  uTooltipFitContent = input(true, { transform: booleanAttribute });
+  /** Shows the tooltip only when the host's content is truncated. */
+  uTooltipShowOnEllipsis = input(false, { transform: booleanAttribute });
   /** When present, it specifies that the tooltip should be disabled. */
   uTooltipDisabled = input(false, { transform: booleanAttribute });
 
   private readonly idGenerator = inject(ComponentIdGenerator);
+  private readonly viewContainer = inject(ViewContainerRef);
   private container: HTMLElement | null = null;
+  private contentView: EmbeddedViewRef<unknown> | null = null;
   private describedById: string | null = null;
+  private unlistenEscape: (() => void) | null = null;
+  private showTimer?: ReturnType<typeof setTimeout>;
+  private hideTimer?: ReturnType<typeof setTimeout>;
 
-  protected show(): void {
+  protected activate(trigger: "hover" | "focus"): void {
+    if (!this.listensTo(trigger)) {
+      return;
+    }
+    this.clearTimers();
+    const delay = this.uTooltipShowDelay();
+    if (delay) {
+      this.showTimer = setTimeout(() => this.show(), delay);
+    } else {
+      this.show();
+    }
+  }
+
+  protected deactivate(trigger: "hover" | "focus"): void {
+    if (!this.listensTo(trigger)) {
+      return;
+    }
+    this.clearTimers();
+    const delay = this.uTooltipHideDelay();
+    if (delay) {
+      this.hideTimer = setTimeout(() => this.hide(), delay);
+    } else {
+      this.hide();
+    }
+  }
+
+  protected onMouseLeave(event: MouseEvent): void {
+    if (!this.uTooltipAutoHide() && this.container?.contains(event.relatedTarget as Node | null)) {
+      return;
+    }
+    this.deactivate("hover");
+  }
+
+  private listensTo(trigger: "hover" | "focus"): boolean {
+    const event = this.uTooltipEvent();
+    return event === "both" || event === trigger;
+  }
+
+  private clearTimers(): void {
+    clearTimeout(this.showTimer);
+    clearTimeout(this.hideTimer);
+  }
+
+  private show(): void {
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
-    const text = this.uTooltip();
-    if (!text || this.uTooltipDisabled()) {
+    const content = this.uTooltip();
+    if (!content || this.uTooltipDisabled()) {
+      return;
+    }
+    const hostEl = this.el.nativeElement as HTMLElement;
+    if (
+      this.uTooltipShowOnEllipsis() &&
+      hostEl.offsetWidth >= hostEl.scrollWidth &&
+      hostEl.offsetHeight >= hostEl.scrollHeight
+    ) {
       return;
     }
 
-    this.remove();
-    this.container = this.create(text);
-    this.renderer.appendChild(this.document.body, this.container);
-    this.align(this.container);
-    ZIndex.set("tooltip", this.container, 1100);
-    this.attachDescribedBy(this.container.id);
+    this.hide();
+    const { container, arrow } = this.create(content);
+    this.container = container;
+
+    const appendTo = this.uTooltipAppendTo();
+    // The body append stays explicit: the themes reparenting guard (GAP-098) reads it.
+    if (appendTo === "body") this.renderer.appendChild(this.document.body, container);
+    else this.renderer.appendChild(appendTo === "target" ? hostEl : appendTo, container);
+
+    alignTooltip(container, hostEl, this.uTooltipPosition(), {
+      arrow,
+      onSide: (side) => {
+        if (this.$unstyled()) return;
+        container.classList.remove(...SIDES.map((name) => `u-tooltip-${name}`));
+        container.classList.add(`u-tooltip-${side}`);
+      },
+    });
+
+    const zIndex = this.uTooltipZIndex();
+    if (zIndex === "auto") {
+      ZIndex.set("tooltip", container, 1100);
+    } else {
+      container.style.zIndex = String(zIndex);
+    }
+
+    if (this.uTooltipHideOnEscape()) {
+      this.unlistenEscape = this.renderer.listen(this.document, "keydown.escape", () => {
+        this.clearTimers();
+        this.hide();
+      });
+    }
+    this.attachDescribedBy(container.id);
   }
 
-  protected hide(): void {
+  private hide(): void {
+    this.unlistenEscape?.();
+    this.unlistenEscape = null;
     if (this.container) {
       ZIndex.clear(this.container);
     }
@@ -122,84 +189,71 @@ export class UTooltip extends UBaseComponent {
     this.remove();
   }
 
-  private create(text: string): HTMLElement {
+  private create(content: string | TemplateRef<unknown>): {
+    container: HTMLElement;
+    arrow: HTMLElement;
+  } {
     const container = this.renderer.createElement("div") as HTMLElement;
+    // Bound here, not in createSection: the themes reparenting guard (GAP-098)
+    // reads this scope class on the body-appended container.
+    if (this.cx("root")) this.renderer.setAttribute(container, "class", this.cx("root") ?? "");
+    const rootClass = this.cx("root");
+    const rootPt = this.ptm("root");
+    if (rootPt) {
+      setAttributes(
+        container,
+        rootClass ? { ...rootPt, class: [rootClass, rootPt["class"]] } : rootPt
+      );
+    }
     this.renderer.setAttribute(container, "id", this.idGenerator.next("u_tooltip"));
-    this.renderer.setAttribute(container, "class", this.cx("root") ?? "");
     this.renderer.setAttribute(container, "role", "tooltip");
     // The shared `.u-tooltip` rule is `display: none`; an inline display
-    // outranks it (GAP-066). Set at creation, before `align()` measures the
-    // container, since a `display: none` element measures 0x0.
-    this.renderer.setStyle(container, "display", "inline-block");
+    // outranks it (GAP-066). Set before the container is measured, and set
+    // `position` inline so that unstyled tooltips can still be placed.
+    const style = container.style;
+    style.position ||= "absolute";
+    style.display ||= "inline-block";
+    if (this.uTooltipFitContent()) style.width ||= "fit-content";
+    style.pointerEvents ||= this.uTooltipAutoHide() ? "none" : "unset";
 
-    const arrow = this.renderer.createElement("div") as HTMLElement;
-    this.renderer.setAttribute(arrow, "class", this.cx("arrow") ?? "");
+    const dt = this.dt();
+    if (dt && Object.keys(dt).length > 0) {
+      this.renderer.setAttribute(container, this.$attrSelector, "");
+    }
+
+    if (!this.uTooltipAutoHide()) {
+      this.renderer.listen(container, "mouseenter", () => this.clearTimers());
+      this.renderer.listen(container, "mouseleave", (event: MouseEvent) => {
+        const hostEl = this.el.nativeElement as HTMLElement;
+        if (!hostEl.contains(event.relatedTarget as Node | null)) {
+          this.deactivate("hover");
+        }
+      });
+    }
+
+    const arrow = this.createSection("arrow");
     this.renderer.appendChild(container, arrow);
 
-    const textEl = this.renderer.createElement("div") as HTMLElement;
-    this.renderer.setAttribute(textEl, "class", this.cx("text") ?? "");
-    this.renderer.appendChild(textEl, this.renderer.createText(text));
-    this.renderer.appendChild(container, textEl);
+    const text = this.createSection("text");
+    if (content instanceof TemplateRef) {
+      this.contentView = this.viewContainer.createEmbeddedView(content);
+      this.contentView.detectChanges();
+      for (const node of this.contentView.rootNodes) this.renderer.appendChild(text, node);
+    } else if (this.uTooltipEscape()) {
+      this.renderer.appendChild(text, this.renderer.createText(content));
+    } else {
+      text.innerHTML = content;
+    }
+    this.renderer.appendChild(container, text);
 
-    this.renderer.addClass(container, `u-tooltip-${this.uTooltipPosition()}`);
-
-    return container;
+    return { container, arrow };
   }
 
-  /**
-   * Positions `container` relative to the host element per
-   * `uTooltipPosition()`, matching upstream's own
-   * `getHostOffset()`/`alignTop()`/`alignBottom()`/`alignLeft()`/
-   * `alignRight()` offset math (single fixed position — see this
-   * directive's doc comment for the fallback-search scope-down).
-   */
-  private align(container: HTMLElement): void {
-    const hostEl = this.el.nativeElement as HTMLElement;
-    const hostOffset = hostEl.getBoundingClientRect();
-    const hostLeft = hostOffset.left + getWindowScrollLeft();
-    const hostTop = hostOffset.top + getWindowScrollTop();
-
-    const hostWidth = getOuterWidth(hostEl);
-    const hostHeight = getOuterHeight(hostEl);
-    const containerWidth = getOuterWidth(container);
-    const containerHeight = getOuterHeight(container);
-
-    let left = hostLeft;
-    let top = hostTop;
-
-    switch (this.uTooltipPosition()) {
-      case "left":
-        left = hostLeft - containerWidth;
-        top = hostTop + (hostHeight - containerHeight) / 2;
-        break;
-      case "right":
-        left = hostLeft + hostWidth;
-        top = hostTop + (hostHeight - containerHeight) / 2;
-        break;
-      case "bottom":
-        left = hostLeft + (hostWidth - containerWidth) / 2;
-        top = hostTop + hostHeight;
-        break;
-      case "top":
-      default:
-        left = hostLeft + (hostWidth - containerWidth) / 2;
-        top = hostTop - containerHeight;
-        break;
-    }
-
-    // `getViewport()` is consulted per this task's Interfaces section, to
-    // clamp the tooltip's horizontal position within the browser window
-    // rather than letting it render fully off-screen.
-    const viewport = getViewport();
-    if (left + containerWidth > viewport.width) {
-      left = viewport.width - containerWidth;
-    }
-    if (left < 0) {
-      left = 0;
-    }
-
-    this.renderer.setStyle(container, "left", `${left}px`);
-    this.renderer.setStyle(container, "top", `${top}px`);
+  private createSection(section: "arrow" | "text"): HTMLElement {
+    const element = this.renderer.createElement("div") as HTMLElement;
+    setAttributes(element, { class: this.cx(section) });
+    setAttributes(element, this.ptm(section));
+    return element;
   }
 
   /**
@@ -244,20 +298,16 @@ export class UTooltip extends UBaseComponent {
   }
 
   private remove(): void {
-    if (this.container) {
-      this.renderer.removeChild(this.document.body, this.container);
-      this.container = null;
-    }
+    this.contentView?.destroy();
+    this.contentView = null;
+    this.container?.remove();
+    this.container = null;
   }
 
   ngOnDestroy(): void {
-    // Clears both the floating DOM element (pre-existing behavior) and the
-    // host's aria-describedby token (GAP-006 fix, Blueprint Completion
-    // 2026-09-13) — a tooltip destroyed while still visible (e.g. its host
-    // is removed from an *ngIf-gated template without a prior
-    // mouseleave/blur) must not leave a stale aria-describedby reference
-    // pointing at an id no longer present anywhere in the DOM.
-    this.detachDescribedBy();
-    this.remove();
+    // Also removes the host's aria-describedby token: a tooltip destroyed while
+    // visible must not leave a reference to a removed element (GAP-006).
+    this.clearTimers();
+    this.hide();
   }
 }

@@ -175,3 +175,99 @@ describe("UTooltip", () => {
     });
   });
 });
+
+describe("UTooltip options", () => {
+  type Options = Omit<React.ComponentProps<typeof UTooltip>, "target" | "content">;
+
+  function Host(options: Options) {
+    const ref = React.useRef<HTMLButtonElement>(null);
+    return (
+      <>
+        <button ref={ref}>Target</button>
+        <UTooltip target={ref} content="Tip" {...options} />
+      </>
+    );
+  }
+
+  const panel = () => document.querySelector<HTMLElement>('[role="tooltip"]');
+  const target = () => screen.getByText("Target");
+
+  async function show(options: Options = {}) {
+    const view = render(<Host {...options} />);
+    fireEvent.mouseEnter(target());
+    await waitFor(() => expect(panel()).not.toBeNull());
+    return view;
+  }
+
+  it("places the tooltip on the requested side with an arrow", async () => {
+    await show({ position: "bottom" });
+
+    expect(panel()!.classList).toContain("u-tooltip-bottom");
+    expect(panel()!.querySelector(".u-tooltip-arrow")).not.toBeNull();
+    expect(panel()!.style.position).toBe("absolute");
+    expect(panel()!.style.pointerEvents).toBe("none");
+  });
+
+  it("with autoHide false, stays over the tooltip and hides on leaving it", async () => {
+    await show({ autoHide: false });
+    const tooltip = panel()!;
+
+    fireEvent.mouseLeave(target(), { relatedTarget: tooltip });
+    await new Promise((r) => setTimeout(r, 10));
+    expect(panel()).toBe(tooltip);
+
+    fireEvent.mouseLeave(tooltip, { relatedTarget: document.body });
+    await waitFor(() => expect(panel()).toBeNull());
+  });
+
+  it("follows the pointer when mouseTrack is set", async () => {
+    await show({ mouseTrack: true });
+
+    fireEvent.mouseMove(target(), { clientX: 100, clientY: 50 });
+
+    expect(panel()!.style.left).toBe("105px");
+    expect(panel()!.style.top).toBe("55px");
+  });
+
+  it("renders into appendTo", async () => {
+    const container = document.createElement("section");
+    document.body.appendChild(container);
+
+    await show({ appendTo: container });
+
+    expect(panel()!.parentElement).toBe(container);
+    container.remove();
+  });
+
+  it("applies pass-through attributes to each section", async () => {
+    await show({
+      pt: {
+        root: { className: "pt-root" },
+        arrow: { "data-arrow": "yes" },
+        text: { style: { color: "red" } },
+      },
+    });
+
+    expect(panel()!.classList).toContain("pt-root");
+    expect(panel()!.classList).toContain("u-tooltip");
+    expect(panel()!.querySelector("[data-arrow]")!.classList).toContain("u-tooltip-arrow");
+    expect((panel()!.lastElementChild as HTMLElement).style.color).toBe("red");
+  });
+
+  it("renders without component classes when unstyled, and stays positioned", async () => {
+    await show({ unstyled: true });
+
+    expect(panel()!.className).toBe("");
+    expect(panel()!.firstElementChild!.className).toBe("");
+    expect(panel()!.style.position).toBe("absolute");
+  });
+
+  it("uses the current props after a rerender", async () => {
+    const view = render(<Host disabled />);
+    view.rerender(<Host />);
+
+    fireEvent.mouseEnter(target());
+
+    await waitFor(() => expect(panel()).not.toBeNull());
+  });
+});

@@ -23,6 +23,12 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - **showDelay** (type number, optional, default 0)
 - **hideDelay** (type number, optional, default 0)
 - **autoHide** (type boolean, optional, default true)
+- **event** (type "hover" &#124; "focus" &#124; "both", optional, default "both"): Which events show the tooltip. The .focus modifier means "focus".
+- **position** (type "top" &#124; "bottom" &#124; "left" &#124; "right", optional, default "right"): Preferred side, also set by the .top, .bottom, .left and .right modifiers.
+- **pt** (type PassThrough &#124; undefined, optional): Pass-through attributes for the root, arrow and text sections.
+- **ptOptions** (type PassThroughOptions &#124; undefined, optional)
+- **unstyled** (type boolean &#124; undefined, optional)
+- **dt** (type Record&#60;string, unknown&#62; &#124; undefined, optional): Design tokens scoped to this tooltip.
 
 ## Events
 

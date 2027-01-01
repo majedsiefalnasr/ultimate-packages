@@ -1,49 +1,80 @@
-import { createElement } from "@ultimate/uix-utils/dom";
+import { createScopedTheme, type ScopedTheme } from "@ultimate/uix-styled";
+import {
+  alignTooltip,
+  createElement,
+  setAttributes,
+  type TooltipSide,
+} from "@ultimate/uix-utils/dom";
 import { uuid } from "@ultimate/uix-utils/uuid";
 import {
   createDirective,
+  getPassThroughValue,
   registerComponentStyle,
   useZIndex,
+  vueCoreStyleSheet,
   Z_INDEX_KEYS,
+  type PassThrough,
+  type PassThroughOptions,
 } from "@ultimate/vue-core";
 import { tooltipStyleModule } from "./tooltip-style";
 
 export interface TooltipBindingValue {
   value: string;
   disabled?: boolean;
+  /** When false, `value` is rendered as raw HTML. Only use it with content you trust. */
   escape?: boolean;
   class?: string;
   fitContent?: boolean;
   id?: string;
   showDelay?: number;
   hideDelay?: number;
+  /** When false, the tooltip stays open while the pointer is over it. */
   autoHide?: boolean;
+  /** Events that show the tooltip. The `.focus` modifier means `"focus"`. Default `"both"`. */
+  event?: "hover" | "focus" | "both";
+  /** Preferred side, also set by the `.top`, `.bottom`, `.left` and `.right` modifiers. */
+  position?: TooltipSide;
+  /** Pass-through attributes for the `root`, `arrow` and `text` sections. */
+  pt?: PassThrough;
+  ptOptions?: PassThroughOptions;
+  unstyled?: boolean;
+  /** Design tokens scoped to this tooltip. */
+  dt?: Record<string, unknown>;
 }
 
 interface TooltipState {
+  binding: TooltipBindingValue;
   panel?: HTMLElement;
   panelId: string;
+  attrSelector: string;
+  theme?: ScopedTheme;
   showTimer?: ReturnType<typeof setTimeout>;
   hideTimer?: ReturnType<typeof setTimeout>;
-  onEnter: () => void;
-  onLeave: () => void;
-  onFocus: () => void;
-  onBlur: () => void;
+  listeners: [string, (event: Event) => void][];
 }
+
+type Modifiers = Partial<Record<string, boolean>>;
+
+const SIDES: TooltipSide[] = ["top", "bottom", "left", "right"];
 
 const stateByElement = new WeakMap<HTMLElement, TooltipState>();
 const { set: setZIndex, clear: clearZIndex } = useZIndex();
 
-function normalizeBinding(value: string | TooltipBindingValue | undefined): TooltipBindingValue {
-  if (typeof value === "string")
-    return { value, escape: true, showDelay: 0, hideDelay: 0, autoHide: true };
+function normalizeBinding(
+  value: string | TooltipBindingValue | undefined,
+  modifiers: Modifiers
+): TooltipBindingValue {
+  const options = typeof value === "string" ? { value } : value;
   return {
     escape: true,
+    fitContent: true,
+    autoHide: true,
     showDelay: 0,
     hideDelay: 0,
-    autoHide: true,
-    ...value,
-    value: value?.value ?? "",
+    event: modifiers.focus ? "focus" : "both",
+    position: SIDES.find((side) => modifiers[side]) ?? "right",
+    ...options,
+    value: options?.value ?? "",
   };
 }
 
@@ -62,48 +93,83 @@ function removeOwnedDescribedBy(el: HTMLElement, id: string): void {
   else el.removeAttribute("aria-describedby");
 }
 
-function showTooltip(el: HTMLElement, state: TooltipState, binding: TooltipBindingValue): void {
+function createSection(
+  binding: TooltipBindingValue,
+  section: "root" | "arrow" | "text",
+  className?: string
+): HTMLElement {
+  const { classes } = tooltipStyleModule;
+  const element = createElement("div", {
+    class: binding.unstyled
+      ? className
+      : [section === "root" ? "u-tooltip" : classes[section], className],
+  }) as HTMLElement;
+  setAttributes(
+    element,
+    getPassThroughValue(
+      binding.pt,
+      section,
+      {},
+      { name: "tooltip", options: binding.ptOptions }
+    ) as Record<string, unknown>
+  );
+  return element;
+}
+
+function showTooltip(el: HTMLElement, state: TooltipState): void {
+  const { binding } = state;
   if (binding.disabled || !binding.value) return;
+  hideTooltip(el, state);
 
-  registerComponentStyle("tooltip", tooltipStyleModule);
+  if (!binding.unstyled) registerComponentStyle("tooltip", tooltipStyleModule);
 
-  const text = createElement("div", { class: "u-tooltip-text" });
-  if (!text) return;
+  const panel = createSection(binding, "root", binding.class);
+  const arrow = createSection(binding, "arrow");
+  const text = createSection(binding, "text");
 
-  // Two-mode content contract, matching verified Tooltip.js's create()
-  // exactly (spec §25): escape defaults to true (safe createTextNode path);
-  // escape: false is an explicit, caller-opt-in-only raw-HTML path. The
-  // default path must never be the unsafe one.
+  // `escape` defaults to true (a text node); `escape: false` is the caller's
+  // explicit opt-in to raw HTML, as in PrimeVue's `Tooltip.js` `create()`.
   if (binding.escape === false) {
     text.innerHTML = binding.value;
   } else {
     text.textContent = binding.value;
   }
 
-  const panel = createElement(
-    "div",
-    {
-      id: state.panelId,
-      role: "tooltip",
-      class: ["u-tooltip", binding.class],
-      style: {
-        position: "absolute",
-        display: "inline-block",
-        width: binding.fitContent === false ? undefined : "fit-content",
-      },
-    },
-    text
-  );
-  if (!panel) return;
+  panel.id = state.panelId;
+  panel.setAttribute("role", "tooltip");
+  // The shared `.u-tooltip` rule is `display: none`; an inline display outranks it.
+  panel.style.position ||= "absolute";
+  panel.style.display ||= "inline-block";
+  if (binding.fitContent !== false) panel.style.width ||= "fit-content";
+  if (!binding.unstyled && binding.autoHide) panel.style.pointerEvents ||= "none";
+  panel.append(arrow, text);
+
+  if (binding.dt && Object.keys(binding.dt).length > 0) {
+    state.theme ??= createScopedTheme(vueCoreStyleSheet, "tooltip", state.attrSelector);
+    state.theme.update(binding.dt);
+    panel.setAttribute(state.attrSelector, "");
+  }
+
+  if (binding.autoHide === false) {
+    panel.addEventListener("mouseenter", () => clearTimeout(state.hideTimer));
+    panel.addEventListener("mouseleave", (event) => {
+      if (!el.contains(event.relatedTarget as Node | null)) scheduleHide(el, state);
+    });
+  }
 
   document.body.appendChild(panel);
   state.panel = panel;
 
-  const rect = el.getBoundingClientRect();
-  panel.style.left = `${rect.left + window.scrollX}px`;
-  panel.style.top = `${rect.bottom + window.scrollY + 4}px`;
+  alignTooltip(panel, el, binding.position ?? "right", {
+    arrow,
+    onSide: (side) => {
+      if (binding.unstyled) return;
+      panel.classList.remove(...SIDES.map((name) => `u-tooltip-${name}`));
+      panel.classList.add(`u-tooltip-${side}`);
+    },
+  });
 
-  setZIndex(Z_INDEX_KEYS.tooltip, panel);
+  setZIndex(Z_INDEX_KEYS.tooltip, panel, 1100);
   addOwnedDescribedBy(el, state.panelId);
 }
 
@@ -115,31 +181,54 @@ function hideTooltip(el: HTMLElement, state: TooltipState): void {
   removeOwnedDescribedBy(el, state.panelId);
 }
 
+function scheduleShow(el: HTMLElement, state: TooltipState): void {
+  clearTimeout(state.hideTimer);
+  clearTimeout(state.showTimer);
+  state.showTimer = setTimeout(() => showTooltip(el, state), state.binding.showDelay ?? 0);
+}
+
+function scheduleHide(el: HTMLElement, state: TooltipState): void {
+  clearTimeout(state.showTimer);
+  clearTimeout(state.hideTimer);
+  state.hideTimer = setTimeout(() => hideTooltip(el, state), state.binding.hideDelay ?? 0);
+}
+
 function bind(el: HTMLElement, binding: TooltipBindingValue): void {
   const state: TooltipState = {
+    binding,
     panelId: binding.id ?? uuid("u_tooltip"),
-    onEnter: () => {},
-    onLeave: () => {},
-    onFocus: () => {},
-    onBlur: () => {},
+    attrSelector: uuid("pc"),
+    listeners: [],
   };
 
-  state.onEnter = () => {
-    clearTimeout(state.hideTimer);
-    state.showTimer = setTimeout(() => showTooltip(el, state, binding), binding.showDelay ?? 0);
-  };
-  state.onLeave = () => {
-    clearTimeout(state.showTimer);
-    if (binding.autoHide === false) return;
-    state.hideTimer = setTimeout(() => hideTooltip(el, state), binding.hideDelay ?? 0);
-  };
-  state.onFocus = state.onEnter;
-  state.onBlur = state.onLeave;
+  const show = () => scheduleShow(el, state);
+  const hide = () => scheduleHide(el, state);
 
-  el.addEventListener("mouseenter", state.onEnter);
-  el.addEventListener("mouseleave", state.onLeave);
-  el.addEventListener("focus", state.onFocus);
-  el.addEventListener("blur", state.onBlur);
+  if (binding.event !== "focus") {
+    state.listeners.push(
+      ["mouseenter", show],
+      [
+        "mouseleave",
+        (event) => {
+          const next = (event as MouseEvent).relatedTarget as Node | null;
+          if (binding.autoHide === false && state.panel?.contains(next)) return;
+          hide();
+        },
+      ],
+      ["click", hide]
+    );
+  }
+  if (binding.event !== "hover") {
+    state.listeners.push(["focus", show], ["blur", hide]);
+  }
+  state.listeners.push([
+    "keydown",
+    (event) => {
+      if ((event as KeyboardEvent).key === "Escape") hide();
+    },
+  ]);
+
+  for (const [type, listener] of state.listeners) el.addEventListener(type, listener);
 
   stateByElement.set(el, state);
 }
@@ -149,28 +238,24 @@ function unbind(el: HTMLElement): void {
   if (!state) return;
   clearTimeout(state.showTimer);
   clearTimeout(state.hideTimer);
-  el.removeEventListener("mouseenter", state.onEnter);
-  el.removeEventListener("mouseleave", state.onLeave);
-  el.removeEventListener("focus", state.onFocus);
-  el.removeEventListener("blur", state.onBlur);
+  for (const [type, listener] of state.listeners) el.removeEventListener(type, listener);
   hideTooltip(el, state);
+  state.theme?.update(undefined);
   stateByElement.delete(el);
 }
 
-// Vue custom directive, target-based model matching verified Tooltip.js
-// exactly — NOT a wrapper component (spec §9). aria-describedby wiring is
-// this task's intentional accessibility deviation over verified upstream
-// (which has no such wiring) — additive to any pre-existing value, removes
-// only its own owned id on cleanup.
+// A Vue custom directive bound to its target, like PrimeVue 4.5.5's
+// `v-tooltip` (ADR-034). It adds `aria-describedby` to the target while the
+// tooltip is shown, keeping any value already there, which PrimeVue does not do.
 export const tooltipDirective = createDirective<string | TooltipBindingValue | undefined>({
   name: "tooltip",
   hooks: {
     mounted(el, binding) {
-      bind(el, normalizeBinding(binding.value));
+      bind(el, normalizeBinding(binding.value, binding.modifiers ?? {}));
     },
     updated(el, binding) {
       unbind(el);
-      bind(el, normalizeBinding(binding.value));
+      bind(el, normalizeBinding(binding.value, binding.modifiers ?? {}));
     },
     unmounted(el) {
       unbind(el);
