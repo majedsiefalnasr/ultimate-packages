@@ -393,11 +393,17 @@ describe("UStyleClass", () => {
       standalone: true,
       imports: [UStyleClass],
       template: `
-        <button [uStyleClass]="selector" toggleClass="open">
-          <span id="first"></span>
-          <span id="second"></span>
-          <span id="last"></span>
-        </button>
+        <div id="grandparent">
+          <div id="parent">
+            <span id="previous"></span>
+            <button [uStyleClass]="selector" toggleClass="open">
+              <span id="first"></span>
+              <span id="second"></span>
+              <span id="last"></span>
+            </button>
+            <span id="next"></span>
+          </div>
+        </div>
       `,
     })
     class KeywordHost {
@@ -421,7 +427,11 @@ describe("UStyleClass", () => {
       ["@last", "last"],
       ["@child", "first"],
       ["@child[1]", "second"],
-    ])("resolves %s to the matching child of the host", (selector, id) => {
+      ["@prev", "previous"],
+      ["@next", "next"],
+      ["@parent", "parent"],
+      ["@grandparent", "grandparent"],
+    ])("resolves %s relative to the host", (selector, id) => {
       expect(openIds(clickHost(selector))).toEqual([id]);
     });
 

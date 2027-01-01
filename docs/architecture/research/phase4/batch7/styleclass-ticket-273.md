@@ -11,6 +11,6 @@ Spec #167, stage L0b. The frozen report `styleclass.md` is unchanged. Rows were 
 
 ## Selector keywords (ticket #345)
 
-Ticket #273 left these out. PrimeNG and PrimeVue resolve `selector` with `getTargetElement`, which also accepts `window`, `document`, `body`, `@first`, `@last`, `@child` and `@child[n]`. The Angular and Vue directives now resolve `selector` with the same function from `@ultimate/uix-utils/dom`, so all seven work and none is excluded. The frozen report already marks row 1 `C` for both frameworks, so no classification changes.
+Ticket #273 left these out. PrimeNG and PrimeVue resolve `selector` with `getTargetElement`, which also accepts `window`, `document`, `body`, `@first`, `@last`, `@child` and `@child[n]`. The Angular and Vue directives now resolve `selector` with the same function from `@ultimate/uix-utils/dom`, so all seven resolve and none is excluded. The frozen report already marks row 1 `C` for both frameworks, so no classification changes.
 
 `window` and `document` have no class list, so a click with either target changes nothing. Upstream writes only a `className` property on those objects, which has no visible effect.
