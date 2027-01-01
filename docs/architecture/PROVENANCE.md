@@ -1227,3 +1227,8 @@ Ticket #275 (spec #167) closes the historical Phase 4 Timeline gap rows across A
 - **Manifest:** `docs/architecture/provenance/{ng,react,vue,uix-utils}.json`.
 - `packages/uix-utils/src/dom/methods/alignTooltip.ts` is Ultimate-written. It follows the side fallback order and arrow sides of the pinned PrimeNG and PrimeVue tooltips and retains none of their statements.
 - The existing Angular, React and Vue tooltip entries record the ADR-119 additions. Their classifications are unchanged.
+
+### Failing checks (#327)
+
+- `packages/vue/scripts/validate-consumer-types.mjs` is Ultimate-authored validation tooling (not distributed source, no Prime-derived code). #327 reads the root `package.json` `packageManager` field and writes it into the temporary consumer `package.json` so validation uses the repository's pinned pnpm version.
+- No provenance manifest entries or classifications changed.
