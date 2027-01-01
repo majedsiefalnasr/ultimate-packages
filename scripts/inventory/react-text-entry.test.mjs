@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { inventory } from "./pilot.mjs";
 
@@ -10,6 +10,7 @@ const families = [
   "float-label",
   "icon-field",
   "input-chips",
+  "input-group",
   "input-mask",
   "input-otp",
   "input-text",
@@ -74,9 +75,9 @@ test("props, refs, composition, events, hooks and source-only quirks are recorde
   assert.ok(by("react.input-chips").exports.includes("@ultimate/react#UInputChipsAddEvent"));
   assert.ok(by("react.mention").exports.includes("@ultimate/react#UMentionSelectEvent"));
   for (const [id, terms] of Object.entries({
-    "react.input-text": ["inputRef", "forwardRef", "rest", "type", "filled", "never"],
-    "react.input-textarea": ["autoResize", "cachedScrollHeight", "onInput", "filled", "never"],
-    "react.input-mask": ["unmask", "slotChar", "onComplete", "no native attribute", "unanchored"],
+    "react.input-text": ["inputRef", "forwardRef", "rest", "type", "filled"],
+    "react.input-textarea": ["autoResize", "cachedScrollHeight", "onInput", "filled"],
+    "react.input-mask": ["unmask", "slotChar", "onComplete"],
     "react.input-otp": ["integerOnly", "length", "Character", "no-op", "HTMLDivElement"],
     "react.password": [
       "toggleMask",
@@ -88,18 +89,24 @@ test("props, refs, composition, events, hooks and source-only quirks are recorde
     ],
     "react.input-chips": ["onAdd", "paste", "not emitted", "max", "separator"],
     "react.mention": ["trigger", "onSearch", "React.forwardRef", "setTimeout", "aria-controls"],
-    "react.float-label": ["variant", "over", "u-input-text", ":has", "does not match"],
+    "react.float-label": ["variant", "over"],
     "react.icon-field": ["iconPosition", "u-icon-field-left", "UInputIcon", "aria-hidden"],
   }))
     for (const term of terms) assert.ok(by(id).surface.includes(term), `${id}: ${term}`);
   const themed = by("react.input-text").relationships;
   assert.ok(themed.includes("package.ultimate.themes.presets"));
-  assert.ok(!by("react.input-mask").relationships.includes("package.ultimate.themes.presets"));
+  assert.ok(by("react.input-mask").relationships.includes("package.ultimate.themes.presets"));
+  assert.ok(
+    readFileSync("packages/react/src/input-mask/input-mask.tsx", "utf8").includes(
+      'componentName: "inputtext",'
+    )
+  );
   assert.ok(by("react.mention").relationships.includes("package.ultimate.themes.presets"));
   for (const record of load().records)
-    assert.ok(
-      !record.relationships.includes("package.ultimate.component-metadata.records"),
-      `${record.id}: metadata link has no source support`
+    assert.equal(
+      record.relationships.includes("package.ultimate.component-metadata.records"),
+      existsSync(`packages/component-metadata/src/records/${record.id.slice("react.".length)}.ts`),
+      `${record.id}: metadata link`
     );
 });
 

@@ -16,6 +16,7 @@ const families = [
   "deferred-content",
   "key-filter",
   "style-class",
+  "ripple",
 ];
 const read = (path) => readFileSync(path, "utf8");
 const load = () => JSON.parse(read("scripts/inventory/react-feedback.json"));
@@ -36,12 +37,12 @@ test("every scoped tracked file and public entry is accounted for exactly once",
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 48);
-  assert.equal(new Set(accounted).size, 48);
-  assert.equal(input.dispositions.length, 20);
-  assert.equal(input.records.length, 11);
-  assert.equal(input.records.flatMap((r) => r.exports).length, 48);
-  assert.equal(new Set(input.records.flatMap((r) => r.exports)).size, 48);
+  assert.equal(listed.length, 63);
+  assert.equal(new Set(accounted).size, 63);
+  assert.equal(input.dispositions.length, 32);
+  assert.equal(input.records.length, 12);
+  assert.equal(input.records.flatMap((r) => r.exports).length, 68);
+  assert.equal(new Set(input.records.flatMap((r) => r.exports)).size, 68);
   const manifest = JSON.parse(read("packages/react/package.json"));
   for (const family of families) {
     assert.ok(read("packages/react/src/index.ts").includes(`export * from "./${family}";`));
@@ -70,9 +71,12 @@ test("owned source declarations and evidence have authored interpretation", () =
     for (const evidence of record.evidence)
       assert.ok(read(evidence.path).includes(evidence.contains));
     const claim = record.claims.find((c) => c.state === "verified");
-    const captured = JSON.parse(read(claim.run));
-    for (const key of ["command", "revision", "outcome", "output", "limitations"])
-      assert.equal(claim[key], captured[key]);
+    assert.ok(claim, `${record.id}: verified claim`);
+    {
+      const captured = JSON.parse(read(claim.run));
+      for (const key of ["command", "revision", "outcome", "output", "limitations"])
+        assert.equal(claim[key], captured[key]);
+    }
   }
 });
 
@@ -81,7 +85,10 @@ test("ownership, evidence and claims reject unsupported mutations", () => {
   assert.equal(input.ownership.ticket, 141);
   assert.deepEqual(
     input.aliases.map((a) => [a.id, a.record]).sort(),
-    families.map((f) => [`package.ultimate.react.${f}`, `react.${f}`]).sort()
+    families
+      .filter((f) => f !== "ripple")
+      .map((f) => [`package.ultimate.react.${f}`, `react.${f}`])
+      .sort()
   );
   const deferred = load();
   const alias = deferred.aliases.shift();

@@ -10,7 +10,7 @@ Switches between display and editable content.
 
 ## Framework surface
 
-Props: active (boolean, default false), disabled (boolean, default false), preventClick (boolean, default false). Emits: open(event), close(event), update:active(boolean). Slots: display (no slot props), content (closeCallback function).
+Props: active (boolean, default false), disabled (boolean, default false), preventClick (boolean, default false), displayProps (object, default undefined), plus inherited dt, unstyled, pt and ptOptions. Emits: open(event), close(event), update:active(boolean). Slots: display (no slot props), content (closeCallback function). The display merges displayProps with PT, opens on click or Enter when enabled, and regains focus after closing. The display role=button has tabindex=0 even when disabled and lacks a Space handler. CSS comes from @ultimate/uix-styles/inplace. Metadata: INPLACE_METADATA.
 
 ## Public exports
 
@@ -35,6 +35,8 @@ packages/vue/src/inplace/index.ts: export
 package.ultimate.vue.inplace → [vue.inplace](vue.inplace.md) (reconciled family alias)
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
+uixstyles.inplace (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 
@@ -46,23 +48,13 @@ package.ultimate.vue-core.styling (pending cross-batch)
   },
   {
     "state": "verified",
-    "behavior": "Scoped Vue unit suite passed with all assertions after building workspace prerequisites.",
-    "command": "pnpm --filter @ultimate/vue exec vitest run --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs src/progress-bar/ src/progress-spinner/ src/meter-group/ src/skeleton/ src/terminal/ src/inplace/ src/scroll-top/ src/deferred-content/ src/ripple/ src/key-filter/ src/style-class/ src/animate-on-scroll/ --maxWorkers=1 --minWorkers=1",
+    "behavior": "The existing scoped Vue unit suites passed using the default Vitest configuration.",
+    "command": "pnpm --filter @ultimate/vue exec vitest run src/progress-bar/ src/progress-spinner/ src/meter-group/ src/skeleton/ src/terminal/ src/inplace/ src/scroll-top/ src/deferred-content/ src/ripple/ src/key-filter/ src/style-class/ src/animate-on-scroll/",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "revision": "fdd42818185ed77ae0c025f732310672581c1cea",
-    "limitations": "Vitest 2.1.9 on Node v24.15.0. Local jsdom unit tests only. The inventory PostCSS override bypassed the host ancestor PostCSS config, so PostCSS processing, browser behavior, visual output, accessibility, publication and remote CI were not verified.",
-    "run": "docs/inventory/vue-feedback/product-attempts.json",
-    "output": "Vitest 2.1.9, Node v24.15.0: 12 files passed, 68 tests passed (progress-bar 5, progress-spinner 4, meter-group 5, skeleton 7, terminal 6, inplace 6, scroll-top 6, deferred-content 5, ripple 3, key-filter 8, style-class 7, animate-on-scroll 6)."
-  },
-  {
-    "state": "failed",
-    "behavior": "Initial unmodified scoped product test attempt stopped during PostCSS configuration loading before any product assertions.",
-    "command": "pnpm --filter @ultimate/vue exec vitest run src/progress-bar/ src/progress-spinner/ src/meter-group/ src/skeleton/ src/terminal/ src/inplace/ src/scroll-top/ src/deferred-content/ src/ripple/ src/key-filter/ src/style-class/ src/animate-on-scroll/ --maxWorkers=1 --minWorkers=1",
-    "outcome": "failed",
-    "revision": "fdd42818185ed77ae0c025f732310672581c1cea",
-    "output": "Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /Users/majedsiefalnasr/Documents/Work/Ultimate-Solutions-EGY/ultimate/.worktrees/docs-142-vue-feedback/packages/vue): [Error] Loading PostCSS Plugin failed: Cannot find module 'postcss-import'\nRequire stack:\n- /Users/majedsiefalnasr/postcss.config.mjs",
-    "limitations": "Environment/configuration failure before assertions; no product behavior was tested by this attempt.",
-    "run": "docs/inventory/vue-feedback/product-attempts.json"
+    "output": "Vitest 2.1.9: 13 files passed, 141 tests passed.",
+    "limitations": "Local jsdom unit tests only; no browser, visual, accessibility, publication or remote CI verification.",
+    "run": "docs/inventory/vue-feedback/product-run.json"
   }
 ]
 ```

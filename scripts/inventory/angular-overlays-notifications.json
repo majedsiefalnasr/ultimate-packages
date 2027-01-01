@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "angular-overlays-notifications",
-  "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/ng",
@@ -172,10 +172,34 @@
     },
     {
       "path": "packages/ng/src/message/message.api.mdx",
-      "reason": "Generated API documentation fixture for UMessage (from the component-metadata Message record); not a separately exported runtime API."
+      "reason": "Generated API documentation page for the component-metadata record; it is not source API and is excluded from this record's files."
     },
     {
       "path": "packages/ng/src/toast/toast.api.mdx",
+      "reason": "Generated API documentation page for the component-metadata record; it is not source API and is excluded from this record's files."
+    },
+    {
+      "path": "packages/ng/src/drawer/drawer.api.mdx",
+      "reason": "Generated API documentation page for the component-metadata record; it is not source API and is excluded from this record's files."
+    },
+    {
+      "path": "packages/ng/src/popover/popover.api.mdx",
+      "reason": "Generated API documentation page for the component-metadata record; it is not source API and is excluded from this record's files."
+    },
+    {
+      "path": "packages/ng/src/confirm-dialog/confirm-dialog.api.mdx",
+      "reason": "Generated API documentation page for the component-metadata record; it is not source API and is excluded from this record's files."
+    },
+    {
+      "path": "packages/ng/src/confirm-popup/confirm-popup.api.mdx",
+      "reason": "Generated API documentation page for the component-metadata record; it is not source API and is excluded from this record's files."
+    },
+    {
+      "path": "packages/ng/src/dynamic-dialog/dynamic-dialog.api.mdx",
+      "reason": "Generated API documentation page for the component-metadata record; it is not source API and is excluded from this record's files."
+    },
+    {
+      "path": "packages/ng/src/block-ui/block-ui.api.mdx",
       "reason": "Generated API documentation page for the component-metadata record; it is not source API and is excluded from this record's files."
     }
   ],
@@ -264,6 +288,36 @@
       "id": "package.ultimate.uix-utils.zindex",
       "batch": "ticket-144",
       "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
+    },
+    {
+      "id": "uixstyles.toast",
+      "batch": "ticket-146",
+      "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
+    },
+    {
+      "id": "package.ultimate.ng-core.bind",
+      "batch": "ticket-148",
+      "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
+    },
+    {
+      "id": "package.ultimate.ng-core.icons",
+      "batch": "ticket-148",
+      "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
+    },
+    {
+      "id": "package.ultimate.uix-utils.uuid",
+      "batch": "ticket-144",
+      "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
+    },
+    {
+      "id": "package.ultimate.uix-styles.base",
+      "batch": "ticket-146",
+      "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
+    },
+    {
+      "id": "uixstyles.message",
+      "batch": "ticket-146",
+      "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
     }
   ],
   "ownership": {
@@ -319,7 +373,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Modal or non-modal dialog shell: a controlled visible input renders a mask and panel with optional header, projected content and a [dialogFooter] slot, and reports close requests through visibleChange.",
-      "surface": "Selector u-dialog; componentName dialog; extends UBaseComponent. Inputs: visible (false), header, closable (true), closeOnEscape (true), modal (true) and role ('dialog' or 'alertdialog', default 'dialog'). Outputs: visibleChange (boolean), onShow and onHide. Injects ComponentIdGenerator without a default: the app must provide it (ng-core ComponentIdGenerator has no providedIn), otherwise construction throws NullInjectorError. The aria-labelledby id is `${next('u_dialog')}_header`. Template: while renderMask is true a mask div with uOverlay (appendTo body) wraps a root div carrying [attr.role], [attr.aria-modal]=modal() and aria-labelledby only when header is set; inside it a uFocusTrap div bound with [uFocusTrapDisabled]=!modal(). The header block, including the title span and the close button, is rendered only inside @if (header()), so with no header there is no close button even when closable is true. The footer div is always rendered and projects [dialogFooter]. visibleChange is the only close channel: close() and the Escape callback emit visibleChange(false); the component never sets visible itself, so the consumer controls it. There is no mask-click dismissal, and no drag, resize, maximize or position input. Visibility effect: on the server it only mirrors visible into renderMask. In the browser every run calls syncEscapeRegistration (displayOrderRegistry plus escapeRegistry.register with ESCAPE_PRIORITIES.DIALOG, whose callback emits visibleChange(false) only when closeOnEscape is true, so only the highest-ordered registered dialog receives Escape) and syncScrollLock (scroll lock: scrollLockRegistry.register while visible, unregister otherwise, with a Math.random id). On opening it records document.activeElement, sets renderMask and, after the next render, runs an enter motion (createMotion name u-dialog, onShow emitted when it resolves unless destroyed; onShow is emitted immediately when no root element exists). On closing it runs the leave motion (renderMask is cleared immediately when no motion instance exists, otherwise after it resolves unless destroyed), restores focus to the recorded element and emits onHide synchronously, before the leave motion finishes. The dialog does not move focus into itself when opened; focus entry is left to the content, and the focus trap only wraps Tab at the edges (ng-core, not read here beyond its call site). ngOnDestroy unregisters escape and display order if registered and always calls scrollLockRegistry.unregister; destroyRef.onDestroy only sets a destroyed flag. Style module: dialog-style.ts imports the CSS from @ultimate/uix-styles/dialog and exports DialogClassesParams ({modal?}) and dialogStyleModule; the classes object names resizeHandle (p-resizable-handle) and pcMaximizeButton that this template does not render. Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./dialog manifest subpath and no packages/ng/dialog secondary entry-point directory. Metadata: DIALOG_METADATA exists in packages/component-metadata/src/records/dialog.ts with this component as its source path, and dialog.api.mdx is a generated page excluded from this record's files. Aura registry key: dialog.",
+      "surface": "Selector u-dialog; componentName dialog; extends UBaseComponent. Inputs: visible (false), header, closable (true), closeOnEscape (true), modal (true) and role ('dialog' or 'alertdialog', default 'dialog'). Outputs: visibleChange (boolean), onShow and onHide. The inherited pt and ptOptions inputs exist but this template applies no pass-through section; dt and unstyled are inherited from UBaseComponent. Injects ComponentIdGenerator without a default: the app must provide it (ng-core ComponentIdGenerator has no providedIn), otherwise construction throws NullInjectorError. The aria-labelledby id is `${next('u_dialog')}_header`. Template: while renderMask is true a mask div with uOverlay (appendTo body) wraps a root div carrying [attr.role], [attr.aria-modal]=modal() and aria-labelledby only when header is set; inside it a uFocusTrap div bound with [uFocusTrapDisabled]=!modal(). The header block, including the title span and the close button, is rendered only inside @if (header()), so with no header there is no close button even when closable is true. The footer div is always rendered and projects [dialogFooter]. visibleChange is the only close channel: close() and the Escape callback emit visibleChange(false); the component never sets visible itself, so the consumer controls it. There is no mask-click dismissal, and no drag, resize, maximize or position input. Visibility effect: on the server it only mirrors visible into renderMask. In the browser every run calls syncEscapeRegistration (displayOrderRegistry plus escapeRegistry.register with ESCAPE_PRIORITIES.DIALOG, whose callback emits visibleChange(false) only when closeOnEscape is true, so only the highest-ordered registered dialog receives Escape) and syncScrollLock (scroll lock: scrollLockRegistry.register while visible, unregister otherwise, with a Math.random id). On opening it records document.activeElement, sets renderMask and, after the next render, runs an enter motion (createMotion name u-dialog, onShow emitted when it resolves unless destroyed; onShow is emitted immediately when no root element exists). On closing it runs the leave motion (renderMask is cleared immediately when no motion instance exists, otherwise after it resolves unless destroyed), restores focus to the recorded element and emits onHide synchronously, before the leave motion finishes. The dialog does not move focus into itself when opened; focus entry is left to the content, and the ng-core uFocusTrap directive, while enabled, adds two hidden focusable sentinel spans and wraps Tab and Shift+Tab at the edges; it does not focus anything on open. close() is protected (used by the close button), not public API. ngOnDestroy unregisters escape and display order if registered and always calls scrollLockRegistry.unregister; destroyRef.onDestroy only sets a destroyed flag. Style module: dialog-style.ts imports the CSS from @ultimate/uix-styles/dialog and exports DialogClassesParams ({modal?}) and dialogStyleModule; the classes object names resizeHandle (p-resizable-handle) and pcMaximizeButton that this template does not render. Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./dialog manifest subpath and no packages/ng/dialog secondary entry-point directory. Metadata: DIALOG_METADATA exists in packages/component-metadata/src/records/dialog.ts with this component as its source path (the record's own content was not audited here); dialog.api.mdx is a generated page excluded from this record's files. Aura registry key: dialog.",
       "files": [
         "packages/ng/src/dialog/index.ts",
         "packages/ng/src/dialog/dialog.ts",
@@ -394,6 +448,14 @@
         {
           "path": "packages/ng/package.json",
           "contains": "\"test\": \"ng test --project=ng\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/dialog.ts",
+          "contains": "packages/ng/src/dialog/dialog.ts"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -408,24 +470,26 @@
         "package.ultimate.uix-motion.config",
         "package.ultimate.uix-styles.dialog",
         "package.ultimate.component-metadata.records",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.ng-core.icons",
+        "package.ultimate.uix-styles.base"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
           "behavior": "Bounded Angular product suite for the dialog family was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/dialog/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -437,7 +501,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Edge-anchored panel: a controlled visible input renders a mask and a panel positioned left, right, top, bottom or full, with header, content and a [drawerFooter] slot.",
-      "surface": "Selector u-drawer; componentName drawer; extends UBaseComponent. Inputs: visible (false), header, position ('left','right','top','bottom','full'; default 'left'), modal (true), dismissible (true), closable (true), closeOnEscape (true). Outputs: visibleChange, onShow, onHide. Does not inject ComponentIdGenerator. Template: a uOverlay mask (appendTo body) with mousedown and mouseup handlers around a root div with role=complementary and a keydown handler (onKeyDown); inside it a uFocusTrap div with no disabled binding, so the trap is on whether or not modal is set. The header div is always rendered, the title span only when header is set, and the close button only when closable is true. No aria-modal, aria-label or aria-labelledby is bound. applyVisible(visible) is driven by an effect on visible: opening sets renderMask, registers an escape callback (ESCAPE_PRIORITIES.SIDEBAR with a per-class instanceCount uid) and emits onShow synchronously; closing clears renderMask, unregisters and emits onHide. There is no motion, focus restore or scroll lock. The public close() emits visibleChange(false) and also calls applyVisible(false), so the drawer closes locally even if the parent keeps visible true. Escape has two paths, and both paths call close() when closeOnEscape is true: onKeyDown (only for keydown events dispatched inside the root div) and the document-level escapeRegistry callback. For a keydown inside the root div, onKeyDown runs before the document listener and close() synchronously unregisters the registry callback, so that keypress emits visibleChange(false) once; the registry path is reached only when the event target is outside the root div, and an open dialog or popover (higher priorities) takes the registry Escape first. Mask dismissal needs dismissible and modal both true and requires mousedown and mouseup to both target the mask element itself. ngOnDestroy only unregisters the escape callback. The instanceCount counter is private static to this class. Style module: drawer-style.ts keeps the CSS as a local string (selectors include .u-drawer > [ufocustrap] and .u-drawer-mask:dir(rtl)) and exports DrawerClassesParams ({position?}) and drawerStyleModule. Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./drawer manifest subpath and no packages/ng/drawer secondary entry-point directory. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. There is no component-metadata record for this family, so no metadata relationship is linked. Aura registry key: drawer.",
+      "surface": "Selector u-drawer; componentName drawer; extends UBaseComponent. Inputs: visible (false), header, position ('left','right','top','bottom','full'; default 'left'), modal (true), dismissible (true), closable (true), closeOnEscape (true). Outputs: visibleChange, onShow, onHide. Does not inject ComponentIdGenerator. The inherited pt and ptOptions inputs exist but this template applies no pass-through section; dt and unstyled are inherited from UBaseComponent. Template: a uOverlay mask (appendTo body) with mousedown and mouseup handlers around a root div with role=complementary and a keydown handler (onKeyDown); inside it a uFocusTrap div with no disabled binding, so the trap is on whether or not modal is set. The header div is always rendered, the title span only when header is set, and the close button (a UButton with UTimesIcon) only when closable is true. The content div projects the default slot and the footer div is always rendered, projecting [drawerFooter]. No aria-modal, aria-label or aria-labelledby is bound. applyVisible(visible) is driven by an effect on visible: opening sets renderMask, registers an escape callback (ESCAPE_PRIORITIES.SIDEBAR with a per-class instanceCount uid) and emits onShow synchronously; closing clears renderMask, unregisters and emits onHide. There is no motion, focus restore or scroll lock. The public close() emits visibleChange(false) and also calls applyVisible(false), so the drawer closes locally even if the parent keeps visible true. Escape has two paths, and both paths call close() when closeOnEscape is true: onKeyDown (only for keydown events dispatched inside the root div) and the document-level escapeRegistry callback. For a keydown inside the root div, onKeyDown runs before the document listener and close() synchronously unregisters the registry callback, so that keypress emits visibleChange(false) once; the registry path is reached only when the event target is outside the root div, and an open dialog or popover (higher priorities) takes the registry Escape first. Mask dismissal needs dismissible and modal both true and requires mousedown and mouseup to both target the mask element itself. ngOnDestroy only unregisters the escape callback. The instanceCount counter is private static to this class. Style module: drawer-style.ts keeps the CSS as a local string (selectors include .u-drawer > [ufocustrap] and .u-drawer-mask:dir(rtl)) and exports DrawerClassesParams ({position?}) and drawerStyleModule. Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./drawer manifest subpath and no packages/ng/drawer secondary entry-point directory. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. Metadata: DRAWER_METADATA exists in packages/component-metadata/src/records/drawer.ts with this component as its source path (the record's own content was not audited here); drawer.api.mdx is a generated page excluded from this record's files. Aura registry key: drawer.",
       "files": [
         "packages/ng/src/drawer/index.ts",
         "packages/ng/src/drawer/drawer.ts",
@@ -500,6 +564,18 @@
         {
           "path": "packages/ng/package.json",
           "contains": "\"test\": \"ng test --project=ng\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/drawer.ts",
+          "contains": "export const DRAWER_METADATA"
+        },
+        {
+          "path": "packages/component-metadata/src/records/drawer.ts",
+          "contains": "packages/ng/src/drawer/drawer.ts"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -509,24 +585,26 @@
         "package.ultimate.ng-core.focus-trap",
         "package.ultimate.ng.button",
         "package.ultimate.uix-utils.escape",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.icons"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
           "behavior": "Bounded Angular product suite for the drawer family was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/drawer/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -538,7 +616,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Imperatively shown floating panel: show(event, target?), toggle and hide position projected content under a target element and dismiss on outside click, window resize or Escape.",
-      "surface": "Selector u-popover; componentName popover; extends UBaseComponent. Input: dismissable (true). Outputs: onShow, onHide. Public methods: toggle(event, target?), show(event, target?) and hide(). There is no visible input. show() calls event.stopPropagation(), takes target ?? event.currentTarget ?? event.target, sets visible and render, binds document click and window resize listeners, registers an escape callback (ESCAPE_PRIORITIES.OVERLAY_PANEL with a per-class instanceCount uid) that calls hide(), aligns after the next render and emits onShow synchronously. hide() returns immediately when not visible; otherwise it unbinds, unregisters and emits onHide. The document click listener returns at once when dismissable is false (the selfClick flag is then not reset); otherwise it hides when selfClick is false, the content does not contain the click target and the click is not on the target element or inside it, and then resets selfClick. Any window resize hides regardless of dismissable, and Escape hides regardless of dismissable. align() writes top = target.bottom + scrollY and left = target.left + scrollX on the uOverlay container (the content's parent element) and calls ZIndex.set('overlay', ..., 1000); there is no flip, arrow or viewport clamp. Template: a uOverlay div (appendTo body) with role=dialog and [attr.aria-modal]=visible(), so aria-modal is 'true' while shown although the panel is non-modal; it has no aria-label and no focus management. The overlay and content click handlers set selfClick. ngOnDestroy unbinds both listeners, unregisters the escape callback and calls ZIndex.clear on the container when it exists. The instanceCount counter is private static to this class, so UPopover and UConfirmPopup each start at 1: if a popover and a confirm popup with the same uid are both registered, escapeRegistry keeps one callback per (OVERLAY_PANEL, uid) key, so the later register replaces the earlier one and either component's unregister removes the entry. Style module: popover-style.ts holds a local CSS string and exports popoverStyleModule only (classes root and content); there is no ClassesParams export. Entry points: exported from the @ultimate/ng/popover manifest subpath and re-exported by the root barrel packages/ng/src/index.ts. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. There is no component-metadata record for this family, so no metadata relationship is linked. Aura registry key: popover.",
+      "surface": "Selector u-popover; componentName popover; extends UBaseComponent. Input: dismissable (true). Outputs: onShow, onHide. The inherited pt and ptOptions inputs exist but this template applies no pass-through section; dt and unstyled are inherited from UBaseComponent. Public methods: toggle(event, target?), show(event, target?) and hide(). There is no visible input. show() calls event.stopPropagation(), takes target ?? event.currentTarget ?? event.target, sets visible and render, binds document click and window resize listeners, registers an escape callback (ESCAPE_PRIORITIES.OVERLAY_PANEL with a per-class instanceCount uid) that calls hide(), aligns after the next render and emits onShow synchronously. hide() returns immediately when not visible; otherwise it unbinds, unregisters and emits onHide. The document click listener returns at once when dismissable is false (the selfClick flag is then not reset); otherwise it hides when selfClick is false, the content does not contain the click target and the click is not on the target element or inside it, and then resets selfClick. Any window resize hides regardless of dismissable, and Escape hides regardless of dismissable. align() writes top = target.bottom + scrollY and left = target.left + scrollX on the uOverlay container (the content's parent element) and calls ZIndex.set('overlay', ..., 1000); there is no flip, arrow or viewport clamp. Template: a uOverlay div (appendTo body) with role=dialog and [attr.aria-modal]=visible(), so aria-modal is 'true' while shown although the panel is non-modal; it has no aria-label and no focus management. The overlay and content click handlers set selfClick. ngOnDestroy unbinds both listeners, unregisters the escape callback and calls ZIndex.clear on the container when it exists. The instanceCount counter is private static to this class, so UPopover and UConfirmPopup each start at 1: if a popover and a confirm popup with the same uid are both registered, escapeRegistry keeps one callback per (OVERLAY_PANEL, uid) key, so the later register replaces the earlier one and either component's unregister removes the entry. Style module: popover-style.ts holds a local CSS string and exports popoverStyleModule only (classes root and content); there is no ClassesParams export. Entry points: exported from the @ultimate/ng/popover manifest subpath and re-exported by the root barrel packages/ng/src/index.ts. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. Metadata: POPOVER_METADATA exists in packages/component-metadata/src/records/popover.ts with this component as its source path (the record's own content was not audited here); popover.api.mdx is a generated page excluded from this record's files. Aura registry key: popover.",
       "files": [
         "packages/ng/src/popover/index.ts",
         "packages/ng/src/popover/popover.ts",
@@ -597,6 +675,18 @@
         {
           "path": "packages/ng/package.json",
           "contains": "\"test\": \"ng test --project=ng\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/popover.ts",
+          "contains": "export const POPOVER_METADATA"
+        },
+        {
+          "path": "packages/component-metadata/src/records/popover.ts",
+          "contains": "packages/ng/src/popover/popover.ts"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -605,24 +695,25 @@
         "package.ultimate.ng-core.overlay",
         "package.ultimate.uix-utils.escape",
         "package.ultimate.uix-utils.zindex",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
           "behavior": "Bounded Angular product suite for the popover family was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/popover/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -634,7 +725,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Confirmation dialog driven by UConfirmationService: a request whose key matches opens a UDialog (role alertdialog) with message, optional icon and reject/accept buttons.",
-      "surface": "Selector u-confirm-dialog; componentName confirmdialog; extends UBaseComponent. Input: key. No outputs. Injects UConfirmationService (ng-core, providedIn root) and composes UDialog and UButton, so it inherits UDialog's requirement for a provided ComponentIdGenerator. The constructor subscribes to requireConfirmation$: a null emission sets visible false only (the confirmation signal is not cleared on that path); an emission whose key equals this.key() (undefined matches undefined) stores it and sets visible true; other keys are ignored. The subscription is unsubscribed through destroyRef. Template: u-dialog bound with role 'alertdialog', closable true, header from the confirmation, modal = confirmation.modal ?? true and closeOnEscape = confirmation.closeOnEscape ?? true. Content: an icon <i> when confirmation.icon is set, the message span, and a footer div[dialogFooter] with a reject button (text, secondary; label default 'No'; hidden when rejectVisible is false) and an accept button (default 'Yes'; hidden when acceptVisible is false). The dialog's close button appears only when the confirmation has a header. confirmation.target is not read. onAccept and onReject run the callback and then hide() (visible false, confirmation null). A dialog-originated close (Escape or close button) goes through onDialogVisibleChange(false) to hide() without calling reject. The service-side close() sends null. Style module: confirm-dialog-style.ts holds a local CSS string (one selector uses :has(> .u-confirmdialog-message)) and exports confirmDialogStyleModule only. Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./confirm-dialog manifest subpath and no packages/ng/confirm-dialog secondary entry-point directory. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. There is no component-metadata record for this family, so no metadata relationship is linked. Aura registry key: confirmdialog (differs from the confirm-dialog folder name).",
+      "surface": "Selector u-confirm-dialog; componentName confirmdialog; extends UBaseComponent. Input: key. No outputs. The inherited pt and ptOptions inputs exist but this template applies no pass-through section; dt and unstyled are inherited from UBaseComponent. Injects UConfirmationService (ng-core, providedIn root) and composes UDialog and UButton, so it inherits UDialog's requirement for a provided ComponentIdGenerator. The constructor subscribes to requireConfirmation$: a null emission sets visible false only (the confirmation signal is not cleared on that path); an emission whose key equals this.key() (undefined matches undefined) stores it and sets visible true; other keys are ignored. The subscription is unsubscribed through destroyRef. Template: u-dialog bound with role 'alertdialog', closable true, header from the confirmation, modal = confirmation.modal ?? true and closeOnEscape = confirmation.closeOnEscape ?? true. Content: an icon element when confirmation.icon is set, the message span, and a footer div[dialogFooter] with a reject button (text, secondary; label default 'No'; hidden when rejectVisible is false) and an accept button (default 'Yes'; hidden when acceptVisible is false). The dialog's close button appears only when the confirmation has a header. confirmation.target is not read. onAccept and onReject run the callback and then hide() (visible false, confirmation null). A dialog-originated close (Escape or close button) goes through onDialogVisibleChange(false) to hide() without calling reject. The service-side close() sends null. Style module: confirm-dialog-style.ts holds a local CSS string (one selector uses :has(> .u-confirmdialog-message)) and exports confirmDialogStyleModule only. Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./confirm-dialog manifest subpath and no packages/ng/confirm-dialog secondary entry-point directory. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. Metadata: CONFIRM_DIALOG_METADATA exists in packages/component-metadata/src/records/confirm-dialog.ts with this component as its source path (the record's own content was not audited here); confirm-dialog.api.mdx is a generated page excluded from this record's files. Aura registry key: confirmdialog (differs from the confirm-dialog folder name).",
       "files": [
         "packages/ng/src/confirm-dialog/index.ts",
         "packages/ng/src/confirm-dialog/confirm-dialog.ts",
@@ -685,6 +776,18 @@
         {
           "path": "packages/ng/package.json",
           "contains": "\"test\": \"ng test --project=ng\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/confirm-dialog.ts",
+          "contains": "export const CONFIRM_DIALOG_METADATA"
+        },
+        {
+          "path": "packages/component-metadata/src/records/confirm-dialog.ts",
+          "contains": "packages/ng/src/confirm-dialog/confirm-dialog.ts"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -693,24 +796,25 @@
         "package.ultimate.ng.button",
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng-core.confirmation",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
           "behavior": "Bounded Angular product suite for the confirm-dialog family was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/confirm-dialog/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -722,7 +826,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Confirmation popup driven by UConfirmationService: a request whose key matches shows a panel (role alertdialog) positioned under confirmation.target with message, optional icon and reject/accept buttons.",
-      "surface": "Selector u-confirm-popup; componentName confirmpopup; extends UBaseComponent. Input: key. No outputs. Injects UConfirmationService (ng-core, providedIn root); composes UOverlay and UButton. The constructor subscribes to requireConfirmation$: null calls hide(); a key equal to this.key() stores the confirmation and calls show(). The subscription is unsubscribed through destroyRef. show() sets visible and render, binds a document click listener and a window resize listener, registers an escape callback (ESCAPE_PRIORITIES.OVERLAY_PANEL with a per-class instanceCount uid) that calls onReject(), and aligns after the next render. align() places the container under confirmation.target (top = bottom + scrollY, left = left + scrollX) and calls ZIndex.set('overlay', ..., 1000); it does nothing when the confirmation has no target. A click outside the container and the target, and any window resize, call hide() and so close the popup; this hide() path does not call reject. onAccept and onReject run the callback, call confirmation.target?.focus() and then hide() (which also clears the confirmation). Template: a uOverlay div (appendTo body) with role=alertdialog and no aria-modal or aria-label; content with optional icon and message; a footer with reject (default 'No', hidden when rejectVisible is false) and accept (default 'Yes', hidden when acceptVisible is false) buttons. ngOnDestroy unbinds the listeners and unregisters the escape callback; it does not call ZIndex.clear. The instanceCount counter is private static to this class and shares the OVERLAY_PANEL key space with UPopover: a popover and a confirm popup that both hold uid 1 collide in escapeRegistry (the later register replaces the earlier callback, and either unregister removes the entry). Style module: confirm-popup-style.ts holds a local CSS string and exports confirmPopupStyleModule only. Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./confirm-popup manifest subpath and no packages/ng/confirm-popup secondary entry-point directory. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. There is no component-metadata record for this family, so no metadata relationship is linked. Aura registry key: confirmpopup (differs from the confirm-popup folder name).",
+      "surface": "Selector u-confirm-popup; componentName confirmpopup; extends UBaseComponent. Input: key. No outputs. The inherited pt and ptOptions inputs exist but this template applies no pass-through section; dt and unstyled are inherited from UBaseComponent. Injects UConfirmationService (ng-core, providedIn root); composes UOverlay and UButton. The constructor subscribes to requireConfirmation$: null calls hide(); a key equal to this.key() stores the confirmation and calls show(). The subscription is unsubscribed through destroyRef. show() sets visible and render, binds a document click listener and a window resize listener, registers an escape callback (ESCAPE_PRIORITIES.OVERLAY_PANEL with a per-class instanceCount uid) that calls onReject(), and aligns after the next render. align() places the container under confirmation.target (top = bottom + scrollY, left = left + scrollX) and calls ZIndex.set('overlay', ..., 1000); it does nothing when the confirmation has no target. A click outside the container and the target, and any window resize, call hide() and so close the popup; this hide() path does not call reject. onAccept and onReject run the callback, call confirmation.target?.focus() and then hide() (which also clears the confirmation). Template: a uOverlay div (appendTo body) with role=alertdialog and no aria-modal or aria-label; content with optional icon and message; a footer with reject (default 'No', hidden when rejectVisible is false) and accept (default 'Yes', hidden when acceptVisible is false) buttons. Opening does not move focus into the popup. ngOnDestroy unbinds the listeners and unregisters the escape callback; it does not call ZIndex.clear. The instanceCount counter is private static to this class and shares the OVERLAY_PANEL key space with UPopover: a popover and a confirm popup that both hold uid 1 collide in escapeRegistry (the later register replaces the earlier callback, and either unregister removes the entry). Style module: confirm-popup-style.ts holds a local CSS string and exports confirmPopupStyleModule only. Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./confirm-popup manifest subpath and no packages/ng/confirm-popup secondary entry-point directory. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. Metadata: CONFIRM_POPUP_METADATA exists in packages/component-metadata/src/records/confirm-popup.ts with this component as its source path (the record's own content was not audited here); confirm-popup.api.mdx is a generated page excluded from this record's files. Aura registry key: confirmpopup (differs from the confirm-popup folder name).",
       "files": [
         "packages/ng/src/confirm-popup/index.ts",
         "packages/ng/src/confirm-popup/confirm-popup.ts",
@@ -777,6 +881,18 @@
         {
           "path": "packages/ng/package.json",
           "contains": "\"test\": \"ng test --project=ng\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/confirm-popup.ts",
+          "contains": "export const CONFIRM_POPUP_METADATA"
+        },
+        {
+          "path": "packages/component-metadata/src/records/confirm-popup.ts",
+          "contains": "packages/ng/src/confirm-popup/confirm-popup.ts"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -787,24 +903,25 @@
         "package.ultimate.ng-core.confirmation",
         "package.ultimate.uix-utils.escape",
         "package.ultimate.uix-utils.zindex",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
           "behavior": "Bounded Angular product suite for the confirm-popup family was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/confirm-popup/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -816,7 +933,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Host for service-opened dialogs: renders one UDialog per request emitted by UDialogService.open$ and instantiates the requested component inside it.",
-      "surface": "Selector u-dynamic-dialog; componentName dynamic-dialog (hyphenated, unlike most registry keys); extends UBaseComponent. No inputs and no outputs. Injects UDialogService (ng-core, providedIn root) and composes UDialog and NgComponentOutlet, so a ComponentIdGenerator must be provided through UDialog. The constructor subscribes to dialogService.open$ with no unsubscribe and no destroyRef cleanup; for every request it also subscribes to ref.requestClose$ and removes the instance (and unsubscribes that inner subscription) when it emits, but an instance still open when the host is destroyed keeps its inner subscription until the ref completes. Template: @for over instances tracked by ref renders u-dialog with visible fixed true, header and modal (config.modal ?? true) and closeOnEscape (config.closeOnEscape ?? true) from the request config, and an ng-container *ngComponentOutlet that passes config.inputValues as inputs. The dialog's visibleChange calls ref.close() with an undefined result. config.data is not read by this component. Style module: dynamic-dialog-style.ts defines an empty CSS string and exports dynamicDialogStyleModule only (class root). Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./dynamic-dialog manifest subpath and no packages/ng/dynamic-dialog secondary entry-point directory. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. There is no component-metadata record for this family, so no metadata relationship is linked. There is no Aura registry key for this family (the Aura preset has no dynamic-dialog or dynamicdialog entry), so no themes relationship is linked.",
+      "surface": "Selector u-dynamic-dialog; componentName dynamic-dialog (hyphenated, unlike most registry keys); extends UBaseComponent. No inputs and no outputs. The inherited pt and ptOptions inputs exist but this template applies no pass-through section; dt and unstyled are inherited from UBaseComponent. Injects UDialogService (ng-core, providedIn root) and composes UDialog and NgComponentOutlet, so a ComponentIdGenerator must be provided through UDialog. The constructor subscribes to dialogService.open$ with no unsubscribe and no destroyRef cleanup; for every request it also subscribes to ref.requestClose$ and removes the instance (and unsubscribes that inner subscription) when it emits, but an instance still open when the host is destroyed keeps its inner subscription until the ref completes. Template: @for over instances tracked by ref renders u-dialog with visible fixed true, header and modal (config.modal ?? true) and closeOnEscape (config.closeOnEscape ?? true) from the request config, and an ng-container using the ngComponentOutlet structural directive, which passes config.inputValues as inputs. The dialog's visibleChange calls ref.close() with an undefined result. config.data is not read by this component. Style module: dynamic-dialog-style.ts defines an empty CSS string and exports dynamicDialogStyleModule only (class root). Entry points: re-exported by the root barrel packages/ng/src/index.ts only; there is no ./dynamic-dialog manifest subpath and no packages/ng/dynamic-dialog secondary entry-point directory. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. Metadata: DYNAMIC_DIALOG_METADATA exists in packages/component-metadata/src/records/dynamic-dialog.ts with this component as its source path (the record's own content was not audited here); dynamic-dialog.api.mdx is a generated page excluded from this record's files. There is no Aura registry key for this family (the Aura preset has no dynamic-dialog or dynamicdialog entry), so no themes relationship is linked.",
       "files": [
         "packages/ng/src/dynamic-dialog/index.ts",
         "packages/ng/src/dynamic-dialog/dynamic-dialog.ts",
@@ -855,30 +972,43 @@
         {
           "path": "packages/ng/package.json",
           "contains": "\"test\": \"ng test --project=ng\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/dynamic-dialog.ts",
+          "contains": "export const DYNAMIC_DIALOG_METADATA"
+        },
+        {
+          "path": "packages/component-metadata/src/records/dynamic-dialog.ts",
+          "contains": "packages/ng/src/dynamic-dialog/dynamic-dialog.ts"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
         "package.ultimate.ng.dynamic-dialog",
         "package.ultimate.ng.dialog",
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.ng-core.dialog-service"
+        "package.ultimate.ng-core.dialog-service",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
           "behavior": "Bounded Angular product suite for the dynamic-dialog family was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/dynamic-dialog/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -890,7 +1020,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Attribute directive that shows a text tooltip bubble on hover or focus of its host element.",
-      "surface": "A directive (selector [uTooltip]), not a component; componentName tooltip; extends UBaseComponent. Inputs: uTooltip (string or TemplateRef), uTooltipPosition (default 'top'), uTooltipEvent ('hover', 'focus', 'both'; default 'both'), uTooltipShowDelay, uTooltipHideDelay, uTooltipEscape, uTooltipAutoHide, uTooltipHideOnEscape, uTooltipAppendTo ('body', 'target' or an element), uTooltipZIndex ('auto' or a number), uTooltipFitContent, uTooltipShowOnEllipsis and uTooltipDisabled, plus the inherited pt, ptOptions, unstyled and dt. No outputs. Injects ComponentIdGenerator without a default: the app must provide it. The container has role=tooltip, an arrow and a text section and is linked to the host through aria-describedby. Placement uses alignTooltip from uix-utils, which tries other sides when the preferred one leaves the viewport. Style module: tooltip-style.ts exports tooltipStyleModule. Entry points: @ultimate/ng/tooltip and the root barrel. Metadata: TOOLTIP_METADATA; tooltip.api.mdx is a generated page excluded from this record's files. Aura registry key: tooltip. The package-coverage reservation puts package.ultimate.ng.tooltip under ticket 122.",
+      "surface": "A directive (selector [uTooltip]), not a component; componentName tooltip; extends UBaseComponent. Inputs: uTooltip (string or TemplateRef), uTooltipPosition (default 'top'), uTooltipEvent ('hover', 'focus', 'both'; default 'both'), uTooltipShowDelay (0 ms), uTooltipHideDelay (0 ms), uTooltipEscape (true), uTooltipAutoHide (true), uTooltipHideOnEscape (true), uTooltipAppendTo ('body' by default, 'target' or an element), uTooltipZIndex ('auto' by default, or a number), uTooltipFitContent (true), uTooltipShowOnEllipsis (false) and uTooltipDisabled (false), plus the inherited pt, ptOptions, unstyled and dt. No outputs. Injects ComponentIdGenerator without a default: the app must provide it. Host listeners: mouseenter and focus show, mouseleave and blur hide, and click hides when hover is an enabled trigger. Show and hide use setTimeout when the matching delay is non-zero; pending timers are cleared first. show() does nothing on the server, without content or while disabled, and with uTooltipShowOnEllipsis only proceeds when the host content overflows; setting uTooltipDisabled closes an open tooltip. The container is built with Renderer2, has role=tooltip, an arrow and a text section (pass-through sections root, arrow and text), and its id is merged into the host's aria-describedby while shown, keeping existing ids. A string is inserted as a text node; uTooltipEscape false assigns it to innerHTML directly, with no sanitizing. A TemplateRef is rendered as an embedded view. With uTooltipAutoHide false the pointer can rest on the tooltip without closing it. uTooltipHideOnEscape adds a document keydown.escape listener while shown. Placement uses alignTooltip from uix-utils, which tries other sides when the preferred one leaves the viewport. uTooltipZIndex 'auto' registers ZIndex key tooltip at 1100 and clears it on hide; a number is written to z-index as is. ngOnDestroy clears the timers and hides. Not handled: touch events, and hiding on window resize or scroll; there is no life input. Style module: tooltip-style.ts imports @ultimate/uix-styles/tooltip and declares tooltipStyleModule, which the family index does not re-export. Entry points: UTooltip from @ultimate/ng/tooltip and the root barrel. Metadata: TOOLTIP_METADATA exists in packages/component-metadata/src/records/tooltip.ts with this component as its source path (the record's own content was not audited here); tooltip.api.mdx is a generated page excluded from this record's files. Aura registry key: tooltip. The package-coverage reservation puts package.ultimate.ng.tooltip under ticket 122.",
       "files": [
         "packages/ng/src/tooltip/index.ts",
         "packages/ng/src/tooltip/tooltip.ts",
@@ -953,6 +1083,14 @@
         {
           "path": "packages/ng/src/tooltip/tooltip.ts",
           "contains": "alignTooltip("
+        },
+        {
+          "path": "packages/component-metadata/src/records/tooltip.ts",
+          "contains": "packages/ng/src/tooltip/tooltip.ts"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -968,19 +1106,19 @@
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
           "behavior": "Bounded Angular product suite for the tooltip family was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/tooltip/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -992,7 +1130,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Notification stack fed by UToastService: messages whose key matches this instance are listed with severity, summary and detail and are removed on close or after their life.",
-      "surface": "Selector u-toast; componentName toast; extends UBaseComponent with UBind as a host directive. Inputs: key, position (seven values; default 'top-right'), life (3000), baseZIndex (0), autoZIndex (true), breakpoints, preventOpenDuplicates, preventDuplicates and motionOptions. No outputs. Messages come from UToastService (add and clear, filtered by key). A non-sticky message uses entry.life || life || 3000; hover stops the timer and leaving restarts the full life. Enter and leave motion runs through @ultimate/uix-motion; clear plays the leave motion. With baseZIndex 0 the ZIndex layer starts at 1100. Templates: #message replaces the text and keeps the close button; #headless replaces the whole message. pt/ptOptions, unstyled and dt come from the Ultimate base. Style: shared @ultimate/uix-styles/toast CSS plus local class slots. Aura registry key: toast.",
+      "surface": "Selector u-toast; componentName toast; extends UBaseComponent with UBind as a host directive. Inputs: key, position ('top-right' by default, 'top-left', 'bottom-right', 'bottom-left', 'top-center', 'bottom-center', 'center'), life (3000), baseZIndex (0), autoZIndex (true), breakpoints, preventOpenDuplicates (false), preventDuplicates (false) and motionOptions, plus the inherited pt, ptOptions, unstyled and dt. No outputs. Messages come from UToastService: added messages are accepted when message.key equals this.key(), and a clear request with null or the same key removes all of them with the leave motion. preventOpenDuplicates compares summary, detail and severity with the displayed messages; preventDuplicates compares them with an archive of accepted messages that is never emptied. Each message has a module-level nextId, role=alert, aria-live=assertive and aria-atomic=true. A non-sticky message uses setTimeout with entry.life || life || 3000; a sticky one has no timer. mouseenter stops the timer and mouseleave restarts the full duration. Default content is summary and detail plus a close button labelled 'Close' unless message.closable is false; there are no severity icons. The #message template replaces the text region and keeps the close button; the #headless template replaces the message's whole content inside the same alert element. Both receive the message and closeFn. Enter and leave motion use createMotion from @ultimate/uix-motion (name u-toast-message, overridable through the motion pass-through section and then motionOptions); a message is dropped after leave() resolves. While messages are shown and autoZIndex is true the host registers ZIndex key modal at baseZIndex, or 1100 when baseZIndex is 0; it is cleared when the list empties, autoZIndex turns false or the component is destroyed. breakpoints writes a style element in document.head scoped by a uuid attribute on the host. Destroy unsubscribes, calls clearTimeout for each timer, cancels motions and removes the ZIndex entry and style element. Pass-through sections: host, root, message, messageContent, messageText, summary, detail, closeButton and motion. Style module: toast-style.ts takes its CSS from @ultimate/uix-styles/toast with local class slots. toastStyleModule and UToastMessageTemplateContext are declared with export in their files, but the family index re-exports UToast only. Entry points: @ultimate/ng/toast and the root barrel. Metadata: TOAST_METADATA exists in packages/component-metadata/src/records/toast.ts with this component as its source path (the record's own content was not audited here); toast.api.mdx is a generated page excluded from this record's files. Aura registry key: toast.",
       "files": [
         "packages/ng/src/toast/index.ts",
         "packages/ng/src/toast/toast.ts",
@@ -1047,30 +1185,56 @@
         {
           "path": "packages/ng/package.json",
           "contains": "\"test\": \"ng test --project=ng\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/toast.ts",
+          "contains": "export const TOAST_METADATA"
+        },
+        {
+          "path": "packages/component-metadata/src/records/toast.ts",
+          "contains": "packages/ng/src/toast/toast.ts"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
+        },
+        {
+          "path": "packages/uix-styles/package.json",
+          "contains": "\"./toast\": {"
+        },
+        {
+          "path": "packages/ng/src/toast/toast-style.ts",
+          "contains": "@ultimate/uix-styles/toast"
         }
       ],
       "relationships": [
         "package.ultimate.ng.toast",
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng-core.toast-service",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records",
+        "uixstyles.toast",
+        "package.ultimate.ng-core.bind",
+        "package.ultimate.uix-motion.config",
+        "package.ultimate.uix-utils.uuid",
+        "package.ultimate.uix-utils.zindex"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
           "behavior": "Bounded Angular product suite for the toast family was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/toast/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1082,7 +1246,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Inline message banner: projected text with a severity, optional icon, optional close button and optional automatic hiding after a delay.",
-      "surface": "Selector u-message; componentName message; extends UBaseComponent, implements OnInit and OnDestroy, and uses UBind as a host directive. Inputs: severity ('success','info','warn','error','secondary','contrast'; default 'info'), text, escape (default true; false renders text as HTML through innerHTML), closable (false), icon, closeIcon, life, closeAriaLabel (default 'Close'), plus the inherited pt, ptOptions, unstyled and dt. Output: onClose, emitting { originalEvent }. Templates (direct children): #container (context closeCallback; replaces the text region while the icon and close button stay outside), #icon and #closeicon. life is read once in ngOnInit; the timer hides the message without emitting onClose, and ngOnDestroy clears it. close(event) emits onClose and starts the leave; there is no way to show it again. The root div has role=alert, aria-live=polite, data-severity and data-p. It carries u-message-enter-active until leaving, then u-message-leave-active until animationend or a 200ms fallback; unstyled or animation-free rendering removes it at once. Style module message-style.ts imports @ultimate/uix-styles/message. Exports UMessage and UMessageContainerTemplateContext from the @ultimate/ng/message subpath and the root barrel. Aura registry key: message.",
+      "surface": "Selector u-message; componentName message; extends UBaseComponent, implements OnInit, OnDestroy and AfterViewChecked, and uses UBind as a host directive. Inputs: severity ('success','info','warn','error','secondary','contrast'; default 'info'), text, escape (true), closable (false), icon, closeIcon, life and closeAriaLabel (default 'Close'), plus the inherited pt, ptOptions, unstyled and dt. Output: onClose, emitting { originalEvent }. Templates (direct children): #container (context closeCallback; replaces the text region while the icon and close button stay outside), #icon and #closeicon. Without #container the text input is shown followed by projected content; escape false binds text through [innerHTML]. life is read once in ngOnInit and starts a setTimeout that hides the message and does not emit onClose. close(event) is ignored while hidden or leaving; it starts the leave and emits onClose at once. There is no way to show the message again. The root div has role=alert, aria-live=polite, data-severity and data-p. It carries u-message-enter-active until the u-animate-message-enter animation ends, and u-message-leave-active while leaving. The leave removes the element at once when unstyled or when the computed style has no u-animate-message-leave animation, else on animationend or after a 200ms fallback. ngOnDestroy clears the timers and the animation listener. Pass-through sections: host, root, contentWrapper, content, icon, text, closeButton and closeIcon. Style module: message-style.ts takes its CSS from @ultimate/uix-styles/message and declares messageStyleModule, which the family index does not re-export. Exports UMessage and the UMessageContainerTemplateContext type from the @ultimate/ng/message subpath and the root barrel. Metadata: MESSAGE_METADATA exists in packages/component-metadata/src/records/message.ts with this component as its source path (the record's own content was not audited here); message.api.mdx is a generated page excluded from this record's files. Aura registry key: message.",
       "files": [
         "packages/ng/src/message/index.ts",
         "packages/ng/src/message/message.ts",
@@ -1138,29 +1302,52 @@
         {
           "path": "packages/ng/package.json",
           "contains": "\"test\": \"ng test --project=ng\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/message.ts",
+          "contains": "export const MESSAGE_METADATA"
+        },
+        {
+          "path": "packages/component-metadata/src/records/message.ts",
+          "contains": "packages/ng/src/message/message.ts"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
+        },
+        {
+          "path": "packages/uix-styles/package.json",
+          "contains": "\"./message\": {"
+        },
+        {
+          "path": "packages/ng/src/message/message-style.ts",
+          "contains": "@ultimate/uix-styles/message"
         }
       ],
       "relationships": [
         "package.ultimate.ng.message",
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind",
+        "uixstyles.message"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, shared-style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
           "behavior": "Bounded Angular product suite for the message family was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/message/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1172,13 +1359,18 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Container that overlays a mask on its projected content (or the viewport) while blocked is true and reports blocked and unblocked transitions.",
-      "surface": "Selector u-block-ui; componentName blockui (differs from the block-ui folder name); extends UBaseComponent. Inputs: blocked (false), autoZIndex (true), baseZIndex (0, numberAttribute) and fullScreen (false). Outputs: onBlocked and onUnblocked. Host: class root and [attr.aria-busy]=blocked(). It has no aria-live or focus handling. Template: ng-content plus, while blocked, a mask div (#mask) with the fullScreen modifier class. An effect compares blocked() with a wasBlocked field that starts false, so an initial blocked=true is treated as a transition. When blocking: fullScreen() true registers a scroll lock (scrollLockRegistry, Math.random id); autoZIndex() true and a resolved maskRef call ZIndex.set('modal', mask, baseZIndex()); this inventory did not establish whether the non-static @ViewChild maskRef is resolved when the effect runs for the first block, so the z-index step applies only when it is; then onBlocked is emitted. When unblocking: the scroll lock is unregistered if fullScreen() is true at that moment (the current value, not the one used when blocking) and onUnblocked is emitted. ngOnDestroy unregisters the scroll lock only when wasBlocked and fullScreen() are both true and does not call ZIndex.clear. Style module: block-ui-style.ts holds a local CSS string and exports blockUiStyleModule only (classes root and mask). Entry points: exported from the @ultimate/ng/block-ui manifest subpath and re-exported by the root barrel packages/ng/src/index.ts. No dedicated @ultimate/uix-styles export exists for this family, so its CSS is a local string in the style module and no uix-styles relationship is linked. There is no component-metadata record for this family, so no metadata relationship is linked. Aura registry key: blockui.",
+      "surface": "Selector u-block-ui; componentName blockui (differs from the block-ui folder name); extends UBaseComponent with UBind as a host directive. Inputs: blocked (false), autoZIndex (true), baseZIndex (0, numberAttribute), fullScreen (false) and target (a UBlockableUI, null or undefined), plus the inherited pt, ptOptions, unstyled and dt. Outputs: onBlocked and onUnblocked. Public methods: block(), unblock() and getElement() (the host element). An effect on blocked calls block() or unblock(); each returns early when already in that state. Host: class u-blockui-container and aria-busy from the isBlocked signal. There is no aria-live or focus handling. Template: projected content plus, while the maskVisible signal is set, a mask div (#mask) holding an optional ng-template #content. With target, the mask element is moved into target.getBlockableElement(), which gets position: relative; a target without that method throws 'Target of UBlockUI must implement getBlockableElement()' (checked after view init, in block() and when mounting). The fullScreen class and the scroll lock are not applied when a target is set. block() sets the state, registers a scroll lock (scrollLockRegistry) when fullScreen and no target, and emits onBlocked before the mask is rendered. A second effect on the maskRef view child, autoZIndex, baseZIndex and target runs once the mask exists and, when autoZIndex and blocked, registers ZIndex key modal at 1100 + baseZIndex. unblock() clears the state, releases the scroll lock it took and starts the leave animation: after the next render the mask is removed at once when it has no animation, else on its own animationend (bubbled events are ignored) or after a 300 ms fallback. Removal clears the ZIndex entry, and onUnblocked is emitted after the mask has left the DOM, unless blocked again. ngOnDestroy clears the leave timer and listener, releases the scroll lock and ZIndex entry and removes the mask element, including one moved into a target. A full-screen mask is position: fixed in place and is not appended to body. Pass-through sections: host, root and mask. Style module: block-ui-style.ts holds a local CSS string and declares blockUiStyleModule (classes root and mask), which the family index does not re-export; the mask's enter and leave classes (u-overlay-mask-enter-active, u-overlay-mask-leave-active) are styled by @ultimate/uix-styles/base. Exports UBlockUI and the UBlockableUI interface from the @ultimate/ng/block-ui manifest subpath and the root barrel packages/ng/src/index.ts. No dedicated @ultimate/uix-styles export exists for this family. Metadata: BLOCK_UI_METADATA exists in packages/component-metadata/src/records/block-ui.ts with this component as its source path (the record's own content was not audited here); block-ui.api.mdx is a generated page excluded from this record's files. Aura registry key: blockui.",
       "files": [
         "packages/ng/src/block-ui/index.ts",
         "packages/ng/src/block-ui/block-ui.ts",
         "packages/ng/src/block-ui/block-ui-style.ts"
       ],
-      "exports": ["@ultimate/ng#UBlockUI", "@ultimate/ng/block-ui#UBlockUI"],
+      "exports": [
+        "@ultimate/ng#UBlockUI",
+        "@ultimate/ng/block-ui#UBlockUI",
+        "@ultimate/ng#UBlockableUI",
+        "@ultimate/ng/block-ui#UBlockableUI"
+      ],
       "evidence": [
         {
           "path": "packages/ng/src/block-ui/block-ui.ts",
@@ -1186,15 +1378,15 @@
         },
         {
           "path": "packages/ng/src/block-ui/block-ui.ts",
-          "contains": "\"[attr.aria-busy]\": \"blocked()\""
+          "contains": "\"[attr.aria-busy]\": \"isBlocked()\""
         },
         {
           "path": "packages/ng/src/block-ui/block-ui.ts",
-          "contains": "private wasBlocked = false;"
+          "contains": "const autoZIndex = this.autoZIndex();"
         },
         {
           "path": "packages/ng/src/block-ui/block-ui.ts",
-          "contains": "if (this.autoZIndex() && this.maskRef) {"
+          "contains": "if (autoZIndex && this.isBlocked()) {"
         },
         {
           "path": "packages/ng/src/block-ui/block-ui.ts",
@@ -1202,7 +1394,7 @@
         },
         {
           "path": "packages/ng/src/block-ui/block-ui.ts",
-          "contains": "if (this.wasBlocked && this.fullScreen()) {"
+          "contains": "if (this.fullScreen() && !target) {"
         },
         {
           "path": "packages/ng/src/block-ui/block-ui-style.ts",
@@ -1227,6 +1419,38 @@
         {
           "path": "packages/ng/package.json",
           "contains": "\"test\": \"ng test --project=ng\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/block-ui.ts",
+          "contains": "export const BLOCK_UI_METADATA"
+        },
+        {
+          "path": "packages/component-metadata/src/records/block-ui.ts",
+          "contains": "packages/ng/src/block-ui/block-ui.ts"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
+        },
+        {
+          "path": "packages/ng/src/block-ui/block-ui.ts",
+          "contains": "target = input<UBlockableUI | null | undefined>();"
+        },
+        {
+          "path": "packages/ng/src/block-ui/block-ui.ts",
+          "contains": "const LEAVE_FALLBACK_MS = 300;"
+        },
+        {
+          "path": "packages/ng/src/block-ui/block-ui.ts",
+          "contains": "ZIndex.set(\"modal\", mask, MODAL_Z_INDEX + baseZIndex);"
+        },
+        {
+          "path": "packages/ng/src/block-ui/block-ui.ts",
+          "contains": "this.maskRef()?.nativeElement.remove();"
+        },
+        {
+          "path": "packages/uix-styles/src/base/index.ts",
+          "contains": "u-overlay-mask-leave-active"
         }
       ],
       "relationships": [
@@ -1234,24 +1458,27 @@
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.uix-utils.scroll-lock",
         "package.ultimate.uix-utils.zindex",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind",
+        "package.ultimate.uix-styles.base"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, local style module and behavioral spec exist; source inspection is not a passing test."
+          "behavior": "Component, style module and behavioral spec exist; source inspection is not a passing test."
         },
         {
           "state": "not-run",
           "behavior": "Bounded Angular product suite for the block-ui family was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/block-ui/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "This inventory update was source inspection only; the Angular product suite was not run (no ng test, build or Storybook). Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured CI runs root pnpm run test in the non-docs Test step, recursively invoking @ultimate/ng test, and an Inventory tests step runs node --test scripts/inventory/*.test.mjs. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }

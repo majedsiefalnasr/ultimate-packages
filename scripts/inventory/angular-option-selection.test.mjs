@@ -140,7 +140,11 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
     assert.equal(check.state, "not-run");
     assert.ok(check.limitations.length > 0);
     assert.ok(record.claims.some((c) => c.state === "ci-enforced"));
-    assert.ok(record.surface.includes("no component-metadata record"), record.id);
+    assert.match(record.surface, /Metadata: [A-Z_]+_METADATA\./, record.id);
+    assert.ok(
+      record.relationships.includes("package.ultimate.component-metadata.records"),
+      record.id
+    );
     assert.ok(record.surface.includes("No dedicated @ultimate/uix-styles"), record.id);
     for (const e of record.evidence) {
       assert.ok(readFileSync(e.path, "utf8").includes(e.contains), `${record.id}: ${e.contains}`);

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-table-viewport; source revision: 3864a1d23b5ef0c5601ff740c104fdec4584d14d
+Scope: vue-table-viewport; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: theme-contract-151; source revision: bced8db5905c1e1f38463c585063e110a93624ca
+Scope: theme-contract-151; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

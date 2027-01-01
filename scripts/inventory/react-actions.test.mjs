@@ -58,7 +58,7 @@ test("React declarations and composition have explicit authored interpretation",
   for (const slot of ["start", "center", "end", "children"])
     assert.ok(input.records.find((r) => r.id === "react.toolbar").surface.includes(slot));
   const ownership = JSON.parse(readFileSync(input.ownership.path, "utf8")).ownership;
-  assert.equal(input.aliases.length, 8);
+  assert.equal(input.aliases.length, 9);
   for (const pending of input.pending)
     assert.ok(ownership.some((o) => o.id === pending.id && !o.tickets.includes(108)));
 });

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-core-150; source revision: b771b663b3577147faded76c5720b9768f0c75bf
+Scope: vue-core-150; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -16,3 +16,5 @@ package.ultimate.uix-utils.escape: UIX utilities (#143, #144): Escape registries
 package.ultimate.uix-utils.eventbus: UIX utilities (#143, #144): Event bus utility is owned by the uix-utils inventory.
 package.ultimate.uix-utils.scroll-lock: UIX utilities (#143, #144): Scroll lock registry is owned by the uix-utils inventory.
 package.ultimate.uix-utils.zindex: UIX utilities (#143, #144): z-index utility is owned by the uix-utils inventory.
+package.ultimate.uix-utils.uuid: UIX utilities (#143, #144): UUID utility is owned by the uix-utils inventory.
+package.ultimate.uix-utils.object: UIX utilities (#143, #144): Object utilities are owned by the uix-utils inventory.

@@ -10,7 +10,7 @@ Wrapper that overlays its content with a blocking mask, optionally full screen w
 
 ## Framework surface
 
-UBlockUI is React.forwardRef<HTMLDivElement, UBlockUIProps> and is not rendered through a portal. Barrel exports: UBlockUI and type UBlockUIProps. UBlockUIProps: blocked (default false), autoZIndex (true), baseZIndex (0), fullScreen (false), onBlocked, onUnblocked, children, className, style. The forwarded ref is the root div. State: a module-level counter instanceCount is incremented inside the useRef initial-value expression, which is evaluated on every render, so the counter advances on every render while only the first id is kept. An effect keyed on [blocked] (the hooks dependency rule is not satisfied) returns when blocked equals the previous value, so blocked on first render runs the block branch on mount: it registers a scroll lock when fullScreen, sets the "modal" z-index on the mask when autoZIndex, and calls onBlocked. The unblock branch unregisters the lock when fullScreen, clears the z-index and calls onUnblocked. The unmount cleanup unregisters the lock only when it was blocked and when fullScreen was set on the first render; it does not call clearZIndex. Z-index: baseZIndex defaults to 0 and is forwarded as the base value, so the modal bucket value of useZIndex is not used. The mask is removed on unblock before the effect runs, so the clear receives null and the ZIndex entry is never reverted. Rendering: the root div has aria-busy={blocked}; when blocked it renders a mask div after the children with no role, no aria-hidden and no content; children are not made inert. Style: CSS has exactly three rules, .u-blockui-container (position: relative), .u-blockui-mask (flex layout and a translucent background) and .u-blockui-mask-document (position: fixed covering the viewport); no CSS rule gives the non-fullScreen mask a position, so it follows the children in normal flow. Classes: root, mask. componentName block-ui is passed to useComponentBase together with blockUiStyleModule; the theme preset lookup uses that name as given and the Aura registry key blockui differs from the componentName block-ui, so the preset lookup by name does not resolve to the registry entry. blockUiStyleModule is an untyped style module (a plain { css, classes } object) exported from block-ui-style.ts and is not part of the package barrels. No @ultimate/uix-styles entry exists for block-ui; the style file says so in a comment and no source file in this family imports @ultimate/uix-styles.
+UBlockUI is React.forwardRef<UBlockUIHandle, UBlockUIProps> and is not rendered through a portal. The ref is an imperative handle { block, unblock, getElement }, set with useImperativeHandle; getElement returns the root div. Barrel exports: UBlockUI and types UBlockUIProps and UBlockUIHandle. UBlockUIProps extends the div attributes without children: blocked (default false), autoZIndex (true), baseZIndex (0), fullScreen (false), template (node or function of the props, rendered inside the mask), onBlocked, onUnblocked, children, unstyled, pt and ptOptions (pass-through name blockui, sections root and mask). className, style and other native attributes go to the root. State: block() does nothing when already blocked; otherwise it cancels a pending leave, shows the mask, and when fullScreen registers a scroll lock, remembers document.activeElement and blurs it, then calls onBlocked. unblock() does nothing when not blocked; otherwise it releases the lock, restores focus and starts the leave. An effect on [blocked] calls block() or unblock(), so blocked on first render runs the block branch on mount; the handle can block independently of the prop until blocked next changes. Leave: the mask is removed on its own animationend, after a 300 ms fallback timer, or at once when it has no CSS animation; onUnblocked is called after the mask is gone. Unmount clears the timer and listener and releases the lock without calling onUnblocked. A module-level counter instanceCount is incremented in the useRef initial-value expression, which is evaluated on every render, so it advances on every render while only the first id is kept. Layering: a layout effect sets the mask z-index while it is shown and autoZIndex is set, in the "modal" bucket when fullScreen and "overlay" otherwise, with baseZIndex || Z_INDEX_BUCKETS[key] as the base; its cleanup clears the captured mask element, so the ZIndex entry is reverted. Rendering: the root div has aria-busy set from the internal blocked state (prop or handle), and a native attribute or pt value can override it. The mask has no role and no focus trap, and children are not made inert. A fullScreen mask renders in place with position fixed, so a transformed ancestor can constrain it. Style: blockUiStyleModule is an untyped style module (a plain { css, classes } object) in block-ui-style.ts, not part of the package barrels. Its CSS reads the mask and blockui tokens through dt(): .u-blockui-container is position relative, .u-blockui-mask ends up position absolute with flex centring, and .u-blockui-mask.u-blockui-mask-document is position fixed. Classes: root and mask; the mask also takes u-overlay-mask-enter-active or u-overlay-mask-leave-active, whose motion comes from the shared base styles registered by react-core. No @ultimate/uix-styles entry exists for block-ui, and no source file in this family imports @ultimate/uix-styles. componentName block-ui is passed to useComponentBase together with blockUiStyleModule; the Aura registry key blockui differs from the componentName block-ui, and the theme preset lookup still resolves it because presetKey in @ultimate/uix-styled strips the hyphens. Metadata: BLOCK_UI_METADATA (packages/component-metadata/src/records/block-ui.ts) records the props, the two callbacks and aria-busy, with style componentName blockui; this source does not import it.
 
 ## Public exports
 
@@ -18,6 +18,8 @@ UBlockUI is React.forwardRef<HTMLDivElement, UBlockUIProps> and is not rendered 
 @ultimate/react/block-ui#UBlockUI
 @ultimate/react#UBlockUIProps
 @ultimate/react/block-ui#UBlockUIProps
+@ultimate/react#UBlockUIHandle
+@ultimate/react/block-ui#UBlockUIHandle
 
 ## Owned source and evidence
 
@@ -29,15 +31,20 @@ packages/react/src/block-ui/block-ui-style.ts
 packages/react/src/block-ui/index.ts: export { UBlockUI } from
 packages/react/src/block-ui/block-ui.tsx: let instanceCount = 0;
 packages/react/src/block-ui/block-ui.tsx: `u-block-ui-${++instanceCount}`
-packages/react/src/block-ui/block-ui.tsx: if (blocked === wasBlockedRef.current) {
-packages/react/src/block-ui/block-ui.tsx: aria-busy={blocked}
-packages/react/src/block-ui/block-ui.tsx: setZIndex("modal", maskRef.current, baseZIndex);
+packages/react/src/block-ui/block-ui.tsx: if (fullScreenRef.current) {
+packages/react/src/block-ui/block-ui.tsx: "aria-busy": isBlocked,
+packages/react/src/block-ui/block-ui.tsx: const key = fullScreen ? "modal" : "overlay";
 packages/react/src/block-ui/block-ui-style.ts: export const blockUiStyleModule = { css, classes };
 packages/themes/src/presets/aura/index.ts:     blockui: blockUI,
 packages/react/src/index.ts: export * from "./block-ui";
 packages/react/package.json: "./block-ui": {
 .github/workflows/ci.yml: run: pnpm run test
 packages/react/package.json: "test": "vitest run"
+packages/component-metadata/src/records/block-ui.ts: export const BLOCK_UI_METADATA
+packages/react/src/block-ui/block-ui.tsx: React.forwardRef<UBlockUIHandle, UBlockUIProps>
+packages/react/src/block-ui/block-ui.tsx: return () => clearZIndex(mask);
+packages/react/src/block-ui/block-ui-style.ts: .u-blockui-mask{position: absolute;}
+packages/uix-styled/src/stylesheet/theme-variables.ts: return componentName.replaceAll("-", "");
 ```
 
 ## Relationships
@@ -48,6 +55,7 @@ package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.react-core.zindex (pending cross-batch)
 package.ultimate.react-core.scroll-lock (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 
@@ -62,12 +70,12 @@ package.ultimate.themes.presets (pending cross-batch)
     "behavior": "Bounded React product specs for the overlay and notification families were not executed for this inventory.",
     "command": "pnpm --filter @ultimate/react exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/tooltip/ src/toast/ src/message/ src/block-ui/",
     "outcome": "not-run",
-    "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
-    "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+    "limitations": "Not run for this inventory update; runtime statements in the record are read from source. Presence of spec files is not pass evidence."
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. The scoped inventory Node test is not a product test: it is outside test:scripts (provenance-only glob) and runs in the workflow's separate Inventory tests step.",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
   }

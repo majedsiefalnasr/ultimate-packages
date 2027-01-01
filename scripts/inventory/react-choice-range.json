@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "react-choice-range",
-  "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/react",
@@ -185,6 +185,46 @@
     {
       "path": "packages/react/src/knob/knob.stories.tsx",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/radio-button/radio-button.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/toggle-button/toggle-button.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/input-switch/input-switch.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/select-button/select-button.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/tri-state-checkbox/tri-state-checkbox.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/rating/rating.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/slider/slider.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/knob/knob.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/radio-button/index.spec.tsx",
+      "reason": "Behavioral test source, not an additional public API or executed verification."
     }
   ],
   "pending": [
@@ -222,6 +262,26 @@
       "id": "package.ultimate.uix-styles.radiobutton",
       "batch": "ticket-146",
       "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.toggleswitch",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.rating",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.slider",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.knob",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
   "aliases": [
@@ -382,16 +442,18 @@
           "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+          "state": "verified",
+          "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-          "outcome": "not-run",
-          "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-choice-range/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -403,7 +465,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Controlled native radio input with a ref handle, accessible names, focus and blur callbacks, pass-through and a change event that reports the negation of its checked prop.",
-      "surface": "URadioButton is a React.forwardRef component whose ref is URadioButtonHandle {focus(), getElement(): HTMLDivElement | null, getInput(): HTMLInputElement | null}, exported as a type from index.ts. URadioButtonProps extends React.HTMLAttributes<HTMLDivElement> minus onChange, onFocus, onBlur and children, requires checked:boolean and adds value:unknown, onChange, onFocus and onBlur (React.FocusEvent<HTMLInputElement>), disabled, readOnly, required, invalid, variant (outlined or filled; there is no global input style), name, id, inputId, inputRef:React.Ref<HTMLInputElement>, tabIndex, autoFocus, className, unstyled, pt and ptOptions. useComponentBase({componentName: 'radiobutton', styleModule, unstyled}) supplies cx, and createPassThrough('radiobutton') supplies ptm for the root, input, box and icon sections with a {checked, disabled} context, merged through useMergeProps; ptOptions stays partial (ADR-080). The handle is created with useImperativeHandle; inputRef (function or object) is still merged by setInputRef, which stores the node in internalInputRef.current and forwards it. Props starting with aria- go on the native input and every other prop not destructured goes on the root div. Root: class from cx('root', {checked, disabled, invalid, filled}) plus className, id, data-p-checked and data-p-disabled. Input: type=radio, id=inputId, class cx('input'), name, checked, disabled, readOnly, required, tabIndex, autoFocus, aria-invalid when invalid, onChange, onFocus and onBlur; a box div with an icon div follows. There is no value attribute on the input. handleChange returns early when disabled, readOnly or no onChange is set; otherwise it calls onChange with {originalEvent, value, checked: nextChecked, target: {type 'radio', name, id, value, checked}} where nextChecked is !checked, and it never flips internal state, so the caller owns the state and radios sharing a name are grouped by that state (no registry, ADR-107). There is no binary option (checked is already a boolean) and no tooltip prop; compose with UTooltip (ADR-107). CSS: radioButtonStyleModule imports @ultimate/uix-styles/radiobutton and registers under the Aura radiobutton key; classes root u-radio-button u-component with u-radio-button-checked, p-disabled, p-invalid and p-variant-filled, and box, input and icon classes; there is no size prop. Root @ultimate/react re-exports URadioButton, URadioButtonProps, URadioButtonChangeEvent and URadioButtonHandle, also exposed via @ultimate/react/radio-button.",
+      "surface": "URadioButton is a React.forwardRef component whose ref is URadioButtonHandle {focus(), getElement(): HTMLDivElement | null, getInput(): HTMLInputElement | null}, exported as a type from index.ts. URadioButtonProps extends React.HTMLAttributes<HTMLDivElement> minus onChange, onFocus, onBlur and children, requires checked:boolean and adds value:unknown, onChange, onFocus and onBlur (React.FocusEvent<HTMLInputElement>), disabled, readOnly, required, invalid, variant (outlined or filled; there is no global input style), name, id, inputId, inputRef:React.Ref<HTMLInputElement>, tabIndex, autoFocus, className, unstyled, pt and ptOptions. useComponentBase({componentName: 'radiobutton', styleModule, unstyled}) supplies cx, and createPassThrough('radiobutton') supplies ptm for the root, input, box and icon sections with a {checked, disabled} context, merged through useMergeProps; ptOptions stays partial (ADR-080). The handle is created with useImperativeHandle; inputRef (function or object) is still merged by setInputRef, which stores the node in internalInputRef.current and forwards it. Props starting with aria- go on the native input and every other prop not destructured goes on the root div. Root: class from cx('root', {checked, disabled, invalid, filled}) plus className, id, data-p-checked and data-p-disabled. Input: type=radio, id=inputId, class cx('input'), name, checked, disabled, readOnly, required, tabIndex, autoFocus, aria-invalid when invalid, onChange, onFocus and onBlur; a box div with an icon div follows. There is no value attribute on the input. handleChange returns early when disabled, readOnly or no onChange is set; otherwise it calls onChange with {originalEvent, value, checked: nextChecked, target: {type 'radio', name, id, value, checked}} where nextChecked is !checked, and it never flips internal state, so the caller owns the state and radios sharing a name are grouped by that state (no registry, ADR-107). There is no binary option (checked is already a boolean) and no tooltip prop; compose with UTooltip (ADR-107). CSS: radioButtonStyleModule imports @ultimate/uix-styles/radiobutton and registers under the Aura radiobutton key; classes root u-radio-button u-component with u-radio-button-checked, p-disabled, p-invalid and p-variant-filled, and box, input and icon classes; there is no size prop. Root @ultimate/react re-exports URadioButton, URadioButtonProps, URadioButtonChangeEvent and URadioButtonHandle, also exposed via @ultimate/react/radio-button. Metadata: RADIO_BUTTON_METADATA.",
       "files": [
         "packages/react/src/radio-button/index.ts",
         "packages/react/src/radio-button/radio-button.tsx",
@@ -490,7 +552,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-styles.radiobutton"
+        "package.ultimate.uix-styles.radiobutton",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -498,16 +561,18 @@
           "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+          "state": "verified",
+          "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-          "outcome": "not-run",
-          "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-choice-range/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -519,7 +584,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Controlled on/off toggle rendered as a native checkbox input with a text label.",
-      "surface": "UToggleButton is a plain function component, not a forwardRef, and UToggleButtonProps has no inputRef. Props: checked:boolean (required), onChange, onLabel (default \"Yes\"), offLabel (default \"No\"), disabled, readOnly, invalid, name, id, inputId, autoFocus, tabIndex and className. The label is onLabel when checked and offLabel otherwise, but only when both labels are non-empty; otherwise a single space is rendered. State is fully controlled: toggle returns when disabled, readOnly or onChange is absent, else emits UToggleButtonChangeEvent {originalEvent: React.SyntheticEvent, value: !checked, target {name, id, value}}. The input is type=checkbox with onChange=toggle and an onKeyDown handler: Space toggles and calls preventDefault, Enter toggles without preventDefault. The root div carries data-p-highlight={checked} and data-p-disabled={disabled}; the input has aria-invalid={invalid}; there is no role=button, aria-pressed, aria-label or icon prop. toggleButtonStyleModule defines classes root (checked, disabled), input, box (checked) and label; the CSS contains a :has(.u-toggle-button-input:disabled) rule; there is no ClassesParams interface and invalid is not reflected in a class. componentName toggle-button differs from the Aura components registry key togglebutton, so registry existence is not proof of token resolution. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/toggle-button; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "UToggleButton is a plain function component, not a forwardRef, and UToggleButtonProps has no inputRef. Props: checked:boolean (required), onChange, onLabel (default \"Yes\"), offLabel (default \"No\"), disabled, readOnly, invalid, name, id, inputId, autoFocus, tabIndex and className. The label is onLabel when checked and offLabel otherwise, but only when both labels are non-empty; otherwise a single space is rendered. State is fully controlled: toggle returns when disabled, readOnly or onChange is absent, else emits UToggleButtonChangeEvent {originalEvent: React.SyntheticEvent, value: !checked, target {name, id, value}}. The input is type=checkbox with onChange=toggle and an onKeyDown handler: Space toggles and calls preventDefault, Enter toggles without preventDefault. The root div carries data-p-highlight={checked} and data-p-disabled={disabled}; the input has aria-invalid={invalid}; there is no role=button, aria-pressed, aria-label or icon prop. toggleButtonStyleModule defines classes root (checked, disabled), input, box (checked) and label; the CSS contains a :has(.u-toggle-button-input:disabled) rule; there is no ClassesParams interface and invalid is not reflected in a class. componentName toggle-button differs from the Aura components registry key togglebutton, so registry existence is not proof of token resolution. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/toggle-button; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; this component's style module does not import @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: TOGGLE_BUTTON_METADATA. The React stylesheet emits checked classes but defines no rules for them.",
       "files": [
         "packages/react/src/toggle-button/index.ts",
         "packages/react/src/toggle-button/toggle-button.tsx",
@@ -591,7 +656,8 @@
         "package.ultimate.react.toggle-button",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -599,16 +665,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+          "state": "verified",
+          "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-          "outcome": "not-run",
-          "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-choice-range/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -620,7 +688,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Controlled on/off switch rendered as a native checkbox input with role=switch, a slider and a handle element, with an imperative handle and pass-through.",
-      "surface": "UInputSwitch is a React.forwardRef component (componentName toggleswitch) whose ref exposes UInputSwitchHandle {focus(), getElement(), getInput()}. UInputSwitchProps requires checked:unknown and adds trueValue (default true), falseValue (default false), onChange, onFocus, onBlur, disabled, invalid, name, id, inputId, inputRef, tabIndex, autoFocus, unstyled, pt and ptOptions; it has no readOnly prop. aria-* props go on the input and every other prop goes on the root. State is fully controlled: isChecked = checked === trueValue; handleChange returns when disabled or onChange is absent, else emits UInputSwitchChangeEvent {originalEvent, value (falseValue when checked, otherwise trueValue), stopPropagation, preventDefault, target {name, id, value}}. Markup: a root div with data-p-highlight and data-p-disabled around a native input type=checkbox role=switch (id=inputId, name, checked, disabled, tabIndex, autoFocus, aria-invalid, aria-checked) and a slider span containing a handle span, each part merged with its pass-through section (root, input, slider, handle) through createPassThrough and useMergeProps. There is no root role=checkbox wrapper and no tooltip prop. inputSwitchStyleModule imports the shared @ultimate/uix-styles/toggleswitch module and defines classes root (checked, disabled, invalid), input, slider and handle. The component registers under the Aura components registry key toggleswitch. The component is React-native naming and is separate from the Angular and Vue toggle-switch records. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/input-switch. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "UInputSwitch is a React.forwardRef component (componentName toggleswitch) whose ref exposes UInputSwitchHandle {focus(), getElement(), getInput()}. UInputSwitchProps requires checked:unknown and adds trueValue (default true), falseValue (default false), onChange, onFocus, onBlur, disabled, invalid, name, id, inputId, inputRef, tabIndex, autoFocus, unstyled, pt and ptOptions; it has no readOnly prop. aria-* props go on the input and every other prop goes on the root. State is fully controlled: isChecked = checked === trueValue; handleChange returns when disabled or onChange is absent, else emits UInputSwitchChangeEvent {originalEvent, value (falseValue when checked, otherwise trueValue), stopPropagation, preventDefault, target {name, id, value}}. Markup: a root div with data-p-highlight and data-p-disabled around a native input type=checkbox role=switch (id=inputId, name, checked, disabled, tabIndex, autoFocus, aria-invalid, aria-checked) and a slider span containing a handle span, each part merged with its pass-through section (root, input, slider, handle) through createPassThrough and useMergeProps. There is no root role=checkbox wrapper and no tooltip prop. inputSwitchStyleModule imports the shared @ultimate/uix-styles/toggleswitch module and defines classes root (checked, disabled, invalid), input, slider and handle. The component registers under the Aura components registry key toggleswitch. The component is React-native naming and is separate from the Angular and Vue toggle-switch records. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/input-switch. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package. Renders a native checkbox input with role=\"switch\". Uses internalInputRef for the native input element. Metadata: INPUT_SWITCH_METADATA.",
       "files": [
         "packages/react/src/input-switch/index.ts",
         "packages/react/src/input-switch/input-switch.tsx",
@@ -696,29 +764,38 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/themes/src/presets/aura/index.ts",
+          "contains": "    toggleswitch: toggleSwitch,"
         }
       ],
       "relationships": [
         "package.ultimate.react.input-switch",
         "package.ultimate.react-core.base",
-        "package.ultimate.react-core.styling"
+        "package.ultimate.react-core.styling",
+        "package.ultimate.uix-styles.toggleswitch",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.themes.presets"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "Component, declared props and style module importing @ultimate/uix-styles/toggleswitch exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+          "state": "verified",
+          "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-          "outcome": "not-run",
-          "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-choice-range/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -730,7 +807,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Controlled single or multiple option group built from UToggleButton items with roving keyboard focus.",
-      "surface": "USelectButton<T> is a generic plain function component, not a forwardRef. USelectButtonProps<T> requires value:T, onChange and options:unknown[] and adds optionLabel, optionValue and optionDisabled (each a property-name string or accessor function), multiple (default false), allowEmpty (default true), disabled, className and aria-labelledby; USelectButtonChangeEvent<T> is {originalEvent, value:T}. There are no name, id, invalid, readOnly or fluid props and no ref prop. The module-private resolve helper reads an accessor, a property of an object option, or a fallback. Single mode emits null when the selected option is clicked and allowEmpty is true, and ignores the click when allowEmpty is false; multiple mode filters or appends option values and ignores removing the last value when allowEmpty is false. Selection uses strict equality. Each option renders UToggleButton imported from ../toggle-button/toggle-button with onLabel = offLabel = the option label, checked from isSelected, and disabled from disabled or optionDisabled; the key is label_index. Keyboard: the root div handles ArrowRight/ArrowDown (+1) and ArrowLeft/ArrowUp (-1) by event.code, skips disabled options, wraps, and moves focus to the matching input; it does nothing when the input count differs from options.length. A roving tab stop gives tabIndex 0 to one enabled option. The root div has role=\"group\" and aria-labelledby and its class comes from cx(\"root\", { fluid: false }); invalid is never passed, so the u-select-button-invalid and u-select-button-fluid classes defined by SelectButtonClassesParams and the CSS are never emitted by the component. selectButtonStyleModule is exported alongside the SelectButtonClassesParams interface. componentName select-button differs from the Aura components registry key selectbutton, so registry existence is not proof of token resolution. The style file comment mentions @ultimate/uix-styles but nothing is imported. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/select-button; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "USelectButton<T> is a generic plain function component, not a forwardRef. USelectButtonProps<T> requires value:T, onChange and options:unknown[] and adds optionLabel, optionValue and optionDisabled (each a property-name string or accessor function), multiple (default false), allowEmpty (default true), disabled, className and aria-labelledby; USelectButtonChangeEvent<T> is {originalEvent, value:T}. There are no name, id, invalid, readOnly or fluid props and no ref prop. The module-private resolve helper reads an accessor, a property of an object option, or a fallback. Single mode emits null when the selected option is clicked and allowEmpty is true, and ignores the click when allowEmpty is false; multiple mode filters or appends option values and ignores removing the last value when allowEmpty is false. Selection uses strict equality. Each option renders UToggleButton imported from ../toggle-button/toggle-button with onLabel = offLabel = the option label, checked from isSelected, and disabled from disabled or optionDisabled; the key is label_index. Keyboard: the root div handles ArrowRight/ArrowDown (+1) and ArrowLeft/ArrowUp (-1) by event.code, skips disabled options, wraps, and moves focus to the matching input; it does nothing when the input count differs from options.length. A roving tab stop gives tabIndex 0 to one enabled option. The root div has role=\"group\" and aria-labelledby and its class comes from cx(\"root\", { fluid: false }); invalid is never passed, so the u-select-button-invalid and u-select-button-fluid classes defined by SelectButtonClassesParams and the CSS are never emitted by the component. selectButtonStyleModule is exported alongside the SelectButtonClassesParams interface. componentName select-button differs from the Aura components registry key selectbutton, so registry existence is not proof of token resolution. The style file comment mentions @ultimate/uix-styles but nothing is imported. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/select-button; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; this component's style module does not import @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: SELECT_BUTTON_METADATA. Observation: both labels passed to UToggleButton are identical and its local CSS has no checked-state rule.",
       "files": [
         "packages/react/src/select-button/index.ts",
         "packages/react/src/select-button/select-button.tsx",
@@ -803,7 +880,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.react.toggle-button"
+        "package.ultimate.react.toggle-button",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -811,16 +889,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+          "state": "verified",
+          "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-          "outcome": "not-run",
-          "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-choice-range/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -832,7 +912,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Controlled click-to-cycle control that steps through a list of option values and optionally back to null, exposed as a checkbox with a live announcement.",
-      "surface": "UMultiStateCheckbox<T, V = T> is a generic forwardRef component whose ref is a UMultiStateCheckboxHandle {focus, getElement}. UMultiStateCheckboxProps extends the div HTML attributes (minus onChange, onFocus, onBlur and children) and requires value:V|null and options:T[]; it adds onChange (optional), onFocus, onBlur, optionValue and optionLabel (property-name strings), optionIcon:(option:T)=>React.ReactNode, empty (default true), disabled, readOnly, invalid, variant (filled or outlined), name, autoFocus, nullLabel (default Not Selected), unstyled, pt and ptOptions. UMultiStateCheckboxChangeEvent<V> is {originalEvent, value:V|null, stopPropagation, preventDefault, target:{name, id, value}}. State is fully controlled: the selected index is found by strict equality, and toggle (skipped when disabled or readOnly, for both click and Space) advances to the next option; after the last option it emits null when empty is true and the first option when empty is false; when no option matches it advances to the first option. The component does not emit an onChange on mount (ADR-099). Markup: a root div carrying the rest props, data-p-disabled and the pt root section, containing a focusable box div with role=\"checkbox\", aria-checked (true when an option is selected, otherwise false), aria-label (the aria-label prop, else the selected option label, else nullLabel), aria-invalid, aria-disabled, aria-readonly, tabIndex (-1 when disabled), onClick and onKeyDown, plus a polite live-region span with the same text; aria-* props go on the box. The box renders optionIcon(selectedOption) inside an icon span when both exist. There is no native input, so there is no inputId. The style classes.root resolves the disabled, invalid and p-variant-filled modifiers. The component registers under multistatecheckbox for pass-through (sections root, box, icon and srOnlyAria). Aura components registry has no key for multi-state-checkbox, so no theme link is recorded. multiStateCheckboxStyleModule is exported. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/multi-state-checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "UMultiStateCheckbox<T, V = T> is a generic forwardRef component whose ref is a UMultiStateCheckboxHandle {focus, getElement}. UMultiStateCheckboxProps extends the div HTML attributes (minus onChange, onFocus, onBlur and children) and requires value:V|null and options:T[]; it adds onChange (optional), onFocus, onBlur, optionValue and optionLabel (property-name strings), optionIcon:(option:T)=>React.ReactNode, empty (default true), disabled, readOnly, invalid, variant (filled or outlined), name, autoFocus, nullLabel (default Not Selected), unstyled, pt and ptOptions. UMultiStateCheckboxChangeEvent<V> is {originalEvent, value:V|null, stopPropagation, preventDefault, target:{name, id, value}}. State is fully controlled: the selected index is found by strict equality, and toggle (skipped when disabled or readOnly, for both click and Space) advances to the next option; after the last option it emits null when empty is true and the first option when empty is false; when no option matches it advances to the first option. The component does not emit an onChange on mount (ADR-099). Markup: a root div carrying the rest props, data-p-disabled and the pt root section, containing a focusable box div with role=\"checkbox\", aria-checked (true only for a truthy selected option), aria-label (defaults to the selected label or nullLabel and can be overridden by aria-label), aria-invalid, aria-disabled, aria-readonly, tabIndex (-1 when disabled), onClick and onKeyDown, plus a polite live-region span with the selected label or nullLabel, independent of any aria-label override; aria-* props go on the box. The box renders optionIcon(selectedOption) inside an icon span when both are truthy. There is no native input, so there is no inputId. Observation: a selected primitive 0, false or empty string gets nullLabel and aria-checked=false. The filled variant reads checkbox.filled.background. The style classes.root resolves the disabled, invalid and p-variant-filled modifiers. The component registers under multistatecheckbox for pass-through (sections root, box, icon and srOnlyAria). Aura components registry has no key for multi-state-checkbox, so no theme link is recorded. multiStateCheckboxStyleModule is exported. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/multi-state-checkbox; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; this component's style module does not import @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: MULTI_STATE_CHECKBOX_METADATA.",
       "files": [
         "packages/react/src/multi-state-checkbox/index.ts",
         "packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx",
@@ -908,12 +988,17 @@
         {
           "path": "packages/react/src/multi-state-checkbox/index.ts",
           "contains": "UMultiStateCheckboxHandle"
+        },
+        {
+          "path": "packages/react/src/multi-state-checkbox/multi-state-checkbox.tsx",
+          "contains": "\"aria-checked\": selectedOption ? \"true\" : \"false\""
         }
       ],
       "relationships": [
         "package.ultimate.react.multi-state-checkbox",
         "package.ultimate.react-core.base",
-        "package.ultimate.react-core.styling"
+        "package.ultimate.react-core.styling",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -921,16 +1006,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+          "state": "verified",
+          "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-          "outcome": "not-run",
-          "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-choice-range/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -942,7 +1029,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Controlled true/false/null checkbox that cycles states on click, label activation, Space, Enter or NumpadEnter.",
-      "surface": "UTriStateCheckbox is a forwardRef component whose ref is a UTriStateCheckboxHandle {focus, getElement}. UTriStateCheckboxProps extends the div HTML attributes (minus onChange, onFocus, onBlur and children) and requires value:boolean|null; it adds onChange, onFocus, onBlur, disabled, readOnly, invalid, variant (filled or outlined), name, inputId, autoFocus, checkIcon, uncheckIcon, trueLabel, falseLabel, nullLabel, unstyled, pt and ptOptions; tabIndex defaults to 0. State is fully controlled and has no internal state: any value other than true or false is treated as null, and cycle (skipped when disabled or readOnly) emits UTriStateCheckboxChangeEvent {originalEvent, value, stopPropagation, preventDefault, target:{name, id, value}} following null -> true -> false -> null. Box click, label activation of the hidden input, and Enter, NumpadEnter and Space (read from event.code, with preventDefault) all cycle. Markup inside the root div (cx root with disabled, invalid and variantFilled, plus data-p-disabled while disabled): a hidden native input type=checkbox (id=inputId, name, checked={value === true}, readOnly, disabled, aria-hidden, tabIndex=-1, onChange cycles, onFocus moves focus to the box, pointer-events none in CSS); a span with className u-hidden-accessible and aria-live=\"polite\" whose text is trueLabel, falseLabel or nullLabel (defaults True, False and Not Selected); and a box div with role=\"checkbox\", aria-checked \"true\"/\"false\"/\"mixed\", aria-invalid, tabIndex, the click, key, focus and blur handlers and every forwarded aria-* prop, showing checkIcon or UCheckIcon for true and uncheckIcon or UTimesIcon for false. Remaining props go on the root. The pass-through name is tristatecheckbox with sections root, box, input, srOnlyAria, checkIcon and uncheckIcon. triStateCheckboxStyleModule defines classes root (disabled, invalid, variantFilled), box, input and icon; the icon key is now used on the default icons. tooltip is not a prop (composition, ADR-096). Aura components registry has no key for tristatecheckbox, so no theme link is recorded. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/tri-state-checkbox; the root barrel line and manifest subpath are both present. useComponentBase, createPassThrough and useMergeProps from @ultimate/react-core are external foundation records, not duplicated here. Local style CSS is hand-authored and registered, and reads the checkbox.filled.background token for the filled variant; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "UTriStateCheckbox is a forwardRef component whose ref is a UTriStateCheckboxHandle {focus, getElement}. UTriStateCheckboxProps extends the div HTML attributes (minus onChange, onFocus, onBlur and children) and requires value:boolean|null; it adds onChange, onFocus, onBlur, disabled, readOnly, invalid, variant (filled or outlined), name, inputId, autoFocus, checkIcon, uncheckIcon, trueLabel, falseLabel, nullLabel, unstyled, pt and ptOptions; tabIndex defaults to 0. State is fully controlled and has no internal state: any value other than true or false is treated as null, and cycle (skipped when disabled or readOnly) emits UTriStateCheckboxChangeEvent {originalEvent, value, stopPropagation, preventDefault, target:{name, id, value}} following null -> true -> false -> null. Box click, label activation of the hidden input, and Enter, NumpadEnter and Space (read from event.code, with preventDefault) all cycle. Markup inside the root div (cx root with disabled, invalid and variantFilled, plus data-p-disabled while disabled): a hidden native input type=checkbox (id=inputId, name, checked={value === true}, readOnly, disabled, aria-hidden, tabIndex=-1, onChange cycles, onFocus moves focus to the box, pointer-events none in CSS); a span with className u-hidden-accessible and aria-live=\"polite\" whose text is trueLabel, falseLabel or nullLabel (defaults True, False and Not Selected); and a box div with role=\"checkbox\", aria-checked \"true\"/\"false\"/\"mixed\", aria-invalid, tabIndex, the click, key, focus and blur handlers and every forwarded aria-* prop, showing checkIcon or UCheckIcon for true and uncheckIcon or UTimesIcon for false. Remaining props go on the root. The pass-through name is tristatecheckbox with sections root, box, input, srOnlyAria, checkIcon and uncheckIcon. triStateCheckboxStyleModule defines classes root (disabled, invalid, variantFilled), box, input and icon; only className from the merged checkIcon or uncheckIcon section reaches the default icons. Custom icons receive neither section. tooltip is not a prop (composition, ADR-096). Aura components registry has no key for tristatecheckbox, so no theme link is recorded. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/tri-state-checkbox; the root barrel line and manifest subpath are both present. useComponentBase, createPassThrough and useMergeProps from @ultimate/react-core are external foundation records, not duplicated here. Local style CSS is hand-authored and registered, and reads the checkbox.filled.background token for the filled variant; this component's style module does not import @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: TRI_STATE_CHECKBOX_METADATA.",
       "files": [
         "packages/react/src/tri-state-checkbox/index.ts",
         "packages/react/src/tri-state-checkbox/tri-state-checkbox.tsx",
@@ -1024,7 +1111,8 @@
         "package.ultimate.react.tri-state-checkbox",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.react-core.icons"
+        "package.ultimate.react-core.icons",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1032,16 +1120,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+          "state": "verified",
+          "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-          "outcome": "not-run",
-          "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-choice-range/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1053,7 +1143,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Controlled star rating row with pointer and keyboard selection, pointer clearing, an optional cancel item, an invalid state, custom icons and pass-through.",
-      "surface": "URating is a forwardRef component whose handle URatingHandle exposes getElement(). URatingProps extends the div HTML attributes without onChange and children and adds value (number|null, default null), onChange, stars (default 5), readOnly, disabled, invalid, cancel (default false), name, onIcon, offIcon and cancelIcon (URatingIcon, an alias of UIconSource from @ultimate/react-core: a class string rendered on a span, an element cloned with the icon props, or a function of the icon props; rendered through the shared renderIcon), onIconProps, offIconProps, cancelIconProps, unstyled, pt and ptOptions. URatingChangeEvent is {originalEvent, value:number|null, stopPropagation, preventDefault, target:{name, id, value}}. Every other prop, including onFocus and onBlur, is merged onto the root div with role=\"group\" and the pt root section. State is controlled plus internal focusedOptionIndex and isFocusVisibleItem state and a pointerDown ref. Changes are emitted only when enabled = !disabled && !readOnly. Per star a div with role=\"radio\", aria-checked={value === starValue}, aria-label \"1 star\" or \"N stars\", aria-invalid when invalid, tabIndex 0 when enabled and none when disabled or read-only, data-p-focused, cx item (u-rating-option with u-rating-option-active and p-focus-visible) and the pt item section with the context { active }. Its icon is the custom onIcon or offIcon, or an aria-hidden 14 by 14 svg with the PrimeIcons star-fill or star path from rating-icons.ts (RATING_STAR_PATH and RATING_STAR_FILL_PATH; the cancel item uses RATING_BAN_PATH), merged with the onIcon or offIcon pt section and icon props; the icons carry p-invalid when invalid. Keyboard per star: Enter and Space select that star; ArrowLeft and ArrowUp step to (value ?? 0) - 1, wrapping to stars below 1; ArrowRight and ArrowDown step to (value ?? 0) + 1, wrapping to 1 above stars. The keyboard never clears. A pointer click on the selected star emits null; any other click selects. The focus ring shows only for keyboard focus, through the pointerDown ref set on mouse down. With cancel, a cancel item (role=\"button\", aria-label \"Clear\", cx cancelItem, pt cancelItem) renders before the stars with the cancelIcon or the PrimeIcons ban svg, and emits null on click, Enter or Space. ratingStyleModule is a StyleModule with classes root, item, onIcon, offIcon, cancelItem and cancelIcon, and its CSS is the shared @ultimate/uix-styles/rating module on the Aura rating tokens. componentName rating matches the Aura components registry key rating. createPassThrough('rating') and useMergeProps from @ultimate/react-core build the pass-through; useComponentBase resolves cx and registers the style. Public runtime and types (URating, URatingProps, URatingChangeEvent, URatingHandle, URatingIcon, URatingIconProps) are named exports from both @ultimate/react and @ultimate/react/rating; the root barrel line and manifest subpath are both present. The tooltip props are not provided (composition through UTooltip). The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "URating is a forwardRef component whose handle URatingHandle exposes getElement(). URatingProps extends the div HTML attributes without onChange and children and adds value (number|null, default null), onChange, stars (default 5), readOnly, disabled, invalid, cancel (default false), name, onIcon, offIcon and cancelIcon (URatingIcon, an alias of UIconSource from @ultimate/react-core: a class string rendered on a span, an element cloned with the icon props, or a function of the icon props; rendered through the shared renderIcon), onIconProps, offIconProps, cancelIconProps, unstyled, pt and ptOptions. URatingChangeEvent is {originalEvent, value:number|null, stopPropagation, preventDefault, target:{name, id, value}}. Every other prop, including onFocus and onBlur, is merged onto the root div with role=\"group\" and the pt root section. State is controlled plus internal focusedOptionIndex and isFocusVisibleItem state and a pointerDown ref. Changes are emitted only when enabled = !disabled && !readOnly. Per star a div with role=\"radio\", aria-checked={value === starValue}, aria-label \"1 star\" or \"N stars\", aria-invalid when invalid, tabIndex 0 when enabled and none when disabled or read-only, data-p-focused, cx item (u-rating-option with u-rating-option-active and p-focus-visible) and the pt item section with the context { active }. Its icon is the custom onIcon or offIcon, or an aria-hidden 14 by 14 svg with the PrimeIcons star-fill or star path from rating-icons.ts (RATING_STAR_PATH and RATING_STAR_FILL_PATH; the cancel item uses RATING_BAN_PATH), merged with the onIcon or offIcon pt section and icon props; the icons carry p-invalid when invalid. Keyboard per star: Enter and Space select that star; ArrowLeft and ArrowUp step to (value ?? 0) - 1, wrapping to stars below 1; ArrowRight and ArrowDown step to (value ?? 0) + 1, wrapping to 1 above stars. Star key handlers never clear the value. A pointer click on the selected star emits null; any other click selects. The focus ring shows only for keyboard focus, through the pointerDown ref set on mouse down. With cancel, a cancel item (role=\"button\", aria-label \"Clear\", cx cancelItem, pt cancelItem) renders before the stars with the cancelIcon or the PrimeIcons ban svg, and emits null on click, Enter or Space. ratingStyleModule is a StyleModule with classes root, item, onIcon, offIcon, cancelItem and cancelIcon, and its CSS is the shared @ultimate/uix-styles/rating module on the Aura rating tokens. componentName rating matches the Aura components registry key rating. createPassThrough('rating') and useMergeProps from @ultimate/react-core build the pass-through; useComponentBase resolves cx and registers the style. Public runtime and types (URating, URatingProps, URatingChangeEvent, URatingHandle, URatingIcon, URatingIconProps) are named exports from both @ultimate/react and @ultimate/react/rating; the root barrel line and manifest subpath are both present. The tooltip props are not provided (composition through UTooltip). The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: RATING_METADATA.",
       "files": [
         "packages/react/src/rating/index.ts",
         "packages/react/src/rating/rating.tsx",
@@ -1141,7 +1231,9 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.react-core.icons"
+        "package.ultimate.react-core.icons",
+        "package.ultimate.uix-styles.rating",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1149,16 +1241,18 @@
           "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+          "state": "verified",
+          "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-          "outcome": "not-run",
-          "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-choice-range/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1170,7 +1264,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Controlled single-handle or two-handle range slider with mouse and touch drag, keyboard stepping, an invalid state, pass-through and an optional slide-end callback.",
-      "surface": "USlider is a React.forwardRef function component; the ref is the root div element. USliderProps extends React.HTMLAttributes<HTMLDivElement> (without onChange and defaultValue), requires value:number|number[] and onChange, and adds min (default 0), max (default 100), step (no default), range (default false), orientation \"horizontal\"|\"vertical\" (default horizontal), disabled, invalid, tabIndex (default 0), className, onSlideEnd, unstyled, pt and ptOptions; USliderChangeEvent is {originalEvent: Event|React.SyntheticEvent, value:number|number[]}. aria-label and aria-labelledby are forwarded to the handles; every other attribute goes to the root. State is fully controlled, and the latest props are read through a ref so drag callbacks never use a stale value. Value is read by type, not by the range flag: an array gives the pair (otherwise [min, max]) and a number gives the single value (otherwise min). snapToStep applies Prime's rule relative to the current value (floor when step is falsy); updateValue rounds with toFixed(10), clamps and, in range mode, copies the array and replaces the active handle. onMouseDown and onTouchStart (skipped when disabled) focus the handle and add document mousemove and mouseup, or touchmove, touchend and touchcancel, listeners that are removed when the drag ends and when the component unmounts; touch follows the identifier that started the drag. The pointer is mirrored when the element direction is rtl, a zero-size track is ignored, and max less than or equal to min gives 0 per cent. onSlideEnd reports the latest value at the end of a drag and after a bar click, which ignores the click that follows a drag and clicks on role=slider elements and picks the nearest handle in range mode. Keyboard (event.key): ArrowDown/ArrowLeft subtract step, ArrowUp/ArrowRight add step (step ?? 1), PageDown/PageUp change by ten steps, Home sets min, End sets max. Handles are span elements with role=\"slider\", tabIndex (removed when disabled), aria-valuemin, aria-valuenow (the actual value), aria-valuemax and aria-orientation, placed with inset-inline-start (horizontal) or bottom (vertical); there is no aria-disabled. Pass-through sections are root, range, handle, startHandler and endHandler through createPassThrough and useMergeProps; unstyled drops the Ultimate classes. sliderStyleModule is exported with the SliderClassesParams interface (orientation, disabled, invalid); classes root, range, handle. componentName slider matches the Aura components registry key slider. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/slider; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The CSS is the shared @ultimate/uix-styles/slider module (ADR-082, ADR-101). The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "USlider is a React.forwardRef function component; the ref is the root div element. USliderProps extends React.HTMLAttributes<HTMLDivElement> (without onChange and defaultValue), requires value:number|number[] and onChange, and adds min (default 0), max (default 100), step (no default), range (default false), orientation \"horizontal\"|\"vertical\" (default horizontal), disabled, invalid, tabIndex (default 0), className, onSlideEnd, unstyled, pt and ptOptions; USliderChangeEvent is {originalEvent: Event|React.SyntheticEvent, value:number|number[]}. aria-label and aria-labelledby are forwarded to the handles; every other attribute goes to the root. State is fully controlled, and the latest props are read through a ref so drag callbacks never use a stale value. Value is read by type, not by the range flag: an array gives the pair (otherwise [min, max]) and a number gives the single value (otherwise min). snapToStep applies Prime's rule relative to the current value (floor when step is falsy); updateValue rounds with toFixed(10), clamps and, in range mode, copies the array and replaces the active handle. onMouseDown and onTouchStart (skipped when disabled) focus the handle and add document mousemove and mouseup, or touchmove, touchend and touchcancel, listeners that are removed when the drag ends and when the component unmounts; touch follows the identifier that started the drag. The horizontal pointer is mirrored when the element direction is rtl, a zero-size track is ignored, and max less than or equal to min gives 0 per cent. onSlideEnd reports the latest value at the end of a drag and after a bar click, which ignores the click that follows a drag and clicks on role=slider elements and picks the nearest handle in range mode. Keyboard (event.key): ArrowDown/ArrowLeft subtract step, ArrowUp/ArrowRight add step (step || 1), PageDown/PageUp change by ten steps, Home sets min, End sets max. Handles are span elements with role=\"slider\", tabIndex (removed when disabled), aria-valuemin, aria-valuenow (the actual value), aria-valuemax and aria-orientation, placed with inset-inline-start (horizontal) or bottom (vertical); there is no aria-disabled. Pass-through sections are root, range, handle, startHandler and endHandler through createPassThrough and useMergeProps; unstyled drops the Ultimate classes. sliderStyleModule is exported with the SliderClassesParams interface (orientation, disabled, invalid); classes root, range, handle. componentName slider matches the Aura components registry key slider. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/slider; the root barrel line and manifest subpath are both present. useComponentBase from @ultimate/react-core resolves cx classes and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The CSS is the shared @ultimate/uix-styles/slider module (ADR-082, ADR-101). The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: SLIDER_METADATA. Observation: touch moves filter by identifier, but any document touchend or touchcancel ends the drag.",
       "files": [
         "packages/react/src/slider/index.ts",
         "packages/react/src/slider/slider.tsx",
@@ -1252,13 +1346,19 @@
         {
           "path": "packages/react/src/slider/slider-style.ts",
           "contains": "@ultimate/uix-styles/slider"
+        },
+        {
+          "path": "packages/react/src/slider/slider.tsx",
+          "contains": "const stepAmount = step || 1;"
         }
       ],
       "relationships": [
         "package.ultimate.react.slider",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.slider",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1266,16 +1366,18 @@
           "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+          "state": "verified",
+          "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-          "outcome": "not-run",
-          "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-choice-range/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1287,7 +1389,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Controlled circular SVG dial adjusted by click, mouse and touch drag and keyboard, with an invalid state, accessible names and pass-through.",
-      "surface": "UKnob is a forwardRef component whose ref is the root div element (no handle object); index.ts exports UKnob, UKnobProps and UKnobValueTemplate (no change-event type). UKnobProps extends the div HTML attributes without onChange and defaultValue, requires value:number and onChange(value: number), which receives a bare number, not an event object, and adds size (100), min (0), max (100), step (1), strokeWidth (14), showValue (true), readOnly, disabled, invalid, tabIndex (0), valueTemplate (UKnobValueTemplate: a string in which every {value} is replaced, or a function of the value; default \"{value}\"), valueColor, rangeColor and textColor (defaulting to $dt('knob.value.background').variable, $dt('knob.range.background').variable and $dt('knob.text.color').variable from @ultimate/uix-styled, no literal fallback), className, unstyled, pt and ptOptions. aria-label and aria-labelledby go to the svg; every other prop, including id and style, is merged onto the root div with the pt root section. There is no name prop. State is fully controlled; the latest props are read through a propsRef so a drag never works from a stale value. updateModelValue clamps to [min, max] before onChange. Click maps event.nativeEvent.offsetX and offsetY to an angle. mousedown and touchstart begin a drag that adds document listeners (mousemove and mouseup, or a non-passive touchmove plus touchend and touchcancel), reads the pointer against the svg getBoundingClientRect, follows only the touch that started it, ignores moves while the knob is disabled or read-only, and removes the listeners when the drag ends or the component unmounts. Keyboard (event.code): ArrowRight/ArrowUp add step, ArrowLeft/ArrowDown subtract step, Home sets min, End sets max, PageUp and PageDown change by a fixed 10 regardless of step. The enabled flag (!disabled && !readOnly) gates every handler, the keyboard included. Markup: a root div (cx root with p-disabled and p-invalid) around an svg (pt svg) with role=\"slider\", width and height equal to size, viewBox 0 0 100 100, tabIndex from the prop when enabled else -1, aria-valuemin, aria-valuemax and aria-valuenow; two paths (pt range and value) draw the range and value arcs, and an optional text element shows the value template, merged with PrimeReact's label section and then the text section. knobStyleModule is a StyleModule with the KnobClassesParams interface; classes root, range, value, text, and its CSS is the shared @ultimate/uix-styles/knob module on the Aura knob tokens. componentName knob matches the Aura components registry key knob. createPassThrough('knob') and useMergeProps from @ultimate/react-core build the pass-through; useComponentBase resolves cx and registers the style. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/knob; the root barrel line and manifest subpath are both present. The manifest advertises dist entry/type paths; this does not prove a built or published package.",
+      "surface": "UKnob is a forwardRef component whose ref is the root div element (no handle object); index.ts exports UKnob, UKnobProps and UKnobValueTemplate (no change-event type). UKnobProps extends the div HTML attributes without onChange and defaultValue, requires value:number and onChange(value: number), which receives a bare number, not an event object, and adds size (100), min (0), max (100), step (1), strokeWidth (14), showValue (true), readOnly, disabled, invalid, tabIndex (0), valueTemplate (UKnobValueTemplate: a string in which every {value} is replaced, or a function of the value; default \"{value}\"), valueColor, rangeColor and textColor (defaulting to $dt('knob.value.background').variable, $dt('knob.range.background').variable and $dt('knob.text.color').variable from @ultimate/uix-styled, no literal fallback), className, unstyled, pt and ptOptions. aria-label and aria-labelledby go to the svg; every other prop, including id and style, is merged onto the root div with the pt root section. There is no name prop. State is fully controlled; the latest props are read through a propsRef so a drag never works from a stale value. updateModelValue clamps to [min, max] before onChange. Click maps event.nativeEvent.offsetX and offsetY to an angle. mousedown and touchstart begin a drag that adds document listeners (mousemove and mouseup, or a non-passive touchmove plus touchend and touchcancel), reads the pointer against the svg getBoundingClientRect, follows only the touch that started it, ignores moves while the knob is disabled or read-only, and removes the listeners when the drag ends or the component unmounts. Keyboard (event.code): ArrowRight/ArrowUp add step, ArrowLeft/ArrowDown subtract step, Home sets min, End sets max, PageUp and PageDown change by a fixed 10 regardless of step. The enabled flag (!disabled && !readOnly) gates every handler, the keyboard included. Markup: a root div (cx root with p-disabled and p-invalid) around an svg (pt svg) with role=\"slider\", width and height equal to size, viewBox 0 0 100 100, tabIndex from the prop when enabled else -1, aria-valuemin, aria-valuemax and aria-valuenow; two paths (pt range and value) draw the range and value arcs, and an optional text element shows the value template, merged with PrimeReact's label section and then the text section. knobStyleModule is a StyleModule with the KnobClassesParams interface; classes root, range, value, text, and its CSS is the shared @ultimate/uix-styles/knob module on the Aura knob tokens. componentName knob matches the Aura components registry key knob. createPassThrough('knob') and useMergeProps from @ultimate/react-core build the pass-through; useComponentBase resolves cx and registers the style. Public runtime and types are named exports from both @ultimate/react and @ultimate/react/knob; the root barrel line and manifest subpath are both present. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: KNOB_METADATA. Observation: touch moves filter by identifier, but any document touchend or touchcancel ends the drag.",
       "files": [
         "packages/react/src/knob/index.ts",
         "packages/react/src/knob/knob.tsx",
@@ -1379,7 +1481,9 @@
         "package.ultimate.react.knob",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.knob",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1387,16 +1491,18 @@
           "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+          "state": "verified",
+          "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-          "outcome": "not-run",
-          "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-choice-range/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }

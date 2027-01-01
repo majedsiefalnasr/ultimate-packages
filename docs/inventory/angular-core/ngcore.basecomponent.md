@@ -10,7 +10,7 @@ Abstract directive base that every Angular component inherits for theme style re
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). Root exports UBaseComponent, U_PARENT_INSTANCE, getPassThroughValue and the passthrough types; basecomponent/index.ts forwards them. style-sheet.ts also declares NG_CORE_STYLE_KEY_ATTR, ngCoreStyleSheetFor and ngCoreStyleSheet, which the module barrel does not re-export, so they are source-only helpers. Dependency: @ultimate/uix-styled and @ultimate/uix-utils. ngOnInit registers its component css through registerComponentCss, so registered variable and component css follow Theme.setTheme, setPreset and setOptions. The unstyled and dt inputs now take effect (ADR-085): $unstyled is the input when set, else UltimateConfig.unstyled; cx returns undefined while unstyled; an unstyled instance registers only the base rules; a non-empty dt is written as a scoped variable block keyed to $attrSelector (not on the server) and removed when cleared or destroyed. The pt and ptOptions inputs, $parentInstance, $pt, $params, ptm, ptms and ptmo resolve passthrough attributes for a template section through getPassThroughValue in passthrough.ts (ADR-077); a component that renders other UBaseComponents provides itself under U_PARENT_INSTANCE (ADR-079). The global and default pt sources, usePassThrough, pt.hooks, the hostName input and the $attrSelector dataset are not implemented (ADR-080), so ptOptions has no visible effect yet. With cssLayer on, its style sheet places the layer-order statement first in the injected document's head (ticket #173, F6). A styled instance also registers the shared @ultimate/uix-styles base module once per sheet through registerSharedBase, under the key u-base (ticket #176, F10, ADR-081); an unstyled instance does not.
+See [authored signatures and interpretation](README.md). Root exports UBaseComponent, U_PARENT_INSTANCE, getPassThroughValue and the passthrough types; basecomponent/index.ts forwards them. The module barrel exports ngCoreStyleSheetFor; NG_CORE_STYLE_KEY_ATTR and ngCoreStyleSheet are source-only helpers. Dependency: @ultimate/uix-styled and @ultimate/uix-utils. ngOnInit registers its component css through registerComponentCss, so registered variable and component css follow Theme.setTheme, setPreset and setOptions. The unstyled and dt inputs now take effect (ADR-085): $unstyled is the input when set, else UltimateConfig.unstyled; cx returns undefined while unstyled; an unstyled instance registers only the base rules; a non-empty dt is written as a scoped variable block keyed to $attrSelector (not on the server) and removed when cleared or destroyed. The pt and ptOptions inputs, $parentInstance, $pt, $params, ptm, ptms and ptmo resolve passthrough attributes for a template section through getPassThroughValue in passthrough.ts (ADR-077); a component that renders other UBaseComponents provides itself under U_PARENT_INSTANCE (ADR-079). The global and default pt sources, usePassThrough, pt.hooks, the hostName input and the $attrSelector dataset are not implemented (ADR-080), ptOptions is passed to getPassThroughValue and its mergeProps option can affect the merge of the instance and dataset attributes. With cssLayer on, its style sheet places the layer-order statement first in the injected document's head (ticket #173, F6). A styled instance also registers the shared @ultimate/uix-styles base module once per sheet through registerSharedBase, under the key u-base (ticket #176, F10, ADR-081); an unstyled instance does not. The unstyled path always registers hidden-accessible and icon-spin rules; the effect registers styles if the instance becomes styled later.
 
 ## Public exports
 
@@ -56,23 +56,20 @@ package.ultimate.themes.presets (pending cross-batch)
     "behavior": "Source implementation for Base component directive is present; this record describes the current source without asserting framework parity."
   },
   {
-    "state": "not-run",
-    "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/ng-core/src exist but their presence is not a passing result."
+    "state": "verified",
+    "behavior": "The Angular core spec suite passed once at this source revision.",
+    "command": "pnpm --filter @ultimate/ng-core exec ng test --project=ng-core --watch=false",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+    "outcome": "passed",
+    "output": "Exit 0; 19 files and 124 tests passed.",
+    "run": "docs/inventory/angular-core/product-run.json",
+    "limitations": "Scope is the spec assertions; dependent workspace packages used already-built dist. No browser, publication or remote CI run."
   },
   {
     "state": "ci-enforced",
-    "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
-    "workflow": ".github/workflows/ci.yml"
-  },
-  {
-    "state": "verified",
-    "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/angular-core.json --out docs/inventory/angular-core (run twice; authored README SHA-256 checked before and after)",
-    "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
-    "outcome": "passed",
-    "output": "Scoped reconciliation completed with no problems: 60 source files accounted for, 33 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-    "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-    "run": "docs/inventory/angular-core/pilot-run.json",
-    "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+    "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng-core ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+    "workflow": ".github/workflows/ci.yml",
+    "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
   }
 ]
 ```

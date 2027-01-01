@@ -2,7 +2,7 @@
 
 Implements live [#113](https://github.com/majedsiefalnasr/ultimate-packages/issues/113)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `d2e8101bf77e8e440c7166211ad5eae0e0ac6df8`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage, not platform closeout, parity or defect-free certification.
 
@@ -12,7 +12,7 @@ Edit `scripts/inventory/angular-choice-range.json`, not generated details. The e
 pilot pipeline and family-alias resolution are reused unchanged. Scope: checkbox,
 radio-button, toggle-button, toggle-switch, select-button, rating, slider and knob under
 `packages/ng/src`. Each family owns its index, component and style module. `spec.ts` and
-`stories.ts` files, plus `checkbox.api.mdx`, are explicit supporting-file exclusions;
+`stories.ts` files, plus the generated `*.api.mdx` pages, are explicit supporting-file exclusions;
 every scoped file has an owner or exclusion. `select-button` has no
 `@ultimate/ng/select-button` manifest subpath (root entry only); the other seven do.
 `USelectButton` composes `UToggleButton`, recorded as a relationship to the
@@ -23,8 +23,7 @@ same-ticket pending. Identities owned by other tickets (ng-core base classes, th
 presets, uix-styles checkbox, component-metadata records) stay explicitly pending with
 their owning ticket in validation; relationships here do not complete those tickets.
 Theme links to the Aura registry keys were checked against
-`packages/themes/src/presets/aura/index.ts`. Only checkbox has a component-metadata
-record; the other seven records state that none exists.
+`packages/themes/src/presets/aura/index.ts`. Every family here has a component-metadata record, and each record links it.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:
 
@@ -37,29 +36,25 @@ pnpm exec prettier --check scripts/inventory/angular-choice-range.json scripts/i
 
 ## Executed evidence
 
-Executed locally: `node --test scripts/inventory/*.test.mjs`, scoped ESLint on the new
-test and Prettier on the new files, using the main checkout's installed tooling through
-a temporary symlink (not committed) because the worktree has no `node_modules`.
+At this revision, `node --test scripts/inventory/angular-choice-range.test.mjs`
+passed all five tests. Scoped ESLint, Prettier formatting and pilot regeneration
+also passed using the installed workspace tooling.
 
-## Product check: unavailable / not run
+## Product check
 
-The bounded Angular suite (`pnpm --filter @ultimate/ng exec ng test ...`, see each
-record's claim) was **not run**: the task limited local load (no `ng test`, build or
-Storybook) and the worktree has no installed dependencies. No product assertions were
-executed, so nothing is claimed about runtime behavior. Spec files present are not pass
-evidence. CI enforcement is recorded as workflow configuration only; no CI run was
-observed. No parity or gap judgment is made.
+Runtime: Node `v24.15.0`. At the source revision above, executed:
 
-## Source observations (recorded, not repaired)
+```sh
+pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false
+```
 
-Facts are recorded in each record's surface and were read from source, not repaired:
-checkbox declares `binary` but nothing reads it; `USelectButton` returns constant
-`invalid: false, fluid: false` class parameters and emits a synthetic `Event`; the
-`URating` `name` doc mentions a generated id but none is generated; the radio-button,
-toggle-button and toggle-switch CSS contain `p-invalid` selectors that are not emitted,
-and radio-button also `p-variant-filled`; `UKnob` emits no `p-disabled` class; `USlider`
-and `UKnob` expose `role=slider` without an aria-label and neither has `ngOnDestroy`;
-slider and knob export no ClassesParams interface.
+**Passed, exit 0:** 107 test files, 1670 tests (the whole Angular package,
+including the specs of the eight families here), against already-built workspace
+`packages/*/dist`. Only the spec assertions are verified; no browser, visual or
+remote CI run. The run is recorded in [product-run.json](product-run.json). CI's
+conditional root `pnpm run test` step and its
+`node --test scripts/inventory/*.test.mjs` step are configuration evidence, not
+an observed remote result.
 
 ## Local review
 

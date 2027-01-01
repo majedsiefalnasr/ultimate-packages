@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "react-overlays-notifications",
-  "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/react",
@@ -180,6 +180,26 @@
     {
       "path": "packages/react/src/toast/toast.api.mdx",
       "reason": "Generated API documentation page for the component-metadata record; it is not source API and is excluded from this record's files."
+    },
+    {
+      "path": "packages/react/src/drawer/drawer.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/popover/popover.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/confirm-dialog/confirm-dialog.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/confirm-popup/confirm-popup.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/block-ui/block-ui.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     }
   ],
   "pending": [
@@ -252,6 +272,31 @@
       "id": "package.ultimate.component-metadata.records",
       "batch": "ticket-153",
       "reason": "Detailed inventory remains owned by [#153](https://github.com/majedsiefalnasr/ultimate-packages/issues/153). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.tooltip",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "uixstyles.toast",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "uixstyles.message",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-utils.dom",
+      "batch": "ticket-143",
+      "reason": "Detailed inventory remains owned by [#143](https://github.com/majedsiefalnasr/ultimate-packages/issues/143). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-motion.root",
+      "batch": "ticket-147",
+      "reason": "Detailed inventory remains owned by [#147](https://github.com/majedsiefalnasr/ultimate-packages/issues/147). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     }
   ],
   "aliases": [
@@ -303,7 +348,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Modal dialog with header, footer, escape and mask dismissal, optional scroll lock, z-index stacking, leave motion and focus restore, rendered into a portal.",
-      "surface": "UDialog is a plain function component, not a forwardRef, rendered through Portal with the appendTo prop forwarded and onMount flipping an internal portalReady flag. Barrel exports: UDialog and type UDialogProps. UDialogProps: visible and onHide are required (onHide receives an optional event); header, footer and children are nodes; modal (default true), closable (true), showCloseIcon (true), closeOnEscape (false), dismissableMask (false), blockScroll (false), focusOnShow (true); baseZIndex, appendTo (an element or a function returning one), className, style and id. State: containerVisible starts from visible, gates mounting, and stays true through the leave motion, so UDialog returns null only when containerVisible is false. Escape: useGlobalEscapeKey is registered with priority [ESCAPE_PRIORITIES.DIALOG, displayOrder] only while closable && closeOnEscape && visible, and calls onHide. Mask: the mask element is rendered whether or not modal is set; its onPointerUp calls onHide only when dismissableMask && modal && the mask itself is the event target. The content sits inside a FocusTrap with autoFocus={focusOnShow}. Accessibility: the root has role=\"dialog\" and aria-modal={modal}; aria-labelledby (id plus _header) and aria-describedby (id plus _content) are always set, so aria-labelledby points at an id that does not exist when header is undefined. The header block is rendered only when header !== undefined, and the close button (hard-coded aria-label \"Close\", UTimesIcon) lives inside that block and is rendered only when closable && showCloseIcon, so without a header there is no close button whatever closable is. The footer is rendered only when footer !== undefined. Motion and side effects: a useUpdateEffect (it skips the first run) records document.activeElement when visible becomes true, so a dialog that is visible on first render records no element to restore. A second useUpdateEffect on [visible, containerVisible, portalReady] sets the \"modal\" z-index on the mask and registers a scroll lock when blockScroll is set. useMotion (name u-dialog) runs onAfterLeave, which clears the z-index, unregisters the lock, resets containerVisible and portalReady, and restores focus. onAfterLeave does not call onHide; the metadata record text for onHide (packages/component-metadata/src/records/dialog.ts, repeated in dialog.api.mdx) says onHide also fires when the leave motion completes, which the source does not do. Cleanup: the useUnmountEffect cleanup is the first-render closure and calls clearZIndex(maskRef.current) and, if blockScroll was set on the first render, unregisters the lock for the first-render id; refs are detached before passive unmount cleanups run, so the unmount cleanup receives null for the mask ref and ZIndex.clear does nothing. Closing through the motion path reverts the stack; unmounting while open does not. Style: classes mask, root, header, headerTitle, headerIcons, closeButton, closeButtonIcon, content and footer; CSS rules exist for u-dialog-mask, u-dialog, u-dialog-header, u-dialog-content and u-dialog-footer, and no rule exists for u-dialog-header-title, u-dialog-header-icons, u-dialog-close-button or u-dialog-close-icon. Links: @ultimate/component-metadata has a Dialog record (source map points at dialog.tsx) and @ultimate/uix-styles has a dialog entry; this source imports neither. dialog.api.mdx is generated documentation and is excluded. componentName dialog is passed to useComponentBase together with dialogStyleModule; the theme preset lookup uses that name as given and the Aura registry key dialog matches it. dialogStyleModule is a typed StyleModule exported from dialog-style.ts and is not part of the package barrels.",
+      "surface": "UDialog is a plain function component, not a forwardRef, rendered through Portal with the appendTo prop forwarded and onMount flipping an internal portalReady flag. Barrel exports: UDialog and type UDialogProps. UDialogProps: visible and onHide are required (onHide receives an optional event); header, footer and children are nodes; modal (default true), closable (true), showCloseIcon (true), closeOnEscape (false), dismissableMask (false), blockScroll (false), focusOnShow (true); baseZIndex, appendTo (an element or a function returning one), className, style and id. State: containerVisible starts from visible, gates mounting, and stays true through the leave motion, so UDialog returns null only when containerVisible is false. Escape: useGlobalEscapeKey is registered with priority [ESCAPE_PRIORITIES.DIALOG, displayOrder] only while closable && closeOnEscape && visible, and calls onHide. Mask: the mask element is rendered whether or not modal is set; its onPointerUp calls onHide only when dismissableMask && modal && the mask itself is the event target. The content sits inside a FocusTrap with autoFocus={focusOnShow}. Accessibility: the root has role=\"dialog\" and aria-modal={modal}; aria-labelledby (id plus _header) and aria-describedby (id plus _content) are always set, so aria-labelledby points at an id that does not exist when header is undefined. The header block is rendered only when header !== undefined, and the close button (hard-coded aria-label \"Close\", UTimesIcon) lives inside that block and is rendered only when closable && showCloseIcon, so without a header there is no close button whatever closable is. The footer is rendered only when footer !== undefined. Motion and side effects: a useUpdateEffect (it skips the first run) records document.activeElement when visible becomes true, so a dialog that is visible on first render records no element to restore. A second useUpdateEffect on [visible, containerVisible, portalReady] sets the \"modal\" z-index on the mask and registers a scroll lock when blockScroll is set. useMotion (name u-dialog) runs onAfterLeave, which clears the z-index, unregisters the lock, resets containerVisible and portalReady, and restores focus. onAfterLeave does not call onHide; the metadata record text for onHide (packages/component-metadata/src/records/dialog.ts, repeated in dialog.api.mdx) says onHide also fires when the leave motion completes, which the source does not do. Cleanup: the useUnmountEffect cleanup is the first-render closure and calls clearZIndex(maskRef.current) and, if blockScroll was set on the first render, unregisters the lock for the first-render id; refs are detached before passive unmount cleanups run, so the unmount cleanup receives null for the mask ref and ZIndex.clear does nothing. Closing through the motion path reverts the stack; unmounting while open does not. Style: classes mask, root, header, headerTitle, headerIcons, closeButton, closeButtonIcon, content and footer; CSS rules exist for u-dialog-mask, u-dialog, u-dialog-header, u-dialog-content and u-dialog-footer, and no rule exists for u-dialog-header-title, u-dialog-header-icons, u-dialog-close-button or u-dialog-close-icon. Links: @ultimate/component-metadata has a Dialog record (source map points at dialog.tsx) and @ultimate/uix-styles has a dialog entry; this source imports neither. dialog.api.mdx is generated documentation and is excluded. componentName dialog is passed to useComponentBase together with dialogStyleModule; the theme preset lookup resolves the Aura registry key dialog, which matches it. dialogStyleModule is a typed StyleModule exported from dialog-style.ts and is not part of the package barrels.",
       "files": [
         "packages/react/src/dialog/index.ts",
         "packages/react/src/dialog/dialog.tsx",
@@ -375,6 +420,10 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/dialog.ts",
+          "contains": "export const DIALOG_METADATA"
         }
       ],
       "relationships": [
@@ -402,12 +451,12 @@
           "behavior": "Bounded React product specs for the overlay and notification families were not executed for this inventory.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/tooltip/ src/toast/ src/message/ src/block-ui/",
           "outcome": "not-run",
-          "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run for this inventory update; runtime statements in the record are read from source. Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. The scoped inventory Node test is not a product test: it is outside test:scripts (provenance-only glob) and runs in the workflow's separate Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -419,7 +468,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Edge-anchored panel with five positions, mask dismissal, escape handling, focus trap and z-index stacking, rendered into a portal.",
-      "surface": "UDrawer is a plain function component, not a forwardRef, rendered through Portal without appendTo. Barrel exports: UDrawer and type UDrawerProps. UDrawerProps: visible and onHide are required; header, children; position (\"left\" default, right, top, bottom, full); modal (default true), dismissible (true), closable (true), closeOnEscape (true); baseZIndex. There is no footer prop, scroll lock, appendTo or motion. Rendering: UDrawer returns null when visible is false. The mask is rendered whether or not modal is set (its CSS is position: fixed; inset: 0). Mask dismissal needs onMouseDown and onMouseUp on the mask itself with the same target, and dismissible && modal. Escape: useGlobalEscapeKey with priority [ESCAPE_PRIORITIES.SIDEBAR, displayOrder] while visible && closeOnEscape, calling onHide. The content is wrapped in a FocusTrap without autoFocus. The root has role=\"complementary\" and no accessible name. Structure: the header div is always rendered; the title span only when header !== undefined; the close button (aria-label \"Close\", UTimesIcon) whenever closable is set, with or without a header; an empty footer div is always rendered. Z-index: a useUpdateEffect on [visible, portalReady] sets the \"modal\" z-index on the mask when visible and calls clearZIndex(maskRef.current) otherwise; portalReady is set true by Portal onMount and is never reset. The mask is created by Portal one render after the effect runs, so the effect that runs when visible changes sees a null ref and only the re-run caused by portalReady turning true on the first open sets a z-index; later opens leave the mask without an inline z-index. When visible turns false the mask is already removed, so the clear receives null and the ZIndex entry is never reverted. The unmount cleanup receives null for the mask ref for the same reason. Style: classes mask, root, header, title, closeButton, content and footer; CSS rules exist for u-drawer-mask, u-drawer, the five u-drawer-position-* classes, u-drawer-header, u-drawer-content and u-drawer-footer, where the footer rule is an empty rule; no rule exists for u-drawer-title or u-drawer-close-button. componentName drawer is passed to useComponentBase together with drawerStyleModule; the theme preset lookup uses that name as given and the Aura registry key drawer matches it. drawerStyleModule is a typed StyleModule exported from drawer-style.ts and is not part of the package barrels.",
+      "surface": "UDrawer is a plain function component, not a forwardRef, rendered through Portal without appendTo. Barrel exports: UDrawer and type UDrawerProps. UDrawerProps: visible and onHide are required; header, children; position (\"left\" default, right, top, bottom, full); modal (default true), dismissible (true), closable (true), closeOnEscape (true); baseZIndex. There is no footer prop, scroll lock, appendTo or motion. Rendering: UDrawer returns null when visible is false. The mask is rendered whether or not modal is set (its CSS is position: fixed; inset: 0). Mask dismissal needs onMouseDown and onMouseUp on the mask itself with the same target, and dismissible && modal. Escape: useGlobalEscapeKey with priority [ESCAPE_PRIORITIES.SIDEBAR, displayOrder] while visible && closeOnEscape, calling onHide. The content is wrapped in a FocusTrap without autoFocus. The root has role=\"complementary\" and no accessible name. Structure: the header div is always rendered; the title span only when header !== undefined; the close button (aria-label \"Close\", UTimesIcon) whenever closable is set, with or without a header; an empty footer div is always rendered. Z-index: a useUpdateEffect on [visible, portalReady] sets the \"modal\" z-index on the mask when visible and calls clearZIndex(maskRef.current) otherwise; portalReady is set true by Portal onMount and is never reset. The mask is created by Portal one render after the effect runs, so the effect that runs when visible changes sees a null ref and only the re-run caused by portalReady turning true on the first open sets a z-index; later opens leave the mask without an inline z-index. When visible turns false the mask is already removed, so the clear receives null and the ZIndex entry is never reverted. The unmount cleanup receives null for the mask ref for the same reason. Style: classes mask, root, header, title, closeButton, content and footer; CSS rules exist for u-drawer-mask, u-drawer, the five u-drawer-position-* classes, u-drawer-header, u-drawer-content and u-drawer-footer, where the footer rule is an empty rule; no rule exists for u-drawer-title or u-drawer-close-button. componentName drawer is passed to useComponentBase together with drawerStyleModule; the theme preset lookup resolves the Aura registry key drawer, which matches it. drawerStyleModule is a typed StyleModule exported from drawer-style.ts and is not part of the package barrels. Metadata: DRAWER_METADATA (packages/component-metadata/src/records/drawer.ts) records role complementary and aria-label; its React props list visible as not required, but UDrawerProps requires it. This source imports no metadata.",
       "files": [
         "packages/react/src/drawer/index.ts",
         "packages/react/src/drawer/drawer.tsx",
@@ -479,6 +528,10 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/drawer.ts",
+          "contains": "export const DRAWER_METADATA"
         }
       ],
       "relationships": [
@@ -491,7 +544,8 @@
         "package.ultimate.react-core.zindex",
         "package.ultimate.react-core.icons",
         "package.ultimate.react-core.hooks",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -503,12 +557,12 @@
           "behavior": "Bounded React product specs for the overlay and notification families were not executed for this inventory.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/tooltip/ src/toast/ src/message/ src/block-ui/",
           "outcome": "not-run",
-          "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run for this inventory update; runtime statements in the record are read from source. Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. The scoped inventory Node test is not a product test: it is outside test:scripts (provenance-only glob) and runs in the workflow's separate Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -520,7 +574,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Anchored popover controlled through an imperative handle, positioned below its target and dismissed by outside click, resize or Escape.",
-      "surface": "UPopover is React.forwardRef<UPopoverHandle, UPopoverProps>, rendered through Portal without appendTo. Barrel exports: UPopover and types UPopoverProps and UPopoverHandle. UPopoverProps: dismissable (default true), onShow, onHide, children. UPopoverHandle: toggle(event, target?), show(event, target?) and hide(), exposed through useImperativeHandle without a dependency array. show calls event.stopPropagation(), sets the target to target ?? event.currentTarget ?? event.target, then sets visible and calls onShow; toggle branches on the current visible; hide sets visible false and calls onHide, so hide() calls onHide even when already hidden. Dismissal: Escape hides regardless of dismissable (useGlobalEscapeKey with priority [ESCAPE_PRIORITIES.OVERLAY_PANEL, displayOrder] while visible); useOverlayListener hides on an outside click only when dismissable and on window resize always. Placement: align() computes top and left from the target rectangle plus scroll offsets and sets the \"overlay\" z-index, but align() returns early because contentRef.current is null when the effect runs: Portal is remounted on every open and renders its children one render after the effect, so no inline top, left or z-index is ever set by UPopover (the effect depends only on visible and stable callbacks and does not re-run once the panel exists). The effect cleanup calls clearZIndex only in the cleanup of an effect run made while hidden, which runs when the popover opens and still sees a null ref, so no clear ever reaches the panel element. The panel is positioned only by the CSS rule position: absolute; top: 0; left: 0. Accessibility: the panel has role=\"dialog\" and aria-modal={visible}, which is always true while rendered, and has no accessible name, focus trap or focus restore. Style: classes root and content; CSS rules exist for both u-popover and u-popover-content. componentName popover is passed to useComponentBase together with popoverStyleModule; the theme preset lookup uses that name as given and the Aura registry key popover matches it. popoverStyleModule is a typed StyleModule exported from popover-style.ts and is not part of the package barrels.",
+      "surface": "UPopover is React.forwardRef<UPopoverHandle, UPopoverProps>, rendered through Portal without appendTo. Barrel exports: UPopover and types UPopoverProps and UPopoverHandle. UPopoverProps: dismissable (default true), onShow, onHide, children. UPopoverHandle: toggle(event, target?), show(event, target?) and hide(), exposed through useImperativeHandle without a dependency array. show calls event.stopPropagation(), sets the target to target ?? event.currentTarget ?? event.target, then sets visible and calls onShow; toggle branches on the current visible; hide sets visible false and calls onHide, so hide() calls onHide even when already hidden. Dismissal: Escape hides regardless of dismissable (useGlobalEscapeKey with priority [ESCAPE_PRIORITIES.OVERLAY_PANEL, displayOrder] while visible); useOverlayListener hides on an outside click only when dismissable and on window resize always. Placement: align() computes top and left from the target rectangle plus scroll offsets and sets the \"overlay\" z-index, but align() returns early because contentRef.current is null when the effect runs: Portal is remounted on every open and renders its children one render after the effect, so no inline top, left or z-index is ever set by UPopover (the effect depends only on visible and stable callbacks and does not re-run once the panel exists). The effect cleanup calls clearZIndex only in the cleanup of an effect run made while hidden, which runs when the popover opens and still sees a null ref, so no clear ever reaches the panel element. The panel is positioned only by the CSS rule position: absolute; top: 0; left: 0. Accessibility: the panel has role=\"dialog\" and aria-modal={visible}, which is always true while rendered, and has no accessible name, focus trap or focus restore. Style: classes root and content; CSS rules exist for both u-popover and u-popover-content. componentName popover is passed to useComponentBase together with popoverStyleModule; the theme preset lookup resolves the Aura registry key popover, which matches it. popoverStyleModule is a typed StyleModule exported from popover-style.ts and is not part of the package barrels. Metadata: POPOVER_METADATA (packages/component-metadata/src/records/popover.ts) records dismissable, children, the onShow and onHide callback props, role dialog and aria-modal. This source imports no metadata.",
       "files": [
         "packages/react/src/popover/index.ts",
         "packages/react/src/popover/popover.tsx",
@@ -586,6 +640,10 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/popover.ts",
+          "contains": "export const POPOVER_METADATA"
         }
       ],
       "relationships": [
@@ -595,7 +653,8 @@
         "package.ultimate.react-core.overlay",
         "package.ultimate.react-core.escape",
         "package.ultimate.react-core.zindex",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -607,12 +666,12 @@
           "behavior": "Bounded React product specs for the overlay and notification families were not executed for this inventory.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/tooltip/ src/toast/ src/message/ src/block-ui/",
           "outcome": "not-run",
-          "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run for this inventory update; runtime statements in the record are read from source. Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. The scoped inventory Node test is not a product test: it is outside test:scripts (provenance-only glob) and runs in the workflow's separate Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -624,7 +683,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Event-bus driven confirmation dialog composed from the dialog and button families, matched by group.",
-      "surface": "UConfirmDialog is a plain function component, not a forwardRef. Barrel exports: UConfirmDialog and type UConfirmDialogProps (group?: string). The component subscribes to confirmationEventBus \"confirm-dialog\" in an effect and unsubscribes on cleanup. The handler sets confirmation to null when options.visible === false for any group, otherwise stores the options only when options.group === group. The callbacks accept and reject come from the stored options; onAccept calls accept then hides, onReject calls reject then hides. It always renders the composed UDialog (from ../dialog/dialog) with visible={confirmation !== null}, onHide set to hide, header from options.header, modal from options.modal ?? true, closeOnEscape from options.closeOnEscape ?? true and className cx(\"root\"); dismissableMask, closable, showCloseIcon, blockScroll, appendTo, focusOnShow and baseZIndex are not passed. Escape handling and the close icon come from the composed UDialog and call hide, so the reject callback is not called; without options.header the composed dialog renders no header and therefore no close icon. The footer holds two UButton elements from ../button/button: reject (default label \"No\", severity secondary, text) unless rejectVisible === false, and accept (default label \"Yes\") unless acceptVisible === false. Because the footer reads confirmation?.… the labels fall back to \"No\" and \"Yes\" and the body empties while the composed dialog finishes its leave motion after hide. The icon option is rendered raw before a span with cx(\"message\"); cx(\"icon\") is never called although the style module defines the icon class. The options target is not read. Style: classes root, icon, message and footer; CSS rules exist for \".u-confirmdialog .u-dialog-content\", u-confirmdialog-icon, u-confirmdialog-message and u-confirmdialog-footer. The confirmDialog() helper that emits the event lives in @ultimate/react-core, not in this family. componentName confirm-dialog is passed to useComponentBase together with confirmDialogStyleModule; the theme preset lookup uses that name as given and the Aura registry key confirmdialog differs from the componentName confirm-dialog, so the preset lookup by name does not resolve to the registry entry. confirmDialogStyleModule is a typed StyleModule exported from confirm-dialog-style.ts and is not part of the package barrels.",
+      "surface": "UConfirmDialog is a plain function component, not a forwardRef. Barrel exports: UConfirmDialog and type UConfirmDialogProps (group?: string). The component subscribes to confirmationEventBus \"confirm-dialog\" in an effect and unsubscribes on cleanup. The handler sets confirmation to null when options.visible === false for any group, otherwise stores the options only when options.group === group. The callbacks accept and reject come from the stored options; onAccept calls accept then hides, onReject calls reject then hides. It always renders the composed UDialog (from ../dialog/dialog) with visible={confirmation !== null}, onHide set to hide, header from options.header, modal from options.modal ?? true, closeOnEscape from options.closeOnEscape ?? true and className cx(\"root\"); dismissableMask, closable, showCloseIcon, blockScroll, appendTo, focusOnShow and baseZIndex are not passed. Escape handling and the close icon come from the composed UDialog and call hide, so the reject callback is not called; without options.header the composed dialog renders no header and therefore no close icon. The footer holds two UButton elements from ../button/button: reject (default label \"No\", severity secondary, text) unless rejectVisible === false, and accept (default label \"Yes\") unless acceptVisible === false. Because the footer reads confirmation?.… the labels fall back to \"No\" and \"Yes\" and the body empties while the composed dialog finishes its leave motion after hide. The icon option is rendered raw before a span with cx(\"message\"); cx(\"icon\") is never called although the style module defines the icon class. The options target is not read. Style: classes root, icon, message and footer; CSS rules exist for \".u-confirmdialog .u-dialog-content\", u-confirmdialog-icon, u-confirmdialog-message and u-confirmdialog-footer. The confirmDialog() helper that emits the event lives in @ultimate/react-core, not in this family. componentName confirm-dialog is passed to useComponentBase together with confirmDialogStyleModule; the Aura registry key confirmdialog differs from the componentName confirm-dialog, and the theme preset lookup still resolves it because presetKey in @ultimate/uix-styled strips the hyphens. confirmDialogStyleModule is a typed StyleModule exported from confirm-dialog-style.ts and is not part of the package barrels. Role: the rendered dialog is UDialog's, so it has role=\"dialog\" (hard-coded, with no role prop), not alertdialog; without options.header its aria-labelledby points at no element. Metadata: CONFIRM_DIALOG_METADATA (packages/component-metadata/src/records/confirm-dialog.ts) records the group prop but states that the React dialog sets role alertdialog, which this source does not do, and its style componentName is confirmdialog while the source passes confirm-dialog.",
       "files": [
         "packages/react/src/confirm-dialog/index.ts",
         "packages/react/src/confirm-dialog/confirm-dialog.tsx",
@@ -688,6 +747,14 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/confirm-dialog.ts",
+          "contains": "export const CONFIRM_DIALOG_METADATA"
+        },
+        {
+          "path": "packages/uix-styled/src/stylesheet/theme-variables.ts",
+          "contains": "return componentName.replaceAll(\"-\", \"\");"
         }
       ],
       "relationships": [
@@ -697,7 +764,8 @@
         "package.ultimate.react-core.confirmation",
         "package.ultimate.react.button",
         "package.ultimate.react.dialog",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -709,12 +777,12 @@
           "behavior": "Bounded React product specs for the overlay and notification families were not executed for this inventory.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/tooltip/ src/toast/ src/message/ src/block-ui/",
           "outcome": "not-run",
-          "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run for this inventory update; runtime statements in the record are read from source. Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. The scoped inventory Node test is not a product test: it is outside test:scripts (provenance-only glob) and runs in the workflow's separate Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -726,7 +794,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Event-bus driven confirmation popup anchored to a target element, matched by group, with accept and reject buttons.",
-      "surface": "UConfirmPopup is a plain function component, not a forwardRef, rendered through Portal without appendTo. Barrel exports: UConfirmPopup and type UConfirmPopupProps (group?: string). It subscribes to confirmationEventBus \"confirm-popup\" like UConfirmDialog: visible === false hides for any group, otherwise the options are stored only when options.group === group. It reads message, icon, accept, reject, acceptLabel, rejectLabel, acceptVisible, rejectVisible and target, and ignores header, modal and closeOnEscape. Behaviour: Escape calls the reject callback, focuses the target and hides (useGlobalEscapeKey with priority [ESCAPE_PRIORITIES.OVERLAY_PANEL, displayOrder] while a confirmation is shown); onAccept calls accept, focuses the target and hides; outside click or resize hides without calling reject or restoring focus, and an outside click is ignored when the confirmation has no target because useOverlayListener treats a missing target as not outside. Placement: align() returns early while contentRef.current is null, which is the case when the effect runs for a first confirmation because Portal renders its children one render later; the effect re-runs with the panel attached, and align() positions the panel only when a new confirmation replaces an open one (top and left from the target rectangle plus scroll offsets, \"overlay\" z-index). That ZIndex entry is never reverted: the cleanup guard if (!confirmation) clearZIndex(...) belongs to the run that was made with a confirmation, so it does not clear when the confirmation is hidden or replaced. Structure: role=\"alertdialog\" without accessible name or description, no focus trap or initial focus; the icon is rendered raw and cx(\"icon\") is never called; footer buttons are the same UButton reject (\"No\", secondary, text) and accept (\"Yes\") pair as UConfirmDialog. Style: classes root, content, icon, message and footer; CSS rules exist for u-confirmpopup, u-confirmpopup-content and u-confirmpopup-footer, and none for u-confirmpopup-icon or u-confirmpopup-message. componentName confirm-popup is passed to useComponentBase together with confirmPopupStyleModule; the theme preset lookup uses that name as given and the Aura registry key confirmpopup differs from the componentName confirm-popup, so the preset lookup by name does not resolve to the registry entry. confirmPopupStyleModule is a typed StyleModule exported from confirm-popup-style.ts and is not part of the package barrels.",
+      "surface": "UConfirmPopup is a plain function component, not a forwardRef, rendered through Portal without appendTo. Barrel exports: UConfirmPopup and type UConfirmPopupProps (group?: string). It subscribes to confirmationEventBus \"confirm-popup\" like UConfirmDialog: visible === false hides for any group, otherwise the options are stored only when options.group === group. It reads message, icon, accept, reject, acceptLabel, rejectLabel, acceptVisible, rejectVisible and target, and ignores header, modal and closeOnEscape. Behaviour: Escape calls the reject callback, focuses the target and hides (useGlobalEscapeKey with priority [ESCAPE_PRIORITIES.OVERLAY_PANEL, displayOrder] while a confirmation is shown); onAccept calls accept, focuses the target and hides; outside click or resize hides without calling reject or restoring focus, and an outside click is ignored when the confirmation has no target because useOverlayListener treats a missing target as not outside. Placement: align() returns early while contentRef.current is null, which is the case when the effect runs for a first confirmation because Portal renders its children one render later; the effect re-runs with the panel attached, and align() positions the panel only when a new confirmation replaces an open one (top and left from the target rectangle plus scroll offsets, \"overlay\" z-index). That ZIndex entry is never reverted: the cleanup guard if (!confirmation) clearZIndex(...) belongs to the run that was made with a confirmation, so it does not clear when the confirmation is hidden or replaced. Structure: role=\"alertdialog\" without accessible name or description, no focus trap or initial focus; the icon is rendered raw and cx(\"icon\") is never called; footer buttons are the same UButton reject (\"No\", secondary, text) and accept (\"Yes\") pair as UConfirmDialog. Style: classes root, content, icon, message and footer; CSS rules exist for u-confirmpopup, u-confirmpopup-content and u-confirmpopup-footer, and none for u-confirmpopup-icon or u-confirmpopup-message. componentName confirm-popup is passed to useComponentBase together with confirmPopupStyleModule; the Aura registry key confirmpopup differs from the componentName confirm-popup, and the theme preset lookup still resolves it because presetKey in @ultimate/uix-styled strips the hyphens. confirmPopupStyleModule is a typed StyleModule exported from confirm-popup-style.ts and is not part of the package barrels. Metadata: CONFIRM_POPUP_METADATA (packages/component-metadata/src/records/confirm-popup.ts) records the group prop and role alertdialog; its style componentName is confirmpopup while the source passes confirm-popup.",
       "files": [
         "packages/react/src/confirm-popup/index.ts",
         "packages/react/src/confirm-popup/confirm-popup.tsx",
@@ -790,6 +858,14 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/confirm-popup.ts",
+          "contains": "export const CONFIRM_POPUP_METADATA"
+        },
+        {
+          "path": "packages/uix-styled/src/stylesheet/theme-variables.ts",
+          "contains": "return componentName.replaceAll(\"-\", \"\");"
         }
       ],
       "relationships": [
@@ -801,7 +877,8 @@
         "package.ultimate.react-core.zindex",
         "package.ultimate.react-core.confirmation",
         "package.ultimate.react.button",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -813,12 +890,12 @@
           "behavior": "Bounded React product specs for the overlay and notification families were not executed for this inventory.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/tooltip/ src/toast/ src/message/ src/block-ui/",
           "outcome": "not-run",
-          "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run for this inventory update; runtime statements in the record are read from source. Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. The scoped inventory Node test is not a product test: it is outside test:scripts (provenance-only glob) and runs in the workflow's separate Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -830,7 +907,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Tooltip bound to a target element or selector with hover or focus triggers, delays, aria-describedby wiring and escape handling.",
-      "surface": "UTooltip (componentName tooltip, Aura registry key tooltip) is a plain function component returning a ReactElement or null, rendered through Portal. Barrel exports: UTooltip and type UTooltipProps. target is required; content, position ('right' default), event ('hover' default), showDelay, hideDelay, disabled, closeOnEscape, autoZIndex, baseZIndex, autoHide, mouseTrack, mouseTrackLeft, mouseTrackTop, appendTo, id, className, pt, ptOptions and unstyled are optional. The array form of target uses only target[0]. Listeners are rebound after each render. The panel has role=\"tooltip\", an arrow and a text section, and its id is added to the target aria-describedby while visible. Placement uses alignTooltip from uix-utils, then follows the pointer when mouseTrack is set. Escape hides through useGlobalEscapeKey when closeOnEscape is set. The z-index is set while visible and cleared afterwards. The component returns null when content is empty. Style module: tooltipStyleModule in tooltip-style.ts imports @ultimate/uix-styles/tooltip. Metadata: TOOLTIP_METADATA; tooltip.api.mdx is generated documentation and is excluded. The Aura registry key tooltip matches componentName.",
+      "surface": "UTooltip is a plain function component, not a forwardRef, returning a ReactElement or null, and is rendered through Portal with the appendTo prop forwarded (Portal falls back to document.body). Barrel exports: UTooltip and type UTooltipProps. UTooltipProps: target (required; ref, element, selector string or string array, where only target[0] is used), content, position (default \"right\"), event (default \"hover\"; focus or both), showDelay (0), hideDelay (0), disabled (false), closeOnEscape (false), autoZIndex (true), baseZIndex, autoHide (true), mouseTrack (false), mouseTrackLeft (5), mouseTrackTop (5), appendTo, id (falls back to useId), className, pt, ptOptions and unstyled. Listeners: an effect without a dependency array removes and rebinds them after each render: mouseenter and mouseleave unless event is focus, mousemove as well when mouseTrack is set, focus and blur unless event is hover. show() does nothing when disabled or content is empty, otherwise clears both timers and shows after showDelay; hide() clears both timers and hides after hideDelay. Becoming disabled or losing content hides at once, unmount clears the timers, and the component returns null when content is empty. With autoHide false the pointer may move from the target onto the panel and back without hiding it. Accessibility: the panel has role=\"tooltip\" and aria-hidden, holds an arrow and a text section, and its id is added to the target's aria-describedby while visible and removed afterwards. Escape hides through useGlobalEscapeKey (priority [ESCAPE_PRIORITIES.TOOLTIP, displayOrder]) while visible && closeOnEscape. Placement: a layout effect calls align() after every render while visible. align() uses alignTooltip from @ultimate/uix-utils/dom, which sets inline left and top on the panel and positions the arrow, trying the preferred side, then the opposite and the other two; the position class is swapped to the chosen side unless unstyled. With mouseTrack the panel then follows the pointer. The inline style sets position absolute, display inline-block, width fit-content and pointerEvents, merged with a pass-through root style. Layering: a layout effect sets the \"tooltip\" z-index on the panel while visible && autoZIndex and clears the same captured element in its cleanup. Style: tooltipStyleModule is a typed StyleModule in tooltip-style.ts, not part of the package barrels; its CSS is the shared @ultimate/uix-styles/tooltip module, which has rules for the root, text, arrow and the four position classes; classes are root, arrow and text. componentName tooltip is passed to useComponentBase; the theme preset lookup resolves the Aura registry key tooltip, which matches it. Metadata: TOOLTIP_METADATA (packages/component-metadata/src/records/tooltip.ts); this source does not import it. tooltip.api.mdx is generated documentation and is excluded.",
       "files": [
         "packages/react/src/tooltip/index.ts",
         "packages/react/src/tooltip/tooltip.tsx",
@@ -882,6 +959,22 @@
         {
           "path": "packages/react/src/tooltip/tooltip.tsx",
           "contains": "alignTooltip("
+        },
+        {
+          "path": "packages/component-metadata/src/records/tooltip.ts",
+          "contains": "export const TOOLTIP_METADATA"
+        },
+        {
+          "path": "packages/react/src/tooltip/tooltip.tsx",
+          "contains": "from \"@ultimate/uix-utils/dom\";"
+        },
+        {
+          "path": "packages/react/src/tooltip/tooltip-style.ts",
+          "contains": "from \"@ultimate/uix-styles/tooltip\";"
+        },
+        {
+          "path": "packages/react/src/tooltip/tooltip.tsx",
+          "contains": "role: \"tooltip\","
         }
       ],
       "relationships": [
@@ -891,9 +984,10 @@
         "package.ultimate.react-core.overlay",
         "package.ultimate.react-core.escape",
         "package.ultimate.react-core.zindex",
-        "package.ultimate.react-core.hooks",
         "package.ultimate.themes.presets",
-        "package.ultimate.component-metadata.records"
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.uix-styles.tooltip",
+        "package.ultimate.uix-utils.dom"
       ],
       "claims": [
         {
@@ -905,12 +999,12 @@
           "behavior": "Bounded React product specs for the overlay and notification families were not executed for this inventory.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/tooltip/ src/toast/ src/message/ src/block-ui/",
           "outcome": "not-run",
-          "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run for this inventory update; runtime statements in the record are read from source. Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. The scoped inventory Node test is not a product test: it is outside test:scripts (provenance-only glob) and runs in the workflow's separate Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -922,7 +1016,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Imperative toast stack with seven positions, severities and timed or sticky messages.",
-      "surface": "UToast is React.forwardRef<UToastHandle, UToastProps>. Handle: show, remove (exactly one message, by object or caller id) and clear. Props: position, life (3000), className, appendTo ('self'), baseZIndex (0), autoZIndex, unstyled, pt, ptOptions, motionOptions and forwarded root attributes. Message content is a node or a render function and keeps the close button unless closable is false. A non-sticky message uses entry.life || life || 3000; hover stops the timer and leaving restarts the full life. Enter and leave motion runs through @ultimate/uix-motion. Layering uses useZIndex on the toast bucket (1200 when baseZIndex is 0). No group routing. Style: shared @ultimate/uix-styles/toast CSS plus local class slots. Aura registry key: toast.",
+      "surface": "UToast is React.forwardRef<UToastHandle, UToastProps>. Barrel exports: UToast and types UToastProps, UToastHandle and UToastMessageOptions. It is not portalled by default: appendTo defaults to \"self\" and the root element is returned in place; only another appendTo value wraps it in Portal. Handle: show (one message or an array), remove (exactly one message, the same object first, otherwise a matching caller id) and clear (every message). remove and clear mark entries as leaving, and each item then plays its leave motion before it is dropped. Props: position (default \"top-right\"; seven positions), life (3000), className, appendTo (\"self\"), baseZIndex (0), autoZIndex (true), unstyled, pt, ptOptions, motionOptions and root HTML attributes, which are forwarded. UToastMessageOptions: severity (success, info, warn, error, secondary, contrast), summary, detail, life, sticky, closable, content (node or render function receiving { message, close }); extra keys are accepted, and of those the component itself reads only id. Timing: a non-sticky message uses entry.life || life || 3000, so life 0 falls back rather than dismissing at once; hover stops the timer and leaving restarts the full life. Enter and leave motion uses createMotion from @ultimate/uix-motion (name u-toast-message). Accessibility: each message has role=\"alert\", aria-live=\"assertive\" and aria-atomic=\"true\"; the close button, kept for custom content unless closable is false, has the fixed aria-label=\"Close\". Layering: useZIndex sets the \"toast\" bucket on the root while there are messages and autoZIndex (1200 when baseZIndex is 0), clears it when the list empties, and clears it again on unmount if still applied. State: nextId is a module-level mutable counter shared by all instances. No group routing. Style: toastStyleModule is an untyped style module (a plain { css, classes } object), not part of the package barrels; its CSS is the shared @ultimate/uix-styles/toast module, which also fixes the root position, z-index 1200 and the seven position classes. componentName toast is passed to useComponentBase; the theme preset lookup resolves the Aura registry key toast, which matches it. pt sections: root, message, messageContent, messageText, summary, detail, closeButton and motion. Metadata: TOAST_METADATA (packages/component-metadata/src/records/toast.ts); this source does not import it.",
       "files": [
         "packages/react/src/toast/index.ts",
         "packages/react/src/toast/toast.tsx",
@@ -986,13 +1080,34 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/toast.ts",
+          "contains": "export const TOAST_METADATA"
+        },
+        {
+          "path": "packages/react/src/toast/toast.tsx",
+          "contains": "appendTo = \"self\","
+        },
+        {
+          "path": "packages/react/src/toast/toast.tsx",
+          "contains": "from \"@ultimate/uix-motion\";"
+        },
+        {
+          "path": "packages/react/src/toast/toast-style.ts",
+          "contains": "from \"@ultimate/uix-styles/toast\";"
         }
       ],
       "relationships": [
         "package.ultimate.react.toast",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.react-core.overlay",
+        "package.ultimate.react-core.zindex",
+        "uixstyles.toast",
+        "package.ultimate.uix-motion.root",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1004,12 +1119,12 @@
           "behavior": "Bounded React product specs for the overlay and notification families were not executed for this inventory.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/tooltip/ src/toast/ src/message/ src/block-ui/",
           "outcome": "not-run",
-          "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run for this inventory update; runtime statements in the record are read from source. Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. The scoped inventory Node test is not a product test: it is outside test:scripts (provenance-only glob) and runs in the workflow's separate Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1021,7 +1136,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Inline severity message with optional icon, close button and timed dismissal.",
-      "surface": "UMessage is React.forwardRef<HTMLDivElement, UMessageProps> and is not rendered through a portal. Barrel exports: UMessage and type UMessageProps. UMessageProps extends the div attributes (without the native content attribute): severity (default \"info\"), closable (false), icon, closeIcon, life, closeAriaLabel (\"Close\"), text, content (node or render function; a truthy value replaces the icon, text and close button), onClose({ originalEvent }), children, className, unstyled, pt and ptOptions. Remaining attributes are forwarded to the root. visible starts true and is never set back to true; the life timer does not call onClose. Default icon classes exist for info, success, warn and error. Accessibility: role=\"alert\", aria-live=\"polite\", aria-atomic=\"true\", data-severity; the close button is labelled by closeAriaLabel. pt functions receive the props with the default severity applied (createPassThrough). Style module message-style.ts imports @ultimate/uix-styles/message.",
+      "surface": "UMessage is React.forwardRef<HTMLDivElement, UMessageProps> and is not rendered through a portal. Barrel exports: UMessage and type UMessageProps. UMessageProps extends the div attributes (without the native content attribute): severity (default \"info\"), closable (false), icon, closeIcon, life, closeAriaLabel (\"Close\"), text, content (node or render function; a truthy value replaces the icon, text and close button), onClose({ originalEvent }), children, className, unstyled, pt and ptOptions. Remaining attributes are forwarded to the root. visible starts true and is never set back to true; the life timer does not call onClose. Default icon classes exist for info, success, warn and error. Accessibility: role=\"alert\", aria-live=\"polite\", aria-atomic=\"true\", data-severity; the close button is labelled by closeAriaLabel. pt functions receive the props with the default severity applied (createPassThrough). Style module message-style.ts imports @ultimate/uix-styles/message. Exports messageStyleModule. Uses componentName message and Aura registry key message. Timing and styling detail: timer dismissal does not call onClose (only the close button does); secondary and contrast severities have no default icon. messageStyleModule is an untyped style module (a plain { css, classes } object) and is not part of the package barrels. Metadata: MESSAGE_METADATA (packages/component-metadata/src/records/message.ts); this source does not import it.",
       "files": [
         "packages/react/src/message/index.ts",
         "packages/react/src/message/message.tsx",
@@ -1081,13 +1196,23 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/message.ts",
+          "contains": "export const MESSAGE_METADATA"
+        },
+        {
+          "path": "packages/react/src/message/message-style.ts",
+          "contains": "from \"@ultimate/uix-styles/message\";"
         }
       ],
       "relationships": [
         "package.ultimate.react.message",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.message",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1099,12 +1224,12 @@
           "behavior": "Bounded React product specs for the overlay and notification families were not executed for this inventory.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/tooltip/ src/toast/ src/message/ src/block-ui/",
           "outcome": "not-run",
-          "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run for this inventory update; runtime statements in the record are read from source. Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. The scoped inventory Node test is not a product test: it is outside test:scripts (provenance-only glob) and runs in the workflow's separate Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1116,7 +1241,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Wrapper that overlays its content with a blocking mask, optionally full screen with a body scroll lock.",
-      "surface": "UBlockUI is React.forwardRef<HTMLDivElement, UBlockUIProps> and is not rendered through a portal. Barrel exports: UBlockUI and type UBlockUIProps. UBlockUIProps: blocked (default false), autoZIndex (true), baseZIndex (0), fullScreen (false), onBlocked, onUnblocked, children, className, style. The forwarded ref is the root div. State: a module-level counter instanceCount is incremented inside the useRef initial-value expression, which is evaluated on every render, so the counter advances on every render while only the first id is kept. An effect keyed on [blocked] (the hooks dependency rule is not satisfied) returns when blocked equals the previous value, so blocked on first render runs the block branch on mount: it registers a scroll lock when fullScreen, sets the \"modal\" z-index on the mask when autoZIndex, and calls onBlocked. The unblock branch unregisters the lock when fullScreen, clears the z-index and calls onUnblocked. The unmount cleanup unregisters the lock only when it was blocked and when fullScreen was set on the first render; it does not call clearZIndex. Z-index: baseZIndex defaults to 0 and is forwarded as the base value, so the modal bucket value of useZIndex is not used. The mask is removed on unblock before the effect runs, so the clear receives null and the ZIndex entry is never reverted. Rendering: the root div has aria-busy={blocked}; when blocked it renders a mask div after the children with no role, no aria-hidden and no content; children are not made inert. Style: CSS has exactly three rules, .u-blockui-container (position: relative), .u-blockui-mask (flex layout and a translucent background) and .u-blockui-mask-document (position: fixed covering the viewport); no CSS rule gives the non-fullScreen mask a position, so it follows the children in normal flow. Classes: root, mask. componentName block-ui is passed to useComponentBase together with blockUiStyleModule; the theme preset lookup uses that name as given and the Aura registry key blockui differs from the componentName block-ui, so the preset lookup by name does not resolve to the registry entry. blockUiStyleModule is an untyped style module (a plain { css, classes } object) exported from block-ui-style.ts and is not part of the package barrels. No @ultimate/uix-styles entry exists for block-ui; the style file says so in a comment and no source file in this family imports @ultimate/uix-styles.",
+      "surface": "UBlockUI is React.forwardRef<UBlockUIHandle, UBlockUIProps> and is not rendered through a portal. The ref is an imperative handle { block, unblock, getElement }, set with useImperativeHandle; getElement returns the root div. Barrel exports: UBlockUI and types UBlockUIProps and UBlockUIHandle. UBlockUIProps extends the div attributes without children: blocked (default false), autoZIndex (true), baseZIndex (0), fullScreen (false), template (node or function of the props, rendered inside the mask), onBlocked, onUnblocked, children, unstyled, pt and ptOptions (pass-through name blockui, sections root and mask). className, style and other native attributes go to the root. State: block() does nothing when already blocked; otherwise it cancels a pending leave, shows the mask, and when fullScreen registers a scroll lock, remembers document.activeElement and blurs it, then calls onBlocked. unblock() does nothing when not blocked; otherwise it releases the lock, restores focus and starts the leave. An effect on [blocked] calls block() or unblock(), so blocked on first render runs the block branch on mount; the handle can block independently of the prop until blocked next changes. Leave: the mask is removed on its own animationend, after a 300 ms fallback timer, or at once when it has no CSS animation; onUnblocked is called after the mask is gone. Unmount clears the timer and listener and releases the lock without calling onUnblocked. A module-level counter instanceCount is incremented in the useRef initial-value expression, which is evaluated on every render, so it advances on every render while only the first id is kept. Layering: a layout effect sets the mask z-index while it is shown and autoZIndex is set, in the \"modal\" bucket when fullScreen and \"overlay\" otherwise, with baseZIndex || Z_INDEX_BUCKETS[key] as the base; its cleanup clears the captured mask element, so the ZIndex entry is reverted. Rendering: the root div has aria-busy set from the internal blocked state (prop or handle), and a native attribute or pt value can override it. The mask has no role and no focus trap, and children are not made inert. A fullScreen mask renders in place with position fixed, so a transformed ancestor can constrain it. Style: blockUiStyleModule is an untyped style module (a plain { css, classes } object) in block-ui-style.ts, not part of the package barrels. Its CSS reads the mask and blockui tokens through dt(): .u-blockui-container is position relative, .u-blockui-mask ends up position absolute with flex centring, and .u-blockui-mask.u-blockui-mask-document is position fixed. Classes: root and mask; the mask also takes u-overlay-mask-enter-active or u-overlay-mask-leave-active, whose motion comes from the shared base styles registered by react-core. No @ultimate/uix-styles entry exists for block-ui, and no source file in this family imports @ultimate/uix-styles. componentName block-ui is passed to useComponentBase together with blockUiStyleModule; the Aura registry key blockui differs from the componentName block-ui, and the theme preset lookup still resolves it because presetKey in @ultimate/uix-styled strips the hyphens. Metadata: BLOCK_UI_METADATA (packages/component-metadata/src/records/block-ui.ts) records the props, the two callbacks and aria-busy, with style componentName blockui; this source does not import it.",
       "files": [
         "packages/react/src/block-ui/index.ts",
         "packages/react/src/block-ui/block-ui.tsx",
@@ -1126,7 +1251,9 @@
         "@ultimate/react#UBlockUI",
         "@ultimate/react/block-ui#UBlockUI",
         "@ultimate/react#UBlockUIProps",
-        "@ultimate/react/block-ui#UBlockUIProps"
+        "@ultimate/react/block-ui#UBlockUIProps",
+        "@ultimate/react#UBlockUIHandle",
+        "@ultimate/react/block-ui#UBlockUIHandle"
       ],
       "evidence": [
         {
@@ -1143,15 +1270,15 @@
         },
         {
           "path": "packages/react/src/block-ui/block-ui.tsx",
-          "contains": "if (blocked === wasBlockedRef.current) {"
+          "contains": "if (fullScreenRef.current) {"
         },
         {
           "path": "packages/react/src/block-ui/block-ui.tsx",
-          "contains": "aria-busy={blocked}"
+          "contains": "\"aria-busy\": isBlocked,"
         },
         {
           "path": "packages/react/src/block-ui/block-ui.tsx",
-          "contains": "setZIndex(\"modal\", maskRef.current, baseZIndex);"
+          "contains": "const key = fullScreen ? \"modal\" : \"overlay\";"
         },
         {
           "path": "packages/react/src/block-ui/block-ui-style.ts",
@@ -1176,6 +1303,26 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/block-ui.ts",
+          "contains": "export const BLOCK_UI_METADATA"
+        },
+        {
+          "path": "packages/react/src/block-ui/block-ui.tsx",
+          "contains": "React.forwardRef<UBlockUIHandle, UBlockUIProps>"
+        },
+        {
+          "path": "packages/react/src/block-ui/block-ui.tsx",
+          "contains": "return () => clearZIndex(mask);"
+        },
+        {
+          "path": "packages/react/src/block-ui/block-ui-style.ts",
+          "contains": ".u-blockui-mask{position: absolute;}"
+        },
+        {
+          "path": "packages/uix-styled/src/stylesheet/theme-variables.ts",
+          "contains": "return componentName.replaceAll(\"-\", \"\");"
         }
       ],
       "relationships": [
@@ -1184,7 +1331,8 @@
         "package.ultimate.react-core.styling",
         "package.ultimate.react-core.zindex",
         "package.ultimate.react-core.scroll-lock",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1196,12 +1344,12 @@
           "behavior": "Bounded React product specs for the overlay and notification families were not executed for this inventory.",
           "command": "pnpm --filter @ultimate/react exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/tooltip/ src/toast/ src/message/ src/block-ui/",
           "outcome": "not-run",
-          "revision": "7b296258f469ba37ed2367cafbf3f2dbf95398f0",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run for this inventory update; runtime statements in the record are read from source. Presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. The scoped inventory Node test is not a product test: it is outside test:scripts (provenance-only glob) and runs in the workflow's separate Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }

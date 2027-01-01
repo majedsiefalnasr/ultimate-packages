@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "angular-media-containers",
-  "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/ng",
@@ -267,6 +267,31 @@
       "id": "package.ultimate.uix-utils.uuid",
       "batch": "ticket-144",
       "reason": "External reconciled identity; this batch describes its source relationship without completing the owning ticket."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.imagecompare",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.splitter",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.divider",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.scrollpanel",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
   "ownership": {
@@ -322,7 +347,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Paged horizontal or vertical template-driven collection carousel with navigation and timed advancement.",
-      "surface": "Generic UCarousel<T=unknown>; inputs value:T[]=[], numVisible=1, numScroll=1, circular=false, showIndicators=true, showNavigators=true, autoplayInterval=0, orientation:\"horizontal\"|\"vertical\"=\"horizontal\". Output onPage:UCarouselPageEvent with page:number. Exported UCarouselItemContext<T> has $implicit:T for the @ContentChild(\"item\", {descendants:false}) TemplateRef; each item uses ngTemplateOutlet with that context, with no default textual item renderer. Public navForward(), navBackward() and goToPage(index:number) update the internal page and emit onPage; previous/next wrap only when circular. totalPages is 0 for an empty collection and ceil((value.length-numVisible)/numScroll)+1 otherwise; the translate percentage is page*numScroll*100/numVisible, on X or Y according to orientation. Native navigator and indicator buttons have labels; the content wrapper has aria-live=polite when autoplayInterval>0 and off otherwise. Autoplay starts in ngOnInit when the interval is positive, always wraps at the last page, and is stopped by previous/next navigation and on destroy; indicator navigation does not stop it. Owned source-only carouselStyleModule exports css/classes, and source-only CarouselItemListParams has optional numVisible:number and vertical:boolean for class calculation. Selector u-carousel; standalone OnPush component with ViewEncapsulation.None, componentName \"carousel\", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers carousel: carousel; no scoped record is registered in packages/component-metadata/src/index.ts.",
+      "surface": "Generic UCarousel<T=unknown>; inputs value:T[]=[], numVisible=1, numScroll=1, circular=false, showIndicators=true, showNavigators=true, autoplayInterval=0, orientation:\"horizontal\"|\"vertical\"=\"horizontal\". Output onPage:UCarouselPageEvent with page:number. Exported UCarouselItemContext<T> has $implicit:T for the @ContentChild(\"item\", {descendants:false}) TemplateRef; each item uses ngTemplateOutlet with that context, with no default textual item renderer. Public navForward(), navBackward() and goToPage(index:number) update the internal page and emit onPage; previous/next wrap only when circular. totalPages is 0 for an empty collection and ceil((value.length-numVisible)/numScroll)+1 otherwise; the translate percentage is page*numScroll*100/numVisible, on X or Y according to orientation. Native navigator and indicator buttons have labels; the content wrapper has aria-live=polite when autoplayInterval>0 and off otherwise. Autoplay starts in ngOnInit when the interval is positive, always wraps at the last page, and is stopped by previous/next navigation and on destroy; indicator navigation does not stop it. Owned source-only carouselStyleModule exports css/classes, and source-only CarouselItemListParams has optional numVisible:number and vertical:boolean for class calculation. Selector u-carousel; standalone OnPush component with ViewEncapsulation.None, componentName \"carousel\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs; this component's template applies no pass-through section; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers carousel: carousel. Metadata: CAROUSEL_METADATA.",
       "files": [
         "packages/ng/src/carousel/index.ts",
         "packages/ng/src/carousel/carousel-style.ts",
@@ -388,7 +413,8 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -397,17 +423,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded ten-family Angular product specs passed once (79 tests; Carousel 9).",
+          "behavior": "Bounded ten-family Angular product specs passed once (129 tests; Carousel 9).",
           "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{carousel,galleria,image,image-compare,card,panel,fieldset,splitter,divider,scroll-panel}/*.spec.ts'",
           "outcome": "passed",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
-          "output": "Exit 0. Vitest 4.0.8: 10 files, 79 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 4, Card 5, Panel 6, Fieldset 7, Splitter 8, Divider 3, ScrollPanel 9). Angular warnings NG8113 for unused UStepList/UStepPanels in VerticalStepperHost (src/g3c1-aura-styles.spec.ts), NG8102 for step() ?? 1 (src/input-number/input-number.ts:90:19), and NG0912 component ID collision between SsrHostComponent and HostComponent during the splitter panel-wrapper spec.",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Exit 0. Vitest 4.0.8: 12 files, 129 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 7, Card 20, Panel 6, Fieldset 7, Splitter 26, Divider 9, ScrollPanel 17). Angular warnings NG8113 (unused UStepList/UStepPanels in src/g3c1-aura-styles.spec.ts and an all-imports-unused case in src/splitter/splitter.spec.ts), NG8102 on a ?? operator, and NG0912 component ID collision between SsrHostComponent and HostComponent in the splitter panel-wrapper spec.",
           "run": "docs/inventory/angular-media-containers/product-run.json",
           "limitations": "Local Angular unit tests only; not browser/accessibility/visual, Storybook, publication, full package build or remote CI. Coverage includes imported foundations and does not prove exhaustive coverage. Warnings and product observations were not repaired."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng; inventory tests are outside provenance-only test:scripts. Configuration only, no remote run observed.",
+          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng. Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step. Configuration only, no remote run observed.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional !cancelled() and classification scope != docs; branch protection not observed."
         }
@@ -419,7 +445,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Template-driven image/item gallery with thumbnails, keyboard navigation and optional fullscreen overlay.",
-      "surface": "Generic UGalleria<T=unknown>; inputs value:T[]=[], activeIndexInput:number=0 exposed as activeIndex, showItemNavigators=true, showThumbnails=true, circular=false, autoplayInterval=0, fullScreen=false. Output activeIndexChange:number. Exported UGalleriaItemContext<T> has $implicit:T. @ContentChild item and thumbnail TemplateRefs use ngTemplateOutlet; thumbnails fall back to the item template. Public activeIndex signal begins at 0 and is seeded from activeIndexInput in the constructor, without a later input synchronization effect. Public fullScreenActive signal, openFullScreen() and closeFullScreen() control a UOverlay appendTo=\"body\" mask with UFocusTrap and UTimesIcon; fullScreen input gates openFullScreen(); no built-in item click opens it. Keyboard ArrowLeft/ArrowRight/Home/End navigates, Escape closes fullscreen, and editable targets are skipped; thumbnail Enter/Space selects. Previous/next wrap only with circular and stop autoplay; the timer starts on init, always wraps at the end and is cleared on destroy. Owned source-only galleriaStyleModule exports css/classes. Selector u-galleria; standalone OnPush component with ViewEncapsulation.None, componentName \"galleria\", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers galleria: galleria; no scoped record is registered in packages/component-metadata/src/index.ts.",
+      "surface": "Generic UGalleria<T=unknown>; inputs value:T[]=[], activeIndexInput:number=0 exposed as activeIndex, showItemNavigators=true, showThumbnails=true, circular=false, autoplayInterval=0, fullScreen=false. Output activeIndexChange:number. Exported UGalleriaItemContext<T> has $implicit:T. @ContentChild item and thumbnail TemplateRefs use ngTemplateOutlet; thumbnails fall back to the item template. Public activeIndex signal starts at 0. The constructor copies activeIndexInput before the template binding is applied and nothing synchronizes it later, so a bound [activeIndex] value has no effect. Public fullScreenActive signal, openFullScreen() and closeFullScreen() control a UOverlay appendTo=\"body\" mask (role=dialog, without aria-modal or an accessible name) with UFocusTrap and UTimesIcon; fullScreen input gates openFullScreen(); no built-in item click opens it. Keyboard ArrowLeft/ArrowRight/Home/End navigates, Escape pressed inside the content wrapper closes fullscreen, and editable targets are skipped; thumbnail Enter/Space selects. Previous/next wrap only with circular and stop autoplay; the timer starts on init, always wraps at the end and is cleared on destroy. Owned source-only galleriaStyleModule exports css/classes. Selector u-galleria; standalone OnPush component with ViewEncapsulation.None, componentName \"galleria\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs; this component's template applies no pass-through section; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers galleria: galleria. Metadata: GALLERIA_METADATA. Source observation (not browser-verified): the [activeIndex] input is read in the constructor, before Angular applies bindings, so an initial value other than 0 is ignored.",
       "files": [
         "packages/ng/src/galleria/index.ts",
         "packages/ng/src/galleria/galleria-style.ts",
@@ -482,7 +508,8 @@
         "package.ultimate.themes.presets",
         "package.ultimate.ng-core.overlay",
         "package.ultimate.ng-core.focus-trap",
-        "package.ultimate.ng-core.icons"
+        "package.ultimate.ng-core.icons",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -491,17 +518,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded ten-family Angular product specs passed once (79 tests; Galleria 21).",
+          "behavior": "Bounded ten-family Angular product specs passed once (129 tests; Galleria 21).",
           "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{carousel,galleria,image,image-compare,card,panel,fieldset,splitter,divider,scroll-panel}/*.spec.ts'",
           "outcome": "passed",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
-          "output": "Exit 0. Vitest 4.0.8: 10 files, 79 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 4, Card 5, Panel 6, Fieldset 7, Splitter 8, Divider 3, ScrollPanel 9). Angular warnings NG8113 for unused UStepList/UStepPanels in VerticalStepperHost (src/g3c1-aura-styles.spec.ts), NG8102 for step() ?? 1 (src/input-number/input-number.ts:90:19), and NG0912 component ID collision between SsrHostComponent and HostComponent during the splitter panel-wrapper spec.",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Exit 0. Vitest 4.0.8: 12 files, 129 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 7, Card 20, Panel 6, Fieldset 7, Splitter 26, Divider 9, ScrollPanel 17). Angular warnings NG8113 (unused UStepList/UStepPanels in src/g3c1-aura-styles.spec.ts and an all-imports-unused case in src/splitter/splitter.spec.ts), NG8102 on a ?? operator, and NG0912 component ID collision between SsrHostComponent and HostComponent in the splitter panel-wrapper spec.",
           "run": "docs/inventory/angular-media-containers/product-run.json",
           "limitations": "Local Angular unit tests only; not browser/accessibility/visual, Storybook, publication, full package build or remote CI. Coverage includes imported foundations and does not prove exhaustive coverage. Warnings and product observations were not repaired."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng; inventory tests are outside provenance-only test:scripts. Configuration only, no remote run observed.",
+          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng. Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step. Configuration only, no remote run observed.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional !cancelled() and classification scope != docs; branch protection not observed."
         }
@@ -513,7 +540,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Image with optional preview overlay, rotation and zoom controls.",
-      "surface": "UImage inputs src?:string, alt?:string, width?:string, height?:string, preview=false. Outputs onShow:void, onHide:void, onImageError:Event. No projected content or public template override. A plain img binds src/alt/width/height and error; preview adds a native Zoom image button, then an @if mask with UOverlay appendTo=\"body\", dialog aria-modal, UFocusTrap toolbar, rotate-right/left, zoom-out/in and UTimesIcon close controls. Preview img reuses src without an alt binding. Protected rotate methods adjust 90 degrees; scale starts at 1 with step 0.1, min 0.5 and max 1.5; disabled comparisons test the next value <=min or >=max, so boundary values are not reached through these buttons. Mask click, local Escape or the shared escapeRegistry/displayOrderRegistry at ESCAPE_PRIORITIES.IMAGE close the preview, reset rotate/scale and emit onHide; opening emits onShow and queues close-button focus. Source-only imageDisplayOrderUid allocates registry IDs and destroy unregisters them. Owned source-only imageStyleModule exports css/classes. Selector u-image; standalone OnPush component with ViewEncapsulation.None, componentName \"image\", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers image: image; no scoped record is registered in packages/component-metadata/src/index.ts.",
+      "surface": "UImage inputs src?:string, alt?:string, width?:string, height?:string, preview=false. Outputs onShow:void, onHide:void, onImageError:Event. No projected content or public template override. A plain img binds src/alt/width/height and error; preview adds a native Zoom image button, then an @if mask with UOverlay appendTo=\"body\", dialog aria-modal, UFocusTrap toolbar, rotate-right/left, zoom-out/in and UTimesIcon close controls. Preview img reuses src without an alt binding. Protected rotate methods adjust 90 degrees; scale starts at 1 with step 0.1, min 0.5 and max 1.5; disabled comparisons test the next value <=min or >=max. Because of floating-point steps, zoom-in stops at about 1.4 (1.5 is not reached) while zoom-out reaches about 0.5. Mask click, local Escape or the shared escapeRegistry/displayOrderRegistry at ESCAPE_PRIORITIES.IMAGE close the preview, reset rotate/scale and emit onHide; opening emits onShow and queues close-button focus. Source-only imageDisplayOrderUid allocates registry IDs and destroy unregisters them. Owned source-only imageStyleModule exports css/classes. Selector u-image; standalone OnPush component with ViewEncapsulation.None, componentName \"image\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs; this component's template applies no pass-through section; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers image: image. Metadata: IMAGE_METADATA.",
       "files": [
         "packages/ng/src/image/index.ts",
         "packages/ng/src/image/image-style.ts",
@@ -568,7 +595,8 @@
         "package.ultimate.ng-core.overlay",
         "package.ultimate.ng-core.focus-trap",
         "package.ultimate.ng-core.icons",
-        "package.ultimate.uix-utils.escape"
+        "package.ultimate.uix-utils.escape",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -577,17 +605,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded ten-family Angular product specs passed once (79 tests; Image 7).",
+          "behavior": "Bounded ten-family Angular product specs passed once (129 tests; Image 7).",
           "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{carousel,galleria,image,image-compare,card,panel,fieldset,splitter,divider,scroll-panel}/*.spec.ts'",
           "outcome": "passed",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
-          "output": "Exit 0. Vitest 4.0.8: 10 files, 79 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 4, Card 5, Panel 6, Fieldset 7, Splitter 8, Divider 3, ScrollPanel 9). Angular warnings NG8113 for unused UStepList/UStepPanels in VerticalStepperHost (src/g3c1-aura-styles.spec.ts), NG8102 for step() ?? 1 (src/input-number/input-number.ts:90:19), and NG0912 component ID collision between SsrHostComponent and HostComponent during the splitter panel-wrapper spec.",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Exit 0. Vitest 4.0.8: 12 files, 129 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 7, Card 20, Panel 6, Fieldset 7, Splitter 26, Divider 9, ScrollPanel 17). Angular warnings NG8113 (unused UStepList/UStepPanels in src/g3c1-aura-styles.spec.ts and an all-imports-unused case in src/splitter/splitter.spec.ts), NG8102 on a ?? operator, and NG0912 component ID collision between SsrHostComponent and HostComponent in the splitter panel-wrapper spec.",
           "run": "docs/inventory/angular-media-containers/product-run.json",
           "limitations": "Local Angular unit tests only; not browser/accessibility/visual, Storybook, publication, full package build or remote CI. Coverage includes imported foundations and does not prove exhaustive coverage. Warnings and product observations were not repaired."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng; inventory tests are outside provenance-only test:scripts. Configuration only, no remote run observed.",
+          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng. Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step. Configuration only, no remote run observed.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional !cancelled() and classification scope != docs; branch protection not observed."
         }
@@ -599,7 +627,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Projected before/after content comparison controlled by a native range slider.",
-      "surface": "Current-source overlay from ticket #258 (see docs/architecture/research/phase4/batch2/imagecompare-ticket-258.md); the verified claim below describes the historical pinned revision only. UImageCompare inputs tabindex?:number, ariaLabelledby?:string, ariaLabel?:string; no outputs. Two projected content regions select [left] and [right]. Native range input min=0, max=100, value=50 binds ariaLabel/ariaLabelledby and [uBind]=\"ptm('slider')\"; the host binds tabindex, both label attributes and UBind host directive attrs from ptms([\"host\", \"root\"]), providing U_PARENT_INSTANCE (ADR-077, ADR-079). Its input handler writes the prefix-aware imagecompare.scope.x custom property ($dt; --u-imagecompare-scope-x by default) on the right-region span so the stylesheet's LTR and :dir(rtl) rules compute the clip-path, including after mounted direction and theme prefix changes; in unstyled mode it writes the directional inline polygon on input. No public composition class or template directive. The source-only imageCompareStyleModule exports css/classes; CSS supplies the initial 50% clip and :dir(rtl) variant. Selector u-image-compare; standalone OnPush component with ViewEncapsulation.None, componentName \"imagecompare\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs per ADR-077 and ADR-085). Style adapter imports @ultimate/uix-styles/imagecompare, retains Angular-specific positioning and is not barrel-exported. Aura preset components registers imagecompare: imageCompare; a component-metadata record exists at packages/component-metadata/src/records/image-compare.ts.",
+      "surface": "UImageCompare inputs tabindex?:number, ariaLabelledby?:string, ariaLabel?:string; no outputs. Two projected content regions select [left] and [right]. Native range input min=0, max=100, value=50 binds ariaLabel/ariaLabelledby and [uBind]=\"ptm('slider')\"; the host binds tabindex, both label attributes and UBind host directive attrs from ptms([\"host\", \"root\"]), providing U_PARENT_INSTANCE (ADR-077, ADR-079). Its input handler writes the prefix-aware imagecompare.scope.x custom property ($dt; --u-imagecompare-scope-x by default) on the right-region span so the stylesheet's LTR and :dir(rtl) rules compute the clip-path, including after mounted direction changes; a ThemeService theme:change listener rewrites the property under the new prefix; in unstyled mode it writes the directional inline polygon on input. No public composition class or template directive. The source-only imageCompareStyleModule exports css/classes; CSS supplies the initial 50% clip and :dir(rtl) variant. Selector u-image-compare; standalone OnPush component with ViewEncapsulation.None, componentName \"imagecompare\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs per ADR-077 and ADR-085). Style adapter imports @ultimate/uix-styles/imagecompare, retains Angular-specific positioning and is not barrel-exported. Aura preset components registers imagecompare: imageCompare; a component-metadata record exists at packages/component-metadata/src/records/image-compare.ts. Metadata: IMAGE_COMPARE_METADATA.",
       "files": [
         "packages/ng/src/image-compare/index.ts",
         "packages/ng/src/image-compare/image-compare-style.ts",
@@ -654,7 +682,9 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.imagecompare",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -663,17 +693,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded ten-family Angular product specs passed once (79 tests; ImageCompare 4).",
+          "behavior": "Bounded ten-family Angular product specs passed once (129 tests; ImageCompare 7).",
           "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{carousel,galleria,image,image-compare,card,panel,fieldset,splitter,divider,scroll-panel}/*.spec.ts'",
           "outcome": "passed",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
-          "output": "Exit 0. Vitest 4.0.8: 10 files, 79 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 4, Card 5, Panel 6, Fieldset 7, Splitter 8, Divider 3, ScrollPanel 9). Angular warnings NG8113 for unused UStepList/UStepPanels in VerticalStepperHost (src/g3c1-aura-styles.spec.ts), NG8102 for step() ?? 1 (src/input-number/input-number.ts:90:19), and NG0912 component ID collision between SsrHostComponent and HostComponent during the splitter panel-wrapper spec.",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Exit 0. Vitest 4.0.8: 12 files, 129 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 7, Card 20, Panel 6, Fieldset 7, Splitter 26, Divider 9, ScrollPanel 17). Angular warnings NG8113 (unused UStepList/UStepPanels in src/g3c1-aura-styles.spec.ts and an all-imports-unused case in src/splitter/splitter.spec.ts), NG8102 on a ?? operator, and NG0912 component ID collision between SsrHostComponent and HostComponent in the splitter panel-wrapper spec.",
           "run": "docs/inventory/angular-media-containers/product-run.json",
           "limitations": "Local Angular unit tests only; not browser/accessibility/visual, Storybook, publication, full package build or remote CI. Coverage includes imported foundations and does not prove exhaustive coverage. Warnings and product observations were not repaired."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng; inventory tests are outside provenance-only test:scripts. Configuration only, no remote run observed.",
+          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng. Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step. Configuration only, no remote run observed.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional !cancelled() and classification scope != docs; branch protection not observed."
         }
@@ -685,7 +715,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Content container with optional heading, subtitle, header and footer regions.",
-      "surface": "UCard inputs header?:string and subheader?:string; no outputs. Projection regions [card-header], default body and [card-footer]; title/subtitle markup is conditional on the string inputs. No public composition classes or template directives. Owned source-only cardStyleModule exports css/classes. Selector u-card; standalone OnPush component with ViewEncapsulation.None, componentName \"card\", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers card: card; no scoped record is registered in packages/component-metadata/src/index.ts. A0 (#170, ADR-077): UCard is the Angular passthrough pilot. It also takes the inherited pt and ptOptions inputs; each region binds ptm(section) through the UBind host directive, for the sections root, header, body, title, subtitle, content and footer, and it provides U_PARENT_INSTANCE for its descendants.",
+      "surface": "UCard inputs header?:string and subheader?:string; no outputs. Projection regions [card-header], default content and [card-footer], plus content-child TemplateRefs #header, #title, #subtitle, #content and #footer (descendants:false). A #title or #subtitle template takes precedence over header or subheader; without either, that element is not rendered. Header and footer wrappers always render and use display:contents when :empty. The class implements UBlockableUI (type from @ultimate/ng/block-ui) with getBlockableElement() returning the host. No public composition classes or directives. Owned source-only cardStyleModule exports css/classes. Selector u-card; standalone OnPush component with ViewEncapsulation.None, componentName \"card\", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers card: card. A0 (#170, ADR-077): UCard is the Angular passthrough pilot. It also takes the inherited pt and ptOptions inputs; template regions bind ptm(section) through UBind for header, body, title, subtitle, content and footer, the host binds ptms([\"host\", \"root\"]) through the UBind host directive, and it provides U_PARENT_INSTANCE for its descendants. Metadata: CARD_METADATA.",
       "files": [
         "packages/ng/src/card/index.ts",
         "packages/ng/src/card/card-style.ts",
@@ -728,7 +758,8 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -737,17 +768,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded ten-family Angular product specs passed once (79 tests; Card 5).",
+          "behavior": "Bounded ten-family Angular product specs passed once (129 tests; Card 20).",
           "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{carousel,galleria,image,image-compare,card,panel,fieldset,splitter,divider,scroll-panel}/*.spec.ts'",
           "outcome": "passed",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
-          "output": "Exit 0. Vitest 4.0.8: 10 files, 79 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 4, Card 5, Panel 6, Fieldset 7, Splitter 8, Divider 3, ScrollPanel 9). Angular warnings NG8113 for unused UStepList/UStepPanels in VerticalStepperHost (src/g3c1-aura-styles.spec.ts), NG8102 for step() ?? 1 (src/input-number/input-number.ts:90:19), and NG0912 component ID collision between SsrHostComponent and HostComponent during the splitter panel-wrapper spec.",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Exit 0. Vitest 4.0.8: 12 files, 129 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 7, Card 20, Panel 6, Fieldset 7, Splitter 26, Divider 9, ScrollPanel 17). Angular warnings NG8113 (unused UStepList/UStepPanels in src/g3c1-aura-styles.spec.ts and an all-imports-unused case in src/splitter/splitter.spec.ts), NG8102 on a ?? operator, and NG0912 component ID collision between SsrHostComponent and HostComponent in the splitter panel-wrapper spec.",
           "run": "docs/inventory/angular-media-containers/product-run.json",
           "limitations": "Local Angular unit tests only; not browser/accessibility/visual, Storybook, publication, full package build or remote CI. Coverage includes imported foundations and does not prove exhaustive coverage. Warnings and product observations were not repaired."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng; inventory tests are outside provenance-only test:scripts. Configuration only, no remote run observed.",
+          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng. Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step. Configuration only, no remote run observed.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional !cancelled() and classification scope != docs; branch protection not observed."
         }
@@ -759,7 +790,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Header/body/footer container with optional collapse controls and toggle events.",
-      "surface": "UPanel inputs header?:string, toggleable=false, collapsed=false, showHeader=true. Outputs collapsedChange:boolean, onBeforeToggle:{originalEvent:Event;collapsed:boolean}, onAfterToggle:{originalEvent:Event;collapsed:boolean}. Projection selects [header], default content and [footer]. UButton with pi pi-plus/pi-minus toggles body presence through @if; onBeforeToggle reports the current collapsed state and onAfterToggle the resulting state. The private toggledCollapsed signal overrides the input after the first toggle. uuid generates header/content IDs for aria-controls and content role=region aria-labelledby. The aria-label/controls/expanded bindings are on the u-button custom host, not the inner native button. Owned source-only panelStyleModule exports css/classes. Consumer availability is @ultimate/ng#UPanel only: the local barrel is root-reexported and package.json has no ./panel secondary entry. Selector u-panel; standalone OnPush component with ViewEncapsulation.None, componentName \"panel\", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers panel: panel; no scoped record is registered in packages/component-metadata/src/index.ts.",
+      "surface": "UPanel inputs header?:string, toggleable=false, collapsed=false, showHeader=true. Outputs collapsedChange:boolean, onBeforeToggle:{originalEvent:Event;collapsed:boolean}, onAfterToggle:{originalEvent:Event;collapsed:boolean}. Projection selects [header], default content and [footer]. UButton with pi pi-plus/pi-minus toggles body presence through @if; onBeforeToggle reports the current collapsed state and onAfterToggle the resulting state. The private toggledCollapsed signal overrides the input after the first toggle. uuid generates header/content IDs for aria-controls and content role=region aria-labelledby. The aria-label/controls/expanded bindings are on the u-button custom host, not the inner native button. Owned source-only panelStyleModule exports css/classes. Consumer availability is @ultimate/ng#UPanel only: the local barrel is root-reexported and package.json has no ./panel secondary entry. Selector u-panel; standalone OnPush component with ViewEncapsulation.None, componentName \"panel\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs; this component's template applies no pass-through section; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers panel: panel. Metadata: PANEL_METADATA.",
       "files": [
         "packages/ng/src/panel/index.ts",
         "packages/ng/src/panel/panel-style.ts",
@@ -812,7 +843,8 @@
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
         "package.ultimate.uix-utils.uuid",
-        "package.ultimate.ng.button"
+        "package.ultimate.ng.button",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -821,17 +853,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded ten-family Angular product specs passed once (79 tests; Panel 6).",
+          "behavior": "Bounded ten-family Angular product specs passed once (129 tests; Panel 6).",
           "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{carousel,galleria,image,image-compare,card,panel,fieldset,splitter,divider,scroll-panel}/*.spec.ts'",
           "outcome": "passed",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
-          "output": "Exit 0. Vitest 4.0.8: 10 files, 79 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 4, Card 5, Panel 6, Fieldset 7, Splitter 8, Divider 3, ScrollPanel 9). Angular warnings NG8113 for unused UStepList/UStepPanels in VerticalStepperHost (src/g3c1-aura-styles.spec.ts), NG8102 for step() ?? 1 (src/input-number/input-number.ts:90:19), and NG0912 component ID collision between SsrHostComponent and HostComponent during the splitter panel-wrapper spec.",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Exit 0. Vitest 4.0.8: 12 files, 129 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 7, Card 20, Panel 6, Fieldset 7, Splitter 26, Divider 9, ScrollPanel 17). Angular warnings NG8113 (unused UStepList/UStepPanels in src/g3c1-aura-styles.spec.ts and an all-imports-unused case in src/splitter/splitter.spec.ts), NG8102 on a ?? operator, and NG0912 component ID collision between SsrHostComponent and HostComponent in the splitter panel-wrapper spec.",
           "run": "docs/inventory/angular-media-containers/product-run.json",
           "limitations": "Local Angular unit tests only; not browser/accessibility/visual, Storybook, publication, full package build or remote CI. Coverage includes imported foundations and does not prove exhaustive coverage. Warnings and product observations were not repaired."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng; inventory tests are outside provenance-only test:scripts. Configuration only, no remote run observed.",
+          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng. Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step. Configuration only, no remote run observed.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional !cancelled() and classification scope != docs; branch protection not observed."
         }
@@ -843,7 +875,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Native fieldset container with optional collapsible legend controls.",
-      "surface": "UFieldset inputs legend?:string, toggleable=false and collapsed=false; output collapsedChange:boolean. Native fieldset/legend markup, a toggleable native legend button and default ng-content; no public composition directive or named template. Click and Enter/Space toggle, plus/minus text marks state, and @if removes collapsed content. Private toggledCollapsed overrides the collapsed input after the first toggle. uuid supplies content ID used by aria-controls; the rendered content container always has role=region and aria-labelledby referencing the toggle-button ID. Owned source-only fieldsetStyleModule exports css/classes. Selector u-fieldset; standalone OnPush component with ViewEncapsulation.None, componentName \"fieldset\", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers fieldset: fieldset; no scoped record is registered in packages/component-metadata/src/index.ts.",
+      "surface": "UFieldset inputs legend?:string, toggleable=false and collapsed=false; output collapsedChange:boolean. Native fieldset/legend markup, a toggleable native legend button and default ng-content; no public composition directive or named template. Click and Enter/Space toggle, plus/minus text marks state, and @if removes collapsed content. Private toggledCollapsed overrides the collapsed input after the first toggle. uuid supplies content ID used by aria-controls; the rendered content container has role=region and aria-labelledby set to the toggle-button ID, which exists only when toggleable. Owned source-only fieldsetStyleModule exports css/classes. Selector u-fieldset; standalone OnPush component with ViewEncapsulation.None, componentName \"fieldset\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs; this component's template applies no pass-through section; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers fieldset: fieldset. Metadata: FIELDSET_METADATA. Source observation (not browser-verified): with toggleable=false the content region's aria-labelledby references a toggle-button ID that no element has.",
       "files": [
         "packages/ng/src/fieldset/index.ts",
         "packages/ng/src/fieldset/fieldset-style.ts",
@@ -891,7 +923,8 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-utils.uuid"
+        "package.ultimate.uix-utils.uuid",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -900,17 +933,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded ten-family Angular product specs passed once (79 tests; Fieldset 7).",
+          "behavior": "Bounded ten-family Angular product specs passed once (129 tests; Fieldset 7).",
           "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{carousel,galleria,image,image-compare,card,panel,fieldset,splitter,divider,scroll-panel}/*.spec.ts'",
           "outcome": "passed",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
-          "output": "Exit 0. Vitest 4.0.8: 10 files, 79 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 4, Card 5, Panel 6, Fieldset 7, Splitter 8, Divider 3, ScrollPanel 9). Angular warnings NG8113 for unused UStepList/UStepPanels in VerticalStepperHost (src/g3c1-aura-styles.spec.ts), NG8102 for step() ?? 1 (src/input-number/input-number.ts:90:19), and NG0912 component ID collision between SsrHostComponent and HostComponent during the splitter panel-wrapper spec.",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Exit 0. Vitest 4.0.8: 12 files, 129 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 7, Card 20, Panel 6, Fieldset 7, Splitter 26, Divider 9, ScrollPanel 17). Angular warnings NG8113 (unused UStepList/UStepPanels in src/g3c1-aura-styles.spec.ts and an all-imports-unused case in src/splitter/splitter.spec.ts), NG8102 on a ?? operator, and NG0912 component ID collision between SsrHostComponent and HostComponent in the splitter panel-wrapper spec.",
           "run": "docs/inventory/angular-media-containers/product-run.json",
           "limitations": "Local Angular unit tests only; not browser/accessibility/visual, Storybook, publication, full package build or remote CI. Coverage includes imported foundations and does not prove exhaustive coverage. Warnings and product observations were not repaired."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng; inventory tests are outside provenance-only test:scripts. Configuration only, no remote run observed.",
+          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng. Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step. Configuration only, no remote run observed.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional !cancelled() and classification scope != docs; branch protection not observed."
         }
@@ -922,7 +955,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Resizable template-based panels with per-panel minimums and pointer/keyboard gutters.",
-      "surface": "USplitter inputs layout:\"horizontal\"|\"vertical\"=\"horizontal\", gutterSize=4, step=5, panelSizes:number[], panelStyle, panelStyleClass, stateKey=null and stateStorage:\"session\"|\"local\"=\"session\", plus inherited pt, ptOptions, unstyled and dt. Outputs onResizeStart and onResizeEnd:USplitterResizeEvent, an exported interface {originalEvent:Event;sizes:number[]}. Exported standalone USplitterPanel directive selects ng-template[uSplitterPanel], exposes readonly templateRef:TemplateRef and minSize=0 aliased uSplitterPanelMinSize (numberAttribute). Panel sizes come from panelSizes, falling back to equal shares, and reapply when panelSizes changes; with stateKey they are restored after the first browser render and saved on resize end. A splitter declared inside a panel adds u-splitter-panel-nested to the outer panels. pt sections are host/root, panel, gutter and gutterHandle. A resize keeps the adjacent pair's total and clamps each side to its minSize. Horizontal mouse/touch drag is inverted in right-to-left. ArrowLeft/Right move a horizontal gutter; ArrowDown grows and ArrowUp shrinks the panel above a vertical gutter, repeating every 40ms until keyup. Destroy clears the repeat timer and document listeners. Selector u-splitter; standalone OnPush component with ViewEncapsulation.None, componentName \"splitter\", extends UBaseComponent. The local splitterStyleModule, not barrel-exported, takes its css from @ultimate/uix-styles/splitter.",
+      "surface": "USplitter inputs layout:\"horizontal\"|\"vertical\"=\"horizontal\", gutterSize=4, step=5, panelSizes:number[], panelStyle, panelStyleClass, stateKey=null and stateStorage:\"session\"|\"local\"=\"session\", plus inherited pt, ptOptions, unstyled and dt. Outputs onResizeStart and onResizeEnd:USplitterResizeEvent, an exported interface {originalEvent:Event;sizes:number[]}. Exported standalone USplitterPanel directive selects ng-template[uSplitterPanel], exposes readonly templateRef:TemplateRef and minSize=0 aliased uSplitterPanelMinSize (numberAttribute). Panel sizes come from panelSizes, falling back to equal shares, and reapply when panelSizes changes; with stateKey they are restored after the first browser render and saved on resize end. A splitter declared inside a panel adds u-splitter-panel-nested to the outer panels. pt sections are host/root, panel, gutter and gutterHandle. A resize keeps the adjacent pair's total and clamps each side to its minSize. Horizontal mouse/touch drag is inverted in right-to-left. ArrowLeft/Right move a horizontal gutter; ArrowDown grows and ArrowUp shrinks the panel above a vertical gutter, repeating every 40 ms until keyup. Destroy clears the repeat timer and document listeners. Selector u-splitter; standalone OnPush component with ViewEncapsulation.None, componentName \"splitter\", extends UBaseComponent. The local splitterStyleModule, not barrel-exported, takes its css from @ultimate/uix-styles/splitter. Metadata is recorded in @ultimate/component-metadata (component-metadata record). Queries panels via @ContentChildren; a change in panel count reinitializes sizes and restores saved state. Metadata: SPLITTER_METADATA.",
       "files": [
         "packages/ng/src/splitter/index.ts",
         "packages/ng/src/splitter/splitter-style.ts",
@@ -988,7 +1021,9 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.splitter",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -997,17 +1032,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded ten-family Angular product specs passed once (79 tests; Splitter 8).",
+          "behavior": "Bounded ten-family Angular product specs passed once (129 tests; Splitter 26).",
           "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{carousel,galleria,image,image-compare,card,panel,fieldset,splitter,divider,scroll-panel}/*.spec.ts'",
           "outcome": "passed",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
-          "output": "Exit 0. Vitest 4.0.8: 10 files, 79 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 4, Card 5, Panel 6, Fieldset 7, Splitter 8, Divider 3, ScrollPanel 9). Angular warnings NG8113 for unused UStepList/UStepPanels in VerticalStepperHost (src/g3c1-aura-styles.spec.ts), NG8102 for step() ?? 1 (src/input-number/input-number.ts:90:19), and NG0912 component ID collision between SsrHostComponent and HostComponent during the splitter panel-wrapper spec.",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Exit 0. Vitest 4.0.8: 12 files, 129 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 7, Card 20, Panel 6, Fieldset 7, Splitter 26, Divider 9, ScrollPanel 17). Angular warnings NG8113 (unused UStepList/UStepPanels in src/g3c1-aura-styles.spec.ts and an all-imports-unused case in src/splitter/splitter.spec.ts), NG8102 on a ?? operator, and NG0912 component ID collision between SsrHostComponent and HostComponent in the splitter panel-wrapper spec.",
           "run": "docs/inventory/angular-media-containers/product-run.json",
           "limitations": "Local Angular unit tests only; not browser/accessibility/visual, Storybook, publication, full package build or remote CI. Coverage includes imported foundations and does not prove exhaustive coverage. Warnings and product observations were not repaired."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng; inventory tests are outside provenance-only test:scripts. Configuration only, no remote run observed.",
+          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng. Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step. Configuration only, no remote run observed.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional !cancelled() and classification scope != docs; branch protection not observed."
         }
@@ -1019,7 +1054,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Horizontal or vertical semantic separator with projected content.",
-      "surface": "UDivider input layout:\"horizontal\"|\"vertical\"=\"horizontal\"; no outputs. Default ng-content inside a content div; host role=separator and aria-orientation track layout. No public composition class or template directive. Owned source-only dividerStyleModule exports css/classes. Selector u-divider; standalone OnPush component with ViewEncapsulation.None, componentName \"divider\", extends UBaseComponent (inherited dt and unstyled inputs; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and does not import @ultimate/uix-styles. Aura preset components registers divider: divider; no scoped record is registered in packages/component-metadata/src/index.ts.",
+      "surface": "UDivider inputs layout:\"horizontal\"|\"vertical\"=\"horizontal\", type:\"solid\"|\"dashed\"|\"dotted\"=\"solid\" and align?:\"left\"|\"center\"|\"right\"|\"top\"|\"bottom\"; no outputs. Default ng-content inside a content div; host role=separator and aria-orientation track layout. No public composition class or template directive. Owned source-only dividerStyleModule exports css/classes. Selector u-divider; standalone OnPush component with ViewEncapsulation.None, componentName \"divider\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs; pass-through sections are host, root and content; ngOnInit registers theme variables). Style adapter is imported locally, not barrel-exported, and takes its css from @ultimate/uix-styles/divider. Aura preset components registers divider: divider. The source-only style module also exports dividerRootStyle(layout, align), applied as the host's inline alignment style. Metadata: DIVIDER_METADATA.",
       "files": [
         "packages/ng/src/divider/index.ts",
         "packages/ng/src/divider/divider-style.ts",
@@ -1062,7 +1097,9 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.divider",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1071,17 +1108,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded ten-family Angular product specs passed once (79 tests; Divider 3).",
+          "behavior": "Bounded ten-family Angular product specs passed once (129 tests; Divider 9).",
           "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{carousel,galleria,image,image-compare,card,panel,fieldset,splitter,divider,scroll-panel}/*.spec.ts'",
           "outcome": "passed",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
-          "output": "Exit 0. Vitest 4.0.8: 10 files, 79 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 4, Card 5, Panel 6, Fieldset 7, Splitter 8, Divider 3, ScrollPanel 9). Angular warnings NG8113 for unused UStepList/UStepPanels in VerticalStepperHost (src/g3c1-aura-styles.spec.ts), NG8102 for step() ?? 1 (src/input-number/input-number.ts:90:19), and NG0912 component ID collision between SsrHostComponent and HostComponent during the splitter panel-wrapper spec.",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Exit 0. Vitest 4.0.8: 12 files, 129 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 7, Card 20, Panel 6, Fieldset 7, Splitter 26, Divider 9, ScrollPanel 17). Angular warnings NG8113 (unused UStepList/UStepPanels in src/g3c1-aura-styles.spec.ts and an all-imports-unused case in src/splitter/splitter.spec.ts), NG8102 on a ?? operator, and NG0912 component ID collision between SsrHostComponent and HostComponent in the splitter panel-wrapper spec.",
           "run": "docs/inventory/angular-media-containers/product-run.json",
           "limitations": "Local Angular unit tests only; not browser/accessibility/visual, Storybook, publication, full package build or remote CI. Coverage includes imported foundations and does not prove exhaustive coverage. Warnings and product observations were not repaired."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng; inventory tests are outside provenance-only test:scripts. Configuration only, no remote run observed.",
+          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng. Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step. Configuration only, no remote run observed.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional !cancelled() and classification scope != docs; branch protection not observed."
         }
@@ -1093,7 +1130,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Scrollable content container with custom draggable and keyboard-operated scrollbar thumbs.",
-      "surface": "UScrollPanel input step=5; no outputs. A named #content template, or else default ng-content, renders in a native scrolling div with hidden native scrollbars; horizontal and vertical focusable role=scrollbar thumbs mirror content position and visible/total ratios with requestAnimationFrame and a 10% minimum thumb size. Public scrollTop(scrollTop:number):void clamps the offset and refresh():void recalculates thumbs. Mouse document listeners drag the chosen axis; focus and last changed scroll axis select arrow-key orientation. setTimer uses one setTimeout at 40 ms per keydown, cleared on keyup, rather than a self-rescheduling repeat loop. Browser-only ngAfterViewInit measures and installs resize handling; DestroyRef removes resize/mouse listeners and cancels frame/timer; ngOnDestroy also removes listeners. uuid generates contentId, bound by both thumbs' aria-controls and as the content div id. scrollPanelStyleModule imports shared structural CSS from @ultimate/uix-styles/scrollpanel and keeps its classes local; focus CSS requests scrollpanel.barfocus.ring.width/offset alongside scrollpanel.bar.focus.ring.* tokens. Selector u-scroll-panel; standalone OnPush component with ViewEncapsulation.None, componentName \"scrollpanel\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs; pass-through parts are host, root, contentContainer, content, barX and barY; unstyled skips the state classes and the host display style; ngOnInit registers theme variables). Aura preset components registers scrollpanel: scrollPanel; @ultimate/component-metadata records the family.",
+      "surface": "UScrollPanel input step=5; no outputs. A named #content template, or else default ng-content, renders in a native scrolling div with hidden native scrollbars; horizontal and vertical focusable role=scrollbar thumbs mirror content position and visible/total ratios with requestAnimationFrame and a 10% minimum thumb size. Public scrollTop(scrollTop:number):void clamps the offset and refresh():void recalculates thumbs. Mouse document listeners drag the chosen axis; focus and last changed scroll axis select arrow-key orientation. setTimer uses one setTimeout at 40 ms per keydown, cleared on keyup, rather than a self-rescheduling repeat loop. Browser-only ngAfterViewInit measures and installs resize handling; DestroyRef removes resize/mouse listeners and cancels frame/timer; ngOnDestroy also removes listeners. uuid generates contentId, bound by both thumbs' aria-controls and as the content div id. scrollPanelStyleModule imports shared structural CSS from @ultimate/uix-styles/scrollpanel and keeps its classes local; focus CSS requests scrollpanel.barfocus.ring.width/offset alongside scrollpanel.bar.focus.ring.* tokens. Selector u-scroll-panel; standalone OnPush component with ViewEncapsulation.None, componentName \"scrollpanel\", extends UBaseComponent (inherited dt, unstyled, pt and ptOptions inputs; pass-through parts are host, root, contentContainer, content, barX and barY; unstyled skips the classes and the component stylesheet; ngOnInit registers theme variables). Aura preset components registers scrollpanel: scrollPanel; @ultimate/component-metadata records the family. Metadata: SCROLL_PANEL_METADATA. Source observation (not browser-verified): shared CSS in packages/uix-styles/src/scrollpanel/index.ts references scrollpanel.barfocus.ring.width and .offset, which appears to be a typo for scrollpanel.bar.focus.ring.*, so the bar focus outline width and offset likely do not resolve.",
       "files": [
         "packages/ng/src/scroll-panel/index.ts",
         "packages/ng/src/scroll-panel/scroll-panel-style.ts",
@@ -1149,7 +1186,9 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-utils.uuid"
+        "package.ultimate.uix-utils.uuid",
+        "uixstyles.scrollpanel",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1158,17 +1197,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded ten-family Angular product specs passed once (79 tests; ScrollPanel 9).",
+          "behavior": "Bounded ten-family Angular product specs passed once (129 tests; ScrollPanel 17).",
           "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{carousel,galleria,image,image-compare,card,panel,fieldset,splitter,divider,scroll-panel}/*.spec.ts'",
           "outcome": "passed",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
-          "output": "Exit 0. Vitest 4.0.8: 10 files, 79 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 4, Card 5, Panel 6, Fieldset 7, Splitter 8, Divider 3, ScrollPanel 9). Angular warnings NG8113 for unused UStepList/UStepPanels in VerticalStepperHost (src/g3c1-aura-styles.spec.ts), NG8102 for step() ?? 1 (src/input-number/input-number.ts:90:19), and NG0912 component ID collision between SsrHostComponent and HostComponent during the splitter panel-wrapper spec.",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Exit 0. Vitest 4.0.8: 12 files, 129 tests passed (Carousel 9, Galleria 21, Image 7, ImageCompare 7, Card 20, Panel 6, Fieldset 7, Splitter 26, Divider 9, ScrollPanel 17). Angular warnings NG8113 (unused UStepList/UStepPanels in src/g3c1-aura-styles.spec.ts and an all-imports-unused case in src/splitter/splitter.spec.ts), NG8102 on a ?? operator, and NG0912 component ID collision between SsrHostComponent and HostComponent in the splitter panel-wrapper spec.",
           "run": "docs/inventory/angular-media-containers/product-run.json",
           "limitations": "Local Angular unit tests only; not browser/accessibility/visual, Storybook, publication, full package build or remote CI. Coverage includes imported foundations and does not prove exhaustive coverage. Warnings and product observations were not repaired."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng; inventory tests are outside provenance-only test:scripts. Configuration only, no remote run observed.",
+          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including Angular ng test --project=ng. Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step. Configuration only, no remote run observed.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional !cancelled() and classification scope != docs; branch protection not observed."
         }

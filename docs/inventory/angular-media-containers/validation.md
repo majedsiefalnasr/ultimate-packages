@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: angular-media-containers; source revision: cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6
+Scope: angular-media-containers; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -15,3 +15,8 @@ package.ultimate.ng.button: ticket-107: External reconciled identity; this batch
 package.ultimate.themes.presets: ticket-151: External reconciled identity; this batch describes its source relationship without completing the owning ticket.
 package.ultimate.uix-utils.escape: ticket-144: External reconciled identity; this batch describes its source relationship without completing the owning ticket.
 package.ultimate.uix-utils.uuid: ticket-144: External reconciled identity; this batch describes its source relationship without completing the owning ticket.
+package.ultimate.component-metadata.records: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.imagecompare: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.splitter: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.divider: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.scrollpanel: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

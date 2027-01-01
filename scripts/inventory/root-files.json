@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "root-files-157",
-  "revision": "70b74575698fb77a72a18022b91181c66df41484",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "ownership": {
     "ticket": 157,
     "path": "scripts/inventory/package-coverage.json"
@@ -36,11 +36,11 @@
     },
     {
       "path": "packages/ng/src/index.ts",
-      "reason": "Root barrel of @ultimate/ng: 88 `export * from` statements and no own declarations. Every re-exported symbol is owned by the per-family batches, so a record here would duplicate public exports (the validator requires exactly one public record per symbol). Supporting aggregation of the `.` entry; it is built by ng-package.json lib.entryFile. Observed gap: ./input-number is a public subpath (package.json) with source at packages/ng/src/input-number but is not re-exported by this barrel."
+      "reason": "Root barrel of @ultimate/ng: 90 `export * from` statements and no own declarations. Every re-exported symbol is owned by the per-family batches, so a record here would duplicate public exports (the validator requires exactly one public record per symbol). Supporting aggregation of the `.` entry; it is built by ng-package.json lib.entryFile. Observed gap: ./input-number is a public subpath (package.json) with source at packages/ng/src/input-number but is not re-exported by this barrel."
     },
     {
       "path": "packages/react/src/index.ts",
-      "reason": "Root barrel of @ultimate/react: 86 `export * from` relative statements and no own declarations. All symbols are owned by per-family batches; a record here would duplicate public exports. Supporting aggregation of the `.` entry (tsup entry)."
+      "reason": "Root barrel of @ultimate/react: 92 `export * from` relative statements and no own declarations. All symbols are owned by per-family batches; a record here would duplicate public exports. Supporting aggregation of the `.` entry (tsup entry)."
     },
     {
       "path": "packages/react/vitest.setup.ts",
@@ -48,7 +48,7 @@
     },
     {
       "path": "packages/vue/src/index.ts",
-      "reason": "Root barrel of @ultimate/vue: 94 `export * from` relative statements and no own declarations. All symbols are owned by per-family batches; a record here would duplicate public exports. Supporting aggregation of the `.` entry (tsup entry)."
+      "reason": "Root barrel of @ultimate/vue: 98 `export * from` relative statements and no own declarations. All symbols are owned by per-family batches; a record here would duplicate public exports. Supporting aggregation of the `.` entry (tsup entry)."
     },
     {
       "path": "packages/vue/src/shims-vue.d.ts",

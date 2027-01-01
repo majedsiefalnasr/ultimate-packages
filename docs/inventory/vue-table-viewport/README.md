@@ -8,13 +8,17 @@ UTable composes UPaginator and UScroller. Source-only style modules and local ta
 
 ## Product execution
 
-Source revision: `3864a1d23b5ef0c5601ff740c104fdec4584d14d`. Node 24.15.0 and Vitest 2.1.9 were used. `pnpm --filter '@ultimate/vue^...' --if-present run build` completed successfully as a prerequisite. The standard bounded command, `NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/table/ src/paginator/ src/scroller/ --maxWorkers=1 --no-file-parallelism`, failed before assertions because the host ancestor `/Users/majedsiefalnasr/postcss.config.mjs` requires missing `postcss-import`. The same scoped specs passed with a temporary config outside the repository:
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`. Node 24.15.0 was used. The bounded command below passed with the repository default Vitest config: three files and 109 tests.
 
 ```sh
-NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/table/ src/paginator/ src/scroller/ --config /tmp/vitest-vue133.config.mjs --maxWorkers=1 --no-file-parallelism
+NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/table/ src/paginator/ src/scroller/ --maxWorkers=1 --no-file-parallelism
 ```
 
-The override supplies the Vue plugin, jsdom, globals, and `css.postcss.plugins=[]`. Three files and 97 tests passed. The override bypasses PostCSS plugins, so it does not verify PostCSS processing or visual CSS. See [product-run.json](product-run.json) for the matching recorded run. No remote CI run was observed. The existing conditional non-docs CI Test step calls the root test script, which includes the Vue tests; that is workflow configuration, not evidence of a remote run. Inventory Node tests are not included in the provenance-only `test:scripts` glob.
+Existing workspace package `dist` outputs (newer than every non-spec source file) were used; no build was run for this pass. The run does not verify visual CSS or browser layout. See [product-run.json](product-run.json) for the matching recorded run. No remote CI run was observed. The existing conditional non-docs CI Test step calls the root test script, which includes the Vue tests; that is workflow configuration, not evidence of a remote run. The inventory Node tests run in the separate CI step "Inventory tests" (`node --test scripts/inventory/*.test.mjs`).
+
+## Source observations
+
+Read at the revision above and not exercised in a browser. `UTable` slices `filteredValue` for the current page even when `lazy` is set, and its virtual rows are offset by `index * itemSize` inside scroller content that is already translated by `first * itemSize`.
 
 ## Inventory verification
 

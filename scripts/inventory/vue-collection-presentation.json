@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "vue-collection-presentation",
-  "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/vue",
@@ -96,6 +96,26 @@
     {
       "path": "packages/vue/src/timeline/timeline.stories.ts",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence alone is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/data-view/data-view.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence alone is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/order-list/order-list.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence alone is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/organization-chart/organization-chart.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence alone is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/pick-list/pick-list.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence alone is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/timeline/timeline.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence alone is not executed passing evidence."
     }
   ],
   "pending": [
@@ -128,6 +148,26 @@
       "id": "package.ultimate.vue.listbox",
       "batch": "ticket-118",
       "reason": "External reconciled identity already inventoried by the completed [#118](https://github.com/majedsiefalnasr/ultimate-packages/issues/118) scope; this batch describes its source relationship without completing the owning ticket."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.organizationchart",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.timeline",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-utils.root",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
   "ownership": {
@@ -163,7 +203,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Present a collection in list or grid layout with optional paging, sorting, lazy-load notification, loading and empty states.",
-      "surface": "UDataView (public component) and source-only createBaseDataView (componentName dataview); source-only dataViewStyleModule. Props: value, layout list|grid (default list), paginator, first, rows, totalRecords, rowsPerPageOptions, paginatorPosition (default bottom), alwaysShowPaginator (default true), currentPageReportTemplate (default \"{first} to {last} of {totalRecords}\" with {currentPage}, {totalPages} and {rows} also substituted), sortField, sortOrder, lazy, loading, loadingIcon (default class u-loading-icon on a span with role status, alongside USpinnerIcon from @ultimate/vue-core), emptyMessage (default \"No results found\"), dataKey, trackBy and itemTemplate (item, layout) => string. Emits page, lazy-load, update:first and update:rows. Non-exported helpers field(), compare() and pageNumber() sort and page non-lazy data; when lazy is true, lazy-load is emitted on mount and when first, rows, sortField, sortOrder or lazy change, with {first, rows, sortField, sortOrder}. Scoped slots grid and list receive {items}; default items render as div role listitem with text interpolation of itemTemplate. It composes the Paginator SFC from ../paginator/Paginator.vue (identity owned by #133) and a rows-per-page select labelled Rows per page, plus an aria-live page report. It declares no filter. The SFC extends its base factory from the family Base file, which is source-only and not exported from the family barrel; the factory extends createBaseComponent from @ultimate/vue-core. The barrel exposes only the component at the root and at the family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UDataView (public component) and source-only createBaseDataView (componentName dataview); source-only dataViewStyleModule. Props: value, layout list|grid (default list), paginator, first, rows, totalRecords, rowsPerPageOptions, paginatorPosition (default bottom), alwaysShowPaginator (default true), currentPageReportTemplate (default \"{first} to {last} of {totalRecords}\" with {currentPage}, {totalPages} and {rows} also substituted), sortField, sortOrder, lazy, loading, loadingIcon (default class u-loading-icon on a span with role status, alongside USpinnerIcon from @ultimate/vue-core), emptyMessage (default \"No results found\"), dataKey, trackBy and itemTemplate (item, layout) => string. Emits page, lazy-load, update:first and update:rows. Non-exported helpers field(), compare() and pageNumber() sort and page non-lazy data; when lazy is true, lazy-load is emitted on mount and when first, rows, sortField, sortOrder or lazy change, with {first, rows, sortField, sortOrder}. Scoped slots grid and list receive {items}; default items render as div role listitem with text interpolation of itemTemplate. It composes the Paginator SFC from ../paginator/Paginator.vue (identity owned by #133) shown when paginator is set and alwaysShowPaginator is true or the count exceeds rows; only when paginator is set does it also render an aria-live page report and, if rowsPerPageOptions is non-empty, a rows-per-page select labelled Rows per page. It declares no filter. The SFC extends its base factory from the family Base file, which is source-only and not exported from the family barrel; the factory extends createBaseComponent from @ultimate/vue-core. The barrel exposes only the component at the root and at the family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. This family has no @ultimate/uix-styles entry. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Metadata: DATA_VIEW_METADATA.",
       "files": [
         "packages/vue/src/data-view/DataView.vue",
         "packages/vue/src/data-view/BaseDataView.ts",
@@ -229,7 +269,8 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.vue.paginator"
+        "package.ultimate.vue.paginator",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -238,17 +279,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 5 test files and 52 tests (data-view 6).",
-          "run": "docs/inventory/vue-collection-presentation/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/data-view src/order-list src/organization-chart src/pick-list src/timeline --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "behavior": "Existing scoped Vue product specifications passed: 5 test files and 64 tests (data-view 6).",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/data-view/ src/order-list/ src/organization-chart/ src/pick-list/ src/timeline/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 5 passed (5); Tests 52 passed (52): pick-list 22, order-list 14, data-view 6, organization-chart 5, timeline 5.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence."
+          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 5 passed (5); Tests 64 passed (64): pick-list 22, order-list 14, organization-chart 12, timeline 10, data-view 6.",
+          "limitations": "Local jsdom unit tests with the default Vue package config and already built workspace dependencies; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/vue-collection-presentation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The inventory Node tests are run by the separate CI step \"Inventory tests\" (node --test scripts/inventory/*.test.mjs), not by test:scripts, whose glob is provenance-only.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -260,7 +301,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Reorderable single list with move up/top/down/bottom controls and multi-selection, built on the Vue listbox SFC.",
-      "surface": "UOrderList (public component) and source-only createBaseOrderList (componentName orderlist); source-only orderListStyleModule. Props: modelValue (array), dataKey, metaKeySelection, autoOptionFocus (default true), focusOnHover, responsive (default true), breakpoint (default 960px), striped, scrollHeight (default 14rem), tabindex (default 0), disabled, ariaLabel (default Order list), ariaLabelledby, buttonProps and per-direction moveUp/moveTop/moveDown/moveBottom button props. Emits update:modelValue. Four buttons (data-pc-section moveupbutton, movetopbutton, movedownbutton, movebottombutton; text Move up, Move top, Move down, Move bottom) are disabled when nothing is selected; selection is internal state. window.matchMedia on breakpoint toggles the u-order-list-narrow class. The list is the Listbox SFC from ../listbox/Listbox.vue in multiple mode (identity owned by #118). It declares no filter and no drag-and-drop. The SFC extends its base factory from the family Base file, which is source-only and not exported from the family barrel; the factory extends createBaseComponent from @ultimate/vue-core. The barrel exposes only the component at the root and at the family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UOrderList (public component) and source-only createBaseOrderList (componentName orderlist); source-only orderListStyleModule. Props: modelValue (array), dataKey, metaKeySelection, autoOptionFocus (default true), focusOnHover, responsive (default true), breakpoint (default 960px), striped, scrollHeight (default 14rem), tabindex (default 0), disabled, ariaLabel (default Order list), ariaLabelledby, buttonProps and per-direction moveUp/moveTop/moveDown/moveBottom button props. Emits update:modelValue. Four buttons (data-pc-section moveupbutton, movetopbutton, movedownbutton, movebottombutton; text Move up, Move top, Move down, Move bottom) are disabled when the list is disabled or nothing is selected; selection is internal state. The single list renders inside a section marked sourcelist, and its listbox is labelled with ariaLabel plus source (by default Order list source) unless ariaLabelledby is set. window.matchMedia on breakpoint toggles the u-order-list-narrow class. The list is the Listbox SFC from ../listbox/Listbox.vue in multiple mode (identity owned by #118). It declares no filter and no drag-and-drop. The SFC extends its base factory from the family Base file, which is source-only and not exported from the family barrel; the factory extends createBaseComponent from @ultimate/vue-core. The barrel exposes only the component at the root and at the family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. This family has no @ultimate/uix-styles entry. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Metadata: ORDER_LIST_METADATA.",
       "files": [
         "packages/vue/src/order-list/OrderList.vue",
         "packages/vue/src/order-list/BaseOrderList.ts",
@@ -326,7 +367,8 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.vue.listbox"
+        "package.ultimate.vue.listbox",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -335,17 +377,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 5 test files and 52 tests (order-list 14).",
-          "run": "docs/inventory/vue-collection-presentation/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/data-view src/order-list src/organization-chart src/pick-list src/timeline --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "behavior": "Existing scoped Vue product specifications passed: 5 test files and 64 tests (order-list 14).",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/data-view/ src/order-list/ src/organization-chart/ src/pick-list/ src/timeline/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 5 passed (5); Tests 52 passed (52): pick-list 22, order-list 14, data-view 6, organization-chart 5, timeline 5.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence."
+          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 5 passed (5); Tests 64 passed (64): pick-list 22, order-list 14, organization-chart 12, timeline 10, data-view 6.",
+          "limitations": "Local jsdom unit tests with the default Vue package config and already built workspace dependencies; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/vue-collection-presentation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The inventory Node tests are run by the separate CI step \"Inventory tests\" (node --test scripts/inventory/*.test.mjs), not by test:scripts, whose glob is provenance-only.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -357,7 +399,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Render a hierarchy of labelled nodes as an expandable tree with optional single or multiple node selection.",
-      "surface": "UOrganizationChart (public component) and source-only createBaseOrganizationChart (componentName organizationchart); source-only organizationChartStyleModule. Props: value, selectionKeys (object), selectionMode (SelectionMode type imported from @ultimate/uix-data in the base factory), collapsible and collapsedKeys. Emits update:selectionKeys and update:collapsedKeys. The SFC uses a render function with h(): root role tree with aria-label Organization chart, nodes with role treeitem, aria-expanded and aria-selected, a toggle button with aria-label \"Toggle <label>\" showing a minus or plus sign, Enter and Space selection, and local collapsedKeys state. The base factory carries GAP-082 eslint-disable comments. The SFC extends its base factory from the family Base file, which is source-only and not exported from the family barrel; the factory extends createBaseComponent from @ultimate/vue-core. The barrel exposes only the component at the root and at the family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UOrganizationChart (public component) and source-only createBaseOrganizationChart (componentName organizationchart); source-only organizationChartStyleModule. Props: value, selectionKeys (object), selectionMode (SelectionMode type imported from @ultimate/uix-data in the base factory), collapsible and collapsedKeys. Emits update:selectionKeys, update:collapsedKeys, node-select, node-unselect, node-expand and node-collapse. Slots: a slot named after node.type, else the default slot, both with {node} (the fallback is node.label), and toggleicon or togglericon with {expanded, node}. The SFC uses a render function with h(): root role tree with aria-label Organization chart, nodes with role treeitem, aria-expanded and aria-selected, a toggle button with aria-label \"Toggle <label>\" and aria-expanded showing a chevron-down icon when expanded and a chevron-up icon when collapsed, Enter and Space selection, and local collapsedKeys state. The toggle renders only when collapsible is set, the node is not a leaf and node.collapsible is not false; selection requires selectionMode, a node key and node.selectable not false. The base factory carries GAP-082 eslint-disable comments. The SFC extends its base factory from the family Base file, which is source-only and not exported from the family barrel; the factory extends createBaseComponent from @ultimate/vue-core. The barrel exposes only the component at the root and at the family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Its style module imports @ultimate/uix-styles/organizationchart. Metadata: ORGANIZATION_CHART_METADATA.",
       "files": [
         "packages/vue/src/organization-chart/OrganizationChart.vue",
         "packages/vue/src/organization-chart/BaseOrganizationChart.ts",
@@ -415,7 +457,7 @@
         },
         {
           "path": "packages/vue/src/organization-chart/OrganizationChart.vue",
-          "contains": "import { h } from \"vue\";"
+          "contains": "import { h, mergeProps } from \"vue\";"
         },
         {
           "path": "packages/vue/src/organization-chart/OrganizationChart.vue",
@@ -426,7 +468,9 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-data.root"
+        "package.ultimate.uix-data.root",
+        "uixstyles.organizationchart",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -435,17 +479,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 5 test files and 52 tests (organization-chart 5).",
-          "run": "docs/inventory/vue-collection-presentation/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/data-view src/order-list src/organization-chart src/pick-list src/timeline --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "behavior": "Existing scoped Vue product specifications passed: 5 test files and 64 tests (organization-chart 12).",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/data-view/ src/order-list/ src/organization-chart/ src/pick-list/ src/timeline/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 5 passed (5); Tests 52 passed (52): pick-list 22, order-list 14, data-view 6, organization-chart 5, timeline 5.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence."
+          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 5 passed (5); Tests 64 passed (64): pick-list 22, order-list 14, organization-chart 12, timeline 10, data-view 6.",
+          "limitations": "Local jsdom unit tests with the default Vue package config and already built workspace dependencies; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/vue-collection-presentation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The inventory Node tests are run by the separate CI step \"Inventory tests\" (node --test scripts/inventory/*.test.mjs), not by test:scripts, whose glob is provenance-only.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -457,7 +501,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Dual-list transfer control that moves items between source and target lists with per-side reordering, built on the Vue listbox SFC.",
-      "surface": "UPickList (public component) and source-only createBasePickList (componentName picklist); source-only pickListStyleModule. Props: modelValue (default a pair of empty arrays), dataKey, metaKeySelection, autoOptionFocus, focusOnHover, responsive, breakpoint, striped, scrollHeight, tabindex, disabled, ariaLabel, ariaLabelledby, buttonProps, showSourceControls, showTargetControls and per-button props for moveUp, moveTop, moveDown, moveBottom, moveToTarget, moveAllToTarget, moveToSource and moveAllToSource. Emits update:modelValue with the source and target pair. Transfer buttons (To Target, All To Target, To Source, All To Source; data-pc-section movetotargetbutton and siblings) call a transfer(side, all) method; each side has its own Move controls. Each side is a Listbox SFC from ../listbox/Listbox.vue (identity owned by #118) with aria-label derived from ariaLabel plus source or target. It carries its own select, move and identity logic, with a pair-valued model. The SFC extends its base factory from the family Base file, which is source-only and not exported from the family barrel; the factory extends createBaseComponent from @ultimate/vue-core. The barrel exposes only the component at the root and at the family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. No component-metadata record or @ultimate/uix-styles entry exists for this family in this revision. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context.",
+      "surface": "UPickList (public component) and source-only createBasePickList (componentName picklist); source-only pickListStyleModule. Props: modelValue (default a pair of empty arrays), dataKey, metaKeySelection, autoOptionFocus, focusOnHover, responsive, breakpoint, striped, scrollHeight, tabindex, disabled, ariaLabel, ariaLabelledby, buttonProps, showSourceControls, showTargetControls and per-button props for moveUp, moveTop, moveDown, moveBottom, moveToTarget, moveAllToTarget, moveToSource and moveAllToSource. Emits update:modelValue with the source and target pair. Transfer buttons (To Target, All To Target, To Source, All To Source; data-pc-section movetotargetbutton and siblings) call a transfer(side, all) method; each side has its own Move controls, which showSourceControls and showTargetControls (default true) can hide. ariaLabel defaults to Pick list. Each side is a Listbox SFC from ../listbox/Listbox.vue (identity owned by #118) with aria-label derived from ariaLabel plus source or target. It carries its own select, move and identity logic, with a pair-valued model. The SFC extends its base factory from the family Base file, which is source-only and not exported from the family barrel; the factory extends createBaseComponent from @ultimate/vue-core. The barrel exposes only the component at the root and at the family subpath, and declared dist paths do not establish publication. The style module is source-only: exported from its style file, not from the family barrel. This family has no @ultimate/uix-styles entry. The Aura preset registration does not prove rendered appearance. Prime references in source are neutral provenance context. Metadata: PICK_LIST_METADATA.",
       "files": [
         "packages/vue/src/pick-list/PickList.vue",
         "packages/vue/src/pick-list/BasePickList.ts",
@@ -523,7 +567,8 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.vue.listbox"
+        "package.ultimate.vue.listbox",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -532,17 +577,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 5 test files and 52 tests (pick-list 22).",
-          "run": "docs/inventory/vue-collection-presentation/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/data-view src/order-list src/organization-chart src/pick-list src/timeline --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "behavior": "Existing scoped Vue product specifications passed: 5 test files and 64 tests (pick-list 22).",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/data-view/ src/order-list/ src/organization-chart/ src/pick-list/ src/timeline/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 5 passed (5); Tests 52 passed (52): pick-list 22, order-list 14, data-view 6, organization-chart 5, timeline 5.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence."
+          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 5 passed (5); Tests 64 passed (64): pick-list 22, order-list 14, organization-chart 12, timeline 10, data-view 6.",
+          "limitations": "Local jsdom unit tests with the default Vue package config and already built workspace dependencies; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/vue-collection-presentation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The inventory Node tests are run by the separate CI step \"Inventory tests\" (node --test scripts/inventory/*.test.mjs), not by test:scripts, whose glob is provenance-only.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -554,7 +599,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Display-only chain of events with marker, connector and opposite and content slots in vertical or horizontal layout.",
-      "surface": "UTimeline and createBaseTimeline (componentName timeline, extending createBaseComponent directly as a display component). Props: value, align (default left, including alternate), layout (default vertical) and dataKey; inheritAttrs is false. Renders an ordered list. Scoped slots opposite, marker, connector and content receive {item, index}; the marker and connector fall back to default divs and no connector renders after the last event. Events are keyed by the dataKey field when set, else by index. Root and sections carry data-p; pt sections event, eventOpposite, eventSeparator, eventMarker, eventConnector and eventContent receive {index, count} context. timelineStyleModule holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082). createBaseTimeline is the only base factory exported by any family barrel in this scope. The barrel exposes the component and createBaseTimeline at the root and family subpath, and declared dist paths do not establish publication. The Aura preset registration does not prove rendered appearance.",
+      "surface": "UTimeline and createBaseTimeline (componentName timeline, extending createBaseComponent directly as a display component). Props: value, align (default left, including alternate), layout (default vertical) and dataKey; inheritAttrs is false. Renders an ordered list. Scoped slots opposite, marker, connector and content receive {item, index}; the marker and connector fall back to default divs and no connector renders after the last event. Events are keyed by the dataKey field when set, else by index. Root and sections carry data-p; pt sections event, eventOpposite, eventSeparator, eventMarker, eventConnector and eventContent receive {index, count} context. timelineStyleModule holds local classes and consumes the structural CSS from @ultimate/uix-styles/timeline (ADR-082). createBaseTimeline is the only base factory exported by any family barrel in this scope. The barrel exposes the component and createBaseTimeline at the root and family subpath, and declared dist paths do not establish publication. The Aura preset registration does not prove rendered appearance. The SFC uses resolveFieldData and cn from @ultimate/uix-utils. Metadata: TIMELINE_METADATA.",
       "files": [
         "packages/vue/src/timeline/Timeline.vue",
         "packages/vue/src/timeline/BaseTimeline.ts",
@@ -620,7 +665,10 @@
       "relationships": [
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.timeline",
+        "package.ultimate.uix-utils.root",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -629,17 +677,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 5 test files and 52 tests (timeline 5).",
-          "run": "docs/inventory/vue-collection-presentation/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/data-view src/order-list src/organization-chart src/pick-list src/timeline --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "behavior": "Existing scoped Vue product specifications passed: 5 test files and 64 tests (timeline 10).",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/data-view/ src/order-list/ src/organization-chart/ src/pick-list/ src/timeline/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 5 passed (5); Tests 52 passed (52): pick-list 22, order-list 14, data-view 6, organization-chart 5, timeline 5.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence."
+          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 5 passed (5); Tests 64 passed (64): pick-list 22, order-list 14, organization-chart 12, timeline 10, data-view 6.",
+          "limitations": "Local jsdom unit tests with the default Vue package config and already built workspace dependencies; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/vue-collection-presentation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The inventory Node tests are run by the separate CI step \"Inventory tests\" (node --test scripts/inventory/*.test.mjs), not by test:scripts, whose glob is provenance-only.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }

@@ -10,7 +10,7 @@ Options-API factories producing base components: class resolution with style reg
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). Root exports createBaseComponent, createBaseEditableHolder, createBaseInput and the types ClassValue, StyleModule and BaseComponentOptions. createBaseComponent adds a cx method and registers the style module on mount; createBaseEditableHolder adds modelValue and defaultValue props, update:modelValue and value-change emits, dValue, controlled and filled; createBaseInput(base?) forwards an optional componentName and styleModule to createBaseEditableHolder, so a family gets cx, style registration, unstyled, dt and pt from the base chain (called with no argument it keeps the earlier no-style behavior), and adds size, fluid and variant props and injects pcFluid. createBaseComponent also declares the unstyled and dt props, a computed isUnstyled and a cx that returns undefined while unstyled; dt is written as a scoped variable block on mount, rewritten on change and removed on unmount (ADR-085). createBaseComponent mixes in createPassThroughMixin (passthrough.ts, ADR-077): the pt and ptOptions props, ptm, ptmi, ptmo, the pt:section:attribute attributes and the $parentInstance provide and inject, with an optional hostName in BaseComponentOptions (ADR-079). The global and default pt sources, usePassThrough, pt.hooks, the $attrSelector dataset and the ptmi id fallback are not implemented (ADR-080), so ptOptions has no visible effect yet.
+See [authored signatures and interpretation](README.md). Root exports createBaseComponent, createBaseEditableHolder, createBaseInput and the types ClassValue, StyleModule and BaseComponentOptions. createBaseComponent adds a cx method and registers the style module on mount; createBaseEditableHolder adds modelValue and defaultValue props, update:modelValue and value-change emits, dValue, controlled and filled; createBaseInput(base?) forwards an optional componentName and styleModule to createBaseEditableHolder, so a family gets cx, style registration, unstyled, dt and pt from the base chain (called with no argument it keeps the earlier no-style behavior), and adds size, fluid and variant props and injects pcFluid. createBaseComponent also declares the unstyled and dt props, a computed isUnstyled and a cx that returns undefined while unstyled; dt is written as a scoped variable block on mount, rewritten on change and removed on unmount (ADR-085). createBaseComponent mixes in createPassThroughMixin (passthrough.ts, ADR-077): the pt and ptOptions props, ptm, ptmi, ptmo, the pt:section:attribute attributes and the $parentInstance provide and inject, with an optional hostName in BaseComponentOptions (ADR-079). The global and default pt sources, usePassThrough, pt.hooks, the $attrSelector dataset and the ptmi id fallback are not implemented (ADR-080), The implementation reads ptOptions (including host options) and supports mergeSections and mergeProps in getPassThroughValue; the missing global/default sources limit the available merge inputs. Base rules are registered even when unstyled.
 
 ## Public exports
 
@@ -46,6 +46,9 @@ packages/vue-core/src/base/passthrough.ts: export function createPassThroughMixi
 
 vuecore.styling
 package.ultimate.uix-utils.classnames (pending cross-batch)
+package.ultimate.uix-utils.uuid (pending cross-batch)
+package.ultimate.uix-utils.object (pending cross-batch)
+package.ultimate.uix-styled.stylesheet (pending cross-batch)
 
 ## Verification
 
@@ -56,23 +59,29 @@ package.ultimate.uix-utils.classnames (pending cross-batch)
     "behavior": "Source implementation for Component, editable and input bases is present; this record describes the current source without asserting framework parity."
   },
   {
-    "state": "not-run",
-    "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/vue-core/src exist but their presence is not a passing result."
-  },
-  {
     "state": "ci-enforced",
     "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
     "workflow": ".github/workflows/ci.yml"
   },
   {
     "state": "verified",
-    "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/vue-core.json --out docs/inventory/vue-core (run twice; authored README SHA-256 checked before and after)",
-    "revision": "b771b663b3577147faded76c5720b9768f0c75bf",
+    "behavior": "The Vue core package unit tests passed on the local host.",
+    "command": "pnpm --filter @ultimate/vue-core exec vitest run",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Scoped reconciliation completed with no problems: 59 source files accounted for, 53 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-    "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-    "run": "docs/inventory/vue-core/pilot-run.json",
-    "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+    "output": "26 test files passed; 163 tests passed.",
+    "limitations": "Vitest/jsdom execution only; jsdom logged CSS stylesheet parse warnings. No browser or installed-package verification.",
+    "run": "docs/inventory/vue-core/product-run.json"
+  },
+  {
+    "state": "verified",
+    "behavior": "Vue core package typecheck passed on the local host.",
+    "command": "pnpm --filter @ultimate/vue-core typecheck",
+    "output": "vue-tsc --noEmit; exit code 0.",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+    "outcome": "passed",
+    "limitations": "Package typecheck only.",
+    "run": "docs/inventory/vue-core/typecheck-run.json"
   }
 ]
 ```

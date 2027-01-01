@@ -1,0 +1,6 @@
+{
+  "command": "pnpm --filter @ultimate/vue exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/overlay-badge/ src/chip/ src/tag/ src/toolbar/",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+  "outcome": "passed",
+  "output": "Vitest 2.1.9: Test Files 10 passed (10); Tests 98 passed (98); exit 0"
+}

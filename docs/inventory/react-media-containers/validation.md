@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: react-media-containers; source revision: cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6
+Scope: react-media-containers; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -15,3 +15,7 @@ package.ultimate.react-core.focus-trap: ticket-149: Detailed inventory remains o
 package.ultimate.react-core.icons: ticket-149: Detailed inventory remains owned by #149; reconciled identity is linked from source evidence here, not claimed as external-ticket completion.
 package.ultimate.react-core.escape: ticket-149: Detailed inventory remains owned by #149; reconciled identity is linked from source evidence here, not claimed as external-ticket completion.
 package.ultimate.react.button: ticket-108: External reconciled identity already inventoried by the completed #108 scope (react-actions); this batch describes its source relationship without duplicating the owning record.
+package.ultimate.component-metadata.records: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.splitter: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.divider: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.scrollpanel: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

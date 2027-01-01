@@ -69,16 +69,18 @@ package.ultimate.component-metadata.records (pending cross-batch)
     "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
   },
   {
-    "state": "not-run",
-    "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+    "state": "verified",
+    "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
     "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-    "outcome": "not-run",
-    "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-    "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+    "outcome": "passed",
+    "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+    "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+    "run": "docs/inventory/react-choice-range/product-run.json"
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
   }

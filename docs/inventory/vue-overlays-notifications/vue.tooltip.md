@@ -10,7 +10,7 @@ Directive that shows a body-appended tooltip panel for the host element on hover
 
 ## Framework surface
 
-v-tooltip is a directive (no component, no plugin install): tooltipDirective is created with createDirective and has mounted, updated and unmounted hooks. Barrel exports: tooltipDirective and type TooltipBindingValue; tooltipStyleModule is not re-exported. The binding is a string or an object with value, disabled, escape, class, fitContent, id, showDelay, hideDelay, autoHide, event, position, pt, ptOptions, unstyled and dt; the .focus, .top, .bottom, .left and .right modifiers set event and position. The panel has role=tooltip, an arrow and a text section and is linked to the host through aria-describedby. Placement uses alignTooltip from uix-utils. Escape on the host hides the panel. escape false assigns innerHTML; otherwise textContent is used. Aura registry key tooltip. tooltip-style.ts is a typed StyleModule over the uix-styles tooltip stylesheet. Metadata: TOOLTIP_METADATA.
+v-tooltip is a directive (no component, no plugin install): tooltipDirective is created with createDirective and has mounted, updated and unmounted hooks. Barrel exports: tooltipDirective and type TooltipBindingValue; tooltipStyleModule is not re-exported. The binding is a string or an object with value, disabled, escape, class, fitContent, id, showDelay, hideDelay, autoHide, event, position, pt, ptOptions, unstyled and dt; the .focus, .top, .bottom, .left and .right modifiers set event and position. The panel has role=tooltip, an arrow and a text section and is linked to the host through aria-describedby. Placement uses alignTooltip from uix-utils. Escape on the host hides the panel. escape false assigns innerHTML; otherwise textContent is used. Aura registry key tooltip. tooltip-style.ts is a typed StyleModule over the uix-styles tooltip stylesheet. Metadata: TOOLTIP_METADATA. The dt binding option is applied through createScopedTheme from @ultimate/uix-styled. Binding defaults: escape = true, fitContent = true, autoHide = true, showDelay = 0, hideDelay = 0, event "both" ("focus" with the .focus modifier) and position "right"; the string shorthand sets value, and an option passed as undefined keeps the default. updated rebinds only when the normalized binding changes. Scheduling a show or a hide clears both timers, and showTooltip removes an open panel before creating one. autoHide false keeps the panel while the pointer is over it. The panel takes the arrow and text classes from tooltipStyleModule.classes and adds the u-tooltip-<side> class for the resolved side. No resize or scroll handling.
 
 ## Public exports
 
@@ -49,6 +49,7 @@ package.ultimate.component-metadata.records (pending cross-batch)
 package.ultimate.uix-utils.dom (pending cross-batch)
 package.ultimate.uix-utils.uuid (pending cross-batch)
 package.ultimate.uix-styles.tooltip (pending cross-batch)
+package.ultimate.uix-styled (pending cross-batch)
 
 ## Verification
 
@@ -56,19 +57,21 @@ package.ultimate.uix-styles.tooltip (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+    "behavior": "The directive, its binding options and local style module exist in source with a colocated spec; source inspection is not a passing test."
   },
   {
-    "state": "not-run",
-    "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-    "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-    "outcome": "not-run",
-    "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-    "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+    "state": "verified",
+    "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+    "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+    "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+    "outcome": "passed",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+    "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+    "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
   }

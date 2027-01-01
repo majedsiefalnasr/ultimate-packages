@@ -2,7 +2,7 @@
   "mode": "packages",
   "version": 1,
   "scope": "packages",
-  "revision": "81ed699f",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "tickets": [
     {
       "number": 107,
@@ -271,6 +271,22 @@
     {
       "number": 275,
       "title": "29 Timeline: close the Phase 4 gap rows"
+    },
+    {
+      "number": 268,
+      "title": "22 ScrollPanel: close the Phase 4 gap rows"
+    },
+    {
+      "number": 269,
+      "title": "23 Skeleton: close the Phase 4 gap rows"
+    },
+    {
+      "number": 274,
+      "title": "28 Terminal: close the Phase 4 gap rows"
+    },
+    {
+      "number": 276,
+      "title": "30 Toast: close the Phase 4 gap rows"
     }
   ],
   "ownership": [
@@ -1965,6 +1981,22 @@
     {
       "id": "package.ultimate.uix-styles.timeline",
       "tickets": [275]
+    },
+    {
+      "id": "package.ultimate.uix-styles.scrollpanel",
+      "tickets": [268]
+    },
+    {
+      "id": "package.ultimate.uix-styles.skeleton",
+      "tickets": [269]
+    },
+    {
+      "id": "package.ultimate.uix-styles.terminal",
+      "tickets": [274]
+    },
+    {
+      "id": "package.ultimate.uix-styles.toast",
+      "tickets": [276]
     }
   ]
 }

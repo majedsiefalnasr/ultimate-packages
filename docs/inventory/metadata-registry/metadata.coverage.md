@@ -10,7 +10,7 @@ Tooling that reports which shipped framework components lack a metadata record, 
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). scripts/coverage-report.mjs exports FRAMEWORKS, NON_COMPONENT_SUBPATHS, normalizeName, shippedComponents, unlistedDirs, coverageReport, parseArgs, exitCodeFor, readRepositoryInputs and runCoverageReport and runs as coverage:report when executed directly. It reads framework package exports and the repository layout, not only the registry.
+See [authored signatures and interpretation](README.md). scripts/coverage-report.mjs exports REPO_ROOT, FRAMEWORKS, NON_COMPONENT_SUBPATHS, normalizeName, shippedComponents, unlistedDirs, coverageReport, parseArgs, exitCodeFor, readRepositoryInputs and runCoverageReport, and runs as coverage:report when executed directly (importing ALL_COMPONENTS from ../dist/index.mjs, so it requires a prior build). It reads framework package exports and the repository layout, not only the registry, and exits 0 in default report mode unless --enforce is passed.
 
 ## Public exports
 
@@ -48,10 +48,10 @@ metadata.root
   },
   {
     "state": "verified",
-    "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/metadata-registry.json --out docs/inventory/metadata-registry (run twice; authored README SHA-256 checked before and after)",
-    "revision": "e60b2f03cdcfdbd8bf6cdb999a346858ad619718",
+    "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/metadata-registry.json --out docs/inventory/metadata-registry",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Scoped reconciliation completed with no problems: 16 source files accounted for, 1 root export identity attributed to one public record, cross-scope references recorded as pending.",
+    "output": "Scoped reconciliation completed with no problems: 115 source files under src and scripts accounted for (114 owned across 15 records plus 1 explicit disposition), 1 root export identity attributed to metadata.root, cross-scope references recorded as pending.",
     "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
     "run": "docs/inventory/metadata-registry/pilot-run.json",
     "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."

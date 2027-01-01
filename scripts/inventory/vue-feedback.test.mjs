@@ -30,7 +30,7 @@ test("Vue feedback reconciles every scoped source and package entry", () => {
     input.records.map((record) => record.id.slice("vue.".length)).sort(),
     [...families].sort()
   );
-  assert.equal(input.revision, "fdd42818185ed77ae0c025f732310672581c1cea");
+  assert.equal(input.revision, "f3918c3b79710309009e0d41bd13a1939765031d");
   for (const record of input.records) {
     const family = record.id.slice("vue.".length);
     assert.ok(root.includes(`export * from "./${family}";`), family);
@@ -108,7 +108,7 @@ test("Vue feedback documents each component and directive interface from source"
     assert.match(text, /Props: .+\. Emits: .+\. Slots: .+\./, id);
   }
   const expected = {
-    "vue.progress-bar": ["value (number, default 0)", "showValue", "unit", "mode"],
+    "vue.progress-bar": ["value (number, default null)", "showValue", "unit", "mode"],
     "vue.progress-spinner": ["strokeWidth", "fill", "animationDuration", "ariaLabel"],
     "vue.meter-group": [
       "value (readonly unknown[] array",
@@ -116,6 +116,8 @@ test("Vue feedback documents each component and directive interface from source"
       "max",
       "orientation",
       "label, color, value",
+      "labelPosition",
+      "labelOrientation",
       "icon",
     ],
     "vue.skeleton": ["shape", "animation", "borderRadius", "size", "width", "height"],
@@ -124,13 +126,14 @@ test("Vue feedback documents each component and directive interface from source"
       "active",
       "disabled",
       "preventClick",
+      "displayProps",
       "open(event)",
       "close(event)",
       "update:active(boolean)",
       "closeCallback",
     ],
     "vue.scroll-top": ["target", "threshold", "behavior", "buttonAriaLabel", "show", "hide"],
-    "vue.deferred-content": ["Props: none", "Emits: load", "Slots: default"],
+    "vue.deferred-content": ["Props: none local", "Emits: load", "Slots: default", "window scroll"],
     "vue.ripple": ["Directive value: optional RippleBindingValue"],
     "vue.key-filter": [
       "RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined",
@@ -223,28 +226,57 @@ test("Vue directive relationships follow actual imports and package ownership", 
   const input = load();
   const coverage = JSON.parse(readFileSync(input.ownership.path, "utf8")).ownership;
   const expected = {
-    "vue.deferred-content": ["package.ultimate.vue.deferred-content"],
+    "vue.deferred-content": [
+      "package.ultimate.vue.deferred-content",
+      "package.ultimate.component-metadata.records",
+      "package.ultimate.vue-core.base",
+    ],
     "vue.ripple": [
       "package.ultimate.vue.ripple",
       "package.ultimate.vue-core.directive",
       "package.ultimate.uix-utils.dom",
+      "uixstyles.ripple",
+      "package.ultimate.component-metadata.records",
+      "vuecore.config",
+      "package.ultimate.vue-core.styling",
+      "package.ultimate.vue-core.base",
     ],
-    "vue.key-filter": ["package.ultimate.vue.key-filter", "package.ultimate.vue-core.directive"],
+    "vue.key-filter": [
+      "package.ultimate.vue.key-filter",
+      "package.ultimate.vue-core.directive",
+      "package.ultimate.component-metadata.records",
+    ],
     "vue.style-class": [
       "package.ultimate.vue.style-class",
       "package.ultimate.vue-core.directive",
       "package.ultimate.uix-utils.dom",
+      "package.ultimate.component-metadata.records",
     ],
     "vue.animate-on-scroll": [
       "package.ultimate.vue.animate-on-scroll",
       "package.ultimate.vue-core.directive",
+      "package.ultimate.component-metadata.records",
     ],
   };
+  const styles = JSON.parse(readFileSync("scripts/inventory/shared-component-styles.json", "utf8"));
+  const vueCore = JSON.parse(readFileSync("scripts/inventory/vue-core.json", "utf8"));
   for (const [id, relationships] of Object.entries(expected)) {
     const record = input.records.find((entry) => entry.id === id);
     assert.deepEqual(record.relationships, relationships, id);
     for (const relationship of relationships) {
       const owner = coverage.find((entry) => entry.id === relationship);
+      if (!owner) {
+        const canonical = styles.records.some((r) => r.id === relationship)
+          ? styles.ownership.ticket
+          : vueCore.records.some((r) => r.id === relationship)
+            ? vueCore.ownership.ticket
+            : null;
+        assert.ok(
+          canonical !== null && canonical !== 142,
+          `${id} relationship owner ${relationship}`
+        );
+        continue;
+      }
       assert.ok(owner, `${id} relationship owner ${relationship}`);
       if (relationship === `package.ultimate.vue.${id.slice("vue.".length)}`)
         assert.ok(owner.tickets.includes(142), `${relationship} remains owned by #142`);
@@ -289,11 +321,18 @@ test("Vue feedback keeps product run provenance and unrelated ownership separate
     );
   for (const record of input.records) {
     assert.ok(
-      record.claims.some((claim) => claim.state === "verified" && claim.outcome === "passed"),
+      record.claims.some(
+        (claim) =>
+          claim.state === "verified" &&
+          claim.outcome === "passed" &&
+          claim.revision === input.revision
+      ),
       record.id
     );
     assert.ok(
-      record.claims.some((claim) => claim.state === "failed" && claim.outcome === "failed"),
+      JSON.parse(
+        readFileSync("docs/inventory/vue-feedback/product-attempts.json", "utf8")
+      ).attempts.some((attempt) => attempt.outcome === "failed"),
       record.id
     );
   }

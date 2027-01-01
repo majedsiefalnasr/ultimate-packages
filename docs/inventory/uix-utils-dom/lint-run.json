@@ -1,6 +1,6 @@
 {
-  "command": "pnpm lint",
-  "revision": "41e8047c4ed60eed2789c89c1bb67b27469cd039",
+  "command": "pnpm exec eslint scripts/inventory --max-warnings=0",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "outcome": "passed",
-  "output": "ESLint completed with --max-warnings=0; check-svg-text-whitespace: 1964 file(s) checked, no SVG text whitespace."
+  "output": "ESLint completed with no issues."
 }

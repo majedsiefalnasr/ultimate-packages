@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "vue-media-containers",
-  "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/vue",
@@ -276,6 +276,46 @@
       "id": "package.ultimate.vue.button",
       "batch": "ticket-109",
       "reason": "Detailed inventory remains owned by [#109](https://github.com/majedsiefalnasr/ultimate-packages/issues/109). Reconciled identity: [package index](../packages/packages.md); this source relationship does not assert external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.imagecompare",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.splitter",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.divider",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.scrollpanel",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styled.helpers",
+      "batch": "UIX styled (#145)",
+      "reason": "$dt is imported directly to resolve the reveal property."
+    },
+    {
+      "id": "package.ultimate.uix-styled.service",
+      "batch": "UIX styled (#145)",
+      "reason": "ThemeService is imported directly to subscribe to theme changes."
+    },
+    {
+      "id": "package.ultimate.uix-utils.dom",
+      "batch": "UIX DOM utilities (#143)",
+      "reason": "isRTL is imported through the utility package root."
     }
   ],
   "ownership": {
@@ -331,7 +371,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Paged media collection with item slots, navigators, indicators and optional autoplay.",
-      "surface": "UCarousel and createBaseCarousel are public; source-only carouselStyleModule. Props value (readonly array, default []), page (0), numVisible (1), numScroll (1), circular (false), showIndicators and showNavigators (true), autoplayInterval (0), orientation (horizontal). Emits update:page(index) and page-change({page:index}); item slot receives {data,index}. Page prop is watched. navBackward()/navForward() stop autoplay; indicator navigation does not. Autoplay wraps at the last page regardless of circular. The translate3d item window uses region/group roles and aria-hidden. Source-only CarouselRootParams {vertical?:boolean} and CarouselIndicatorParams {active?:boolean} are style parameter interfaces. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.",
+      "surface": "UCarousel and createBaseCarousel are public; source-only carouselStyleModule. Props value (readonly array or null, default []), page (0), numVisible (1), numScroll (1), circular (false), showIndicators and showNavigators (true), autoplayInterval (0), orientation (horizontal). Emits update:page(index) and page-change({page:index}); item slot receives {data,index}. Page prop is watched. navBackward()/navForward() stop autoplay; indicator navigation does not. Autoplay wraps at the last page regardless of circular. The translate3d item window uses region/group roles and aria-hidden; the content uses aria-live=polite when autoplayInterval > 0 and off otherwise. Navigators and indicators have native labelled buttons. Source observation: totalPages can be zero or negative for a nonempty collection shorter than numVisible because the calculation is not clamped. Source-only CarouselRootParams {vertical?:boolean} and CarouselIndicatorParams {active?:boolean} are style parameter interfaces. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. The inherited base declares pt, ptOptions, unstyled and dt. The template has no explicit ptm/ptmi bindings. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: CAROUSEL_METADATA.",
       "files": [
         "packages/vue/src/carousel/BaseCarousel.ts",
         "packages/vue/src/carousel/Carousel.vue",
@@ -393,7 +433,8 @@
       "relationships": [
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -402,17 +443,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+          "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
           "run": "docs/inventory/vue-media-containers/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+          "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -424,7 +465,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Media gallery with thumbnails, item navigation, autoplay and optional fullscreen overlay.",
-      "surface": "UGalleria and createBaseGalleria are public; source-only galleriaStyleModule. Props value ([]), activeIndex (0), showItemNavigators and showThumbnails (true), circular (false), autoplayInterval (0), fullScreen and fullScreenActive (false). Emits update:activeIndex and update:fullScreenActive. Internal UGalleriaContent (GalleriaContent.vue, not barrel-exported) owns props value, activeIndex, activeItem, showItemNavigators, showThumbnails, isForwardDisabled, isBackwardDisabled and cx; emits navForward, navBackward, goTo and escape. Forwarded item and thumbnail slots receive {item}; thumbnails fall back to rendering the item slot with the same item. The internal component handles Left/Right/Home/End/Escape except editable descendants, with Enter/Space on thumbnails. openFullScreen() and closeFullScreen() control the portal dialog; focusTrapDirective and TimesIcon come from @ultimate/vue-core. fullScreenActive is watched; activeIndex is copied initially without a prop watcher. Autoplay starts on mount and stops on previous/next navigation and unmount; thumbnail and Home/End goTo navigation leave it running. Autoplay wraps regardless of circular and has no interval prop watcher. The local mask style uses z-index 1100. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.",
+      "surface": "UGalleria and createBaseGalleria are public; source-only galleriaStyleModule. Props value ([]), activeIndex (0), showItemNavigators and showThumbnails (true), circular (false), autoplayInterval (0), fullScreen and fullScreenActive (false). Emits update:activeIndex and update:fullScreenActive. Internal UGalleriaContent (GalleriaContent.vue, not barrel-exported) owns required props value, activeIndex, showItemNavigators, showThumbnails, isForwardDisabled, isBackwardDisabled and cx, plus activeItem (undefined by default); emits navForward, navBackward, goTo and escape. Forwarded item and thumbnail slots receive {item}; thumbnails fall back to rendering the item slot with the same item. The internal component handles Left/Right/Home/End/Escape on the item viewport except editable descendants, with Enter/Space on thumbnails. Escape is forwarded only from the viewport, not the sibling close button or thumbnail list. openFullScreen() and closeFullScreen() control the portal dialog; focusTrapDirective and TimesIcon come from @ultimate/vue-core. fullScreenActive is watched; activeIndex is copied initially without a prop watcher. Autoplay starts on mount and stops on previous/next navigation and unmount; thumbnail and Home/End goTo navigation leave it running. Autoplay wraps regardless of circular and has no interval prop watcher. The local mask style uses z-index 1100. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. The inherited base declares pt, ptOptions, unstyled and dt. The template has no explicit ptm/ptmi bindings. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: GALLERIA_METADATA.",
       "files": [
         "packages/vue/src/galleria/BaseGalleria.ts",
         "packages/vue/src/galleria/Galleria.vue",
@@ -490,7 +531,8 @@
         "package.ultimate.themes.presets",
         "package.ultimate.vue-core.icons",
         "package.ultimate.vue-core.overlay",
-        "package.ultimate.vue-core.focus-trap"
+        "package.ultimate.vue-core.focus-trap",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -499,17 +541,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+          "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
           "run": "docs/inventory/vue-media-containers/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+          "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -521,7 +563,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Image thumbnail with optional preview overlay, rotation and zoom controls.",
-      "surface": "UImage and createBaseImage are public; source-only imageStyleModule. Props src, alt, width and height (nullable strings), preview (false). Emits show, hide and imageError; declares no slots. Preview uses a portal dialog with focusTrapDirective, TimesIcon, createGlobalEscapeKeyMixin and createDisplayOrderMixin from @ultimate/vue-core plus ESCAPE_PRIORITIES from @ultimate/uix-utils/escape. Mask click and Escape close it; opening focuses the close button. Rotate controls change by 90 degrees; zoom changes by 0.1 with guards at 0.5 and 1.5. Closing resets rotation and scale. The thumbnail binds alt; the preview image does not. The local mask style uses z-index 1100. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.",
+      "surface": "UImage and createBaseImage are public; source-only imageStyleModule. Props src, alt, width and height (nullable strings), preview (false). Emits show, hide and imageError; declares no slots. Preview uses a portal dialog with focusTrapDirective, TimesIcon, createGlobalEscapeKeyMixin and createDisplayOrderMixin from @ultimate/vue-core plus ESCAPE_PRIORITIES from @ultimate/uix-utils/escape. Mask click and Escape close it; opening focuses the close button. Rotate controls change by 90 degrees; zoom changes by 0.1 with guards preventing the next step from reaching or crossing 0.5 or 1.5. Closing resets rotation and scale. Source observation: the thumbnail binds alt; the preview image does not. Mask keydown and the shared Escape mixin both close the dialog. The local mask style uses z-index 1100. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. The inherited base declares pt, ptOptions, unstyled and dt. The template has no explicit ptm/ptmi bindings. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: IMAGE_METADATA.",
       "files": [
         "packages/vue/src/image/BaseImage.ts",
         "packages/vue/src/image/Image.vue",
@@ -588,7 +630,8 @@
         "package.ultimate.vue-core.overlay",
         "package.ultimate.vue-core.focus-trap",
         "package.ultimate.vue-core.escape",
-        "package.ultimate.uix-utils.escape"
+        "package.ultimate.uix-utils.escape",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -597,17 +640,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+          "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
           "run": "docs/inventory/vue-media-containers/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+          "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -619,7 +662,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Two slotted images compared with a range-controlled clipping boundary.",
-      "surface": "Current-source overlay from ticket #258 (see docs/architecture/research/phase4/batch2/imagecompare-ticket-258.md); the verified claim below describes the historical pinned revision only. UImageCompare and createBaseImageCompare are public; source-only imageCompareStyleModule. Props tabindex (0), ariaLabelledby and ariaLabel (null). Slots left and right; no own emits or model binding. A range input from 0 to 100 starts at 50 and binds v-bind=\"ptm('slider')\". onSlide writes the prefix-aware imagecompare.scope.x custom property ($dt; --u-imagecompare-scope-x by default) on the right-region span so the shared stylesheet's LTR and :dir(rtl) rules compute the clip-path, including after mounted direction and theme prefix changes; unstyled mode relies on consumer CSS. The SFC has inheritAttrs:false, binds v-bind=\"ptmi('root')\" on the root element (forwarding consumer attributes and pt.root), and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core (inheriting pt, ptOptions, unstyled and dt per ADR-077 and ADR-085). Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. A component-metadata record exists at packages/component-metadata/src/records/image-compare.ts; the style adapter imports @ultimate/uix-styles/imagecompare. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.",
+      "surface": "UImageCompare and createBaseImageCompare are public; source-only imageCompareStyleModule. Props tabindex (0), ariaLabelledby and ariaLabel (null). Slots left and right; no own emits or model binding. A range input from 0 to 100 starts at 50 and binds v-bind=\"ptm('slider')\". onSlide writes the prefix-aware imagecompare.scope.x custom property ($dt; --u-imagecompare-scope-x by default) on the right-region span so the shared stylesheet's LTR and :dir(rtl) rules compute the clip-path, including after mounted direction and theme prefix changes. ThemeService theme:change subscribes on mount and unsubscribes before unmount; writeReveal removes a previously named property when the prefix changes; unstyled mode relies on consumer CSS. The SFC has inheritAttrs:false, binds v-bind=\"ptmi('root')\" on the root element (forwarding consumer attributes and pt.root), and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core (inheriting pt, ptOptions, unstyled and dt per ADR-077 and ADR-085). Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. A component-metadata record exists at packages/component-metadata/src/records/image-compare.ts; the style adapter imports @ultimate/uix-styles/imagecompare. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: IMAGE_COMPARE_METADATA.",
       "files": [
         "packages/vue/src/image-compare/BaseImageCompare.ts",
         "packages/vue/src/image-compare/ImageCompare.vue",
@@ -684,12 +727,20 @@
         {
           "path": "packages/vue/src/image-compare/ImageCompare.vue",
           "contains": "v-bind=\"ptm('slider')\""
+        },
+        {
+          "path": "packages/vue/src/image-compare/ImageCompare.vue",
+          "contains": "ThemeService.on(\"theme:change\", this.writeReveal);"
         }
       ],
       "relationships": [
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.imagecompare",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.uix-styled.helpers",
+        "package.ultimate.uix-styled.service"
       ],
       "claims": [
         {
@@ -698,17 +749,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+          "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
           "run": "docs/inventory/vue-media-containers/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+          "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -719,8 +770,8 @@
       "name": "Vue UCard",
       "framework": "vue",
       "availability": "public",
-      "purpose": "Card structure with named header, caption, content and footer slots.",
-      "surface": "UCard and createBaseCard are public; source-only cardStyleModule. No own props or emits. Named slots header, title, subtitle, content and footer; no default slot. Caption is conditional on title/subtitle; body and content wrappers are always rendered. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. A0 (#170, ADR-077): UCard is the Vue passthrough pilot. Through createBaseComponent it takes the pt and ptOptions props and the pt:section:attribute attributes; the root binds ptmi('root') and each region binds ptm(section).",
+      "purpose": "Card structure with named header, title, subtitle, content and footer slots.",
+      "surface": "UCard and createBaseCard are public; source-only cardStyleModule. No own props or emits. Named slots header, title, subtitle, content and footer; no default slot. Caption is conditional on title/subtitle; body and content wrappers are always rendered. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. A0 (#170, ADR-077): UCard is the Vue passthrough pilot. Through createBaseComponent it takes pt, ptOptions, unstyled and dt props and pt:section:attribute attributes; the root binds ptmi('root') and each region binds ptm(section). Metadata: CARD_METADATA.",
       "files": [
         "packages/vue/src/card/BaseCard.ts",
         "packages/vue/src/card/Card.vue",
@@ -782,7 +833,8 @@
       "relationships": [
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -791,17 +843,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+          "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
           "run": "docs/inventory/vue-media-containers/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+          "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -813,7 +865,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Header and content container with optional collapse controls and footer.",
-      "surface": "UPanel and createBasePanel are public; source-only panelStyleModule. Props header (null), toggleable (false), collapsed (false), showHeader (true). Slots header, default and footer. Emits before-toggle with {originalEvent,collapsed:old}, update:collapsed with the new boolean, and after-toggle with {originalEvent,collapsed:new}. The collapsed prop is watched; content renders when !toggleable || !d_collapsed. Composes UButton from ../button with pi pi-plus/minus icon strings (owned by #109). Generated headerId/contentId connect content aria-labelledby to the string header span; a header slot does not receive that span id. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.",
+      "surface": "UPanel and createBasePanel are public; source-only panelStyleModule. Props header (null), toggleable (false), collapsed (false), showHeader (true). Slots header, default and footer. Emits before-toggle with {originalEvent,collapsed:old}, update:collapsed with the new boolean, and after-toggle with {originalEvent,collapsed:new}. The collapsed prop is watched; content renders when !toggleable || !d_collapsed. Composes UButton from ../button with pi pi-plus/minus icon strings (owned by #109). Generated headerId/contentId connect content aria-labelledby to the string header span. Source observation: with a header slot only, or showHeader=false, the region references an absent id; the icon-only toggle UButton has no explicit aria-label. Instance ids use a module-scope counter. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. The inherited base declares pt, ptOptions, unstyled and dt. The template has no explicit ptm/ptmi bindings. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: PANEL_METADATA.",
       "files": [
         "packages/vue/src/panel/BasePanel.ts",
         "packages/vue/src/panel/Panel.vue",
@@ -876,7 +928,8 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
-        "package.ultimate.vue.button"
+        "package.ultimate.vue.button",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -885,17 +938,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+          "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
           "run": "docs/inventory/vue-media-containers/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+          "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -907,7 +960,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Native fieldset and legend with optional collapsible content.",
-      "surface": "UFieldset and createBaseFieldset are public; source-only fieldsetStyleModule. Props legend (null), toggleable (false), collapsed (false). Native fieldset/legend with default slot, no legend override slot. Emits update:collapsed(boolean) and toggle({originalEvent,value:newCollapsed}). The collapsed prop is watched. The toggle button uses plus/minus text and Enter/NumpadEnter/Space handling, aria-controls and aria-expanded. Content renders when !toggleable || !d_collapsed. The content region aria-labelledby references headerId, which is assigned only to the toggle button. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.",
+      "surface": "UFieldset and createBaseFieldset are public; source-only fieldsetStyleModule. Props legend (null), toggleable (false), collapsed (false). Native fieldset/legend with default slot, no legend override slot. Emits update:collapsed(boolean) and toggle({originalEvent,value:newCollapsed}). The collapsed prop is watched. The toggle button uses plus/minus text and Enter/NumpadEnter/Space handling, aria-controls and aria-expanded. Content renders when !toggleable || !d_collapsed. Source observation: the content region aria-labelledby references headerId, which is assigned only to the toggle button, so the id is absent when toggleable=false. Instance ids use a module-scope counter. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. The inherited base declares pt, ptOptions, unstyled and dt. The template has no explicit ptm/ptmi bindings. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: FIELDSET_METADATA.",
       "files": [
         "packages/vue/src/fieldset/BaseFieldset.ts",
         "packages/vue/src/fieldset/Fieldset.vue",
@@ -969,7 +1022,8 @@
       "relationships": [
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -978,17 +1032,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+          "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
           "run": "docs/inventory/vue-media-containers/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+          "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -1000,7 +1054,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Config-driven resizable panels with mouse, touch and keyboard gutters.",
-      "surface": "USplitter and createBaseSplitter are public; source-only splitterStyleModule. Props panels (default []), layout (horizontal), gutterSize (4), step (5), stateKey (null) and stateStorage (session), plus inherited pt, ptOptions, unstyled and dt. Emits resizestart, resize and resizeend with {originalEvent,sizes}. Default scoped slot receives {item,index}. Panels are configuration objects {size,minSize,attrs}; there is no SplitterPanel composition component. Sizes come from size with equal-share fallback, re-initialize when the configured sizes change, are restored from web storage and saved on resize end; resetState() reapplies the configured sizes. A panel whose slot content is a USplitter gets u-splitter-panel-nested. pt sections are root, panel, gutter and gutterHandle; other attributes fall through to the root. A resize keeps the adjacent pair's total and clamps each side to its minSize. Horizontal drag is inverted in right-to-left. Arrows move the gutter (ArrowDown grows the panel above a vertical one), repeating every 40ms until keyup. Unmount cleans listeners and timer. The local style module takes its css from @ultimate/uix-styles/splitter. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication.",
+      "surface": "USplitter and createBaseSplitter are public; source-only splitterStyleModule. Props panels (default []), layout (horizontal), gutterSize (4), step (5), stateKey (null) and stateStorage (session), plus inherited pt, ptOptions, unstyled and dt. Emits resizestart, resize and resizeend with {originalEvent,sizes}. Default scoped slot receives {item,index}. Panels are configuration objects {size,minSize,attrs}; there is no SplitterPanel composition component. Sizes come from size with equal-share fallback, re-initialize when the configured sizes change, are restored from web storage and saved on resize end; resetState() re-initializes from persisted valid sizes when present, otherwise configured sizes; it does not clear storage. A panel whose slot content is a USplitter gets u-splitter-panel-nested. pt sections are root, panel, gutter and gutterHandle; other attributes fall through to the root. A resize keeps the adjacent pair's total and clamps each side to its minSize. Horizontal drag is inverted in right-to-left using isRTL from @ultimate/uix-utils; keyboard direction is unchanged. Gutters have separator role, tabindex=0, aria-orientation=layout and aria-valuenow for the preceding panel. Arrows move the gutter (ArrowDown grows the panel above a vertical one), repeating every 40ms until keyup. Unmount cleans listeners and timer. Source observations: keyup calls resizeEnd even for non-resize keys; there is no touchcancel handler. The local style module takes its css from @ultimate/uix-styles/splitter. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. Uses setInterval for repeated gutter arrow-key resizing. Metadata: SPLITTER_METADATA.",
       "files": [
         "packages/vue/src/splitter/BaseSplitter.ts",
         "packages/vue/src/splitter/Splitter.vue",
@@ -1062,7 +1116,10 @@
       "relationships": [
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.splitter",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.uix-utils.dom"
       ],
       "claims": [
         {
@@ -1071,17 +1128,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+          "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
           "run": "docs/inventory/vue-media-containers/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+          "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -1092,8 +1149,8 @@
       "name": "Vue UDivider",
       "framework": "vue",
       "availability": "public",
-      "purpose": "Horizontal or vertical separator with optional centered slot content.",
-      "surface": "UDivider and createBaseDivider are public; source-only dividerStyleModule. Prop layout (horizontal). Optional default slot; no own emits, type or align prop. Separator role and aria-orientation follow layout. Local CSS draws a solid line and centers slot content. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.",
+      "purpose": "Horizontal or vertical separator with optional aligned slot content.",
+      "surface": "UDivider and createBaseDivider are public; source-only dividerStyleModule. Props layout (horizontal), type (solid; supports solid|dashed|dotted) and align (null; left|center|right horizontally, top|center|bottom vertically). Root and content expose data-p from align/layout/type; dividerRootStyle computes inline justifyContent or alignItems. Root uses ptmi('root') and content uses ptm('content'). Optional default slot; no own emits. Separator role and aria-orientation follow layout. The shared @ultimate/uix-styles/divider CSS draws the rule in the selected type and positions slot content. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. The inherited base declares pt, ptOptions, unstyled and dt. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. The style module also exports the source-only dividerRootStyle helper. Metadata: DIVIDER_METADATA.",
       "files": [
         "packages/vue/src/divider/BaseDivider.ts",
         "packages/vue/src/divider/Divider.vue",
@@ -1150,12 +1207,18 @@
         {
           "path": "packages/vue/src/divider/Divider.vue",
           "contains": ":aria-orientation=\"layout\""
+        },
+        {
+          "path": "packages/vue/src/divider/Divider.vue",
+          "contains": "v-bind=\"ptmi('root')\""
         }
       ],
       "relationships": [
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.divider",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1164,17 +1227,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+          "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
           "run": "docs/inventory/vue-media-containers/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+          "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }
@@ -1186,7 +1249,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Scrollable content container with custom scrollbar thumbs and keyboard controls.",
-      "surface": "UScrollPanel and createBaseScrollPanel are public; source-only scrollPanelStyleModule. Prop step (5); default slot, no own emits. Native content scrolling drives horizontal and vertical custom scrollbar thumbs with aria-valuenow and aria-controls. contentId is generated for those controls and bound as the content div id. Root attributes and listeners are forwarded with ptmi('root'); pass-through parts are root, contentContainer, content, barx and bary; unstyled skips the state classes. lastScrollLeft/lastScrollTop drive reactive values; requestAnimationFrame positions thumbs with a minimum size of 10%. Mouse drag uses document listeners. Keyboard setTimer schedules one setTimeout at 40ms rather than a repeating interval. scrollTop(value) clamps vertical position and refresh() calls moveBar. Unmount removes window/document listeners and cancels the tracked frame/timer. The shared style module defines structural CSS from PrimeNG, PrimeReact and PrimeVue references and uses scrollpanel design tokens; the local adapter exports shared css and framework-specific classes. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The framework-local style module imports shared CSS from @ultimate/uix-styles/scrollpanel and exports shared css plus framework-specific classes; it is not barrel-exported. @ultimate/uix-styles/scrollpanel provides shared structural CSS; @ultimate/component-metadata records the family. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.",
+      "surface": "UScrollPanel and createBaseScrollPanel are public; source-only scrollPanelStyleModule. Prop step (5); default slot, no own emits. Native content scrolling drives horizontal and vertical custom scrollbar thumbs with aria-valuenow and aria-controls. contentId is generated for those controls and bound as the content div id. Root attributes and listeners are forwarded with ptmi('root'); pass-through parts are root, contentContainer, content, barx and bary; unstyled skips the state classes. lastScrollLeft/lastScrollTop drive reactive values; requestAnimationFrame positions thumbs with a minimum size of 10%. Mouse drag uses document listeners. Keyboard setTimer schedules one setTimeout at 40ms rather than a repeating interval; focus or the latest changed scroll axis sets orientation. Grabbed and hidden state is reflected in data-p-scrollpanel-grabbed/hidden attributes. scrollTop(value) clamps vertical position and refresh() calls moveBar. Unmount removes window/document listeners and cancels the latest tracked frame/timer. Source observations: unmount during a drag does not clear the grabbed marker/class on document.body; simultaneous scrollLeft and scrollTop changes update only lastScrollLeft because onScroll uses else-if. The shared style module defines structural CSS from PrimeNG, PrimeReact and PrimeVue references and uses scrollpanel design tokens; the local adapter exports shared css and framework-specific classes. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. The inherited base declares pt, ptOptions, unstyled and dt. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The framework-local style module imports shared CSS from @ultimate/uix-styles/scrollpanel and exports shared css plus framework-specific classes; it is not barrel-exported. @ultimate/uix-styles/scrollpanel provides shared structural CSS; @ultimate/component-metadata records the family. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: SCROLL_PANEL_METADATA.",
       "files": [
         "packages/vue/src/scroll-panel/BaseScrollPanel.ts",
         "packages/vue/src/scroll-panel/ScrollPanel.vue",
@@ -1252,7 +1315,9 @@
       "relationships": [
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.scrollpanel",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1261,17 +1326,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+          "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
           "run": "docs/inventory/vue-media-containers/product-run.json",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-          "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+          "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+          "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
         }

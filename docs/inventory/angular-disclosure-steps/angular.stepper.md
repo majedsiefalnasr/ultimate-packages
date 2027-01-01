@@ -10,7 +10,7 @@ Value-linked wizard headers and content panels with consumer-controlled navigati
 
 ## Framework surface
 
-UStepper (u-stepper, role=tablist) owns value = model<number | undefined>(undefined), valueChange and linear=false. updateValue(value: number) sets the model directly and isStepActive(value: number) compares values. UStepList tracks the order of its direct steps. UStep inserts a separator after each horizontal header except the last, including custom headers. UStepPanels projects its children. UStepItem groups a header and panel vertically. UStep and UStepPanel use the internal injectStepContext helper to read the enclosing UStepItem value in vertical mode or their own value in horizontal mode. A missing value disables the header and hides the panel. UStep marks the active host with aria-current=step. Its default button (role=tab) shows the number and projected title. The disabled input defaults to false. With a value, the button uses !active && (linear || disabled). The button references UStepPanel (role=tabpanel, exportAs uStepPanel) through aria-controls. The panel references the button through aria-labelledby. Inactive panels stay mounted with [hidden]. In a styled vertical group, u-collapsible motion delays hiding until leave completes. The optional motionOptions input overrides stepper pt.motion, which overrides panel pt.motion. Both #content templates expose active, value and activateCallback. UStepContentTemplateContext activates the header's own value and UStepPanelContentTemplateContext accepts a target value, like activate(value: number). These callbacks update the model directly. UStepperSeparator has aria-hidden=true. All seven public components extend UBaseComponent and expose pt, ptOptions, unstyled and per-instance dt. UBind applies host and section attributes. The source-only stepperStyleModule uses @ultimate/uix-styles/stepper with the Aura stepper key. The root and @ultimate/ng/stepper barrels export the components and both template context types.
+UStepper (u-stepper, role=tablist) owns value = model<number | undefined>(undefined), valueChange and linear=false. updateValue(value: number) sets the model directly and isStepActive(value: number) compares values. UStepList tracks the order of its direct steps. UStep inserts a separator after each horizontal header except the last, including custom headers. UStepPanels projects its children. UStepItem groups a header and panel vertically. UStep and UStepPanel use the internal injectStepContext helper to read the enclosing UStepItem value in vertical mode or their own value in horizontal mode. A missing value disables the header and hides the panel. UStep marks the active host with aria-current=step. Its default button (role=tab) shows the number and projected title. The disabled input defaults to false. With a value, the button uses !active && (linear || disabled). The button references UStepPanel (role=tabpanel, exportAs uStepPanel) through aria-controls. The panel references the button through aria-labelledby. Inactive panels stay mounted with [hidden]. In a styled vertical group, u-collapsible motion delays hiding until leave completes. The optional motionOptions input overrides stepper pt.motion, which overrides panel pt.motion. Both #content templates expose active, value and activateCallback. UStepContentTemplateContext activates the header's own value and UStepPanelContentTemplateContext accepts a target value, like activate(value: number). The header callback respects the same disabled guard as a click; the panel callback updates the model directly without linear gating. The header context also exposes id, ariaControls and disabled. Nested step items are used only when they belong to the same stepper. UStepperSeparator has aria-hidden=true. All seven public components extend UBaseComponent and expose pt, ptOptions, unstyled and per-instance dt. UBind applies host and section attributes. The source-only stepperStyleModule uses @ultimate/uix-styles/stepper with the Aura stepper key. The root and @ultimate/ng/stepper barrels export the components and both template context types. Metadata: STEPPER_METADATA.
 
 ## Public exports
 
@@ -72,6 +72,10 @@ packages/component-metadata/src/records/stepper.ts: export const STEPPER_METADAT
 
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+uixstyles.stepper (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
+package.ultimate.ng-core.bind (pending cross-batch)
+package.ultimate.uix-motion.root (pending cross-batch)
 
 ## Verification
 
@@ -83,19 +87,19 @@ package.ultimate.themes.presets (pending cross-batch)
   },
   {
     "state": "verified",
-    "behavior": "Existing bounded four-family Angular specs passed once (48 tests).",
-    "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{accordion,tabs,stepper,steps}/*.spec.ts'",
+    "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+    "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "revision": "fcd2e02d28e0b9a678262d4731bb7ae31732d574",
-    "output": "Exit 0. Vitest 4.0.8: Test Files 4 passed (4); Tests 48 passed (48). accordion 8, tabs 13, stepper 6, steps 21. Angular build completed; warnings NG8113 (UStepList and UStepPanels unused in VerticalStepperHost in src/g3c1-aura-styles.spec.ts), NG8102 (src/input-number/input-number.ts:90:19 step() ?? 1).",
+    "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
     "run": "docs/inventory/angular-disclosure-steps/product-run.json",
-    "limitations": "Local Angular unit-test environment only; not browser/visual, Storybook, package build, publication or remote CI verification. Coverage includes imported foundations, not full family/platform coverage; warnings were not repaired."
+    "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including @ultimate/ng ng test --project=ng. Configuration only, not an observed successful remote run. Inventory tests are not in provenance-only test:scripts.",
+    "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
     "workflow": ".github/workflows/ci.yml",
-    "limitations": "Conditional !cancelled() and classification scope != docs; branch protection and remote executions not observed."
+    "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
   }
 ]
 ```

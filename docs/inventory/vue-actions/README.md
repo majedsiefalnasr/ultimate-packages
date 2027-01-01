@@ -2,7 +2,7 @@
 
 Implements live [#109](https://github.com/majedsiefalnasr/ultimate-packages/issues/109)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `37aa7ce8525c6f1622127eb1735ec41beb4096c5`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage, not platform closeout, parity or defect-free certification.
 
@@ -34,19 +34,16 @@ pnpm exec prettier --check scripts/inventory/vue-actions.json scripts/inventory/
 
 ## Executed product evidence
 
-Node v24.15.0; `pnpm install --frozen-lockfile` completed with Husky prepare. At the
+Node v24.15.0; At the
 source revision, the bounded product check was run:
 
 ```sh
 pnpm --filter @ultimate/vue exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/overlay-badge/ src/chip/ src/tag/ src/toolbar/
 ```
 
-**Unavailable before assertions, exit 1.** Vitest 2.1.9 / Vite failed loading the
-host ancestor `/Users/majedsiefalnasr/postcss.config.mjs` because `postcss-import`
-could not be found. No scoped test assertions executed; this neither proves nor
-disproves component behavior. No host, product or dependency repair was attempted.
-Browser rendering, build, publication and accessibility were not exercised. Presence
-of spec files is not pass evidence. No CI claim is made.
+**Passed, exit 0.** Vitest 2.1.9 reported 10 of 10 test files and 98 of 98 tests
+passing. Browser rendering, build, publication and accessibility were not
+exercised. No CI claim is made.
 
 ## Local review
 

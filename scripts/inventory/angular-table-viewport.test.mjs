@@ -68,7 +68,8 @@ test("owned source declarations, composition members and interfaces have authore
     assert.equal(verified.state, "verified");
     assert.equal(verified.outcome, "passed");
     assert.equal(verified.revision, load().revision);
-    assert.ok(record.claims.some((c) => c.state === "failed" && c.outcome === "failed"));
+    assert.ok(record.claims.every((c) => c.state !== "failed"));
+    assert.match(verified.output, /3 files, 147 tests passed/);
     assert.ok(record.relationships.includes("package.ultimate.ng-core.basecomponent"));
     assert.ok(record.relationships.includes("package.ultimate.component-metadata.records"));
   }

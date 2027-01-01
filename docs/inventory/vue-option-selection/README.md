@@ -2,7 +2,7 @@
 
 Implements live [#118](https://github.com/majedsiefalnasr/ultimate-packages/issues/118)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `ba145d8cfc110bae18e4787a1242d51e38da9cd1`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage of five families, not platform closeout.
 
@@ -18,8 +18,7 @@ every other scoped file has an owner.
 Root and secondary entries resolve to the same records; #118 family identities are
 aliases, never same-ticket pending entries. Foundation (`vue-core` base and styling,
 plus overlay for the four families that compose `UPortal`; #150) and theme presets
-(#151) remain explicitly pending. No `component-metadata` record exists for these
-families, so none is linked. Aura registry keys exist for all five families; two
+(#151) remain explicitly pending. Every family here has a component-metadata record, and each record links it. Aura registry keys exist for all five families; two
 differ from the component names: `multiselect` (multi-select) and `cascadeselect`
 (cascade-select), which are also the registered style names.
 
@@ -47,19 +46,19 @@ pnpm exec prettier --check scripts/inventory/vue-option-selection.json scripts/i
 
 ## Executed product evidence
 
-**Not run.** The bounded product check
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`. Node 24.15.0 was used. The bounded product check below passed with the repository default Vitest config: five files and 34 tests.
 
 ```sh
-pnpm --filter @ultimate/vue exec vitest run src/autocomplete/ src/cascade-select/ src/listbox/ src/multi-select/ src/select/
+NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/autocomplete/ src/cascade-select/ src/listbox/ src/multi-select/ src/select/ --maxWorkers=1 --no-file-parallelism
 ```
 
-was not executed: the task forbade vitest, builds, Storybook and installs to limit
-local load. Only the inventory Node tests ran. No browser rendering, build,
-publication or accessibility testing was done.
+Existing workspace package `dist` outputs (newer than every non-spec source file) were used; no build was run for this pass. The run does not verify visual CSS or browser layout (including `UAutoComplete` pointer-click blur ordering). See [product-run.json](product-run.json) for the matching recorded run. No remote CI run was observed.
 
 `.github/workflows/ci.yml` has a conditional root `pnpm run test` step when scope
 is not docs; this is configuration evidence only, not observed CI execution.
-The root `test:scripts` glob does not include inventory tests.
+The scoped inventory Node tests run in the separate CI step "Inventory tests"
+(`node --test scripts/inventory/*.test.mjs`, if `!cancelled()`), not through
+`test:scripts`.
 
 ## Local review
 

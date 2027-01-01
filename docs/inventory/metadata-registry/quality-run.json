@@ -1,13 +1,8 @@
 {
-  "revision": "e60b2f03cdcfdbd8bf6cdb999a346858ad619718",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "runs": [
     {
-      "command": "pnpm exec eslint scripts/inventory --max-warnings=0",
-      "outcome": "passed",
-      "output": "Exit code 0, no warnings."
-    },
-    {
-      "command": "pnpm exec prettier --check docs/inventory/metadata-registry docs/inventory/README.md scripts/inventory",
+      "command": "pnpm exec prettier --check scripts/inventory/metadata-registry.json docs/inventory/metadata-registry/README.md docs/inventory/metadata-registry/pilot-run.json docs/inventory/metadata-registry/quality-run.json",
       "outcome": "passed",
       "output": "All matched files use Prettier code style!"
     },

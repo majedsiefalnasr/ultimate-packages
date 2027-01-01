@@ -38,23 +38,19 @@ package.ultimate.uix-utils.scroll-lock (pending cross-batch)
     "behavior": "Source implementation for Scroll lock hook is present; this record describes the current source without asserting framework parity."
   },
   {
-    "state": "not-run",
-    "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-  },
-  {
     "state": "ci-enforced",
-    "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
     "workflow": ".github/workflows/ci.yml"
   },
   {
     "state": "verified",
-    "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-    "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+    "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+    "command": "pnpm --filter @ultimate/react-core exec vitest run",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-    "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-    "run": "docs/inventory/react-core/pilot-run.json",
-    "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+    "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+    "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+    "run": "docs/inventory/react-core/product-run.json"
   }
 ]
 ```

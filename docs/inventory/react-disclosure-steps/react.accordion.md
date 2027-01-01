@@ -10,7 +10,7 @@ Collapsible panel group with single or multiple expansion.
 
 ## Framework surface
 
-UAccordion forwards HTMLDivElement. UAccordionProps: panels (UAccordionPanel[]), multiple=false, value, defaultValue (string | number | array of those), onValueChange(value | undefined), onTabOpen and onTabClose (UAccordionTabEvent with optional originalEvent and the panel value as index), className. UAccordionPanel: value, header, disabled, content. State is controlled when value !== undefined, otherwise internal state seeded from defaultValue. In multiple mode toggling adds or removes the value in an array; in single mode an open panel toggles to undefined. onValueChange fires first, then onTabOpen or onTabClose based on the prior active state. Header is a div role=button with tabIndex 0 (-1 when disabled), aria-expanded, aria-disabled, data-u-active and data-u-disabled; Enter and Space activate. A disabled panel returns before preventDefault. Content is rendered only while active (unmounted otherwise) inside role=region. Glyphs are aria-hidden. AccordionClassesParams is exported from accordion-style.ts but is not re-exported by the barrel (source-only). accordionStyleModule is exported untyped, unlike the other three families. accordionStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. The family uses useComponentBase from react-core/base with componentName "accordion", whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/accordion expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers accordion; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision, so no metadata relationship is claimed. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.
+UAccordion forwards HTMLDivElement. UAccordionProps: panels (UAccordionPanel[]), multiple=false, value, defaultValue (string | number | array of those), onValueChange(value | undefined), onTabOpen and onTabClose (UAccordionTabEvent with optional originalEvent and the panel value as index), className. UAccordionPanel: value, header, disabled, content. State is controlled when value !== undefined, otherwise internal state seeded from defaultValue. In multiple mode toggling adds or removes the value in an array; in single mode an open panel toggles to undefined. onValueChange fires first, then onTabOpen or onTabClose based on the prior active state. Header is a div role=button with tabIndex 0 (-1 when disabled), aria-expanded, aria-disabled, data-u-active and data-u-disabled; Enter and Space activate. A disabled panel returns before preventDefault. Content is rendered only while active (unmounted otherwise) inside role=region. Glyphs are aria-hidden. AccordionClassesParams is exported from accordion-style.ts but is not re-exported by the barrel (source-only). accordionStyleModule is exported untyped, unlike the other three families. accordionStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. The family uses useComponentBase from react-core/base with componentName "accordion", whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/accordion expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers accordion; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Prime mentions in source comments are provenance context only; no parity or gap judgment is made. Metadata: ACCORDION_METADATA.
 
 ## Public exports
 
@@ -51,6 +51,7 @@ package.ultimate.react.accordion → [react.accordion](react.accordion.md) (reco
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 
@@ -62,17 +63,17 @@ package.ultimate.themes.presets (pending cross-batch)
   },
   {
     "state": "verified",
-    "behavior": "Existing React product specifications passed: 4 test files and 65 tests.",
-    "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config /tmp/vitest-react129.config.mjs --maxWorkers=1 --no-file-parallelism",
+    "behavior": "The scoped React disclosure-steps run passed (5 files, 102 tests). This is the aggregate result for the scope.",
+    "command": "pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "revision": "ac4fc25447d81612681a7a7a075ce569e0490498",
-    "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 65 passed (65). React act(...) warnings appeared during accordion tests; all assertions passed.",
-    "limitations": "Node v24.15.0 and pnpm; temporary Vitest config supplied css.postcss.plugins=[] to bypass discovery of the unrelated host /Users/majedsiefalnasr/postcss.config.mjs, which requires unavailable postcss-import. CSS PostCSS processing was therefore not exercised. React emitted act(...) warnings during accordion tests; all assertions passed.",
+    "output": "Vitest: Test Files 5 passed (5)\nTests 102 passed (102)",
+    "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
     "run": "docs/inventory/react-disclosure-steps/product-run.json"
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. test:scripts is provenance-only and does not include inventory tests.",
+    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs); test:scripts covers provenance only.",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on scope != docs and !cancelled(); upstream dependencies may prevent execution. No remote CI observed."
   }

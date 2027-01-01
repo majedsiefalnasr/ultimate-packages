@@ -26,9 +26,9 @@ test("React collection presentation reconciles every scoped file and actual publ
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 25);
-  assert.equal(new Set(accounted).size, 25);
-  assert.equal(input.dispositions.length, 10);
+  assert.equal(listed.length, 30);
+  assert.equal(new Set(accounted).size, 30);
+  assert.equal(input.dispositions.length, 15);
   const manifest = JSON.parse(read("packages/react/package.json"));
   for (const family of families) {
     assert.ok(read("packages/react/src/index.ts").includes(`export * from "./${family}";`));
@@ -67,7 +67,7 @@ test("owned declarations, public types and source-only composition receive inter
     "order-list": ["Move up", "searchbox", "does not import UListbox"],
     "organization-chart": ["OrganizationChartNodeData", "SelectionMode", "role tree"],
     "pick-list": ["All To Target", "metaKeySelection", "does not import UListbox"],
-    timeline: ["UTimelineProps", "align", "messageStyleModule"],
+    timeline: ["UTimelineProps", "align", "timelineStyleModule"],
   }))
     for (const term of terms)
       assert.ok(records[`react.${family}`].surface.includes(term), `${family}: ${term}`);

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "angular-feedback",
-  "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/ng",
@@ -235,55 +235,55 @@
     },
     {
       "path": "packages/ng/src/animate-on-scroll/animate-on-scroll.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/autofocus/autofocus.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/fluid/fluid.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/inplace/inplace.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/key-filter/key-filter.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/meter-group/meter-group.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/progress-bar/progress-bar.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/progress-spinner/progress-spinner.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/ripple/ripple.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/scroll-top/scroll-top.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/skeleton/skeleton.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/style-class/style-class.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     },
     {
       "path": "packages/ng/src/terminal/terminal.api.mdx",
-      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     }
   ],
   "pending": [
@@ -326,6 +326,51 @@
       "id": "package.ultimate.uix-utils.zindex",
       "batch": "ticket-144",
       "reason": "External reconciled owner; source relationship is described here without completing that ticket."
+    },
+    {
+      "id": "uixstyles.progressbar",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.progressspinner",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.skeleton",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.terminal",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.inplace",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "uixstyles.ripple",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.ng-core.bind",
+      "batch": "ticket-148",
+      "reason": "Imported by this family; detailed inventory belongs to the owning ticket."
+    },
+    {
+      "id": "package.ultimate.uix-styled",
+      "batch": "ticket-145",
+      "reason": "Imported by this family; detailed inventory belongs to the owning ticket."
     }
   ],
   "ownership": {
@@ -392,7 +437,7 @@
       "name": "Angular UProgressBar",
       "framework": "angular",
       "purpose": "Determinate or indeterminate progress indicator.",
-      "surface": "UProgressBar; Inputs value:number|null|undefined (no default), showValue:boolean=true, unit:string=\"%\", mode:\"determinate\"|\"indeterminate\"=\"determinate\", color:string, valueStyleClass:string, plus pt, ptOptions, unstyled and dt inherited from UBaseComponent. A #content template replaces the label text. The default label text is hidden without a value and at 0; aria-valuenow is set whenever value is set, with min=0/max=100. No outputs. Standalone OnPush component, selector u-progress-bar. CSS comes from @ultimate/uix-styles/progressbar; componentName \"progressbar\".",
+      "surface": "UProgressBar; Inputs value:number|null|undefined (no default), showValue:boolean=true, unit:string=\"%\", mode:\"determinate\"|\"indeterminate\"=\"determinate\", color:string, valueStyleClass:string, plus pt, ptOptions, unstyled and dt inherited from UBaseComponent. A #content template replaces the label text. The default label text is hidden without a value and at 0; aria-valuenow is set whenever value is set, with min=0/max=100. No outputs. Standalone OnPush component, selector u-progress-bar. CSS comes from @ultimate/uix-styles/progressbar; componentName \"progressbar\". The style module exports progressBarStyleModule. Metadata: PROGRESS_BAR_METADATA. Instance or global unstyled suppresses cx() classes and theme-variable and component CSS registration; dt supplies scoped variables. Binds pass-through host/root/value/label sections.",
       "files": [
         "packages/ng/src/progress-bar/index.ts",
         "packages/ng/src/progress-bar/progress-bar.ts",
@@ -444,7 +489,10 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.progressbar",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind"
       ],
       "claims": [
         {
@@ -453,18 +501,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: progress-bar.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -473,7 +522,7 @@
       "name": "Angular UProgressSpinner",
       "framework": "angular",
       "purpose": "Indeterminate SVG activity indicator.",
-      "surface": "UProgressSpinner; Inputs strokeWidth:string=\"2\", fill:string=\"none\", animationDuration:string=\"2s\", ariaLabel:string|undefined. Role progressbar with aria-busy=true; SVG circle animates continuously. No determinate value or outputs. CSS comes from @ultimate/uix-styles/progressspinner and requests progressspinner.colorOne/Two/Three/Four tokens. pt and ptOptions bind the host, root, spin and circle parts. Standalone OnPush component, selector u-progress-spinner, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only progressSpinnerStyleModule exports css/classes; it is not barrel-exported and imports its css from @ultimate/uix-styles/progressspinner. componentName \"progressspinner\" selects the Aura components key progressspinner; base initialization registers theme variables and styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UProgressSpinner; Inputs strokeWidth:string=\"2\", fill:string=\"none\", animationDuration:string=\"2s\", ariaLabel:string|undefined. Role progressbar with aria-busy=true; SVG circle animates continuously. No determinate value or outputs. CSS comes from @ultimate/uix-styles/progressspinner and requests progressspinner.colorOne/Two/Three/Four tokens. pt and ptOptions bind the host, root, spin and circle parts. Standalone OnPush component, selector u-progress-spinner, extends UBaseComponent with inherited dt, unstyled, pt and ptOptions. Owned source-only progressSpinnerStyleModule exports css/classes; it is not barrel-exported and imports its css from @ultimate/uix-styles/progressspinner. componentName \"progressspinner\" selects the Aura components key progressspinner; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Metadata: PROGRESS_SPINNER_METADATA. Instance or global unstyled suppresses cx() classes and theme-variable and component CSS registration; dt supplies scoped variables.",
       "files": [
         "packages/ng/src/progress-spinner/index.ts",
         "packages/ng/src/progress-spinner/progress-spinner.ts",
@@ -528,7 +577,10 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.progressspinner",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind"
       ],
       "claims": [
         {
@@ -537,18 +589,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: progress-spinner.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -557,7 +610,7 @@
       "name": "Angular UMeterGroup",
       "framework": "angular",
       "purpose": "Multiple proportional meter segments with a legend.",
-      "surface": "UMeterGroup; inputs value:UMeterItem[]=[], min=0, max=100, orientation=\"horizontal\"|\"vertical\", labelPosition=\"start\"|\"end\" (default end), labelOrientation=\"horizontal\"|\"vertical\" (default horizontal), plus inherited dt, unstyled, pt and ptOptions. Templates #label, #meter, #icon, #start and #end. The host carries role=meter and the range attributes; aria-valuenow is the sum scaled to min/max. #meter runs for every item; the default segment only for positive values. percentages is the cumulative raw sum. A vertical meter fixes its host height after the first render. No outputs. componentName \"metergroup\" selects the Aura key metergroup.",
+      "surface": "UMeterGroup; inputs value:UMeterItem[]=[], min=0, max=100, orientation=\"horizontal\"|\"vertical\" (default horizontal), labelPosition=\"start\"|\"end\" (default end), labelOrientation=\"horizontal\"|\"vertical\" (default horizontal), plus inherited dt, unstyled, pt and ptOptions. Templates #label, #meter, #icon, #start and #end. The host carries role=meter and the range attributes; aria-valuenow is the rounded sum normalized to 0–100 (clamped, 100 when max equals min), while aria-valuemin/max are the raw inputs; the scales differ for non-default ranges. UMeterItem requires value and has optional label, color and icon. #meter runs for every item; the default segment only for positive values. percentages is the cumulative raw sum. A vertical meter fixes its host height after the first render. No outputs. componentName \"metergroup\" selects the Aura key metergroup. The style module exports meterGroupStyleModule. Metadata: METER_GROUP_METADATA. Instance or global unstyled suppresses cx() classes and theme-variable and component CSS registration; dt supplies scoped variables. Binds host/root, labelList, label, labelIcon, labelMarker, labelText, meters and meter pass-through sections.",
       "files": [
         "packages/ng/src/meter-group/index.ts",
         "packages/ng/src/meter-group/meter-group.ts",
@@ -618,7 +671,9 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind"
       ],
       "claims": [
         {
@@ -627,18 +682,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: meter-group.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -647,7 +703,7 @@
       "name": "Angular USkeleton",
       "framework": "angular",
       "purpose": "Decorative placeholder for loading content.",
-      "surface": "USkeleton; Inputs shape:\"rectangle\"|\"circle\"=\"rectangle\", animation:\"wave\"|\"none\"=\"wave\", borderRadius?:string, size?:string, width:string=\"100%\", height:string=\"1rem\". size overrides both dimensions. Empty template, host aria-hidden=true; no outputs. Standalone OnPush component, selector u-skeleton, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined, unstyled:boolean|undefined, pt and ptOptions; pt host and root sections reach the host, and unstyled also drops the inline sizing. Owned source-only skeletonStyleModule exports css/classes; it is not barrel-exported and takes its css from @ultimate/uix-styles/skeleton. componentName \"skeleton\" selects the Aura components key skeleton; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "USkeleton; Inputs shape:\"rectangle\"|\"circle\"=\"rectangle\", animation:\"wave\"|\"none\"=\"wave\", borderRadius?:string, size?:string, width:string=\"100%\", height:string=\"1rem\". size overrides both dimensions. Empty template, host aria-hidden=true; no outputs. Standalone OnPush component, selector u-skeleton, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined, unstyled:boolean|undefined, pt and ptOptions; pt host and root sections reach the host, and unstyled also drops the inline sizing. Owned source-only skeletonStyleModule exports css/classes; it is not barrel-exported and takes its css from @ultimate/uix-styles/skeleton. componentName \"skeleton\" selects the Aura components key skeleton; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Metadata: SKELETON_METADATA. Instance or global unstyled suppresses cx() classes and theme-variable and component CSS registration; dt supplies scoped variables. Binds pass-through host/root sections.",
       "files": [
         "packages/ng/src/skeleton/index.ts",
         "packages/ng/src/skeleton/skeleton.ts",
@@ -699,7 +755,10 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.skeleton",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind"
       ],
       "claims": [
         {
@@ -708,18 +767,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: skeleton.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -728,7 +788,7 @@
       "name": "Angular UTerminal",
       "framework": "angular",
       "purpose": "Command-entry display connected to the Angular terminal service.",
-      "surface": "UTerminal; Inputs welcomeMessage?:string and prompt:string=\"$\". Enter on nonempty input appends an owned TerminalCommand {text:string;response?:string}, calls UTerminalService.sendCommand and clears the input. The response subscription updates the latest command and ignores responses before a command exists; it unsubscribes on destroy. Host click focuses the input; responses use aria-live=polite. No component outputs; service commandHandler/responseHandler are the communication seam, owned externally by ng-core. Internal command state, input handlers and TerminalCommand are attributed to this record. Standalone OnPush component, selector u-terminal, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only terminalStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName \"terminal\" selects the Aura components key terminal; base initialization registers theme variables and styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UTerminal; Inputs welcomeMessage?:string prompt:string=\"$\" and autofocus=true (booleanAttribute). Enter on nonempty input appends an owned TerminalCommand {text:string;response?:string}, calls UTerminalService.sendCommand and clears the input. The response subscription updates the latest command and ignores responses before a command exists; it unsubscribes on destroy. Host click focuses the input; responses use aria-live=polite. No component outputs; service commandHandler/responseHandler are the communication seam, owned externally by ng-core. Internal command state, input handlers and TerminalCommand are attributed to this record. Standalone OnPush component, selector u-terminal, extends UBaseComponent with inherited dt, unstyled, pt and ptOptions. Owned source-only terminalStyleModule exports css/classes; it is not barrel-exported and takes its css from @ultimate/uix-styles/terminal. componentName \"terminal\" selects the Aura components key terminal; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Its style module imports @ultimate/uix-styles/terminal. Metadata: TERMINAL_METADATA. Instance or global unstyled suppresses cx() classes and theme-variable and component CSS registration; dt supplies scoped variables. Provides U_PARENT_INSTANCE and binds host/root, welcomeMessage, commandList, command, promptLabel, commandValue, commandResponse, prompt and promptValue pass-through sections.",
       "files": [
         "packages/ng/src/terminal/index.ts",
         "packages/ng/src/terminal/terminal.ts",
@@ -785,7 +845,10 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.ng-core.terminal-service"
+        "package.ultimate.ng-core.terminal-service",
+        "uixstyles.terminal",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind"
       ],
       "claims": [
         {
@@ -794,18 +857,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: terminal.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -814,7 +878,7 @@
       "name": "Angular UInplace",
       "framework": "angular",
       "purpose": "Switches projected display content to an editable content template.",
-      "surface": "UInplace; Inputs active=false, disabled=false, preventClick=false with booleanAttribute; outputs onActivate/onDeactivate:Event|undefined. Projects [displayContent] when inactive and direct-child #content TemplateRef when active. Exported UInplaceContentContext has closeCallback:(event?:Event)=>void. Private activate(event?:Event) and deactivate(event?:Event) implement template interaction, set an internal override after first use and emit; disabled blocks both. preventClick is checked in click/callback paths, while Enter calls activate directly. Display div role=button tabindex=0 and host aria-live=polite. No separate public display/content component or factory. Standalone OnPush component, selector u-inplace, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only inplaceStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName \"inplace\" selects the Aura components key inplace; base initialization registers theme variables and styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UInplace; Inputs active=false, disabled=false, preventClick=false with booleanAttribute; outputs onActivate/onDeactivate:Event|undefined. Projects [displayContent] when inactive and direct-child #content TemplateRef when active. Exported UInplaceContentContext has closeCallback:(event?:Event)=>void. Public activate(event?:Event) and deactivate(event?:Event) update the linked active signal and emit; external active input changes resynchronize that signal; disabled blocks both. preventClick is checked in click/callback paths, while Enter calls activate directly. Display div role=button tabindex=0 and host aria-live=polite. No separate public display/content component or factory. Standalone OnPush component, selector u-inplace, extends UBaseComponent with inherited dt, unstyled, pt and ptOptions. Owned source-only inplaceStyleModule exports css/classes; it is not barrel-exported and takes its css from @ultimate/uix-styles/inplace. componentName \"inplace\" selects the Aura components key inplace; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Its style module imports @ultimate/uix-styles/inplace. Metadata: INPLACE_METADATA. Instance or global unstyled suppresses cx() classes and theme-variable and component CSS registration; dt supplies scoped variables. Binds host/root, display and content pass-through sections. Observation: disabled does not remove the display tabindex or set aria-disabled.",
       "files": [
         "packages/ng/src/inplace/index.ts",
         "packages/ng/src/inplace/inplace.ts",
@@ -875,7 +939,10 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.inplace",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind"
       ],
       "claims": [
         {
@@ -884,18 +951,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: inplace.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -904,7 +972,7 @@
       "name": "Angular UScrollTop",
       "framework": "angular",
       "purpose": "Button that scrolls the window or its parent to the top.",
-      "surface": "UScrollTop; Inputs target:\"window\"|\"parent\"=\"window\", threshold:number=400 (numberAttribute), behavior:\"auto\"|\"smooth\"=\"smooth\", buttonAriaLabel:string=\"Scroll to top\"; outputs onShow/onHide:void. Composes real UButton. The template's protected onClick() scrolls the selected target; there is no public scrollToTop method. Listener installed on init; visibility checks scroll position > threshold after scroll events, without an initial scroll-position check. An effect emits initial onHide and subsequent visibility events and queues overlay ZIndex.set. Destroy removes the scroll listener. ngOnInit overrides the base without calling super.ngOnInit, so inherited style registration is not invoked there. Local structural style uses componentName \"scroll-top\", which has no Aura component key. Standalone OnPush component, selector u-scroll-top, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only scrollTopStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is root-only; the package manifest has no ./scroll-top export.",
+      "surface": "UScrollTop; Inputs target:\"window\"|\"parent\"=\"window\", threshold:number=400 (numberAttribute), behavior:\"auto\"|\"smooth\"=\"smooth\", buttonAriaLabel:string=\"Scroll to top\"; outputs onShow/onHide:void. Composes real UButton. The template's protected onClick() scrolls the selected target; there is no public scrollToTop method. Listener installed on init; visibility checks scroll position > threshold after scroll events, without an initial scroll-position check. An effect emits initial onHide and subsequent visibility events and queues overlay ZIndex.set. Destroy removes the scroll listener. ngOnInit overrides the base without calling super.ngOnInit, but the base constructor effect still registers styles for styled instances. Local structural style uses componentName \"scroll-top\", which has no Aura component key. Standalone OnPush component, selector u-scroll-top, extends UBaseComponent with inherited dt, unstyled, pt and ptOptions. Owned source-only scrollTopStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. Consumer availability is root-only; the package manifest has no ./scroll-top export. Metadata: SCROLL_TOP_METADATA. Instance or global unstyled suppresses cx() classes and theme-variable and component CSS registration; dt supplies scoped variables. Observations: directly accesses window during initialization; listener target is chosen once, and the queued ZIndex.set has no matching clear on hide/destroy.",
       "files": [
         "packages/ng/src/scroll-top/index.ts",
         "packages/ng/src/scroll-top/scroll-top.ts",
@@ -966,7 +1034,8 @@
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng.button",
         "package.ultimate.uix-utils.dom",
-        "package.ultimate.uix-utils.zindex"
+        "package.ultimate.uix-utils.zindex",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -975,18 +1044,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: scroll-top.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -995,7 +1065,7 @@
       "name": "Angular URipple",
       "framework": "angular",
       "purpose": "Config-gated pointer ripple directive.",
-      "surface": "URipple; Selector [uRipple]; no inputs or outputs. Host class u-ripple. Injects UltimateConfig, browser-guards its effect and creates/removes the ink span according to config.ripple() (off by default). Registers Aura ripple variables, the shared base and box-model rules and the @ultimate/uix-styles/ripple CSS through ngCoreStyleSheetFor, and only the hidden-accessible rule when unstyled. Mousedown listener runs outside Angular. Ink span is aria-hidden with role=presentation; animationend and a 401ms fallback remove the active state. Destroy removes the ripple and clears the timer. DOM helpers, listeners and timeout belong to this record; there is no base component. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "URipple; Selector [uRipple]; no inputs or outputs. Host class u-ripple. Injects UltimateConfig, browser-guards its effect and creates/removes the ink span according to config.ripple() (off by default). Registers Aura ripple variables, the shared base and box-model rules and the @ultimate/uix-styles/ripple CSS through ngCoreStyleSheetFor, and only the hidden-accessible rule when unstyled. Mousedown listener runs outside Angular. Ink span is aria-hidden with role=presentation; animationend and a 401ms fallback remove the active state. Destroy removes the ripple and clears the timer. DOM helpers, listeners and timeout belong to this record; there is no base component. Consumer availability is the root and matching secondary manifest entry. Metadata: RIPPLE_METADATA.",
       "files": ["packages/ng/src/ripple/index.ts", "packages/ng/src/ripple/ripple.ts"],
       "availability": "public",
       "exports": ["@ultimate/ng#URipple", "@ultimate/ng/ripple#URipple"],
@@ -1041,7 +1111,15 @@
           "contains": "export"
         }
       ],
-      "relationships": ["package.ultimate.ng-core.config", "package.ultimate.uix-utils.dom"],
+      "relationships": [
+        "package.ultimate.ng-core.config",
+        "package.ultimate.uix-utils.dom",
+        "uixstyles.ripple",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.basecomponent",
+        "package.ultimate.uix-styled",
+        "package.ultimate.themes.presets"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -1049,18 +1127,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: ripple.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -1069,7 +1148,7 @@
       "name": "Angular UAutoFocus",
       "framework": "angular",
       "purpose": "Optionally focuses a host or first focusable descendant after view initialization.",
-      "surface": "UAutoFocus; Selector [uAutoFocus]; autofocus:boolean=false aliases uAutoFocus with booleanAttribute. Writes the native autofocus attribute, browser-guards deferred focus, chooses first focusable descendant or host, and sets its internal focused flag. No outputs, forms provider, base component or local style module; deferred timer is not explicitly cancelled on destroy. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UAutoFocus; Selector [uAutoFocus]; autofocus:boolean=false aliases uAutoFocus with booleanAttribute. Writes the native autofocus attribute, browser-guards deferred focus, chooses first focusable descendant or host, and sets its internal focused flag. No outputs, forms provider, base component or local style module; deferred timer is not explicitly cancelled on destroy. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: AUTO_FOCUS_METADATA. Both checked hooks can schedule focus before the deferred callback sets focused.",
       "files": ["packages/ng/src/autofocus/index.ts", "packages/ng/src/autofocus/auto-focus.ts"],
       "availability": "public",
       "exports": ["@ultimate/ng#UAutoFocus", "@ultimate/ng/autofocus#UAutoFocus"],
@@ -1111,7 +1190,10 @@
           "contains": "export"
         }
       ],
-      "relationships": ["package.ultimate.uix-utils.dom"],
+      "relationships": [
+        "package.ultimate.uix-utils.dom",
+        "package.ultimate.component-metadata.records"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -1119,18 +1201,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: auto-focus.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -1139,7 +1222,7 @@
       "name": "Angular UFluid",
       "framework": "angular",
       "purpose": "Marks a projected subtree as a fluid ancestor for participating inputs.",
-      "surface": "UFluid; selector u-fluid; standalone OnPush component extending UBaseComponent with UBind host directive, ng-content and root class resolved through fluidStyleModule (u-fluid). Provides U_FLUID_ANCESTOR=true and U_PARENT_INSTANCE=UFluid. Inherits pt, ptOptions, unstyled and per-instance dt; forwards host/root pass-through through UBind. No local CSS rule sets arbitrary descendant width; participating controls apply their own fluid classes. No dedicated Aura component key is registered. Fluid is present in Angular and Vue metadata; PrimeReact has no Fluid. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UFluid; selector u-fluid; standalone OnPush component extending UBaseComponent with UBind host directive, ng-content and root class resolved through fluidStyleModule (u-fluid). Provides U_FLUID_ANCESTOR=true and U_PARENT_INSTANCE=UFluid. Inherits pt, ptOptions, unstyled and per-instance dt; forwards host/root pass-through through UBind. No local CSS rule sets arbitrary descendant width; participating controls apply their own fluid classes. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Fluid is present in Angular and Vue metadata; PrimeReact has no Fluid. Metadata: FLUID_METADATA. Instance or global unstyled suppresses cx() classes and theme-variable and component CSS registration; dt supplies scoped variables.",
       "files": ["packages/ng/src/fluid/index.ts", "packages/ng/src/fluid/fluid.ts"],
       "availability": "public",
       "exports": ["@ultimate/ng#UFluid", "@ultimate/ng/fluid#UFluid"],
@@ -1181,7 +1264,12 @@
           "contains": "U_FLUID_ANCESTOR"
         }
       ],
-      "relationships": ["package.ultimate.ng-core.base-input"],
+      "relationships": [
+        "package.ultimate.ng-core.base-input",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind",
+        "package.ultimate.ng-core.basecomponent"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -1189,18 +1277,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: fluid.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -1209,7 +1298,7 @@
       "name": "Angular UKeyFilter",
       "framework": "angular",
       "purpose": "Filters keypress and pasted characters on an input host.",
-      "surface": "UKeyFilter; Selector [uKeyFilter]. pattern:RegExp|UKeyFilterPattern|undefined aliases uKeyFilter; validateOnly:boolean=false has no boolean transform. Exported UKeyFilterPattern is \"pint\"|\"int\"|\"pnum\"|\"money\"|\"num\"|\"hex\"|\"email\"|\"alpha\"|\"alphanum\". Source-only DEFAULT_MASKS and handlers belong here. Keypress checks existingValue+key, bypassing modifiers, control keys, legacy Safari key codes or validateOnly; paste tests the whole text when the regex has a {n} quantifier, otherwise each character. Android filters on input instead of keypress and reverts to the value read on beforeinput. An NG_VALIDATORS provider reports validatePattern when validateOnly and the value fails. No outputs, base component or styling integration (ADR-113). No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UKeyFilter; Selector [uKeyFilter]. pattern:RegExp|UKeyFilterPattern|undefined aliases uKeyFilter; validateOnly:boolean=false has no boolean transform. Exported UKeyFilterPattern is \"pint\"|\"int\"|\"pnum\"|\"money\"|\"num\"|\"hex\"|\"email\"|\"alpha\"|\"alphanum\". Source-only DEFAULT_MASKS and handlers belong here. Keypress checks existingValue+key, bypassing modifiers, control keys, legacy Safari key codes or validateOnly; paste tests the whole text when the regex has a {n} quantifier, otherwise each character. Android filters on input instead of keypress and reverts to the value read on beforeinput. An NG_VALIDATORS provider reports validatePattern when validateOnly and the value fails. No outputs, base component or styling integration (ADR-113). No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: KEY_FILTER_METADATA. Observation: validateOnly bypasses keypress and Android input blocking, but onPaste still filters.",
       "files": ["packages/ng/src/key-filter/index.ts", "packages/ng/src/key-filter/key-filter.ts"],
       "availability": "public",
       "exports": [
@@ -1256,7 +1345,10 @@
           "contains": "components:"
         }
       ],
-      "relationships": [],
+      "relationships": [
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.uix-utils.dom"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -1264,18 +1356,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: key-filter.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -1284,7 +1377,7 @@
       "name": "Angular UStyleClass",
       "framework": "angular",
       "purpose": "Applies caller-supplied transition and toggle classes to a selected target.",
-      "surface": "UStyleClass; Selector [uStyleClass]. selector?:string aliases uStyleClass; enterFromClass/enterActiveClass/enterToClass/leaveFromClass/leaveActiveClass/leaveToClass/toggleClass?:string; hideOnOutsideClick/hideOnEscape/hideOnResize=false; resizeSelector?:string. hideOnResize observes the resizeSelector element with ResizeObserver (first callback ignored), else listens for window resize. First click caches target selected by @next/@prev/@parent/@grandparent or document.querySelector. toggleClass toggles directly; otherwise offsetParent===null chooses enter versus leave, with animationend cleanup. Destroy clears target and outside/escape/resize listeners but does not invoke stored enter/leave animation-listener cleanup functions. Target resolution, class mutation and listeners are owned helpers; no outputs, base component, local CSS or theme module. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UStyleClass; Selector [uStyleClass]. selector?:string aliases uStyleClass; enterFromClass/enterActiveClass/enterToClass/leaveFromClass/leaveActiveClass/leaveToClass/toggleClass?:string; hideOnOutsideClick/hideOnEscape/hideOnResize=false; resizeSelector?:string. hideOnResize observes the resizeSelector element with ResizeObserver (first callback ignored), else listens for window resize. First click caches target selected by @next/@prev/@parent/@grandparent or document.querySelector. toggleClass toggles directly; otherwise offsetParent===null chooses enter versus leave, with animationend cleanup. Destroy clears target and outside/escape/resize listeners but does not invoke stored enter/leave animation-listener cleanup functions. Target resolution, class mutation and listeners are owned helpers; no outputs, base component, local CSS or theme module. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: STYLE_CLASS_METADATA.",
       "files": [
         "packages/ng/src/style-class/index.ts",
         "packages/ng/src/style-class/style-class.ts"
@@ -1325,7 +1418,10 @@
           "contains": "components:"
         }
       ],
-      "relationships": ["package.ultimate.uix-utils.dom"],
+      "relationships": [
+        "package.ultimate.uix-utils.dom",
+        "package.ultimate.component-metadata.records"
+      ],
       "claims": [
         {
           "state": "implemented",
@@ -1333,18 +1429,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: style-class.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -1353,7 +1450,7 @@
       "name": "Angular UAnimateOnScroll",
       "framework": "angular",
       "purpose": "Applies caller-defined classes through intersection observers.",
-      "surface": "UAnimateOnScroll; Selector [uAnimateOnScroll]; inputs enterClass?/leaveClass?:string, root:HTMLElement|null=null, rootMargin?:string, threshold:number=0.5 with numberAttribute, once:boolean=false with booleanAttribute. Browser-guards deferred observer setup; initially hides via opacity when enterClass is given. Observer uses threshold() || 0.5, so zero becomes 0.5. The initial intersecting callback can enter at any top position; subsequent entry/exit handling requires boundingClientRect.top>0. Repeated mode attaches a reset observer after animationend; its reset also checks top>0. Destroy unobserves observers and removes the animation listener but does not cancel deferred setup timeout. Observer state and renderer helpers belong here; no outputs, base component, local stylesheet or theme module. No dedicated Aura component key is registered. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.",
+      "surface": "UAnimateOnScroll; Selector [uAnimateOnScroll]; inputs enterClass?/leaveClass?:string, root:HTMLElement|null=null, rootMargin?:string, threshold:number=0.5 with numberAttribute, once:boolean=false with booleanAttribute. Browser-guards deferred observer setup; initially hides via opacity when enterClass is given. Observer uses threshold unless it is NaN, in which case it falls back to 0.5; zero is preserved. The initial intersecting callback can enter at any top position; subsequent entry/exit handling requires boundingClientRect.top>0. Repeated mode attaches a reset observer after animationend; its reset also checks top>0. Destroy unobserves observers and removes the animation listener but cancels the deferred setup timeout through DestroyRef. Observer state and renderer helpers belong here; no outputs, base component, local stylesheet or theme module. No dedicated Aura component key is registered. Consumer availability is the root and matching secondary manifest entry. Metadata: ANIMATE_ON_SCROLL_METADATA.",
       "files": [
         "packages/ng/src/animate-on-scroll/index.ts",
         "packages/ng/src/animate-on-scroll/animate-on-scroll.ts"
@@ -1397,7 +1494,7 @@
           "contains": "components:"
         }
       ],
-      "relationships": [],
+      "relationships": ["package.ultimate.component-metadata.records"],
       "claims": [
         {
           "state": "implemented",
@@ -1405,18 +1502,19 @@
         },
         {
           "state": "verified",
-          "behavior": "The existing scoped spec suite passed once: animate-on-scroll.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-feedback/product-run.json",
-          "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-          "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-          "workflow": ".github/workflows/ci.yml"
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     }

@@ -10,7 +10,7 @@ Horizontal or vertical step navigation with customizable headers and panel conte
 
 ## Framework surface
 
-UStepper forwards an HTMLDivElement ref. UStepperProps includes activeStep=0, linear=false, orientation="horizontal", headerPosition="right", onChangeStep, children, className, unstyled, pt and ptOptions. Horizontal headers support top, right, bottom and left title positions. Vertical layout pairs each header with its panel and uses u-collapsible motion in styled mode. The activeStep prop syncs internal state and bypasses linear gating. In non-linear mode, clicking an enabled, inactive header updates state and calls onChangeStep({originalEvent, index}). Linear mode blocks header activation. UStepperPanel is a marker, never rendered directly. UStepperPanelProps accepts header, headerTemplate, disabled, children, pt and ptOptions. The default button (role=tab) targets a tabpanel via aria-controls, and aria-labelledby points back to the button. The root is a tablist and the active header carries aria-current=step. A custom header receives UStepperPanelHeaderTemplateProps with index, active, disabled, id, ariaControls and clickCallback. Panels stay mounted, including inactive content. Render-function children receive UStepperPanelRenderProps with index, active, prevCallback and nextCallback. Navigation callbacks respect the first and last bounds and bypass header gating. The source-only stepperStyleModule combines @ultimate/uix-styles/stepper with local position rules. useComponentBase uses the Aura stepper key. Panel sections merge pt.stepperpanel with the panel's own pt. Both the root and @ultimate/react/stepper export the two components and four public types.
+UStepper forwards an HTMLDivElement ref. UStepperProps includes activeStep=0, linear=false, orientation="horizontal", headerPosition="right", onChangeStep, children, className, unstyled, pt and ptOptions. Horizontal headers support top, right, bottom and left title positions. Vertical layout pairs each header with its panel and uses u-collapsible motion in styled mode. The activeStep prop syncs internal state and bypasses linear gating. In non-linear mode, clicking an enabled, inactive header updates state and calls onChangeStep({originalEvent, index}). Linear mode blocks header activation. UStepperPanel is a marker, never rendered directly. UStepperPanelProps accepts header, headerTemplate, disabled, children, pt and ptOptions. The default button (role=tab) targets a tabpanel via aria-controls, and aria-labelledby points back to the button. The root is a tablist and the active header carries aria-current=step. A custom header receives UStepperPanelHeaderTemplateProps with index, active, disabled, id, ariaControls and clickCallback. Panels stay mounted, including inactive content. Render-function children receive UStepperPanelRenderProps with index, active, prevCallback and nextCallback. Navigation callbacks respect the first and last bounds and bypass header gating. The source-only stepperStyleModule combines @ultimate/uix-styles/stepper with local position rules. useComponentBase uses the Aura stepper key. Panel sections merge pt.stepperpanel with the panel's own pt. Both the root and @ultimate/react/stepper export the two components and four public types. Metadata: STEPPER_METADATA.
 
 ## Public exports
 
@@ -62,6 +62,8 @@ package.ultimate.react.stepper → [react.stepper](react.stepper.md) (reconciled
 package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+uixstyles.stepper (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 
@@ -69,21 +71,21 @@ package.ultimate.themes.presets (pending cross-batch)
 [
   {
     "state": "implemented",
-    "behavior": "Source inspection for #271 confirms the Stepper API, shared style import and metadata record. The recorded product runs apply to their historical revision."
+    "behavior": "Inspected component, types, owned composition, shared style import and metadata record exist in source. Source inspection is not a passing test."
   },
   {
     "state": "verified",
-    "behavior": "Existing React product specifications passed: 4 test files and 65 tests.",
-    "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config /tmp/vitest-react129.config.mjs --maxWorkers=1 --no-file-parallelism",
+    "behavior": "The scoped React disclosure-steps run passed (5 files, 102 tests). This is the aggregate result for the scope.",
+    "command": "pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "revision": "ac4fc25447d81612681a7a7a075ce569e0490498",
-    "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 65 passed (65). React act(...) warnings appeared during accordion tests; all assertions passed.",
-    "limitations": "Node v24.15.0 and pnpm; temporary Vitest config supplied css.postcss.plugins=[] to bypass discovery of the unrelated host /Users/majedsiefalnasr/postcss.config.mjs, which requires unavailable postcss-import. CSS PostCSS processing was therefore not exercised. React emitted act(...) warnings during accordion tests; all assertions passed.",
+    "output": "Vitest: Test Files 5 passed (5)\nTests 102 passed (102)",
+    "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
     "run": "docs/inventory/react-disclosure-steps/product-run.json"
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. test:scripts is provenance-only and does not include inventory tests.",
+    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs); test:scripts covers provenance only.",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on scope != docs and !cancelled(); upstream dependencies may prevent execution. No remote CI observed."
   }

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: metadata-registry-153; source revision: e60b2f03cdcfdbd8bf6cdb999a346858ad619718
+Scope: metadata-registry-153; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

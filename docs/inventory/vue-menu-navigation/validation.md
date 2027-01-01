@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-menu-navigation; source revision: c15f80a751deffcf91566d7a4353d95d73548589
+Scope: vue-menu-navigation; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

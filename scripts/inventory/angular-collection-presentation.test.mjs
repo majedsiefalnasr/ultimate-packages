@@ -24,7 +24,7 @@ test("Angular collection presentation reconciles all scoped files and public exp
     .split("\n")
     .sort();
   assert.deepEqual(result.facts.files, tracked);
-  assert.equal(result.facts.files.length, 20);
+  assert.equal(result.facts.files.length, 24);
   assert.equal(result.facts.exports.length, 6);
   const manifest = JSON.parse(readFileSync("packages/ng/package.json", "utf8"));
   const rootBarrel = readFileSync("packages/ng/src/index.ts", "utf8");
@@ -130,8 +130,18 @@ test("local aliases reject same-ticket deferrals and broken references", () => {
     families.map((f) => [`package.ultimate.ng.${f}`, `angular.${f}`]).sort()
   );
   const ownership = JSON.parse(readFileSync(input.ownership.path, "utf8")).ownership;
-  for (const pending of input.pending)
-    assert.ok(!ownership.find((o) => o.id === pending.id).tickets.includes(134));
+  const styles = JSON.parse(readFileSync("scripts/inventory/shared-component-styles.json", "utf8"));
+  for (const pending of input.pending) {
+    const owner = ownership.find((o) => o.id === pending.id);
+    if (owner) assert.ok(!owner.tickets.includes(134), pending.id);
+    else {
+      assert.ok(
+        styles.records.some((r) => r.id === pending.id),
+        pending.id
+      );
+      assert.equal(styles.ownership.ticket, 146);
+    }
+  }
   const deferred = load();
   const alias = deferred.aliases.shift();
   deferred.pending.push({ id: alias.id, batch: "ticket-134", reason: "Invalid local deferral" });

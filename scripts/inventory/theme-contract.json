@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "theme-contract-151",
-  "revision": "bced8db5905c1e1f38463c585063e110a93624ca",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "ownership": {
     "ticket": 151,
     "path": "scripts/inventory/package-coverage.json"
@@ -78,9 +78,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/theme-contract.json --out docs/inventory/theme-contract (run twice; authored README SHA-256 checked before and after)",
-          "revision": "bced8db5905c1e1f38463c585063e110a93624ca",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 93 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
+          "output": "Scoped reconciliation completed with no problems: 90 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/theme-contract/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -161,9 +161,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/theme-contract.json --out docs/inventory/theme-contract (run twice; authored README SHA-256 checked before and after)",
-          "revision": "bced8db5905c1e1f38463c585063e110a93624ca",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 93 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
+          "output": "Scoped reconciliation completed with no problems: 90 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/theme-contract/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -218,9 +218,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/theme-contract.json --out docs/inventory/theme-contract (run twice; authored README SHA-256 checked before and after)",
-          "revision": "bced8db5905c1e1f38463c585063e110a93624ca",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 93 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
+          "output": "Scoped reconciliation completed with no problems: 90 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/theme-contract/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -232,7 +232,7 @@
       "name": "Aura preset",
       "framework": "shared",
       "purpose": "The public Aura-derived preset object built with definePreset from the primitive and semantic base tiers and the registered component token modules.",
-      "surface": "See [authored signatures and interpretation](README.md). Root exports the value auraPreset only. src/presets/aura/index.ts builds it with definePreset({ primitive, semantic, css, components }) and registers 79 component modules under lower-case upstream-style keys (for example blockui, cascadeselect, datepicker). The top-level css string comes from src/presets/aura/css.ts (selectors for option rows and menu and table rows with one transition: none declaration; ticket #172, F4). The base tier is attributed to themes.aura-base and the component modules to themes.aura-components; neither is a separate root entry point.",
+      "surface": "See [authored signatures and interpretation](README.md). Root exports the value auraPreset only. src/presets/aura/index.ts builds it with definePreset({ primitive, semantic, css, components }) and registers 81 component modules under lower-case upstream-style keys (for example blockui, cascadeselect, datepicker). The top-level css string comes from src/presets/aura/css.ts (selectors for option rows and menu and table rows with one transition: none declaration; ticket #172, F4). The base tier is attributed to themes.aura-base and the component modules to themes.aura-components; neither is a separate root entry point.",
       "files": [
         "packages/themes/src/presets/aura/index.ts",
         "packages/themes/src/presets/aura/css.ts"
@@ -288,9 +288,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/theme-contract.json --out docs/inventory/theme-contract (run twice; authored README SHA-256 checked before and after)",
-          "revision": "bced8db5905c1e1f38463c585063e110a93624ca",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 93 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
+          "output": "Scoped reconciliation completed with no problems: 90 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/theme-contract/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -338,9 +338,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/theme-contract.json --out docs/inventory/theme-contract (run twice; authored README SHA-256 checked before and after)",
-          "revision": "bced8db5905c1e1f38463c585063e110a93624ca",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 93 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
+          "output": "Scoped reconciliation completed with no problems: 90 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/theme-contract/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -351,8 +351,8 @@
       "id": "themes.aura-components",
       "name": "Aura component token modules",
       "framework": "shared",
-      "purpose": "Constituent per-component design-token modules registered by the Aura preset: 80 files, each exporting a token constant and, in 77 of them, a token interface.",
-      "surface": "See [authored signatures and interpretation](README.md). Not independently reachable from the package root; each constant (for example button, checkbox, dialog, menu, tooltip, paginator) is imported only by presets/aura/index.ts and registered under a lower-case key, so the token interfaces (for example ButtonColorSchemeTokens, TooltipColorSchemeTokens) are not importable from @ultimate/themes. 25 modules import contract types; the others declare module-local shapes. progress-spinner, select-button and skeleton export no interface.",
+      "purpose": "Constituent per-component design-token modules registered by the Aura preset: 81 files, each exporting a token constant and, in 78 of them, a token interface.",
+      "surface": "See [authored signatures and interpretation](README.md). Not independently reachable from the package root; each constant (for example button, checkbox, dialog, menu, tooltip, paginator) is imported only by presets/aura/index.ts and registered under a lower-case key, so the token interfaces (for example ButtonColorSchemeTokens, TooltipColorSchemeTokens) are not importable from @ultimate/themes. 26 modules import contract types; the others declare module-local shapes. progress-spinner, select-button and skeleton export no interface.",
       "files": [
         "packages/themes/src/presets/aura/accordion.ts",
         "packages/themes/src/presets/aura/autocomplete.ts",
@@ -376,6 +376,7 @@
         "packages/themes/src/presets/aura/divider.ts",
         "packages/themes/src/presets/aura/dock.ts",
         "packages/themes/src/presets/aura/drawer.ts",
+        "packages/themes/src/presets/aura/editor.ts",
         "packages/themes/src/presets/aura/fieldset.ts",
         "packages/themes/src/presets/aura/file-upload.ts",
         "packages/themes/src/presets/aura/float-label.ts",
@@ -461,6 +462,10 @@
         {
           "path": "packages/themes/src/presets/aura/skeleton.ts",
           "contains": "export const skeleton"
+        },
+        {
+          "path": "packages/themes/src/presets/aura/editor.ts",
+          "contains": "export const editor: EditorComponentTokens = {"
         }
       ],
       "relationships": ["themes.aura", "themes.contract"],
@@ -481,9 +486,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/theme-contract.json --out docs/inventory/theme-contract (run twice; authored README SHA-256 checked before and after)",
-          "revision": "bced8db5905c1e1f38463c585063e110a93624ca",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 93 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
+          "output": "Scoped reconciliation completed with no problems: 90 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/theme-contract/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: ai-156; source revision: 84805a04a25704f0d942148892b9935d41c89b7c
+Scope: ai-156; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "vue-overlays-notifications",
-  "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/vue",
@@ -214,6 +214,34 @@
     {
       "path": "packages/vue/src/toast/toast.api.mdx",
       "reason": "Generated API documentation page for the component-metadata record; it is not source API and is excluded from this record's files."
+    },
+    {
+      "path": "packages/vue/src/drawer/drawer.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/popover/popover.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/confirm-dialog/confirm-dialog.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/confirm-popup/confirm-popup.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/dynamic-dialog/dynamic-dialog.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/inline-message/inline-message.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/vue/src/block-ui/block-ui.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     }
   ],
   "pending": [
@@ -311,6 +339,26 @@
       "id": "package.ultimate.vue.ripple",
       "batch": "ticket-142",
       "reason": "Detailed inventory remains owned by [#142](https://github.com/majedsiefalnasr/ultimate-packages/issues/142). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "uixstyles.toast",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "uixstyles.message",
+      "batch": "ticket-146",
+      "reason": "Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-utils",
+      "batch": "ticket-143",
+      "reason": "Detailed inventory remains owned by [#143](https://github.com/majedsiefalnasr/ultimate-packages/issues/143). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styled",
+      "batch": "ticket-145",
+      "reason": "Detailed inventory remains owned by [#145](https://github.com/majedsiefalnasr/ultimate-packages/issues/145). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     }
   ],
   "aliases": [
@@ -370,7 +418,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Controlled modal dialog with header, footer, close button, Escape and mask dismissal, optional scroll lock, z-index stacking, enter and leave motion hooks and focus restore, rendered into a portal.",
-      "surface": "UDialog is an Options API component (the only family component with a setup() function, used for useId) rendered through UPortal with the appendTo prop forwarded to it. Barrel exports: UDialog and createBaseDialog; dialogStyleModule and DialogClassesParams are exported from dialog-style.ts but not re-exported. componentName dialog; Aura registry key dialog. Declared emits: update:visible, show, hide and after-hide, declared at Dialog.vue line 117 and emitted at lines 189 (show), 211 (hide) and 220 (after-hide); close() only emits update:visible false, so visibility is controlled by the parent. Props and defaults: visible = false, header = null, footer = null, modal = true, closable = true, closeOnEscape = true, dismissableMask = false, blockScroll = false, baseZIndex = 0, autoZIndex = true, role = \"dialog\", position = \"center\", appendTo = \"body\", ariaCloseLabel = \"Close\". There is no draggable or maximizable support (no draggable or maximizable) in the component. The focus trap directive is disabled when modal is false; scroll lock is registered on enter and unregistered on after-leave and unmount when modal or blockScroll is set. The z-index entry (Z_INDEX_KEYS.modal) is set on enter when autoZIndex and cleared on after-leave and on unmount. Escape is registered through createGlobalEscapeKeyMixin with the DIALOG priority and a display-order mixin (group dialog) shares the Escape registry with drawer, popover and confirm-popup. Mask dismissal needs dismissableMask and modal and requires mouse-down and the event target to be the mask. aria-labelledby is set only when header is truthy (the title span receives the id ${dialogId}_header built from useId). Focus search order footer, header, content, then the close button on after-enter; focus returns to the previously focused element on leave. onBeforeLeave is an empty handler. The footer renders when the footer prop or the footer slot is present. The metadata record packages/component-metadata/src/records/dialog.ts cites lines 118, 177, 199 and 208 of Dialog.vue, which differ from the current lines 117, 189, 211 and 220 (the record cites lines 118, 177, 199 and 208); its event facts list update:visible, show and hide and omit after-hide, although the source declares and emits after-hide. dialog-style.ts is a typed StyleModule that combines the uix-styles dialog stylesheet with a local mask rule; the class u-overlay-mask (applied when modal) and u-dialog-close-button have no CSS rule in either stylesheet. dialog.api.mdx is a generated API page and is excluded as supporting documentation. Foundation imports: vue-core base, overlay, escape, focus-trap, zindex, scroll-lock, motion and icons; uix-utils escape and dom; uix-styles dialog; ripple.",
+      "surface": "UDialog is an Options API component (the only family component with a setup() function, used for useId) rendered through UPortal with the appendTo prop forwarded to it. Barrel exports: UDialog and createBaseDialog; dialogStyleModule and DialogClassesParams are exported from dialog-style.ts but not re-exported. componentName dialog; Aura registry key dialog. Declared emits: update:visible, show, hide and after-hide, declared at Dialog.vue line 117 and emitted at lines 189 (show), 211 (hide) and 220 (after-hide); close() only emits update:visible false, so visibility is controlled by the parent. Props and defaults: visible = false, header = null, footer = null, modal = true, closable = true, closeOnEscape = true, dismissableMask = false, blockScroll = false, baseZIndex = 0, autoZIndex = true, role = \"dialog\", position = \"center\", appendTo = \"body\", ariaCloseLabel = \"Close\". There is no draggable or maximizable support (no draggable or maximizable) in the component. The focus trap directive is disabled when modal is false; scroll lock is registered on enter and unregistered on after-leave and unmount when modal or blockScroll is set. The z-index entry (Z_INDEX_KEYS.modal) is set on enter when autoZIndex and cleared on after-leave and on unmount. Escape is registered through createGlobalEscapeKeyMixin with the DIALOG priority and a display-order mixin (group dialog) shares the Escape registry with drawer, popover and confirm-popup. Mask dismissal needs dismissableMask and modal and requires mouse-down and the event target to be the mask. aria-labelledby is set only when header is truthy (the title span receives the id ${dialogId}_header built from useId). Focus search order footer, header, content, then the close button on after-enter; focus returns to the previously focused element on leave. onBeforeLeave is an empty handler. The footer renders when the footer prop or the footer slot is present. The metadata record packages/component-metadata/src/records/dialog.ts cites lines 118, 177, 199 and 208 of Dialog.vue, which differ from the current lines 117, 189, 211 and 220 (the record cites lines 118, 177, 199 and 208); its event facts list update:visible, show and hide and omit after-hide, although the source declares and emits after-hide. dialog-style.ts is a typed StyleModule that combines the uix-styles dialog stylesheet with a local mask rule; the class u-overlay-mask (applied when modal) and u-dialog-close-button have no CSS rule in either stylesheet. dialog.api.mdx is a generated API page and is excluded as supporting documentation. Foundation imports: vue-core base, overlay, escape, focus-trap, zindex, scroll-lock, motion and icons; uix-utils escape and dom; uix-styles dialog; ripple. The base factory also contributes unstyled, dt, pt and ptOptions; the template binds no pass-through section. Metadata: DIALOG_METADATA.",
       "files": [
         "packages/vue/src/dialog/BaseDialog.ts",
         "packages/vue/src/dialog/Dialog.vue",
@@ -444,16 +492,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -465,7 +515,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Controlled edge-anchored panel with header, close button, Escape and mask dismissal and a focus trap, rendered into a portal without leave motion.",
-      "surface": "UDrawer is an Options API component rendered through UPortal with the appendTo prop forwarded to it. Barrel exports: UDrawer and createBaseDrawer; drawerStyleModule and DrawerClassesParams are exported from drawer-style.ts but not re-exported. componentName drawer; Aura registry key drawer. Declared emits: update:visible, show and hide; show and hide are emitted only by the visible watcher, so mount with visible true does not emit show. Props and defaults: visible = false, header = null, position = \"left\", modal = true, dismissible = true, closable = true, closeOnEscape = true, appendTo = \"body\", ariaCloseLabel = \"Close\". modal is read only by the mask-click dismissal condition: the mask is always rendered and the focus trap is always enabled whatever modal is. Escape reaches close() through two paths: the global Escape mixin (SIDEBAR priority, display-order group sidebar, sharing the Escape registry) and a root keydown handler that checks event.code. The root has role complementary and no aria-labelledby or id on the title; the footer renders only for the footer slot (there is no footer prop). There is no scroll lock, no motion hook and no leave transition: hiding removes the mask immediately. The ZIndex entry is not reverted on hide: z-index is set (Z_INDEX_KEYS.modal) after show and cleared only on unmount, when the mask ref is still present. drawer-style.ts is an untyped style module; u-drawer-close-button has no CSS rule. This family has no @ultimate/uix-styles entry and keeps its css locally.",
+      "surface": "UDrawer is an Options API component rendered through UPortal with the appendTo prop forwarded to it. Barrel exports: UDrawer and createBaseDrawer; drawerStyleModule and DrawerClassesParams are exported from drawer-style.ts but not re-exported. componentName drawer; Aura registry key drawer. Declared emits: update:visible, show and hide; show and hide are emitted only by the visible watcher, so mount with visible true does not emit show. Props and defaults: visible = false, header = null, position = \"left\", modal = true, dismissible = true, closable = true, closeOnEscape = true, appendTo = \"body\", ariaCloseLabel = \"Close\". modal is read only by the mask-click dismissal condition: the mask is always rendered and the focus trap is always enabled whatever modal is. Escape reaches close() through two paths: the global Escape mixin (SIDEBAR priority, display-order group sidebar, sharing the Escape registry) and a root keydown handler that checks event.code. The root has role complementary and no aria-labelledby or id on the title; the footer renders only for the footer slot (there is no footer prop). There is no scroll lock, no motion hook and no leave transition: hiding removes the mask immediately. The ZIndex entry is not reverted on hide: z-index is set (Z_INDEX_KEYS.modal) from mounted() when visible and on the next tick after visible turns true, and cleared only on unmount, when the mask ref is still present. Source observation (not exercised in a browser): with the default appendTo body, UPortal renders its content only after its own mount, so the mounted() call finds no mask ref and an initially visible drawer gets no z-index entry. drawer-style.ts is an untyped style module; u-drawer-close-button has no CSS rule. This family has no @ultimate/uix-styles entry and keeps its css locally. The base factory also contributes unstyled, dt, pt and ptOptions; the template binds no pass-through section. Metadata: DRAWER_METADATA.",
       "files": [
         "packages/vue/src/drawer/BaseDrawer.ts",
         "packages/vue/src/drawer/Drawer.vue",
@@ -510,6 +560,10 @@
         {
           "path": "packages/vue/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/vue-core/src/overlay/portal.ts",
+          "contains": "if (!mounted.value) return null;"
         }
       ],
       "relationships": [
@@ -522,7 +576,8 @@
         "package.ultimate.vue-core.icons",
         "package.ultimate.themes.presets",
         "package.ultimate.uix-utils.escape",
-        "package.ultimate.vue.ripple"
+        "package.ultimate.vue.ripple",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -530,16 +585,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -551,7 +608,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Imperatively opened floating panel positioned under a trigger element, dismissed by outside click, resize or Escape, rendered into a portal.",
-      "surface": "UPopover is an Options API component rendered through UPortal with the appendTo prop forwarded to it. Barrel exports: only UPopover; createBasePopover is exported from BasePopover.ts but is not re-exported by the family barrel (so it is also absent from the package root and the ./popover subpath), and popoverStyleModule is exported from popover-style.ts but not re-exported. componentName popover; Aura registry key popover. Declared emits: show and hide. There is no visible prop: visibility is internal state (visible and render) driven by the imperative methods toggle, show, hide and align. Component options also declare target, selfClick, documentClickListener and windowResizeListener fields. Props and defaults: dismissable = true, appendTo = \"body\". The document click and window resize listeners are bound in show and removed in hide and on unmount. dismissable false returns before selfClick is reset, and dismissable gates only the document click handler: resize always hides. Escape hides regardless of dismissable (OVERLAY_PANEL priority, display-order group overlay-panel, sharing the Escape registry). The panel has role dialog and aria-modal bound to visible. Each align call pushes a new ZIndex entry (Z_INDEX_KEYS.overlay) because align runs after show and again from updated() while visible; the ZIndex entry is not reverted on hide and the unmount clear receives a null content ref once hidden. popover-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally.",
+      "surface": "UPopover is an Options API component rendered through UPortal with the appendTo prop forwarded to it. Barrel exports: only UPopover; createBasePopover is exported from BasePopover.ts but is not re-exported by the family barrel (so it is also absent from the package root and the ./popover subpath), and popoverStyleModule is exported from popover-style.ts but not re-exported. componentName popover; Aura registry key popover. Declared emits: show and hide. There is no visible prop: visibility is internal state (visible and render) driven by the imperative methods toggle, show, hide and align. Component options also declare target, selfClick, documentClickListener and windowResizeListener fields. Props and defaults: dismissable = true, appendTo = \"body\". The document click and window resize listeners are bound in show and removed in hide and on unmount. dismissable false returns before selfClick is reset, and dismissable gates only the document click handler: resize always hides. Escape hides regardless of dismissable (OVERLAY_PANEL priority, display-order group overlay-panel, sharing the Escape registry). The panel has role dialog and aria-modal bound to visible. Each align call pushes a new ZIndex entry (Z_INDEX_KEYS.overlay); align runs on the next tick after show, and updated() calls it again only if the component itself re-renders while visible (the source comment states that show and hide do not trigger updated()); the ZIndex entry is not reverted on hide and the unmount clear receives a null content ref once hidden. popover-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally. The base factory also contributes unstyled, dt, pt and ptOptions; the template binds no pass-through section. Metadata: POPOVER_METADATA.",
       "files": [
         "packages/vue/src/popover/BasePopover.ts",
         "packages/vue/src/popover/Popover.vue",
@@ -600,7 +657,8 @@
         "package.ultimate.vue-core.escape",
         "package.ultimate.vue-core.zindex",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-utils.escape"
+        "package.ultimate.uix-utils.escape",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -608,16 +666,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -629,7 +689,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Confirmation dialog that listens on the confirmation event bus and renders accept and reject buttons inside a UDialog.",
-      "surface": "UConfirmDialog is an Options API component that renders a UDialog (imported from ../dialog/Dialog.vue) with role alertdialog; class is passed to UDialog whose template root is UPortal. Barrel exports: only UConfirmDialog; createBaseConfirmDialog is exported from BaseConfirmDialog.ts but is not re-exported, and confirmDialogStyleModule is not re-exported. componentName confirmdialog differs from the family directory confirm-dialog; Aura registry key confirmdialog. Prop and default: group = undefined. No emits are declared. The component subscribes to confirmationEventBus confirm and close events in mounted and unsubscribes both in beforeUnmount; a confirm event is accepted when options.key equal to the group prop (undefined matches undefined). header, modal and closeOnEscape come from the confirmation options (modal and closeOnEscape default to true). Labels default to \"No\" and \"Yes\" and each button is hidden when rejectVisible or acceptVisible is false. Dismissal through Escape, mask or the close button hides without calling reject; only the reject button calls the reject callback. dismissableMask, appendTo, blockScroll, closable and footer are not forwarded to the dialog. The icon element applies cx('icon') only when the confirmation has an icon. confirm-dialog-style.ts is an untyped style module; u-confirmdialog has no rule in its stylesheet. This family has no @ultimate/uix-styles entry and keeps its css locally.",
+      "surface": "UConfirmDialog is an Options API component that renders a UDialog (imported from ../dialog/Dialog.vue) with role alertdialog; class is passed to UDialog whose template root is UPortal. Barrel exports: only UConfirmDialog; createBaseConfirmDialog is exported from BaseConfirmDialog.ts but is not re-exported, and confirmDialogStyleModule is not re-exported. componentName confirmdialog differs from the family directory confirm-dialog; Aura registry key confirmdialog. Prop and default: group = undefined. No emits are declared. The component subscribes to confirmationEventBus confirm and close events in mounted and unsubscribes both in beforeUnmount; a confirm event is accepted when options.key equal to the group prop (undefined matches undefined). header, modal and closeOnEscape come from the confirmation options (modal and closeOnEscape default to true). Labels default to \"No\" and \"Yes\" and each button is hidden when rejectVisible or acceptVisible is false. Dismissal through Escape or the close button hides without calling reject, and a mask click does not dismiss because dismissableMask is not forwarded and defaults to false; only the reject button calls the reject callback. dismissableMask, appendTo, blockScroll, closable and footer are not forwarded to the dialog. The icon element applies cx('icon') only when the confirmation has an icon. confirm-dialog-style.ts is an untyped style module; u-confirmdialog has no rule in its stylesheet. This family has no @ultimate/uix-styles entry and keeps its css locally. The base factory also contributes unstyled, dt, pt and ptOptions; the template binds no pass-through section. Source observation (not exercised in a browser): the class is passed to UDialog, whose root is UPortal, which applies no attributes, so the u-confirmdialog class does not reach the DOM. Metadata: CONFIRM_DIALOG_METADATA.",
       "files": [
         "packages/vue/src/confirm-dialog/BaseConfirmDialog.ts",
         "packages/vue/src/confirm-dialog/ConfirmDialog.vue",
@@ -672,7 +732,8 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.service",
         "package.ultimate.themes.presets",
-        "package.ultimate.vue.dialog"
+        "package.ultimate.vue.dialog",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -680,16 +741,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -701,7 +764,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Confirmation popup that listens on the confirmation event bus and renders a panel anchored to the confirmation target with accept and reject buttons.",
-      "surface": "UConfirmPopup is an Options API component rendered through UPortal (v-if confirmation, no appendTo). Barrel exports: only UConfirmPopup; createBaseConfirmPopup and confirmPopupStyleModule are not re-exported. componentName confirmpopup differs from the family directory confirm-popup; Aura registry key confirmpopup. Prop and default: group = undefined. No emits are declared. The component subscribes to confirmationEventBus confirm and close events in mounted and unsubscribes both in beforeUnmount; a confirm event is accepted when options.key equal to the group prop. Escape calls reject (OVERLAY_PANEL priority, display-order group overlay-panel, sharing the Escape registry). The outside click and resize hide without calling reject; the document click and window resize listeners are bound after the confirmation is positioned and removed in hide and on unmount. Accept and reject return focus to the target. Panel role alertdialog without aria-modal or labelling. The ZIndex entry is not reverted on hide: the overlay z-index is set in align and cleared only on unmount, when the content ref is null once hidden. confirm-popup-style.ts is an untyped style module; u-confirmpopup-message has no CSS rule. This family has no @ultimate/uix-styles entry and keeps its css locally.",
+      "surface": "UConfirmPopup is an Options API component rendered through UPortal (v-if confirmation, no appendTo). Barrel exports: only UConfirmPopup; createBaseConfirmPopup and confirmPopupStyleModule are not re-exported. componentName confirmpopup differs from the family directory confirm-popup; Aura registry key confirmpopup. Prop and default: group = undefined. No emits are declared. The component subscribes to confirmationEventBus confirm and close events in mounted and unsubscribes both in beforeUnmount; a confirm event is accepted when options.key equal to the group prop. Escape calls reject (OVERLAY_PANEL priority, display-order group overlay-panel, sharing the Escape registry). The outside click and resize hide without calling reject; the document click and window resize listeners are bound after the confirmation is positioned and removed in hide and on unmount. Accept and reject return focus to the target. Panel role alertdialog without aria-modal or labelling. The ZIndex entry is not reverted on hide: the overlay z-index is set in align and cleared only on unmount, when the content ref is null once hidden. confirm-popup-style.ts is an untyped style module; u-confirmpopup-message has no CSS rule. This family has no @ultimate/uix-styles entry and keeps its css locally. The base factory also contributes unstyled, dt, pt and ptOptions; the template binds no pass-through section. Metadata: CONFIRM_POPUP_METADATA.",
       "files": [
         "packages/vue/src/confirm-popup/BaseConfirmPopup.ts",
         "packages/vue/src/confirm-popup/ConfirmPopup.vue",
@@ -747,7 +810,8 @@
         "package.ultimate.vue-core.zindex",
         "package.ultimate.vue-core.service",
         "package.ultimate.themes.presets",
-        "package.ultimate.uix-utils.escape"
+        "package.ultimate.uix-utils.escape",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -755,16 +819,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -776,7 +842,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Host component that listens on the dialog event bus and renders one UDialog per opened dialog reference with the requested content component.",
-      "surface": "UDynamicDialog is an Options API host component with no props and no emits. Barrel exports: only UDynamicDialog; createBaseDynamicDialog and dynamicDialogStyleModule are not re-exported. componentName dynamic-dialog. No Aura registry key exists for dynamic-dialog and no preset file exists for it. It subscribes to dialogEventBus open and close events in mounted and unsubscribes in beforeUnmount, keeps instances in data and filters by toRaw identity on close. It renders one UDialog per instance with visible fixed to true; only header, modal, closeOnEscape and inputValues are forwarded from instance.options (footer, position, dismissableMask, closable, blockScroll, appendTo and data are not). A dialog visibility change calls instance.close(). dynamic-dialog-style.ts is an untyped style module with empty css; cx('root') is never called and u-dynamic-dialog has no CSS rule. This family has no @ultimate/uix-styles entry and keeps its css locally.",
+      "surface": "UDynamicDialog is an Options API host component that declares no props of its own and no emits; the base factory contributes unstyled, dt, pt and ptOptions, and the template binds no pass-through section. Barrel exports: only UDynamicDialog; createBaseDynamicDialog and dynamicDialogStyleModule are not re-exported. componentName dynamic-dialog. No Aura registry key exists for dynamic-dialog and no preset file exists for it. It subscribes to dialogEventBus open and close events in mounted and unsubscribes in beforeUnmount, keeps instances in data and filters by toRaw identity on close. It renders one UDialog per instance with visible fixed to true; only header, modal, closeOnEscape and inputValues are forwarded from instance.options (footer, position, dismissableMask, closable, blockScroll, appendTo and data are not). A dialog visibility change calls instance.close(). dynamic-dialog-style.ts is an untyped style module with empty css; cx('root') is never called and u-dynamic-dialog has no CSS rule. This family has no @ultimate/uix-styles entry and keeps its css locally. Source observation (not exercised in a browser): a closed instance is removed from the list, so its UDialog unmounts without running the leave hooks; scroll lock and z-index are released in beforeUnmount, but focus is not restored and hide and after-hide do not fire on the inner dialog. Metadata: DYNAMIC_DIALOG_METADATA.",
       "files": [
         "packages/vue/src/dynamic-dialog/BaseDynamicDialog.ts",
         "packages/vue/src/dynamic-dialog/DynamicDialog.vue",
@@ -818,7 +884,8 @@
         "package.ultimate.vue.dynamic-dialog",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.service",
-        "package.ultimate.vue.dialog"
+        "package.ultimate.vue.dialog",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -826,16 +893,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -847,7 +916,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Directive that shows a body-appended tooltip panel for the host element on hover or focus with optional delays, HTML content and auto-hide control.",
-      "surface": "v-tooltip is a directive (no component, no plugin install): tooltipDirective is created with createDirective and has mounted, updated and unmounted hooks. Barrel exports: tooltipDirective and type TooltipBindingValue; tooltipStyleModule is not re-exported. The binding is a string or an object with value, disabled, escape, class, fitContent, id, showDelay, hideDelay, autoHide, event, position, pt, ptOptions, unstyled and dt; the .focus, .top, .bottom, .left and .right modifiers set event and position. The panel has role=tooltip, an arrow and a text section and is linked to the host through aria-describedby. Placement uses alignTooltip from uix-utils. Escape on the host hides the panel. escape false assigns innerHTML; otherwise textContent is used. Aura registry key tooltip. tooltip-style.ts is a typed StyleModule over the uix-styles tooltip stylesheet. Metadata: TOOLTIP_METADATA.",
+      "surface": "v-tooltip is a directive (no component, no plugin install): tooltipDirective is created with createDirective and has mounted, updated and unmounted hooks. Barrel exports: tooltipDirective and type TooltipBindingValue; tooltipStyleModule is not re-exported. The binding is a string or an object with value, disabled, escape, class, fitContent, id, showDelay, hideDelay, autoHide, event, position, pt, ptOptions, unstyled and dt; the .focus, .top, .bottom, .left and .right modifiers set event and position. The panel has role=tooltip, an arrow and a text section and is linked to the host through aria-describedby. Placement uses alignTooltip from uix-utils. Escape on the host hides the panel. escape false assigns innerHTML; otherwise textContent is used. Aura registry key tooltip. tooltip-style.ts is a typed StyleModule over the uix-styles tooltip stylesheet. Metadata: TOOLTIP_METADATA. The dt binding option is applied through createScopedTheme from @ultimate/uix-styled. Binding defaults: escape = true, fitContent = true, autoHide = true, showDelay = 0, hideDelay = 0, event \"both\" (\"focus\" with the .focus modifier) and position \"right\"; the string shorthand sets value, and an option passed as undefined keeps the default. updated rebinds only when the normalized binding changes. Scheduling a show or a hide clears both timers, and showTooltip removes an open panel before creating one. autoHide false keeps the panel while the pointer is over it. The panel takes the arrow and text classes from tooltipStyleModule.classes and adds the u-tooltip-<side> class for the resolved side. No resize or scroll handling.",
       "files": [
         "packages/vue/src/tooltip/index.ts",
         "packages/vue/src/tooltip/tooltip-style.ts",
@@ -907,24 +976,27 @@
         "package.ultimate.component-metadata.records",
         "package.ultimate.uix-utils.dom",
         "package.ultimate.uix-utils.uuid",
-        "package.ultimate.uix-styles.tooltip"
+        "package.ultimate.uix-styles.tooltip",
+        "package.ultimate.uix-styled"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
+          "behavior": "The directive, its binding options and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -936,7 +1008,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Event-bus driven stack of timed toast messages grouped by an optional group key and positioned by a style class.",
-      "surface": "UToast is an Options API component with inheritAttrs false; $attrs and the root pass-through are merged onto the container. Barrel exports: UToast and createBaseToast. Props: group, position, life (3000), appendTo ('self'), baseZIndex (0), autoZIndex and breakpoints. Messages come from toastEventBus (add, remove, remove-all, filtered by group). A timer starts only for a truthy duration; hover pauses it and leaving resumes the remaining time. Slots: #message replaces the text and keeps the close button; #container replaces the whole message. transition-group provides motion, and the z-index (from 1100 when baseZIndex is 0) is cleared after the last leave. Style: shared @ultimate/uix-styles/toast CSS plus local class slots. Aura registry key: toast.",
+      "surface": "UToast is an Options API component with inheritAttrs false; $attrs and the root pass-through are merged onto the container. Barrel exports: UToast and createBaseToast. Props: group, position, life (3000), appendTo ('self'), baseZIndex (0), autoZIndex and breakpoints. Messages come from toastEventBus: add is filtered by group, remove matches the generated id, and remove-all clears every container regardless of group. A timer starts only for a truthy duration; hover pauses it and leaving resumes the remaining time. Slots: #message replaces the text and keeps the close button; #container replaces the whole message. transition-group provides motion, and the z-index (from 1100 when baseZIndex is 0) is cleared after the last leave. Props and defaults: group = null, position = \"top-right\", life = 3000, appendTo = \"self\", baseZIndex = 0, autoZIndex = true. It is rendered through UPortal with the appendTo prop forwarded to it. A module-level counter nextId gives each message its id. Style: shared @ultimate/uix-styles/toast CSS plus local class slots; position: fixed and z-index 1200 come from that stylesheet. Root and message class resolvers return joined strings. toast-style.ts is an untyped style module that exports toastStyleModule, which the barrel does not re-export. componentName toast; Aura registry key toast. Pass-through sections are root, message, messageContent, messageText, summary, detail and closeButton. No emits are declared. Metadata: TOAST_METADATA. Its z-index comes from ZIndex in uix-utils. Calling remove(message) with the original options object removes nothing, because only entries carrying the generated id match.",
       "files": [
         "packages/vue/src/toast/BaseToast.ts",
         "packages/vue/src/toast/Toast.vue",
@@ -987,7 +1059,11 @@
         "package.ultimate.vue.toast",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.service",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.toast",
+        "package.ultimate.vue-core.overlay",
+        "package.ultimate.uix-utils",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -995,16 +1071,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1016,7 +1094,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Inline severity message with optional close button, optional automatic dismissal and default severity icons.",
-      "surface": "UMessage is an Options API component with inheritAttrs false; attributes reach the root through ptmi(\"root\"). Barrel exports: UMessage and createBaseMessage. Declared emits: close with { originalEvent }, emitted by the close button and the container closeCallback. Props: severity = \"info\", closable = false, life = null, icon, closeIcon, closeAriaLabel = \"Close\", plus the inherited pt, ptOptions, unstyled and dt. life is read once on mount; timer dismissal does not emit close. Slots: default, container (closeCallback), icon and closeicon. The root has role=alert, aria-live=assertive, aria-atomic=true and is wrapped in <transition name=\"u-message\" appear>. Default icon classes map info, success, warn and error. Style module message-style.ts imports @ultimate/uix-styles/message.",
+      "surface": "UMessage is an Options API component with inheritAttrs false; attributes reach the root through ptmi(\"root\"). Barrel exports: UMessage and createBaseMessage. Declared emits: close with { originalEvent }, emitted by the close button and the container closeCallback. Props: severity = \"info\", closable = false, life = null, icon = undefined, closeIcon = undefined, closeAriaLabel = \"Close\", plus the inherited pt, ptOptions, unstyled and dt. life is read once on mount; timer dismissal does not emit close. Slots: default, container (closeCallback), icon and closeicon. The root has role=alert, aria-live=assertive, aria-atomic=true and is wrapped in <transition name=\"u-message\" appear>. Default icon classes map info, success, warn and error. message-style.ts is an untyped style module that imports @ultimate/uix-styles/message. message-style.ts exports messageStyleModule, which the barrel does not re-export. Uses componentName message and Aura registry key message. Metadata: MESSAGE_METADATA. secondary and contrast severities have no default icon.",
       "files": [
         "packages/vue/src/message/BaseMessage.ts",
         "packages/vue/src/message/Message.vue",
@@ -1062,7 +1140,9 @@
       "relationships": [
         "package.ultimate.vue.message",
         "package.ultimate.vue-core.base",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.message",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1070,16 +1150,18 @@
           "behavior": "Component, declared props and shared-style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1091,7 +1173,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Compact inline severity message with a default severity icon and a default slot.",
-      "surface": "UInlineMessage is an Options API component with inheritAttrs false with no $attrs binding. Barrel exports: UInlineMessage and createBaseInlineMessage; inlineMessageStyleModule is not re-exported. componentName inlinemessage differs from the family directory inline-message; Aura registry key inlinemessage. Props and defaults: severity = \"error\", icon = undefined. No emits, timers or close button. The default icon map is identical to UMessage; secondary and contrast severities have no default icon. role alert with aria-live polite. inline-message-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally.",
+      "surface": "UInlineMessage is an Options API component with inheritAttrs false with no $attrs binding, so attributes such as class are not applied to the root; the inherited pt and ptOptions are accepted but the template binds no pass-through section. Barrel exports: UInlineMessage and createBaseInlineMessage; inlineMessageStyleModule is not re-exported. componentName inlinemessage differs from the family directory inline-message; Aura registry key inlinemessage. Props and defaults: severity = \"error\", icon = undefined. No emits, timers or close button. The default icon map is identical to UMessage; secondary and contrast severities have no default icon. role alert with aria-live polite. inline-message-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally. Metadata: INLINE_MESSAGE_METADATA.",
       "files": [
         "packages/vue/src/inline-message/BaseInlineMessage.ts",
         "packages/vue/src/inline-message/InlineMessage.vue",
@@ -1137,7 +1219,8 @@
       "relationships": [
         "package.ultimate.vue.inline-message",
         "package.ultimate.vue-core.base",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1145,16 +1228,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1166,7 +1251,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Wrapper that overlays its content with a blocking mask, optionally fixed to the document with scroll lock and z-index stacking.",
-      "surface": "UBlockUI is an Options API component with inheritAttrs false with no $attrs binding. Barrel exports: UBlockUI and createBaseBlockUI; blockUiStyleModule and BlockUIMaskParams are exported from block-ui-style.ts but not re-exported. componentName blockui differs from the family directory block-ui; Aura registry key blockui. Declared emits: blocked and unblocked. Props and defaults: blocked = false, fullScreen = false, baseZIndex = 0, autoZIndex = true. A module-level counter instanceCount builds the scroll lock id per instance. blocked at mount runs block() and emits blocked; the blocked watcher calls block() and unblock(). block() registers the scroll lock when fullScreen and sets the z-index after nextTick when autoZIndex, the z-index key is the string literal \"modal\"; unblock() clears the z-index while the mask is still rendered and clearZIndex is not gated by autoZIndex. unmount while blocked emits no unblocked. The root has aria-busy bound to blocked; the mask has no role or aria-hidden. The fullScreen mask is positioned fixed by the document rule; the stylesheet gives the mask position fixed, then absolute in a later rule, then fixed again only for the document variant. block-ui-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally.",
+      "surface": "UBlockUI is an Options API component with inheritAttrs false; attributes reach the root through ptmi(\"root\") and the mask takes ptm(\"mask\"). Public methods are block(), unblock() and getElement(); the mask and aria-busy follow an internal state driven by both blocked and those methods. With fullScreen, blocking also blurs the focused element and unblocking restores focus to it. Barrel exports: UBlockUI and createBaseBlockUI; blockUiStyleModule and BlockUIMaskParams are exported from block-ui-style.ts but not re-exported. componentName blockui differs from the family directory block-ui; Aura registry key blockui. Declared emits: blocked and unblocked. Props and defaults: blocked = false, fullScreen = false, baseZIndex = 0, autoZIndex = true. A module-level counter instanceCount builds the scroll lock id per instance. blocked at mount runs block() and emits blocked; the blocked watcher calls block() and unblock(). block() registers the scroll lock when fullScreen and sets the z-index after nextTick when autoZIndex, the z-index key is the string literal \"modal\"; unblock() releases the scroll lock and starts the leave animation; removeMask() clears the z-index once the animation ends (or after a 300 ms fallback) and then emits unblocked, and clearZIndex is not gated by autoZIndex. unmount while blocked emits no unblocked. The root has aria-busy bound to that internal state; the mask has no role or aria-hidden. The fullScreen mask is positioned fixed by the document rule; the stylesheet gives the mask position fixed, then absolute in a later rule, then fixed again only for the document variant. block-ui-style.ts is an untyped style module. This family has no @ultimate/uix-styles entry and keeps its css locally. Metadata: BLOCK_UI_METADATA. The u-overlay-mask-enter-active and u-overlay-mask-leave-active motion classes have no rule in block-ui-style.ts; they come from the shared base styles.",
       "files": [
         "packages/vue/src/block-ui/BaseBlockUI.ts",
         "packages/vue/src/block-ui/BlockUI.vue",
@@ -1194,7 +1279,7 @@
         },
         {
           "path": "packages/vue/src/block-ui/BlockUI.vue",
-          "contains": ":aria-busy=\"blocked\""
+          "contains": ":aria-busy=\"isBlocked\""
         },
         {
           "path": "packages/vue/src/index.ts",
@@ -1211,6 +1296,10 @@
         {
           "path": "packages/vue/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": "packages/vue/src/block-ui/BlockUI.vue",
+          "contains": "v-bind=\"ptmi('root')\""
         }
       ],
       "relationships": [
@@ -1218,7 +1307,8 @@
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.zindex",
         "package.ultimate.vue-core.scroll-lock",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1226,16 +1316,18 @@
           "behavior": "Component, declared props and local style module exist in source with a colocated spec; source inspection is not a passing test."
         },
         {
-          "state": "not-run",
-          "behavior": "Bounded Vue product specs for the overlay and notification families were not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/",
-          "outcome": "not-run",
-          "revision": "ce6cb351653cbbb19cc0b0246942082dd0aff73d",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); no product or host repair attempted; presence of spec files is not pass evidence."
+          "state": "verified",
+          "behavior": "The bounded Vue product specs for the overlay and notification families passed in one local run.",
+          "run": "docs/inventory/vue-overlays-notifications/product-run.json",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  11 passed (11)\nTests  123 passed (123)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/vue test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
