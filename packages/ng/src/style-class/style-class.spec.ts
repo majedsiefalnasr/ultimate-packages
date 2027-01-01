@@ -445,10 +445,13 @@ describe("UStyleClass", () => {
       document.body.classList.remove("open");
     });
 
-    it.each(["window", "document"])("ignores a click when the target is %s", (selector) => {
-      const root = clickHost(selector);
-      expect(openIds(root)).toEqual([]);
-      expect(document.documentElement.classList.contains("open")).toBe(false);
+    it.each(["window", "document"])("does not treat %s as a CSS selector", (selector) => {
+      // A `<window>` or `<document>` element would match if the keyword were queried.
+      const decoy = document.body.appendChild(document.createElement(selector));
+
+      expect(openIds(clickHost(selector))).toEqual([]);
+      expect(decoy.classList.contains("open")).toBe(false);
+      decoy.remove();
     });
   });
 });

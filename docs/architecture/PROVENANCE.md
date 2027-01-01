@@ -1135,6 +1135,8 @@ Ticket #272 (spec #167) closes the Steps Phase 4 gap rows against the pinned ora
 
 Ticket #273 (spec #167) adds `resizeSelector` to the Angular and Vue StyleClass directives. The row-by-row record is `docs/architecture/research/phase4/batch7/styleclass-ticket-273.md`; the frozen report `styleclass.md` is unchanged. React has no production change.
 
+Ticket #345 makes both directives resolve `selector` with `getTargetElement` from `@ultimate/uix-utils/dom`, as both upstream directives do with its `@primeuix/utils` counterpart, so the classes below do not change.
+
 | File                                          | Class (ADR-064)  | Comparison                                                                                                                                                       |
 | --------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/ng/src/style-class/style-class.ts`  | COPY (`adapted`) | `primeng-21.1.9:packages/primeng/src/styleclass/styleclass.ts`: same enter, leave, bind and unbind structure and the same outside-click and resize control flow. |
