@@ -1,7 +1,7 @@
 <template>
   <div ref="container" :class="cx('root')" :aria-busy="isBlocked" v-bind="ptmi('root')">
     <slot />
-    <Teleport to="body" :disabled="!(fullScreen && isMounted)">
+    <Teleport to="body" :disabled="!(fullScreen && canTeleport)">
       <div
         v-if="visible"
         ref="mask"
@@ -50,7 +50,7 @@ export default {
   inheritAttrs: false,
   emits: ["blocked", "unblocked"],
   data() {
-    return { isBlocked: this.blocked, visible: this.blocked, leaving: false, isMounted: false };
+    return { isBlocked: this.blocked, visible: this.blocked, leaving: false, canTeleport: false };
   },
   created() {
     this.lockId = `u-block-ui-${++instanceCount}`;
@@ -61,8 +61,15 @@ export default {
     this.stopListening = undefined;
   },
   mounted() {
-    this.isMounted = true;
+    this.canTeleport = true;
     if (this.blocked) this.block();
+  },
+  // Under <KeepAlive> a teleported mask would stay on `body` over the next view.
+  activated() {
+    this.canTeleport = true;
+  },
+  deactivated() {
+    this.canTeleport = false;
   },
   beforeUnmount() {
     this.clearLeave();

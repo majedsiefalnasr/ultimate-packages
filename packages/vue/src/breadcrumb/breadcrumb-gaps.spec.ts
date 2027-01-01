@@ -97,6 +97,17 @@ describe("UBreadcrumb Phase 4 gap rows (#249)", () => {
     expect(push).toHaveBeenCalledWith(to);
   });
 
+  it("row 12: a route the router cannot resolve keeps the # fallback (#346)", () => {
+    const resolve = vi.fn(() => {
+      throw new Error('No match for {"name":"missing","params":{}}');
+    });
+    const wrapper = mount(UBreadcrumb, {
+      props: { model: [{ label: "D", to: { name: "missing" } }] },
+      global: { mocks: { $router: { push: vi.fn(), resolve } } },
+    });
+    expect(wrapper.find("a").attributes("href")).toBe("#");
+  });
+
   it("row 14: a hidden last item leaves no trailing separator and moves current", () => {
     const original = window.location.pathname;
     window.history.pushState({}, "", "/category");

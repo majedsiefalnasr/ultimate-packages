@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount } from "@vue/test-utils";
-import { createSSRApp } from "vue";
+import { createSSRApp, defineComponent, h, KeepAlive } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { UBlockUI } from "./index";
 
@@ -219,5 +219,27 @@ describe("UBlockUI unblocked timing (#248)", () => {
     await wrapper.setProps({ blocked: false });
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(seen).toEqual([false]);
+  });
+});
+
+describe("UBlockUI under KeepAlive (#346)", () => {
+  it("takes the full-screen mask off body while the view is deactivated", async () => {
+    const Host = defineComponent({
+      props: { show: Boolean },
+      render() {
+        return h(KeepAlive, null, {
+          default: () => (this.show ? h(UBlockUI, { blocked: true, fullScreen: true }) : null),
+        });
+      },
+    });
+    const wrapper = mount(Host, { props: { show: true }, attachTo: document.body });
+    await wrapper.vm.$nextTick();
+    const onBody = () => document.querySelector("body > .u-blockui-mask");
+    expect(onBody()).not.toBeNull();
+    await wrapper.setProps({ show: false });
+    expect(onBody()).toBeNull();
+    await wrapper.setProps({ show: true });
+    expect(onBody()).not.toBeNull();
+    wrapper.unmount();
   });
 });

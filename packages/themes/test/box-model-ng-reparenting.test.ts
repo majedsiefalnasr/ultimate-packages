@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 
 const NG_SRC = join(__dirname, "..", "..", "ng", "src");
 const SCOPE_KEY = /^(root|overlay|panel|mask|list)$|(Root|Overlay|Mask)$/; // mirrors uix-styled box-model.ts (Amendment A2)
-// Measured on 2026-10-15; a change needs review, not a silent pass.
+// Measured on 2026-10-15, BlockUI append added by #346; a change needs review, not a silent pass.
 const EXPECTED_TEMPLATE_SITES = 15;
 const EXPECTED_BODY_APPENDS = 2;
 

@@ -133,7 +133,13 @@ export default {
       const to = item.to ?? item.routerLink;
       if (typeof to !== "object" || to === null) return to;
       // A named-route object has no `path`; only the router can turn it into one.
-      return to.path ?? this.$router?.resolve(to).href;
+      if (to.path) return to.path;
+      try {
+        return this.$router?.resolve(to).href;
+      } catch {
+        // Unknown route name or missing param: this runs during render, so fall back to "#".
+        return undefined;
+      }
     },
     hrefOf(item) {
       return item.url || this.toOf(item) || "#";
