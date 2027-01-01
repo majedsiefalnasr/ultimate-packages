@@ -387,4 +387,71 @@ describe("UStyleClass", () => {
       }
     );
   });
+
+  describe("selector keywords", () => {
+    @Component({
+      standalone: true,
+      imports: [UStyleClass],
+      template: `
+        <div id="grandparent">
+          <div id="parent">
+            <span id="previous"></span>
+            <button [uStyleClass]="selector" toggleClass="open">
+              <span id="first"></span>
+              <span id="second"></span>
+              <span id="last"></span>
+            </button>
+            <span id="next"></span>
+          </div>
+        </div>
+      `,
+    })
+    class KeywordHost {
+      selector = "";
+    }
+
+    function clickHost(selector: string): HTMLElement {
+      const fixture = TestBed.createComponent(KeywordHost);
+      fixture.componentInstance.selector = selector;
+      fixture.detectChanges();
+      const root: HTMLElement = fixture.nativeElement;
+      root.querySelector("button")!.click();
+      return root;
+    }
+
+    const openIds = (root: HTMLElement) =>
+      Array.from(root.querySelectorAll(".open"), (el) => el.id);
+
+    it.each([
+      ["@first", "first"],
+      ["@last", "last"],
+      ["@child", "first"],
+      ["@child[1]", "second"],
+      ["@prev", "previous"],
+      ["@next", "next"],
+      ["@parent", "parent"],
+      ["@grandparent", "grandparent"],
+    ])("resolves %s relative to the host", (selector, id) => {
+      expect(openIds(clickHost(selector))).toEqual([id]);
+    });
+
+    it("does nothing when @child[n] is out of range", () => {
+      expect(openIds(clickHost("@child[9]"))).toEqual([]);
+    });
+
+    it("resolves body to the document body", () => {
+      clickHost("body");
+      expect(document.body.classList.contains("open")).toBe(true);
+      document.body.classList.remove("open");
+    });
+
+    it.each(["window", "document"])("does not treat %s as a CSS selector", (selector) => {
+      // A `<window>` or `<document>` element would match if the keyword were queried.
+      const decoy = document.body.appendChild(document.createElement(selector));
+
+      expect(openIds(clickHost(selector))).toEqual([]);
+      expect(decoy.classList.contains("open")).toBe(false);
+      decoy.remove();
+    });
+  });
 });

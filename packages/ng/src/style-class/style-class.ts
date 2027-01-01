@@ -7,8 +7,8 @@ import { getTargetElement, isElement } from "@ultimate/uix-utils/dom";
  * source: `StyleClass` is a standalone `@Directive({selector:
  * '[pStyleClass]'})` — a click-driven class-toggle/enter-leave-animation
  * behavior applied to a *trigger* element, acting on a separate *target*
- * element resolved via a `@next`/`@prev`/`@parent`/`@grandparent` selector
- * (or a plain CSS selector) — NOT a standalone visible component, matching
+ * element resolved with `getTargetElement` (keywords such as `@next` or
+ * `@child[n]`, or a plain CSS selector) — NOT a standalone visible component, matching
  * this task's brief to verify StyleClass's real shape before assuming a
  * standard component pattern. Same architectural category as `UKeyFilter`
  * (`packages/ng/src/key-filter/key-filter.ts`): a behavior-only directive
@@ -35,7 +35,7 @@ import { getTargetElement, isElement } from "@ultimate/uix-utils/dom";
 export class UStyleClass implements OnDestroy {
   private readonly el: ElementRef<HTMLElement> = inject(ElementRef);
 
-  /** Selector to define the target element: '@next', '@prev', '@parent', '@grandparent', or a CSS selector. */
+  /** Target element: '@next', '@prev', '@parent', '@grandparent', '@first', '@last', '@child', '@child[n]', 'body', 'window', 'document', or a CSS selector. */
   selector = input<string | undefined>(undefined, { alias: "uStyleClass" });
   /** Style class to add when item begins to get displayed. */
   enterFromClass = input<string>();
@@ -86,20 +86,9 @@ export class UStyleClass implements OnDestroy {
   }
 
   private resolveTarget(): HTMLElement | null {
-    const selector = this.selector();
-    const hostEl = this.el.nativeElement;
-    switch (selector) {
-      case "@next":
-        return hostEl.nextElementSibling as HTMLElement | null;
-      case "@prev":
-        return hostEl.previousElementSibling as HTMLElement | null;
-      case "@parent":
-        return hostEl.parentElement;
-      case "@grandparent":
-        return hostEl.parentElement?.parentElement ?? null;
-      default:
-        return selector ? document.querySelector<HTMLElement>(selector) : null;
-    }
+    const target = getTargetElement(this.selector(), this.el.nativeElement);
+    // `window` and `document` resolve, but have no classes to change.
+    return isElement(target) ? (target as HTMLElement) : null;
   }
 
   private toggle(): void {

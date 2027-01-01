@@ -324,4 +324,66 @@ describe("UStyleClass", () => {
 
     wrapper.unmount();
   });
+
+  describe("selector keywords", () => {
+    function clickHost(selector: string) {
+      const wrapper = mount(
+        {
+          data: () => ({ selector }),
+          template: `
+            <div>
+              <div id="grandparent">
+                <div id="parent">
+                  <span id="previous"></span>
+                  <button v-style-class="{ selector, toggleClass: 'open' }">
+                    <span id="first"></span>
+                    <span id="second"></span>
+                    <span id="last"></span>
+                  </button>
+                  <span id="next"></span>
+                </div>
+              </div>
+            </div>
+          `,
+        },
+        { global: { directives: { "style-class": UStyleClass } } }
+      );
+      (wrapper.find("button").element as HTMLButtonElement).click();
+      const openIds = wrapper.findAll(".open").map((el) => el.element.id);
+      wrapper.unmount();
+      return openIds;
+    }
+
+    it.each([
+      ["@first", "first"],
+      ["@last", "last"],
+      ["@child", "first"],
+      ["@child[1]", "second"],
+      ["@prev", "previous"],
+      ["@next", "next"],
+      ["@parent", "parent"],
+      ["@grandparent", "grandparent"],
+    ])("resolves %s relative to the host", (selector, id) => {
+      expect(clickHost(selector)).toEqual([id]);
+    });
+
+    it("does nothing when @child[n] is out of range", () => {
+      expect(clickHost("@child[9]")).toEqual([]);
+    });
+
+    it("resolves body to the document body", () => {
+      clickHost("body");
+      expect(document.body.classList.contains("open")).toBe(true);
+      document.body.classList.remove("open");
+    });
+
+    it.each(["window", "document"])("does not treat %s as a CSS selector", (selector) => {
+      // A `<window>` or `<document>` element would match if the keyword were queried.
+      const decoy = document.body.appendChild(document.createElement(selector));
+
+      expect(clickHost(selector)).toEqual([]);
+      expect(decoy.classList.contains("open")).toBe(false);
+      decoy.remove();
+    });
+  });
 });
