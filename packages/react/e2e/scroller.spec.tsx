@@ -108,4 +108,63 @@ test.describe("React/Scroller", () => {
     await page.goto(storyUrl("react-scroller--disabled"));
     await runAccessibilityScan(page, testInfo, "react-scroller--disabled");
   });
+
+  test("SizedViewport story: scrollHeight drives real viewport sizing, spacer height, and windowed range (Row 11)", async ({
+    page,
+  }) => {
+    await page.goto(storyUrl("react-scroller--sized-viewport"));
+    const root = page.locator(".u-scroller");
+    await expect(root).toHaveAttribute("data-num-items-in-viewport", "10");
+    const box = await root.boundingBox();
+    expect(box?.height).toBeCloseTo(300, 0);
+    const spacer = page.locator(".u-scroller-spacer");
+    await expect(spacer).toHaveCSS("height", "30000px");
+    const items = page.locator("[data-u-scroller-item]");
+    expect(await items.count()).toBeGreaterThan(0);
+    expect(await items.count()).toBeLessThan(1000);
+  });
+
+  test("Horizontal and BothAxes stories: orientation classes, scrollWidth, and spacer geometry (Row 2)", async ({
+    page,
+  }) => {
+    await page.goto(storyUrl("react-scroller--horizontal"));
+    const hRoot = page.locator(".u-scroller");
+    await expect(hRoot).toHaveClass(/u-scroller-horizontal/);
+    const hBox = await hRoot.boundingBox();
+    expect(hBox?.width).toBeCloseTo(400, 0);
+    await expect(page.locator(".u-scroller-spacer")).toHaveCSS("width", "8000px");
+
+    await page.goto(storyUrl("react-scroller--both-axes"));
+    const bRoot = page.locator(".u-scroller");
+    await expect(bRoot).toHaveClass(/u-scroller-both/);
+    const bBox = await bRoot.boundingBox();
+    expect(bBox?.height).toBeCloseTo(180, 0);
+    expect(bBox?.width).toBeCloseTo(400, 0);
+    const bSpacer = page.locator(".u-scroller-spacer");
+    await expect(bSpacer).toHaveCSS("height", "1500px");
+    await expect(bSpacer).toHaveCSS("width", "1600px");
+  });
+
+  test("AutoSize story: shrinks viewport height to fit small content (Row 21)", async ({
+    page,
+  }) => {
+    await page.goto(storyUrl("react-scroller--auto-size"));
+    const root = page.locator(".u-scroller");
+    await expect(root).toBeVisible();
+    await expect.poll(async () => (await root.boundingBox())?.height).toBeCloseTo(90, 0);
+  });
+
+  test("ScrollInView story: aligns requested index to-start and to-end in real browser (Row 13)", async ({
+    page,
+  }) => {
+    await page.goto(storyUrl("react-scroller--scroll-in-view"));
+    const root = page.locator(".u-scroller");
+    await expect(root).toHaveAttribute("data-num-items-in-viewport", "6");
+
+    await page.locator('[data-test="to-start"]').click();
+    await expect.poll(() => root.evaluate((el) => el.scrollTop)).toBe(600);
+
+    await page.locator('[data-test="to-end"]').click();
+    await expect.poll(() => root.evaluate((el) => el.scrollTop)).toBe(750);
+  });
 });

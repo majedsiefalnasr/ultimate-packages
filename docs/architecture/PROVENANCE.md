@@ -1141,3 +1141,36 @@ Ticket #273 (spec #167) adds `resizeSelector` to the Angular and Vue StyleClass 
 | `packages/vue/src/style-class/style-class.ts` | COPY (`adapted`) | `primevue-4.5.5:packages/primevue/src/styleclass/StyleClass.js`: same enter, leave, bind and unbind structure and the same resize control flow.                  |
 
 - **Manifest:** `docs/architecture/provenance/ng.json` and `vue.json`.
+
+### VirtualScroller (#278)
+
+Ticket #278 (spec #167) closes the VirtualScroller Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch7/virtualscroller.md` is unchanged; the reclassification is recorded here.
+
+#### Source comparison (ADR-064)
+
+Compared against the checksum-verified archives (`pnpm run vendor:fetch`).
+
+| File                                                                          | Class (ADR-064)               | Comparison                                                                                                                                                                            |
+| ----------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ng/src/scroller/{scroller.ts,scroller-style.ts}`                    | COPY (`adapted`)              | `primeng-21.1.9:packages/primeng/src/scroller/scroller.ts`: same input names, content translation and spacer sizing, autoSize and template-context structure.                         |
+| `packages/react/src/scroller/{scroller.tsx,scroller-style.ts}`                | COPY (`adapted`)              | `primereact-10.9.9:components/lib/virtualscroller/VirtualScroller.js`: same prop names, content translation, spacer sizing and loader flow.                                           |
+| `packages/vue/src/scroller/{Scroller.vue,base-scroller.ts,scroller-style.ts}` | COPY                          | `primevue-4.5.5:packages/primevue/src/virtualscroller/{VirtualScroller.vue,BaseVirtualScroller.vue}`: same prop and slot names, content translation, spacer sizing and autoSize flow. |
+| `packages/uix-data/src/virtualization/index.ts` (added helpers)               | COPY under the ambiguity rule | The translate and spacer arithmetic follows the `setContentPosition` structure above. `calculateLazyRange` and `calculateScrollInViewPosition` differ from upstream.                  |
+
+- **Deliberate divergence.** `scrollInView` always aligns the requested item (ADR-118).
+- **Manifest:** `docs/architecture/provenance/{ng,react,vue,uix-data}.json`.
+- **Row-by-row reclassification (ticket rows only).** C = matches the pinned oracle or a recorded divergence, P = partial, N = not applicable.
+
+| Rows           | Capability                                                                     | Angular | React | Vue         |
+| -------------- | ------------------------------------------------------------------------------ | ------- | ----- | ----------- |
+| 2, 3, 5, 8, 11 | orientation, lazy page steps, loader control, loader markup, viewport size     | C       | C     | C           |
+| 13             | `scrollInView` (ADR-118)                                                       | C       | C     | C           |
+| 15             | native scroll event                                                            | C       | C     | C (already) |
+| 16, 18–22      | index-change callback, debounce, appendOnly/inline, spacer, autoSize, tracking | C       | C     | C           |
+| 23             | root id, class, style, attributes                                              | C       | C     | C (already) |
+| 24, 26         | `pt`, `unstyled`                                                               | C       | C     | C           |
+| 25             | `ptOptions` (no global `pt` source, ADR-080)                                   | P       | P     | P           |
+| 27             | per-instance `dt`                                                              | C       | N     | C           |
+
+- **Browser evidence.** `packages/{ng,react,vue}/e2e/scroller.spec.ts(x)` checks rows 2, 11, 13 and 21 in Chromium.
+- **Reference defect.** The loader mask and icon-size tokens have no Aura token module and stay C.

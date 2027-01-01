@@ -1016,12 +1016,32 @@ Category: Data
 A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
 ### ng API
 - `items`: unknown[]
-- `itemSize`: number
+- `itemSize`: number | number[]
 - `numToleratedItems`: number | undefined
 - `loading`: boolean | undefined
 - `disabled`: boolean
 - `lazy`: boolean
+- `id`: string | undefined
+- `style`: Record<string, unknown> | undefined
+- `styleClass`: string | undefined
+- `scrollHeight`: string | undefined
+- `scrollWidth`: string | undefined
+- `orientation`: 'vertical' | 'horizontal' | 'both'
+- `columns`: unknown[] | undefined
+- `delay`: number
+- `resizeDelay`: number
+- `loaderDisabled`: boolean
+- `showLoader`: boolean
+- `showSpacer`: boolean
+- `step`: number
+- `appendOnly`: boolean
+- `inline`: boolean
+- `autoSize`: boolean
+- `tabindex`: number
+- `trackBy`: (index: number, item: unknown) => unknown
 - event `onLazyLoad` (output)
+- event `onScroll` (output)
+- event `onScrollIndexChange` (output)
 
 ## Select
 Category: Form

@@ -3,100 +3,10 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
 
 /**
  * Ground truth for every field below:
- * - Angular: packages/ng/src/scroller/scroller.ts (UScroller class, `input()`/`output()` signal API)
- * - React: packages/react/src/scroller/scroller.tsx (UScrollerProps interface + destructured props)
- * - Vue: packages/vue/src/scroller/base-scroller.ts (createBaseScroller's `props`)
- *   and packages/vue/src/scroller/Scroller.vue (real `emits` array, `$emit` call site, `onScroll()` method)
- *
- * Scroller was already the subject of extensive real-source research in an
- * earlier, separate implementation plan (its own per-framework tasks —
- * see each source file's own header doc comment and
- * docs/architecture/provenance/{ng,react,vue}.json), including a LATER
- * extension adding an optional content-level composition mechanism (a
- * content-template query on ng, a `contentTemplate` render-prop on react, a
- * `content` scoped slot on vue) built specifically to let a future UTable
- * supply its own `<table><tbody><tr><td>` markup for virtualized rows
- * instead of the built-in per-item `<div>` rendering. This record
- * represents that CURRENT, fully-extended API surface — verified directly
- * against ng scroller.ts:96-232, react scroller.tsx:20-156, and vue
- * Scroller.vue:1-172 / base-scroller.ts:1-14, not an earlier pre-extension
- * version.
- *
- * Props are IDENTICAL across all three frameworks for the core
- * items/itemSize/numToleratedItems triad — same names — but diverge on the
- * remaining flags:
- * - ng declares items/itemSize/numToleratedItems/loading/disabled/lazy as
- *   signal inputs (scroller.ts:96-101), all five behavioral flags present.
- * - react declares the same five in UScrollerProps (scroller.tsx:20-33)
- *   plus the render-prop `contentTemplate`.
- * - vue's base-scroller.ts `props` (base-scroller.ts:8-12) declares ONLY
- *   items/itemSize/numToleratedItems — `disabled`/`loading`/`lazy` are
- *   declared separately, directly on Scroller.vue's own `props` block
- *   (Scroller.vue:57-61), not in the shared base. Both files are real
- *   source for the same component (base-scroller.ts supplies the
- *   base+shared triad that Paginator's own base-paginator.ts pattern
- *   established; Scroller.vue layers the per-component behavioral flags on
- *   top, mirroring the same split already used for componentName/styleModule
- *   wiring). This record's vue props list merges both real declaration
- *   sites, since both together are Vue's actual complete prop surface.
- *
- * Events, verified per framework — the state-ownership MECHANISM diverges
- * sharply even though the semantic payload (`{first, last}`) is identical
- * everywhere:
- * - Angular's `UScroller` declares a single `onLazyLoad = output<{first,
- *   last}>()` (scroller.ts:103). Internal `_first` field is updated
- *   locally by `onScroll()` BEFORE the emit (scroller.ts:159-172), fired
- *   via `Promise.resolve().then()` — matching the "internal-with-local-
- *   first" state-ownership model documented in that file's own header
- *   comment and in provenance/ng.json's scroller.ts entry.
- * - React's `UScrollerProps.onLazyLoad` (scroller.tsx:27) is an OPTIONAL
- *   callback prop: `(event: {first, last}) => void`. `handleScroll`
- *   (scroller.tsx:110-122) owns local `firstState` via `useState` and
- *   calls `onLazyLoad(...)` only `if (lazy && onLazyLoad)` — an optional,
- *   not required, callback (distinct from Paginator's react
- *   `onPageChange`, which IS required there).
- * - Vue's `Scroller.vue` declares `emits: ["lazy-load"]` (Scroller.vue:62)
- *   — ONE event, named `"lazy-load"`, NOT `"onLazyLoad"` (Vue's `emits`
- *   array holds the raw kebab-case event name; `onLazyLoad` would be the
- *   camelCase *listener* prop name Vue derives from it, but the
- *   emitted/declared name itself is `"lazy-load"` — verified directly
- *   against `this.$emit("lazy-load", { first, last })`, Scroller.vue:149).
- *   `onScroll()` (Scroller.vue:140-153) mutates the internal `first` data
- *   property first, then emits via `Promise.resolve().then()`, matching
- *   ng/react's async-dispatch shape exactly even though the state-
- *   ownership/naming convention differs.
- *
- * Cross-framework note: like Paginator, Scroller's CORE props
- * (items/itemSize/numToleratedItems) are fully symmetric across all three
- * frameworks — but UNLIKE Paginator (whose props were exhaustively
- * symmetric), Scroller's remaining behavioral flags (disabled/loading/lazy)
- * diverge in DECLARATION SITE on vue only (split across base-scroller.ts +
- * Scroller.vue) while still being semantically present and named
- * identically on all three. This is a narrower, structural divergence, not
- * a naming or semantic one — independently verified, not assumed to match
- * Paginator's full-symmetry precedent.
- *
- * Content-composition mechanism (ng contentTemplate / react
- * contentTemplate / vue `content` scoped slot) is NOT modeled as a prop or
- * event here: it is an optional per-framework composition point (a
- * `@ContentChild` template query on ng, a function-valued prop on react, a
- * named scoped slot on vue) consumed internally by a future UTable
- * (docs/architecture/COMPONENT_INVENTORY.md's Table row: "primitive +
- * overlay tiers, scroller, paginator"; provenance/{ng,react,vue}.json's own
- * Table entries confirm Table composes UScroller "via its content-template
- * composition point"/"content-render-prop composition point"/"content
- * scoped-slot" rather than reimplementing windowing). It has no equivalent
- * shape in this schema's PropFact/EventFact vocabulary (it is neither a
- * plain data prop nor a user-facing event) and is intentionally left
- * unmodeled rather than force-fit into either.
- *
- * relationships.dependsOn is intentionally omitted: Scroller does not
- * compose any other Ultimate component internally (COMPONENT_INVENTORY.md's
- * Scroller row lists only "basecomponent" as a dependency, i.e. the shared
- * UBaseComponent/useComponentBase/createBaseComponent primitive, not
- * another catalogued ComponentMetadata record) — Scroller is the
- * DEPENDENCY, not the dependent. Task 15's Table record is the one
- * expected to declare `relationships.dependsOn: ["Scroller", ...]`.
+ * - Angular: packages/ng/src/scroller/scroller.ts (`UScroller` inputs, outputs and templates)
+ * - React: packages/react/src/scroller/scroller.tsx (`UScrollerProps`, `UScrollerHandle`)
+ * - Vue: packages/vue/src/scroller/base-scroller.ts (props) and Scroller.vue (emits, slots, methods)
+ * pt, ptOptions, unstyled and dt come from each core's base component.
  */
 export const SCROLLER_METADATA: ComponentMetadata = {
   name: "Scroller",
@@ -125,11 +35,11 @@ export const SCROLLER_METADATA: ComponentMetadata = {
         },
         {
           name: "itemSize",
-          type: "number",
+          type: "number | number[]",
           default: "0",
           required: false,
           description:
-            "Height in pixels of a single rendered item, used for windowing math and content-height calculation.",
+            "Size in pixels of a single rendered item (or `[rowSize, colSize]` for `both` orientation).",
         },
         {
           name: "numToleratedItems",
@@ -145,7 +55,7 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           default: "undefined",
           required: false,
           description:
-            "When true, shows the built-in loader overlay and sets aria-busy on the root element.",
+            "When true, sets aria-busy on the root element and displays the loader when showLoader is also true and loaderDisabled is false.",
         },
         {
           name: "disabled",
@@ -161,7 +71,137 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           default: "false",
           required: false,
           description:
-            "When true, enables lazy-load notification: onLazyLoad fires whenever the windowed first index changes on scroll.",
+            "When true, enables lazy-load notification: onLazyLoad fires whenever the windowed range changes on scroll.",
+        },
+        {
+          name: "id",
+          type: "string | undefined",
+          default: "undefined",
+          required: false,
+          description: "Optional DOM id forwarded to the root scroll container.",
+        },
+        {
+          name: "style",
+          type: "Record<string, unknown> | undefined",
+          default: "undefined",
+          required: false,
+          description: "Inline style object merged onto the root scroll container.",
+        },
+        {
+          name: "styleClass",
+          type: "string | undefined",
+          default: "undefined",
+          required: false,
+          description: "Additional CSS class names appended to the root scroll container.",
+        },
+        {
+          name: "scrollHeight",
+          type: "string | undefined",
+          default: "undefined",
+          required: false,
+          description: "Explicit CSS height for the scroll viewport.",
+        },
+        {
+          name: "scrollWidth",
+          type: "string | undefined",
+          default: "undefined",
+          required: false,
+          description: "Explicit CSS width for the scroll viewport.",
+        },
+        {
+          name: "orientation",
+          type: "'vertical' | 'horizontal' | 'both'",
+          default: "'vertical'",
+          required: false,
+          description: "Scroll axis orientation.",
+        },
+        {
+          name: "columns",
+          type: "unknown[] | undefined",
+          default: "undefined",
+          required: false,
+          description: "Optional column definitions for two-axis (`both`) orientation.",
+        },
+        {
+          name: "delay",
+          type: "number",
+          default: "0",
+          required: false,
+          description: "Scroll debounce delay in milliseconds before updating the virtual window.",
+        },
+        {
+          name: "resizeDelay",
+          type: "number",
+          default: "10",
+          required: false,
+          description: "ResizeObserver debounce delay in milliseconds.",
+        },
+        {
+          name: "loaderDisabled",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description:
+            "When true, suppresses loader rendering even if showLoader and loading are true.",
+        },
+        {
+          name: "showLoader",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description:
+            "Enables loader rendering while loading is true (independent of loading state).",
+        },
+        {
+          name: "showSpacer",
+          type: "boolean",
+          default: "true",
+          required: false,
+          description: "Renders the built-in spacer element that defines total scroll size.",
+        },
+        {
+          name: "step",
+          type: "number",
+          default: "0",
+          required: false,
+          description:
+            "Page-step batch size used to align emitted lazy-load ranges when greater than 0.",
+        },
+        {
+          name: "appendOnly",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "Appends newly rendered items without shifting content with translate3d.",
+        },
+        {
+          name: "inline",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "Enables inline content layout mode.",
+        },
+        {
+          name: "autoSize",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description:
+            "Shrinks viewport dimensions to fit content when smaller than configured scrollHeight/scrollWidth.",
+        },
+        {
+          name: "tabindex",
+          type: "number",
+          default: "0",
+          required: false,
+          description: "Tab order index for the root scroll container.",
+        },
+        {
+          name: "trackBy",
+          type: "(index: number, item: unknown) => unknown",
+          default: "undefined",
+          required: false,
+          description: "Custom tracking function returning a stable key for each rendered item.",
         },
       ],
       events: [
@@ -170,7 +210,20 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           frameworkName: "onLazyLoad",
           mechanism: "output",
           payloadDescription:
-            "{ first: number; last: number } — emitted (via Promise.resolve().then()) after the internal _first field is updated locally, only when lazy() is true and the windowed first index changes on scroll.",
+            "{ first: number; last: number } — emitted (via Promise.resolve().then()) after internal range state updates, when lazy() is true.",
+        },
+        {
+          semanticId: "scroll",
+          frameworkName: "onScroll",
+          mechanism: "output",
+          payloadDescription: "{ originalEvent: Event } — emitted on native scroll events.",
+        },
+        {
+          semanticId: "scrollIndexChange",
+          frameworkName: "onScrollIndexChange",
+          mechanism: "output",
+          payloadDescription:
+            "{ first: number | { rows: number; cols: number }; last: number | { rows: number; cols: number } } — emitted when the rendered index window changes.",
         },
       ],
     },
@@ -184,10 +237,10 @@ export const SCROLLER_METADATA: ComponentMetadata = {
         },
         {
           name: "itemSize",
-          type: "number",
+          type: "number | number[]",
           required: true,
           description:
-            "Height in pixels of a single rendered item, used for windowing math and content-height calculation.",
+            "Size in pixels of a single rendered item (or `[rowSize, colSize]` for `both` orientation).",
         },
         {
           name: "numToleratedItems",
@@ -210,14 +263,150 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           default: "false",
           required: false,
           description:
-            "When true, enables lazy-load notification: onLazyLoad fires whenever the windowed first index changes on scroll.",
+            "When true, enables lazy-load notification: onLazyLoad fires whenever the windowed range changes on scroll.",
         },
         {
           name: "loading",
           type: "boolean",
           required: false,
           description:
-            "When true, shows the built-in loader overlay and sets aria-busy on the root element.",
+            "When true, sets aria-busy on the root element and displays the loader when showLoader is also true and loaderDisabled is false.",
+        },
+        {
+          name: "scrollHeight",
+          type: "string",
+          required: false,
+          description: "Explicit CSS height for the scroll viewport.",
+        },
+        {
+          name: "scrollWidth",
+          type: "string",
+          required: false,
+          description: "Explicit CSS width for the scroll viewport.",
+        },
+        {
+          name: "orientation",
+          type: "'vertical' | 'horizontal' | 'both'",
+          default: "'vertical'",
+          required: false,
+          description: "Scroll axis orientation.",
+        },
+        {
+          name: "columns",
+          type: "unknown[]",
+          required: false,
+          description: "Optional column definitions for two-axis (`both`) orientation.",
+        },
+        {
+          name: "delay",
+          type: "number",
+          default: "0",
+          required: false,
+          description: "Scroll debounce delay in milliseconds before updating the virtual window.",
+        },
+        {
+          name: "resizeDelay",
+          type: "number",
+          default: "10",
+          required: false,
+          description: "ResizeObserver debounce delay in milliseconds.",
+        },
+        {
+          name: "loaderDisabled",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description:
+            "When true, suppresses loader rendering even if showLoader and loading are true.",
+        },
+        {
+          name: "showLoader",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description:
+            "Enables loader rendering while loading is true (independent of loading state).",
+        },
+        {
+          name: "showSpacer",
+          type: "boolean",
+          default: "true",
+          required: false,
+          description: "Renders the built-in spacer element that defines total scroll size.",
+        },
+        {
+          name: "step",
+          type: "number",
+          default: "0",
+          required: false,
+          description:
+            "Page-step batch size used to align emitted lazy-load ranges when greater than 0.",
+        },
+        {
+          name: "appendOnly",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "Appends newly rendered items without shifting content with translate3d.",
+        },
+        {
+          name: "inline",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "Enables inline content layout mode.",
+        },
+        {
+          name: "autoSize",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description:
+            "Shrinks viewport dimensions to fit content when smaller than configured scrollHeight/scrollWidth.",
+        },
+        {
+          name: "tabIndex",
+          type: "number",
+          default: "0",
+          required: false,
+          description: "Tab order index for the root scroll container.",
+        },
+        {
+          name: "trackBy",
+          type: "(index: number, item: unknown) => string | number",
+          required: false,
+          description: "Custom tracking function returning a stable key for each rendered item.",
+        },
+        {
+          name: "loaderTemplate",
+          type: "(options: UScrollerLoaderOptions) => ReactNode",
+          required: false,
+          description: "Custom renderer for each loader row while loading.",
+        },
+        {
+          name: "loadingIconTemplate",
+          type: "(options: { iconClass: string }) => ReactNode",
+          required: false,
+          description: "Custom renderer for the built-in loader mask icon.",
+        },
+        {
+          name: "unstyled",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "Disables built-in Ultimate CSS classes when true.",
+        },
+        {
+          name: "pt",
+          type: "Record<string, unknown>",
+          required: false,
+          description: "Pass-through attributes for internal DOM sections.",
+        },
+        {
+          name: "ptOptions",
+          type: "Record<string, unknown>",
+          required: false,
+          description: "Configuration options for pass-through merging.",
         },
       ],
       events: [
@@ -226,7 +415,21 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           frameworkName: "onLazyLoad",
           mechanism: "callback-prop",
           payloadDescription:
-            "(event: { first: number; last: number }) => void — optional prop, called (via Promise.resolve().then()) only when both `lazy` and `onLazyLoad` are truthy and the windowed first index changes on scroll. Component owns its own `firstState` internally regardless of whether this callback is supplied.",
+            "(event: { first: number; last: number }) => void — optional prop, called (via Promise.resolve().then()) when `lazy` and `onLazyLoad` are set and the range changes on scroll.",
+        },
+        {
+          semanticId: "scroll",
+          frameworkName: "onScroll",
+          mechanism: "callback-prop",
+          payloadDescription:
+            "(event: React.UIEvent<HTMLDivElement>) => void — called on native scroll events.",
+        },
+        {
+          semanticId: "scrollIndexChange",
+          frameworkName: "onScrollIndexChange",
+          mechanism: "callback-prop",
+          payloadDescription:
+            "(event: { first: number | { rows: number; cols: number }; last: number | { rows: number; cols: number } }) => void — called when the rendered index window changes.",
         },
       ],
     },
@@ -241,11 +444,11 @@ export const SCROLLER_METADATA: ComponentMetadata = {
         },
         {
           name: "itemSize",
-          type: "Number",
+          type: "Number | Array",
           default: "0",
           required: false,
           description:
-            "Height in pixels of a single rendered item, used for windowing math and content-height calculation.",
+            "Size in pixels of a single rendered item (or `[rowSize, colSize]` for `both` orientation).",
         },
         {
           name: "numToleratedItems",
@@ -261,7 +464,7 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           default: "false",
           required: false,
           description:
-            "When true, bypasses windowing entirely and renders every item in `items` (no virtualization). Declared directly on Scroller.vue, not in the shared base-scroller.ts triad.",
+            "When true, bypasses windowing entirely and renders every item in `items` (no virtualization).",
         },
         {
           name: "loading",
@@ -269,7 +472,7 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           default: "false",
           required: false,
           description:
-            "When true, shows the built-in loader overlay and sets aria-busy on the root element. Declared directly on Scroller.vue, not in the shared base-scroller.ts triad.",
+            "When true, sets aria-busy on the root element and displays the loader when showLoader is also true and loaderDisabled is false.",
         },
         {
           name: "lazy",
@@ -277,7 +480,116 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           default: "false",
           required: false,
           description:
-            "When true, enables lazy-load notification: 'lazy-load' emits whenever the windowed first index changes on scroll. Declared directly on Scroller.vue, not in the shared base-scroller.ts triad.",
+            "When true, enables lazy-load notification: 'lazy-load' emits whenever the windowed range changes on scroll.",
+        },
+        {
+          name: "scrollHeight",
+          type: "String",
+          default: "null",
+          required: false,
+          description: "Explicit CSS height for the scroll viewport.",
+        },
+        {
+          name: "scrollWidth",
+          type: "String",
+          default: "null",
+          required: false,
+          description: "Explicit CSS width for the scroll viewport.",
+        },
+        {
+          name: "orientation",
+          type: "String",
+          default: "'vertical'",
+          required: false,
+          description: "Scroll axis orientation (`'vertical' | 'horizontal' | 'both'`).",
+        },
+        {
+          name: "columns",
+          type: "Array",
+          default: "null",
+          required: false,
+          description: "Optional column definitions for two-axis (`both`) orientation.",
+        },
+        {
+          name: "delay",
+          type: "Number",
+          default: "0",
+          required: false,
+          description: "Scroll debounce delay in milliseconds before updating the virtual window.",
+        },
+        {
+          name: "resizeDelay",
+          type: "Number",
+          default: "10",
+          required: false,
+          description: "ResizeObserver debounce delay in milliseconds.",
+        },
+        {
+          name: "step",
+          type: "Number",
+          default: "0",
+          required: false,
+          description:
+            "Page-step batch size used to align emitted lazy-load ranges when greater than 0.",
+        },
+        {
+          name: "loaderDisabled",
+          type: "Boolean",
+          default: "false",
+          required: false,
+          description:
+            "When true, suppresses loader rendering even if showLoader and loading are true.",
+        },
+        {
+          name: "showLoader",
+          type: "Boolean",
+          default: "false",
+          required: false,
+          description:
+            "Enables loader rendering while loading is true (independent of loading state).",
+        },
+        {
+          name: "showSpacer",
+          type: "Boolean",
+          default: "true",
+          required: false,
+          description: "Renders the built-in spacer element that defines total scroll size.",
+        },
+        {
+          name: "appendOnly",
+          type: "Boolean",
+          default: "false",
+          required: false,
+          description: "Appends newly rendered items without shifting content with translate3d.",
+        },
+        {
+          name: "inline",
+          type: "Boolean",
+          default: "false",
+          required: false,
+          description: "Enables inline content layout mode.",
+        },
+        {
+          name: "autoSize",
+          type: "Boolean",
+          default: "false",
+          required: false,
+          description:
+            "Shrinks viewport dimensions to fit content when smaller than configured scrollHeight/scrollWidth.",
+        },
+        {
+          name: "tabindex",
+          type: "Number",
+          default: "0",
+          required: false,
+          description: "Tab order index for the root scroll container.",
+        },
+        {
+          name: "trackBy",
+          type: "Function",
+          default: "null",
+          required: false,
+          description: "Custom tracking function returning a stable key for each rendered item.",
         },
       ],
       events: [
@@ -286,7 +598,20 @@ export const SCROLLER_METADATA: ComponentMetadata = {
           frameworkName: "lazy-load",
           mechanism: "emit",
           payloadDescription:
-            "{ first: number; last: number } — emitted (via Promise.resolve().then()) after the internal `first` data property is updated locally, only when `lazy` is true and the windowed first index changes on scroll. NOT named 'onLazyLoad' — the declared emits-array name is 'lazy-load'.",
+            "{ first: number; last: number } — emitted (via Promise.resolve().then()) after the internal `first` data property is updated locally, when `lazy` is true.",
+        },
+        {
+          semanticId: "scroll",
+          frameworkName: "scroll",
+          mechanism: "emit",
+          payloadDescription: "Event — the native scroll event.",
+        },
+        {
+          semanticId: "scrollIndexChange",
+          frameworkName: "scroll-index-change",
+          mechanism: "emit",
+          payloadDescription:
+            "{ first: number | { rows: number; cols: number }; last: number | { rows: number; cols: number } } — emitted when the rendered index window changes.",
         },
       ],
     },

@@ -2774,3 +2774,15 @@ Status: Accepted (user approval, 2026-12-28)
 **Consequences.** Vue and React divergences from PrimeVue's `#content` override are recorded here. Row 6 stays complete for Angular only. Consumers migrating a PrimeVue `#content` slot to Ultimate Vue move that content to the default slot.
 
 **Evidence.** `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`; `packages/vue/src/scroll-panel/ScrollPanel.vue` (no `#content` slot override).
+
+## ADR-118 — VirtualScroller `scrollInView` always aligns the requested item (L0b, ticket #278)
+
+Status: Accepted (behavior chosen by the user on 2027-01-01 while implementing ticket #278; takes effect when its pull request is merged).
+
+**Context.** PrimeNG 21.1.9 `Scroller.scrollInView(index, to)` and PrimeVue 4.5.5 `VirtualScroller.scrollInView` move by one item relative to the current viewport, and only when a condition on the rendered range holds. In other positions, including `to-start` from the top of the list, the call does nothing, so the requested item is not brought into view.
+
+**Decision.** In Angular, React and Vue, `scrollInView(index, 'to-start' | 'to-end', behavior)` always scrolls so the requested item is the first visible item for `to-start` and the last visible item for `to-end`. The offset is clamped at zero. The calculation is `calculateScrollInViewPosition` in `@ultimate/uix-data`. Without `to`, the item is aligned to the viewport start.
+
+**Consequences.** This is a deliberate divergence from Prime, so report row 13 is recorded as complete against this decision. Code migrated from Prime that relies on `scrollInView` being a no-op in some positions will now scroll.
+
+**Evidence.** `packages/uix-data/test/virtualization.test.ts`; the ScrollInView cases in `packages/{ng,react,vue}/e2e/scroller.spec.ts(x)`.

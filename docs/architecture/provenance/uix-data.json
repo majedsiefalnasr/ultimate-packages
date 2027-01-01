@@ -44,7 +44,7 @@
   {
     "ultimateDestination": "packages/uix-data/src/virtualization/index.ts",
     "modificationStatus": "ultimate-authored",
-    "modificationDescription": "calculateNumItemsInViewport and calculateLast functions, authored by Ultimate, informed by verified tolerance-buffered windowing math present with the same formula across all three frameworks' real Scroller/VirtualScroller source. calculateNumItemsInViewport adopts Angular's real zero-guard, which PrimeReact's and PrimeVue's real implementations verifiably lack. calculateLast omits the separate array-bounds-clamping step performed at real Prime call sites, since that step requires live component state.",
+    "modificationDescription": "calculateNumItemsInViewport and calculateLast functions, authored by Ultimate, informed by verified tolerance-buffered windowing math present with the same formula across all three frameworks' real Scroller/VirtualScroller source. calculateNumItemsInViewport adopts Angular's real zero-guard, which PrimeReact's and PrimeVue's real implementations verifiably lack. calculateLast omits the separate array-bounds-clamping step performed at real Prime call sites, since that step requires live component state. Ticket #278 (spec #167): COPY under the ADR-064 ambiguity rule for the added helpers resolveItemSize, calculateLazyRange, calculateContentTranslate and calculateScrollInViewPosition (ADR-118). Source class and comparison are in docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\".",
     "verifiedAgainst": [
       "PrimeNG 21.1.9: ng-scroller (Scroller component), calculateNumItemsInViewport and calculateLast",
       "PrimeReact 10.9.9: VirtualScroller.js, calculateNumItemsInViewport (unguarded 0/0 case)",

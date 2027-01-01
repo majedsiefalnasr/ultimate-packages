@@ -15,12 +15,29 @@ A virtual-scroll windowing primitive that renders only the items currently withi
 ## Props
 
 - **items** (type Array, optional, default &#91;&#93;): The full, un-windowed array of items to be virtually scrolled.
-- **itemSize** (type Number, optional, default 0): Height in pixels of a single rendered item, used for windowing math and content-height calculation.
+- **itemSize** (type Number &#124; Array, optional, default 0): Size in pixels of a single rendered item (or &#96;&#91;rowSize, colSize&#93;&#96; for &#96;both&#96; orientation).
 - **numToleratedItems** (type Number, optional, default null): Number of extra items rendered as a buffer beyond the visible viewport on each side; when null, resolves to half the computed number of items in the viewport.
-- **disabled** (type Boolean, optional, default false): When true, bypasses windowing entirely and renders every item in &#96;items&#96; (no virtualization). Declared directly on Scroller.vue, not in the shared base-scroller.ts triad.
-- **loading** (type Boolean, optional, default false): When true, shows the built-in loader overlay and sets aria-busy on the root element. Declared directly on Scroller.vue, not in the shared base-scroller.ts triad.
-- **lazy** (type Boolean, optional, default false): When true, enables lazy-load notification: 'lazy-load' emits whenever the windowed first index changes on scroll. Declared directly on Scroller.vue, not in the shared base-scroller.ts triad.
+- **disabled** (type Boolean, optional, default false): When true, bypasses windowing entirely and renders every item in &#96;items&#96; (no virtualization).
+- **loading** (type Boolean, optional, default false): When true, sets aria-busy on the root element and displays the loader when showLoader is also true and loaderDisabled is false.
+- **lazy** (type Boolean, optional, default false): When true, enables lazy-load notification: 'lazy-load' emits whenever the windowed range changes on scroll.
+- **scrollHeight** (type String, optional, default null): Explicit CSS height for the scroll viewport.
+- **scrollWidth** (type String, optional, default null): Explicit CSS width for the scroll viewport.
+- **orientation** (type String, optional, default 'vertical'): Scroll axis orientation (&#96;'vertical' &#124; 'horizontal' &#124; 'both'&#96;).
+- **columns** (type Array, optional, default null): Optional column definitions for two-axis (&#96;both&#96;) orientation.
+- **delay** (type Number, optional, default 0): Scroll debounce delay in milliseconds before updating the virtual window.
+- **resizeDelay** (type Number, optional, default 10): ResizeObserver debounce delay in milliseconds.
+- **step** (type Number, optional, default 0): Page-step batch size used to align emitted lazy-load ranges when greater than 0.
+- **loaderDisabled** (type Boolean, optional, default false): When true, suppresses loader rendering even if showLoader and loading are true.
+- **showLoader** (type Boolean, optional, default false): Enables loader rendering while loading is true (independent of loading state).
+- **showSpacer** (type Boolean, optional, default true): Renders the built-in spacer element that defines total scroll size.
+- **appendOnly** (type Boolean, optional, default false): Appends newly rendered items without shifting content with translate3d.
+- **inline** (type Boolean, optional, default false): Enables inline content layout mode.
+- **autoSize** (type Boolean, optional, default false): Shrinks viewport dimensions to fit content when smaller than configured scrollHeight/scrollWidth.
+- **tabindex** (type Number, optional, default 0): Tab order index for the root scroll container.
+- **trackBy** (type Function, optional, default null): Custom tracking function returning a stable key for each rendered item.
 
 ## Events
 
-- **lazy-load** (emit, semantic id lazyLoad): &#123; first: number; last: number &#125; — emitted (via Promise.resolve().then()) after the internal &#96;first&#96; data property is updated locally, only when &#96;lazy&#96; is true and the windowed first index changes on scroll. NOT named 'onLazyLoad' — the declared emits-array name is 'lazy-load'.
+- **lazy-load** (emit, semantic id lazyLoad): &#123; first: number; last: number &#125; — emitted (via Promise.resolve().then()) after the internal &#96;first&#96; data property is updated locally, when &#96;lazy&#96; is true.
+- **scroll** (emit, semantic id scroll): Event — the native scroll event.
+- **scroll-index-change** (emit, semantic id scrollIndexChange): &#123; first: number &#124; &#123; rows: number; cols: number &#125;; last: number &#124; &#123; rows: number; cols: number &#125; &#125; — emitted when the rendered index window changes.

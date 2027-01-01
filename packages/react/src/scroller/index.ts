@@ -1,2 +1,10 @@
 export { UScroller } from "./scroller";
-export type { UScrollerProps, UScrollerHandle, UScrollerContentOptions } from "./scroller";
+export type {
+  UScrollerContentOptions,
+  UScrollerHandle,
+  UScrollerIndexRange,
+  UScrollerItemOptions,
+  UScrollerProps,
+  UScrollerRangeEvent,
+  UScrollerRenderedRange,
+} from "./scroller";
