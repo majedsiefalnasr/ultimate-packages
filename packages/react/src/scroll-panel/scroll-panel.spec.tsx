@@ -18,6 +18,14 @@ describe("UScrollPanel", () => {
     expect(screen.getAllByRole("scrollbar").length).toBe(2);
   });
 
+  it("points both scrollbars' aria-controls at the content element", () => {
+    render(<UScrollPanel>body</UScrollPanel>);
+    const bars = document.querySelectorAll('[role="scrollbar"]');
+    const content = document.querySelector(".u-scroll-panel-content")!;
+    expect(content.id).not.toBe("");
+    bars.forEach((bar) => expect(bar.getAttribute("aria-controls")).toBe(content.id));
+  });
+
   it("updates aria-valuenow on scroll and does not throw", () => {
     const { container } = render(
       <UScrollPanel>

@@ -139,7 +139,7 @@ test("owned declarations, templates, styles and observed behavior have authored 
       "refresh()",
       "contentId",
       "setTimeout",
-      "barfocus",
+      "scrollpanel.bar.focus.ring.*",
     ],
   }))
     for (const term of terms)

@@ -1099,6 +1099,12 @@ Ticket #268 (spec #167) updates Angular, React and Vue against PrimeNG 21.1.9, P
   - `packages/react/src/scroll-panel/scroll-panel-style.ts`: COPY, `adapted` (ADR-064 rule 2: the class-map contract retains PrimeReact `ScrollPanelBase.js` expression).
   - `packages/{ng,react,vue}/src/scroll-panel/scroll-panel-gaps.spec.*`: ORIGINAL, `authored`.
 
+Follow-up #344 changes the shared stylesheet in three Ultimate-authored ways:
+
+- The host `display: block` rule has zero specificity, so a consumer class can replace it.
+- The bar focus ring tokens are `scrollpanel.bar.focus.ring.*`, which resolve against the Aura preset.
+- A bar with keyboard focus is shown (`.u-scroll-panel-bar:focus-visible`). This differs from the Prime baselines, where the bar shows only on hover or while scrolling, so the focus ring cannot be seen.
+
 ### L0b Steps source disclosure
 
 Ticket #272 (spec #167) closes the Steps Phase 4 gap rows against the pinned oracles PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. No Prime package is a dependency (ADR-004). The frozen report `docs/architecture/research/phase4/batch7/steps.md` is unchanged; this table records the reclassification.

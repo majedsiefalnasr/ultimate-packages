@@ -21,10 +21,8 @@ import { UToolbar } from "./toolbar";
  * registry, GAP-078), as in G3-A.
  */
 const KEY_ATTR = "data-u-ng-style";
-/** Spec §5.6: the only unresolved references; every other list is empty. */
-const UNRESOLVED: Record<string, string[]> = {
-  scrollpanel: ["--u-scrollpanel-barfocus-ring-offset", "--u-scrollpanel-barfocus-ring-width"],
-};
+/** Style keys with unresolved references; #344 removed the last one. */
+const UNRESOLVED: Record<string, string[]> = {};
 
 @Component({
   standalone: true,

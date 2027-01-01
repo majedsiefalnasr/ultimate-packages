@@ -56,7 +56,6 @@ import { scrollPanelStyleModule } from "./scroll-panel-style";
     <div [uBind]="ptm('contentContainer')" [class]="cx('contentContainer')">
       <div
         #content
-        [id]="contentId"
         [uBind]="ptm('content')"
         [class]="cx('content')"
         [id]="contentId"
