@@ -1141,3 +1141,16 @@ Ticket #273 (spec #167) adds `resizeSelector` to the Angular and Vue StyleClass 
 | `packages/vue/src/style-class/style-class.ts` | COPY (`adapted`) | `primevue-4.5.5:packages/primevue/src/styleclass/StyleClass.js`: same enter, leave, bind and unbind structure and the same resize control flow.                  |
 
 - **Manifest:** `docs/architecture/provenance/ng.json` and `vue.json`.
+
+### Terminal (#274)
+
+Ticket #274 (spec #167) moves Terminal structural CSS into `@ultimate/uix-styles/terminal` (ADR-082), defaults Angular `autofocus` to `true` to match PrimeNG 21.1.9, aligns Vue and React `pt` section names with PrimeVue 4.5.5 and PrimeReact 10.9.9 (ADR-077), and updates metadata and inventory records. The row-by-row record is `docs/architecture/research/phase4/batch7/terminal-ticket-274.md`; the frozen report `terminal.md` is unchanged.
+
+| File                                            | Class (ADR-064)  | Comparison                                                                                                                                      |
+| ----------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/uix-styles/src/terminal/index.ts`     | COPY (`adapted`) | `@primeuix/styles@2.0.3:src/terminal/index.ts`: adapted to Ultimate `.u-terminal*` selectors per GAP-064 G3-A (`g3a-port.mjs`, PX-A5 retained). |
+| `packages/ng/src/terminal/terminal-style.ts`    | COPY (`adapted`) | Consumes `@ultimate/uix-styles/terminal` with the Angular class map.                                                                            |
+| `packages/vue/src/terminal/terminal-style.ts`   | COPY (`adapted`) | Consumes `@ultimate/uix-styles/terminal` with the Vue class map.                                                                                |
+| `packages/react/src/terminal/terminal-style.ts` | COPY (`adapted`) | Consumes `@ultimate/uix-styles/terminal` with canonical `.u-terminal-*` classes; `pt` section names follow PrimeReact 10.9.9.                   |
+
+- **Manifest:** `docs/architecture/provenance/uix-styles.json`, `ng.json`, `vue.json` and `react.json`.

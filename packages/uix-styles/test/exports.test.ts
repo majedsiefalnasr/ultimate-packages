@@ -85,4 +85,9 @@ describe("package exports", () => {
     expect(style).toContain(".u-steps-list");
     expect(existsSync(join(__dirname, "..", "dist", "steps", "index.d.mts"))).toBe(true);
   });
+  it("exports terminal as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/terminal");
+    expect(style).toContain(".u-terminal");
+    expect(existsSync(join(__dirname, "..", "dist", "terminal", "index.d.mts"))).toBe(true);
+  });
 });

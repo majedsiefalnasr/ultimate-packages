@@ -512,8 +512,8 @@
   {
     "originalPath": "src/terminal/index.ts",
     "ultimateDestination": "packages/vue/src/terminal/terminal-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 terminal, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A5, FX-A4."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #274. Framework style adapter retains the PrimeVue Terminal class map; structural CSS moved to @ultimate/uix-styles/terminal (ADR-082), derived from @primeuix/styles@2.0.3 terminal (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs; exceptions PX-A5, FX-A4). Source comparison: docs/architecture/PROVENANCE.md, \"Terminal (#274)\"."
   },
   {
     "originalPath": "packages/primevue/src/message/style/MessageStyle.js",

@@ -69,23 +69,43 @@ describe("UTerminal", () => {
     expect(wrapper.attributes("aria-label")).toBe("Console");
   });
 
-  it("applies pt attributes and respects ptOptions", () => {
+  it("applies pt attributes using PrimeVue section names and respects ptOptions", async () => {
     const wrapper = mount(UTerminal, {
       props: {
         welcomeMessage: "Hi",
         pt: {
           root: { "data-test": "root", class: "pt-root" },
           welcomeMessage: { "data-test": "welcome" },
-          promptValue: { "data-test": "input" },
+          content: { "data-test": "content" },
+          commands: { "data-test": "commands" },
+          prompt: { "data-test": "prompt" },
+          command: { "data-test": "command" },
+          response: { "data-test": "response" },
+          container: { "data-test": "container" },
+          commandText: { "data-test": "commandText" },
         },
         ptOptions: { mergeProps: true },
       },
     });
+    const input = wrapper.find(".u-terminal-prompt-value");
+    await input.setValue("help");
+    await input.trigger("keydown", { key: "Enter" });
     expect(wrapper.attributes("data-test")).toBe("root");
     expect(wrapper.classes()).toContain("u-terminal");
     expect(wrapper.classes()).toContain("pt-root");
     expect(wrapper.find(".u-terminal-welcome-message").attributes("data-test")).toBe("welcome");
-    expect(wrapper.find(".u-terminal-prompt-value").attributes("data-test")).toBe("input");
+    expect(wrapper.find(".u-terminal-command-list").attributes("data-test")).toBe("content");
+    expect(wrapper.find(".u-terminal-command").attributes("data-test")).toBe("commands");
+    expect(
+      wrapper.find(".u-terminal-command .u-terminal-prompt-label").attributes("data-test")
+    ).toBe("prompt");
+    expect(wrapper.find(".u-terminal-command-value").attributes("data-test")).toBe("command");
+    expect(wrapper.find(".u-terminal-command-response").attributes("data-test")).toBe("response");
+    expect(wrapper.find(".u-terminal-prompt").attributes("data-test")).toBe("container");
+    expect(
+      wrapper.find(".u-terminal-prompt .u-terminal-prompt-label").attributes("data-test")
+    ).toBe("prompt");
+    expect(input.attributes("data-test")).toBe("commandText");
   });
 
   it("renders without component classes when unstyled is true", () => {

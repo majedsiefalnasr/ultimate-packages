@@ -124,20 +124,22 @@ export const UTerminal = React.forwardRef<HTMLDivElement, UTerminalProps>(
             {welcomeMessage}
           </div>
         )}
-        <div {...mergeProps({ className: cx("content") }, ptm("content"))}>
+        <div {...mergeProps({ className: cx("commandList") }, ptm("content"))}>
           {commands.map((command, index) => (
             // matches real source's own text+index key
             <div
               key={`${command.text}_${index}`}
-              {...mergeProps({ className: cx("command") }, ptm("command"))}
+              {...mergeProps({ className: cx("command") }, ptm("commands"))}
             >
-              <span {...mergeProps({ className: cx("prompt") }, ptm("prompt"))}>
+              <span {...mergeProps({ className: cx("promptLabel") }, ptm("prompt"))}>
                 {prompt}&nbsp;
               </span>
-              <span {...mergeProps({}, ptm("commandValue"))}>{command.text}</span>
+              <span {...mergeProps({ className: cx("commandValue") }, ptm("command"))}>
+                {command.text}
+              </span>
               <div
                 {...mergeProps(
-                  { className: cx("response"), "aria-live": "polite" },
+                  { className: cx("commandResponse"), "aria-live": "polite" },
                   ptm("response")
                 )}
               >
@@ -146,15 +148,17 @@ export const UTerminal = React.forwardRef<HTMLDivElement, UTerminalProps>(
             </div>
           ))}
         </div>
-        <div {...mergeProps({ className: cx("container") }, ptm("container"))}>
-          <span {...mergeProps({ className: cx("prompt") }, ptm("prompt"))}>{prompt}&nbsp;</span>
+        <div {...mergeProps({ className: cx("prompt") }, ptm("container"))}>
+          <span {...mergeProps({ className: cx("promptLabel") }, ptm("prompt"))}>
+            {prompt}&nbsp;
+          </span>
           <input
             ref={inputRef}
             {...mergeProps(
               {
                 type: "text",
                 autoComplete: "off",
-                className: cx("commandText"),
+                className: cx("promptValue"),
                 value: commandText,
                 onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
                   setCommandText(e.target.value),

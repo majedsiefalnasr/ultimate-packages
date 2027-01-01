@@ -233,7 +233,6 @@
     "packages/react/src/tabs/tabs-style.ts",
     "packages/react/src/terminal/index.ts",
     "packages/react/src/terminal/terminal-event-bus.ts",
-    "packages/react/src/terminal/terminal-style.ts",
     "packages/react/src/terminal/terminal.tsx",
     "packages/react/src/tiered-menu/index.ts",
     "packages/react/src/tiered-menu/tiered-menu-style.ts",

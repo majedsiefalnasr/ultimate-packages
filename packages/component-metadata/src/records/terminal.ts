@@ -8,7 +8,7 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * - Vue: packages/vue/src/terminal/BaseTerminal.ts, packages/vue/src/terminal/Terminal.vue
  *
  * All three frameworks declare `welcomeMessage` and `prompt` (default "$"); Angular also declares
- * `autofocus` (default false); React also declares `className`, `unstyled`, `pt` and `ptOptions`.
+ * `autofocus` (default true); React also declares `className`, `unstyled`, `pt` and `ptOptions`.
  * No framework declares an event; Vue also ships `terminal-event-bus.ts`, which is not recorded.
  * Accessibility: the command response element sets `aria-live="polite"` in all three sources.
  *
@@ -35,7 +35,7 @@ export const TERMINAL_METADATA: ComponentMetadata = {
       props: [
         { name: "welcomeMessage", type: "string | undefined", required: false },
         { name: "prompt", type: "string", default: '"$"', required: false },
-        { name: "autofocus", type: "boolean", default: "false", required: false },
+        { name: "autofocus", type: "boolean", default: "true", required: false },
       ],
       events: [],
     },

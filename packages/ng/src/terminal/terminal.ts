@@ -99,7 +99,7 @@ export class UTerminal extends UBaseComponent implements AfterViewInit, AfterVie
   /** Prompt text shown before each command. */
   prompt = input<string>("$");
   /** Focuses the command input when the terminal renders. */
-  autofocus = input(false, { transform: booleanAttribute });
+  autofocus = input(true, { transform: booleanAttribute });
 
   protected readonly commandText = signal("");
   protected readonly commands = signal<TerminalCommand[]>([]);

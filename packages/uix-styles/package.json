@@ -218,6 +218,11 @@
       "types": "./dist/inplace/index.d.mts",
       "import": "./dist/inplace/index.mjs",
       "default": "./dist/inplace/index.mjs"
+    },
+    "./terminal": {
+      "types": "./dist/terminal/index.d.mts",
+      "import": "./dist/terminal/index.mjs",
+      "default": "./dist/terminal/index.mjs"
     }
   },
   "files": [

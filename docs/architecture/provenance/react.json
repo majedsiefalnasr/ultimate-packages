@@ -1126,5 +1126,11 @@
     "ultimateDestination": "packages/react/src/stepper/stepper.tsx",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeReact 10.9.9 StepperSeparator.js aria-hidden span and its pt section, inlined in the Stepper render without the separator template. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/terminal/TerminalBase.js",
+    "ultimateDestination": "packages/react/src/terminal/terminal-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #274. React framework style adapter uses the canonical .u-terminal-* class names and imports shared structural CSS from @ultimate/uix-styles/terminal (ADR-082), derived from @primeuix/styles@2.0.3 terminal. Source comparison: docs/architecture/PROVENANCE.md, \"Terminal (#274)\"."
   }
 ]

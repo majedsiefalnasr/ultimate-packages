@@ -25,6 +25,7 @@ import { style as sliderStyle } from "../src/slider";
 import { style as scrollpanelStyle } from "../src/scrollpanel";
 import { style as tableStyle } from "../src/table";
 import { style as tagStyle } from "../src/tag";
+import { style as terminalStyle } from "../src/terminal";
 import { style as toggleswitchStyle } from "../src/toggleswitch";
 import { style as radiobuttonStyle } from "../src/radiobutton";
 import { style as tooltipStyle } from "../src/tooltip";
@@ -104,6 +105,7 @@ describe("component style modules alongside base", () => {
         "slider",
         "table",
         "tag",
+        "terminal",
         "textarea",
         "toggleswitch",
         "tooltip",
@@ -207,5 +209,8 @@ describe("component style modules alongside base", () => {
 
   it("skeleton style uses only .u-skeleton* selectors", () => {
     expect(skeletonStyle).not.toMatch(/\.p-skeleton/);
+  });
+  it("terminal style uses only .u-terminal* selectors", () => {
+    expect(terminalStyle).not.toMatch(/\.p-terminal/);
   });
 });

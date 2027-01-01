@@ -3,29 +3,29 @@
     <div v-if="welcomeMessage" :class="cx('welcomeMessage')" v-bind="ptm('welcomeMessage')">
       {{ welcomeMessage }}
     </div>
-    <div :class="cx('commandList')" v-bind="ptm('commandList')">
+    <div :class="cx('commandList')" v-bind="ptm('content')">
       <div
         v-for="(command, i) of commands"
         :key="command.text + i"
         :class="cx('command')"
-        v-bind="ptm('command')"
+        v-bind="ptm('commands')"
       >
-        <span :class="cx('promptLabel')" v-bind="ptm('promptLabel')">{{ prompt }}</span>
-        <span :class="cx('commandValue')" v-bind="ptm('commandValue')">{{ command.text }}</span>
-        <div :class="cx('commandResponse')" aria-live="polite" v-bind="ptm('commandResponse')">
+        <span :class="cx('promptLabel')" v-bind="ptm('prompt')">{{ prompt }}</span>
+        <span :class="cx('commandValue')" v-bind="ptm('command')">{{ command.text }}</span>
+        <div :class="cx('commandResponse')" aria-live="polite" v-bind="ptm('response')">
           {{ command.response }}
         </div>
       </div>
     </div>
-    <div :class="cx('prompt')" v-bind="ptm('prompt')">
-      <span :class="cx('promptLabel')" v-bind="ptm('promptLabel')">{{ prompt }}</span>
+    <div :class="cx('prompt')" v-bind="ptm('container')">
+      <span :class="cx('promptLabel')" v-bind="ptm('prompt')">{{ prompt }}</span>
       <input
         ref="input"
         v-model="commandText"
         :class="cx('promptValue')"
         type="text"
         autocomplete="off"
-        v-bind="ptm('promptValue')"
+        v-bind="ptm('commandText')"
         @keydown="onKeydown"
       />
     </div>

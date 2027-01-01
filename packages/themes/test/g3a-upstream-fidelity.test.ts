@@ -30,6 +30,7 @@ const SHARED_STYLE_KEYS = [
   "progressspinner",
   "skeleton",
   "tag",
+  "terminal",
 ];
 
 const CASES = (["ng", "vue"] as const).flatMap((fw) =>

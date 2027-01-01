@@ -81,12 +81,8 @@ describe("UTerminal", () => {
     fixture.nativeElement.remove();
   });
 
-  it("focuses the input on mount when autofocus is true", () => {
-    @Component({
-      standalone: true,
-      imports: [UTerminal],
-      template: `<u-terminal autofocus></u-terminal>`,
-    })
+  it("focuses the input on mount by default", () => {
+    @Component({ standalone: true, imports: [UTerminal], template: `<u-terminal></u-terminal>` })
     class HostComponent {}
     const fixture = TestBed.createComponent(HostComponent);
     document.body.appendChild(fixture.nativeElement);
@@ -97,8 +93,12 @@ describe("UTerminal", () => {
     fixture.nativeElement.remove();
   });
 
-  it("does not focus the input on mount by default", () => {
-    @Component({ standalone: true, imports: [UTerminal], template: `<u-terminal></u-terminal>` })
+  it("does not focus the input on mount when autofocus is false", () => {
+    @Component({
+      standalone: true,
+      imports: [UTerminal],
+      template: `<u-terminal [autofocus]="false"></u-terminal>`,
+    })
     class HostComponent {}
     const fixture = TestBed.createComponent(HostComponent);
     document.body.appendChild(fixture.nativeElement);
