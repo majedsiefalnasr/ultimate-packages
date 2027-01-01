@@ -1,15 +1,17 @@
 import {
+  AfterViewChecked,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
   ViewChild,
   ViewEncapsulation,
+  booleanAttribute,
   inject,
   input,
   signal,
 } from "@angular/core";
-import { UBaseComponent, UTerminalService } from "@ultimate/ng-core";
+import { UBaseComponent, UBind, UTerminalService, U_PARENT_INSTANCE } from "@ultimate/ng-core";
 import { terminalStyleModule } from "./terminal-style";
 
 interface TerminalCommand {
@@ -40,25 +42,35 @@ interface TerminalCommand {
 @Component({
   standalone: true,
   selector: "u-terminal",
+  imports: [UBind],
   template: `
     @if (welcomeMessage()) {
-      <div [class]="cx('welcomeMessage')">{{ welcomeMessage() }}</div>
+      <div [uBind]="ptm('welcomeMessage')" [class]="cx('welcomeMessage')">{{
+        welcomeMessage()
+      }}</div>
     }
-    <div [class]="cx('commandList')">
+    <div [uBind]="ptm('commandList')" [class]="cx('commandList')">
       @for (command of commands(); track $index) {
-        <div [class]="cx('command')">
-          <span [class]="cx('promptLabel')">{{ prompt() }}</span>
-          <span [class]="cx('commandValue')">{{ command.text }}</span>
-          <div [class]="cx('commandResponse')" aria-live="polite">{{ command.response }}</div>
+        <div [uBind]="ptm('command')" [class]="cx('command')">
+          <span [uBind]="ptm('promptLabel')" [class]="cx('promptLabel')">{{ prompt() }}</span>
+          <span [uBind]="ptm('commandValue')" [class]="cx('commandValue')">{{ command.text }}</span>
+          <div
+            [uBind]="ptm('commandResponse')"
+            [class]="cx('commandResponse')"
+            aria-live="polite"
+            >{{ command.response }}</div
+          >
         </div>
       }
     </div>
-    <div [class]="cx('prompt')">
-      <span [class]="cx('promptLabel')">{{ prompt() }}</span>
+    <div [uBind]="ptm('prompt')" [class]="cx('prompt')">
+      <span [uBind]="ptm('promptLabel')" [class]="cx('promptLabel')">{{ prompt() }}</span>
       <input
         #commandInput
         type="text"
         autocomplete="off"
+        [attr.autofocus]="autofocus() ? '' : undefined"
+        [uBind]="ptm('promptValue')"
         [class]="cx('promptValue')"
         [value]="commandText()"
         (input)="commandText.set($any($event.target).value)"
@@ -68,19 +80,25 @@ interface TerminalCommand {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [{ provide: U_PARENT_INSTANCE, useExisting: UTerminal }],
   host: {
     "[class]": "cx('root')",
     "(click)": "focusInput()",
   },
+  hostDirectives: [UBind],
 })
-export class UTerminal extends UBaseComponent {
+export class UTerminal extends UBaseComponent implements AfterViewChecked {
   protected override readonly componentName = "terminal";
   protected override readonly styleModule = terminalStyleModule;
+
+  private readonly bindDirective = inject(UBind, { self: true });
 
   /** Initial text to display on the terminal. */
   welcomeMessage = input<string>();
   /** Prompt text shown before each command. */
   prompt = input<string>("$");
+  /** Focuses the command input when the terminal renders. */
+  autofocus = input(true, { transform: booleanAttribute });
 
   protected readonly commandText = signal("");
   protected readonly commands = signal<TerminalCommand[]>([]);
@@ -103,6 +121,10 @@ export class UTerminal extends UBaseComponent {
       });
     });
     this.destroyRef.onDestroy(() => subscription.unsubscribe());
+  }
+
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
   }
 
   protected handleCommand(event: KeyboardEvent): void {

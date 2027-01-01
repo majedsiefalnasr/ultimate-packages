@@ -68,6 +68,12 @@ describe("package exports", () => {
     expect(existsSync(join(__dirname, "..", "dist", "splitter", "index.d.mts"))).toBe(true);
   });
 
+  it("exports toast as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/toast");
+    expect(style).toContain(".u-toast-message");
+    expect(existsSync(join(__dirname, "..", "dist", "toast", "index.d.mts"))).toBe(true);
+  });
+
   it("exports inplace as an independent subpath", async () => {
     const { style } = await import("@ultimate/uix-styles/inplace");
     expect(style).toContain(".u-inplace-display");
@@ -84,5 +90,10 @@ describe("package exports", () => {
     const { style } = await import("@ultimate/uix-styles/steps");
     expect(style).toContain(".u-steps-list");
     expect(existsSync(join(__dirname, "..", "dist", "steps", "index.d.mts"))).toBe(true);
+  });
+  it("exports terminal as an independent subpath", async () => {
+    const { style } = await import("@ultimate/uix-styles/terminal");
+    expect(style).toContain(".u-terminal");
+    expect(existsSync(join(__dirname, "..", "dist", "terminal", "index.d.mts"))).toBe(true);
   });
 });
