@@ -81,7 +81,7 @@ describe("UTerminal", () => {
     fixture.nativeElement.remove();
   });
 
-  it("focuses the input on mount by default", () => {
+  it("sets the autofocus attribute on the input by default", () => {
     @Component({ standalone: true, imports: [UTerminal], template: `<u-terminal></u-terminal>` })
     class HostComponent {}
     const fixture = TestBed.createComponent(HostComponent);
@@ -89,11 +89,10 @@ describe("UTerminal", () => {
     fixture.detectChanges();
     const input: HTMLInputElement = fixture.nativeElement.querySelector(".u-terminal-prompt-value");
     expect(input.hasAttribute("autofocus")).toBe(true);
-    expect(document.activeElement).toBe(input);
     fixture.nativeElement.remove();
   });
 
-  it("does not focus the input on mount when autofocus is false", () => {
+  it("omits the autofocus attribute when autofocus is false", () => {
     @Component({
       standalone: true,
       imports: [UTerminal],
@@ -118,6 +117,12 @@ describe("UTerminal", () => {
         [pt]="{
           root: { 'data-test': 'root', class: 'pt-root' },
           welcomeMessage: { 'data-test': 'welcome' },
+          commandList: { 'data-test': 'commandList' },
+          command: { 'data-test': 'command' },
+          promptLabel: { 'data-test': 'promptLabel' },
+          commandValue: { 'data-test': 'commandValue' },
+          commandResponse: { 'data-test': 'commandResponse' },
+          prompt: { 'data-test': 'prompt' },
           promptValue: { 'data-test': 'input' },
         }"
         [ptOptions]="{ mergeProps: true }"
@@ -127,12 +132,38 @@ describe("UTerminal", () => {
     const fixture = TestBed.createComponent(HostComponent);
     fixture.detectChanges();
     const host: HTMLElement = fixture.nativeElement.querySelector("u-terminal");
+    const input: HTMLInputElement = host.querySelector(".u-terminal-prompt-value")!;
+    input.value = "ping";
+    input.dispatchEvent(new Event("input"));
+    fixture.detectChanges();
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+    fixture.detectChanges();
+    TestBed.inject(UTerminalService).sendResponse("pong");
+    fixture.detectChanges();
+
     expect(host.getAttribute("data-test")).toBe("root");
     expect(host.classList.contains("u-terminal")).toBe(true);
     expect(host.classList.contains("pt-root")).toBe(true);
     expect(host.querySelector(".u-terminal-welcome-message")?.getAttribute("data-test")).toBe(
       "welcome"
     );
+    expect(host.querySelector(".u-terminal-command-list")?.getAttribute("data-test")).toBe(
+      "commandList"
+    );
+    expect(host.querySelector(".u-terminal-command")?.getAttribute("data-test")).toBe("command");
+    expect(
+      host.querySelector(".u-terminal-command .u-terminal-prompt-label")?.getAttribute("data-test")
+    ).toBe("promptLabel");
+    expect(host.querySelector(".u-terminal-command-value")?.getAttribute("data-test")).toBe(
+      "commandValue"
+    );
+    expect(host.querySelector(".u-terminal-command-response")?.getAttribute("data-test")).toBe(
+      "commandResponse"
+    );
+    expect(host.querySelector(".u-terminal-prompt")?.getAttribute("data-test")).toBe("prompt");
+    expect(
+      host.querySelector(".u-terminal-prompt .u-terminal-prompt-label")?.getAttribute("data-test")
+    ).toBe("promptLabel");
     expect(host.querySelector(".u-terminal-prompt-value")?.getAttribute("data-test")).toBe("input");
   });
 

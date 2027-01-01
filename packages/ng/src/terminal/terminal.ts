@@ -1,6 +1,5 @@
 import {
   AfterViewChecked,
-  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
@@ -88,7 +87,7 @@ interface TerminalCommand {
   },
   hostDirectives: [UBind],
 })
-export class UTerminal extends UBaseComponent implements AfterViewInit, AfterViewChecked {
+export class UTerminal extends UBaseComponent implements AfterViewChecked {
   protected override readonly componentName = "terminal";
   protected override readonly styleModule = terminalStyleModule;
 
@@ -122,12 +121,6 @@ export class UTerminal extends UBaseComponent implements AfterViewInit, AfterVie
       });
     });
     this.destroyRef.onDestroy(() => subscription.unsubscribe());
-  }
-
-  ngAfterViewInit(): void {
-    if (this.autofocus()) {
-      this.focusInput();
-    }
   }
 
   ngAfterViewChecked(): void {
