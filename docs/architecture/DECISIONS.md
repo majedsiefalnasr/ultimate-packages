@@ -2509,7 +2509,7 @@ Standing rulings applied: `ptOptions` stays P until the global `pt` source exist
 
 ## ADR-108 — Tag: children replace `value` in all three frameworks, one shared stylesheet, `pt` sections, an icon slot, and the `warning` alias (L0a, ticket #204)
 
-Status: Proposed (for user review in the PR; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0a, ticket [#204](https://github.com/majedsiefalnasr/ultimate-packages/issues/204)).
+Status: Accepted (user approval, 2027-01-02; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0a, ticket [#204](https://github.com/majedsiefalnasr/ultimate-packages/issues/204)).
 
 User rulings for this ticket:
 
@@ -2557,7 +2557,7 @@ Standing rulings applied: `ptOptions` stays P until the global `pt` source exist
 
 ## ADR-109 — Chart: `chart.js` as an optional lazy peer in all three frameworks, `generateLegend` omitted, no shared stylesheet, a default `role="img"` canvas, and recorded exclusions (L0b, ticket #251)
 
-Status: Proposed (for user review in the PR; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0b, ticket [#251](https://github.com/majedsiefalnasr/ultimate-packages/issues/251)).
+Status: Accepted (user approval, 2027-01-02; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0b, ticket [#251](https://github.com/majedsiefalnasr/ultimate-packages/issues/251)).
 
 User rulings for this ticket:
 
@@ -2614,7 +2614,7 @@ Standing rulings applied: `chart.js` and `quill` as optional peers (ADR-055); `p
 
 ## ADR-110 — Editor: replace Quill with Tiptap 3 as optional lazy peers in all three frameworks, a per-framework wrapper over the Tiptap core, Prime-parity trade-offs, and recorded exclusions (L0b, ticket #255)
 
-Status: Proposed (for user review in the PR; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0b, ticket [#255](https://github.com/majedsiefalnasr/ultimate-packages/issues/255)). Amends ADR-055.
+Status: Accepted (user approval, 2027-01-02; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0b, ticket [#255](https://github.com/majedsiefalnasr/ultimate-packages/issues/255)). Amends ADR-055.
 
 User rulings for this ticket (2026-12-26):
 
@@ -2791,7 +2791,7 @@ Status: Accepted (behavior chosen by the user on 2027-01-01 while implementing t
 
 ## ADR-119 — Tooltip: Prime-parity options on a directive (Angular, Vue) and a composition component (React) (L0b, ticket #277)
 
-Status: Proposed (ticket #277; accepted when its pull request is approved and merged)
+Status: Accepted (user approval, 2027-01-02; ticket #277)
 
 **Context.** Ticket #277 closes the Tooltip Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise.
 
