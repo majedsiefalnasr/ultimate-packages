@@ -98,7 +98,6 @@
     "packages/ng/src/timeline/index.ts",
     "packages/ng/src/timeline/timeline.ts",
     "packages/ng/src/toast/index.ts",
-    "packages/ng/src/toast/toast.ts",
     "packages/ng/src/toggle-button/index.ts",
     "packages/ng/src/toggle-button/toggle-button-style.ts",
     "packages/ng/src/toggle-button/toggle-button.ts"
@@ -242,8 +241,6 @@
     "packages/react/src/timeline/timeline-style.ts",
     "packages/react/src/timeline/timeline.tsx",
     "packages/react/src/toast/index.ts",
-    "packages/react/src/toast/toast-style.ts",
-    "packages/react/src/toast/toast.tsx",
     "packages/react/src/toggle-button/index.ts",
     "packages/react/src/toggle-button/toggle-button-style.ts",
     "packages/react/src/toggle-button/toggle-button.tsx"
@@ -415,8 +412,6 @@
     "packages/vue/src/timeline/BaseTimeline.ts",
     "packages/vue/src/timeline/Timeline.vue",
     "packages/vue/src/timeline/index.ts",
-    "packages/vue/src/toast/BaseToast.ts",
-    "packages/vue/src/toast/Toast.vue",
     "packages/vue/src/toast/index.ts",
     "packages/vue/src/toggle-button/BaseToggleButton.ts",
     "packages/vue/src/toggle-button/ToggleButton.vue",

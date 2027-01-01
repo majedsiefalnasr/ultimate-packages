@@ -1655,6 +1655,13 @@ Stacked notification messages that appear in a screen corner and close after a d
 - `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center" | undefined
 - `life`: number | undefined
 - `className`: string | undefined
+- `appendTo`: HTMLElement | "self" | (() => HTMLElement) | undefined
+- `baseZIndex`: number | undefined
+- `autoZIndex`: boolean | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `motionOptions`: MotionOptions | undefined
 ### Accessibility
 Roles: alert
 
