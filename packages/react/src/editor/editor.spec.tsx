@@ -90,6 +90,20 @@ describe("UEditor (React, Tiptap 3)", () => {
     unmount();
   });
 
+  it("keeps URL controls disabled until their extensions are loaded", async () => {
+    const { getByLabelText, unmount } = render(
+      <UEditor extensions={[StarterKit.configure({ link: false })]} />
+    );
+    expect(getByLabelText("Link")).toHaveProperty("disabled", true);
+    expect(getByLabelText("Image")).toHaveProperty("disabled", true);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(getByLabelText("Link")).toHaveProperty("disabled", true);
+    expect(getByLabelText("Image")).toHaveProperty("disabled", false);
+    unmount();
+  });
+
   it("ignores a late peer resolution after unmount", async () => {
     let resolveLoad!: (v: unknown) => void;
     loadEditorMock.mockReturnValueOnce(

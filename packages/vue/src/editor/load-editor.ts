@@ -104,11 +104,10 @@ export function allowsDataImages(editor: Editor): boolean {
 const TEXT_STYLE_COMMANDS = ["setFontFamily", "setColor", "setBackgroundColor"];
 
 /**
- * Whether a toolbar command can run. `false` once the extensions turn its feature
- * off; `true` while the editor is still loading.
+ * Whether a toolbar command can run once the editor and its extensions are loaded.
  */
 export function supportsCommand(editor: Editor | null, command: string): boolean {
-  if (!editor) return true;
+  if (!editor) return false;
   if (TEXT_STYLE_COMMANDS.includes(command) && !editor.schema.marks["textStyle"]) return false;
   return command in editor.commands;
 }

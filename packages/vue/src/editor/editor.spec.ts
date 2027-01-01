@@ -90,6 +90,20 @@ describe("UEditor (Vue, Tiptap 3)", () => {
     wrapper.unmount();
   });
 
+  it("keeps URL controls disabled until their extensions are loaded", async () => {
+    const wrapper = mount(UEditor, {
+      props: { extensions: [StarterKit.configure({ link: false })] },
+    });
+    const disabled = (label: string) =>
+      wrapper.get(`[aria-label="${label}"]`).attributes("disabled") !== undefined;
+    expect(disabled("Link")).toBe(true);
+    expect(disabled("Image")).toBe(true);
+    await flushPromises();
+    expect(disabled("Link")).toBe(true);
+    expect(disabled("Image")).toBe(false);
+    wrapper.unmount();
+  });
+
   it("ignores a late peer resolution after unmount", async () => {
     let resolveLoad!: (v: unknown) => void;
     loadEditorMock.mockReturnValueOnce(

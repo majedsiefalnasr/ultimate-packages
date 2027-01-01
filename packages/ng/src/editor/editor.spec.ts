@@ -84,6 +84,22 @@ describe("UEditor (Angular, Tiptap 3)", () => {
     fixture.destroy();
   });
 
+  it("keeps URL controls disabled until their extensions are loaded", async () => {
+    const fixture = TestBed.createComponent(UEditor);
+    fixture.componentRef.setInput("extensions", [StarterKit.configure({ link: false })]);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const disabled = (label: string) =>
+      host.querySelector(`[aria-label="${label}"]`)!.hasAttribute("disabled");
+    expect(disabled("Link")).toBe(true);
+    expect(disabled("Image")).toBe(true);
+    await flush();
+    fixture.detectChanges();
+    expect(disabled("Link")).toBe(true);
+    expect(disabled("Image")).toBe(false);
+    fixture.destroy();
+  });
+
   it("ignores a late peer resolution after destroy", async () => {
     let resolveLoad!: (v: Awaited<ReturnType<typeof realMods>>) => void;
     loaderSpy.mockReturnValueOnce(
