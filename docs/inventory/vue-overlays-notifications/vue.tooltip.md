@@ -10,7 +10,7 @@ Directive that shows a body-appended tooltip panel for the host element on hover
 
 ## Framework surface
 
-v-tooltip is a directive (no component, no Base factory, no plugin install): tooltipDirective is created with createDirective and has mounted, updated and unmounted hooks; users register it with app.directive or a local directives option. Barrel exports: tooltipDirective and type TooltipBindingValue; tooltipStyleModule is exported from tooltip-style.ts but not re-exported. Aura registry key tooltip. The binding is a string shorthand or an object with value, disabled, escape, class, fitContent, id, showDelay, hideDelay and autoHide; defaults: escape = true, showDelay = 0, hideDelay = 0, autoHide = true, id from uuid("u_tooltip"), fitContent applied unless false. Listeners mouseenter, mouseleave, focus and blur are attached with addEventListener on the host and removed on unbind. updated unbinds and rebinds, which removes an open panel. onEnter does not clear showTimer (it clears only hideTimer) and showTooltip does not check for an existing panel, so repeated entries can append duplicate panels. autoHide false leaves the panel until unbind. escape false assigns innerHTML; otherwise textContent is used. The panel is appended to document.body with role tooltip and an aria-describedby token on the host, positioned from the host rect plus scroll offsets plus 4, with Z_INDEX_KEYS.tooltip set and cleared on hide. No resize or scroll handling and no Escape handling. The directive never reads tooltipStyleModule.classes: u-tooltip-arrow and the position classes are never applied (only u-tooltip, the custom class and u-tooltip-text). The metadata record packages/component-metadata/src/records/tooltip.ts cites tooltip.ts:150-161 for the hooks, whereas the hooks block starts at line 167; its Vue events: [] matches the absence of emits in a directive. tooltip-style.ts is a typed StyleModule over the uix-styles tooltip stylesheet.
+v-tooltip is a directive (no component, no plugin install): tooltipDirective is created with createDirective and has mounted, updated and unmounted hooks. Barrel exports: tooltipDirective and type TooltipBindingValue; tooltipStyleModule is not re-exported. The binding is a string or an object with value, disabled, escape, class, fitContent, id, showDelay, hideDelay, autoHide, event, position, pt, ptOptions, unstyled and dt; the .focus, .top, .bottom, .left and .right modifiers set event and position. The panel has role=tooltip, an arrow and a text section and is linked to the host through aria-describedby. Placement uses alignTooltip from uix-utils. Escape on the host hides the panel. escape false assigns innerHTML; otherwise textContent is used. Aura registry key tooltip. tooltip-style.ts is a typed StyleModule over the uix-styles tooltip stylesheet. Metadata: TOOLTIP_METADATA.
 
 ## Public exports
 
@@ -34,6 +34,7 @@ packages/vue/src/index.ts: export * from "./tooltip";
 packages/vue/package.json: "./tooltip": {
 .github/workflows/ci.yml: run: pnpm run test
 packages/vue/package.json: "test": "vitest run"
+packages/vue/src/tooltip/tooltip.ts: alignTooltip(
 ```
 
 ## Relationships

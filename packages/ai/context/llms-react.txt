@@ -1747,8 +1747,16 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `closeOnEscape`: boolean
 - `autoZIndex`: boolean
 - `baseZIndex`: number | undefined
+- `autoHide`: boolean
+- `mouseTrack`: boolean
+- `mouseTrackLeft`: number
+- `mouseTrackTop`: number
+- `appendTo`: HTMLElement | "self" | (() => HTMLElement) | undefined
 - `id`: string | undefined
 - `className`: string | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `unstyled`: boolean | undefined
 
 ## TriStateCheckbox
 Category: Form

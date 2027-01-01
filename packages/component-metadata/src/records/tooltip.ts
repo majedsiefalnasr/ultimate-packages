@@ -3,52 +3,17 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
 
 /**
  * Ground truth for every field below:
- * - Angular: packages/ng/src/tooltip/tooltip.ts (UTooltip `@Directive`,
+ * - Angular: packages/ng/src/tooltip/tooltip.ts (`UTooltip` `@Directive`,
  *   `input()` signal API)
- * - React: packages/react/src/tooltip/tooltip.tsx (UTooltipProps interface +
- *   destructured props)
- * - Vue: packages/vue/src/tooltip/tooltip.ts (`TooltipBindingValue`
- *   interface + `tooltipDirective`'s `createDirective` hooks)
+ * - React: packages/react/src/tooltip/tooltip.tsx (`UTooltipProps`)
+ * - Vue: packages/vue/src/tooltip/tooltip.ts (`TooltipBindingValue` and
+ *   `tooltipDirective`)
  *
- * Structural divergence, verified per framework — Tooltip is NOT the same
- * kind of thing across all three frameworks (a genuine architectural
- * asymmetry, not just a rename, matching the discipline Task 11/Dialog
- * applied to React's missing onShow):
- * - Angular's `UTooltip` is an attribute `@Directive` (selector `[uTooltip]`,
- *   tooltip.ts:63-72), not a component — it has no template/render output
- *   of its own beyond the DOM nodes it imperatively creates via `Renderer2`.
- * - React's `UTooltip` IS a component (`tooltip.tsx:39`, returns a
- *   `<Portal>`-rendered panel), unlike Angular/Vue's directive shape.
- * - Vue's `tooltipDirective` is a custom directive (`createDirective`,
- *   tooltip.ts:148-162), matching Angular's directive shape rather than
- *   React's component shape — the opposite pairing from Dialog/Menu, where
- *   Vue paired with React's component shape and Angular stood alone.
+ * Angular also inherits `pt`, `ptOptions`, `unstyled` and `dt` from
+ * `UBaseComponent`; the drift check reads only inputs declared on the directive.
  *
- * Events, verified per framework — no framework's real, currently-shipped
- * Tooltip has ANY custom event/output/emit:
- * - Angular's `UTooltip` declares NO `output()`s — confirmed by reading the
- *   full class body (tooltip.ts:73-194). It only has two protected internal
- *   methods, `show()` and `hide()` (tooltip.ts:86,102), wired directly to
- *   host listeners (`mouseenter`/`mouseleave`/`focus`/`blur`,
- *   tooltip.ts:66-71) — no notification is emitted outward when either
- *   fires.
- * - React's `UTooltipProps` has NO `onShow`/`onHide` (or any other
- *   callback-shaped) prop at all — confirmed by reading the full interface
- *   (tooltip.tsx:15-28): `target`, `content`, `position`, `event`,
- *   `showDelay`, `hideDelay`, `disabled`, `closeOnEscape`, `autoZIndex`,
- *   `baseZIndex`, `id`, `className` only. Internal `visible` state drives
- *   rendering directly; no callback surfaces the show/hide transition to
- *   the caller.
- * - Vue's `tooltipDirective` declares `hooks: { mounted, updated, unmounted
- *   }` only (tooltip.ts:150-161) — these are Vue's own directive lifecycle
- *   hooks, not component `emits`; a directive has no `$emit` mechanism at
- *   all. No `emits` array exists anywhere in this file, confirmed by
- *   reading it in full.
- *
- * This three-way empty-events convergence is a genuinely different finding
- * shape from Checkbox (only Angular was empty) and Dialog (React lacked
- * only `onShow`, not all events) — flagged here per this plan's established
- * discipline of surfacing real findings rather than assuming symmetry.
+ * Tooltip is a directive in Angular and Vue and a composition component in
+ * React (ADR-034, ADR-086, ADR-119). No framework emits a custom event.
  */
 export const TOOLTIP_METADATA: ComponentMetadata = {
   name: "Tooltip",
@@ -67,7 +32,7 @@ export const TOOLTIP_METADATA: ComponentMetadata = {
       props: [
         {
           name: "uTooltip",
-          type: "string | undefined",
+          type: "string | TemplateRef<unknown> | undefined",
           required: false,
           description: "Content of the tooltip.",
         },
@@ -76,7 +41,47 @@ export const TOOLTIP_METADATA: ComponentMetadata = {
           type: '"top" | "bottom" | "left" | "right"',
           default: '"top"',
           required: false,
-          description: "Position of the tooltip.",
+          description: "Preferred side. Another side is used when this one leaves the viewport.",
+        },
+        {
+          name: "uTooltipEvent",
+          type: '"hover" | "focus" | "both"',
+          default: '"both"',
+          required: false,
+          description: "Which host events show the tooltip.",
+        },
+        { name: "uTooltipShowDelay", type: "number", default: "0", required: false },
+        { name: "uTooltipHideDelay", type: "number", default: "0", required: false },
+        {
+          name: "uTooltipEscape",
+          type: "boolean",
+          default: "true",
+          required: false,
+          description: "When false, a string is rendered as raw HTML. Only use trusted content.",
+        },
+        {
+          name: "uTooltipAutoHide",
+          type: "boolean",
+          default: "true",
+          required: false,
+          description: "When false, the tooltip stays open while the pointer is over it.",
+        },
+        { name: "uTooltipHideOnEscape", type: "boolean", default: "true", required: false },
+        {
+          name: "uTooltipAppendTo",
+          type: '"body" | "target" | HTMLElement',
+          default: '"body"',
+          required: false,
+          description: "Where the tooltip is rendered.",
+        },
+        { name: "uTooltipZIndex", type: '"auto" | number', default: '"auto"', required: false },
+        { name: "uTooltipFitContent", type: "boolean", default: "true", required: false },
+        {
+          name: "uTooltipShowOnEllipsis",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "Shows the tooltip only when the host content is truncated.",
         },
         {
           name: "uTooltipDisabled",
@@ -101,6 +106,7 @@ export const TOOLTIP_METADATA: ComponentMetadata = {
           type: '"right" | "left" | "top" | "bottom"',
           default: '"right"',
           required: false,
+          description: "Preferred side. Another side is used when this one leaves the viewport.",
         },
         {
           name: "event",
@@ -115,8 +121,38 @@ export const TOOLTIP_METADATA: ComponentMetadata = {
         { name: "closeOnEscape", type: "boolean", default: "false", required: false },
         { name: "autoZIndex", type: "boolean", default: "true", required: false },
         { name: "baseZIndex", type: "number | undefined", required: false },
+        {
+          name: "autoHide",
+          type: "boolean",
+          default: "true",
+          required: false,
+          description: "When false, the tooltip stays open while the pointer is over it.",
+        },
+        {
+          name: "mouseTrack",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "Moves the tooltip with the pointer.",
+        },
+        { name: "mouseTrackLeft", type: "number", default: "5", required: false },
+        { name: "mouseTrackTop", type: "number", default: "5", required: false },
+        {
+          name: "appendTo",
+          type: 'HTMLElement | "self" | (() => HTMLElement) | undefined',
+          required: false,
+          description: "Where the tooltip is rendered. Defaults to document.body.",
+        },
         { name: "id", type: "string | undefined", required: false },
         { name: "className", type: "string | undefined", required: false },
+        {
+          name: "pt",
+          type: "PassThrough | undefined",
+          required: false,
+          description: "Pass-through attributes for the root, arrow and text sections.",
+        },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
+        { name: "unstyled", type: "boolean | undefined", required: false },
       ],
       events: [],
     },
@@ -138,6 +174,34 @@ export const TOOLTIP_METADATA: ComponentMetadata = {
         { name: "showDelay", type: "number", default: "0", required: false },
         { name: "hideDelay", type: "number", default: "0", required: false },
         { name: "autoHide", type: "boolean", default: "true", required: false },
+        {
+          name: "event",
+          type: '"hover" | "focus" | "both"',
+          default: '"both"',
+          required: false,
+          description: 'Which events show the tooltip. The .focus modifier means "focus".',
+        },
+        {
+          name: "position",
+          type: '"top" | "bottom" | "left" | "right"',
+          default: '"right"',
+          required: false,
+          description: "Preferred side, also set by the .top, .bottom, .left and .right modifiers.",
+        },
+        {
+          name: "pt",
+          type: "PassThrough | undefined",
+          required: false,
+          description: "Pass-through attributes for the root, arrow and text sections.",
+        },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
+        { name: "unstyled", type: "boolean | undefined", required: false },
+        {
+          name: "dt",
+          type: "Record<string, unknown> | undefined",
+          required: false,
+          description: "Design tokens scoped to this tooltip.",
+        },
       ],
       events: [],
     },

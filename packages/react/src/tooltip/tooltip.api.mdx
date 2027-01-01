@@ -16,7 +16,7 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 
 - **target** (type React.RefObject&#60;HTMLElement&#62; &#124; HTMLElement &#124; string &#124; string&#91;&#93;, required)
 - **content** (type React.ReactNode &#124; undefined, optional)
-- **position** (type "right" &#124; "left" &#124; "top" &#124; "bottom", optional, default "right")
+- **position** (type "right" &#124; "left" &#124; "top" &#124; "bottom", optional, default "right"): Preferred side. Another side is used when this one leaves the viewport.
 - **event** (type "hover" &#124; "focus" &#124; "both", optional, default "hover"): Which host events trigger show/hide: hover-only, focus-only, or both.
 - **showDelay** (type number, optional, default 0)
 - **hideDelay** (type number, optional, default 0)
@@ -24,8 +24,16 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - **closeOnEscape** (type boolean, optional, default false)
 - **autoZIndex** (type boolean, optional, default true)
 - **baseZIndex** (type number &#124; undefined, optional)
+- **autoHide** (type boolean, optional, default true): When false, the tooltip stays open while the pointer is over it.
+- **mouseTrack** (type boolean, optional, default false): Moves the tooltip with the pointer.
+- **mouseTrackLeft** (type number, optional, default 5)
+- **mouseTrackTop** (type number, optional, default 5)
+- **appendTo** (type HTMLElement &#124; "self" &#124; (() =&#62; HTMLElement) &#124; undefined, optional): Where the tooltip is rendered. Defaults to document.body.
 - **id** (type string &#124; undefined, optional)
 - **className** (type string &#124; undefined, optional)
+- **pt** (type PassThrough &#124; undefined, optional): Pass-through attributes for the root, arrow and text sections.
+- **ptOptions** (type PassThroughOptions &#124; undefined, optional)
+- **unstyled** (type boolean &#124; undefined, optional)
 
 ## Events
 

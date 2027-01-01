@@ -1221,3 +1221,9 @@ Ticket #275 (spec #167) closes the historical Phase 4 Timeline gap rows across A
 | `packages/vue/src/timeline/index.ts`               | `reimplemented-with-reference`         | Exports `UTimeline` and `createBaseTimeline`.                                                                                                                                       |
 
 - **Manifest:** `docs/architecture/provenance/ng.json`, `react.json`, `vue.json` and `uix-styles.json` (8 timeline entries removed from `known-missing.json`).
+
+### Tooltip (#277)
+
+- **Manifest:** `docs/architecture/provenance/{ng,react,vue,uix-utils}.json`.
+- `packages/uix-utils/src/dom/methods/alignTooltip.ts` is Ultimate-written. It follows the side fallback order and arrow sides of the pinned PrimeNG and PrimeVue tooltips and retains none of their statements.
+- The existing Angular, React and Vue tooltip entries record the ADR-119 additions. Their classifications are unchanged.

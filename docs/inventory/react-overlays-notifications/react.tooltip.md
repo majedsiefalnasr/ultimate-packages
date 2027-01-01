@@ -10,7 +10,7 @@ Tooltip bound to a target element or selector with hover or focus triggers, dela
 
 ## Framework surface
 
-UTooltip is a plain function component, not a forwardRef returning a ReactElement or null, rendered through Portal without appendTo. Barrel exports: UTooltip and type UTooltipProps. UTooltipProps: target (a ref, an element, a selector string or an array of selectors) is required; content, position ("right" default, left, top, bottom), event ("hover" default, focus, both), showDelay (0), hideDelay (0), disabled (false), closeOnEscape (false), autoZIndex (true), baseZIndex, id, className. The array form uses only target[0]. Listeners: listeners are attached once on mount (useMountEffect) to the target resolved at that time, using the show and hide functions of the first render, so later changes of target, event, disabled, content and the delays are not rebound; the unmount cleanup removes the same listeners, clears both timers, removes aria-describedby and calls clearZIndex(panelRef.current). Behaviour: show returns when disabled or content is empty, otherwise clears the hide timer and sets visible after showDelay; hide clears the show timer and sets visible false after hideDelay. Escape hides while visible && closeOnEscape (priority [ESCAPE_PRIORITIES.TOOLTIP, displayOrder], via useGlobalEscapeKey). A useUpdateEffect on [visible] adds or removes the panel id in the target aria-describedby and sets the "tooltip" z-index when autoZIndex, or clears it. The component returns null when content is empty. Panel: role="tooltip" with aria-hidden={!visible}, which is always false because Portal renders the panel only while visible; the id comes from id or useId. When visible turns false the panel is already removed, so the clear receives null and the ZIndex entry is never reverted; the unmount cleanup receives null for the same reason when unmounted while visible. Placement: no code in tooltip.tsx assigns top or left; the stylesheet rule .u-tooltip is position: absolute with top: -9999px; left: -9999px, and no rule exists for u-tooltip-right, u-tooltip-left, u-tooltip-top and u-tooltip-bottom, which the position prop adds as a class. u-tooltip-text has a rule. Links: @ultimate/component-metadata has a Tooltip record and @ultimate/uix-styles has a tooltip entry; this source imports neither. tooltip.api.mdx is generated documentation and is excluded. componentName tooltip is passed to useComponentBase together with tooltipStyleModule; the theme preset lookup uses that name as given and the Aura registry key tooltip matches it. tooltipStyleModule is a typed StyleModule exported from tooltip-style.ts and is not part of the package barrels.
+UTooltip (componentName tooltip, Aura registry key tooltip) is a plain function component returning a ReactElement or null, rendered through Portal. Barrel exports: UTooltip and type UTooltipProps. target is required; content, position ('right' default), event ('hover' default), showDelay, hideDelay, disabled, closeOnEscape, autoZIndex, baseZIndex, autoHide, mouseTrack, mouseTrackLeft, mouseTrackTop, appendTo, id, className, pt, ptOptions and unstyled are optional. The array form of target uses only target[0]. Listeners are rebound after each render. The panel has role="tooltip", an arrow and a text section, and its id is added to the target aria-describedby while visible. Placement uses alignTooltip from uix-utils, then follows the pointer when mouseTrack is set. Escape hides through useGlobalEscapeKey when closeOnEscape is set. The z-index is set while visible and cleared afterwards. The component returns null when content is empty. Style module: tooltipStyleModule in tooltip-style.ts imports @ultimate/uix-styles/tooltip. Metadata: TOOLTIP_METADATA; tooltip.api.mdx is generated documentation and is excluded. The Aura registry key tooltip matches componentName.
 
 ## Public exports
 
@@ -29,16 +29,13 @@ packages/react/src/tooltip/tooltip-style.ts
 packages/react/src/tooltip/index.ts: export { UTooltip } from
 packages/react/src/tooltip/tooltip.tsx: export function UTooltip(
 packages/react/src/tooltip/tooltip.tsx: document.querySelector<HTMLElement>(target[0])
-packages/react/src/tooltip/tooltip.tsx: useMountEffect(() => {
-packages/react/src/tooltip/tooltip.tsx: clearZIndex(panelRef.current);
-packages/react/src/tooltip/tooltip.tsx: role="tooltip"
-packages/react/src/tooltip/tooltip.tsx: aria-hidden={!visible}
 packages/react/src/tooltip/tooltip-style.ts: export const tooltipStyleModule: StyleModule
 packages/themes/src/presets/aura/index.ts:     tooltip,
 packages/react/src/index.ts: export * from "./tooltip";
 packages/react/package.json: "./tooltip": {
 .github/workflows/ci.yml: run: pnpm run test
 packages/react/package.json: "test": "vitest run"
+packages/react/src/tooltip/tooltip.tsx: alignTooltip(
 ```
 
 ## Relationships

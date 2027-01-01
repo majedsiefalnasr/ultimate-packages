@@ -33,13 +33,13 @@
     "originalPath": "components/lib/tooltip/Tooltip.js",
     "ultimateDestination": "packages/react/src/tooltip/tooltip.tsx",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream (Tooltip.js, 571 lines, full read; Tooltip.spec.js, all 13 tests read): target-based component, resolves target via ref/HTMLElement/selector, imperatively addEventListener's show/hide events on the resolved node, portal-renders a role='tooltip' panel only while visible. Ultimate decision: intentional accessibility improvement (spec \u00a79) \u2014 adds aria-describedby on the target while visible (verified absent upstream), additive to any pre-existing value, removes only its own owned id on cleanup; multi-tooltip-same-target explicitly a non-goal. data-pr-* attribute config channel and mouse-tracking excluded per spec \u00a79 (not React-idiomatic, no Ultimate internal convention needs it)."
+    "modificationDescription": "Verified upstream (Tooltip.js, 571 lines, full read; Tooltip.spec.js, all 13 tests read): target-based component, resolves target via ref/HTMLElement/selector, imperatively addEventListener's show/hide events on the resolved node, portal-renders a role='tooltip' panel only while visible. Ultimate decision: intentional accessibility improvement (spec \u00a79) \u2014 adds aria-describedby on the target while visible (verified absent upstream), additive to any pre-existing value, removes only its own owned id on cleanup; multi-tooltip-same-target explicitly a non-goal. data-pr-* attribute config channel and mouse-tracking excluded per spec \u00a79 (not React-idiomatic, no Ultimate internal convention needs it). Ticket #277 (ADR-119) adds placement with collision fallback, auto-hide, mouse tracking, append target and pass-through, compared with Tooltip.js and TooltipBase.js."
   },
   {
     "originalPath": "components/lib/tooltip/TooltipBase.js",
     "ultimateDestination": "packages/react/src/tooltip/tooltip-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Verified upstream classes/css shape, .p-*->.u-* renamed."
+    "modificationDescription": "Verified upstream classes/css shape, .p-*->.u-* renamed. Ticket #277: the CSS now comes from @ultimate/uix-styles/tooltip (ADR-067)."
   },
   {
     "originalPath": "n/a",

@@ -1369,8 +1369,18 @@ Roles: toolbar
 Category: Overlay
 Shows advisory content next to a host/target element on hover or focus. An attribute directive in Angular and Vue; a target-based component in React.
 ### ng API
-- `uTooltip`: string | undefined
+- `uTooltip`: string | TemplateRef<unknown> | undefined
 - `uTooltipPosition`: "top" | "bottom" | "left" | "right"
+- `uTooltipEvent`: "hover" | "focus" | "both"
+- `uTooltipShowDelay`: number
+- `uTooltipHideDelay`: number
+- `uTooltipEscape`: boolean
+- `uTooltipAutoHide`: boolean
+- `uTooltipHideOnEscape`: boolean
+- `uTooltipAppendTo`: "body" | "target" | HTMLElement
+- `uTooltipZIndex`: "auto" | number
+- `uTooltipFitContent`: boolean
+- `uTooltipShowOnEllipsis`: boolean
 - `uTooltipDisabled`: boolean
 
 ## TriStateCheckbox

@@ -1,69 +1,68 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import { runAccessibilityScan, storyUrl } from "./accessibility-envelope";
 
 /**
- * Real-browser coverage for UTooltip (Ng/Tooltip), Task 6.
- *
- * Vitest/TestBed already covers (packages/ng/src/tooltip/tooltip.spec.ts):
- * no tooltip before hover, role="tooltip"/text on mouseenter (dispatched
- * synthetically), hide on mouseleave, numeric left/top style presence
- * (jsdom's getBoundingClientRect is always zeroed, so it cannot assert
- * real coordinates), position-specific class, disabled suppression.
- *
- * GAP-066 FIX (verified here, in a real browser): `UTooltip.create()`
- * (packages/ng/src/tooltip/tooltip.ts) now sets an inline `display:
- * inline-block` style on the container, which outranks the shared
- * `@ultimate/uix-styles/tooltip` base `.u-tooltip { display: none }` rule
- * (jsdom does not apply that stylesheet, so only a real browser can prove
- * the tooltip is actually displayed). The tooltip is now genuinely visible
- * on real hover, in addition to the correct `role="tooltip"`, text, and
- * computed left/top position styles.
- *
- * This file proves the fixed, visible behavior directly, and confirms
- * `uTooltipDisabled` genuinely never even creates the node on hover
- * (distinct from the enabled case's node-exists-and-is-visible state).
+ * Real-browser coverage for UTooltip (Ng/Tooltip): visibility, placement,
+ * viewport collision, ellipsis-only display and the `aria-describedby`
+ * relationship, which jsdom cannot check because it does no layout.
  */
+async function box(locator: Locator) {
+  const result = await locator.boundingBox();
+  expect(result).not.toBeNull();
+  return result!;
+}
+
 test.describe("Ng/Tooltip", () => {
-  test("Default story: real hover creates a visible tooltip node with the right role/text/position styling", async ({
-    page,
-  }) => {
+  test("Default story: flips below a target at the top edge and describes it", async ({ page }) => {
     await page.goto(storyUrl("ng-tooltip--default"));
     const button = page.getByRole("button", { name: "Save" });
     await expect(button).toBeVisible();
     await expect(page.locator('[role="tooltip"]')).toHaveCount(0);
 
-    // Real mouse hover (not a synthetic dispatchEvent) — genuinely
-    // exercises the browser's own pointer-event pipeline, unlike the
-    // Vitest suite's dispatched MouseEvent.
     await button.hover();
     const tooltip = page.locator('[role="tooltip"]');
-    await expect(tooltip).toHaveCount(1);
-    await expect(tooltip).toHaveText("Save changes");
-
-    // Real, computed left/top pixel position styles (jsdom's
-    // getBoundingClientRect is always zeroed, per tooltip.spec.ts's own
-    // comment, so it can only assert these styles are numeric-looking
-    // strings, never real computed values) — genuinely new here, proving
-    // align()'s real math against the button's real layout box.
-    const styleLeft = await tooltip.evaluate((el) => (el as HTMLElement).style.left);
-    const styleTop = await tooltip.evaluate((el) => (el as HTMLElement).style.top);
-    // Now that the container is displayed when align() measures it, it has a
-    // real size: a tooltip wider than the near-edge trigger is centred past
-    // the viewport's left edge and clamped to 0, and sits above the trigger
-    // ("top" position, no vertical clamp), so top may be negative.
-    const buttonBox = await button.boundingBox();
-    expect(buttonBox).not.toBeNull();
-    expect(Number.parseFloat(styleLeft)).toBeGreaterThanOrEqual(0);
-    expect(Number.parseFloat(styleTop)).toBeLessThan(buttonBox!.y);
-
-    // Verified fix (GAP-066): create() sets an inline `display: inline-block`
-    // that outranks the base `.u-tooltip { display: none }` rule, so the
-    // tooltip is genuinely visible. Asserting `not.toBe("none")` rather than
-    // an exact value keeps this robust across browsers' computed-style
-    // reporting.
     await expect(tooltip).toBeVisible();
-    const computedDisplay = await tooltip.evaluate((el) => getComputedStyle(el).display);
-    expect(computedDisplay).not.toBe("none");
+    await expect(tooltip).toHaveText("Save changes");
+    await expect(button).toHaveAccessibleDescription("Save changes");
+    // The story's button sits at the top of the page, so "top" does not fit.
+    await expect(tooltip).toHaveClass(/u-tooltip-bottom/);
+
+    const target = await box(button);
+    const panel = await box(tooltip);
+    expect(panel.y).toBeCloseTo(target.y + target.height, 0);
+    expect(panel.x).toBeGreaterThanOrEqual(0);
+  });
+
+  test("Default story: opens above the target when there is room", async ({ page }) => {
+    await page.goto(storyUrl("ng-tooltip--default"));
+    const button = page.getByRole("button", { name: "Save" });
+    await button.evaluate((el) => {
+      Object.assign((el as HTMLElement).style, { position: "fixed", left: "200px", top: "200px" });
+    });
+
+    await button.hover();
+    const tooltip = page.locator('[role="tooltip"]');
+    await expect(tooltip).toHaveClass(/u-tooltip-top/);
+
+    const target = await box(button);
+    const panel = await box(tooltip);
+    expect(panel.y + panel.height).toBeCloseTo(target.y, 0);
+    expect(panel.x + panel.width / 2).toBeCloseTo(target.x + target.width / 2, 0);
+    // fitContent: the box is no wider than its text needs.
+    expect(panel.width).toBeLessThan(200);
+  });
+
+  test("Show On Ellipsis story: only a truncated target gets a tooltip", async ({ page }) => {
+    await page.goto(storyUrl("ng-tooltip--show-on-ellipsis"));
+    const tooltip = page.locator('[role="tooltip"]');
+
+    await page.getByRole("button", { name: "Short" }).hover();
+    await expect(tooltip).toHaveCount(0);
+
+    const long = page.getByRole("button", { name: "A very long label that is cut off" });
+    await long.hover();
+    await expect(tooltip).toBeVisible();
+    await expect(long).toHaveAccessibleDescription("Full label");
   });
 
   test("Default story: visual regression", async ({ page }) => {

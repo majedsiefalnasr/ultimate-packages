@@ -55,3 +55,29 @@ export const Disabled: Story = {
     template: `<button [uTooltip]="uTooltip" [uTooltipDisabled]="uTooltipDisabled">Save (tooltip disabled)</button>`,
   }),
 };
+
+/** Shows the tooltip only when the target's content is truncated. */
+export const ShowOnEllipsis: Story = {
+  render: () => ({
+    template: `
+      <div style="display: flex; gap: 1rem">
+        <button
+          style="width: 6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"
+          uTooltip="Full label"
+          uTooltipShowOnEllipsis
+          uTooltipPosition="bottom"
+        >
+          Short
+        </button>
+        <button
+          style="width: 6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"
+          uTooltip="Full label"
+          uTooltipShowOnEllipsis
+          uTooltipPosition="bottom"
+        >
+          A very long label that is cut off
+        </button>
+      </div>
+    `,
+  }),
+};
