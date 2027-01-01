@@ -87,9 +87,8 @@ conditions; nothing was repaired:
   touch events, window resize or scroll.
 - toast shares a module-level `nextId` across instances; message auto-close via `life`
   does not emit `onClose` and reads `life` once.
-- block-ui emits `onBlocked` before the mask is rendered, emits `onUnblocked` only after
-  the mask is removed, and keeps a full-screen mask in place instead of appending it to
-  `body`.
+- block-ui emits `onBlocked` before the mask is rendered and emits `onUnblocked` only after
+  the mask is removed.
 
 The full wording and conditions are in the records.
 

@@ -1,3 +1,4 @@
+import { isPlatformBrowser } from "@angular/common";
 import {
   AfterViewChecked,
   AfterViewInit,
@@ -50,9 +51,9 @@ export interface UBlockableUI {
  * `getElement()` are the imperative API.
  *
  * Divergence from PrimeNG: the host is not the mask. The mask is its own
- * element, so the host keeps its content and `aria-busy`. Full-screen masks
- * are rendered in place with `position: fixed`, not appended to `body`, so
- * an ancestor with a transform can constrain them (ruled P, 2026-11-18).
+ * element, so the host keeps its content and `aria-busy`. As in PrimeNG, a
+ * full-screen mask is appended to `body`, so no ancestor can constrain it; it
+ * therefore does not inherit a per-instance `dt` scope.
  *
  * When `fullScreen` is set, the component also registers a body-scroll lock
  * through the shared `scrollLockRegistry`.
@@ -142,6 +143,7 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
       const autoZIndex = this.autoZIndex();
       const baseZIndex = this.baseZIndex();
       const target = this.target();
+      const fullScreen = this.fullScreen();
       untracked(() => {
         if (!mask) {
           this.releaseZIndex();
@@ -149,6 +151,8 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
         }
         if (target) {
           this.mountInTarget(mask, target);
+        } else if (isPlatformBrowser(this.platformId)) {
+          this.placeMask(mask, fullScreen);
         }
         if (autoZIndex && this.isBlocked()) {
           this.releaseZIndex();
@@ -201,7 +205,7 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
     this.clearLeave();
     this.releaseScrollLock();
     this.releaseZIndex();
-    // A mask moved into `target` is outside this view; Angular does not remove it.
+    // A mask moved into `target` or `body` is outside this view; Angular does not remove it.
     this.maskRef()?.nativeElement.remove();
   }
 
@@ -263,6 +267,16 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
     const element = target.getBlockableElement();
     element.style.position = "relative";
     if (mask.parentElement !== element) element.appendChild(mask);
+  }
+
+  /** Puts a full-screen mask on `body`, and brings it back when `fullScreen` turns off. */
+  private placeMask(mask: HTMLElement, fullScreen: boolean): void {
+    const { body } = this.document;
+    if (fullScreen) {
+      if (mask.parentElement !== body) body.appendChild(mask);
+    } else if (mask.parentElement === body) {
+      this.hostRef.nativeElement.appendChild(mask);
+    }
   }
 
   private assertBlockable(target: UBlockableUI | null | undefined): void {

@@ -1,12 +1,14 @@
 <template>
   <div ref="container" :class="cx('root')" :aria-busy="isBlocked" v-bind="ptmi('root')">
     <slot />
-    <div
-      v-if="visible"
-      ref="mask"
-      :class="cx('mask', { fullScreen, leaving })"
-      v-bind="ptm('mask')"
-    ></div>
+    <Teleport to="body" :disabled="!(fullScreen && isMounted)">
+      <div
+        v-if="visible"
+        ref="mask"
+        :class="cx('mask', { fullScreen, leaving })"
+        v-bind="ptm('mask')"
+      ></div>
+    </Teleport>
   </div>
 </template>
 
@@ -26,9 +28,9 @@
 //
 // When `fullScreen` is set the mask blocks the viewport, registers a body-scroll
 // lock through vue-core's `useScrollLock`, blurs the focused element and
-// restores focus on unblock. The mask renders in place with `position: fixed`,
-// not appended to `body`, so an ancestor with a transform can constrain it
-// (ruled P, 2026-11-18).
+// restores focus on unblock. As in PrimeVue, the full-screen mask is moved to
+// `body` so no ancestor can constrain it; it therefore does not inherit a
+// per-instance `dt` scope. The server renders it in place.
 import { useScrollLock, useZIndex } from "@ultimate/vue-core";
 import { createBaseBlockUI } from "./BaseBlockUI";
 
@@ -48,7 +50,7 @@ export default {
   inheritAttrs: false,
   emits: ["blocked", "unblocked"],
   data() {
-    return { isBlocked: this.blocked, visible: this.blocked, leaving: false };
+    return { isBlocked: this.blocked, visible: this.blocked, leaving: false, isMounted: false };
   },
   created() {
     this.lockId = `u-block-ui-${++instanceCount}`;
@@ -59,6 +61,7 @@ export default {
     this.stopListening = undefined;
   },
   mounted() {
+    this.isMounted = true;
     if (this.blocked) this.block();
   },
   beforeUnmount() {

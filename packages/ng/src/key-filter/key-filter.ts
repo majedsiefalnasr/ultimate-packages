@@ -7,6 +7,7 @@ import {
   inject,
   Injector,
   input,
+  OnChanges,
   PLATFORM_ID,
 } from "@angular/core";
 import { NG_VALIDATORS, NgControl, type ValidationErrors, type Validator } from "@angular/forms";
@@ -61,11 +62,12 @@ function findDelta(value: string, previous: string): string {
   selector: "[uKeyFilter]",
   providers: [{ provide: NG_VALIDATORS, useExisting: forwardRef(() => UKeyFilter), multi: true }],
 })
-export class UKeyFilter implements Validator {
+export class UKeyFilter implements Validator, OnChanges {
   private readonly el: ElementRef<HTMLInputElement> = inject(ElementRef);
   private readonly android = isPlatformBrowser(inject(PLATFORM_ID)) && isAndroid();
   private readonly injector = inject(Injector);
   private lastValue = "";
+  private revalidate?: () => void;
 
   /** Sets the pattern for key filtering — a named preset or a custom RegExp. */
   pattern = input<RegExp | UKeyFilterPattern | undefined>(undefined, { alias: "uKeyFilter" });
@@ -155,6 +157,15 @@ export class UKeyFilter implements Validator {
     if (!valid) {
       event.preventDefault();
     }
+  }
+
+  registerOnValidatorChange(fn: () => void): void {
+    this.revalidate = fn;
+  }
+
+  /** Both inputs change what `validate()` reports, so forms must run it again. */
+  ngOnChanges(): void {
+    this.revalidate?.();
   }
 
   validate(): ValidationErrors | null {

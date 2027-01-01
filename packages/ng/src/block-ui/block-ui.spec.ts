@@ -66,7 +66,9 @@ describe("UBlockUI", () => {
     class HostComponent {}
     const fixture = TestBed.createComponent(HostComponent);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector(".u-blockui-mask-document")).not.toBeNull();
+    expect(document.querySelector(".u-blockui-mask-document")?.parentElement).toBe(document.body);
+    fixture.destroy();
+    expect(document.querySelector(".u-blockui-mask")).toBeNull();
   });
 
   it("emits onBlocked and onUnblocked as blocked toggles", () => {
@@ -379,5 +381,30 @@ describe("UBlockUI unblocked timing (#248)", () => {
     fixture.detectChanges();
     await fixture.whenStable();
     expect(seen).toEqual([false]);
+  });
+});
+
+describe("UBlockUI full-screen mask placement (#346)", () => {
+  it("moves the mask to body, back when fullScreen turns off, and removes it on unblock", async () => {
+    const fixture = TestBed.createComponent(UBlockUI);
+    const settle = async () => {
+      fixture.detectChanges();
+      await fixture.whenStable();
+    };
+    const mask = () => document.querySelector(".u-blockui-mask");
+    fixture.componentRef.setInput("fullScreen", true);
+    fixture.componentRef.setInput("blocked", true);
+    await settle();
+    expect(mask()?.parentElement).toBe(document.body);
+    fixture.componentRef.setInput("fullScreen", false);
+    await settle();
+    expect(mask()?.parentElement).toBe(fixture.nativeElement);
+    fixture.componentRef.setInput("fullScreen", true);
+    await settle();
+    fixture.componentRef.setInput("blocked", false);
+    await settle();
+    await settle();
+    expect(mask()).toBeNull();
+    fixture.destroy();
   });
 });

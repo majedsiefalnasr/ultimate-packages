@@ -55,13 +55,6 @@ export interface UBreadcrumbItem extends UMenuItem {
  * shape, extending `UBaseComponent` directly (same tier `UMenu` itself
  * uses), not `UMenu`.
  *
- * Deliberately excludes upstream's passthrough (`pt`/`ptm`) system,
- * `styleClass`/`style` inline-style inputs, per-item `badge`/template
- * projection slots (`item`/`separator` custom templates), and HTML-label
- * (`innerHTML`) escaping toggle — none of these appear in this task's
- * scoped-down surface, matching the same reduction `UMenu` already applied
- * to real PrimeNG's `Menu`.
- *
  * `aria-current="page"` is applied to the last rendered item's link
  * whenever its `routerLink` matches the current location path, adapted
  * from real PrimeReact's `isCurrent()` helper (PrimeNG's own `Breadcrumb`
@@ -206,7 +199,11 @@ export interface UBreadcrumbItem extends UMenuItem {
         }
       }
       @if (item.badge) {
-        <u-badge [value]="item.badge" [class]="item.badgeStyleClass" />
+        <u-badge
+          [value]="item.badge"
+          [class]="item.badgeStyleClass"
+          [pt]="ptm('pcBadge', { context: { item } })"
+        />
       }
     </ng-template>
   `,

@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount } from "@vue/test-utils";
+import { createSSRApp } from "vue";
+import { renderToString } from "vue/server-renderer";
 import { UBlockUI } from "./index";
 
 describe("UBlockUI", () => {
@@ -30,9 +32,28 @@ describe("UBlockUI", () => {
     expect(wrapper.attributes("aria-busy")).toBe("true");
   });
 
-  it("applies the fullScreen document mask class", () => {
+  it("applies the fullScreen document mask class", async () => {
     const wrapper = mount(UBlockUI, { props: { blocked: true, fullScreen: true } });
-    expect(wrapper.find(".u-blockui-mask-document").exists()).toBe(true);
+    await wrapper.vm.$nextTick();
+    expect(document.querySelector(".u-blockui-mask-document")?.parentElement).toBe(document.body);
+    wrapper.unmount();
+    expect(document.querySelector(".u-blockui-mask")).toBeNull();
+  });
+
+  it("moves the full-screen mask to body and back, and renders it in place on the server (#346)", async () => {
+    // Attached, so the in-place mask is still reachable through `document`.
+    const wrapper = mount(UBlockUI, {
+      props: { blocked: true, fullScreen: true },
+      attachTo: document.body,
+    });
+    await wrapper.vm.$nextTick();
+    const mask = () => document.querySelector(".u-blockui-mask");
+    expect(mask()?.parentElement).toBe(document.body);
+    await wrapper.setProps({ fullScreen: false });
+    expect(mask()?.parentElement).toBe(wrapper.element);
+    wrapper.unmount();
+    const html = await renderToString(createSSRApp(UBlockUI, { blocked: true, fullScreen: true }));
+    expect(html).toContain("u-blockui-mask-document");
   });
 
   it("emits blocked and unblocked as blocked toggles", async () => {

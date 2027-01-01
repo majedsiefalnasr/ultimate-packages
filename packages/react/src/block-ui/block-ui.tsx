@@ -1,4 +1,5 @@
 import * as React from "react";
+import { createPortal } from "react-dom";
 import {
   Z_INDEX_BUCKETS,
   createPassThrough,
@@ -61,10 +62,9 @@ function hasAnimation(element: HTMLElement): boolean {
  * `containerClassName`/`containerStyle`. The leave animation delays removal;
  * a 300 ms timer removes the mask if `animationend` never fires.
  *
- * Divergence from PrimeReact: a full-screen mask renders in place with
- * `position: fixed`, not in a portal on `body`, so an ancestor with a
- * transform can constrain it (ruled P, 2026-11-18). When `fullScreen` is set
- * it also locks body scroll, blurs the focused element and restores focus on
+ * As in PrimeReact, a full-screen mask is rendered in a portal on `body`, so
+ * no ancestor can constrain it; the server and the hydration pass render it in
+ * place. When `fullScreen` is set it also locks body scroll, blurs the focused element and restores focus on
  * unblock.
  */
 export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
@@ -111,6 +111,10 @@ export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
     const [isBlocked, setIsBlocked] = React.useState(blocked);
     const [visible, setVisible] = React.useState(blocked);
     const [leaving, setLeaving] = React.useState(false);
+    // A portal has no server output, so the mask moves to `body` after mount.
+    const [mounted, setMounted] = React.useState(false);
+    React.useEffect(() => setMounted(true), []);
+    const inBody = fullScreen && mounted;
 
     const clearLeave = React.useCallback(() => {
       clearTimeout(leaveTimerRef.current);
@@ -173,7 +177,7 @@ export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
       const key = fullScreen ? "modal" : "overlay";
       setZIndex(key, mask, baseZIndex || Z_INDEX_BUCKETS[key]);
       return () => clearZIndex(mask);
-    }, [visible, autoZIndex, baseZIndex, fullScreen, setZIndex, clearZIndex]);
+    }, [visible, autoZIndex, baseZIndex, fullScreen, inBody, setZIndex, clearZIndex]);
 
     // Run the leave animation, then remove the mask.
     React.useEffect(() => {
@@ -213,6 +217,16 @@ export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
     );
 
     const content = typeof template === "function" ? template(props) : template;
+    const mask = visible && (
+      <div
+        {...mergeProps(
+          { ref: maskRef, className: cx("mask", { fullScreen, leaving }) },
+          ptm("mask")
+        )}
+      >
+        {content}
+      </div>
+    );
 
     return (
       <div
@@ -227,16 +241,7 @@ export const UBlockUI = React.forwardRef<UBlockUIHandle, UBlockUIProps>(
         )}
       >
         {children}
-        {visible && (
-          <div
-            {...mergeProps(
-              { ref: maskRef, className: cx("mask", { fullScreen, leaving }) },
-              ptm("mask")
-            )}
-          >
-            {content}
-          </div>
-        )}
+        {inBody ? createPortal(mask, document.body) : mask}
       </div>
     );
   }

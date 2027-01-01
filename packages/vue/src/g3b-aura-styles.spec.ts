@@ -187,6 +187,8 @@ interface StateRow {
   all: string;
   selector: string;
   expected: number[];
+  /** The matched elements are teleported to `body`. */
+  onBody?: boolean;
 }
 const ACTIVE =
   '.u-accordionpanel:not([data-p-disabled="true"])[data-p-active="true"] > .u-accordionheader';
@@ -311,6 +313,7 @@ const ROWS: StateRow[] = [
   },
   {
     name: "blockui document mask PX-B4",
+    onBody: true,
     key: "blockui",
     node: () => h(UBlockUI, { blocked: true, fullScreen: true }, () => "C"),
     all: ".u-blockui-mask",
@@ -382,9 +385,11 @@ describe("GAP-064 G3-B — Vue", () => {
 
   describe("state selectors match the rendered state (C3)", () => {
     it.each(ROWS)("$name", async (row) => {
+      if (row.onBody) document.body.innerHTML = "";
       const el = await render(row.node);
       expect(cssFor(row.key), "selector styled").toContain(row.selector);
-      expect(matching(el, row.all, row.selector)).toEqual(row.expected);
+      const root = row.onBody ? document.body : el;
+      expect(matching(root, row.all, row.selector)).toEqual(row.expected);
     });
   });
 

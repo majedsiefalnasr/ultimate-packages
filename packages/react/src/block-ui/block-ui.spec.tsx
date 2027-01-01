@@ -1,4 +1,5 @@
 import * as React from "react";
+import { renderToString } from "react-dom/server";
 import { describe, it, expect, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
 import { UBlockUI, type UBlockUIHandle } from "./block-ui";
@@ -40,8 +41,20 @@ describe("UBlockUI", () => {
   });
 
   it("applies the fullScreen document mask class", () => {
-    render(<UBlockUI blocked fullScreen />);
-    expect(document.querySelector(".u-blockui-mask-document")).not.toBeNull();
+    const { unmount } = render(<UBlockUI blocked fullScreen />);
+    expect(document.querySelector(".u-blockui-mask-document")?.parentElement).toBe(document.body);
+    unmount();
+    expect(document.querySelector(".u-blockui-mask")).toBeNull();
+  });
+
+  it("moves the full-screen mask to body and back, and renders it in place on the server (#346)", () => {
+    const { rerender, container } = render(<UBlockUI blocked fullScreen />);
+    const mask = () => document.querySelector<HTMLElement>(".u-blockui-mask");
+    expect(mask()?.parentElement).toBe(document.body);
+    expect(Number(mask()?.style.zIndex)).toBeGreaterThanOrEqual(1100);
+    rerender(<UBlockUI blocked fullScreen={false} />);
+    expect(mask()?.parentElement).toBe(container.firstElementChild);
+    expect(renderToString(<UBlockUI blocked fullScreen />)).toContain("u-blockui-mask-document");
   });
 
   it("calls onBlocked and onUnblocked as blocked toggles", () => {

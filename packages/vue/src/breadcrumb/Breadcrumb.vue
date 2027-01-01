@@ -92,7 +92,8 @@
 // Phase 4 gap closure (#249): `pt`/`ptOptions`/`unstyled`/`dt` come from the
 // vue-core base; the `separator`, `item` and `itemicon` slots follow
 // PrimeVue's; the home link takes `target`; `to` (or `routerLink`) resolves
-// the href and navigates through `$router.push` when a router is installed;
+// the href (named routes through `$router.resolve`) and navigates through
+// `$router.push` when a router is installed;
 // labels may be functions; hidden items no longer leave a trailing separator.
 //
 // `aria-current="page"` is applied to the last visible model item's link
@@ -130,7 +131,9 @@ export default {
     },
     toOf(item) {
       const to = item.to ?? item.routerLink;
-      return typeof to === "object" && to !== null ? to.path : to;
+      if (typeof to !== "object" || to === null) return to;
+      // A named-route object has no `path`; only the router can turn it into one.
+      return to.path ?? this.$router?.resolve(to).href;
     },
     hrefOf(item) {
       return item.url || this.toOf(item) || "#";
