@@ -22,7 +22,7 @@ frameworks: [ng, react, vue]
 
 - `welcomeMessage`: string | undefined
 - `prompt`: string (default: "$")
-- `autofocus`: boolean (default: false)
+- `autofocus`: boolean (default: true)
 
 ### react props
 
