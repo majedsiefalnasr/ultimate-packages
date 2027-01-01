@@ -1,6 +1,6 @@
 # Root files inventory (#157)
 
-Source revision: `70b74575698fb77a72a18022b91181c66df41484`. Authored input: [`scripts/inventory/root-files.json`](../../../scripts/inventory/root-files.json) (scope `root-files-157`). Evidence below was observed by reading the files and running read-only checks; no product source was changed.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`. Authored input: [`scripts/inventory/root-files.json`](../../../scripts/inventory/root-files.json) (scope `root-files-157`). Evidence below was observed by reading the files and running read-only checks; no product source was changed.
 
 ## Why these files are uncovered
 
@@ -13,10 +13,10 @@ All seven are supporting dispositions. None is a product item under #98 (compone
 | File                              | Kind                                  | Evidence                                                                                                                                                                                                   |
 | --------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/ng/angular.json`        | Build/test/Storybook workspace config | One project `ng`, targets build (`@angular/build:ng-packagr`, `ng-package.json`), test, storybook, build-storybook; run via `ng test --project=ng` and `ng run ng:storybook` in `packages/ng/package.json` |
-| `packages/ng/src/index.ts`        | Root barrel                           | 88 `export * from`, 0 other lines; all targets resolve; `ng-package.json` `lib.entryFile` is `src/index.ts`; `.` entry maps here                                                                           |
-| `packages/react/src/index.ts`     | Root barrel                           | 86 `export * from`, 0 other lines; all resolve; no `src` subdirectory missing from it                                                                                                                      |
+| `packages/ng/src/index.ts`        | Root barrel                           | 90 `export * from`, 0 other lines; all targets resolve; `ng-package.json` `lib.entryFile` is `src/index.ts`; `.` entry maps here                                                                           |
+| `packages/react/src/index.ts`     | Root barrel                           | 92 `export * from`, 0 other lines; all resolve; no `src` subdirectory missing from it                                                                                                                      |
 | `packages/react/vitest.setup.ts`  | Test support                          | Single import `@testing-library/jest-dom/vitest`; `vitest.config.ts` `setupFiles: ["./vitest.setup.ts"]`                                                                                                   |
-| `packages/vue/src/index.ts`       | Root barrel                           | 94 `export * from`, 0 other lines; all resolve; no `src` subdirectory missing from it                                                                                                                      |
+| `packages/vue/src/index.ts`       | Root barrel                           | 98 `export * from`, 0 other lines; all resolve; no `src` subdirectory missing from it                                                                                                                      |
 | `packages/vue/src/shims-vue.d.ts` | Ambient type shim                     | `declare module "*.vue"` as `DefineComponent`; `tsconfig.json` `include: ["src"]`; 108 `.vue` files under `src`, imported from family `index.ts` files (e.g. `src/tabs/index.ts`)                          |
 | `packages/uix-utils/src/index.ts` | Root barrel                           | 9 `export * from` (classnames, dom, escape, eventbus, mergeprops, object, scroll-lock, uuid, zindex), all resolve; symbols owned by #143/#144                                                              |
 

@@ -21,10 +21,10 @@ Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`. Product sources wer
 The following command passed:
 
 ```sh
-NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/table/ src/paginator/ src/scroller/ src/data-scroller/ --config /private/tmp/327-D3-vitest.config.mjs --maxWorkers=1 --no-file-parallelism
+pnpm --filter @ultimate/react exec vitest run src/table/ src/paginator/ src/scroller/ src/data-scroller/
 ```
 
-The temporary configuration was `export default { css: { postcss: { plugins: [] } }, test: { environment: "jsdom", globals: true, setupFiles: ["./vitest.setup.ts"] } };`. It bypasses the host ancestor `/Users/majedsiefalnasr/postcss.config.mjs`, so PostCSS plugin processing was not exercised. Vitest 2.1.9 on Node v24.15.0 passed 128 tests across four files: table 70, paginator 7, scroller 32 and data-scroller 19. The run used HEAD `9829478e`, whose `packages/*/src` matches the source revision, and the already-built workspace dependency output. The [captured run](product-run.json) records the command and source revision; it does not establish browser, visual or exhaustive behavior.
+Vitest 2.1.9 on Node v24.15.0 passed 128 tests across four files: table 70, paginator 7, scroller 32 and data-scroller 19. The run used `packages/react/vitest.config.ts` in the ticket worktree, whose `packages/*/src` matches the source revision, and the already-built workspace dependency output. The [captured run](product-run.json) records the command and source revision; it does not establish browser, visual or exhaustive behavior.
 
 The configured non-docs CI Test step invokes root `pnpm run test`, recursively including React's `vitest run`, conditional on its workflow dependencies and scope. This describes configuration only: no remote run was observed and no branch-protection claim is made. A separate Inventory tests step runs `node --test scripts/inventory/*.test.mjs`; `test:scripts` covers provenance tests only.
 

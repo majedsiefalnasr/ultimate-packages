@@ -2,7 +2,7 @@
 
 Owner review: required. Generated from authored inputs; edit those inputs, not this file. A passing reconciliation means every discovered identity and reference resolves to authored inventory evidence. It does not assert a defect-free product, and closure requires owner review.
 
-Coverage input: scripts/inventory/package-coverage.json; revision 81ed699f
+Coverage input: scripts/inventory/package-coverage.json; revision f3918c3b79710309009e0d41bd13a1939765031d
 
 Scoped batch validation: run
 
@@ -39,7 +39,7 @@ Batch inputs:
 - scripts/inventory/react-overlays-notifications.json: ticket #123; scope react-overlays-notifications; revision f3918c3b79710309009e0d41bd13a1939765031d
 - scripts/inventory/react-table-viewport.json: ticket #132; scope react-table-viewport; revision f3918c3b79710309009e0d41bd13a1939765031d
 - scripts/inventory/react-text-entry.json: ticket #111; scope react-text-entry; revision f3918c3b79710309009e0d41bd13a1939765031d
-- scripts/inventory/root-files.json: ticket #157; scope root-files-157; revision 70b74575698fb77a72a18022b91181c66df41484
+- scripts/inventory/root-files.json: ticket #157; scope root-files-157; revision f3918c3b79710309009e0d41bd13a1939765031d
 - scripts/inventory/shared-component-styles.json: ticket #146; scope shared-component-styles-146; revision f3918c3b79710309009e0d41bd13a1939765031d
 - scripts/inventory/styled-runtime.json: ticket #145; scope styled-runtime-145; revision b9051a6668bf08b91654c23925a41cdcd9b84119
 - scripts/inventory/theme-contract.json: ticket #151; scope theme-contract-151; revision f3918c3b79710309009e0d41bd13a1939765031d

@@ -155,7 +155,7 @@
   ],
   "coverageInput": {
     "path": "scripts/inventory/package-coverage.json",
-    "revision": "81ed699f"
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d"
   },
   "scoped": true,
   "batches": [
@@ -451,7 +451,7 @@
       "path": "scripts/inventory/root-files.json",
       "scope": "root-files-157",
       "ticket": 157,
-      "revision": "70b74575698fb77a72a18022b91181c66df41484",
+      "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
       "records": 0,
       "aliases": 0,
       "pending": 0

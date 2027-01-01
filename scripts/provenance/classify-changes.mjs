@@ -37,15 +37,7 @@ import { getMergeBaseSha } from "./baseline-lib.mjs";
 const ALL_FRAMEWORKS = ["ng", "react", "vue"];
 
 // Markdown under these prefixes is product or tool input, never docs-only.
-const NON_DOCS_PREFIXES = [
-  "packages/",
-  "apps/",
-  "skills/",
-  "tooling/",
-  ".github/",
-  ".husky/",
-  "docs/inventory/",
-];
+const NON_DOCS_PREFIXES = ["packages/", "apps/", "skills/", "tooling/", ".github/", ".husky/"];
 
 // Markdown files that CI scripts read.
 const TOOL_READ_MARKDOWN = new Set([

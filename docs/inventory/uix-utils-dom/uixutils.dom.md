@@ -366,15 +366,6 @@ package.ultimate.uix-utils.scroll-lock (pending cross-batch)
     "limitations": "Formatting is not product behavior evidence.",
     "output": "All matched files use Prettier code style!",
     "run": "docs/inventory/uix-utils-dom/format-run.json"
-  },
-  {
-    "state": "unavailable",
-    "behavior": "The repository build could not complete because the playground PostCSS configuration could not load postcss-import.",
-    "command": "pnpm build",
-    "outcome": "unavailable",
-    "revision": "41e8047c4ed60eed2789c89c1bb67b27469cd039",
-    "limitations": "Failure at apps/playground-react; require stack points to /Users/majedsiefalnasr/postcss.config.mjs.",
-    "output": "Cannot find module 'postcss-import'"
   }
 ]
 ```

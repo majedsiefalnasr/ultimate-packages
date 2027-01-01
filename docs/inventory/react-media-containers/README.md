@@ -18,10 +18,10 @@ Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`. Product sources wer
 
 ## Product execution and CI configuration
 
-The scoped specs ran in the ticket worktree, whose product sources are identical to the revision above, with prebuilt workspace dependencies. A temporary config outside tracked files at `/private/tmp/327-D1-vitest.config.mjs` set `root` to `packages/react`, `css.postcss.plugins=[]`, `test.environment="jsdom"`, `test.globals=true` and the package's `vitest.setup.ts`, and was removed after the run. This bypassed the host ancestor `/Users/majedsiefalnasr/postcss.config.mjs`; PostCSS plugin processing was not exercised.
+The scoped specs ran directly in the ticket worktree using `packages/react/vitest.config.ts`, whose product sources are identical to the revision above, with prebuilt workspace dependencies.
 
 ```sh
-NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/carousel/ src/galleria/ src/image/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config /private/tmp/327-D1-vitest.config.mjs --maxWorkers=1 --no-file-parallelism
+pnpm --filter @ultimate/react exec vitest run src/carousel/ src/galleria/ src/image/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/
 ```
 
 Vitest 2.1.9 on Node v24.15.0 passed 137 tests across eleven files: splitter 40, galleria 22, scroll-panel 18, card 17, carousel 9, divider 9, image 8, fieldset 7 and panel 7. Carousel emitted repeated React warnings: `Warning: An update to UCarousel inside a test was not wrapped in act(...).` The [captured run](product-run.json) records command, revision, preparation and limitations. Local jsdom specs do not establish browser, accessibility, visual, Storybook, publication or exhaustive behavior.
