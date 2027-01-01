@@ -855,7 +855,7 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/react/src/editor/tiptap-types.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored local aliases for the optional Tiptap 3 types, so the public UEditor declarations type-check without the peers (#343)."
+    "modificationDescription": "Ultimate-authored local aliases for the optional Tiptap 3 types, so the public UEditor declarations type-check without the peers (#343). Uses the LoadedEditorModules shape from packages/react/src/editor/load-editor.ts. Class ORIGINAL (ADR-064); evidence in docs/architecture/research/phase4/batch7/editor-255-source-classification.md."
   },
   {
     "originalPath": "n/a",

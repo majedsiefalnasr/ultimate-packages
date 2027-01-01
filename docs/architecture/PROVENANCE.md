@@ -798,7 +798,7 @@ Ticket #255 (spec #167) adds `UEditor` for Angular, React and Vue on Tiptap 3 (M
 Review of the merged L0b tickets under spec #167. The frozen Phase 4 reports are unchanged.
 
 - **Chart (#251).** Each `import("chart.js/auto")` carries its own `.catch()`, so an application without the optional peer still bundles.
-- **Editor (#343).** Angular and React guard optional Tiptap type imports in their published declarations. All three framework toolbars disable controls when the corresponding Tiptap commands or required text style mark are unavailable. The changes are Ultimate-authored.
+- **Editor (#343).** Angular and React guard optional Tiptap type imports in their published declarations. All three framework toolbars disable controls when the corresponding Tiptap commands or required text style mark are unavailable, and while the editor is not loaded. A consumer-supplied `StarterKit` keeps the Editor link policy under its own link options. The changes are Ultimate-authored.
 - **BlockUI (#248, Angular).** Destroying the component removes a mask moved into `target`; `#content` is matched only among direct content.
 - **Card (#250, Angular).** The five templates are matched only among direct content.
 - **AnimateOnScroll (#247, Angular and Vue).** The deferred observer bind is cancelled on destroy.
