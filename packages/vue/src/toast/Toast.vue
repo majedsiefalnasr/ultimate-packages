@@ -1,78 +1,113 @@
 <template>
-  <div :class="cx('root', { position })">
+  <UPortal :appendTo="appendTo">
     <div
-      v-for="message of messages"
-      :key="message.id"
-      :class="cx('message', { severity: message.severity })"
-      role="alert"
-      aria-live="assertive"
-      aria-atomic="true"
+      ref="container"
+      :class="cx('root', { position })"
+      v-bind="mergeAttrs(ptm('root', { props: $props }))"
     >
-      <div :class="cx('messageContent')">
-        <div :class="cx('messageText')">
-          <div v-if="message.summary" :class="cx('summary')">{{ message.summary }}</div>
-          <div v-if="message.detail" :class="cx('detail')">{{ message.detail }}</div>
-        </div>
-        <div v-if="message.closable !== false">
-          <button
-            type="button"
-            :class="cx('closeButton')"
-            aria-label="Close"
-            @click="remove(message.id)"
+      <transition-group name="u-toast-message" tag="div" @after-leave="onAfterLeave">
+        <div
+          v-for="message of messages"
+          :key="message.id"
+          :class="cx('message', { severity: message.severity })"
+          role="alert"
+          aria-live="assertive"
+          aria-atomic="true"
+          v-bind="ptm('message', { context: { message } })"
+          @mouseenter="onMouseEnter(message.id)"
+          @mouseleave="onMouseLeave(message.id)"
+        >
+          <slot
+            v-if="$slots.container"
+            name="container"
+            :message="message"
+            :closeCallback="() => remove(message.id)"
+          ></slot>
+          <div
+            v-else
+            :class="cx('messageContent')"
+            v-bind="ptm('messageContent', { context: { message } })"
           >
-            &times;
-          </button>
+            <slot
+              v-if="$slots.message"
+              name="message"
+              :message="message"
+              :closeCallback="() => remove(message.id)"
+            ></slot>
+            <template v-else>
+              <div :class="cx('messageText')" v-bind="ptm('messageText', { context: { message } })">
+                <div
+                  v-if="message.summary"
+                  :class="cx('summary')"
+                  v-bind="ptm('summary', { context: { message } })"
+                >
+                  {{ message.summary }}
+                </div>
+                <div
+                  v-if="message.detail"
+                  :class="cx('detail')"
+                  v-bind="ptm('detail', { context: { message } })"
+                >
+                  {{ message.detail }}
+                </div>
+              </div>
+            </template>
+            <div v-if="message.closable !== false">
+              <button
+                type="button"
+                :class="cx('closeButton')"
+                aria-label="Close"
+                v-bind="ptm('closeButton', { context: { message } })"
+                @click="remove(message.id)"
+              >
+                &times;
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
+      </transition-group>
     </div>
-  </div>
+  </UPortal>
 </template>
 
 <script>
-// Ultimate-owned adaptation of PrimeVue's `Toast` component (see
-// .vendor-extracted/vue/toast/Toast.vue). Confirmed against real source:
-// extends the bare `BaseComponent` tier (no v-model/writeValue) — a
-// service-driven, transient-notification-stack overlay (spec §3.0's own
-// description). Subscribes directly to `toastEventBus` (the already-built
-// `UToastService`'s own dispatch mechanism, Task Group A,
-// `@ultimate/vue-core`) for "add"/"remove"/"remove-all" events, filtering
-// "add" on `group`, matching real PrimeVue's own `ToastEventBus`-listening
-// mechanism exactly (`Toast.vue`'s own `mounted()`
-// `ToastEventBus.on('add', this.onAdd)` etc., this port's own
-// `toastEventBus` is the same event-bus primitive already wired for this
-// exact purpose by Task Group A's `UToastService`).
-//
-// Each queued message gets its own auto-dismiss timer (`life`, default
-// 3000ms, `sticky` disables it) — real source delegates this to a nested
-// `ToastMessage` sub-component; this port folds that responsibility into
-// `UToast` itself, same "smaller surface than upstream" precedent as
-// `UMessage`'s own plain-state-gated rendering (no enter/leave
-// `<transition-group>` animation, real source's own excluded).
-//
-// Known-pitfall discipline (per this task's own brief, both directly
-// relevant to Toast): (1) `messages` is internal `data()` state driven by
-// an event-bus subscription, not a prop — dismissal identity therefore
-// uses each message's own stable numeric `id` (assigned once, on arrival),
-// never object-reference/Proxy-identity comparison, since Vue wraps every
-// prop-received object in a fresh reactive Proxy per access (this
-// component's own messages are never received as a prop in the first
-// place, so this is a pre-emptive precedent match, not a bug being worked
-// around); (2) no Portal/Teleport composition here (unlike
-// ConfirmDialog/Popover/Drawer) — Toast renders directly in-place, fixed-
-// positioned via CSS, matching real PrimeVue's own Toast.vue (which itself
-// composes `Portal`, but this port's own established Popover/Drawer
-// precedent for "smaller surface than upstream" already covers dropping
-// Portal composition where a fixed-position overlay doesn't require DOM
-// relocation for stacking-context correctness — z-index alone suffices
-// here, same reasoning as `UConfirmDialog`'s Vue realization).
-import { toastEventBus } from "@ultimate/vue-core";
+// Ultimate-owned adaptation of PrimeVue's `Toast` component.
+// Supports `group` routing, seven viewport positions, per-message `life`
+// (PrimeVue semantics: falsy/0 starts no timer; unset falls back to container
+// `life`, default 3000ms), `sticky`, `closable`, pause-on-hover,
+// `<transition-group>` enter/leave motion, `UPortal` (`appendTo`, default
+// `"self"`), managed `ZIndex` stacking (`baseZIndex`/`autoZIndex`), responsive
+// `breakpoints`, `#message`/`#container` headless slots, forwarded `$attrs`,
+// `pt`/`ptOptions`, `unstyled`, per-instance `dt`, and Aura tokens via
+// `@ultimate/uix-styles/toast`.
+import { Portal as UPortal, toastEventBus } from "@ultimate/vue-core";
+import { ZIndex, mergeProps, uuid } from "@ultimate/uix-utils";
 import { createBaseToast } from "./BaseToast";
 
+/** Used when `baseZIndex` is 0, as PrimeVue falls back to `config.zIndex.modal`. */
+const DEFAULT_BASE_Z_INDEX = 1100;
+
 let nextId = 0;
+
+function kebabCase(key) {
+  return key.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+}
+
+function buildBreakpointCss(attrSelector, breakpoints) {
+  return Object.entries(breakpoints)
+    .map(([bp, styles]) => {
+      const decls = Object.entries(styles)
+        .map(([prop, val]) => `${kebabCase(prop)}: ${val} !important;`)
+        .join(" ");
+      return `@media screen and (max-width: ${bp}) { [${attrSelector}] { ${decls} } }`;
+    })
+    .join("\n");
+}
 
 export default {
   name: "UToast",
   extends: createBaseToast(),
+  components: { UPortal },
   inheritAttrs: false,
   data() {
     return {
@@ -80,28 +115,59 @@ export default {
     };
   },
   created() {
-    // Plain non-reactive instance state, deliberately not part of data()'s
-    // reactive tracking (matching UPopover/UDrawer's own established
-    // pattern of non-reactive instance fields for imperative bookkeeping) —
-    // assigned per-instance in created(), not as a shared top-level object
-    // literal (which Vue would otherwise treat as under-specified: a plain
-    // object at the component-options top level is never auto-installed as
-    // an instance property the way data()'s return value is).
     this.timers = {};
+    this.attrSelector = uuid("u-toast-bp");
+    this.styleEl = null;
+    this.zIndexApplied = false;
   },
   mounted() {
     toastEventBus.on("add", this.onAdd);
     toastEventBus.on("remove", this.onRemove);
     toastEventBus.on("remove-all", this.onRemoveAll);
+    this.applyBreakpoints(this.breakpoints);
+    if (this.breakpoints && !this.$refs.container) {
+      this.$nextTick(() => this.applyBreakpoints(this.breakpoints));
+    }
+  },
+  updated() {
+    if (
+      this.breakpoints &&
+      this.$refs.container &&
+      !this.$refs.container.hasAttribute(this.attrSelector)
+    ) {
+      this.applyBreakpoints(this.breakpoints);
+    }
+  },
+  watch: {
+    breakpoints: {
+      deep: true,
+      handler(val) {
+        this.applyBreakpoints(val);
+      },
+    },
+    messages(val) {
+      // Clearing waits for the last leave transition (`onAfterLeave`).
+      if (val.length > 0 && this.autoZIndex) this.syncZIndex(true, this.baseZIndex);
+    },
   },
   beforeUnmount() {
     toastEventBus.off("add", this.onAdd);
     toastEventBus.off("remove", this.onRemove);
     toastEventBus.off("remove-all", this.onRemoveAll);
-    Object.values(this.timers).forEach((timer) => clearTimeout(timer));
-    this.timers = {};
+    this.clearTimers();
+    this.syncZIndex(false, 0);
+    this.removeBreakpointStyle();
   },
   methods: {
+    mergeAttrs(ptAttrs) {
+      return mergeProps(this.$attrs, ptAttrs) ?? {};
+    },
+    clearTimers() {
+      Object.values(this.timers).forEach((state) => {
+        if (state && state.timer !== undefined) clearTimeout(state.timer);
+      });
+      this.timers = {};
+    },
     onAdd(message) {
       if ((message?.group ?? null) !== this.group) return;
       const id = nextId++;
@@ -109,7 +175,17 @@ export default {
       this.messages = [...this.messages, entry];
 
       if (!entry.sticky) {
-        this.timers[id] = setTimeout(() => this.remove(id), entry.life ?? this.life);
+        // Match PrimeVue (`ToastMessage.vue`): only start a timer for truthy
+        // duration, so `life: 0` stays open instead of expiring immediately.
+        const duration = entry.life ?? this.life;
+        if (duration) {
+          this.timers[id] = {
+            timer: setTimeout(() => this.remove(id), duration),
+            remaining: duration,
+            startedAt: Date.now(),
+            paused: false,
+          };
+        }
       }
     },
     onRemove(message) {
@@ -118,16 +194,72 @@ export default {
       }
     },
     onRemoveAll() {
-      Object.values(this.timers).forEach((timer) => clearTimeout(timer));
-      this.timers = {};
+      this.clearTimers();
       this.messages = [];
+    },
+    onMouseEnter(id) {
+      const state = this.timers[id];
+      if (!state || state.paused) return;
+      if (state.timer !== undefined) {
+        clearTimeout(state.timer);
+        state.timer = undefined;
+      }
+      const elapsed = Date.now() - state.startedAt;
+      state.remaining = Math.max(0, state.remaining - elapsed);
+      state.paused = true;
+    },
+    onMouseLeave(id) {
+      const state = this.timers[id];
+      if (!state || !state.paused) return;
+      state.paused = false;
+      state.startedAt = Date.now();
+      state.timer = setTimeout(() => this.remove(id), state.remaining);
     },
     remove(id) {
       this.messages = this.messages.filter((m) => m.id !== id);
-      if (this.timers[id]) {
-        clearTimeout(this.timers[id]);
+      const state = this.timers[id];
+      if (state) {
+        if (state.timer !== undefined) clearTimeout(state.timer);
         delete this.timers[id];
       }
+    },
+    onAfterLeave() {
+      if (this.messages.length === 0) this.syncZIndex(false, 0);
+    },
+    syncZIndex(active, baseZIndex) {
+      const el = this.$refs.container;
+      if (!el) return;
+      if (active && !this.zIndexApplied) {
+        ZIndex.set("modal", el, baseZIndex || DEFAULT_BASE_Z_INDEX);
+        this.zIndexApplied = true;
+      } else if (!active && this.zIndexApplied) {
+        ZIndex.clear(el);
+        this.zIndexApplied = false;
+      }
+    },
+    applyBreakpoints(breakpoints) {
+      const el = this.$refs.container;
+      if (!breakpoints || Object.keys(breakpoints).length === 0) {
+        if (el && typeof el.removeAttribute === "function") {
+          el.removeAttribute(this.attrSelector);
+        }
+        this.removeBreakpointStyle();
+        return;
+      }
+      if (typeof document === "undefined") return;
+      if (el && typeof el.setAttribute === "function") {
+        el.setAttribute(this.attrSelector, "");
+      }
+      if (!this.styleEl) {
+        this.styleEl = document.createElement("style");
+        this.styleEl.setAttribute("data-u-toast-breakpoints", this.attrSelector);
+        document.head.appendChild(this.styleEl);
+      }
+      this.styleEl.textContent = buildBreakpointCss(this.attrSelector, breakpoints);
+    },
+    removeBreakpointStyle() {
+      this.styleEl?.remove();
+      this.styleEl = null;
     },
   },
 };

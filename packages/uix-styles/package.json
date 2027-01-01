@@ -218,6 +218,11 @@
       "types": "./dist/inplace/index.d.mts",
       "import": "./dist/inplace/index.mjs",
       "default": "./dist/inplace/index.mjs"
+    },
+    "./toast": {
+      "types": "./dist/toast/index.d.mts",
+      "import": "./dist/toast/index.mjs",
+      "default": "./dist/toast/index.mjs"
     }
   },
   "files": [

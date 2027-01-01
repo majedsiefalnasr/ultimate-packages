@@ -3231,14 +3231,31 @@ Stacked notification messages that appear in a screen corner and close after a d
 - `key`: string | undefined
 - `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center"
 - `life`: number
+- `baseZIndex`: number
+- `autoZIndex`: boolean
+- `breakpoints`: Record<string, Record<string, string>> | undefined
+- `preventOpenDuplicates`: boolean
+- `preventDuplicates`: boolean
+- `motionOptions`: MotionOptions | undefined
 ### react API
 - `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center" | undefined
 - `life`: number | undefined
 - `className`: string | undefined
+- `appendTo`: HTMLElement | "self" | (() => HTMLElement) | undefined
+- `baseZIndex`: number | undefined
+- `autoZIndex`: boolean | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `motionOptions`: MotionOptions | undefined
 ### vue API
 - `group`: String
 - `position`: String
 - `life`: Number
+- `appendTo`: String | Object
+- `baseZIndex`: Number
+- `autoZIndex`: Boolean
+- `breakpoints`: Object
 ### Accessibility
 Roles: alert
 

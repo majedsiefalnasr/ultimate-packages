@@ -1126,5 +1126,17 @@
     "ultimateDestination": "packages/react/src/stepper/stepper.tsx",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeReact 10.9.9 StepperSeparator.js aria-hidden span and its pt section, inlined in the Stepper render without the separator template. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "src/toast/index.ts",
+    "ultimateDestination": "packages/react/src/toast/toast-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared structural CSS from @ultimate/uix-styles/toast (ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
+  },
+  {
+    "originalPath": "components/lib/toast/Toast.js",
+    "ultimateDestination": "packages/react/src/toast/toast.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #276. Retains PrimeReact 10.9.9 Toast.js and ToastMessage.js show/remove/clear handle, life/sticky timers with restart on mouse leave and toast z-index layer; adds content renderer, motion, portal and pass-through on Ultimate hooks. Source comparison: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
   }
 ]
