@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-choice-range; source revision: 638b5a660b62be5b39a9402db09bccc2a9e9d2e4
+Scope: vue-choice-range; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

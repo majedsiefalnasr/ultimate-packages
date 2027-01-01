@@ -30,7 +30,7 @@ test("Vue feedback reconciles every scoped source and package entry", () => {
     input.records.map((record) => record.id.slice("vue.".length)).sort(),
     [...families].sort()
   );
-  assert.equal(input.revision, "fdd42818185ed77ae0c025f732310672581c1cea");
+  assert.equal(input.revision, "f3918c3b79710309009e0d41bd13a1939765031d");
   for (const record of input.records) {
     const family = record.id.slice("vue.".length);
     assert.ok(root.includes(`export * from "./${family}";`), family);
@@ -108,7 +108,7 @@ test("Vue feedback documents each component and directive interface from source"
     assert.match(text, /Props: .+\. Emits: .+\. Slots: .+\./, id);
   }
   const expected = {
-    "vue.progress-bar": ["value (number, default 0)", "showValue", "unit", "mode"],
+    "vue.progress-bar": ["value (number, default null)", "showValue", "unit", "mode"],
     "vue.progress-spinner": ["strokeWidth", "fill", "animationDuration", "ariaLabel"],
     "vue.meter-group": [
       "value (readonly unknown[] array",
@@ -116,6 +116,8 @@ test("Vue feedback documents each component and directive interface from source"
       "max",
       "orientation",
       "label, color, value",
+      "labelPosition",
+      "labelOrientation",
       "icon",
     ],
     "vue.skeleton": ["shape", "animation", "borderRadius", "size", "width", "height"],
@@ -124,13 +126,14 @@ test("Vue feedback documents each component and directive interface from source"
       "active",
       "disabled",
       "preventClick",
+      "displayProps",
       "open(event)",
       "close(event)",
       "update:active(boolean)",
       "closeCallback",
     ],
     "vue.scroll-top": ["target", "threshold", "behavior", "buttonAriaLabel", "show", "hide"],
-    "vue.deferred-content": ["Props: none", "Emits: load", "Slots: default"],
+    "vue.deferred-content": ["Props: none local", "Emits: load", "Slots: default", "window scroll"],
     "vue.ripple": ["Directive value: optional RippleBindingValue"],
     "vue.key-filter": [
       "RegExp | UKeyFilterPattern | UKeyFilterOptions | undefined",
@@ -226,6 +229,7 @@ test("Vue directive relationships follow actual imports and package ownership", 
     "vue.deferred-content": [
       "package.ultimate.vue.deferred-content",
       "package.ultimate.component-metadata.records",
+      "package.ultimate.vue-core.base",
     ],
     "vue.ripple": [
       "package.ultimate.vue.ripple",
@@ -233,6 +237,9 @@ test("Vue directive relationships follow actual imports and package ownership", 
       "package.ultimate.uix-utils.dom",
       "package.ultimate.uix-styles.ripple",
       "package.ultimate.component-metadata.records",
+      "package.ultimate.vue-core.config",
+      "package.ultimate.vue-core.styling",
+      "package.ultimate.vue-core.base",
     ],
     "vue.key-filter": [
       "package.ultimate.vue.key-filter",
@@ -300,11 +307,18 @@ test("Vue feedback keeps product run provenance and unrelated ownership separate
     );
   for (const record of input.records) {
     assert.ok(
-      record.claims.some((claim) => claim.state === "verified" && claim.outcome === "passed"),
+      record.claims.some(
+        (claim) =>
+          claim.state === "verified" &&
+          claim.outcome === "passed" &&
+          claim.revision === input.revision
+      ),
       record.id
     );
     assert.ok(
-      record.claims.some((claim) => claim.state === "failed" && claim.outcome === "failed"),
+      JSON.parse(
+        readFileSync("docs/inventory/vue-feedback/product-attempts.json", "utf8")
+      ).attempts.some((attempt) => attempt.outcome === "failed"),
       record.id
     );
   }

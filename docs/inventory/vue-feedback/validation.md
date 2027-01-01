@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-feedback; source revision: fdd42818185ed77ae0c025f732310672581c1cea
+Scope: vue-feedback; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -25,3 +25,6 @@ package.ultimate.uix-styles.skeleton: packages: Identity reconciled against pack
 package.ultimate.uix-styles.terminal: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styles.inplace: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styles.ripple: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-utils.eventbus: ticket-144: Direct dependency used by terminal implementation.
+package.ultimate.vue-core.config: ticket-267: Direct dependency used by ripple implementation.
+package.ultimate.vue.button: ticket-109: Direct dependency used by scroll-top implementation.

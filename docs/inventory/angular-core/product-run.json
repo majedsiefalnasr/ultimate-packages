@@ -1,0 +1,6 @@
+{
+  "command": "pnpm --filter @ultimate/ng-core exec ng test --project=ng-core --watch=false",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+  "outcome": "passed",
+  "output": "Exit 0; 19 files and 124 tests passed."
+}

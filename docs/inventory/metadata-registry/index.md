@@ -2,6 +2,7 @@
 
 Scoped sample only; not platform completeness.
 
+- [Additional component metadata records](metadata.additional-records.md)
 - [Button metadata record](metadata.button.md)
 - [Checkbox metadata record](metadata.checkbox.md)
 - [Coverage tooling](metadata.coverage.md)

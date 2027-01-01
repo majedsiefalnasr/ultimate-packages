@@ -16,8 +16,10 @@ node --test scripts/inventory/vue-feedback.test.mjs
 
 ## Evidence and limitations
 
+Source facts were inspected at `f3918c3b79710309009e0d41bd13a1939765031d`.
+
 The inventory records Vue package root exports and family subpath exports, Vue-specific component/directive surfaces, source ownership and cross-batch package relationships. Angular and React feedback inventories informed the evidence format; implementation claims are based on Vue source and scoped Vue product tests.
 
-The initial native test attempt stopped before assertions because the host ancestor PostCSS configuration could not load `postcss-import`. A retry with the Vue disclosure test configuration reached collection but lacked built workspace dependencies. Building workspace prerequisites resolved collection, and the scoped local jsdom run passed 12 files and 68 tests. The scoped config disables PostCSS plugins, so these tests do not verify PostCSS processing, browser behavior, visual output, accessibility, publication or remote CI. All attempts and the preparation build are captured in `product-attempts.json`.
+The current scoped default-configuration Vitest run passed 13 files and 141 tests. See `product-run.json` for the command, output and revision. Historical environment failures and the earlier 68-test pass remain in `product-attempts.json`. The current run verifies local jsdom unit tests; browser behavior, visual output, accessibility, publication and remote CI were not verified. The Inventory tests CI step runs `node --test scripts/inventory/*.test.mjs`, including docs-only changes.
 
 The generated validation report lists pending relationships owned by other inventory tickets, including Vue core and shared UIX utility packages. Those references do not claim that the related tickets are complete. No product source files were changed for this inventory.

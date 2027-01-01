@@ -53,13 +53,14 @@ package.ultimate.component-metadata.records (pending cross-batch)
     "behavior": "Read component template, base factory and style helpers directly; source existence and interpretation only."
   },
   {
-    "state": "unavailable",
-    "behavior": "Existing bounded product runner aborted before assertions.",
+    "state": "verified",
+    "behavior": "The ten scoped Vue action families pass their own spec files.",
     "command": "pnpm --filter @ultimate/vue exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/overlay-badge/ src/chip/ src/tag/ src/toolbar/",
-    "outcome": "unavailable",
-    "revision": "37aa7ce8525c6f1622127eb1735ec41beb4096c5",
-    "limitations": "Host ancestor PostCSS config requires unavailable postcss-import; no product assertions executed. No product or host repair; no browser/build/publish proof.",
-    "output": "Vitest 2.1.9: Failed to load PostCSS config; Cannot find module 'postcss-import'; require stack /Users/majedsiefalnasr/postcss.config.mjs; exit 1"
+    "outcome": "passed",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+    "limitations": "Vitest component tests only; no browser rendering, build, publication or accessibility audit. The run covers the ten families together, not this record alone.",
+    "output": "Vitest 2.1.9: Test Files 10 passed (10); Tests 98 passed (98); exit 0",
+    "run": "docs/inventory/vue-actions/product-run.json"
   }
 ]
 ```

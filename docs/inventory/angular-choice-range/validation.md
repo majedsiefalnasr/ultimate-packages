@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: angular-choice-range; source revision: d2e8101bf77e8e440c7166211ad5eae0e0ac6df8
+Scope: angular-choice-range; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -20,3 +20,7 @@ package.ultimate.uix-styles.knob: packages: Identity reconciled against package-
 package.ultimate.uix-styles.rating: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styles.slider: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styles.toggleswitch: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.ng.autofocus: ticket-140: Imported by this scope; detailed inventory belongs to its owning ticket.
+package.ultimate.uix-utils.classnames: ticket-144: Imported by this scope; detailed inventory belongs to its owning ticket.
+package.ultimate.uix-utils.uuid: ticket-144: Imported by this scope; detailed inventory belongs to its owning ticket.
+package.ultimate.uix-styled: ticket-145: Imported by this scope; detailed inventory belongs to its owning ticket.

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: angular-feedback; source revision: c531e881dfa14e18449553ecfe45b0ab17d3210a
+Scope: angular-feedback; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -22,3 +22,5 @@ package.ultimate.uix-styles.skeleton: packages: Identity reconciled against pack
 package.ultimate.uix-styles.terminal: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styles.inplace: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styles.ripple: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.ng-core.bind: ticket-148: Imported by this family; detailed inventory belongs to the owning ticket.
+package.ultimate.uix-styled: ticket-145: Imported by this family; detailed inventory belongs to the owning ticket.

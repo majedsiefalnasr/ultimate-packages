@@ -168,9 +168,12 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
     assert.ok(owner && !owner.tickets.includes(115), pending.id);
   }
   for (const record of input.records) {
-    assert.ok(!record.claims.some((c) => ["verified", "failed"].includes(c.state)));
+    assert.ok(!record.claims.some((c) => c.state === "failed"));
     const check = record.claims.find((c) => c.command);
-    assert.equal(check.state, "not-run");
+    assert.equal(check.state, "verified");
+    assert.equal(check.outcome, "passed");
+    assert.equal(check.revision, input.revision);
+    assert.ok(check.command.includes(`src/${record.id.slice("vue.".length)}/`), record.id);
     assert.ok(check.limitations.length > 0);
     assert.ok(record.claims.some((c) => c.state === "ci-enforced"));
   }

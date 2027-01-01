@@ -1,20 +1,15 @@
 {
-  "revision": "bc2ea64ece059085cc26dbc0e72e983b12f16cd1",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "runs": [
     {
-      "command": "pnpm exec eslint scripts/inventory --max-warnings=0",
+      "command": "pnpm --filter @ultimate/react-core exec vitest run",
       "outcome": "passed",
-      "output": "Exit code 0, no warnings."
+      "output": "Vitest: Test Files 22 passed (22); Tests 123 passed (123)."
     },
     {
-      "command": "pnpm exec prettier --check docs/inventory/react-core docs/inventory/README.md scripts/inventory",
+      "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core",
       "outcome": "passed",
-      "output": "All matched files use Prettier code style!"
-    },
-    {
-      "command": "pnpm test",
-      "outcome": "not-run",
-      "output": "Product tests were not run for this documentation-only inventory."
+      "output": "Reconciled with no problems."
     }
   ]
 }

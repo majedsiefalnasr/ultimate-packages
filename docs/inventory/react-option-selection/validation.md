@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: react-option-selection; source revision: 7845cf0f945bc5526061884f531fa9a01ba4757d
+Scope: react-option-selection; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

@@ -2,7 +2,7 @@
 
 Implements live [#117](https://github.com/majedsiefalnasr/ultimate-packages/issues/117)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `7845cf0f945bc5526061884f531fa9a01ba4757d`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage of five families, not platform closeout.
 
@@ -11,8 +11,8 @@ This is bounded coverage of five families, not platform closeout.
 Edit `scripts/inventory/react-option-selection.json`, not generated details. The existing
 pilot pipeline is reused unchanged. Families: autocomplete, select, multi-select,
 cascade-select and listbox. Each record owns its component, props and event types, local
-style module and index barrel. Specs and stories (ten files) are explicit
-supporting-file exclusions; every other scoped file has an owner. No separately exported
+style module and index barrel. Specs, stories and API documentation (15 files) are explicit
+supporting-file exclusions; all 15 runtime, style and barrel files have a record owner. No separately exported
 hooks, base factories, forwardRef wrappers, portals or virtualization exist in these
 roots; each component calls `useComponentBase` from `@ultimate/react-core`.
 
@@ -29,16 +29,15 @@ Regenerate and validate from a checkout with dependencies, under Node 24.15.0:
 
 ```sh
 node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-option-selection.json --out docs/inventory/react-option-selection
-node --test scripts/inventory/*.test.mjs
+node --test scripts/inventory/react-option-selection.test.mjs
 pnpm exec eslint scripts/inventory/react-option-selection.test.mjs
-pnpm exec prettier --check scripts/inventory/react-option-selection.json scripts/inventory/react-option-selection.test.mjs docs/inventory/react-option-selection
+pnpm exec prettier --check scripts/inventory/react-option-selection.json scripts/inventory/react-option-selection.test.mjs docs/inventory/react-option-selection/README.md
 ```
 
 ## Executed evidence
 
-Executed locally: `node --test scripts/inventory/*.test.mjs`, scoped ESLint on the new
-test and Prettier on the new files, using the main checkout's installed tooling through
-a temporary symlink (not committed) because the worktree has no `node_modules`.
+Executed locally for this inventory re-read: scoped inventory Node tests, ESLint on its
+test and Prettier on the authored files.
 
 ## Product check: not run
 
@@ -48,11 +47,10 @@ The bounded product check
 pnpm --filter @ultimate/react exec vitest run src/autocomplete/ src/select/ src/multi-select/ src/cascade-select/ src/listbox/
 ```
 
-was **not run**: the task forbade vitest, builds, Storybook and installs to limit local
-load. No product assertions, rendering or accessibility tests were executed, so nothing is
+was **not run** for this re-read. No product assertions, rendering or accessibility tests were executed, so nothing is
 claimed about runtime behavior; every observation below was read from source. Spec files
 present are not pass evidence. CI enforcement is recorded as workflow configuration only
-(`.github/workflows/ci.yml` root `pnpm run test`); no CI run was observed. No parity or
+(`.github/workflows/ci.yml` root `pnpm run test` and the separate Inventory tests step); no CI run was observed. No parity or
 gap judgment is made.
 
 ## Source observations (recorded, not repaired)
@@ -74,22 +72,16 @@ every emit or usage site of all five components:
 - select, multi-select, cascade-select and listbox: option click does not check the
   `disabled` prop (only `optionDisabled` blocks); in the three overlay components
   (select, multi-select and cascade-select) an open overlay stays open when `disabled`
-  becomes true and there is no outside-click or blur handler. autocomplete's option click
+  becomes true and there is no outside-click or closing blur handler. autocomplete's option click
   also does not read `disabled`. listbox's filter input stays enabled while disabled.
 - multi-select: no `inputId`, `aria-label` prop or `onSelect`; the "Select All" label is
-  hard-coded and `toggleAll` and clear never call `onSelectionChange`.
+  hard-coded and `toggleAll` and clear never call `onSelectionChange`. The toggle-all checkbox and filter remain enabled if disabled becomes true while open.
 - cascade-select: opening a nested group removes its own parent key from the active path;
   no in-tree keyboard navigation or Tab handling; `focused` is never passed, so
   `u-cascade-select-option-content-focused` is never emitted.
-- listbox: single mode never emits null and re-emits on re-click; `aria-multiselectable`
+- listbox: single mode has no dedicated clear operation and re-emits on re-click; `aria-multiselectable`
   renders `false` in single mode; no `aria-activedescendant`.
 
 ## Local review
 
-Standards and Spec reviews were done directly without spawning. Standards: existing
-inventory API/schema reused, no pipeline or product changes, no new dependencies, English
-artifacts, scoped staging. Spec: props, state, overlay composition, accessibility, style
-modules and manifest subpaths were read from source and each conditional claim was checked
-against every emit or usage site and every sibling component (the loop and absent-pattern
-claims are asserted by the test across all five); byte-exact generation and preserved
-authorship are tested. Owner review remains outstanding.
+All 15 owned component, style and barrel files were re-read at the pinned source revision. Supporting tests, stories and API pages were excluded from this source review. Metadata declarations, package exports, preset keys and CI steps were checked against current source. Owner review remains outstanding.

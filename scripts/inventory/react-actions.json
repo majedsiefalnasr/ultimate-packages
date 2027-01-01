@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "react-actions",
-  "revision": "c7a8d706e9ebfb22ebf6cc6635a77819cce95576",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/react",
@@ -145,13 +145,14 @@
           "behavior": "Forward-ref component, declared props, local style module and described composition exist in source; not behavioral proof."
         },
         {
-          "state": "unavailable",
-          "behavior": "Bounded existing product tests aborted before assertions.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/chip/ src/tag/ src/toolbar/",
-          "outcome": "unavailable",
-          "revision": "c7a8d706e9ebfb22ebf6cc6635a77819cce95576",
-          "limitations": "Host ancestor PostCSS configuration requires unavailable postcss-import. No product assertions executed, no browser/build/publish coverage; external configuration and product left unchanged.",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; Require stack: /Users/majedsiefalnasr/postcss.config.mjs; exit 1"
+          "state": "verified",
+          "behavior": "The scoped React action specifications passed (10 test files, 97 tests across the nine component folders).",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 10 passed (10); Tests 97 passed (97).",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-actions/product-run.json"
         }
       ]
     },
@@ -201,13 +202,14 @@
           "behavior": "Forward-ref component, declared props, local style module and described composition exist in source; not behavioral proof."
         },
         {
-          "state": "unavailable",
-          "behavior": "Bounded existing product tests aborted before assertions.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/chip/ src/tag/ src/toolbar/",
-          "outcome": "unavailable",
-          "revision": "c7a8d706e9ebfb22ebf6cc6635a77819cce95576",
-          "limitations": "Host ancestor PostCSS configuration requires unavailable postcss-import. No product assertions executed, no browser/build/publish coverage; external configuration and product left unchanged.",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; Require stack: /Users/majedsiefalnasr/postcss.config.mjs; exit 1"
+          "state": "verified",
+          "behavior": "The scoped React action specifications passed (10 test files, 97 tests across the nine component folders).",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 10 passed (10); Tests 97 passed (97).",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-actions/product-run.json"
         }
       ]
     },
@@ -217,7 +219,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Primary command with a secondary popup menu, composing UButton and UMenu rather than owning a new menu implementation.",
-      "surface": "USplitButton and USplitButtonProps forward HTMLDivElement ref. Props: model?:UMenuItem[] (default []), label, icon:ReactNode, iconPos:left|right|top|bottom, severity:secondary|success|info|warning|danger|help|contrast, text, outlined, size:small|large, disabled, onClick:(React.SyntheticEvent)=>void, onShow/onHide:()=>void, className. No arbitrary native div props or children contract. Private handleDefaultClick hides UMenu then invokes onClick; handleDropdownClick invokes UMenuHandle.toggle(event). Two UButton children share modifiers; dropdown has aria-haspopup=menu. UMenu owns overlay behavior and UMenuItem/UMenuHandle contracts, not this record. splitButtonStyleModule owns local fixed-radius joined-button CSS. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/split-button. The manifest advertises dist entry/type paths; this does not prove a built or published package. useComponentBase from @ultimate/react-core owns cx class resolution and delegates mounting/style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is registered; no scoped style module imports @ultimate/uix-styles. Comments claiming missing shared modules are historical, not availability evidence. Aura registry uses splitbutton while componentName is split-button; local CSS has no dt() calls. Registry existence is not proof of that hyphenated registration resolving tokens. Metadata: SPLIT_BUTTON_METADATA.",
+      "surface": "USplitButton and USplitButtonProps forward HTMLDivElement ref. Props: model?:UMenuItem[] (default []), label, icon:ReactNode, iconPos:left|right|top|bottom, severity:secondary|success|info|warning|danger|help|contrast, text, outlined, size:small|large, disabled, onClick:(React.SyntheticEvent)=>void, onShow/onHide:()=>void, className. No arbitrary native div props or children contract. Private handleDefaultClick hides UMenu then invokes onClick; handleDropdownClick invokes UMenuHandle.toggle(event). Two UButton children share modifiers; dropdown has aria-haspopup=menu. UMenu owns overlay behavior and UMenuItem/UMenuHandle contracts, not this record. splitButtonStyleModule owns local fixed-radius joined-button CSS. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/split-button. The manifest advertises dist entry/type paths; this does not prove a built or published package. useComponentBase from @ultimate/react-core owns cx class resolution and delegates mounting/style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is registered; no scoped style module imports @ultimate/uix-styles. Comments claiming missing shared modules are historical, not availability evidence. Aura registry uses splitbutton while componentName is split-button; local CSS has no dt() calls. Registry existence is not proof of that hyphenated registration resolving tokens. Metadata: SPLIT_BUTTON_METADATA. Observation: the dropdown button has no aria-label (its only content is the ▾ glyph) and no aria-expanded.",
       "files": [
         "packages/react/src/split-button/index.ts",
         "packages/react/src/split-button/split-button.tsx",
@@ -258,13 +260,14 @@
           "behavior": "Forward-ref component, declared props, local style module and described composition exist in source; not behavioral proof."
         },
         {
-          "state": "unavailable",
-          "behavior": "Bounded existing product tests aborted before assertions.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/chip/ src/tag/ src/toolbar/",
-          "outcome": "unavailable",
-          "revision": "c7a8d706e9ebfb22ebf6cc6635a77819cce95576",
-          "limitations": "Host ancestor PostCSS configuration requires unavailable postcss-import. No product assertions executed, no browser/build/publish coverage; external configuration and product left unchanged.",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; Require stack: /Users/majedsiefalnasr/postcss.config.mjs; exit 1"
+          "state": "verified",
+          "behavior": "The scoped React action specifications passed (10 test files, 97 tests across the nine component folders).",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 10 passed (10); Tests 97 passed (97).",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-actions/product-run.json"
         }
       ]
     },
@@ -322,13 +325,14 @@
           "behavior": "Forward-ref component, declared props, local style module and described composition exist in source; not behavioral proof."
         },
         {
-          "state": "unavailable",
-          "behavior": "Bounded existing product tests aborted before assertions.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/chip/ src/tag/ src/toolbar/",
-          "outcome": "unavailable",
-          "revision": "c7a8d706e9ebfb22ebf6cc6635a77819cce95576",
-          "limitations": "Host ancestor PostCSS configuration requires unavailable postcss-import. No product assertions executed, no browser/build/publish coverage; external configuration and product left unchanged.",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; Require stack: /Users/majedsiefalnasr/postcss.config.mjs; exit 1"
+          "state": "verified",
+          "behavior": "The scoped React action specifications passed (10 test files, 97 tests across the nine component folders).",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 10 passed (10); Tests 97 passed (97).",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-actions/product-run.json"
         }
       ]
     },
@@ -387,13 +391,14 @@
           "behavior": "Forward-ref component, declared props, local style module and described composition exist in source; not behavioral proof."
         },
         {
-          "state": "unavailable",
-          "behavior": "Bounded existing product tests aborted before assertions.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/chip/ src/tag/ src/toolbar/",
-          "outcome": "unavailable",
-          "revision": "c7a8d706e9ebfb22ebf6cc6635a77819cce95576",
-          "limitations": "Host ancestor PostCSS configuration requires unavailable postcss-import. No product assertions executed, no browser/build/publish coverage; external configuration and product left unchanged.",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; Require stack: /Users/majedsiefalnasr/postcss.config.mjs; exit 1"
+          "state": "verified",
+          "behavior": "The scoped React action specifications passed (10 test files, 97 tests across the nine component folders).",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 10 passed (10); Tests 97 passed (97).",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-actions/product-run.json"
         }
       ]
     },
@@ -447,6 +452,16 @@
         {
           "state": "implemented",
           "behavior": "Forward-ref component, declared props, shared style module and described composition exist in source; not behavioral proof."
+        },
+        {
+          "state": "verified",
+          "behavior": "The scoped React action specifications passed (10 test files, 97 tests across the nine component folders).",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 10 passed (10); Tests 97 passed (97).",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-actions/product-run.json"
         }
       ]
     },
@@ -456,7 +471,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Compact item/person label with optional image or icon, custom content, a removable control and uncontrolled removable visibility.",
-      "surface": "UChip and UChipProps forward an HTMLDivElement ref. UChipProps extends the div attributes (without children). Props: label, icon (CSS classes), image, alt, disabled, removable, removeAriaLabel (default the English \"Remove\"), removeIcon (a font class string or an element), template (a node, or a function of the props, replacing the image, icon and label), onRemove, onImageError, className, unstyled, pt and ptOptions. The remaining props and ptm(root) are merged onto the root, so a consumer aria-label replaces the label-derived one. Pass-through sections root, image, icon, label and removeIcon, registered under chip. The root carries data-p=removable while removable and the p-disabled class while disabled. Image takes priority over icon; label renders independently. Internal close/onKeyDown and visible state own removal; click, Enter or Backspace hides the chip before onRemove unless disabled, with the native event and no veto. The remove span is role=button with tabIndex -1 when disabled, otherwise 0. The default glyph is UTimesIcon. chipStyleModule's css is the shared @ultimate/uix-styles/chip module (ADR-082, ADR-098) on the Aura chip tokens (ADR-067); the hand-written CSS and the --u-chip-* fallbacks are gone. useComponentBase from @ultimate/react-core owns cx class resolution and the unstyled and per-instance style handling; those hooks are external foundation records, not duplicated here. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/chip. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: CHIP_METADATA.",
+      "surface": "UChip and UChipProps forward an HTMLDivElement ref. UChipProps extends the div attributes (without children). Props: label, icon (CSS classes), image, alt, disabled, removable, removeAriaLabel (default the English \"Remove\"), removeIcon (a font class string or an element), template (a node, or a function of the props, replacing the image, icon and label), onRemove, onImageError, className, unstyled, pt and ptOptions. The remaining props and ptm(root) are merged onto the root, so a consumer aria-label replaces the label-derived one. Pass-through sections root, image, icon, label and removeIcon, registered under chip. The root carries data-p=removable while removable and the p-disabled class while disabled. Image takes priority over icon; label renders independently. Internal close/onKeyDown and visible state own removal; click, Enter or Backspace hides the chip before onRemove unless disabled, with the React synthetic event and no veto. The remove span is role=button with tabIndex -1 when disabled, otherwise 0. The default glyph is UTimesIcon. chipStyleModule's css is the shared @ultimate/uix-styles/chip module (ADR-082, ADR-098) on the Aura chip tokens (ADR-067); the hand-written CSS and the --u-chip-* fallbacks are gone. useComponentBase from @ultimate/react-core owns cx class resolution and the unstyled and per-instance style handling; those hooks are external foundation records, not duplicated here. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/chip. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: CHIP_METADATA. Observations: no .p-disabled rule exists in the shared base or chip styles (the base disables through .u-disabled), so a disabled chip gets the class but no disabled styling from them; the remove control is role=button and handles Enter and Backspace, not Space.",
       "files": [
         "packages/react/src/chip/index.ts",
         "packages/react/src/chip/chip.tsx",
@@ -505,13 +520,14 @@
           "behavior": "Forward-ref component, declared props, local style module and described composition exist in source; not behavioral proof."
         },
         {
-          "state": "unavailable",
-          "behavior": "Bounded existing product tests aborted before assertions.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/chip/ src/tag/ src/toolbar/",
-          "outcome": "unavailable",
-          "revision": "c7a8d706e9ebfb22ebf6cc6635a77819cce95576",
-          "limitations": "Host ancestor PostCSS configuration requires unavailable postcss-import. No product assertions executed, no browser/build/publish coverage; external configuration and product left unchanged.",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; Require stack: /Users/majedsiefalnasr/postcss.config.mjs; exit 1"
+          "state": "verified",
+          "behavior": "The scoped React action specifications passed (10 test files, 97 tests across the nine component folders).",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 10 passed (10); Tests 97 passed (97).",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-actions/product-run.json"
         }
       ]
     },
@@ -561,13 +577,14 @@
           "behavior": "Forward-ref component, declared props, local style module and described composition exist in source; not behavioral proof."
         },
         {
-          "state": "unavailable",
-          "behavior": "Bounded existing product tests aborted before assertions.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/chip/ src/tag/ src/toolbar/",
-          "outcome": "unavailable",
-          "revision": "c7a8d706e9ebfb22ebf6cc6635a77819cce95576",
-          "limitations": "Host ancestor PostCSS configuration requires unavailable postcss-import. No product assertions executed, no browser/build/publish coverage; external configuration and product left unchanged.",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; Require stack: /Users/majedsiefalnasr/postcss.config.mjs; exit 1"
+          "state": "verified",
+          "behavior": "The scoped React action specifications passed (10 test files, 97 tests across the nine component folders).",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 10 passed (10); Tests 97 passed (97).",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-actions/product-run.json"
         }
       ]
     },
@@ -577,7 +594,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Toolbar layout grouping default children and independently optional start, center and end content.",
-      "surface": "UToolbar and UToolbarProps forward HTMLDivElement ref. Props: ariaLabelledBy, start/center/end (UToolbarRegion: a ReactNode, or a function of the toolbar props that returns one), children:ReactNode, className and style:React.CSSProperties, unstyled:boolean, pt and ptOptions, and the other div attributes, which are merged onto the root. role=toolbar and aria-labelledby are applied to root. children render before slot wrappers; start, center and end wrappers are created when the prop !== undefined (including null), unlike Prime, which always renders three (ADR-089). pt reaches root, start, center and end through ptm; the ref is the root element and the deprecated left and right aliases are not offered (ADR-089). These named props are composition members, not independent exported components. toolbarStyleModule owns root/start/center/end classes and dt(toolbar.*) CSS for padding/background/border/color/radius/gap. No additional owned hook or base factory. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/toolbar. The manifest advertises dist entry/type paths; this does not prove a built or published package. useComponentBase from @ultimate/react-core owns cx class resolution and delegates mounting/style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is registered; no scoped style module imports @ultimate/uix-styles. Comments claiming missing shared modules are historical, not availability evidence. Aura key toolbar matches componentName and explicit dt() references. Metadata: TOOLBAR_METADATA.",
+      "surface": "UToolbar and UToolbarProps forward HTMLDivElement ref. Props: ariaLabelledBy, start/center/end (UToolbarRegion: a ReactNode, or a function of the toolbar props that returns one), children:ReactNode, className and style:React.CSSProperties, unstyled:boolean, pt and ptOptions, and the other div attributes, which are merged onto the root. role=toolbar and aria-labelledby are applied to root. children render before slot wrappers; start, center and end wrappers are created when the prop !== undefined (including null), unlike Prime, which always renders three (ADR-089). pt reaches root, start, center and end through ptm; the ref is the root element and the deprecated left and right aliases are not offered (ADR-089). These named props are composition members, not independent exported components. toolbarStyleModule owns root/start/center/end classes and dt(toolbar.*) CSS for padding/background/border/color/radius/gap. No additional owned hook or base factory. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/toolbar. The manifest advertises dist entry/type paths; this does not prove a built or published package. useComponentBase from @ultimate/react-core owns cx class resolution and delegates mounting/style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is registered; no scoped style module imports @ultimate/uix-styles. Comments claiming missing shared modules are historical, not availability evidence. Aura key toolbar matches componentName and explicit dt() references. Metadata: TOOLBAR_METADATA. Observation: role=toolbar is set without arrow-key or roving-tabindex handling.",
       "files": [
         "packages/react/src/toolbar/index.ts",
         "packages/react/src/toolbar/toolbar.tsx",
@@ -624,13 +641,14 @@
           "behavior": "Forward-ref component, declared props, local style module and described composition exist in source; not behavioral proof."
         },
         {
-          "state": "unavailable",
-          "behavior": "Bounded existing product tests aborted before assertions.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/chip/ src/tag/ src/toolbar/",
-          "outcome": "unavailable",
-          "revision": "c7a8d706e9ebfb22ebf6cc6635a77819cce95576",
-          "limitations": "Host ancestor PostCSS configuration requires unavailable postcss-import. No product assertions executed, no browser/build/publish coverage; external configuration and product left unchanged.",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; Require stack: /Users/majedsiefalnasr/postcss.config.mjs; exit 1"
+          "state": "verified",
+          "behavior": "The scoped React action specifications passed (10 test files, 97 tests across the nine component folders).",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 10 passed (10); Tests 97 passed (97).",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-actions/product-run.json"
         }
       ]
     }

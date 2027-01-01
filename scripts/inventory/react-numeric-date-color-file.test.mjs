@@ -99,6 +99,7 @@ test("props, state, overlay, accessibility, parsing, upload and source-only quir
       "Sunday first",
       "UDatePickerProps",
       "DatePickerClassesParams",
+      "no cell with tabIndex 0",
     ],
     "color-picker": [
       "forwardRef<UColorPickerRef",
@@ -116,6 +117,9 @@ test("props, state, overlay, accessibility, parsing, upload and source-only quir
       "UColorPickerValue",
       "ColorPickerPreviewClassesParams",
       "validateHsb",
+      "lifting another finger also ends the drag",
+      "onShow and onHide never fire",
+      "events whose target is the document are ignored",
     ],
     "file-upload": [
       "not a forwardRef",
@@ -188,7 +192,7 @@ test("props, state, overlay, accessibility, parsing, upload and source-only quir
       f === "input-number",
       f
     );
-  // Theme links follow the Aura registry; no scoped family has a metadata record.
+  // Theme links follow the Aura registry; metadata links follow the record files.
   const registry = readFileSync("packages/themes/src/presets/aura/index.ts", "utf8");
   for (const f of families) {
     const key = f.replace(/-/g, "");

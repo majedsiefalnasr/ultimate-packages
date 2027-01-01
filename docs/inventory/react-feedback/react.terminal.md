@@ -10,7 +10,7 @@ Displays an interactive command terminal.
 
 ## Framework surface
 
-UTerminal is a function; UTerminalProps welcomeMessage, prompt="$", className. Enter submits nonempty input via terminalEventBus command, appends history and clears input; ArrowUp wraps history. Container clicks focus input; renders scroll to bottom. Responses update the latest existing command; clear event empties commands and history index. Listeners unregister on unmount. Responses have aria-live polite. terminalStyleModule is source-only; bus is separately inventoried. Styled using useComponentBase and the shared @ultimate/uix-styles/terminal CSS; props do not expose dt, unstyled or pt. Its style module imports @ultimate/uix-styles/terminal. Metadata: TERMINAL_METADATA.
+UTerminal is forwardRef<HTMLDivElement, UTerminalProps>; UTerminalProps extends div HTML attributes and adds welcomeMessage, prompt="$", className, unstyled, pt (root, welcomeMessage, content, commands, prompt, command, response, container, commandText) and ptOptions. Enter submits nonempty input via terminalEventBus command, appends history and clears input; ArrowUp wraps history. Container clicks focus input; renders scroll to bottom. Responses update the latest existing command; clear event empties commands and history index. Listeners unregister on unmount. Responses have aria-live polite. terminalStyleModule is source-only; bus is separately inventoried. Styled using useComponentBase and the shared @ultimate/uix-styles/terminal CSS; props do not expose dt. Its style module imports @ultimate/uix-styles/terminal. Metadata: TERMINAL_METADATA.
 
 ## Public exports
 
@@ -29,6 +29,8 @@ packages/react/src/terminal/terminal.tsx
 packages/react/src/terminal/terminal.tsx: UTerminal
 packages/react/src/terminal/index.ts: UTerminal
 packages/react/src/terminal/terminal.spec.tsx: describe(
+packages/react/src/terminal/terminal.tsx: export const UTerminal = React.forwardRef<HTMLDivElement, UTerminalProps>
+packages/react/src/terminal/terminal.tsx: unstyled?: boolean;
 ```
 
 ## Relationships
@@ -49,13 +51,13 @@ package.ultimate.component-metadata.records (pending cross-batch)
   },
   {
     "state": "verified",
-    "behavior": "Scoped existing terminal tests passed as part of the recorded run.",
-    "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/progress-bar/ src/progress-spinner/ src/meter-group/ src/skeleton/ src/terminal/ src/inplace/ src/scroll-top/ src/deferred-content/ src/key-filter/ src/style-class/ --config /tmp/react141-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
+    "behavior": "The scoped React feedback run passed (12 files, 138 tests). This is the aggregate result for the scope.",
+    "command": "pnpm --filter @ultimate/react exec vitest run src/progress-bar/ src/progress-spinner/ src/meter-group/ src/skeleton/ src/terminal/ src/inplace/ src/scroll-top/ src/deferred-content/ src/key-filter/ src/style-class/ src/ripple/",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "revision": "e3add69e5d93fea60f7a0d3f96ca986c0c8c9738",
-    "run": "docs/inventory/react-feedback/product-run.json",
-    "output": "Vitest 2.1.9, Node v24.15.0: 10 test files passed, 59 tests passed (progress-bar 5, progress-spinner 4, meter-group 5, skeleton 7, terminal 6, inplace 7, scroll-top 5, deferred-content 5, key-filter 8, style-class 7). Terminal emitted React act(...) warnings.",
-    "limitations": "Local jsdom unit tests only, with css.postcss.plugins=[]; PostCSS plugin processing, real browser layout, accessibility, visual, Storybook, publication and remote CI are not established. Deferred-content uses a mocked IntersectionObserver; style-class uses offsetParent stubs and synthetic animationend. Terminal emitted React act(...) warnings."
+    "output": "Vitest: Test Files 12 passed (12)\nTests 138 passed (138)",
+    "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+    "run": "docs/inventory/react-feedback/product-run.json"
   },
   {
     "state": "ci-enforced",

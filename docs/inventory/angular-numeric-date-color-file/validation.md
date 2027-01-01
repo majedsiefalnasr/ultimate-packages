@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: angular-numeric-date-color-file; source revision: 73cc77945ad2e4213695c2d140166822dc1ad12c
+Scope: angular-numeric-date-color-file; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

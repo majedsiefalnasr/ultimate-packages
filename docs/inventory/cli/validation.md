@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: cli-154; source revision: bad6cc52abbeaa74c357dfcdc0a5a4338c781a86
+Scope: cli-154; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

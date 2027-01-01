@@ -95,7 +95,12 @@ test("props, refs, composition, events, hooks and source-only quirks are recorde
     for (const term of terms) assert.ok(by(id).surface.includes(term), `${id}: ${term}`);
   const themed = by("react.input-text").relationships;
   assert.ok(themed.includes("package.ultimate.themes.presets"));
-  assert.ok(!by("react.input-mask").relationships.includes("package.ultimate.themes.presets"));
+  assert.ok(by("react.input-mask").relationships.includes("package.ultimate.themes.presets"));
+  assert.ok(
+    readFileSync("packages/react/src/input-mask/input-mask.tsx", "utf8").includes(
+      'componentName: "inputtext",'
+    )
+  );
   assert.ok(by("react.mention").relationships.includes("package.ultimate.themes.presets"));
   for (const record of load().records)
     assert.equal(

@@ -1,0 +1,6 @@
+{
+  "command": "pnpm --filter @ultimate/vue-core exec vitest run",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+  "outcome": "passed",
+  "output": "26 test files passed; 163 tests passed."
+}

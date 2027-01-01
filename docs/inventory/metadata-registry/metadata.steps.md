@@ -10,7 +10,7 @@ Describes the Angular, React and Vue Steps APIs in the Navigation category.
 
 ## Framework surface
 
-STEPS_METADATA is a ComponentMetadata record in ALL_COMPONENTS. It describes the shared model and readonly props, activeIndex on Angular and React, activeStep on Vue and the framework-specific selection events.
+STEPS_METADATA is a ComponentMetadata record in ALL_COMPONENTS. It describes the shared model and readonly props, activeIndex on Angular and React, activeStep on Vue, styleClass and style on Angular, className/unstyled/pt/ptOptions on React, the framework-specific selection events, and update:activeStep on Vue.
 
 ## Public exports
 

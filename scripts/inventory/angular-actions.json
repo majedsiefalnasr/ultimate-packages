@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "angular-actions",
-  "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/ng",
@@ -96,7 +96,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Native action button with loading/disabled gating and icon/label rendering.",
-      "surface": "Root @ultimate/ng exports UButton through src/index.ts -> ./button. There is no @ultimate/ng/button manifest subpath. Selector u-button; standalone component extends UBaseComponent. Signal inputs include label, icon, iconPos, loading, disabled, severity, raised, rounded, text, outlined, size and fluid; outputs onClick, onFocus and onBlur. Private/protected styling helpers belong to this record, not additional products. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Root @ultimate/ng re-exports this component. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. CSS imports @ultimate/uix-styles/button; local buttonStyleModule supplies css/classes. Theme identity button matches componentName and Aura components registry; dt() resolves those token references via base registration. BUTTON_METADATA associates ng sourcePath with this source; its native-event convention is not absence of Angular outputs. Owned source-only declarations: ButtonClassesParams, buttonStyleModule. ButtonClassesParams describes hasIcon/label/loading/severity/raised/rounded/text/outlined/size/fluid/iconPos for local root/icon class resolution.",
+      "surface": "Root @ultimate/ng exports UButton through src/index.ts -> ./button. There is no @ultimate/ng/button manifest subpath. Selector u-button; standalone component extends UBaseComponent. Signal inputs include label, icon, iconPos, loading, disabled, severity, raised, rounded, text, outlined, size and fluid; an unset fluid falls back to an injected U_FLUID_ANCESTOR, loading renders a spinning USpinnerIcon in place of the icon, and the native button carries URipple; outputs onClick, onFocus and onBlur. Private/protected styling helpers belong to this record, not additional products. Inherits dt, unstyled, pt and ptOptions from UBaseComponent: unstyled (or the global UltimateConfig.unstyled) makes cx() return no classes and skips theme-variable and component CSS registration, and dt writes a scoped variable block for the instance (ADR-085). Its template binds no pt sections. Root @ultimate/ng re-exports this component. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. CSS imports @ultimate/uix-styles/button; local buttonStyleModule supplies css/classes. Theme identity button matches componentName and Aura components registry; dt() resolves those token references via base registration. BUTTON_METADATA associates ng sourcePath with this source; its native-event convention is not absence of Angular outputs. Owned source-only declarations: ButtonClassesParams, buttonStyleModule. ButtonClassesParams describes hasIcon/label/loading/severity/raised/rounded/text/outlined/size/fluid/iconPos for local root/icon class resolution.",
       "files": [
         "packages/ng/src/button/index.ts",
         "packages/ng/src/button/button.ts",
@@ -160,19 +160,20 @@
           "behavior": "Component, local style slots, source-only helpers and behavioral spec exist; source inspection is not a passing test."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded Angular suite aborted during bundle compilation before assertions.",
-          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'",
-          "outcome": "failed",
-          "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
-          "limitations": "Node 24.15.0. Angular compiles broader tsconfig sources despite include filter. Missing workspace dependency artifacts prevent runtime proof; no product repairs attempted. No CI run observed.",
-          "output": "Application bundle generation failed. TS2307: Cannot find module '@ultimate/ng-core'; cascading TS2339 cx and TS4112 override diagnostics; exit 1."
+          "state": "verified",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
+          "run": "docs/inventory/angular-actions/product-run.json",
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -182,7 +183,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Content-projecting action group; adjoining borders are CSS composition, not imported child components.",
-      "surface": "No own inputs or outputs; projects arbitrary content inside span role=group. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/button-group. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS and classes are local, not imported from a shared style entry. No matching Aura component registry entry; fixed local layout CSS is not a theme-token relationship. Owned source-only declarations: buttonGroupStyleModule. Metadata: BUTTON_GROUP_METADATA.",
+      "surface": "No own inputs or outputs; projects arbitrary content inside span role=group. Inherits dt, unstyled, pt and ptOptions from UBaseComponent: unstyled (or the global UltimateConfig.unstyled) makes cx() return no classes and skips theme-variable and component CSS registration, and dt writes a scoped variable block for the instance (ADR-085). Its template binds no pt sections. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/button-group. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS and classes are local, not imported from a shared style entry. No matching Aura component registry entry; fixed local layout CSS is not a theme-token relationship. Owned source-only declarations: buttonGroupStyleModule. Metadata: BUTTON_GROUP_METADATA.",
       "files": [
         "packages/ng/src/button-group/index.ts",
         "packages/ng/src/button-group/button-group.ts",
@@ -231,19 +232,20 @@
           "behavior": "Component, local style slots, source-only helpers and behavioral spec exist; source inspection is not a passing test."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded Angular suite aborted during bundle compilation before assertions.",
-          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'",
-          "outcome": "failed",
-          "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
-          "limitations": "Node 24.15.0. Angular compiles broader tsconfig sources despite include filter. Missing workspace dependency artifacts prevent runtime proof; no product repairs attempted. No CI run observed.",
-          "output": "Application bundle generation failed. TS2307: Cannot find module '@ultimate/ng-core'; cascading TS2339 cx and TS4112 override diagnostics; exit 1."
+          "state": "verified",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
+          "run": "docs/inventory/angular-actions/product-run.json",
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -253,7 +255,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Default command plus secondary popup commands; imports UButton and UMenu, forwarding popup lifecycle and closing the menu on default click.",
-      "surface": "model: UMenuItem[] default []; label/icon/severity strings; iconPos left|right|top|bottom default left; text/outlined/disabled boolean false; size small|large. Outputs onClick(MouseEvent), onShow/onHide(void). Menu ViewChild is private. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Root @ultimate/ng re-exports this component. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS and classes are local, not imported from a shared style entry. Theme identity splitbutton matches componentName and Aura components registry; dt() resolves those token references via base registration. Owned source-only declarations: splitButtonStyleModule. Metadata: SPLIT_BUTTON_METADATA.",
+      "surface": "model: UMenuItem[] default []; label/icon/severity strings; iconPos left|right|top|bottom default left; text/outlined/disabled boolean false; size small|large. Outputs onClick(MouseEvent), onShow/onHide(void). Menu ViewChild is private. Inherits dt, unstyled, pt and ptOptions from UBaseComponent: unstyled (or the global UltimateConfig.unstyled) makes cx() return no classes and skips theme-variable and component CSS registration, and dt writes a scoped variable block for the instance (ADR-085). Its template binds no pt sections. Root @ultimate/ng re-exports this component. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS and classes are local, not imported from a shared style entry. Theme identity splitbutton matches componentName and Aura components registry; dt() resolves those token references via base registration. Owned source-only declarations: splitButtonStyleModule. Metadata: SPLIT_BUTTON_METADATA.",
       "files": [
         "packages/ng/src/split-button/index.ts",
         "packages/ng/src/split-button/split-button.ts",
@@ -308,19 +310,20 @@
           "behavior": "Component, local style slots, source-only helpers and behavioral spec exist; source inspection is not a passing test."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded Angular suite aborted during bundle compilation before assertions.",
-          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'",
-          "outcome": "failed",
-          "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
-          "limitations": "Node 24.15.0. Angular compiles broader tsconfig sources despite include filter. Missing workspace dependency artifacts prevent runtime proof; no product repairs attempted. No CI run observed.",
-          "output": "Application bundle generation failed. TS2307: Cannot find module '@ultimate/ng-core'; cascading TS2339 cx and TS4112 override diagnostics; exit 1."
+          "state": "verified",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
+          "run": "docs/inventory/angular-actions/product-run.json",
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -396,19 +399,20 @@
           "behavior": "Component, local style slots, source-only helpers and behavioral spec exist; source inspection is not a passing test."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded Angular suite aborted during bundle compilation before assertions.",
-          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'",
-          "outcome": "failed",
-          "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
-          "limitations": "Node 24.15.0. Angular compiles broader tsconfig sources despite include filter. Missing workspace dependency artifacts prevent runtime proof; no product repairs attempted. No CI run observed.",
-          "output": "Application bundle generation failed. TS2307: Cannot find module '@ultimate/ng-core'; cascading TS2339 cx and TS4112 override diagnostics; exit 1."
+          "state": "verified",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
+          "run": "docs/inventory/angular-actions/product-run.json",
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -476,19 +480,20 @@
           "behavior": "Component, local style slots, source-only helpers and behavioral spec exist; source inspection is not a passing test."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded Angular suite aborted during bundle compilation before assertions.",
-          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'",
-          "outcome": "failed",
-          "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
-          "limitations": "Node 24.15.0. Angular compiles broader tsconfig sources despite include filter. Missing workspace dependency artifacts prevent runtime proof; no product repairs attempted. No CI run observed.",
-          "output": "Application bundle generation failed. TS2307: Cannot find module '@ultimate/ng-core'; cascading TS2339 cx and TS4112 override diagnostics; exit 1."
+          "state": "verified",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
+          "run": "docs/inventory/angular-actions/product-run.json",
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -498,7 +503,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Status/count indicator with null-value dot and single-character circle styling.",
-      "surface": "badgeSize and deprecated size: small|large|xlarge|null; severity secondary|info|success|warn|danger|contrast|null; value string|number|null; badgeDisabled boolean false. No outputs. UBadge binds pt (root and host sections) through the UBind host directive and provides U_PARENT_INSTANCE (ADR-088). Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/badge. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. CSS imports @ultimate/uix-styles/badge; local badgeStyleModule supplies css/classes. Theme identity badge matches componentName and Aura components registry; dt() resolves those token references via base registration. Owned source-only declarations: BadgeClassesParams, badgeStyleModule. BadgeClassesParams describes value/size/badgeSize/severity for local root classes. Metadata: BADGE_METADATA.",
+      "surface": "badgeSize and deprecated size: small|large|xlarge|null; severity secondary|info|success|warn|danger|contrast|null; value string|number|null; badgeDisabled boolean false. No outputs. UBadge binds pt (root and host sections) through the UBind host directive and provides U_PARENT_INSTANCE (ADR-088). Inherits dt, unstyled, pt and ptOptions from UBaseComponent: unstyled (or the global UltimateConfig.unstyled) makes cx() return no classes and skips theme-variable and component CSS registration, and dt writes a scoped variable block for the instance (ADR-085). Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/badge. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. CSS imports @ultimate/uix-styles/badge; local badgeStyleModule supplies css/classes. Theme identity badge matches componentName and Aura components registry; dt() resolves those token references via base registration. Owned source-only declarations: BadgeClassesParams, badgeStyleModule. BadgeClassesParams describes value/size/badgeSize/severity for local root classes. Metadata: BADGE_METADATA.",
       "files": [
         "packages/ng/src/badge/index.ts",
         "packages/ng/src/badge/badge.ts",
@@ -560,19 +565,20 @@
           "behavior": "Component, local style slots, source-only helpers and behavioral spec exist; source inspection is not a passing test."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded Angular suite aborted during bundle compilation before assertions.",
-          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'",
-          "outcome": "failed",
-          "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
-          "limitations": "Node 24.15.0. Angular compiles broader tsconfig sources despite include filter. Missing workspace dependency artifacts prevent runtime proof; no product repairs attempted. No CI run observed.",
-          "output": "Application bundle generation failed. TS2307: Cannot find module '@ultimate/ng-core'; cascading TS2339 cx and TS4112 override diagnostics; exit 1."
+          "state": "verified",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
+          "run": "docs/inventory/angular-actions/product-run.json",
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -582,7 +588,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Projects arbitrary content and positions a composed UBadge at its corner; this is not an overlay service.",
-      "surface": "value string|number|null; severity secondary|info|success|warn|danger|contrast|null; badgeSize small|large|xlarge|null; badgeDisabled boolean false; all forwarded to UBadge, as are badgeStyle (Record<string, string|number>|null) and badgeStyleClass (string), which stand in for PrimeNG's style and styleClass. pt reaches the host, the root div and the composed badge (pcBadge) through UBind (ADR-088). UBadgeDirective ([uBadge], exportAs uBadge) is also exported: inputs badgeDisabled, badgeSize, severity, value, badgeStyle and badgeStyleClass, plus the inherited pt and unstyled; it creates a real UBadge (u-badge element) inside its host with createComponent, marks the host u-overlaybadge, and forwards pt as pcBadge and unstyled to the badge. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Root @ultimate/ng re-exports this component. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS and classes are local, not imported from a shared style entry. Theme identity overlaybadge matches componentName and Aura components registry; dt() resolves those token references via base registration. Owned source-only declarations: overlayBadgeStyleModule. Metadata: OVERLAY_BADGE_METADATA.",
+      "surface": "value string|number|null; severity secondary|info|success|warn|danger|contrast|null; badgeSize small|large|xlarge|null; badgeDisabled boolean false; all forwarded to UBadge, as are badgeStyle (Record<string, string|number>|null) and badgeStyleClass (string), which stand in for PrimeNG's style and styleClass. pt reaches the host, the root div and the composed badge (pcBadge) through UBind (ADR-088). UBadgeDirective ([uBadge], exportAs uBadge) is also exported: inputs badgeDisabled, badgeSize, severity, value, badgeStyle and badgeStyleClass, plus the inherited pt and unstyled; it creates a real UBadge (u-badge element) inside its host with createComponent, marks the host u-overlaybadge, and forwards pt as pcBadge and unstyled to the badge. Inherits dt, unstyled, pt and ptOptions from UBaseComponent: unstyled (or the global UltimateConfig.unstyled) makes cx() return no classes and skips theme-variable and component CSS registration, and dt writes a scoped variable block for the instance (ADR-085). Root @ultimate/ng re-exports this component. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS and classes are local, not imported from a shared style entry. Theme identity overlaybadge matches componentName and Aura components registry; dt() resolves those token references via base registration. Owned source-only declarations: overlayBadgeStyleModule. Metadata: OVERLAY_BADGE_METADATA.",
       "files": [
         "packages/ng/src/overlay-badge/index.ts",
         "packages/ng/src/overlay-badge/overlay-badge.ts",
@@ -645,19 +651,20 @@
           "behavior": "Component, local style slots, source-only helpers and behavioral spec exist; source inspection is not a passing test."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded Angular suite aborted during bundle compilation before assertions.",
-          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'",
-          "outcome": "failed",
-          "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
-          "limitations": "Node 24.15.0. Angular compiles broader tsconfig sources despite include filter. Missing workspace dependency artifacts prevent runtime proof; no product repairs attempted. No CI run observed.",
-          "output": "Application bundle generation failed. TS2307: Cannot find module '@ultimate/ng-core'; cascading TS2339 cx and TS4112 override diagnostics; exit 1."
+          "state": "verified",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
+          "run": "docs/inventory/angular-actions/product-run.json",
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -667,7 +674,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Identity/item token with optional image/icon, a removable control and disabled-aware removal; Enter/Backspace invoke removal, the internal visible signal is not an input, and a removed chip hides its host.",
-      "surface": "UChip (selector u-chip), a standalone OnPush component extending UBaseComponent, with the UBind host directive and a U_PARENT_INSTANCE provider. Inputs: label, icon, image, alt, disabled and removable (boolean, default false), removeAriaLabel (default the English \"Remove\") and removeIcon (a font class). Outputs: onRemove(MouseEvent) and onImageError(Event). Projects default content before the built-in parts, and reads an optional <ng-template #removeicon> that replaces the remove glyph. The default glyph is UTimesIcon from ng-core. Pass-through sections host, root, image, icon, label and removeIcon; ngAfterViewChecked sets the host attributes from ptms(host, root). The host carries aria-label from label, data-p=removable while removable, the p-disabled class while disabled, and display: none after removal (the internal visible signal, never an input). Remove is blocked while disabled and the control gets tabindex -1. Inherits dt and unstyled from UBaseComponent, which now act on the instance (ADR-085). The style module's css is the shared @ultimate/uix-styles/chip module (ADR-082, ADR-098) on the Aura chip tokens. componentName chip matches the Aura components registry. chipProps, styleClass and a TimesCircle glyph are not carried (ADR-098). Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/chip. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Owned source-only declarations: chipStyleModule. Metadata: CHIP_METADATA.",
+      "surface": "UChip (selector u-chip), a standalone OnPush component extending UBaseComponent, with the UBind host directive and a U_PARENT_INSTANCE provider. Inputs: label, icon, image, alt, disabled and removable (boolean, default false), removeAriaLabel (default the English \"Remove\") and removeIcon (a font class). Outputs: onRemove(MouseEvent) and onImageError(Event). Projects default content before the built-in parts, and reads an optional <ng-template #removeicon> that replaces the remove glyph. The default glyph is UTimesIcon from ng-core. Pass-through sections host, root, image, icon, label and removeIcon; ngAfterViewChecked sets the host attributes from ptms(host, root). The host carries aria-label from label, data-p=removable while removable, the p-disabled class while disabled, and display: none after removal (the internal visible signal, never an input). Remove is blocked while disabled and the control gets tabindex -1. Inherits dt, unstyled, pt and ptOptions from UBaseComponent: dt and unstyled act on the instance (ADR-085). Observations on the source: Enter/Backspace emit onRemove with the KeyboardEvent although the output is typed MouseEvent; the disabled host takes the class p-disabled, for which neither the shared chip CSS nor the shared base CSS (which defines u-disabled) has a rule, so this component ships no disabled styling for it. The style module's css is the shared @ultimate/uix-styles/chip module (ADR-082, ADR-098) on the Aura chip tokens. componentName chip matches the Aura components registry. chipProps, styleClass and a TimesCircle glyph are not carried (ADR-098). Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/chip. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Owned source-only declarations: chipStyleModule. Metadata: CHIP_METADATA.",
       "files": [
         "packages/ng/src/chip/index.ts",
         "packages/ng/src/chip/chip.ts",
@@ -730,19 +737,20 @@
           "behavior": "Component, local style slots, source-only helpers and behavioral spec exist; source inspection is not a passing test."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded Angular suite aborted during bundle compilation before assertions.",
-          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'",
-          "outcome": "failed",
-          "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
-          "limitations": "Node 24.15.0. Angular compiles broader tsconfig sources despite include filter. Missing workspace dependency artifacts prevent runtime proof; no product repairs attempted. No CI run observed.",
-          "output": "Application bundle generation failed. TS2307: Cannot find module '@ultimate/ng-core'; cascading TS2339 cx and TS4112 override diagnostics; exit 1."
+          "state": "verified",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
+          "run": "docs/inventory/angular-actions/product-run.json",
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -752,7 +760,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Non-form status/category label with projected content overriding value fallback.",
-      "surface": "severity success|secondary|info|warn|danger|contrast; value/icon strings; rounded boolean false; no outputs. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/tag. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS is the shared @ultimate/uix-styles/tag module (ADR-082, ADR-108) and reads the Aura tag tokens. A custom icon element marked with the tagIcon attribute is projected before the label; the host, icon and label sections take pt through UBind; severity also accepts warning, which maps to warn (ADR-108). Theme identity tag matches componentName and Aura components registry; dt() resolves those token references via base registration. Owned source-only declarations: tagStyleModule. Metadata: TAG_METADATA.",
+      "surface": "severity success|secondary|info|warn|danger|contrast; value/icon strings; rounded boolean false; no outputs. Inherits dt, unstyled, pt and ptOptions from UBaseComponent: unstyled (or the global UltimateConfig.unstyled) makes cx() return no classes and skips theme-variable and component CSS registration, and dt writes a scoped variable block for the instance (ADR-085). Root @ultimate/ng re-exports this component. Also exposed via @ultimate/ng/tag. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Structural CSS is the shared @ultimate/uix-styles/tag module (ADR-082, ADR-108) and reads the Aura tag tokens. A custom icon element marked with the tagIcon attribute is projected before the label; the host, icon and label sections take pt through UBind; severity also accepts warning, which maps to warn (ADR-108). Theme identity tag matches componentName and Aura components registry; dt() resolves those token references via base registration. Owned source-only declarations: tagStyleModule. Metadata: TAG_METADATA.",
       "files": [
         "packages/ng/src/tag/index.ts",
         "packages/ng/src/tag/tag.ts",
@@ -806,19 +814,20 @@
           "behavior": "Component, local style slots, source-only helpers and behavioral spec exist; source inspection is not a passing test."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded Angular suite aborted during bundle compilation before assertions.",
-          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'",
-          "outcome": "failed",
-          "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
-          "limitations": "Node 24.15.0. Angular compiles broader tsconfig sources despite include filter. Missing workspace dependency artifacts prevent runtime proof; no product repairs attempted. No CI run observed.",
-          "output": "Application bundle generation failed. TS2307: Cannot find module '@ultimate/ng-core'; cascading TS2339 cx and TS4112 override diagnostics; exit 1."
+          "state": "verified",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
+          "run": "docs/inventory/angular-actions/product-run.json",
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -889,19 +898,20 @@
           "behavior": "Component, local style slots, source-only helpers and behavioral spec exist; source inspection is not a passing test."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded Angular suite aborted during bundle compilation before assertions.",
-          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'",
-          "outcome": "failed",
-          "revision": "4ad393323af126b83c46c40a53d34cdadf2070ef",
-          "limitations": "Node 24.15.0. Angular compiles broader tsconfig sources despite include filter. Missing workspace dependency artifacts prevent runtime proof; no product repairs attempted. No CI run observed.",
-          "output": "Application bundle generation failed. TS2307: Cannot find module '@ultimate/ng-core'; cascading TS2339 cx and TS4112 override diagnostics; exit 1."
+          "state": "verified",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
+          "run": "docs/inventory/angular-actions/product-run.json",
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     }

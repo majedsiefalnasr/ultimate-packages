@@ -83,7 +83,7 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
       "writeValue",
     ],
     "vue.textarea": ["autoResize", "ResizeObserver", "mounted", "offsetParent", "filled"],
-    "vue.input-mask": ["unmask", "slotChar", "complete", "partialPosition", "data()", "paste"],
+    "vue.input-mask": ["unmask", "slotChar", "complete", "partialPosition", "created()", "paste"],
     "vue.input-otp": [
       "integerOnly",
       "length",
@@ -153,11 +153,18 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
     assert.ok(owner && !owner.tickets.includes(112), pending.id);
   }
   for (const record of input.records) {
-    assert.ok(!record.claims.some((c) => ["verified", "failed"].includes(c.state)));
+    assert.deepEqual(
+      record.claims.map((claim) => claim.state),
+      ["implemented", "verified", "ci-enforced"]
+    );
     const check = record.claims.find((c) => c.command);
-    assert.equal(check.state, "not-run");
+    assert.equal(check.outcome, "passed");
+    assert.equal(check.revision, input.revision);
+    const evidence = JSON.parse(readFileSync(check.run, "utf8"));
+    for (const key of ["command", "revision", "outcome", "output", "limitations"])
+      assert.equal(check[key], evidence[key], key);
+    for (const family of families) assert.ok(check.command.includes(`src/${family}/`));
     assert.ok(check.limitations.length > 0);
-    assert.ok(record.claims.some((c) => c.state === "ci-enforced"));
   }
   const views = run(input).views;
   for (const alias of input.aliases)

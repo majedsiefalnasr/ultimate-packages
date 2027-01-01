@@ -73,7 +73,7 @@ test("owned declarations and source-only composition have consumer interpretatio
   for (const [f, terms] of Object.entries({
     menu: ["UMenuitem", "aria-activedescendant", "onAfterLeave"],
     "context-menu": ["pageX", "global"],
-    breadcrumb: ["homeAriaLabel", "aria-current"],
+    breadcrumb: ["homeAriaLabel", "aria-current", "itemicon", "ptmi", "$router.push"],
     "mega-menu": ["UMegaMenuColumnGroup", "toRaw"],
     menubar: ["UMenubarSub", "ArrowRight"],
     "panel-menu": ["UPanelMenuList", "position-derived", "Set"],

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-collection-presentation; source revision: 3864a1d23b5ef0c5601ff740c104fdec4584d14d
+Scope: vue-collection-presentation; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -16,3 +16,4 @@ package.ultimate.vue.listbox: ticket-118: External reconciled identity already i
 package.ultimate.component-metadata.records: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styles.organizationchart: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styles.timeline: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-utils.root: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

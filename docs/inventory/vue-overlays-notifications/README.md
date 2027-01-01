@@ -2,11 +2,9 @@
 
 Implements live [#124](https://github.com/majedsiefalnasr/ultimate-packages/issues/124)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `ce6cb351653cbbb19cc0b0246942082dd0aff73d`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage of eleven families, not platform closeout.
-
-**Current-source overlay (#261):** The Message detail ([vue.message](vue.message.md)) describes the ticket source, not the historical pinned revision; other records and the JSON `revision` are unchanged. Validation is regenerated against the current checkout, so its results may include files added since that revision. No browser verification is claimed.
 
 ## Authorship and ownership
 
@@ -51,25 +49,17 @@ pnpm exec prettier --check scripts/inventory/vue-overlays-notifications.json scr
 
 ## Executed evidence
 
-Executed locally: `node --test scripts/inventory/*.test.mjs`, scoped ESLint on the new
-test and Prettier on the new files, using the main checkout's installed tooling through a
-temporary symlink (not committed) because the worktree has no `node_modules`. No CI run
-was observed.
+The scoped inventory tests (`node --test scripts/inventory/vue-overlays-notifications.test.mjs`),
+ESLint on the test and Prettier on the authored files passed locally with Node 24.15.0.
+No remote CI run was observed.
 
-## Product check: not run
-
-The bounded product check
+## Product check: passed
 
 ```sh
-pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/
+NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/dialog/ src/drawer/ src/popover/ src/confirm-dialog/ src/confirm-popup/ src/dynamic-dialog/ src/tooltip/ src/toast/ src/message/ src/inline-message/ src/block-ui/ --maxWorkers=1 --no-file-parallelism
 ```
 
-was **not run**: the task forbade vitest, builds, Storybook and installs to limit local
-load. No product assertions, rendering or accessibility tests were executed, so nothing is
-claimed about runtime behavior from them; every observation below was read from source.
-Spec files present are not pass evidence. CI enforcement is recorded as workflow
-configuration only (`.github/workflows/ci.yml` root `pnpm run test`). No parity or gap
-judgment is made.
+Passed on Node 24.15.0 at the source revision: 11 files and 123 tests, with the repository default Vitest config and existing workspace package `dist` outputs (newer than every non-spec source file; no build was run). Visual CSS, browser layout and accessibility in a browser are not verified, and no remote CI run was observed. See [product-run.json](product-run.json). CI enforcement is workflow configuration only (`.github/workflows/ci.yml` root `pnpm run test`, and the separate "Inventory tests" step for the inventory Node tests). No parity or gap judgment is made.
 
 ## Source observations (recorded, not repaired)
 
@@ -78,19 +68,17 @@ Cross-family facts below are derived from the records in the JSON.
 - rendered through UPortal: dialog, drawer, popover, confirm-popup, toast.
 - ZIndex entry not reverted on hide: drawer, popover, confirm-popup.
 - module-level counters: toast, block-ui.
-- inheritAttrs false without a $attrs binding: inline-message, block-ui.
+- inheritAttrs false without a $attrs binding: inline-message.
 - declared emits: dialog, drawer, popover, message, block-ui.
 - no Aura registry key: dynamic-dialog.
 - metadata records exist for dialog, drawer, popover, confirm-dialog, confirm-popup, dynamic-dialog, tooltip, toast, message, inline-message, block-ui only; the dialog record cites Dialog.vue lines
   118, 177, 199 and 208 where the source has 117, 189, 211 and 220, and lists no
-  `after-hide` event although the source declares and emits it; the tooltip record cites
-  `tooltip.ts:150-161` where the hooks block starts at line 167.
+  `after-hide` event although the source declares and emits it.
 - drawer reaches `close()` on Escape through two paths and reads `modal` only in the
   mask-click condition; popover pushes a new ZIndex entry on every align call.
-- confirm-dialog hides without calling reject on Escape, mask or close-button dismissal;
+- confirm-dialog hides without calling reject on Escape or close-button dismissal and does not dismiss on a mask click;
   confirm-popup calls reject on Escape and does not on outside click or resize.
-- tooltip `updated` rebinds on every update, `onEnter` does not clear the show timer, and
-  the style module's classes are never read by the directive.
+- from source, not exercised in a browser: an initially visible drawer gets no z-index entry with the default appendTo; the `u-confirmdialog` class does not reach the DOM; closing a dynamic dialog unmounts it without focus restore or `hide`/`after-hide`.
 - block-ui uses the string `"modal"` as its z-index key and does not gate `clearZIndex`
   on `autoZIndex`.
 
@@ -101,7 +89,7 @@ generated record pages.
 
 Standards review: AGENTS.md followed — English artifacts, scoped files only, worktree
 created with `--no-track`, no push or merge, verification kinds kept distinct
-(implemented from source, not-run product check, ci-enforced as configuration only).
+(implemented from source, verified by the local product run, ci-enforced as configuration only).
 The pilot, test layout and README structure match the accepted #121, #122 and #123
 inventories; no source was repaired.
 
@@ -109,5 +97,5 @@ Spec review: #124 acceptance items — every scoped file is owned (43 owned file
 excluded with a reason (33 supporting files); the eleven families record purpose, public
 surface, availability and relationships; foundation, theme and metadata links follow
 imports and files that exist, with external targets pending under their owning tickets;
-implemented, verified and CI-enforced claims are distinct and none is marked verified;
+implemented, verified and CI-enforced claims are distinct;
 Prime references are not linked as dependencies.

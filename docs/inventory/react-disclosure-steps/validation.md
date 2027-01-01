@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: react-disclosure-steps; source revision: ac4fc25447d81612681a7a7a075ce569e0490498
+Scope: react-disclosure-steps; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

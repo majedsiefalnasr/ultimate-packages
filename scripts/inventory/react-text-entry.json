@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "react-text-entry",
-  "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/react",
@@ -108,7 +108,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Native text input with value-derived filled state, invalid/variant/size/fluid classes, pass-through and unstyled; controlled or uncontrolled.",
-      "surface": "UInputText and UInputTextProps expose a forwarded HTMLInputElement ref plus an inputRef prop; both are merged by an internal setRef (forwardRef callback or object, then inputRef). UInputTextProps extends Omit<InputHTMLAttributes<HTMLInputElement>, value|onChange|size> and adds value?:string, onChange?:ChangeEventHandler, invalid, variant:filled|outlined, size:small|large (the visual size, so the native size attribute is reachable only through pt.root), fluid, inputRef, unstyled, pt and ptOptions. The component renders a single native input with type=\"text\" (overridable by the rest props), aria-invalid when invalid, and merges its own props, the rest, the root class and ptm('root') through useMergeProps. p-filled follows the value: for a controlled value it is the value being non-empty, for an uncontrolled input it is state seeded from defaultValue and updated on change. Root classes: u-inputtext u-component, p-filled, p-invalid, p-variant-filled, u-inputtext-fluid, u-inputtext-sm and u-inputtext-lg; variant=outlined has no distinct class, and no disabled class is emitted (the shared CSS styles :disabled). useComponentBase receives componentName inputtext (the Aura registry key), the style module and unstyled, so unstyled drops the Ultimate classes. The style module's CSS is the shared @ultimate/uix-styles/inputtext module (ADR-082). keyfilter, tooltip and validatePattern are not props: useKeyFilter and UTooltip are separate composition (ADR-086, rows 12 to 14 are I). React has no per-instance dt, as PrimeReact. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/input-text. useComponentBase and createPassThrough from @ultimate/react-core own cx class resolution, style registration and ptm; those are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package. The style module exports InputTextClassesParams. Exports inputTextStyleModule. Metadata: INPUT_TEXT_METADATA.",
+      "surface": "UInputText and UInputTextProps expose a forwarded HTMLInputElement ref plus an inputRef prop; both are merged by an internal setRef (forwardRef callback or object, then inputRef). UInputTextProps extends Omit<InputHTMLAttributes<HTMLInputElement>, value|onChange|size> and adds value?:string, onChange?:ChangeEventHandler, invalid, variant:filled|outlined, size:small|large (the visual size, so the native size attribute is reachable only through pt.root), fluid, inputRef, unstyled, pt and ptOptions. The component renders a single native input with type=\"text\" (overridable by the rest props), aria-invalid when invalid, and merges its own props, the rest, the root class and ptm('root') through useMergeProps. p-filled follows the value: for a controlled value it is the value being non-empty, for an uncontrolled input it is state seeded from defaultValue and updated on change. Root classes: u-inputtext u-component, p-filled, p-invalid, p-variant-filled, u-inputtext-fluid, u-inputtext-sm and u-inputtext-lg; variant=outlined has no distinct class, and no disabled class is emitted (the shared CSS styles :disabled). useComponentBase receives componentName inputtext (the Aura registry key), the style module and unstyled, so unstyled drops the Ultimate classes. The style module's CSS is the shared @ultimate/uix-styles/inputtext module (ADR-082). keyfilter, tooltip and validatePattern are not props: useKeyFilter and UTooltip are separate composition (ADR-086, rows 12 to 14 are I). React has no per-instance dt, as PrimeReact. Public runtime and props type are named exports from both @ultimate/react and @ultimate/react/input-text. useComponentBase and createPassThrough from @ultimate/react-core own cx class resolution, style registration and ptm; those are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package. The style file declares InputTextClassesParams and inputTextStyleModule; neither is re-exported by the family barrel. Metadata: INPUT_TEXT_METADATA.",
       "files": [
         "packages/react/src/input-text/index.ts",
         "packages/react/src/input-text/input-text.tsx",
@@ -166,14 +166,14 @@
         {
           "state": "not-run",
           "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/ src/input-group/",
           "outcome": "not-run",
-          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this source re-read, which checked records against source and ran only the scoped inventory tests; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not in test:scripts (provenance-only glob); a separate CI step, Inventory tests, runs node --test scripts/inventory/*.test.mjs.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -185,7 +185,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Native textarea, controlled or uncontrolled, with optional auto-resize.",
-      "surface": "UInputTextarea and UInputTextareaProps expose a forwarded HTMLTextAreaElement ref plus inputRef. UInputTextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, value|onChange> and adds value, onChange, invalid, variant:filled|outlined, size:small|large, fluid, autoResize, inputRef, unstyled, pt and ptOptions. With autoResize the component keeps a cachedScrollHeight ref and a resize() routine that resets height and sets it from scrollHeight, caps it at an inline max-height only when one is set, and runs from an effect keyed on autoResize and value, and from the input, focus, blur and keyup handlers, each of which calls the consumer handler. p-filled follows the value and is tracked in state for an uncontrolled defaultValue. The remaining props are merged with ptm('root') through useMergeProps. autoResize adds the u-textarea-resizable class. The root class is u-textarea u-component plus p-filled, p-invalid, p-variant-filled, u-textarea-fluid, u-textarea-resizable and u-textarea-sm or u-textarea-lg. componentName and the pass-through key are textarea, the Aura registry key. keyfilter and tooltip are separate composition, not props (ADR-097). Exports are named from @ultimate/react and @ultimate/react/input-textarea. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The style module imports the shared @ultimate/uix-styles/textarea CSS (ADR-082). The manifest advertises dist entry/type paths; this does not prove a built or published package. Calls resize on onInput. Exports InputTextareaClassesParams and inputTextareaStyleModule. Metadata: INPUT_TEXTAREA_METADATA.",
+      "surface": "UInputTextarea and UInputTextareaProps expose a forwarded HTMLTextAreaElement ref plus inputRef. UInputTextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, value|onChange> and adds value, onChange, invalid, variant:filled|outlined, size:small|large, fluid, autoResize, inputRef, unstyled, pt and ptOptions. With autoResize the component keeps a cachedScrollHeight ref and a resize() routine that resets height and sets it from scrollHeight, caps it at an inline max-height only when one is set, and runs from an effect keyed on autoResize and value, and from the input (onInput), focus, blur and keyup handlers, each of which calls the consumer handler. p-filled follows the value and is tracked in state for an uncontrolled defaultValue. The remaining props are merged with ptm('root') through useMergeProps. autoResize adds the u-textarea-resizable class. The root class is u-textarea u-component plus p-filled, p-invalid, p-variant-filled, u-textarea-fluid, u-textarea-resizable and u-textarea-sm or u-textarea-lg. componentName and the pass-through key are textarea, the Aura registry key. keyfilter and tooltip are separate composition, not props (ADR-097). Exports are named from @ultimate/react and @ultimate/react/input-textarea. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The style module imports the shared @ultimate/uix-styles/textarea CSS (ADR-082). The manifest advertises dist entry/type paths; this does not prove a built or published package. resize() does nothing while the textarea has no rendered width or height, and on input it forces a recalculation when the value is empty. The style file declares InputTextareaClassesParams and inputTextareaStyleModule; neither is re-exported by the family barrel. Metadata: INPUT_TEXTAREA_METADATA.",
       "files": [
         "packages/react/src/input-textarea/index.ts",
         "packages/react/src/input-textarea/input-textarea.tsx",
@@ -231,14 +231,14 @@
         {
           "state": "not-run",
           "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/ src/input-group/",
           "outcome": "not-run",
-          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this source re-read, which checked records against source and ran only the scoped inventory tests; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not in test:scripts (provenance-only glob); a separate CI step, Inventory tests, runs node --test scripts/inventory/*.test.mjs.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -250,7 +250,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Masked text input with buffer-based slot editing.",
-      "surface": "UInputMask, UInputMaskProps and UInputMaskChangeEvent{originalEvent,value,target{name,id,value}}. UInputMaskProps extends the native input attributes (without value, defaultValue, onChange and size) and adds value:string|null, mask (required), slotChar default _, autoClear default true, characterPattern, keepBuffer, unmask default false, onChange(event), onComplete({originalEvent,value}), invalid, variant, size ('small'|'large'), fluid, inputRef, unstyled, pt and ptOptions. Native attributes spread onto the input, and the caller's onFocus, onBlur, onKeyDown, onKeyPress, onInput, onPaste, onCompositionStart and onCompositionEnd are chained with the component's own handlers. Forwarded HTMLInputElement ref. A buffer/mask algorithm is ported from PrimeReact: definitions 9, a and * plus ? for the optional tail. Behaviors: Backspace and Delete (Delete removes the character at a collapsed caret), Escape (restores the value held at focus), Enter (finalizes), a composition guard, a deferred paste reformat, an Android Chrome branch, a caret timeout that is cleaned up on unmount, and an echo check that skips re-applying a value the input already holds, so a controlled parent cannot wipe an incomplete value while the user types. onChange is also invoked from blur and key handling. The component calls createPassThrough with the name inputmask and merges ptm('root') onto the input. inputMaskStyleModule registers the shared @ultimate/uix-styles/inputtext CSS under the inputtext key (ADR-095), because react-core has no additional-keys support; root classes are u-inputmask u-inputtext u-component with p-filled, p-invalid, p-variant-filled, u-inputtext-fluid, u-inputtext-sm and u-inputtext-lg. The source-only InputMaskClassesParams resolver contract is not a barrel export. The Aura registry has no inputmask module. Mobile and IME paths are tested with simulated events only. Exports from @ultimate/react and @ultimate/react/input-mask. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: INPUT_MASK_METADATA.",
+      "surface": "UInputMask, UInputMaskProps and UInputMaskChangeEvent{originalEvent,value,target{name,id,value}}. UInputMaskProps extends the native input attributes (without value, defaultValue, onChange and size) and adds value?:string|null, mask (required), slotChar default _, autoClear default true, characterPattern, keepBuffer, unmask default false, onChange(event), onComplete({originalEvent,value}), invalid, variant, size ('small'|'large'), fluid, inputRef, unstyled, pt and ptOptions. Native attributes spread onto the input, and the caller's onFocus, onBlur, onKeyDown, onKeyPress, onInput, onPaste, onCompositionStart and onCompositionEnd are chained with the component's own handlers. Forwarded HTMLInputElement ref. A buffer/mask algorithm is ported from PrimeReact: definitions 9, a and * plus ? for the optional tail. Behaviors: Backspace and Delete (Delete removes the character at a collapsed caret), Escape (restores the value held at focus), Enter (finalizes), a composition guard, a deferred paste reformat, an Android Chrome branch, a caret timeout that is cleaned up on unmount, and an echo check that skips re-applying a value the input already holds, so a controlled parent cannot wipe an incomplete value while the user types. onChange is also invoked from blur and key handling. Source observation: the blur path does not check readOnly, so blurring a readOnly input still reformats it (and with autoClear empties an incomplete value) and calls onChange. The component calls createPassThrough with the name inputmask and merges ptm('root') onto the input. inputMaskStyleModule registers the shared @ultimate/uix-styles/inputtext CSS under the inputtext key (ADR-095), because react-core has no additional-keys support; root classes are u-inputmask u-inputtext u-component with p-filled, p-invalid, p-variant-filled, u-inputtext-fluid, u-inputtext-sm and u-inputtext-lg. The source-only InputMaskClassesParams resolver contract is not a barrel export. The Aura registry has no inputmask module; the theme variables the input reads are the inputtext ones, registered through the inputtext componentName. Mobile and IME paths are tested with simulated events only. Exports from @ultimate/react and @ultimate/react/input-mask. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: INPUT_MASK_METADATA.",
       "files": [
         "packages/react/src/input-mask/index.ts",
         "packages/react/src/input-mask/input-mask.tsx",
@@ -284,6 +284,10 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"./input-mask\": {"
+        },
+        {
+          "path": "packages/react/src/input-mask/input-mask.tsx",
+          "contains": "componentName: \"inputtext\","
         }
       ],
       "relationships": [
@@ -291,7 +295,8 @@
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
         "package.ultimate.uix-styles.inputtext",
-        "package.ultimate.component-metadata.records"
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.themes.presets"
       ],
       "claims": [
         {
@@ -301,14 +306,14 @@
         {
           "state": "not-run",
           "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/ src/input-group/",
           "outcome": "not-run",
-          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this source re-read, which checked records against source and ran only the scoped inventory tests; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not in test:scripts (provenance-only glob); a separate CI step, Inventory tests, runs node --test scripts/inventory/*.test.mjs.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -320,7 +325,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Fixed-length one-time-code entry made of per-character inputs.",
-      "surface": "UInputOtp, UInputOtpProps and UInputOtpChangeEvent{originalEvent,value}. Props: value default empty string, length default 4, mask, integerOnly, disabled, readOnly, invalid, onChange(event), className; no native spread. forwardRef<HTMLDivElement>: the ref targets the root div, not an input. Renders length native inputs with aria-label \"Character N\" (Character 1..length); mask switches type to password, integerOnly sets inputMode numeric. Each input has a no-op React onChange (() => {}); state flows through onInput, key and paste handlers (paste splits across slots). Tokens are derived from value. Module helpers findNextInput/findPrevInput are not exported. inputOtpStyleModule: root u-inputotp u-component and an input class function (u-inputotp-input, -invalid). Aura key inputotp. Exports from @ultimate/react and @ultimate/react/input-otp. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: INPUT_OTP_METADATA.",
+      "surface": "UInputOtp, UInputOtpProps and UInputOtpChangeEvent{originalEvent,value}. Props: value default empty string, length default 4, mask, integerOnly, disabled, readOnly, invalid, onChange(event), className; no native spread. forwardRef<HTMLDivElement>: the ref targets the root div, not an input. Renders length native inputs with aria-label \"Character N\" (Character 1..length); mask switches type to password, integerOnly sets inputMode numeric. Each input has a no-op React onChange (() => {}); state flows through onInput, key and paste handlers (paste splits across slots). Tokens are derived from value by splitting it into characters, and each change emits the tokens joined. Source observations: an empty slot is therefore not preserved (Delete in a middle slot shifts the later characters left, and typing in a later slot while earlier ones are empty moves the character to the first free position); the integerOnly paste check uses Number(), so strings such as 1e3 or -1 are accepted; the root div has no group role or label and the component accepts no id, name or aria attribute; and there are no unstyled, pt or ptOptions props. Module helpers findNextInput/findPrevInput are not exported. inputOtpStyleModule: root u-inputotp u-component and an input class function (u-inputotp-input, -invalid). Aura key inputotp. Exports from @ultimate/react and @ultimate/react/input-otp. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and reads --u-inputtext-* variables with literal fallbacks, although only the inputotp preset key is registered by this component; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: INPUT_OTP_METADATA.",
       "files": [
         "packages/react/src/input-otp/index.ts",
         "packages/react/src/input-otp/input-otp.tsx",
@@ -350,6 +355,14 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"./input-otp\": {"
+        },
+        {
+          "path": "packages/react/src/input-otp/input-otp.tsx",
+          "contains": "onChange?.({ originalEvent: event, value: newTokens.join(\"\") });"
+        },
+        {
+          "path": "packages/react/src/input-otp/input-otp-style.ts",
+          "contains": "var(--u-inputtext-border-color"
         }
       ],
       "relationships": [
@@ -367,14 +380,14 @@
         {
           "state": "not-run",
           "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/ src/input-group/",
           "outcome": "not-run",
-          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this source re-read, which checked records against source and ran only the scoped inventory tests; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not in test:scripts (provenance-only glob); a separate CI step, Inventory tests, runs node --test scripts/inventory/*.test.mjs.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -386,7 +399,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Password input with optional strength feedback overlay and visibility toggle.",
-      "surface": "UPassword and UPasswordProps; forwarded HTMLInputElement ref plus inputRef. UPasswordProps extends Omit<InputHTMLAttributes<HTMLInputElement>, value|onChange|type|size> and adds value, onChange, feedback default true, toggleMask default false, promptLabel/weakLabel/mediumLabel/strongLabel, mediumRegex, strongRegex, fluid, className, inputRef, onFocus, onBlur. There are no invalid or variant props. className lands on the root div, not the input; the rest spread follows the explicit handlers on the input and can override them. The strength overlay is an inline absolutely-positioned div (no portal) and uses useDisplayOrder and useGlobalEscapeKey with ESCAPE_PRIORITIES.DIALOG from @ultimate/react-core while the overlay is visible and feedback is on. An onKeyUp handler computes strength 0..3 from the regexes. The toggleMask icons are inline SVG role=button with aria-label Show Password/Hide Password and only onClick, with no tabIndex or key handler, so they are not keyboard reachable. passwordStyleModule defines maskIcon, unmaskIcon and clearIcon classes: clearIcon is defined but never used by the component. PasswordClassesParams carries filled, disabled, fluid and strength; unlike input-text and input-textarea, the component does pass filled (value.length > 0) to the root class. Aura key password. Exports from @ultimate/react and @ultimate/react/password. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: PASSWORD_METADATA.",
+      "surface": "UPassword and UPasswordProps; forwarded HTMLInputElement ref plus inputRef. UPasswordProps extends Omit<InputHTMLAttributes<HTMLInputElement>, value|onChange|type|size> and adds value, onChange, feedback default true, toggleMask default false, promptLabel/weakLabel/mediumLabel/strongLabel, mediumRegex, strongRegex, fluid, className, inputRef, onFocus, onBlur. There are no invalid or variant props. className lands on the root div, not the input; the rest spread follows the explicit handlers on the input and can override them. The strength overlay is an inline absolutely-positioned div (no portal) and uses useDisplayOrder and useGlobalEscapeKey with ESCAPE_PRIORITIES.DIALOG from @ultimate/react-core while the overlay is visible and feedback is on. Strength 0..3 is computed from the regexes on focus, change and onKeyUp while feedback is on; Escape on keyup hides the overlay. The strength text is not in a live region. The toggleMask icons are inline SVG role=button with aria-label Show Password/Hide Password and only onClick, with no tabIndex or key handler, so they are not keyboard reachable. passwordStyleModule defines maskIcon, unmaskIcon and clearIcon classes: clearIcon is defined but never used by the component. PasswordClassesParams carries filled, disabled, fluid and strength; the component passes filled (value.length > 0), disabled and fluid to the root class. The input carries only u-password-input (no u-inputtext or p-filled class), and there are no unstyled, pt or ptOptions props. Aura key password. Exports from @ultimate/react and @ultimate/react/password. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: PASSWORD_METADATA.",
       "files": [
         "packages/react/src/password/index.ts",
         "packages/react/src/password/password.tsx",
@@ -414,6 +427,10 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"./password\": {"
+        },
+        {
+          "path": "packages/react/src/password/password-style.ts",
+          "contains": "input: \"u-password-input\","
         }
       ],
       "relationships": [
@@ -432,14 +449,14 @@
         {
           "state": "not-run",
           "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/ src/input-group/",
           "outcome": "not-run",
-          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this source re-read, which checked records against source and ran only the scoped inventory tests; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not in test:scripts (provenance-only glob); a separate CI step, Inventory tests, runs node --test scripts/inventory/*.test.mjs.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -451,7 +468,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Wrapper span that hosts a floating label variant around an input.",
-      "surface": "UFloatLabel and UFloatLabelProps (extends React.HTMLAttributes<HTMLSpanElement>; variant?:in|on|over (default over), unstyled?, pt?, ptOptions?). forwardRef<HTMLSpanElement>. Renders a span that merges the remaining props, the root class and ptm('root') around children. floatLabelStyleModule root class function yields u-float-label with -over/-on/-in. The CSS is the shared @ultimate/uix-styles/floatlabel module (ADR-082), so it reads the Aura floatlabel tokens and matches Angular and Vue; it keys the float state on the classes the sibling fields emit (u-inputtext, u-textarea, p-filled, p-invalid), so the filled and invalid label states apply to UInputText. React has no per-instance dt (PrimeReact has none). The decisions are in ADR-090. Aura key floatlabel; componentName floatlabel. Exports from @ultimate/react and @ultimate/react/float-label. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The style module imports @ultimate/uix-styles/floatlabel. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: FLOAT_LABEL_METADATA.",
+      "surface": "UFloatLabel and UFloatLabelProps (extends React.HTMLAttributes<HTMLSpanElement>; variant?:in|on|over (default over), unstyled?, pt?, ptOptions?). forwardRef<HTMLSpanElement>. Renders a span that merges the remaining props, the root class and ptm('root') around children. floatLabelStyleModule root class function yields u-float-label with -over/-on/-in. The CSS is the shared @ultimate/uix-styles/floatlabel module (ADR-082), so it reads the Aura floatlabel tokens and matches Angular and Vue; it keys the float state on the classes the sibling fields emit (u-inputtext, u-textarea, p-filled, p-invalid), so the filled and invalid label states apply to UInputText, UInputTextarea and UInputMask, and UMention is covered through its p-inputwrapper classes. Source observation from the selectors (not rendered): UPassword, UInputChips and UInputOtp emit neither p-filled nor p-inputwrapper classes, so inside UFloatLabel the label floats on focus or a placeholder but not because they hold a value. React has no per-instance dt (PrimeReact has none). The decisions are in ADR-090. Aura key floatlabel; componentName floatlabel. Exports from @ultimate/react and @ultimate/react/float-label. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. The style module imports @ultimate/uix-styles/floatlabel. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: FLOAT_LABEL_METADATA.",
       "files": [
         "packages/react/src/float-label/index.ts",
         "packages/react/src/float-label/float-label.tsx",
@@ -479,6 +496,10 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"./float-label\": {"
+        },
+        {
+          "path": "packages/uix-styles/src/floatlabel/index.ts",
+          "contains": ".u-float-label:has(input.p-filled) label,"
         }
       ],
       "relationships": [
@@ -497,14 +518,14 @@
         {
           "state": "not-run",
           "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/ src/input-group/",
           "outcome": "not-run",
-          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this source re-read, which checked records against source and ran only the scoped inventory tests; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not in test:scripts (provenance-only glob); a separate CI step, Inventory tests, runs node --test scripts/inventory/*.test.mjs.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -570,14 +591,14 @@
         {
           "state": "not-run",
           "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/ src/input-group/",
           "outcome": "not-run",
-          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this source re-read, which checked records against source and ran only the scoped inventory tests; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not in test:scripts (provenance-only glob); a separate CI step, Inventory tests, runs node --test scripts/inventory/*.test.mjs.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -589,7 +610,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Chip-based multi-value entry with add/remove handling.",
-      "surface": "UInputChips, UInputChipsProps, UInputChipsAddEvent and UInputChipsRemoveEvent{originalEvent,value}. forwardRef<HTMLDivElement>. Props: value:string[] and onChange(value:string[]) required, max, separator, allowDuplicate default true, addOnBlur default false, disabled, readOnly, invalid, placeholder, inputId, name, aria-label, aria-labelledby, onAdd, onRemove, onFocus, onBlur, className. onAdd is emitted only from the add routine (Enter, separator or blur with addOnBlur); the paste path calls onChange directly, so onAdd is not emitted on paste and pasted parts are not trimmed. With allowDuplicate=false a duplicate only clears the input. The max check is Boolean(max && value.length >= max), so max=0 means unlimited; separator splits typed text. The chips list is ul role=listbox with li role=option aria-selected=true; remove buttons use UTimesIcon from @ultimate/react-core. invalid sets aria-invalid on the input and a root class. The input is a native uncontrolled element driven by onInput. inputChipsStyleModule; Aura key inputchips. Exports from @ultimate/react and @ultimate/react/input-chips. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: INPUT_CHIPS_METADATA.",
+      "surface": "UInputChips, UInputChipsProps, UInputChipsAddEvent and UInputChipsRemoveEvent{originalEvent,value}. forwardRef<HTMLDivElement>. Props: value:string[] and onChange(value:string[]) required, max, separator, allowDuplicate default true, addOnBlur default false, disabled, readOnly, invalid, placeholder, inputId, name, aria-label, aria-labelledby, onAdd, onRemove, onFocus, onBlur, className. onAdd is emitted only from the add routine (Enter, the separator key, or blur with addOnBlur), which trims the text. With allowDuplicate=false a duplicate calls onChange with the unchanged value and clears the input. The max check is Boolean(max && value.length >= max), so max=0 means unlimited; reaching max disables the input. With a separator set, paste is split on it and passed to onChange directly, so onAdd is not emitted on paste and pasted parts are not trimmed. Source observations: the paste path checks neither max nor readOnly, and with allowDuplicate=false it does not deduplicate parts within the pasted text. The chips list is ul role=listbox with li role=option aria-selected=true; remove buttons use UTimesIcon from @ultimate/react-core. invalid sets aria-invalid on the input and a root class. aria-label and aria-labelledby go to the ul, not the input, while inputId and name go to the input. Source observations: the focused chip is marked only by a class (no focus move or aria-activedescendant), the listbox also contains the input's li, options contain buttons, and there are no unstyled, pt or ptOptions props. The input is a native uncontrolled element driven by onInput. inputChipsStyleModule; Aura key inputchips. Exports from @ultimate/react and @ultimate/react/input-chips. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. Local style CSS is hand-authored and registered; no scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: INPUT_CHIPS_METADATA.",
       "files": [
         "packages/react/src/input-chips/index.ts",
         "packages/react/src/input-chips/input-chips.tsx",
@@ -621,6 +642,14 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"./input-chips\": {"
+        },
+        {
+          "path": "packages/react/src/input-chips/input-chips.tsx",
+          "contains": "onChange([...value, ...parts]);"
+        },
+        {
+          "path": "packages/react/src/input-chips/input-chips.tsx",
+          "contains": "disabled={disabled || maxedOut}"
         }
       ],
       "relationships": [
@@ -639,14 +668,14 @@
         {
           "state": "not-run",
           "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/ src/input-group/",
           "outcome": "not-run",
-          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this source re-read, which checked records against source and ran only the scoped inventory tests; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not in test:scripts (provenance-only glob); a separate CI step, Inventory tests, runs node --test scripts/inventory/*.test.mjs.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -658,7 +687,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Textarea with trigger-character suggestion overlay.",
-      "surface": "UMention<T>, UMentionProps<T>, UMentionChangeEvent, UMentionSearchEvent{originalEvent,trigger,query}, UMentionSelectEvent<T>{originalEvent,suggestion}, UMentionItemTemplateOptions{trigger,index} and UMentionRef{show,hide,focus,getElement,getOverlay,getInput}. UMention is React.forwardRef(UMentionInner) cast to a generic signature, so it keeps the suggestion type T and accepts a ref; the handle has no props entry. The textarea is UInputTextarea from the input-textarea record: every prop UMention does not name (variant, invalid, autoResize, placeholder, disabled, rows and other native attributes) goes to the textarea only, while id, className and style go to the root. Props: value (controlled) or defaultValue (uncontrolled), onChange(event) whose target is the textarea on typing and on picking a suggestion (ADR-105), onInput, onFocus, onBlur, suggestions, field (string or one per trigger; a dot path is resolved), trigger default @ (string or array), delay default 0, autoHighlight default true, scrollHeight default 200px, itemTemplate(suggestion, {trigger,index}), headerTemplate and footerTemplate (node or function of the props), inputId, inputRef, inputClassName, inputStyle, panelClassName, panelStyle, transitionOptions (@ultimate/uix-motion options over u-anchored-overlay), onSearch, onSelect, onShow, onHide, unstyled, pt (root, input, panel, items, item with trigger context and selected state) and ptOptions. The trigger is found on every keystroke with lastIndexOf on the text before the caret, and again on ArrowLeft/ArrowRight; the search debounce uses setTimeout with delay, and the timer is cleared on unmount by useUnmountEffect together with the overlay listeners, scroll handler and z-index. The panel opens only when the search returns suggestions and closes on a space, when the caret leaves the trigger's word, or on an empty result. ArrowDown/ArrowUp move the highlight without wrapping and scroll it into view; Enter selects only when a highlight index is set; Escape and Backspace over the trigger close. The panel is rendered in place through Portal appendTo=self, placed at the caret by getCursorOffset from @ultimate/uix-utils/dom, stacked by useZIndex, closed on an outside click by useOverlayListener, realigned on resize and on scroll of any scrollable ancestor by ConnectedOverlayScrollHandler, and animated by useMotion. The textarea has role=combobox, aria-haspopup=listbox, aria-expanded, aria-autocomplete=list, aria-controls naming the list ul while it is open, and aria-activedescendant; items are role=option with aria-selected. The root carries u-mention, p-inputwrapper, p-inputwrapper-filled and p-inputwrapper-focus, or data-p-inputwrapper-filled when unstyled. mentionStyleModule keeps the structural rules locally and paints the panel, list and items with dt() references to the Aura autocomplete overlay, list and option tokens; the Aura registry has no mention key, so mentionPresetKeys registers autocomplete as an additional preset key. MentionRootClassesParams{focused,filled} and MentionItemClassesParams{selected} type the class resolvers. Exports from @ultimate/react and @ultimate/react/mention. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. No scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: MENTION_METADATA.",
+      "surface": "UMention<T>, UMentionProps<T>, UMentionChangeEvent, UMentionSearchEvent{originalEvent,trigger,query}, UMentionSelectEvent<T>{originalEvent,suggestion}, UMentionItemTemplateOptions{trigger,index} and UMentionRef{show,hide,focus,getElement,getOverlay,getInput}. UMention is React.forwardRef(UMentionInner) cast to a generic signature, so it keeps the suggestion type T and accepts a ref; the handle has no props entry. The textarea is UInputTextarea from the input-textarea record: every prop UMention does not name (variant, invalid, autoResize, placeholder, disabled, rows and other native attributes) goes to the textarea only, while id, className and style go to the root. Props: value (controlled) or defaultValue (uncontrolled), onChange(event) whose target is the textarea on typing and on picking a suggestion (ADR-105), onInput, onFocus, onBlur, suggestions, field (string or one per trigger; a dot path is resolved), trigger default @ (string or array), delay default 0, autoHighlight default true, scrollHeight default 200px, itemTemplate(suggestion, {trigger,index}), headerTemplate and footerTemplate (node or function of the props), inputId, inputRef, inputClassName, inputStyle, panelClassName, panelStyle, transitionOptions (@ultimate/uix-motion options over u-anchored-overlay), onSearch, onSelect, onShow, onHide, unstyled, pt (root, input, panel, items, item with trigger context and selected state) and ptOptions. The trigger is found on every keystroke with lastIndexOf on the text before the caret, and again on ArrowLeft/ArrowRight; the search debounce uses setTimeout with delay; the timer is cleared by the next search run and, by itself, neither Escape nor an outside click cancels it; it is also cleared on unmount by useUnmountEffect together with the overlay listeners, scroll handler and z-index. The panel opens only when the search returns suggestions and closes on a space, when the caret leaves the trigger's word, or on an empty result. ArrowDown/ArrowUp move the highlight without wrapping and scroll it into view; Enter selects only when a highlight index is set; Escape and Backspace over the trigger close. The panel is rendered in place through Portal appendTo=self, placed at the caret by getCursorOffset from @ultimate/uix-utils/dom, stacked by useZIndex, closed on an outside click by useOverlayListener, realigned on resize and on scroll of any scrollable ancestor by ConnectedOverlayScrollHandler, and animated by useMotion. The textarea has role=combobox, aria-haspopup=listbox, aria-expanded, aria-autocomplete=list, aria-controls naming the list ul while it is open, and aria-activedescendant; items are role=option with aria-selected. The root carries u-mention, p-inputwrapper, p-inputwrapper-filled and p-inputwrapper-focus, or data-p-inputwrapper-filled when unstyled. mentionStyleModule keeps the structural rules locally and paints the panel, list and items with dt() references to the Aura autocomplete overlay, list and option tokens; the Aura registry has no mention key, so mentionPresetKeys registers autocomplete as an additional preset key. MentionRootClassesParams{focused,filled} and MentionItemClassesParams{selected} type the class resolvers. Exports from @ultimate/react and @ultimate/react/mention. useComponentBase from @ultimate/react-core owns cx class resolution and delegates style registration to useComponentStyle; those hooks are external foundation records, not duplicated here. No scoped style module imports @ultimate/uix-styles. The manifest advertises dist entry/type paths; this does not prove a built or published package. Metadata: MENTION_METADATA.",
       "files": [
         "packages/react/src/mention/index.ts",
         "packages/react/src/mention/mention.tsx",
@@ -736,6 +765,10 @@
         {
           "path": "packages/react/package.json",
           "contains": "\"./mention\": {"
+        },
+        {
+          "path": "packages/react/src/mention/mention.tsx",
+          "contains": "import { resolveFieldData } from \"@ultimate/uix-utils\";"
         }
       ],
       "relationships": [
@@ -744,7 +777,13 @@
         "package.ultimate.react-core.styling",
         "package.ultimate.themes.presets",
         "react.input-textarea",
-        "package.ultimate.component-metadata.records"
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.react-core.hooks",
+        "package.ultimate.react-core.motion",
+        "package.ultimate.react-core.overlay",
+        "package.ultimate.react-core.zindex",
+        "package.ultimate.uix-utils.dom",
+        "package.ultimate.uix-utils.object"
       ],
       "claims": [
         {
@@ -754,14 +793,14 @@
         {
           "state": "not-run",
           "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/ src/input-group/",
           "outcome": "not-run",
-          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this source re-read, which checked records against source and ran only the scoped inventory tests; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not in test:scripts (provenance-only glob); a separate CI step, Inventory tests, runs node --test scripts/inventory/*.test.mjs.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -815,7 +854,9 @@
         "package.ultimate.react.input-group",
         "package.ultimate.themes.presets",
         "package.ultimate.uix-styles.inputgroup",
-        "package.ultimate.component-metadata.records"
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.react-core.base",
+        "package.ultimate.react-core.styling"
       ],
       "claims": [
         {
@@ -825,14 +866,14 @@
         {
           "state": "not-run",
           "behavior": "Bounded React product spec for the text-entry families was not executed for this inventory.",
-          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/input-text/ src/input-textarea/ src/input-mask/ src/input-otp/ src/password/ src/float-label/ src/icon-field/ src/input-chips/ src/mention/ src/input-group/",
           "outcome": "not-run",
-          "revision": "c49aa4e6906a9d72a1893b3fc006fce55489d0b7",
-          "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this source re-read, which checked records against source and ran only the scoped inventory tests; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not in test:scripts (provenance-only glob); a separate CI step, Inventory tests, runs node --test scripts/inventory/*.test.mjs.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -1016,6 +1057,36 @@
       "id": "package.ultimate.uix-styles.inputgroup",
       "batch": "packages",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.react-core.hooks",
+      "batch": "ticket-149",
+      "reason": "Detailed inventory remains owned by [#149](https://github.com/majedsiefalnasr/ultimate-packages/issues/149). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.react-core.motion",
+      "batch": "ticket-149",
+      "reason": "Detailed inventory remains owned by [#149](https://github.com/majedsiefalnasr/ultimate-packages/issues/149). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.react-core.overlay",
+      "batch": "ticket-149",
+      "reason": "Detailed inventory remains owned by [#149](https://github.com/majedsiefalnasr/ultimate-packages/issues/149). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.react-core.zindex",
+      "batch": "ticket-149",
+      "reason": "Detailed inventory remains owned by [#149](https://github.com/majedsiefalnasr/ultimate-packages/issues/149). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-utils.dom",
+      "batch": "ticket-143",
+      "reason": "Detailed inventory remains owned by [#143](https://github.com/majedsiefalnasr/ultimate-packages/issues/143). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-utils.object",
+      "batch": "ticket-144",
+      "reason": "Detailed inventory remains owned by [#144](https://github.com/majedsiefalnasr/ultimate-packages/issues/144). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion."
     }
   ],
   "aliases": [

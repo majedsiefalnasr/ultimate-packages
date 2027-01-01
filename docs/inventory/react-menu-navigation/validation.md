@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: react-menu-navigation; source revision: af79b2ec8b18681f0163d9ede0beba387c462258
+Scope: react-menu-navigation; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

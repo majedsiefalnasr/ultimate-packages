@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: react-collection-presentation; source revision: 3864a1d23b5ef0c5601ff740c104fdec4584d14d
+Scope: react-collection-presentation; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

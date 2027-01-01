@@ -418,10 +418,9 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
     only((f) => /inheritAttrs: false/.test(dflt(f))),
     ["toast", "message", "inline-message", "block-ui"]
   );
-  assert.deepEqual(withTerm("inheritAttrs false with no $attrs binding"), [
-    "inline-message",
-    "block-ui",
-  ]);
+  assert.deepEqual(withTerm("inheritAttrs false with no $attrs binding"), ["inline-message"]);
+  assert.ok(dflt("block-ui").includes(`v-bind="ptmi('root')"`));
+  assert.ok(has("block-ui", 'attributes reach the root through ptmi("root")'));
   assert.deepEqual(
     only((f) => /\$attrs/.test(read(`${dir(f)}/${componentFile[f]}`))),
     ["toast"]
@@ -567,7 +566,7 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
   assert.ok(
     has(
       "confirm-dialog",
-      "Dismissal through Escape, mask or the close button hides without calling reject"
+      "Dismissal through Escape or the close button hides without calling reject"
     )
   );
   assert.ok(
@@ -1115,15 +1114,18 @@ test("foundation, theme, metadata and external links follow source and ticket bo
           input.aliases.some((a) => a.id === rel),
         rel
       );
-  // Claims: implemented, not-run and ci-enforced only.
+  // Claims: implemented, verified by the recorded local run, and ci-enforced.
   for (const record of input.records) {
     assert.deepEqual(
       record.claims.map((c) => c.state),
-      ["implemented", "not-run", "ci-enforced"],
+      ["implemented", "verified", "ci-enforced"],
       record.id
     );
     const check = record.claims.find((c) => c.command);
-    assert.equal(check.outcome, "not-run");
+    assert.equal(check.outcome, "passed");
+    const evidence = JSON.parse(read(check.run));
+    for (const key of ["command", "revision", "outcome", "output", "limitations"])
+      assert.equal(check[key], evidence[key], key);
     assert.ok(check.limitations.length > 0);
     assert.ok(/vitest run src\/dialog\//.test(check.command));
     for (const f of families) assert.ok(check.command.includes(`src/${f}/`), f);

@@ -10,7 +10,7 @@ Paged media collection with item slots, navigators, indicators and optional auto
 
 ## Framework surface
 
-UCarousel and createBaseCarousel are public; source-only carouselStyleModule. Props value (readonly array, default []), page (0), numVisible (1), numScroll (1), circular (false), showIndicators and showNavigators (true), autoplayInterval (0), orientation (horizontal). Emits update:page(index) and page-change({page:index}); item slot receives {data,index}. Page prop is watched. navBackward()/navForward() stop autoplay; indicator navigation does not. Autoplay wraps at the last page regardless of circular. The translate3d item window uses region/group roles and aria-hidden. Source-only CarouselRootParams {vertical?:boolean} and CarouselIndicatorParams {active?:boolean} are style parameter interfaces. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: CAROUSEL_METADATA.
+UCarousel and createBaseCarousel are public; source-only carouselStyleModule. Props value (readonly array or null, default []), page (0), numVisible (1), numScroll (1), circular (false), showIndicators and showNavigators (true), autoplayInterval (0), orientation (horizontal). Emits update:page(index) and page-change({page:index}); item slot receives {data,index}. Page prop is watched. navBackward()/navForward() stop autoplay; indicator navigation does not. Autoplay wraps at the last page regardless of circular. The translate3d item window uses region/group roles and aria-hidden; the content uses aria-live=polite when autoplayInterval > 0 and off otherwise. Navigators and indicators have native labelled buttons. Source observation: totalPages can be zero or negative for a nonempty collection shorter than numVisible because the calculation is not clamped. Source-only CarouselRootParams {vertical?:boolean} and CarouselIndicatorParams {active?:boolean} are style parameter interfaces. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. The inherited base declares pt, ptOptions, unstyled and dt. The template has no explicit ptm/ptmi bindings. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. This family has no @ultimate/uix-styles entry. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. Metadata: CAROUSEL_METADATA.
 
 ## Public exports
 
@@ -57,17 +57,17 @@ package.ultimate.component-metadata.records (pending cross-batch)
   },
   {
     "state": "verified",
-    "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+    "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
     "run": "docs/inventory/vue-media-containers/product-run.json",
-    "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-    "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+    "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-    "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+    "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+    "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+    "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
   }

@@ -50,6 +50,16 @@ package.ultimate.component-metadata.records (pending cross-batch)
   {
     "state": "implemented",
     "behavior": "Forward-ref component, declared props, shared style module and described composition exist in source; not behavioral proof."
+  },
+  {
+    "state": "verified",
+    "behavior": "The scoped React action specifications passed (10 test files, 97 tests across the nine component folders).",
+    "command": "pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+    "outcome": "passed",
+    "output": "Vitest: Test Files 10 passed (10); Tests 97 passed (97).",
+    "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+    "run": "docs/inventory/react-actions/product-run.json"
   }
 ]
 ```

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-option-selection; source revision: ba145d8cfc110bae18e4787a1242d51e38da9cd1
+Scope: vue-option-selection; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

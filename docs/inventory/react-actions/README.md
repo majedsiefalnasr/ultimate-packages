@@ -2,7 +2,7 @@
 
 Implements live [#108](https://github.com/majedsiefalnasr/ultimate-packages/issues/108)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `c7a8d706e9ebfb22ebf6cc6635a77819cce95576`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage, not platform closeout, parity or defect-free certification.
 
@@ -34,34 +34,30 @@ pnpm exec prettier --check scripts/inventory/react-actions.json scripts/inventor
 
 ## Executed product evidence
 
-Node v24.15.0; `pnpm install` completed and ran Husky prepare in this worktree.
-At the source revision above, the existing bounded product check was attempted:
+Nine records, re-read against source at the revision above. Node v24.15.0, in
+this worktree with its existing dependencies and workspace build output:
 
 ```sh
-pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/chip/ src/tag/ src/toolbar/
+pnpm --filter @ultimate/react exec vitest run src/button/ src/button-group/ src/split-button/ src/avatar/ src/avatar-group/ src/badge/ src/chip/ src/tag/ src/toolbar/
 ```
 
-**Unavailable before assertions, process exit 1.** Vitest 2.1.9 started, then Vite
-failed loading the host ancestor `/Users/majedsiefalnasr/postcss.config.mjs` because
-`postcss-import` could not be found. No scoped test assertions executed. This
-neither proves nor disproves component behavior; no host configuration, product
-source or dependency repair was attempted. Browser rendering, package build,
-publication and complete accessibility coverage were not exercised.
+**Passed: 10 test files, 97 tests.** Recorded in [product-run.json](product-run.json).
+These are local jsdom unit tests; browser rendering, package build, publication
+and accessibility coverage were not exercised.
 
-`.github/workflows/ci.yml` has a conditional root `pnpm run test` step when scope
-is not docs. This is configuration evidence only, not observed CI execution or
-merge protection. The root `test:scripts` command does not include inventory's
-Node test glob. No new CI claim or workflow modification is made.
+`.github/workflows/ci.yml` runs the root `pnpm run test` step when scope is not
+docs, and a separate step runs `node --test scripts/inventory/*.test.mjs`. This
+is configuration evidence only, not observed CI execution or merge protection.
+
+## Source observations
+
+- `UChip` adds `.p-disabled` while disabled, but neither the shared base nor chip
+  styles define that class, and its remove `role=button` control does not handle Space.
+- `USplitButton`'s dropdown button has no `aria-label` and no `aria-expanded`.
+- `UToolbar` sets `role=toolbar` without arrow-key or roving-tabindex handling.
 
 ## Local review
 
-Standards and Spec reviews are performed directly, without spawning, per the
-explicit request. Standards: existing inventory API/schema reused, no pipeline
-or product changes, no new dependencies, English artifacts and scoped staging.
-Spec: actual props and refs read directly; native attribute inheritance is
-button-only; icon contracts, toolbar composition, local versus token styles,
-metadata links and splitbutton theme naming are explicit. Each discovered
-file is owned or excluded and each public runtime/type alias accounted for.
-Deterministic byte-exact generation and preserved authorship are tested. Product
-runner failure is disclosed, not promoted to passing evidence. Owner review is
-separate and remains outstanding.
+The scope was first reviewed directly against the inventory standards and the
+ticket. At the current revision the records were re-read against source; owner
+review is separate and remains outstanding.

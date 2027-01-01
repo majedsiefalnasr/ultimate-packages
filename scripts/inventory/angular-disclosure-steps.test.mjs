@@ -72,7 +72,9 @@ test("owned source declarations, composition members and interfaces have authore
       record.relationships.filter((id) => id.startsWith("package.ultimate.ng-core.")),
       record.id === "angular.steps"
         ? ["package.ultimate.ng-core.basecomponent", "package.ultimate.ng-core.api"]
-        : ["package.ultimate.ng-core.basecomponent"]
+        : record.id === "angular.stepper"
+          ? ["package.ultimate.ng-core.basecomponent", "package.ultimate.ng-core.bind"]
+          : ["package.ultimate.ng-core.basecomponent"]
     );
     assert.deepEqual(
       record.relationships.filter((id) => id.includes("uix-styles") || id.includes("metadata")),

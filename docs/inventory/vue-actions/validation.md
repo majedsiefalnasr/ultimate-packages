@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-actions; source revision: 37aa7ce8525c6f1622127eb1735ec41beb4096c5
+Scope: vue-actions; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

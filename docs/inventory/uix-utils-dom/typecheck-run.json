@@ -1,6 +1,6 @@
 {
-  "command": "pnpm typecheck",
-  "revision": "41e8047c4ed60eed2789c89c1bb67b27469cd039",
+  "command": "pnpm --filter @ultimate/uix-utils typecheck",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "outcome": "passed",
-  "output": "22 of 23 workspace projects were in scope; all listed typecheck commands completed successfully."
+  "output": "tsc --noEmit completed successfully."
 }

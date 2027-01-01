@@ -6,11 +6,11 @@ Framework: vue; availability: public
 
 ## Authored interpretation
 
-Horizontal or vertical separator with optional centered slot content.
+Horizontal or vertical separator with optional aligned slot content.
 
 ## Framework surface
 
-UDivider and createBaseDivider are public; source-only dividerStyleModule. Props layout (horizontal), type solid|dashed|dotted and align. Optional default slot; no own emits. Separator role and aria-orientation follow layout. The shared @ultimate/uix-styles/divider CSS draws the rule in the selected type and positions slot content. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. The style module exports dividerRootStyle. Its style module imports @ultimate/uix-styles/divider. Metadata: DIVIDER_METADATA.
+UDivider and createBaseDivider are public; source-only dividerStyleModule. Props layout (horizontal), type (solid; supports solid|dashed|dotted) and align (null; left|center|right horizontally, top|center|bottom vertically). Root and content expose data-p from align/layout/type; dividerRootStyle computes inline justifyContent or alignItems. Root uses ptmi('root') and content uses ptm('content'). Optional default slot; no own emits. Separator role and aria-orientation follow layout. The shared @ultimate/uix-styles/divider CSS draws the rule in the selected type and positions slot content. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. The inherited base declares pt, ptOptions, unstyled and dt. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context. The style module also exports the source-only dividerRootStyle helper. Metadata: DIVIDER_METADATA.
 
 ## Public exports
 
@@ -38,6 +38,7 @@ packages/themes/src/presets/aura/index.ts: divider,
 .github/workflows/ci.yml: run: pnpm run test
 package.json: "test:scripts": "node --test scripts/provenance/*.test.mjs"
 packages/vue/src/divider/Divider.vue: :aria-orientation="layout"
+packages/vue/src/divider/Divider.vue: v-bind="ptmi('root')"
 ```
 
 ## Relationships
@@ -58,17 +59,17 @@ package.ultimate.component-metadata.records (pending cross-batch)
   },
   {
     "state": "verified",
-    "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+    "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
     "run": "docs/inventory/vue-media-containers/product-run.json",
-    "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-    "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+    "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-    "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+    "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+    "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+    "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
   }

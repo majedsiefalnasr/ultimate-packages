@@ -95,7 +95,14 @@ test("owned declarations, base factories and source-only composition receive int
     panel: ["UButton", "before-toggle", "showHeader"],
     fieldset: ["NumpadEnter", "legend", "update:collapsed"],
     splitter: ["minSize", "resizestart", "setInterval", "no SplitterPanel"],
-    divider: ["aria-orientation", "layout", "solid"],
+    divider: [
+      "aria-orientation",
+      "layout",
+      "solid",
+      "align (null",
+      "dividerRootStyle",
+      "ptmi('root')",
+    ],
     "scroll-panel": ["contentId", "setTimeout", "refresh()", "scrollTop(value)"],
   }))
     for (const term of terms)

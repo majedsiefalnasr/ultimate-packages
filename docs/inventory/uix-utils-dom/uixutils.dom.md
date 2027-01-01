@@ -10,7 +10,7 @@ DOM and browser utilities exported through the UIX utility package root and DOM 
 
 ## Framework surface
 
-The DOM barrel exposes 84 method defaults and five helper defaults as named exports; the ConnectedOverlayScrollHandler helper is a class, the others are functions. [The authored README](README.md) lists each call signature, source path, purpose, and observed runtime boundary. The source files do not access DOM/browser globals during module initialization; functions may access them when invoked, so this does not establish blanket SSR safety. Helper option interfaces are exported only from helper modules and omitted from the barrel; BrowserType is local to getBrowser.ts.
+The DOM barrel exposes 86 method defaults and five helper defaults as named exports, plus the types AlignTooltipOptions and TooltipSide; the ConnectedOverlayScrollHandler helper is a class, the other values are functions. [The authored README](README.md) lists each call signature, source path, purpose, and observed runtime boundary. The source files do not access DOM/browser globals during module initialization; functions may access them when invoked, so this does not establish blanket SSR safety. Helper option interfaces are exported only from helper modules and omitted from the barrel; BrowserType is local to getBrowser.ts.
 
 ## Public exports
 
@@ -326,10 +326,10 @@ package.ultimate.uix-utils.scroll-lock (pending cross-batch)
     "state": "verified",
     "behavior": "The inventory generator regression suite passed, including exact and wildcard package export key reconciliation.",
     "command": "node --test scripts/inventory/pilot.test.mjs",
-    "revision": "41e8047c4ed60eed2789c89c1bb67b27469cd039",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
     "limitations": "This suite verifies inventory-tool behavior, not product behavior.",
-    "output": "18 tests passed; 0 failed.",
+    "output": "19 tests passed; 0 failed.",
     "run": "docs/inventory/uix-utils-dom/inventory-test-run.json"
   },
   {
@@ -339,29 +339,29 @@ package.ultimate.uix-utils.scroll-lock (pending cross-batch)
   },
   {
     "state": "verified",
-    "behavior": "Repository lint passed; this is static quality evidence, not product behavior evidence.",
-    "command": "pnpm lint",
-    "revision": "41e8047c4ed60eed2789c89c1bb67b27469cd039",
+    "behavior": "Inventory scripts passed ESLint.",
+    "command": "pnpm exec eslint scripts/inventory --max-warnings=0",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
     "limitations": "Static source and repository lint checks do not verify runtime behavior.",
-    "output": "ESLint completed with --max-warnings=0; check-svg-text-whitespace: 1964 file(s) checked, no SVG text whitespace.",
+    "output": "ESLint completed with no issues.",
     "run": "docs/inventory/uix-utils-dom/lint-run.json"
   },
   {
     "state": "verified",
-    "behavior": "Repository TypeScript checks passed across the scoped workspace packages.",
-    "command": "pnpm typecheck",
-    "revision": "41e8047c4ed60eed2789c89c1bb67b27469cd039",
+    "behavior": "UIX utility package passed TypeScript typecheck.",
+    "command": "pnpm --filter @ultimate/uix-utils typecheck",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
     "limitations": "Type checking is not product behavior evidence.",
-    "output": "22 of 23 workspace projects were in scope; all listed typecheck commands completed successfully.",
+    "output": "tsc --noEmit completed successfully.",
     "run": "docs/inventory/uix-utils-dom/typecheck-run.json"
   },
   {
     "state": "verified",
-    "behavior": "Repository formatting check passed.",
-    "command": "pnpm format:check",
-    "revision": "41e8047c4ed60eed2789c89c1bb67b27469cd039",
+    "behavior": "Authored DOM inventory files passed Prettier.",
+    "command": "pnpm exec prettier --check scripts/inventory/uix-utils-dom.json docs/inventory/uix-utils-dom/README.md",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
     "limitations": "Formatting is not product behavior evidence.",
     "output": "All matched files use Prettier code style!",

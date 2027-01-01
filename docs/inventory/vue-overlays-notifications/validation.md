@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-overlays-notifications; source revision: ce6cb351653cbbb19cc0b0246942082dd0aff73d
+Scope: vue-overlays-notifications; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

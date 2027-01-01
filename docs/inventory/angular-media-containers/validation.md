@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: angular-media-containers; source revision: cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6
+Scope: angular-media-containers; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

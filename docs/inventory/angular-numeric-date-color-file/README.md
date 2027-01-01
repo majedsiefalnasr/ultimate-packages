@@ -2,7 +2,7 @@
 
 Implements live [#119](https://github.com/majedsiefalnasr/ultimate-packages/issues/119)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `73cc77945ad2e4213695c2d140166822dc1ad12c`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage, not platform closeout, parity or defect-free certification.
 
@@ -42,15 +42,13 @@ pnpm exec prettier --check scripts/inventory/angular-numeric-date-color-file.jso
 
 ## Executed evidence
 
-Executed locally: `node --test scripts/inventory/*.test.mjs`, scoped ESLint on the new
-test and Prettier on the new files, using the main checkout's installed tooling through
-a temporary symlink (not committed) because the worktree has no `node_modules`.
+Executed locally at revision `f3918c3b79710309009e0d41bd13a1939765031d`: `node --test scripts/inventory/angular-numeric-date-color-file.test.mjs`, scoped ESLint on the test file, and Prettier on the authored `.json`, `.test.mjs` and `README.md`.
 
 ## Product check: unavailable / not run
 
 The bounded Angular suite (`pnpm --filter @ultimate/ng exec ng test ...`, see each
-record's claim) was **not run**: the task limited local load (no `ng test`, build or
-Storybook) and the worktree has no installed dependencies. No product assertions were
+record's claim) was **not run** during this inventory re-read (source-only audit; no
+`ng test`, build or Storybook executed). No product assertions were
 executed, so nothing is claimed about runtime behavior. Spec files present are not pass
 evidence. CI enforcement is recorded as workflow configuration only; no CI run was
 observed. No parity or gap judgment is made. The few numeric edge cases noted below
@@ -81,9 +79,12 @@ Each item is recorded in the named record's surface, read from source and not re
   even when empty, and `formatSize` caps the unit label at TB without capping the
   divisor. The `fileThumbnail` class is defined but unused, and validation messages carry
   no role or live region.
-- All four components inherit `dt` and `unstyled` from the base class; neither is read in
-  ng-core. The Aura token spec lists approved unresolved CSS variables for date-picker (9),
-  color-picker (1) and file-upload (11), none for input-number; that spec was not run here.
+- All four components inherit `dt`, `unstyled`, `pt` and `ptOptions` from
+  `UBaseComponent`. `UBaseComponent` reads `$unstyled` (skipping theme variables, shared
+  base, box-model and component CSS registration and returning `undefined` from `cx()`
+  while true) and applies non-empty `dt` via `ScopedTheme` outside SSR. The Aura token
+  spec lists approved unresolved CSS variables for date-picker (9), color-picker (1) and
+  file-upload (11), none for input-number; that spec was not run here.
 
 The full wording and conditions are in the records.
 

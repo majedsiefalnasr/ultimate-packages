@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-numeric-date-color-file; source revision: 3143b1f248e72addb28087e65a31014466c5969d
+Scope: vue-numeric-date-color-file; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

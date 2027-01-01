@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "vue-disclosure-steps",
-  "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/vue",
@@ -170,6 +170,11 @@
       "id": "package.ultimate.uix-styles.stepper",
       "batch": "packages",
       "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.vue-core.motion",
+      "batch": "ticket-150",
+      "reason": "StepPanel uses Vue core transition hooks."
     }
   ],
   "aliases": [
@@ -264,6 +269,10 @@
         {
           "path": "packages/vue/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -281,40 +290,20 @@
           "behavior": "The documented public entries and family implementation are source-present."
         },
         {
+          "state": "ci-enforced",
+          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; the separate Inventory tests step runs node --test scripts/inventory/*.test.mjs even for docs-only changes. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "Product test conditional on non-docs scope; both steps require !cancelled(). No remote run or branch protection observed."
+        },
+        {
           "state": "verified",
           "behavior": "The scoped existing Vue product suite passed locally; accordion parts are exercised by the accordion suite.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "limitations": "Local jsdom unit tests only with built workspace prerequisites and the committed inventory PostCSS override; not browser, accessibility, visual, published-package or remote CI verification.",
-          "output": "Vitest 2.1.9: 4 files passed, 63 tests passed (accordion 9, tabs 17, stepper 21, steps 16).",
+          "output": "Vitest 2.1.9: 5 files passed, 98 tests passed (accordion 9, tabs 17, stepper 34, steps 16, steps-gaps 22).",
+          "limitations": "Local jsdom unit tests only; no browser, accessibility, visual, published-package or remote CI verification.",
           "run": "docs/inventory/vue-disclosure-steps/product-run.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "The first scoped Vue product-suite attempt was blocked before assertions by the host PostCSS configuration.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Environment/configuration failure; no product assertion ran.",
-          "output": "Vitest stopped before assertions because the ancestor /Users/majedsiefalnasr/postcss.config.mjs imports unavailable postcss-import.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "A retry with the committed PostCSS override failed before assertions because workspace build prerequisites were missing.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Workspace build prerequisites had not yet been built; no product assertion ran. The subsequent run passed after building prerequisites.",
-          "output": "Vitest collection failed for all four suites because the built @ultimate/vue-core entry was unavailable.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "ci-enforced",
-          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; inventory tests are not included. No remote run or branch protection was observed.",
-          "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on non-docs scope and !cancelled(); no remote run or branch protection observed."
         }
       ]
     },
@@ -368,6 +357,10 @@
         {
           "path": "packages/vue/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -383,40 +376,20 @@
           "behavior": "The documented public entries and family implementation are source-present."
         },
         {
+          "state": "ci-enforced",
+          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; the separate Inventory tests step runs node --test scripts/inventory/*.test.mjs even for docs-only changes. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "Product test conditional on non-docs scope; both steps require !cancelled(). No remote run or branch protection observed."
+        },
+        {
           "state": "verified",
           "behavior": "The scoped existing Vue product suite passed locally; accordion parts are exercised by the accordion suite.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "limitations": "Local jsdom unit tests only with built workspace prerequisites and the committed inventory PostCSS override; not browser, accessibility, visual, published-package or remote CI verification.",
-          "output": "Vitest 2.1.9: 4 files passed, 63 tests passed (accordion 9, tabs 17, stepper 21, steps 16).",
+          "output": "Vitest 2.1.9: 5 files passed, 98 tests passed (accordion 9, tabs 17, stepper 34, steps 16, steps-gaps 22).",
+          "limitations": "Local jsdom unit tests only; no browser, accessibility, visual, published-package or remote CI verification.",
           "run": "docs/inventory/vue-disclosure-steps/product-run.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "The first scoped Vue product-suite attempt was blocked before assertions by the host PostCSS configuration.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Environment/configuration failure; no product assertion ran.",
-          "output": "Vitest stopped before assertions because the ancestor /Users/majedsiefalnasr/postcss.config.mjs imports unavailable postcss-import.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "A retry with the committed PostCSS override failed before assertions because workspace build prerequisites were missing.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Workspace build prerequisites had not yet been built; no product assertion ran. The subsequent run passed after building prerequisites.",
-          "output": "Vitest collection failed for all four suites because the built @ultimate/vue-core entry was unavailable.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "ci-enforced",
-          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; inventory tests are not included. No remote run or branch protection was observed.",
-          "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on non-docs scope and !cancelled(); no remote run or branch protection observed."
         }
       ]
     },
@@ -426,7 +399,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Interactive compound disclosure header.",
-      "surface": "UAccordionHeader injects accordion and panel. createBaseAccordionHeader declares no additional props and shares accordionStyleModule. Its role=button header exposes aria-expanded, aria-disabled and disabled tabindex; default and toggleicon slots receive active. Click and Enter, Space or NumpadEnter toggle an enabled panel. Arrow/Home/End navigation and selectOnFocus activation are not implemented here. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import exists for this scoped family. Metadata: ACCORDION_HEADER_METADATA.",
+      "surface": "UAccordionHeader injects accordion and panel. createBaseAccordionHeader declares no additional props and shares accordionStyleModule. Its role=button header exposes aria-expanded, aria-disabled and disabled tabindex; default and toggleicon slots receive active. Click and Enter, Space or NumpadEnter toggle an enabled panel. Arrow/Home/End navigation and selectOnFocus activation are not implemented here. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import exists for this scoped family. Metadata: ACCORDION_HEADER_METADATA. The header does not set aria-controls and does not forward consumer attributes.",
       "files": [
         "packages/vue/src/accordion-header/AccordionHeader.vue",
         "packages/vue/src/accordion-header/BaseAccordionHeader.ts",
@@ -470,6 +443,10 @@
         {
           "path": "packages/vue/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -477,7 +454,8 @@
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
         "vue.accordion",
-        "package.ultimate.component-metadata.records"
+        "package.ultimate.component-metadata.records",
+        "vue.accordion-panel"
       ],
       "claims": [
         {
@@ -485,40 +463,20 @@
           "behavior": "The documented public entries and family implementation are source-present."
         },
         {
+          "state": "ci-enforced",
+          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; the separate Inventory tests step runs node --test scripts/inventory/*.test.mjs even for docs-only changes. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "Product test conditional on non-docs scope; both steps require !cancelled(). No remote run or branch protection observed."
+        },
+        {
           "state": "verified",
           "behavior": "The scoped existing Vue product suite passed locally; accordion parts are exercised by the accordion suite.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "limitations": "Local jsdom unit tests only with built workspace prerequisites and the committed inventory PostCSS override; not browser, accessibility, visual, published-package or remote CI verification.",
-          "output": "Vitest 2.1.9: 4 files passed, 63 tests passed (accordion 9, tabs 17, stepper 21, steps 16).",
+          "output": "Vitest 2.1.9: 5 files passed, 98 tests passed (accordion 9, tabs 17, stepper 34, steps 16, steps-gaps 22).",
+          "limitations": "Local jsdom unit tests only; no browser, accessibility, visual, published-package or remote CI verification.",
           "run": "docs/inventory/vue-disclosure-steps/product-run.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "The first scoped Vue product-suite attempt was blocked before assertions by the host PostCSS configuration.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Environment/configuration failure; no product assertion ran.",
-          "output": "Vitest stopped before assertions because the ancestor /Users/majedsiefalnasr/postcss.config.mjs imports unavailable postcss-import.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "A retry with the committed PostCSS override failed before assertions because workspace build prerequisites were missing.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Workspace build prerequisites had not yet been built; no product assertion ran. The subsequent run passed after building prerequisites.",
-          "output": "Vitest collection failed for all four suites because the built @ultimate/vue-core entry was unavailable.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "ci-enforced",
-          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; inventory tests are not included. No remote run or branch protection was observed.",
-          "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on non-docs scope and !cancelled(); no remote run or branch protection observed."
         }
       ]
     },
@@ -528,7 +486,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Compound disclosure content region.",
-      "surface": "UAccordionContent injects accordion and panel. createBaseAccordionContent declares no additional props and shares accordionStyleModule. Its default slot renders in a role=region with v-show: inactive content remains mounted. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import exists for this scoped family. Metadata: ACCORDION_CONTENT_METADATA.",
+      "surface": "UAccordionContent injects accordion and panel. createBaseAccordionContent declares no additional props and shares accordionStyleModule. Its default slot renders in a role=region with v-show: inactive content remains mounted. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import exists for this scoped family. Metadata: ACCORDION_CONTENT_METADATA. The region does not set aria-labelledby or forward consumer attributes.",
       "files": [
         "packages/vue/src/accordion-content/AccordionContent.vue",
         "packages/vue/src/accordion-content/BaseAccordionContent.ts",
@@ -572,6 +530,10 @@
         {
           "path": "packages/vue/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -579,7 +541,8 @@
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
         "vue.accordion",
-        "package.ultimate.component-metadata.records"
+        "package.ultimate.component-metadata.records",
+        "vue.accordion-panel"
       ],
       "claims": [
         {
@@ -587,40 +550,20 @@
           "behavior": "The documented public entries and family implementation are source-present."
         },
         {
+          "state": "ci-enforced",
+          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; the separate Inventory tests step runs node --test scripts/inventory/*.test.mjs even for docs-only changes. No remote run or branch protection was observed.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "Product test conditional on non-docs scope; both steps require !cancelled(). No remote run or branch protection observed."
+        },
+        {
           "state": "verified",
           "behavior": "The scoped existing Vue product suite passed locally; accordion parts are exercised by the accordion suite.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "limitations": "Local jsdom unit tests only with built workspace prerequisites and the committed inventory PostCSS override; not browser, accessibility, visual, published-package or remote CI verification.",
-          "output": "Vitest 2.1.9: 4 files passed, 63 tests passed (accordion 9, tabs 17, stepper 21, steps 16).",
+          "output": "Vitest 2.1.9: 5 files passed, 98 tests passed (accordion 9, tabs 17, stepper 34, steps 16, steps-gaps 22).",
+          "limitations": "Local jsdom unit tests only; no browser, accessibility, visual, published-package or remote CI verification.",
           "run": "docs/inventory/vue-disclosure-steps/product-run.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "The first scoped Vue product-suite attempt was blocked before assertions by the host PostCSS configuration.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Environment/configuration failure; no product assertion ran.",
-          "output": "Vitest stopped before assertions because the ancestor /Users/majedsiefalnasr/postcss.config.mjs imports unavailable postcss-import.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "A retry with the committed PostCSS override failed before assertions because workspace build prerequisites were missing.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Workspace build prerequisites had not yet been built; no product assertion ran. The subsequent run passed after building prerequisites.",
-          "output": "Vitest collection failed for all four suites because the built @ultimate/vue-core entry was unavailable.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "ci-enforced",
-          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; inventory tests are not included. No remote run or branch protection was observed.",
-          "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on non-docs scope and !cancelled(); no remote run or branch protection observed."
         }
       ]
     },
@@ -630,7 +573,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Compound tab navigation and panels.",
-      "surface": "UTabs, UTabList, UTab, UTabPanels and UTabPanel are public compositions with createBaseTabs. Its props are value (String or Number, undefined), lazy (false), scrollable (false), showNavigators (true), tabindex (0), selectOnFocus (false). UTabs provides $pcTabs, synchronizes local d_value and emits update:value on a changed selection. UTab requires value, accepts disabled (false), exposes role=tab, aria-selected/disabled and roving tabindex; ArrowRight/Left wrap among eligible tabs, Home/End focus boundaries, PageUp/Down scroll boundaries, Enter/Space/NumpadEnter activate; focus activates only when selectOnFocus. UTabList provides role=tablist, prev/next scroll buttons, a measured ink bar, and manages a ResizeObserver. UTabPanel requires value and uses role=tabpanel with v-show; panels stay mounted even when lazy is true. UTabPanels wraps the default slot. scrollable is declared but not consulted in the current list implementation. tabsStyleModule is source-only local CSS/classes; no independently exported types or part factories. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import exists for this scoped family. Metadata: TABS_METADATA.",
+      "surface": "UTabs, UTabList, UTab, UTabPanels and UTabPanel are public compositions with createBaseTabs. Its props are value (String or Number, undefined), lazy (false), scrollable (false), showNavigators (true), tabindex (0), selectOnFocus (false). UTabs provides $pcTabs, synchronizes local d_value and emits update:value on a changed selection. UTab requires value, accepts disabled (false), exposes role=tab, aria-selected/disabled and roving tabindex; ArrowRight/Left wrap among eligible tabs, Home/End focus boundaries, PageUp/Down scroll boundaries, Enter/Space/NumpadEnter activate; focus activates only when selectOnFocus. UTabList provides role=tablist, prev/next scroll buttons, a measured ink bar, and manages a ResizeObserver. UTabPanel requires value and uses role=tabpanel with v-show; panels stay mounted even when lazy is true. UTabPanels wraps the default slot. scrollable is declared but not consulted in the current list implementation. tabsStyleModule is source-only local CSS/classes; no independently exported types or part factories. Factories return Options API components extending createBaseComponent, which registers component styles on mount. No Prime parity judgment is implied. No direct UIX style-module import exists for this scoped family. Metadata: TABS_METADATA. Tab and panel lack aria-controls and aria-labelledby linkage. When no tab matches the selected value, every tab has tabindex=-1.",
       "files": [
         "packages/vue/src/tabs/BaseTabs.ts",
         "packages/vue/src/tabs/Tab.vue",
@@ -695,6 +638,10 @@
         {
           "path": "packages/vue/package.json",
           "contains": "\"test\": \"vitest run\""
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -709,40 +656,20 @@
           "behavior": "The documented public entries and family implementation are source-present."
         },
         {
-          "state": "verified",
-          "behavior": "The scoped existing Vue product suite passed locally.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "outcome": "passed",
-          "limitations": "Local jsdom unit tests only with built workspace prerequisites and the committed inventory PostCSS override; not browser, accessibility, visual, published-package or remote CI verification.",
-          "output": "Vitest 2.1.9: 4 files passed, 63 tests passed (accordion 9, tabs 17, stepper 21, steps 16).",
-          "run": "docs/inventory/vue-disclosure-steps/product-run.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "The first scoped Vue product-suite attempt was blocked before assertions by the host PostCSS configuration.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Environment/configuration failure; no product assertion ran.",
-          "output": "Vitest stopped before assertions because the ancestor /Users/majedsiefalnasr/postcss.config.mjs imports unavailable postcss-import.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "A retry with the committed PostCSS override failed before assertions because workspace build prerequisites were missing.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Workspace build prerequisites had not yet been built; no product assertion ran. The subsequent run passed after building prerequisites.",
-          "output": "Vitest collection failed for all four suites because the built @ultimate/vue-core entry was unavailable.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; inventory tests are not included. No remote run or branch protection was observed.",
+          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; the separate Inventory tests step runs node --test scripts/inventory/*.test.mjs even for docs-only changes. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on non-docs scope and !cancelled(); no remote run or branch protection observed."
+          "limitations": "Product test conditional on non-docs scope; both steps require !cancelled(). No remote run or branch protection observed."
+        },
+        {
+          "state": "verified",
+          "behavior": "The scoped existing Vue product suite passed locally; accordion parts are exercised by the accordion suite.",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest 2.1.9: 5 files passed, 98 tests passed (accordion 9, tabs 17, stepper 34, steps 16, steps-gaps 22).",
+          "limitations": "Local jsdom unit tests only; no browser, accessibility, visual, published-package or remote CI verification.",
+          "run": "docs/inventory/vue-disclosure-steps/product-run.json"
         }
       ]
     },
@@ -752,7 +679,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Compound horizontal and vertical step navigation.",
-      "surface": "UStepper (role=tablist) provides $pcStepper, syncs d_value and emits update:value on change. createBaseStepper declares value (String or Number, initially undefined) and linear=false. UStepList registers headers and updates separators. UStep and UStepPanel take optional values; inside UStepItem the item's value is used. UStep accepts disabled=false. Its presentation wrapper marks the active step with aria-current=step. The native button (role=tab) is disabled without a value or when !active && (linear || disabled). UStepPanel (role=tabpanel) associates itself with the header by aria-labelledby; the tab's aria-controls references this panel by ID. UStepPanels wraps the default slot. UStepPanel stays mounted with v-show and exposes active and activateCallback in its scoped slot. The callback updates the value directly, bypassing linear gating. UStepItem groups vertical steps. Styled vertical panels use u-collapsible enter and leave hooks. UStepItem requires value and forwards it to its UStep and UStepPanel. The internal UStepperSeparator reads pt.separator from UStepper. The Options API components inherit instance `pt`, `ptOptions`, `unstyled` and per-instance `dt` through createBaseComponent. ptmi merges root attributes and ptm supplies section attributes. The source-only stepperStyleModule imports @ultimate/uix-styles/stepper and uses the Aura stepper key. The component-metadata record defines the root UStepper props and events (value, linear, update:value); child components, slots, projected templates and inherited base-component inputs (pt, ptOptions, unstyled, dt) are deliberately not recorded there. Metadata: STEPPER_METADATA.",
+      "surface": "UStepper (role=tablist) provides $pcStepper, syncs d_value and emits update:value on change. createBaseStepper declares value (String or Number, initially undefined) and linear=false. UStepList registers headers and updates separators. UStep and UStepPanel take optional values; inside UStepItem the item's value is used. UStep accepts disabled=false. Its presentation wrapper marks the active step with aria-current=step. The native button (role=tab) is disabled without a value or when !active && (linear || disabled). UStepPanel (role=tabpanel) associates itself with the header by aria-labelledby; the tab's aria-controls references this panel by ID. UStepPanels wraps the default slot. UStepPanel stays mounted with v-show and exposes active and activateCallback in its scoped slot. The callback updates the value directly, bypassing linear gating. UStepItem groups vertical steps. Styled vertical panels use u-collapsible enter and leave hooks. UStepItem requires value and forwards it to its UStep and UStepPanel. The internal UStepperSeparator reads pt.separator from UStepper. The Options API components inherit instance `pt`, `ptOptions`, `unstyled` and per-instance `dt` through createBaseComponent. ptmi merges root attributes and ptm supplies section attributes. The source-only stepperStyleModule imports @ultimate/uix-styles/stepper and uses the Aura stepper key. The component-metadata record defines the root UStepper props and events (value, linear, update:value); child components, slots, projected templates and inherited base-component inputs (pt, ptOptions, unstyled, dt) are deliberately not recorded there. Metadata: STEPPER_METADATA. IDs are scoped to a per-instance useId prefix. The tab does not set aria-selected. The vertical panel uses createMotionTransitionHooks; unstyled and horizontal panels complete transition hooks immediately.",
       "files": [
         "packages/vue/src/stepper/BaseStepper.ts",
         "packages/vue/src/stepper/Step.vue",
@@ -837,6 +764,10 @@
         {
           "path": "packages/component-metadata/src/records/stepper.ts",
           "contains": "export const STEPPER_METADATA: ComponentMetadata = {"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -844,7 +775,8 @@
         "package.ultimate.vue-core.styling",
         "package.ultimate.themes.presets",
         "package.ultimate.uix-styles.stepper",
-        "package.ultimate.component-metadata.records"
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.vue-core.motion"
       ],
       "claims": [
         {
@@ -852,40 +784,20 @@
           "behavior": "Source inspection for #271 confirms the Stepper API, shared style import and metadata record. The recorded product runs apply to their historical revision."
         },
         {
-          "state": "verified",
-          "behavior": "The scoped existing Vue product suite passed locally.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "outcome": "passed",
-          "limitations": "Local jsdom unit tests only with built workspace prerequisites and the committed inventory PostCSS override; not browser, accessibility, visual, published-package or remote CI verification.",
-          "output": "Vitest 2.1.9: 4 files passed, 63 tests passed (accordion 9, tabs 17, stepper 21, steps 16).",
-          "run": "docs/inventory/vue-disclosure-steps/product-run.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "The first scoped Vue product-suite attempt was blocked before assertions by the host PostCSS configuration.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Environment/configuration failure; no product assertion ran.",
-          "output": "Vitest stopped before assertions because the ancestor /Users/majedsiefalnasr/postcss.config.mjs imports unavailable postcss-import.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "A retry with the committed PostCSS override failed before assertions because workspace build prerequisites were missing.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Workspace build prerequisites had not yet been built; no product assertion ran. The subsequent run passed after building prerequisites.",
-          "output": "Vitest collection failed for all four suites because the built @ultimate/vue-core entry was unavailable.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; inventory tests are not included. No remote run or branch protection was observed.",
+          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; the separate Inventory tests step runs node --test scripts/inventory/*.test.mjs even for docs-only changes. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on non-docs scope and !cancelled(); no remote run or branch protection observed."
+          "limitations": "Product test conditional on non-docs scope; both steps require !cancelled(). No remote run or branch protection observed."
+        },
+        {
+          "state": "verified",
+          "behavior": "The scoped existing Vue product suite passed locally; accordion parts are exercised by the accordion suite.",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest 2.1.9: 5 files passed, 98 tests passed (accordion 9, tabs 17, stepper 34, steps 16, steps-gaps 22).",
+          "limitations": "Local jsdom unit tests only; no browser, accessibility, visual, published-package or remote CI verification.",
+          "run": "docs/inventory/vue-disclosure-steps/product-run.json"
         }
       ]
     },
@@ -895,7 +807,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Model-driven step navigation.",
-      "surface": "USteps extends createBaseSteps with model ([]), activeStep (0), readonly (true) and inherited dt, unstyled, pt and ptOptions. Root attributes pass through to nav. Items support function-valued visible, disabled and label fields, class and style. The item slot receives item, index, active, label and props. The active li carries aria-current=\"step\". ArrowRight, ArrowLeft, Home and End move the roving tab stop. Enter and Space activate the focused link. Enabled writable selections emit select and call item.command with originalEvent, item and the original model index. Internal selection follows activeStep and emits update:activeStep when interaction changes the index. The stepsStyleModule adapter imports the shared Steps CSS. Its style module imports @ultimate/uix-styles/steps. Metadata: STEPS_METADATA.",
+      "surface": "USteps extends createBaseSteps with model ([]), activeStep (0), readonly (true) and inherited dt, unstyled, pt and ptOptions. Root attributes pass through to nav. Items support function-valued visible, disabled and label fields, class and style. The item slot receives item, index, active, label and props. The active li carries aria-current=\"step\". ArrowRight, ArrowLeft, Home and End move the roving tab stop. Enter and Space activate the focused link. Enabled writable selections emit select and call item.command with originalEvent, item and the original model index. Internal selection follows activeStep and emits update:activeStep when interaction changes the index. The stepsStyleModule adapter imports the shared Steps CSS. Its style module imports @ultimate/uix-styles/steps. Metadata: STEPS_METADATA. Custom item slots can use props.action, props.step and props.label. The focused action falls back to the first eligible step when the active step is disabled or absent.",
       "files": [
         "packages/vue/src/steps/BaseSteps.ts",
         "packages/vue/src/steps/Steps.vue",
@@ -960,6 +872,10 @@
         {
           "path": "packages/component-metadata/src/records/steps.ts",
           "contains": "export const STEPS_METADATA: ComponentMetadata = {"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "contains": "run: node --test scripts/inventory/*.test.mjs"
         }
       ],
       "relationships": [
@@ -975,40 +891,20 @@
           "behavior": "The documented public entries and family implementation are source-present."
         },
         {
-          "state": "verified",
-          "behavior": "The scoped existing Vue product suite passed locally.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "outcome": "passed",
-          "limitations": "Local jsdom unit tests only with built workspace prerequisites and the committed inventory PostCSS override; not browser, accessibility, visual, published-package or remote CI verification.",
-          "output": "Vitest 2.1.9: 4 files passed, 63 tests passed (accordion 9, tabs 17, stepper 21, steps 16).",
-          "run": "docs/inventory/vue-disclosure-steps/product-run.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "The first scoped Vue product-suite attempt was blocked before assertions by the host PostCSS configuration.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Environment/configuration failure; no product assertion ran.",
-          "output": "Vitest stopped before assertions because the ancestor /Users/majedsiefalnasr/postcss.config.mjs imports unavailable postcss-import.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
-          "state": "failed",
-          "behavior": "A retry with the committed PostCSS override failed before assertions because workspace build prerequisites were missing.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
-          "limitations": "Workspace build prerequisites had not yet been built; no product assertion ran. The subsequent run passed after building prerequisites.",
-          "output": "Vitest collection failed for all four suites because the built @ultimate/vue-core entry was unavailable.",
-          "run": "docs/inventory/vue-disclosure-steps/product-attempts.json"
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; inventory tests are not included. No remote run or branch protection was observed.",
+          "behavior": "Existing CI conditionally runs the root product-test script for non-docs changes; the separate Inventory tests step runs node --test scripts/inventory/*.test.mjs even for docs-only changes. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional on non-docs scope and !cancelled(); no remote run or branch protection observed."
+          "limitations": "Product test conditional on non-docs scope; both steps require !cancelled(). No remote run or branch protection observed."
+        },
+        {
+          "state": "verified",
+          "behavior": "The scoped existing Vue product suite passed locally; accordion parts are exercised by the accordion suite.",
+          "command": "pnpm --filter @ultimate/vue exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest 2.1.9: 5 files passed, 98 tests passed (accordion 9, tabs 17, stepper 34, steps 16, steps-gaps 22).",
+          "limitations": "Local jsdom unit tests only; no browser, accessibility, visual, published-package or remote CI verification.",
+          "run": "docs/inventory/vue-disclosure-steps/product-run.json"
         }
       ]
     }

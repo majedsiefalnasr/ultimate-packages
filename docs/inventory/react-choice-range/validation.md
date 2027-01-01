@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: react-choice-range; source revision: 8d8d52094058993d3ca29823d1c2cd922805570e
+Scope: react-choice-range; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-media-containers; source revision: cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6
+Scope: vue-media-containers; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -21,3 +21,6 @@ package.ultimate.uix-styles.imagecompare: packages: Identity reconciled against 
 package.ultimate.uix-styles.splitter: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styles.divider: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
 package.ultimate.uix-styles.scrollpanel: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styled.helpers: UIX styled (#145): $dt is imported directly to resolve the reveal property.
+package.ultimate.uix-styled.service: UIX styled (#145): ThemeService is imported directly to subscribe to theme changes.
+package.ultimate.uix-utils.dom: UIX DOM utilities (#143): isRTL is imported through the utility package root.

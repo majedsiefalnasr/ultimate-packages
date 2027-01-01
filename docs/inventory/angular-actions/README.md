@@ -1,7 +1,7 @@
 # Angular actions and identity — issue #107
 
 This bounded inventory implements live #107 under #98 at source revision
-`4ad393323af126b83c46c40a53d34cdadf2070ef`. It is not platform closeout or a
+`f3918c3b79710309009e0d41bd13a1939765031d`. It is not platform closeout or a
 product parity judgment. Start at [the generated index](index.md).
 
 ## Authorship and regeneration
@@ -31,21 +31,17 @@ is explicit and does not assert complete foundation coverage.
 Runtime: Node `v24.15.0`. At the source revision above, executed:
 
 ```sh
-pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{button,button-group,split-button,avatar,avatar-group,badge,overlay-badge,chip,tag,toolbar}/*.spec.ts'
+pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false
 ```
 
-**Failed, exit 1, before assertions.** Angular reported `Application bundle
-generation failed.` Missing built workspace dependency declarations included
-`TS2307: Cannot find module '@ultimate/ng-core'` and
-`Cannot find module '@ultimate/uix-styles/table'`, with cascading `TS2339` (`cx`)
-and `TS4112` (`override`) diagnostics. The Angular test tsconfig compiles sources
-outside the include filter. This execution does not establish whether any scoped
-behavioral assertion passes. Dependency builds and product fixes were not
-attempted; source/spec presence is separately recorded as implementation evidence.
+**Passed, exit 0:** 107 test files, 1670 tests (the whole Angular package, which
+includes the specs of the ten records here). It ran against already-built
+workspace `packages/*/dist`. Only the spec assertions are verified; no browser,
+visual or remote CI run. The run is recorded in [product-run.json](product-run.json).
 
-CI's conditional root `pnpm run test` step is configuration evidence, not an
-observed remote result. Inventory tests are locally runnable but are not currently
-included by the provenance-only `test:scripts` glob. No merge-protection claim.
+CI's conditional root `pnpm run test` step and its `node --test
+scripts/inventory/*.test.mjs` step are configuration evidence, not an observed
+remote result. No merge-protection claim.
 
 ## Review
 

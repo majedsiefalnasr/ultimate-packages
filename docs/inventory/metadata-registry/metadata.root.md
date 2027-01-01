@@ -10,7 +10,7 @@ The package entry that exposes the registry array of populated product component
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). src/index.ts imports the eight record constants and exports ALL_COMPONENTS: ComponentMetadata[] in the order Button, Checkbox, Dialog, Menu, Paginator, Scroller, Table, Tooltip. This is the only root export identity; the individual record constants are not exported from the root.
+See [authored signatures and interpretation](README.md). src/index.ts imports 107 record constants (plus the ComponentMetadata type) and exports them in ALL_COMPONENTS: ComponentMetadata[] in alphabetical order (ACCORDION_METADATA through TRI_STATE_CHECKBOX_METADATA). Nine are separately described in this inventory and 98 are grouped under metadata.additional-records for source ownership, export and membership checks. ALL_COMPONENTS is the only root export identity; the individual record constants are not exported from the root.
 
 ## Public exports
 
@@ -36,6 +36,8 @@ metadata.scroller
 metadata.table
 metadata.tooltip
 package.ultimate.component-schema.root (pending cross-batch)
+metadata.steps
+metadata.additional-records
 
 ## Verification
 
@@ -56,10 +58,10 @@ package.ultimate.component-schema.root (pending cross-batch)
   },
   {
     "state": "verified",
-    "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/metadata-registry.json --out docs/inventory/metadata-registry (run twice; authored README SHA-256 checked before and after)",
-    "revision": "e60b2f03cdcfdbd8bf6cdb999a346858ad619718",
+    "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/metadata-registry.json --out docs/inventory/metadata-registry",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Scoped reconciliation completed with no problems: 16 source files accounted for, 1 root export identity attributed to one public record, cross-scope references recorded as pending.",
+    "output": "Scoped reconciliation completed with no problems: 115 source files under src and scripts accounted for (114 owned across 15 records plus 1 explicit disposition), 1 root export identity attributed to metadata.root, cross-scope references recorded as pending.",
     "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
     "run": "docs/inventory/metadata-registry/pilot-run.json",
     "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."

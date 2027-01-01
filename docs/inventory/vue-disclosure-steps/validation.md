@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-disclosure-steps; source revision: 3864a1d23b5ef0c5601ff740c104fdec4584d14d
+Scope: vue-disclosure-steps; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -13,3 +13,4 @@ package.ultimate.vue-core.styling: ticket-150: Detailed inventory remains owned 
 package.ultimate.uix-styles.steps: ticket-146: The Steps style adapter imports the shared structural CSS.
 package.ultimate.component-metadata.records: ticket-153: The component metadata registry includes the Steps API record.
 package.ultimate.uix-styles.stepper: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.vue-core.motion: ticket-150: StepPanel uses Vue core transition hooks.

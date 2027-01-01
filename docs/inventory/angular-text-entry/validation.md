@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: angular-text-entry; source revision: 07ced02e76e763352e806fc53006976eb0f6259d
+Scope: angular-text-entry; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

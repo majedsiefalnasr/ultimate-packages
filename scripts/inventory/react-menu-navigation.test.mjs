@@ -68,14 +68,20 @@ test("owned declarations, public types and source-only composition receive inter
         read(evidence.path).includes(evidence.contains),
         `${record.id}: ${evidence.contains}`
       );
-    assert.equal(record.claims.find((c) => c.command).outcome, "unavailable");
-    assert.ok(!record.claims.some((c) => c.state === "verified"));
+    const verified = record.claims.filter((c) => c.command);
+    assert.equal(verified.length, 1);
+    assert.equal(verified[0].state, "verified");
+    assert.equal(verified[0].outcome, "passed");
+    assert.equal(verified[0].revision, load().revision);
+    const runRecord = JSON.parse(read(verified[0].run));
+    for (const key of ["command", "revision", "outcome", "output"])
+      assert.equal(runRecord[key], verified[0][key], `${record.id}: ${key}`);
   }
   const records = Object.fromEntries(load().records.map((r) => [r.id, r]));
   for (const [family, terms] of Object.entries({
     menu: ["popupAlignment", "aria-activedescendant", "onAfterLeave"],
     "context-menu": ["pageX", "microtask", "global"],
-    breadcrumb: ["homeAriaLabel", "aria-current", "not the home"],
+    breadcrumb: ["homeAriaLabel", "aria-current", "including the home link", "UBreadcrumbHandle"],
     "mega-menu": ["UMegaMenuGroup", "UMegaMenuColumnGroupProps", "source-only"],
     menubar: ["UMenubarSubProps", "ArrowRight", "source-only"],
     "panel-menu": ["UPanelMenuListProps", "Set<UMenuItem>", "display: none"],

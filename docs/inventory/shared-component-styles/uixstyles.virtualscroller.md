@@ -6,11 +6,11 @@ Framework: shared; availability: public
 
 ## Authored interpretation
 
-Shared CSS for the virtual scroller loader.
+Shared CSS for virtual scroller layout, scrolling, and loader.
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/virtualscroller only (it is not re-exported from the package root). Only two selectors exist: .u-scroller-loader and .u-scroller-loading-icon, using virtualscroller.loader.* tokens. Scrolling behavior and table spacing belong to the consuming components.
+See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with 5 embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/virtualscroller only (it is not re-exported from the package root). Defines layout and scrolling selectors (.u-scroller, .u-scroller-content, .u-scroller-spacer, .u-scroller-loading > .u-scroller-content, .u-scroller-content-loading, .u-scroller-inline .u-scroller-content, .u-scroller-horizontal > .u-scroller-content, .u-scroller-row) plus loader selectors (.u-scroller-loader, .u-scroller-loader-mask, .u-scroller-loading-icon) using virtualscroller.loader.* tokens.
 
 ## Public exports
 
@@ -50,9 +50,9 @@ package.ultimate.uix-styled.root (pending cross-batch)
   {
     "state": "verified",
     "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-    "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+    "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
     "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
     "run": "docs/inventory/shared-component-styles/pilot-run.json",
     "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."

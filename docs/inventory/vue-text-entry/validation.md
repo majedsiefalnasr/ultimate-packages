@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-text-entry; source revision: 849ec35cc57b459cf1a6fb24f83b24d4beff559a
+Scope: vue-text-entry; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

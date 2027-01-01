@@ -87,7 +87,7 @@ test("owned declarations, public types and source-only composition receive inter
     panel: ["UButton", "#108", "showHeader"],
     fieldset: ["NumpadEnter", "aria-labelledby", "Non-toggleable"],
     splitter: ["USplitterPanelConfig", "USplitterResizeEvent", "40ms"],
-    divider: ["children != null", "aria-orientation", "solid"],
+    divider: ["content div is always rendered", "aria-orientation", "solid"],
     "scroll-panel": ["UScrollPanelHandle", "contentId", "does not reschedule"],
   }))
     for (const term of terms)

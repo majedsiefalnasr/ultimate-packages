@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: uix-utils-dom-143; source revision: 41e8047c4ed60eed2789c89c1bb67b27469cd039
+Scope: uix-utils-dom-143; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

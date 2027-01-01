@@ -10,7 +10,7 @@ Reports, for every record in the metadata registry, whether the framework packag
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). `runDoctor(projectDir: string): DoctorResult` and `formatDoctorReport(result: DoctorResult): string`. It iterates ALL_COMPONENTS (currently eight records), maps angular to the metadata key ng, marks a component installed when its package name is a project dependency, and stamps the same single matchCompatibility verdict on every row. No framework yields exit 1; a detected framework yields exit 0 even when incompatible. The summary line states the count of known components reported.
+See [authored signatures and interpretation](README.md). `runDoctor(projectDir: string): DoctorResult` and `formatDoctorReport(result: DoctorResult): string`. It iterates ALL_COMPONENTS (107 records at this revision), maps angular to the metadata key ng, marks a component installed when its package name is a project dependency, and stamps the same single matchCompatibility verdict on every row. No framework yields exit 1; a detected framework yields exit 0 even when incompatible. The summary line states the count of known components reported.
 
 ## Public exports
 
@@ -52,7 +52,7 @@ package.ultimate.component-metadata.root (pending cross-batch)
   {
     "state": "verified",
     "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/cli.json --out docs/inventory/cli (run twice; authored README SHA-256 checked before and after)",
-    "revision": "bad6cc52abbeaa74c357dfcdc0a5a4338c781a86",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
     "output": "Scoped reconciliation completed with no problems: 16 source files accounted for, 0 root export identities (the root barrel is empty), cross-scope references recorded as pending.",
     "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution, binary execution and product behavior are not asserted.",

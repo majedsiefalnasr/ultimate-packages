@@ -113,17 +113,16 @@ test("owned declarations, compositions and contracts have consumer interpretatio
         )
       );
     }
-    const failures = record.claims.filter((claim) => claim.state === "failed");
-    assert.equal(failures.length, 2);
-    for (const claim of failures)
-      assert.ok(
-        attempts.attempts.some(
-          (attempt) =>
-            attempt.command === claim.command &&
-            attempt.outcome === claim.outcome &&
-            attempt.output === claim.output
-        )
-      );
+    const verified = record.claims.filter((claim) => claim.state === "verified");
+    assert.equal(verified.length, 1);
+    assert.equal(verified[0].revision, input.revision);
+    assert.equal(verified[0].outcome, "passed");
+    assert.equal(
+      verified[0].output,
+      "Vitest 2.1.9: 5 files passed, 98 tests passed (accordion 9, tabs 17, stepper 34, steps 16, steps-gaps 22)."
+    );
+    assert.equal(attempts.attempts.length, 2);
+    assert.ok(attempts.attempts.every((attempt) => attempt.outcome === "failed"));
     const ci = record.claims.find((claim) => claim.state === "ci-enforced");
     assert.ok(ci);
     assert.ok(

@@ -247,12 +247,24 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
     const owner = coverage.find((o) => o.id === pending.id);
     assert.ok(owner && !owner.tickets.includes(118), pending.id);
   }
+  const productRun = JSON.parse(
+    readFileSync("docs/inventory/vue-option-selection/product-run.json", "utf8")
+  );
+  assert.equal(productRun.revision, input.revision);
+  assert.equal(productRun.outcome, "passed");
+  assert.equal(productRun.output, "Test Files  5 passed (5)\nTests  34 passed (34)");
   for (const record of input.records) {
-    assert.ok(!record.claims.some((c) => ["verified", "failed"].includes(c.state)));
+    assert.ok(!record.claims.some((c) => ["not-run", "failed"].includes(c.state)));
     const check = record.claims.find((c) => c.command);
-    assert.equal(check.state, "not-run");
+    assert.equal(check.state, "verified");
+    assert.equal(check.run, "docs/inventory/vue-option-selection/product-run.json");
+    assert.equal(check.command, productRun.command);
+    assert.equal(check.revision, productRun.revision);
+    assert.equal(check.outcome, productRun.outcome);
+    assert.equal(check.output, productRun.output);
     assert.ok(check.limitations.length > 0);
-    assert.ok(record.claims.some((c) => c.state === "ci-enforced"));
+    const ci = record.claims.find((c) => c.state === "ci-enforced");
+    assert.ok(ci && ci.behavior.includes("Inventory tests"));
   }
   const views = run(input).views;
   for (const alias of input.aliases)

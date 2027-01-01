@@ -71,9 +71,8 @@ test("owned source declarations and evidence have authored interpretation", () =
     for (const evidence of record.evidence)
       assert.ok(read(evidence.path).includes(evidence.contains));
     const claim = record.claims.find((c) => c.state === "verified");
-    // react.ripple carries no verified claim; every other record must keep one.
-    assert.equal(Boolean(claim), record.id !== "react.ripple", `${record.id}: verified claim`);
-    if (claim) {
+    assert.ok(claim, `${record.id}: verified claim`);
+    {
       const captured = JSON.parse(read(claim.run));
       for (const key of ["command", "revision", "outcome", "output", "limitations"])
         assert.equal(claim[key], captured[key]);
