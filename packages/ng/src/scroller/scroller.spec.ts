@@ -95,23 +95,15 @@ describe("UScroller", () => {
       Array.from({ length: 1000 }, (_, i) => i)
     );
     fixture.componentRef.setInput("itemSize", 20);
-    fixture.detectChanges(); // triggers ngAfterViewInit, but offsetHeight is still 0 pre-mock
+    fixture.componentRef.setInput("resizeDelay", 0);
+    fixture.detectChanges();
     const root = fixture.nativeElement.querySelector("[class*=u-scroller]") as HTMLElement;
-    mockViewportHeight(root, 200); // a real, deterministic 200px viewport
-    // This project is zoneless with signal-driven OnPush change detection
-    // (see packages/ng-core/src/overlay/overlay.spec.ts): mutating
-    // offsetHeight via Object.defineProperty is a plain DOM/property
-    // mutation invisible to Angular's signal graph, so it does not by
-    // itself cause a re-check. Re-invoking the mocked ResizeObserver
-    // callback simulates the real browser firing it on an actual resize,
-    // which is what drives UScroller's internal _contentSize signal.
+    mockViewportHeight(root, 200);
     resizeObserverCallback?.(
       [{ target: root } as unknown as ResizeObserverEntry],
       {} as unknown as ResizeObserver
     );
     fixture.detectChanges();
-    // 200 / 20 = 10 whole items fit exactly — asserting the real computed
-    // number, not just that some non-zero value exists.
     expect(root.getAttribute("data-num-items-in-viewport")).toBe("10");
   });
 
@@ -122,19 +114,16 @@ describe("UScroller", () => {
       Array.from({ length: 1000 }, (_, i) => i)
     );
     fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("resizeDelay", 0);
     fixture.detectChanges();
     const root = fixture.nativeElement.querySelector("[class*=u-scroller]") as HTMLElement;
     mockViewportHeight(root, 200);
-    // See the zoneless/signal note in the previous test.
     resizeObserverCallback?.(
       [{ target: root } as unknown as ResizeObserverEntry],
       {} as unknown as ResizeObserver
     );
     fixture.detectChanges();
     const renderedItems = fixture.nativeElement.querySelectorAll("[data-u-scroller-item]");
-    // numItemsInViewport=10, numToleratedItems defaults to ceil(10/2)=5,
-    // calculateLast(0, 10, 5) = 0 + 10 + 2*5 = 20 (first < numToleratedItems
-    // branch), clamped to items.length (1000) -> 20.
     expect(renderedItems.length).toBe(20);
     expect(renderedItems.length).toBeLessThan(1000);
   });
@@ -146,10 +135,10 @@ describe("UScroller", () => {
       Array.from({ length: 1000 }, (_, i) => i)
     );
     fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("resizeDelay", 0);
     fixture.detectChanges();
     const root = fixture.nativeElement.querySelector("[class*=u-scroller]") as HTMLElement;
     mockViewportHeight(root, 200);
-    // See the zoneless/signal note above.
     resizeObserverCallback?.(
       [{ target: root } as unknown as ResizeObserverEntry],
       {} as unknown as ResizeObserver
@@ -159,16 +148,32 @@ describe("UScroller", () => {
     Object.defineProperty(root, "scrollTop", { value: 2000, writable: true, configurable: true });
     root.dispatchEvent(new Event("scroll"));
     fixture.detectChanges();
-    // scrollTop=2000, itemSize=20 -> first = floor(2000/20) = 100
     expect(root.getAttribute("data-first")).toBe("100");
     expect(root.getAttribute("data-first")).not.toBe(initialFirst);
   });
 
-  it("renders loader markup with .u-scroller-loader when loading is true", () => {
+  it("renders loader markup with .u-scroller-loader when showLoader and loading are true", () => {
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput("loading", true);
+    fixture.componentRef.setInput("showLoader", true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector(".u-scroller-loader")).not.toBeNull();
+  });
+
+  it("does not render loader markup when loading is true but showLoader is default false", () => {
     const fixture = TestBed.createComponent(UScroller);
     fixture.componentRef.setInput("loading", true);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector(".u-scroller-loader")).not.toBeNull();
+    expect(fixture.nativeElement.querySelector(".u-scroller-loader")).toBeNull();
+  });
+
+  it("does not render loader markup when loaderDisabled is true even if showLoader and loading are true", () => {
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput("loading", true);
+    fixture.componentRef.setInput("showLoader", true);
+    fixture.componentRef.setInput("loaderDisabled", true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector(".u-scroller-loader")).toBeNull();
   });
 
   it("does not render loader markup when loading is false or unset", () => {
@@ -230,28 +235,22 @@ describe("UScroller", () => {
     );
     fixture.componentRef.setInput("itemSize", 20);
     fixture.componentRef.setInput("lazy", true);
+    fixture.componentRef.setInput("resizeDelay", 0);
     fixture.detectChanges();
     const root = fixture.nativeElement.querySelector("[class*=u-scroller]") as HTMLElement;
     mockViewportHeight(root, 200);
-    // See the zoneless/signal note above: offsetHeight mutation alone is
-    // invisible to Angular's signal graph, so the mocked ResizeObserver
-    // callback must be re-invoked to actually update _contentSize (and thus
-    // numItemsInViewportComputed, which last/onLazyLoad's payload depends on).
     resizeObserverCallback?.(
       [{ target: root } as unknown as ResizeObserverEntry],
       {} as unknown as ResizeObserver
     );
     fixture.detectChanges();
-    let emitted: unknown;
-    fixture.componentInstance.onLazyLoad.subscribe((e: unknown) => (emitted = e));
+    const emitted: unknown[] = [];
+    fixture.componentInstance.onLazyLoad.subscribe((e: unknown) => emitted.push(e));
     Object.defineProperty(root, "scrollTop", { value: 2000, writable: true, configurable: true });
     root.dispatchEvent(new Event("scroll"));
     fixture.detectChanges();
-    await Promise.resolve(); // matches the real Promise.resolve().then() deferral, spec §10
-    // first = floor(2000/20) = 100; numItemsInViewport=10, numToleratedItems=5,
-    // calculateLast(100, 10, 5) = 100+10+3*5=125 (first >= numToleratedItems
-    // branch), clamped to items.length (1000) -> 125.
-    expect(emitted).toEqual({ first: 100, last: 125 });
+    await Promise.resolve();
+    expect(emitted).toContainEqual({ first: 100, last: 125 });
   });
 
   it("does not fire onLazyLoad when lazy is false", async () => {
@@ -316,7 +315,14 @@ describe("package exports", () => {
   standalone: true,
   imports: [UScroller],
   template: `
-    <u-scroller [items]="items" [itemSize]="30" [loading]="loading" [disabled]="disabled">
+    <u-scroller
+      [items]="items"
+      [itemSize]="30"
+      [loading]="loading"
+      [showLoader]="showLoader"
+      [disabled]="disabled"
+      [resizeDelay]="0"
+    >
       <ng-template #content let-visibleItems let-options="options">
         <table data-test-content-template>
           <tbody>
@@ -337,6 +343,7 @@ describe("package exports", () => {
 class ContentTemplateHostComponent {
   items = Array.from({ length: 50 }, (_, i) => `Row ${i}`);
   loading = false;
+  showLoader = false;
   disabled = false;
   @ViewChild(UScroller) scroller!: UScroller;
 }
@@ -428,6 +435,7 @@ describe("UScroller content template (Task 1)", () => {
     const fixture = TestBed.createComponent(UScroller);
     fixture.componentRef.setInput("items", ["a", "b", "c"]);
     fixture.componentRef.setInput("itemSize", 30);
+    fixture.componentRef.setInput("resizeDelay", 0);
     fixture.detectChanges();
     const root = fixture.nativeElement.querySelector("[class*=u-scroller]") as HTMLElement;
     mockViewportHeight(root, 200);
@@ -462,15 +470,404 @@ describe("UScroller content template (Task 1)", () => {
     expect(fixture.nativeElement.querySelectorAll("tr[data-index]").length).toBe(50);
   });
 
-  it("still renders the existing built-in loader when loading=true, independent of whether a content template is supplied", () => {
+  it("renders the loader and hides content while showLoader and loading are true", () => {
     const fixture = TestBed.createComponent(ContentTemplateHostComponent);
     fixture.componentInstance.loading = true;
+    fixture.componentInstance.showLoader = true;
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector(".u-scroller-loader")).not.toBeNull();
-    // The content template itself still renders alongside the loader — this
-    // plan does not suppress one for the other, matching real upstream's
-    // structurally-independent loader/content-dispatch regions.
-    expect(fixture.nativeElement.querySelector("[data-test-content-template]")).not.toBeNull();
+    expect(fixture.nativeElement.querySelector("[data-test-content-template]")).toBeNull();
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [UScroller],
+  template: `
+    <u-scroller
+      [items]="items"
+      [itemSize]="20"
+      [loading]="true"
+      [showLoader]="true"
+      [resizeDelay]="0"
+    >
+      <ng-template #loader let-options>
+        <div class="custom-loader-row" [attr.data-index]="options.index">Loading row</div>
+      </ng-template>
+    </u-scroller>
+  `,
+})
+class CustomLoaderHostComponent {
+  items = Array.from({ length: 20 }, (_, i) => `Item ${i}`);
+}
+
+@Component({
+  standalone: true,
+  imports: [UScroller],
+  template: `
+    <u-scroller
+      [items]="items"
+      [itemSize]="20"
+      [loading]="true"
+      [showLoader]="true"
+      [resizeDelay]="0"
+    >
+      <ng-template #loadingicon>
+        <span class="custom-loading-icon">...</span>
+      </ng-template>
+    </u-scroller>
+  `,
+})
+class CustomLoadingIconHostComponent {
+  items = Array.from({ length: 20 }, (_, i) => `Item ${i}`);
+}
+
+describe("UScroller Phase 4 gap features", () => {
+  let resizeObserverCallback: ResizeObserverCallback | undefined;
+
+  beforeEach(() => {
+    resizeObserverCallback = undefined;
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(cb: ResizeObserverCallback) {
+          resizeObserverCallback = cb;
+        }
+        observe(target: Element) {
+          resizeObserverCallback?.(
+            [{ target } as ResizeObserverEntry],
+            this as unknown as ResizeObserver
+          );
+        }
+        disconnect() {}
+      }
+    );
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("requests horizontal lazy ranges past items.length and shows no loader without a new position", () => {
+    vi.useFakeTimers();
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(100);
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput("items", ["A", "B"]);
+    fixture.componentRef.setInput(
+      "columns",
+      Array.from({ length: 100 }, (_, i) => i)
+    );
+    fixture.componentRef.setInput("itemSize", 10);
+    fixture.componentRef.setInput("orientation", "horizontal");
+    fixture.componentRef.setInput("lazy", true);
+    fixture.componentRef.setInput("delay", 50);
+    fixture.componentRef.setInput("showLoader", true);
+    const ranges: { first: number; last: number }[] = [];
+    fixture.componentInstance.onLazyLoad.subscribe((range) => ranges.push(range));
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+
+    root.dispatchEvent(new Event("scroll"));
+    fixture.detectChanges();
+    expect(root.querySelector(".u-scroller-loader")).toBeNull();
+
+    Object.defineProperty(root, "scrollLeft", { value: 200, configurable: true });
+    root.dispatchEvent(new Event("scroll"));
+    fixture.detectChanges();
+    expect(root.querySelector(".u-scroller-loader")).not.toBeNull();
+    vi.advanceTimersByTime(50);
+    fixture.detectChanges();
+    expect(root.querySelector(".u-scroller-loader")).toBeNull();
+    return Promise.resolve().then(() => expect(ranges.at(-1)!.first).toBe(20));
+  });
+
+  it("supports horizontal and both orientations with spacer and translate3d", () => {
+    const hFixture = TestBed.createComponent(UScroller);
+    hFixture.componentRef.setInput("items", ["A", "B", "C", "D"]);
+    hFixture.componentRef.setInput("itemSize", 50);
+    hFixture.componentRef.setInput("orientation", "horizontal");
+    hFixture.componentRef.setInput("scrollWidth", "120px");
+    hFixture.componentRef.setInput("resizeDelay", 0);
+    hFixture.detectChanges();
+    const hRoot = hFixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    expect(hRoot.classList.contains("u-scroller-horizontal")).toBe(true);
+    expect(hRoot.style.width).toBe("120px");
+    const hSpacer = hFixture.nativeElement.querySelector(".u-scroller-spacer") as HTMLElement;
+    expect(hSpacer.style.width).toBe("200px");
+
+    const bFixture = TestBed.createComponent(UScroller);
+    bFixture.componentRef.setInput("items", [
+      ["r0c0", "r0c1", "r0c2"],
+      ["r1c0", "r1c1", "r1c2"],
+    ]);
+    bFixture.componentRef.setInput("itemSize", [30, 60]);
+    bFixture.componentRef.setInput("orientation", "both");
+    bFixture.componentRef.setInput("scrollHeight", "60px");
+    bFixture.componentRef.setInput("scrollWidth", "120px");
+    bFixture.componentRef.setInput("resizeDelay", 0);
+    bFixture.detectChanges();
+    const bRoot = bFixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    expect(bRoot.classList.contains("u-scroller-both")).toBe(true);
+    expect(bRoot.style.height).toBe("60px");
+    expect(bRoot.style.width).toBe("120px");
+    const bSpacer = bFixture.nativeElement.querySelector(".u-scroller-spacer") as HTMLElement;
+    expect(bSpacer.style.height).toBe("60px");
+    expect(bSpacer.style.width).toBe("180px");
+  });
+
+  it("batches lazy range emission by step when step > 0", async () => {
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput(
+      "items",
+      Array.from({ length: 100 }, (_, i) => i)
+    );
+    fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("lazy", true);
+    fixture.componentRef.setInput("step", 20);
+    fixture.componentRef.setInput("resizeDelay", 0);
+    const emitted: Array<{ first: number; last: number }> = [];
+    fixture.componentInstance.onLazyLoad.subscribe((e) => emitted.push(e));
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    fixture.detectChanges();
+    await Promise.resolve();
+    emitted.length = 0;
+    Object.defineProperty(root, "scrollTop", { value: 500, writable: true, configurable: true });
+    root.dispatchEvent(new Event("scroll"));
+    fixture.detectChanges();
+    await Promise.resolve();
+    expect(emitted).toEqual([{ first: 20, last: 40 }]);
+  });
+
+  it("renders custom #loader and #loadingicon templates", () => {
+    const loaderFixture = TestBed.createComponent(CustomLoaderHostComponent);
+    loaderFixture.detectChanges();
+    const root = loaderFixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 60, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    loaderFixture.detectChanges();
+    expect(loaderFixture.nativeElement.querySelectorAll(".custom-loader-row").length).toBe(3);
+    expect(
+      loaderFixture.nativeElement
+        .querySelector(".u-scroller-loader")
+        ?.classList.contains("u-scroller-loader-mask")
+    ).toBe(false);
+
+    const iconFixture = TestBed.createComponent(CustomLoadingIconHostComponent);
+    iconFixture.detectChanges();
+    expect(iconFixture.nativeElement.querySelector(".custom-loading-icon")).not.toBeNull();
+  });
+
+  it("supports scrollInView to-start and to-end and getRenderedRange", () => {
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput(
+      "items",
+      Array.from({ length: 100 }, (_, i) => i)
+    );
+    fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("resizeDelay", 0);
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    fixture.detectChanges();
+
+    const scrollToSpy = vi.fn();
+    root.scrollTo = scrollToSpy;
+    Object.defineProperty(root, "scrollTop", { value: 100, writable: true, configurable: true });
+
+    fixture.componentInstance.scrollInView(2, "to-start");
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 40, behavior: "auto" });
+
+    scrollToSpy.mockClear();
+    fixture.componentInstance.scrollInView(12, "to-end");
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 160, behavior: "auto" });
+
+    expect(fixture.componentInstance.getRenderedRange()).toEqual({
+      first: 0,
+      last: 11,
+      viewport: { first: 5, last: 10 },
+    });
+  });
+
+  it("emits onScroll and onScrollIndexChange and supports debounced delay", () => {
+    vi.useFakeTimers();
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput(
+      "items",
+      Array.from({ length: 100 }, (_, i) => i)
+    );
+    fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("delay", 50);
+    fixture.componentRef.setInput("resizeDelay", 0);
+    const onScrollSpy = vi.fn();
+    const onIndexChangeSpy = vi.fn();
+    fixture.componentInstance.onScroll.subscribe(onScrollSpy);
+    fixture.componentInstance.onScrollIndexChange.subscribe(onIndexChangeSpy);
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    fixture.detectChanges();
+
+    Object.defineProperty(root, "scrollTop", { value: 200, writable: true, configurable: true });
+    root.dispatchEvent(new Event("scroll"));
+    expect(onScrollSpy).toHaveBeenCalledTimes(1);
+    expect(onIndexChangeSpy).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(50);
+    fixture.detectChanges();
+    expect(onIndexChangeSpy).toHaveBeenCalledWith({ first: 10, last: 24 });
+  });
+
+  it("supports appendOnly, inline, showSpacer=false, trackBy, id/style/styleClass, pt/ptOptions, unstyled, and dt", () => {
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput("items", [
+      { id: "a", label: "Alpha" },
+      { id: "b", label: "Beta" },
+    ]);
+    fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("id", "my-scroller");
+    fixture.componentRef.setInput("styleClass", "custom-scroller");
+    fixture.componentRef.setInput("style", { border: "1px solid red" });
+    fixture.componentRef.setInput("inline", true);
+    fixture.componentRef.setInput("showSpacer", false);
+    fixture.componentRef.setInput("appendOnly", true);
+    fixture.componentRef.setInput(
+      "trackBy",
+      (_: number, item: unknown) => (item as { id: string }).id
+    );
+    fixture.componentRef.setInput("pt", { root: { "data-pt-root": "yes" } });
+    fixture.componentRef.setInput("ptOptions", { mergeProps: true });
+    fixture.componentRef.setInput("dt", { loader: { mask: { background: "rgb(1, 2, 3)" } } });
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement.querySelector("#my-scroller") as HTMLElement;
+    expect(root).not.toBeNull();
+    expect(root.classList.contains("custom-scroller")).toBe(true);
+    expect(root.classList.contains("u-scroller-inline")).toBe(true);
+    expect(root.style.border).toBe("1px solid red");
+    expect(root.getAttribute("data-pt-root")).toBe("yes");
+    expect(root.getAttribute("tabindex")).toBe("0");
+    expect(fixture.nativeElement.querySelector(".u-scroller-spacer")).toBeNull();
+
+    fixture.componentRef.setInput("unstyled", true);
+    fixture.detectChanges();
+    expect(root.classList.contains("u-scroller")).toBe(false);
+  });
+
+  it("clears the debounce loader when loading is explicitly false with lazy", async () => {
+    vi.useFakeTimers();
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput(
+      "items",
+      Array.from({ length: 100 }, (_, i) => i)
+    );
+    fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("lazy", true);
+    fixture.componentRef.setInput("loading", false);
+    fixture.componentRef.setInput("showLoader", true);
+    fixture.componentRef.setInput("delay", 50);
+    fixture.componentRef.setInput("resizeDelay", 0);
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    fixture.detectChanges();
+
+    Object.defineProperty(root, "scrollTop", { value: 200, writable: true, configurable: true });
+    root.dispatchEvent(new Event("scroll"));
+    fixture.detectChanges();
+    expect(root.querySelector(".u-scroller-loader")).not.toBeNull();
+
+    vi.advanceTimersByTime(50);
+    fixture.detectChanges();
+    expect(root.querySelector(".u-scroller-loader")).toBeNull();
+    await Promise.resolve();
+  });
+
+  it("debounces ResizeObserver updates when resizeDelay > 0", () => {
+    vi.useFakeTimers();
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput(
+      "items",
+      Array.from({ length: 100 }, (_, i) => i)
+    );
+    fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("resizeDelay", 40);
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    let height = 100;
+    Object.defineProperty(root, "offsetHeight", { get: () => height, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    vi.advanceTimersByTime(40);
+    fixture.detectChanges();
+    expect(root.getAttribute("data-num-items-in-viewport")).toBe("5");
+
+    height = 200;
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    fixture.detectChanges();
+    expect(root.getAttribute("data-num-items-in-viewport")).toBe("5");
+
+    vi.advanceTimersByTime(40);
+    fixture.detectChanges();
+    expect(root.getAttribute("data-num-items-in-viewport")).toBe("10");
+  });
+
+  it("keeps items anchored from index 0 in appendOnly mode and invokes trackBy", () => {
+    const trackBy = vi.fn((_: number, item: unknown) => (item as { id: string }).id);
+    const fixture = TestBed.createComponent(UScroller);
+    fixture.componentRef.setInput(
+      "items",
+      Array.from({ length: 50 }, (_, i) => ({ id: `row-${i}`, label: `Item ${i}` }))
+    );
+    fixture.componentRef.setInput("itemSize", 20);
+    fixture.componentRef.setInput("appendOnly", true);
+    fixture.componentRef.setInput("trackBy", trackBy);
+    fixture.componentRef.setInput("resizeDelay", 0);
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector(".u-scroller") as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    resizeObserverCallback?.(
+      [{ target: root } as unknown as ResizeObserverEntry],
+      {} as unknown as ResizeObserver
+    );
+    fixture.detectChanges();
+
+    Object.defineProperty(root, "scrollTop", { value: 200, writable: true, configurable: true });
+    root.dispatchEvent(new Event("scroll"));
+    fixture.detectChanges();
+
+    const content = root.querySelector(".u-scroller-content") as HTMLElement;
+    const renderedItems = root.querySelectorAll("[data-u-scroller-item]");
+    expect(content.style.transform).toBe("translate3d(0px, 0px, 0px)");
+    expect(renderedItems[0]?.textContent?.trim()).toBe("[object Object]");
+    expect(renderedItems.length).toBe(fixture.componentInstance.getRenderedRange().last);
+    expect(trackBy).toHaveBeenCalled();
   });
 });
 

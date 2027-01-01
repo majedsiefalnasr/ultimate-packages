@@ -81,7 +81,7 @@ Rating (Form): A row of stars that selects a whole-number rating.
 Ripple (Misc): A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
 ScrollPanel (Container): A scrollable container that replaces the native scrollbars with custom, keyboard-operable bars.
 ScrollTop (Misc): A floating button that appears after the user scrolls and scrolls back to the top.
-Scroller (Data): A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
+Scroller (Data): A virtual-scroll windowing component that renders only the items currently within (plus a tolerated buffer around) the visible viewport, supporting vertical, horizontal and two-axis scrolling, lazy loading, custom loaders, and programmatic scroll positioning.
 Select (Form): A single-choice dropdown that picks one option from a list shown in an overlay.
 SelectButton (Form): A group of toggle buttons that selects one option, or several.
 Skeleton (Misc): A placeholder shape shown while content loads, with an optional wave animation.

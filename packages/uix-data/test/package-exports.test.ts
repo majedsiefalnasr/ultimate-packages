@@ -21,7 +21,16 @@ describe("public barrel", () => {
   it("exports exactly the approved runtime surface (no accidental extra exports)", () => {
     const runtimeExportNames = Object.keys(uixData).sort();
     expect(runtimeExportNames).toEqual(
-      ["calculateLast", "calculateNumItemsInViewport", "equals", "getPageCount"].sort()
+      [
+        "calculateContentTranslate",
+        "calculateLast",
+        "calculateLazyRange",
+        "calculateNumItemsInViewport",
+        "calculateScrollInViewPosition",
+        "equals",
+        "getPageCount",
+        "resolveItemSize",
+      ].sort()
     );
   });
 });

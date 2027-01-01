@@ -1,4 +1,4 @@
-import { NgTemplateOutlet, isPlatformBrowser } from "@angular/common";
+import { NgStyle, NgTemplateOutlet, isPlatformBrowser } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -9,83 +9,186 @@ import {
   TemplateRef,
   ViewChild,
   ViewEncapsulation,
+  effect,
   input,
   output,
   signal,
+  untracked,
 } from "@angular/core";
-import { UBaseComponent } from "@ultimate/ng-core";
-import { calculateLast, calculateNumItemsInViewport } from "@ultimate/uix-data";
+import { UBaseComponent, UBind } from "@ultimate/ng-core";
+import {
+  calculateContentTranslate,
+  calculateLast,
+  calculateLazyRange,
+  calculateNumItemsInViewport,
+  calculateScrollInViewPosition,
+  resolveItemSize,
+  type ScrollerOrientation,
+} from "@ultimate/uix-data";
 import { scrollerStyleModule } from "./scroller-style";
 
-/**
- * Context object dispatched to a consumer-supplied `#content` template via
- * `*ngTemplateOutlet`, mirroring real PrimeNG's own `getContentOptions()`
- * shape (`scroller.ts:1191-1210`/`1213-1224`).
- */
+export interface UScrollerItemOptions {
+  index: number;
+  count: number;
+  first: boolean;
+  last: boolean;
+  even: boolean;
+  odd: boolean;
+  numCols?: number;
+}
+
 export interface UScrollerContentContext {
-  $implicit: { index: number; value: unknown }[];
+  $implicit: unknown[];
   options: {
-    getItemOptions: (index: number) => {
-      index: number;
-      count: number;
-      first: boolean;
-      last: boolean;
-      even: boolean;
-      odd: boolean;
-    };
-    itemSize: number;
+    getItemOptions: (index: number) => UScrollerItemOptions;
+    getLoaderOptions: (index: number) => UScrollerItemOptions;
+    itemSize: number | number[];
     loading: boolean;
+    columns?: unknown[];
+    contentStyle: Record<string, string>;
+    spacerStyle: Record<string, string>;
+    vertical: boolean;
+    horizontal: boolean;
+    both: boolean;
   };
+}
+
+export interface UScrollerLoaderContext {
+  $implicit: UScrollerItemOptions;
+  options: UScrollerItemOptions;
+}
+
+export type UScrollerIndexRange = number | { rows: number; cols: number };
+
+export interface UScrollerRangeEvent {
+  first: UScrollerIndexRange;
+  last: UScrollerIndexRange;
+}
+
+export interface UScrollerRenderedRange {
+  first: UScrollerIndexRange;
+  last: UScrollerIndexRange;
+  viewport: {
+    first: UScrollerIndexRange;
+    last: UScrollerIndexRange;
+  };
+}
+
+export interface UScrollerLazyLoadEvent {
+  first: number;
+  last: number;
 }
 
 @Component({
   standalone: true,
   selector: "u-scroller",
-  imports: [NgTemplateOutlet],
+  imports: [NgStyle, NgTemplateOutlet, UBind],
   template: `
     <div
       #element
-      [class]="cx('root')"
-      [attr.data-num-items-in-viewport]="numItemsInViewportComputed"
-      [attr.data-last]="last"
-      [attr.data-first]="first"
+      [attr.id]="id() ?? null"
+      [attr.tabindex]="tabindex()"
+      [class]="rootClass"
+      [ngStyle]="rootStyle"
+      [uBind]="ptm('root')"
+      [attr.data-num-items-in-viewport]="activeNumItemsInViewport"
+      [attr.data-last]="activeLast"
+      [attr.data-first]="activeFirst"
       [attr.aria-busy]="loading() ? 'true' : null"
-      (scroll)="onScroll()"
+      (scroll)="handleScroll($event)"
     >
-      @if (loading()) {
-        <div [class]="cx('loader')">
-          <span class="u-scroller-loading-icon"></span>
+      @if (showLoaderOverlay) {
+        <div
+          [class]="cx('loader', { hasLoaderTemplate: !!loaderTemplate })"
+          [uBind]="ptm('loader')"
+        >
+          @if (loaderTemplate) {
+            @for (idx of loaderIndices; track idx) {
+              <ng-container
+                *ngTemplateOutlet="
+                  loaderTemplate;
+                  context: { $implicit: getLoaderOptions(idx), options: getLoaderOptions(idx) }
+                "
+              ></ng-container>
+            }
+          } @else if (loadingIconTemplate) {
+            <ng-container *ngTemplateOutlet="loadingIconTemplate"></ng-container>
+          } @else {
+            <span [class]="cx('loadingIcon')" [uBind]="ptm('loadingIcon')"></span>
+          }
         </div>
       }
       <div
         data-u-scroller-content
-        [class]="cx('content')"
-        [style.height.px]="items().length * itemSize()"
+        [class]="cx('content', { loading: showLoaderOverlay })"
+        [ngStyle]="contentStyle"
+        [uBind]="ptm('content')"
       >
-        @if (contentTemplate) {
-          <ng-container
-            *ngTemplateOutlet="
-              contentTemplate;
-              context: {
-                $implicit: visibleItems(),
-                options: {
-                  getItemOptions: getItemOptions.bind(this),
-                  itemSize: itemSize(),
-                  loading: loading() ?? false,
-                },
-              }
-            "
-          ></ng-container>
-        } @else {
-          @for (item of visibleItems(); track item.index) {
-            <div data-u-scroller-item [class]="cx('item')" [style.top.px]="item.index * itemSize()">
-              {{ item.value }}
-            </div>
+        @if (!showLoaderOverlay) {
+          @if (contentTemplate) {
+            <ng-container
+              *ngTemplateOutlet="
+                contentTemplate;
+                context: {
+                  $implicit: visibleItems(),
+                  options: {
+                    getItemOptions: boundGetItemOptions,
+                    getLoaderOptions: boundGetLoaderOptions,
+                    itemSize: itemSize(),
+                    loading: loading() ?? false,
+                    columns: loadedColumns,
+                    contentStyle: contentStyle,
+                    spacerStyle: spacerStyle,
+                    vertical: isVertical,
+                    horizontal: isHorizontal,
+                    both: isBoth,
+                  },
+                }
+              "
+            ></ng-container>
+          } @else if (isBoth && !hasColumns) {
+            @for (row of visibleGridRows(); track trackItem(row.index, row.value)) {
+              <div
+                data-u-scroller-row
+                [class]="cx('row')"
+                [style.height.px]="resolvedItemSize.rows"
+                [uBind]="ptm('row')"
+              >
+                @for (cell of row.cells; track cell.index) {
+                  <div
+                    data-u-scroller-item
+                    [class]="cx('item')"
+                    [style.width.px]="resolvedItemSize.cols"
+                    [style.height.px]="resolvedItemSize.rows"
+                    [uBind]="ptm('item')"
+                  >
+                    {{ cell.value }}
+                  </div>
+                }
+              </div>
+            }
+          } @else {
+            @for (item of visibleItems(); track trackItem(item.index, item.value)) {
+              <div
+                data-u-scroller-item
+                [class]="cx('item')"
+                [ngStyle]="itemStyle"
+                [uBind]="ptm('item')"
+              >
+                {{ item.value }}
+              </div>
+            }
           }
         }
       </div>
+      @if (showSpacer()) {
+        <div [class]="cx('spacer')" [ngStyle]="spacerStyle" [uBind]="ptm('spacer')"></div>
+      }
     </div>
   `,
+  host: {
+    "[attr.id]": "null",
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
@@ -93,112 +196,502 @@ export class UScroller extends UBaseComponent implements AfterViewInit, OnDestro
   protected override readonly componentName = "scroller";
   protected override readonly styleModule = scrollerStyleModule;
 
+  id = input<string | undefined>(undefined);
+  style = input<Record<string, unknown> | null | undefined>(undefined);
+  styleClass = input<string | undefined>(undefined);
   items = input<unknown[]>([]);
-  itemSize = input(0);
+  itemSize = input<number | number[]>(0);
+  scrollHeight = input<string | undefined>(undefined);
+  scrollWidth = input<string | undefined>(undefined);
+  orientation = input<ScrollerOrientation>("vertical");
+  columns = input<unknown[] | undefined>(undefined);
   numToleratedItems = input<number | undefined>(undefined);
+  delay = input(0);
+  resizeDelay = input(10);
   loading = input<boolean | undefined>(undefined);
   disabled = input(false);
+  loaderDisabled = input(false);
+  showLoader = input(false);
+  showSpacer = input(true);
   lazy = input(false);
+  step = input(0);
+  appendOnly = input(false);
+  inline = input(false);
+  autoSize = input(false);
+  tabindex = input<number | undefined>(0);
+  trackBy = input<((index: number, item: unknown) => unknown) | undefined>(undefined);
 
-  onLazyLoad = output<{ first: number; last: number }>();
+  onLazyLoad = output<UScrollerLazyLoadEvent>();
+  onScroll = output<{ originalEvent: Event }>();
+  onScrollIndexChange = output<UScrollerRangeEvent>();
 
   @ViewChild("element") private elementRef!: ElementRef<HTMLElement>;
 
-  /**
-   * Optional consumer-supplied content template (e.g. `UTable` supplying its
-   * own `<table><tbody><tr><td>` markup instead of the built-in per-item
-   * `<div>` rendering), mirroring real PrimeNG's own
-   * `@ContentChild('content', {descendants: false})` + `ngTemplateOutlet`
-   * composition mechanism exactly (scroller.ts:450). `descendants: false` is
-   * load-bearing, not cosmetic: without it the query would match the first
-   * `#content` template anywhere in the projected subtree, including one
-   * belonging to a component a future consumer (e.g. `UTable`) nests inside
-   * its own projected content — silently capturing the wrong template. When
-   * absent, the built-in `@for` rendering runs unchanged.
-   */
   @ContentChild("content", { descendants: false })
   protected contentTemplate?: TemplateRef<UScrollerContentContext>;
+  @ContentChild("loader", { descendants: false })
+  protected loaderTemplate?: TemplateRef<UScrollerLoaderContext>;
+  @ContentChild("loadingicon", { descendants: false })
+  protected loadingIconTemplate?: TemplateRef<unknown>;
 
-  // Plain internal state per Global Constraints (no getter/setter, no
-  // Change output). `_contentSize` is a signal rather than a bare field
-  // specifically because this component is OnPush under Angular's
-  // zoneless/signal-based change detection: a plain field mutated from the
-  // ResizeObserver callback (an event outside Angular's tracked event/input
-  // sources) would never cause the view to be re-checked — signals are the
-  // documented mechanism (https://angular.dev/guide/zoneless) for notifying
-  // an OnPush view of state changes that don't originate from a template
-  // event or an @Input.
-  private readonly _contentSize = signal(0);
-  private _first = 0;
+  private readonly _contentHeight = signal(0);
+  private readonly _contentWidth = signal(0);
+  private readonly _firstRow = signal(0);
+  private readonly _firstCol = signal(0);
+  private readonly _dLoading = signal(false);
   private resizeObserver?: ResizeObserver;
+  private scrollTimeout?: ReturnType<typeof setTimeout>;
+  private resizeTimeout?: ReturnType<typeof setTimeout>;
+  private lastLazyRange?: { first: number; last: number };
+  private lastIndexRange?: { firstRow: number; lastRow: number; firstCol: number; lastCol: number };
+  private initialized = false;
+  private autoSizeDefaultWidth?: number;
+  private autoSizeDefaultHeight?: number;
+
+  protected readonly boundGetItemOptions = this.getItemOptions.bind(this);
+  protected readonly boundGetLoaderOptions = this.getLoaderOptions.bind(this);
+
+  constructor() {
+    super();
+    effect(() => {
+      const itemsLen = this.items().length;
+      const loading = this.loading();
+      const autoSize = this.autoSize();
+      if (this.initialized && autoSize && !loading && itemsLen > 0) {
+        untracked(() => this.scheduleAutoSize());
+      }
+    });
+    effect(() => {
+      if (this.loading() === false) untracked(() => this._dLoading.set(false));
+    });
+    effect(() => {
+      if (!this.autoSize() && this.autoSized) {
+        const el = this.elementRef.nativeElement;
+        el.style.width = this.scrollWidth() ?? "";
+        el.style.height = this.scrollHeight() ?? "";
+        this.autoSized = false;
+      }
+    });
+  }
+
+  private autoSized = false;
 
   ngAfterViewInit(): void {
-    // PrimeNG 21.1.9 scroller.ts:679-680 runs all view-init work only under
-    // isPlatformBrowser; ngAfterViewInit also runs during server rendering,
-    // where ResizeObserver and layout do not exist (GAP-080).
     if (!isPlatformBrowser(this.platformId)) return;
-    // Measures the root viewport element's offsetHeight — matching real
-    // PrimeNG's elementViewChild.nativeElement.offsetHeight measurement
-    // exactly (scroller.ts:854, pinned commit
-    // c493b1c6d9f7cdffbe1c4dc195493dd73d733593), not the inner content
-    // wrapper and not clientHeight.
-    this._contentSize.set(this.elementRef.nativeElement.offsetHeight);
+    this.initialized = true;
+    const el = this.elementRef.nativeElement;
+    this._contentHeight.set(el.offsetHeight);
+    this._contentWidth.set(el.offsetWidth);
+    this.autoSizeDefaultHeight = el.offsetHeight;
+    this.autoSizeDefaultWidth = el.offsetWidth;
+
     this.resizeObserver = new ResizeObserver(() => {
-      this._contentSize.set(this.elementRef.nativeElement.offsetHeight);
+      const delay = this.resizeDelay();
+      if (this.resizeTimeout) clearTimeout(this.resizeTimeout);
+      if ((this._contentHeight() === 0 && this._contentWidth() === 0) || delay <= 0) {
+        this.measureViewport();
+      } else {
+        this.resizeTimeout = setTimeout(() => this.measureViewport(), delay);
+      }
     });
-    this.resizeObserver.observe(this.elementRef.nativeElement);
+    this.resizeObserver.observe(el);
+
+    if (this.lazy()) {
+      this.emitLazyLoad(this.activeFirst, this.activeLast, true);
+    }
+    if (this.autoSize() && !this.loading()) {
+      this.scheduleAutoSize();
+    }
   }
 
   ngOnDestroy(): void {
     this.resizeObserver?.disconnect();
+    if (this.scrollTimeout) clearTimeout(this.scrollTimeout);
+    if (this.resizeTimeout) clearTimeout(this.resizeTimeout);
+  }
+
+  private measureViewport(): void {
+    const el = this.elementRef?.nativeElement;
+    if (!el) return;
+    const nextH = el.offsetHeight;
+    const nextW = el.offsetWidth;
+    if (nextH !== this._contentHeight()) this._contentHeight.set(nextH);
+    if (nextW !== this._contentWidth()) this._contentWidth.set(nextW);
+  }
+
+  private scheduleAutoSize(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    Promise.resolve().then(() => {
+      const el = this.elementRef?.nativeElement;
+      if (!el) return;
+      const content = el.querySelector<HTMLElement>("[data-u-scroller-content]");
+      if (!content) return;
+
+      const prevMinH = content.style.minHeight;
+      const prevMinW = content.style.minWidth;
+      const prevPos = content.style.position;
+      const prevContain = el.style.contain;
+
+      content.style.minHeight = "auto";
+      content.style.minWidth = "auto";
+      content.style.position = "relative";
+      el.style.contain = "none";
+
+      const measuredW = content.offsetWidth;
+      const measuredH = content.offsetHeight;
+
+      content.style.minHeight = prevMinH;
+      content.style.minWidth = prevMinW;
+      content.style.position = prevPos;
+      el.style.contain = prevContain;
+      this.autoSized = true;
+
+      if (this.isHorizontal || this.isBoth) {
+        const defaultW = this.autoSizeDefaultWidth ?? el.offsetWidth;
+        if (measuredW < defaultW) {
+          el.style.width = `${measuredW}px`;
+        } else if (this.scrollWidth()) {
+          el.style.width = this.scrollWidth()!;
+        } else if (defaultW) {
+          el.style.width = `${defaultW}px`;
+        }
+      }
+      if (this.isVertical || this.isBoth) {
+        const defaultH = this.autoSizeDefaultHeight ?? el.offsetHeight;
+        if (measuredH < defaultH) {
+          el.style.height = `${measuredH}px`;
+        } else if (this.scrollHeight()) {
+          el.style.height = this.scrollHeight()!;
+        } else if (defaultH) {
+          el.style.height = `${defaultH}px`;
+        }
+      }
+    });
   }
 
   scrollTo(options: ScrollToOptions): void {
     this.elementRef.nativeElement.scrollTo(options);
   }
 
-  scrollToIndex(index: number, behavior: ScrollBehavior = "auto"): void {
-    this.scrollTo({ top: index * this.itemSize(), behavior });
+  scrollToIndex(index: number | [number, number], behavior: ScrollBehavior = "auto"): void {
+    const sizes = this.resolvedItemSize;
+    if (this.isBoth && Array.isArray(index)) {
+      this.scrollTo({
+        top: index[0] * sizes.rows,
+        left: index[1] * sizes.cols,
+        behavior,
+      });
+      return;
+    }
+    const idx = Array.isArray(index) ? index[0] : index;
+    if (this.isHorizontal) {
+      this.scrollTo({ left: idx * sizes.cols, behavior });
+    } else {
+      this.scrollTo({ top: idx * sizes.rows, behavior });
+    }
   }
 
-  protected onScroll(): void {
-    const scrollTop = this.elementRef.nativeElement.scrollTop;
-    const newFirst = Math.floor(scrollTop / (this.itemSize() || 1));
-    if (newFirst !== this._first) {
-      this._first = newFirst;
-      if (this.lazy()) {
-        const first = this._first;
-        const last = this.last;
-        Promise.resolve().then(() => {
-          this.onLazyLoad.emit({ first, last });
+  scrollInView(
+    index: number | [number, number],
+    to?: "to-start" | "to-end",
+    behavior: ScrollBehavior = "auto"
+  ): void {
+    const sizes = this.resolvedItemSize;
+    if (this.isBoth && Array.isArray(index)) {
+      this.scrollTo({
+        top: calculateScrollInViewPosition(index[0], sizes.rows, this.numRowsInViewport, to),
+        left: calculateScrollInViewPosition(index[1], sizes.cols, this.numColsInViewport, to),
+        behavior,
+      });
+      return;
+    }
+    const idx = Array.isArray(index) ? index[0] : index;
+    if (this.isHorizontal) {
+      this.scrollTo({
+        left: calculateScrollInViewPosition(idx, sizes.cols, this.numColsInViewport, to),
+        behavior,
+      });
+    } else {
+      this.scrollTo({
+        top: calculateScrollInViewPosition(idx, sizes.rows, this.numRowsInViewport, to),
+        behavior,
+      });
+    }
+  }
+
+  getRenderedRange(): UScrollerRenderedRange {
+    const el = this.elementRef?.nativeElement;
+    const sizes = this.resolvedItemSize;
+    const vpFirstRow = Math.floor((el?.scrollTop ?? 0) / (sizes.rows || 1));
+    const vpLastRow = vpFirstRow + this.numRowsInViewport;
+    const vpFirstCol = Math.floor((el?.scrollLeft ?? 0) / (sizes.cols || 1));
+    const vpLastCol = vpFirstCol + this.numColsInViewport;
+    if (this.isBoth) {
+      return {
+        first: { rows: this._firstRow(), cols: this._firstCol() },
+        last: { rows: this.lastRow, cols: this.lastCol },
+        viewport: {
+          first: { rows: vpFirstRow, cols: vpFirstCol },
+          last: { rows: vpLastRow, cols: vpLastCol },
+        },
+      };
+    }
+    return {
+      first: this.activeFirst,
+      last: this.activeLast,
+      viewport: {
+        first: this.isHorizontal ? vpFirstCol : vpFirstRow,
+        last: this.isHorizontal ? vpLastCol : vpLastRow,
+      },
+    };
+  }
+
+  protected handleScroll(event: Event): void {
+    this.onScroll.emit({ originalEvent: event });
+    const delay = this.delay();
+    if (delay > 0) {
+      if (this.showLoader() && !this.loaderDisabled() && this.isNewPosition()) {
+        this._dLoading.set(true);
+      }
+      if (this.scrollTimeout) clearTimeout(this.scrollTimeout);
+      this.scrollTimeout = setTimeout(() => {
+        this.updateScrollRange();
+        this._dLoading.set(false);
+      }, delay);
+    } else {
+      this.updateScrollRange();
+    }
+  }
+
+  private isNewPosition(): boolean {
+    const el = this.elementRef.nativeElement;
+    const sizes = this.resolvedItemSize;
+    const row = this.isHorizontal ? 0 : Math.floor(el.scrollTop / (sizes.rows || 1));
+    const col = this.isVertical ? 0 : Math.floor(el.scrollLeft / (sizes.cols || 1));
+    return this.appendOnly()
+      ? row > this._firstRow() || col > this._firstCol()
+      : row !== this._firstRow() || col !== this._firstCol();
+  }
+
+  /** Returns true when the new position requested another lazy page. */
+  private updateScrollRange(): boolean {
+    const el = this.elementRef?.nativeElement;
+    if (!el) return false;
+    const sizes = this.resolvedItemSize;
+    const rawFirstRow = this.isHorizontal ? 0 : Math.floor(el.scrollTop / (sizes.rows || 1));
+    const rawFirstCol = this.isVertical ? 0 : Math.floor(el.scrollLeft / (sizes.cols || 1));
+    const nextFirstRow = this.appendOnly() ? Math.max(this._firstRow(), rawFirstRow) : rawFirstRow;
+    const nextFirstCol = this.appendOnly() ? Math.max(this._firstCol(), rawFirstCol) : rawFirstCol;
+
+    const changed = nextFirstRow !== this._firstRow() || nextFirstCol !== this._firstCol();
+    if (!changed) return false;
+
+    this._firstRow.set(nextFirstRow);
+    this._firstCol.set(nextFirstCol);
+
+    const lastRow = this.lastRow;
+    const lastCol = this.lastCol;
+    const prev = this.lastIndexRange;
+    if (
+      !prev ||
+      prev.firstRow !== nextFirstRow ||
+      prev.lastRow !== lastRow ||
+      prev.firstCol !== nextFirstCol ||
+      prev.lastCol !== lastCol
+    ) {
+      this.lastIndexRange = { firstRow: nextFirstRow, lastRow, firstCol: nextFirstCol, lastCol };
+      if (this.isBoth) {
+        this.onScrollIndexChange.emit({
+          first: { rows: nextFirstRow, cols: nextFirstCol },
+          last: { rows: lastRow, cols: lastCol },
+        });
+      } else {
+        this.onScrollIndexChange.emit({
+          first: this.isHorizontal ? nextFirstCol : nextFirstRow,
+          last: this.isHorizontal ? lastCol : lastRow,
         });
       }
     }
+
+    return this.lazy() && this.emitLazyLoad(this.activeFirst, this.activeLast, false);
   }
 
-  protected get first(): number {
-    return this._first;
-  }
-
-  protected get numItemsInViewportComputed(): number {
-    return calculateNumItemsInViewport(this._contentSize(), this.itemSize());
-  }
-
-  protected get resolvedNumToleratedItems(): number {
-    const explicit = this.numToleratedItems();
-    if (explicit !== undefined) {
-      return explicit;
+  private emitLazyLoad(first: number, last: number, isInitial: boolean): boolean {
+    const liveCount = this.isHorizontal
+      ? (this.columns()?.length ?? this.items().length)
+      : this.items().length;
+    const range = calculateLazyRange(first, last, liveCount, this.step());
+    if (
+      !isInitial &&
+      this.lastLazyRange &&
+      this.lastLazyRange.first === range.first &&
+      this.lastLazyRange.last === range.last
+    ) {
+      return false;
     }
-    return Math.ceil(this.numItemsInViewportComputed / 2);
+    this.lastLazyRange = range;
+    Promise.resolve().then(() => {
+      this.onLazyLoad.emit(range);
+    });
+    return true;
   }
 
-  protected get last(): number {
-    const rawLast = calculateLast(
-      this._first,
-      this.numItemsInViewportComputed,
-      this.resolvedNumToleratedItems
+  protected get isVertical(): boolean {
+    return this.orientation() === "vertical";
+  }
+
+  protected get isHorizontal(): boolean {
+    return this.orientation() === "horizontal";
+  }
+
+  protected get isBoth(): boolean {
+    return this.orientation() === "both";
+  }
+
+  protected get hasColumns(): boolean {
+    return Array.isArray(this.columns()) && this.columns()!.length > 0;
+  }
+
+  protected get resolvedItemSize(): { rows: number; cols: number } {
+    return resolveItemSize(this.itemSize(), this.orientation());
+  }
+
+  protected get numRowsInViewport(): number {
+    return calculateNumItemsInViewport(this._contentHeight(), this.resolvedItemSize.rows);
+  }
+
+  protected get numColsInViewport(): number {
+    return calculateNumItemsInViewport(this._contentWidth(), this.resolvedItemSize.cols);
+  }
+
+  protected get activeNumItemsInViewport(): number {
+    return this.isHorizontal ? this.numColsInViewport : this.numRowsInViewport;
+  }
+
+  protected get lastRow(): number {
+    const liveItems = this.items();
+    if (!liveItems) return 0;
+    const raw = calculateLast(
+      this._firstRow(),
+      this.numRowsInViewport,
+      this.numToleratedItems() ?? Math.ceil(this.numRowsInViewport / 2)
     );
-    return this.getLast(rawLast);
+    return Math.min(liveItems.length, raw);
+  }
+
+  protected get lastCol(): number {
+    const cols = this.columns();
+    const liveLen = cols
+      ? cols.length
+      : this.isBoth
+        ? Array.isArray(this.items()[0])
+          ? (this.items()[0] as unknown[]).length
+          : 0
+        : this.items().length;
+    const raw = calculateLast(
+      this._firstCol(),
+      this.numColsInViewport,
+      this.numToleratedItems() ?? Math.ceil(this.numColsInViewport / 2),
+      true
+    );
+    return Math.min(liveLen, raw);
+  }
+
+  protected get activeFirst(): number {
+    return this.isHorizontal ? this._firstCol() : this._firstRow();
+  }
+
+  protected get activeLast(): number {
+    return this.isHorizontal ? this.lastCol : this.lastRow;
+  }
+
+  protected get showLoaderOverlay(): boolean {
+    return (
+      !this.loaderDisabled() && this.showLoader() && Boolean(this.loading() || this._dLoading())
+    );
+  }
+
+  protected get loaderIndices(): number[] {
+    const count = Math.max(1, this.activeNumItemsInViewport || 1);
+    return Array.from({ length: count }, (_, i) => i);
+  }
+
+  protected get rootClass(): string {
+    const base = this.cx("root", { inline: this.inline(), orientation: this.orientation() });
+    return [base, this.styleClass()].filter(Boolean).join(" ");
+  }
+
+  protected get rootStyle(): Record<string, unknown> {
+    const styles: Record<string, unknown> = {};
+    if (this.scrollHeight() && (this.isVertical || this.isBoth)) {
+      styles["height"] = this.scrollHeight();
+    }
+    if (this.scrollWidth() && (this.isHorizontal || this.isBoth)) {
+      styles["width"] = this.scrollWidth();
+    }
+    return this.style() ? { ...styles, ...this.style() } : styles;
+  }
+
+  protected get contentStyle(): Record<string, string> {
+    if (this.disabled() || this.inline()) {
+      return {};
+    }
+    return {
+      transform: calculateContentTranslate(
+        { rows: this._firstRow(), cols: this._firstCol() },
+        this.resolvedItemSize,
+        this.orientation(),
+        this.appendOnly()
+      ),
+    };
+  }
+
+  protected get spacerStyle(): Record<string, string> {
+    if (this.disabled()) return {};
+    const sizes = this.resolvedItemSize;
+    const items = this.items();
+    const cols = this.columns();
+    const styles: Record<string, string> = {};
+    if (this.isVertical || this.isBoth) {
+      styles["height"] = `${items.length * sizes.rows}px`;
+    }
+    if (this.isHorizontal) {
+      const len = cols ? cols.length : items.length;
+      styles["width"] = `${len * sizes.cols}px`;
+    } else if (this.isBoth) {
+      const colLen = cols
+        ? cols.length
+        : Array.isArray(items[0])
+          ? (items[0] as unknown[]).length
+          : 0;
+      styles["width"] = `${colLen * sizes.cols}px`;
+    }
+    return styles;
+  }
+
+  protected get itemStyle(): Record<string, string> {
+    const sizes = this.resolvedItemSize;
+    const styles: Record<string, string> = {};
+    if (this.isVertical && sizes.rows) {
+      styles["height"] = `${sizes.rows}px`;
+    } else if (this.isHorizontal && sizes.cols) {
+      styles["width"] = `${sizes.cols}px`;
+    } else if (this.isBoth) {
+      if (sizes.rows) styles["height"] = `${sizes.rows}px`;
+      if (sizes.cols) styles["width"] = `${sizes.cols}px`;
+    }
+    return styles;
+  }
+
+  protected get loadedColumns(): unknown[] | undefined {
+    const cols = this.columns();
+    if (!cols) return undefined;
+    if (this.disabled()) return cols;
+    if (this.isHorizontal || this.isBoth) {
+      const start = this.appendOnly() ? 0 : this._firstCol();
+      return cols.slice(start, this.lastCol);
+    }
+    return cols;
   }
 
   protected visibleItems(): { index: number; value: unknown }[] {
@@ -206,30 +699,55 @@ export class UScroller extends UBaseComponent implements AfterViewInit, OnDestro
     if (this.disabled()) {
       return liveItems.map((value, index) => ({ index, value }));
     }
+    if (this.isHorizontal && this.hasColumns) {
+      return liveItems.map((value, index) => ({ index, value }));
+    }
+    const start = this.appendOnly() ? 0 : this.activeFirst;
+    const end = this.activeLast;
     const result: { index: number; value: unknown }[] = [];
-    for (let i = this._first; i < this.last; i++) {
-      result.push({ index: i, value: liveItems[i] });
+    for (let i = start; i < end; i++) {
+      const row = liveItems[i];
+      // Grid rows given to a content template carry only the loaded columns.
+      const value =
+        this.isBoth && !this.hasColumns && Array.isArray(row)
+          ? row.slice(this.appendOnly() ? 0 : this._firstCol(), this.lastCol)
+          : row;
+      result.push({ index: i, value });
     }
     return result;
   }
 
-  /**
-   * Per-item metadata dispatched to a consumer-supplied content template's
-   * `options.getItemOptions(index)`, mirroring real PrimeNG's own
-   * `getOptions(renderedIndex)` (`scroller.ts:1213-1224`). Real PrimeNG's
-   * `index` accounts for the windowed offset (`this.first + renderedIndex`);
-   * `visibleItems()` already returns absolute (not renderedIndex-relative)
-   * indices, so `index` here is used directly with no offset arithmetic.
-   */
-  protected getItemOptions(index: number): {
+  protected visibleGridRows(): {
     index: number;
-    count: number;
-    first: boolean;
-    last: boolean;
-    even: boolean;
-    odd: boolean;
-  } {
-    const count = this.items().length;
+    value: unknown;
+    cells: { index: number; value: unknown }[];
+  }[] {
+    const liveItems = this.items();
+    const rowStart = this.disabled() || this.appendOnly() ? 0 : this._firstRow();
+    const rowEnd = this.disabled() ? liveItems.length : this.lastRow;
+    const colStart = this.disabled() || this.appendOnly() ? 0 : this._firstCol();
+    const rows: { index: number; value: unknown; cells: { index: number; value: unknown }[] }[] =
+      [];
+    for (let r = rowStart; r < rowEnd; r++) {
+      const rowData = liveItems[r];
+      const cells: { index: number; value: unknown }[] = [];
+      if (Array.isArray(rowData)) {
+        const colEnd = this.disabled() ? rowData.length : Math.min(rowData.length, this.lastCol);
+        for (let c = colStart; c < colEnd; c++) {
+          cells.push({ index: c, value: rowData[c] });
+        }
+      }
+      rows.push({ index: r, value: rowData, cells });
+    }
+    return rows;
+  }
+
+  protected trackItem(index: number, value: unknown): unknown {
+    const fn = this.trackBy();
+    return fn ? fn(index, value) : index;
+  }
+
+  private createOptions(index: number, count: number): UScrollerItemOptions {
     return {
       index,
       count,
@@ -240,10 +758,14 @@ export class UScroller extends UBaseComponent implements AfterViewInit, OnDestro
     };
   }
 
-  private getLast(last = 0, isCols = false): number {
-    const liveItems = this.items();
-    if (!liveItems) return 0;
-    const liveLength = isCols ? liveItems.length : liveItems.length; // isCols branch unreachable in vertical-only scope (Global Constraints); kept for signature parity with the deferred horizontal/both follow-up
-    return Math.min(liveLength, last);
+  protected getItemOptions(index: number): UScrollerItemOptions {
+    return this.createOptions(index, this.items().length);
+  }
+
+  protected getLoaderOptions(index: number): UScrollerItemOptions {
+    return {
+      ...this.createOptions(index, this.loaderIndices.length),
+      ...(this.isBoth ? { numCols: this.numColsInViewport } : {}),
+    };
   }
 }

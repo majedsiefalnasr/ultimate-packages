@@ -1042,7 +1042,9 @@ export function UTable<T>({
                     onKeyDown={(event) => handleRowKeyDown(event, value as T)}
                     style={{
                       position: "absolute",
-                      top: getItemOptions(index).index * itemSize,
+                      top:
+                        getItemOptions(index).index *
+                        (Array.isArray(itemSize) ? (itemSize[0] ?? 0) : itemSize),
                       width: "100%",
                     }}
                   >

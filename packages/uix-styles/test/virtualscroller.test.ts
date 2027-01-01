@@ -11,4 +11,19 @@ describe("uix-styles virtualscroller", () => {
   it("uses dt() token references for themeable properties", () => {
     expect(style).toContain("dt('virtualscroller.loader.");
   });
+
+  it("includes shared structural layout selectors for ADR-082 consumers", () => {
+    for (const selector of [
+      ".u-scroller",
+      ".u-scroller-content",
+      ".u-scroller-spacer",
+      ".u-scroller-loader-mask",
+      ".u-scroller-content-loading",
+      ".u-scroller-inline .u-scroller-content",
+      ".u-scroller-horizontal > .u-scroller-content",
+      ".u-scroller-row",
+    ]) {
+      expect(style).toContain(selector);
+    }
+  });
 });
