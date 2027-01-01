@@ -185,7 +185,8 @@ export const BASE_SOURCES = [
 
 /** D4 — Spec §5.5 PX-B6: inline-role rules, exact text, after the D1 groups. */
 export const INLINE_ROLE = {
-  scrollpanel: [".u-scroll-panel{display: block;position: relative;}"],
+  // #344: display has zero specificity so a consumer class can replace it.
+  scrollpanel: [":where(.u-scroll-panel){display: block;}", ".u-scroll-panel{position: relative;}"],
 };
 
 /** D5 — Spec §5.5 PX-B9: the only retained Ultimate-only rules, exact text, last. */
@@ -205,9 +206,20 @@ export const BASE_EXCLUDED = [
   "@keyframes p-animate-overlay-mask-leave",
 ];
 
-/** Spec §5.6: the only unresolved references (both frameworks). */
-export const UNRESOLVED = {
-  scrollpanel: ["--u-scrollpanel-barfocus-ring-offset", "--u-scrollpanel-barfocus-ring-width"],
+/**
+ * #344: Ultimate's deliberate differences from the upstream D1 text, applied
+ * after selector mapping. Each `from` must match, so a stale entry fails.
+ */
+export const DEVIATIONS = {
+  scrollpanel: [
+    // Upstream names tokens that no preset defines.
+    ["scrollpanel.barfocus.ring.", "scrollpanel.bar.focus.ring."],
+    // A focused bar is shown, so its focus ring is visible.
+    [
+      ".u-scroll-panel:active .u-scroll-panel-bar{",
+      ".u-scroll-panel:active .u-scroll-panel-bar, .u-scroll-panel-bar:focus-visible{",
+    ],
+  ],
 };
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -233,6 +245,11 @@ export function expected(fw, key) {
     if (omitted[n]) d2.push({ n, tag: omitted[n], head: norm(g.head) });
     else d1.push({ n, text: norm(`${mapSelector(fw, key, g.head)}{${g.body}}`) });
   });
+  for (const [from, to] of DEVIATIONS[key] ?? []) {
+    if (!d1.some((r) => r.text.includes(from)))
+      throw new Error(`${fw}/${key}: stale deviation "${from}"`);
+    for (const r of d1) r.text = r.text.split(from).join(to);
+  }
   return { upstream: groups.length, d1, d2 };
 }
 
