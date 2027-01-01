@@ -324,4 +324,54 @@ describe("UStyleClass", () => {
 
     wrapper.unmount();
   });
+
+  describe("selector keywords", () => {
+    function clickHost(selector: string) {
+      const wrapper = mount(
+        {
+          data: () => ({ selector }),
+          template: `
+            <div>
+              <button v-style-class="{ selector, toggleClass: 'open' }">
+                <span id="first"></span>
+                <span id="second"></span>
+                <span id="last"></span>
+              </button>
+            </div>
+          `,
+        },
+        { global: { directives: { "style-class": UStyleClass } } }
+      );
+      (wrapper.find("button").element as HTMLButtonElement).click();
+      return wrapper;
+    }
+
+    const openIds = (wrapper: ReturnType<typeof clickHost>) =>
+      wrapper.findAll(".open").map((el) => el.element.id);
+
+    it.each([
+      ["@first", "first"],
+      ["@last", "last"],
+      ["@child", "first"],
+      ["@child[1]", "second"],
+    ])("resolves %s to the matching child of the host", (selector, id) => {
+      expect(openIds(clickHost(selector))).toEqual([id]);
+    });
+
+    it("does nothing when @child[n] is out of range", () => {
+      expect(openIds(clickHost("@child[9]"))).toEqual([]);
+    });
+
+    it("resolves body to the document body", () => {
+      clickHost("body");
+      expect(document.body.classList.contains("open")).toBe(true);
+      document.body.classList.remove("open");
+    });
+
+    it.each(["window", "document"])("ignores a click when the target is %s", (selector) => {
+      const wrapper = clickHost(selector);
+      expect(openIds(wrapper)).toEqual([]);
+      expect(document.documentElement.classList.contains("open")).toBe(false);
+    });
+  });
 });

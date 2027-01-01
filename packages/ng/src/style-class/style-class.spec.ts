@@ -387,4 +387,58 @@ describe("UStyleClass", () => {
       }
     );
   });
+
+  describe("selector keywords", () => {
+    @Component({
+      standalone: true,
+      imports: [UStyleClass],
+      template: `
+        <button [uStyleClass]="selector" toggleClass="open">
+          <span id="first"></span>
+          <span id="second"></span>
+          <span id="last"></span>
+        </button>
+      `,
+    })
+    class KeywordHost {
+      selector = "";
+    }
+
+    function clickHost(selector: string): HTMLElement {
+      const fixture = TestBed.createComponent(KeywordHost);
+      fixture.componentInstance.selector = selector;
+      fixture.detectChanges();
+      const root: HTMLElement = fixture.nativeElement;
+      root.querySelector("button")!.click();
+      return root;
+    }
+
+    const openIds = (root: HTMLElement) =>
+      Array.from(root.querySelectorAll(".open"), (el) => el.id);
+
+    it.each([
+      ["@first", "first"],
+      ["@last", "last"],
+      ["@child", "first"],
+      ["@child[1]", "second"],
+    ])("resolves %s to the matching child of the host", (selector, id) => {
+      expect(openIds(clickHost(selector))).toEqual([id]);
+    });
+
+    it("does nothing when @child[n] is out of range", () => {
+      expect(openIds(clickHost("@child[9]"))).toEqual([]);
+    });
+
+    it("resolves body to the document body", () => {
+      clickHost("body");
+      expect(document.body.classList.contains("open")).toBe(true);
+      document.body.classList.remove("open");
+    });
+
+    it.each(["window", "document"])("ignores a click when the target is %s", (selector) => {
+      const root = clickHost(selector);
+      expect(openIds(root)).toEqual([]);
+      expect(document.documentElement.classList.contains("open")).toBe(false);
+    });
+  });
 });
