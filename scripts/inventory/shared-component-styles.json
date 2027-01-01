@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "shared-component-styles-146",
-  "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "ownership": {
     "ticket": 146,
     "path": "scripts/inventory/package-coverage.json"
@@ -122,6 +122,10 @@
     {
       "id": "package.ultimate.uix-styles.colorpicker",
       "record": "uixstyles.colorpicker"
+    },
+    {
+      "id": "package.ultimate.uix-styles.steps",
+      "record": "uixstyles.steps"
     }
   ],
   "packages": [
@@ -240,6 +244,74 @@
         {
           "subpath": "./virtualscroller",
           "source": "packages/uix-styles/src/virtualscroller/index.ts"
+        },
+        {
+          "subpath": "./stepper",
+          "source": "packages/uix-styles/src/stepper/index.ts"
+        },
+        {
+          "subpath": "./message",
+          "source": "packages/uix-styles/src/message/index.ts"
+        },
+        {
+          "subpath": "./ripple",
+          "source": "packages/uix-styles/src/ripple/index.ts"
+        },
+        {
+          "subpath": "./steps",
+          "source": "packages/uix-styles/src/steps/index.ts"
+        },
+        {
+          "subpath": "./timeline",
+          "source": "packages/uix-styles/src/timeline/index.ts"
+        },
+        {
+          "subpath": "./imagecompare",
+          "source": "packages/uix-styles/src/imagecompare/index.ts"
+        },
+        {
+          "subpath": "./progressbar",
+          "source": "packages/uix-styles/src/progressbar/index.ts"
+        },
+        {
+          "subpath": "./divider",
+          "source": "packages/uix-styles/src/divider/index.ts"
+        },
+        {
+          "subpath": "./scrollpanel",
+          "source": "packages/uix-styles/src/scrollpanel/index.ts"
+        },
+        {
+          "subpath": "./skeleton",
+          "source": "packages/uix-styles/src/skeleton/index.ts"
+        },
+        {
+          "subpath": "./editor",
+          "source": "packages/uix-styles/src/editor/index.ts"
+        },
+        {
+          "subpath": "./organizationchart",
+          "source": "packages/uix-styles/src/organizationchart/index.ts"
+        },
+        {
+          "subpath": "./progressspinner",
+          "source": "packages/uix-styles/src/progressspinner/index.ts"
+        },
+        {
+          "subpath": "./splitter",
+          "source": "packages/uix-styles/src/splitter/index.ts"
+        },
+        {
+          "subpath": "./inplace",
+          "source": "packages/uix-styles/src/inplace/index.ts"
+        },
+        {
+          "subpath": "./terminal",
+          "source": "packages/uix-styles/src/terminal/index.ts"
+        },
+        {
+          "subpath": "./toast",
+          "source": "packages/uix-styles/src/toast/index.ts"
         }
       ]
     }
@@ -737,9 +809,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -783,9 +855,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -829,9 +901,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -941,9 +1013,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -987,9 +1059,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -1033,9 +1105,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -1079,9 +1151,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -1125,9 +1197,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -1171,9 +1243,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -1217,9 +1289,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -1230,8 +1302,8 @@
       "id": "uixstyles.virtualscroller",
       "name": "Virtual scroller styles",
       "framework": "shared",
-      "purpose": "Shared CSS for the virtual scroller loader.",
-      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/virtualscroller only (it is not re-exported from the package root). Only two selectors exist: .u-scroller-loader and .u-scroller-loading-icon, using virtualscroller.loader.* tokens. Scrolling behavior and table spacing belong to the consuming components.",
+      "purpose": "Shared CSS for virtual scroller layout, scrolling, and loader.",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with 5 embedded dt('...') design-token placeholders and no imports or runtime logic. It is available at the subpath @ultimate/uix-styles/virtualscroller only (it is not re-exported from the package root). Defines layout and scrolling selectors (.u-scroller, .u-scroller-content, .u-scroller-spacer, .u-scroller-loading > .u-scroller-content, .u-scroller-content-loading, .u-scroller-inline .u-scroller-content, .u-scroller-horizontal > .u-scroller-content, .u-scroller-row) plus loader selectors (.u-scroller-loader, .u-scroller-loader-mask, .u-scroller-loading-icon) using virtualscroller.loader.* tokens.",
       "files": ["packages/uix-styles/src/virtualscroller/index.ts"],
       "availability": "public",
       "exports": ["@ultimate/uix-styles/virtualscroller#style"],
@@ -1263,9 +1335,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -1309,9 +1381,9 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
@@ -1323,7 +1395,7 @@
       "name": "Shared styles package entry and type",
       "framework": "shared",
       "purpose": "The package root barrel and the shared StyleType alias, plus reconciliation of subpath entries against package exports and build configuration.",
-      "surface": "See [authored signatures and interpretation](README.md). src/index.ts re-exports the base module's style as the named root export base and re-exports everything from src/types.ts with a relative star re-export. src/types.ts declares `export type StyleType = string;`, a type contract (no runtime value) redefined locally instead of importing from another package; no module in this package currently imports it. Subpath reconciliation: packages/uix-styles/package.json declares 15 exports (the root plus ./avatar, ./base, ./badge, ./button, ./checkbox, ./dialog, ./floatlabel, ./inputnumber, ./inputtext, ./menu, ./paginator, ./table, ./tooltip, ./virtualscroller). packages/uix-styles/tsup.config.ts builds src/index.ts plus one entry per directory found under src, which yields the same 14 subpath entries by directory discovery. The two sets agree at the inspected revision. The root does not re-export any component style.",
+      "surface": "See [authored signatures and interpretation](README.md). src/index.ts re-exports the base module's style as the named root export base and re-exports everything from src/types.ts with a relative star re-export. src/types.ts declares `export type StyleType = string;`, a type contract (no runtime value) redefined locally instead of importing from another package; no module in this package currently imports it. Subpath reconciliation: packages/uix-styles/package.json declares 45 exports (root and 44 subpaths). packages/uix-styles/tsup.config.ts builds src/index.ts and one entry for every directory under src. The root does not re-export any component style.",
       "files": ["packages/uix-styles/src/index.ts", "packages/uix-styles/src/types.ts"],
       "availability": "public",
       "exports": ["@ultimate/uix-styles#StyleType", "@ultimate/uix-styles#base"],
@@ -1391,12 +1463,543 @@
         {
           "state": "verified",
           "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/shared-component-styles.json --out docs/inventory/shared-component-styles (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation passed twice with identical generated views: 14 source files, 14 named symbols, 14 root/subpath export identities, 13 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+          "output": "Scoped reconciliation passed twice with identical generated views: 46 source files, 46 named export identities, 45 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
           "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
           "run": "docs/inventory/shared-component-styles/pilot-run.json",
           "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.stepper",
+      "name": "Stepper styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for horizontal and vertical steppers in Angular, React and Vue (ADR-082).",
+      "surface": "See [authored signatures and interpretation](README.md). The subpath @ultimate/uix-styles/stepper exports the named string constant style. Its CSS template uses dt('stepper.…') placeholders for the header, focus ring, title, number, separators, panels and transition duration. The .u-step-list selector lays out horizontal headers. Vertical .u-step-item groups use a grid panel, content wrapper and a separator with an RTL offset. The final .u-step-panel[hidden] rule hides inactive panels even under the grid layout. React adds header position rules in its own style adapter.",
+      "files": ["packages/uix-styles/src/stepper/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/stepper#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/stepper/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/stepper/index.ts",
+          "contains": "dt('stepper.step.header.focus.ring.width')"
+        },
+        {
+          "path": "packages/uix-styles/src/stepper/index.ts",
+          "contains": ".u-step-item .u-step-panel{display: grid;"
+        },
+        {
+          "path": "packages/uix-styles/src/stepper/index.ts",
+          "contains": ".u-step-panel[hidden]{display: none;}"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The Angular, React and Vue Stepper adapters import this shared style (#271)."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory refresh checked source and generated views only. It does not verify rendered styles."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.message",
+      "name": "Message styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for the message component across Angular, React and Vue (ADR-082).",
+      "surface": "See [authored signatures and interpretation](README.md). The module exports one named string constant, style, a CSS template (/*css*/) with embedded dt('...') design-token placeholders and no imports or runtime logic. Available at the subpath @ultimate/uix-styles/message only. Selectors: .u-message, .u-message-content-wrapper, .u-message-content, .u-message-icon, .u-message-text, .u-message-close-button, .u-message-close-icon, severity modifiers, .u-message-enter-active, .u-message-leave-active, and @keyframes u-animate-message-enter/leave. Omits outlined, simple, sm and lg rules because current UMessage APIs do not expose size or variant.",
+      "files": ["packages/uix-styles/src/message/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/message#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/message/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/message/index.ts",
+          "contains": ".u-message-content-wrapper {"
+        },
+        {
+          "path": "packages/uix-styles/src/message/index.ts",
+          "contains": "@keyframes u-animate-message-enter"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation for Message styles is present and consumed by Angular, React and Vue message style modules (ticket #261)."
+        },
+        {
+          "state": "not-run",
+          "behavior": "This inventory update ran no product tests or browser checks. Test files under packages/uix-styles/test exist but their presence is not a passing result here."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.ripple",
+      "name": "Ripple styles",
+      "framework": "shared",
+      "purpose": "Shared CSS for the ripple host and ink.",
+      "surface": "The module exports one named string constant, style, with .u-ripple, .u-ink, .u-ink-active, .u-ripple-disabled .u-ink and @keyframes u-ripple; the ink background is the ripple.background token. Available at the subpath @ultimate/uix-styles/ripple.",
+      "files": ["packages/uix-styles/src/ripple/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/ripple#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/ripple/index.ts",
+          "contains": "@keyframes u-ripple"
+        }
+      ],
+      "relationships": [],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source implementation is present."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.steps",
+      "name": "Steps styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for Steps in Angular, React and Vue (ADR-082).",
+      "surface": "The @ultimate/uix-styles/steps subpath exports style, a CSS string. It lays out the step list, connectors, labels and numbers. The steps.* design tokens control the separator, link focus ring and active number and label colors.",
+      "files": ["packages/uix-styles/src/steps/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/steps#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/steps/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/steps/index.ts",
+          "contains": "dt('steps.separator.background')"
+        },
+        {
+          "path": "packages/uix-styles/src/steps/index.ts",
+          "contains": ".u-steps-item-active .u-steps-item-number"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The three Steps style modules import the shared CSS from @ultimate/uix-styles/steps."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.timeline",
+      "name": "Timeline styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for vertical and horizontal timelines in Angular, React and Vue (ADR-082).",
+      "surface": "See [authored signatures and interpretation](README.md). The subpath @ultimate/uix-styles/timeline exports the named string constant style. Its CSS template uses dt('timeline.…') placeholders for the event height, marker, connector and content padding, and covers the left, right, top, bottom and alternate alignments in both layouts.",
+      "files": ["packages/uix-styles/src/timeline/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/timeline#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/timeline/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/timeline/index.ts",
+          "contains": "dt('timeline.event.marker.size')"
+        },
+        {
+          "path": "packages/uix-styles/src/timeline/index.ts",
+          "contains": ".u-timeline-bottom .u-timeline-event{flex-direction: column-reverse;}"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The Angular, React and Vue Timeline style modules import this shared style (#275)."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.imagecompare",
+      "name": "ImageCompare styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for ImageCompare.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/imagecompare only; exports the named string constant style with no imports or runtime logic. Covers .u-image-compare, .u-image-compare-slider (with hover and focus-visible rules), and RTL :dir() support using 15 imagecompare.* dt('...') placeholders.",
+      "files": ["packages/uix-styles/src/imagecompare/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/imagecompare#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/imagecompare/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/imagecompare/index.ts",
+          "contains": ".u-image-compare"
+        },
+        {
+          "path": "packages/uix-styles/src/imagecompare/index.ts",
+          "contains": "dt('imagecompare.handle.size')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.progressbar",
+      "name": "ProgressBar styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for ProgressBar.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/progressbar only; exports the named string constant style with no imports or runtime logic. Covers .u-progress-bar, .u-progress-bar-value, .u-progress-bar-label, and .u-progress-bar-indeterminate with @keyframes u-progressbar-indeterminate-anim and u-progressbar-indeterminate-anim-short using 7 progressbar.* dt('...') placeholders.",
+      "files": ["packages/uix-styles/src/progressbar/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/progressbar#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/progressbar/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/progressbar/index.ts",
+          "contains": ".u-progress-bar"
+        },
+        {
+          "path": "packages/uix-styles/src/progressbar/index.ts",
+          "contains": "dt('progressbar.height')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.divider",
+      "name": "Divider styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for Divider.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/divider only; exports the named string constant style with no imports or runtime logic. Covers .u-divider, .u-divider-horizontal, .u-divider-vertical, .u-divider-content, line-style modifiers (.u-divider-solid, .u-divider-dashed, .u-divider-dotted), alignment modifiers (.u-divider-left, .u-divider-right), and :dir() support using 9 divider.* dt('...') placeholders.",
+      "files": ["packages/uix-styles/src/divider/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/divider#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/divider/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/divider/index.ts",
+          "contains": ".u-divider-horizontal"
+        },
+        {
+          "path": "packages/uix-styles/src/divider/index.ts",
+          "contains": "dt('divider.horizontal.margin')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.scrollpanel",
+      "name": "ScrollPanel styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for ScrollPanel.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/scrollpanel only; exports the named string constant style with no imports or runtime logic. Covers .u-scroll-panel, .u-scroll-panel-content-container, .u-scroll-panel-content, and .u-scroll-panel-bar (-x, -y, -hidden, -grabbed) using 9 scrollpanel.* dt('...') placeholders. Source defect observed: scrollpanel.barfocus.ring.width and scrollpanel.barfocus.ring.offset omit the dot between bar and focus (unlike the other three scrollpanel.bar.focus.ring.* placeholders).",
+      "files": ["packages/uix-styles/src/scrollpanel/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/scrollpanel#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/scrollpanel/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/scrollpanel/index.ts",
+          "contains": ".u-scroll-panel-content-container"
+        },
+        {
+          "path": "packages/uix-styles/src/scrollpanel/index.ts",
+          "contains": "dt('scrollpanel.bar.size')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.skeleton",
+      "name": "Skeleton styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for Skeleton.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/skeleton only; exports the named string constant style with no imports or runtime logic. Covers .u-skeleton, .u-skeleton-wave, and .u-skeleton-circle with @keyframes u-skeleton-animation and u-skeleton-animation-rtl using 3 skeleton.* dt('...') placeholders.",
+      "files": ["packages/uix-styles/src/skeleton/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/skeleton#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/skeleton/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/skeleton/index.ts",
+          "contains": ".u-skeleton"
+        },
+        {
+          "path": "packages/uix-styles/src/skeleton/index.ts",
+          "contains": "dt('skeleton.background')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.editor",
+      "name": "Editor styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for Editor (ProseMirror / Tiptap).",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/editor only; exports the named string constant style with no imports or runtime logic. Covers .u-editor, .u-editor-toolbar, .u-editor-formats, .u-editor-toolbar-button, .u-editor-toolbar-select, .u-editor-toolbar-color, .u-editor-input-bar, .u-editor-input-field, .u-editor-content, .u-editor-readonly, and ProseMirror content selectors (.ProseMirror, .is-editor-empty) using 30 dt('...') calls across 12 unique editor.* tokens.",
+      "files": ["packages/uix-styles/src/editor/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/editor#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/editor/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/editor/index.ts",
+          "contains": ".u-editor"
+        },
+        {
+          "path": "packages/uix-styles/src/editor/index.ts",
+          "contains": "dt('editor.toolbar.background')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.organizationchart",
+      "name": "OrganizationChart styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for OrganizationChart.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/organizationchart only; exports the named string constant style with no imports or runtime logic. Covers .u-organization-chart, .u-organization-chart-node, .u-organization-chart-node-content, and .u-organization-chart-children (plus toggleable, selected, toggle button, and connector rules) using organizationchart.* dt('...') placeholders.",
+      "files": ["packages/uix-styles/src/organizationchart/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/organizationchart#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/organizationchart/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/organizationchart/index.ts",
+          "contains": ".u-organization-chart-node-content"
+        },
+        {
+          "path": "packages/uix-styles/src/organizationchart/index.ts",
+          "contains": "dt('organizationchart.node.border.color')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.progressspinner",
+      "name": "ProgressSpinner styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for ProgressSpinner.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/progressspinner only; exports the named string constant style with no imports or runtime logic. Covers .u-progress-spinner, .u-progress-spinner-spin, and .u-progress-spinner-circle with @keyframes u-progressspinner-rotate, u-progressspinner-dash, and u-progressspinner-color using 4 progressspinner.* (colorOne through colorFour) dt('...') placeholders.",
+      "files": ["packages/uix-styles/src/progressspinner/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/progressspinner#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/progressspinner/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/progressspinner/index.ts",
+          "contains": ".u-progress-spinner"
+        },
+        {
+          "path": "packages/uix-styles/src/progressspinner/index.ts",
+          "contains": "dt('progressspinner.colorOne')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.splitter",
+      "name": "Splitter styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for Splitter.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/splitter only; exports the named string constant style with no imports or runtime logic. Covers .u-splitter, .u-splitter-horizontal, .u-splitter-vertical, .u-splitter-gutter, .u-splitter-gutter-handle, .u-splitter-panel, and .u-splitter-panel-nested using splitter.* and border.radius.md dt('...') placeholders.",
+      "files": ["packages/uix-styles/src/splitter/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/splitter#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/splitter/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/splitter/index.ts",
+          "contains": ".u-splitter"
+        },
+        {
+          "path": "packages/uix-styles/src/splitter/index.ts",
+          "contains": "dt('splitter.border.color')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.inplace",
+      "name": "Inplace styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for Inplace.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/inplace only; exports the named string constant style with no imports or runtime logic. Covers .u-inplace-display (with hover and focus-visible rules) and .u-inplace-content using inplace.* and disabled.opacity dt('...') placeholders.",
+      "files": ["packages/uix-styles/src/inplace/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/inplace#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/inplace/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/inplace/index.ts",
+          "contains": ".u-inplace-display"
+        },
+        {
+          "path": "packages/uix-styles/src/inplace/index.ts",
+          "contains": "dt('disabled.opacity')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.terminal",
+      "name": "Terminal styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for Terminal.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/terminal only; exports the named string constant style with no imports or runtime logic. Covers .u-terminal, .u-terminal-prompt, .u-terminal-prompt-value, .u-terminal-prompt-label, .u-terminal-command-response, .u-terminal-welcome-message, and .u-terminal-command using 8 terminal.* dt('...') placeholders.",
+      "files": ["packages/uix-styles/src/terminal/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/terminal#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/terminal/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/terminal/index.ts",
+          "contains": ".u-terminal"
+        },
+        {
+          "path": "packages/uix-styles/src/terminal/index.ts",
+          "contains": "dt('terminal.height')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
+        }
+      ]
+    },
+    {
+      "id": "uixstyles.toast",
+      "name": "Toast styles",
+      "framework": "shared",
+      "purpose": "Shared structural CSS for Toast.",
+      "surface": "See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/toast only; exports the named string constant style with no imports or runtime logic. Covers .u-toast, message layout parts (.u-toast-message, -content, -text, -summary, -detail, -close-button), all 6 severity modifiers (info, success, warn, error, secondary, contrast), positioning classes (top/bottom left/right/center, center), enter/leave animations (@keyframes u-animate-toast-enter and u-animate-toast-leave), and :dir() support using toast.* and focus.ring.* dt('...') placeholders.",
+      "files": ["packages/uix-styles/src/toast/index.ts"],
+      "availability": "public",
+      "exports": ["@ultimate/uix-styles/toast#style"],
+      "evidence": [
+        {
+          "path": "packages/uix-styles/src/toast/index.ts",
+          "contains": "export const style = /*css*/ `"
+        },
+        {
+          "path": "packages/uix-styles/src/toast/index.ts",
+          "contains": ".u-toast"
+        },
+        {
+          "path": "packages/uix-styles/src/toast/index.ts",
+          "contains": "dt('toast.width')"
+        }
+      ],
+      "relationships": ["uixstyles.root", "package.ultimate.uix-styled.root"],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "The style constant is implemented in source; product behavior was not tested."
         }
       ]
     }

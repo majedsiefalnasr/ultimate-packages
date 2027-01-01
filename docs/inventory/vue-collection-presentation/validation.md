@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-collection-presentation; source revision: 3864a1d23b5ef0c5601ff740c104fdec4584d14d
+Scope: vue-collection-presentation; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -13,3 +13,7 @@ package.ultimate.themes.presets: ticket-151: Detailed inventory remains owned by
 package.ultimate.uix-data.root: ticket-147: Detailed inventory remains owned by [#147](https://github.com/majedsiefalnasr/ultimate-packages/issues/147). Reconciled identity: [package index](../packages/packages.md); source relationship does not assert external-ticket completion.
 package.ultimate.vue.paginator: ticket-133: External reconciled identity already inventoried by the completed [#133](https://github.com/majedsiefalnasr/ultimate-packages/issues/133) scope; this batch describes its source relationship without completing the owning ticket.
 package.ultimate.vue.listbox: ticket-118: External reconciled identity already inventoried by the completed [#118](https://github.com/majedsiefalnasr/ultimate-packages/issues/118) scope; this batch describes its source relationship without completing the owning ticket.
+package.ultimate.component-metadata.records: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.organizationchart: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.timeline: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-utils.root: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

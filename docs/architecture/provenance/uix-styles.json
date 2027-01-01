@@ -57,7 +57,7 @@
     "originalPath": ".vendor-extracted/uix-styles-components/src/virtualscroller/index.ts",
     "ultimateDestination": "packages/uix-styles/src/virtualscroller/index.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 virtualscroller module (loader mask/icon dt() token references only \u2014 upstream's virtualscroller style module has no structural/layout CSS of its own, unlike badge/button/checkbox/dialog/menu/tooltip); .p-virtualscroller-loader/.p-virtualscroller-loading-icon class-name string literals renamed to .u-scroller-loader/.u-scroller-loading-icon to match Phase 2's Ultimate namespace decision. Consumed by all three frameworks' scroller-style.ts modules (packages/ng, packages/react, packages/vue) via ${virtualscrollerStyle} interpolation."
+    "modificationDescription": "Directly ported from the extracted @primeuix/styles@2.0.3 virtualscroller module (loader mask/icon dt() token references only \u2014 upstream's virtualscroller style module has no structural/layout CSS of its own, unlike badge/button/checkbox/dialog/menu/tooltip); .p-virtualscroller-loader/.p-virtualscroller-loading-icon class-name string literals renamed to .u-scroller-loader/.u-scroller-loading-icon to match Phase 2's Ultimate namespace decision. Consumed by all three frameworks' scroller-style.ts modules (packages/ng, packages/react, packages/vue) via ${virtualscrollerStyle} interpolation. Ticket #278 (spec #167, ADR-082): COPY (adapted) \u2014 moved the shared structural layout CSS (.u-scroller, .u-scroller-content, .u-scroller-spacer, .u-scroller-loader, .u-scroller-loader-mask, .u-scroller-content-loading, .u-scroller-inline, .u-scroller-horizontal, .u-scroller-row) from the three framework scroller-style.ts files into this shared module."
   },
   {
     "originalPath": ".vendor-extracted/uix-styles-components/src/paginator/index.ts",
@@ -172,5 +172,131 @@
     "ultimateDestination": "packages/uix-styles/src/tag/index.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "Ported from the tag module of @primeuix/styles@2.0.3; .p-tag* class-name string literals renamed to .u-tag* to match the Ultimate namespace. Declarations are upstream's. Shared by the Angular, React and Vue tag style modules (ADR-082, #204)."
+  },
+  {
+    "originalPath": "package/dist/imagecompare/index.mjs",
+    "ultimateDestination": "packages/uix-styles/src/imagecompare/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY of the 12 upstream ImageCompare CSS groups from package/dist/imagecompare/index.mjs with the approved GAP-064 G3-E E-1 selector mapping (packages/themes/test/utils/g3e-port.mjs), plus Ultimate-authored D5 absolute span positioning. Ticket #258 consolidates these groups per ADR-082; the Angular E1-V2 C1 positioning override stays in the Angular adapter. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "src/divider/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/divider/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 divider rules with selectors adapted to Ultimate's DOM (GAP-064 G3-B mapping, packages/themes/test/utils/g3b-port.mjs). Shared by the three divider style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\"."
+  },
+  {
+    "originalPath": "src/inplace/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/inplace/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 inplace rules with selectors adapted to Ultimate's DOM (GAP-064 G3-B mapping, packages/themes/test/utils/g3b-port.mjs). Shared by the three inplace style modules (ADR-082, ADR-112). Evidence: docs/architecture/PROVENANCE.md, \"Inplace (#259)\"."
+  },
+  {
+    "originalPath": "package/dist/editor/index.mjs",
+    "ultimateDestination": "packages/uix-styles/src/editor/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Source class COPY (ADR-064, ambiguity rule). Retains upstream's design-token declarations for the toolbar and content surfaces, renamed from p-editor to u-editor; the Quill (.ql-*) rules are not ported and the toolbar button, select, color, input bar and ProseMirror rules are Ultimate-authored. Source classification evidence: docs/architecture/research/phase4/batch7/editor-255-source-classification.md."
+  },
+  {
+    "originalPath": "src/message/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/message/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 message rules with selectors and keyframes adapted to Ultimate's u- prefix, including content-wrapper, close-icon, and enter/leave transitions. Shared by Angular, React, and Vue message style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "package/dist/ripple/index.mjs",
+    "ultimateDestination": "packages/uix-styles/src/ripple/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Adapts @primeuix/styles 2.0.3 ripple rules to u-* selectors and shared animation name, retaining pointer-events none (#267, ADR-074, ADR-082). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/ripple/style/ripplestyle.ts",
+    "ultimateDestination": "packages/uix-styles/src/ripple/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Retains PrimeNG 21.1.9 host overflow/positioning, disabled ink rule and keyframe declarations with renamed selectors and animation (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "src/organizationchart/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/organizationchart/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 organizationchart node and toggle-button rules with adapted selectors, plus Ultimate's flex layout and token connectors (#264). Shared by the React and Vue style modules (ADR-082)."
+  },
+  {
+    "originalPath": "src/progressspinner/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/progressspinner/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles@2.0.3 progressspinner rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping) and camelCase Aura dt() keys. Shared by the Angular, React and Vue progress-spinner style modules (ADR-082, #266). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressbar/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/progressbar/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 progressbar rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs). Shared by the three progress bar style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/scrollpanel/style/scrollpanelstyle.ts",
+    "ultimateDestination": "packages/uix-styles/src/scrollpanel/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeNG 21.1.9 ScrollPanel structural selectors adapted and combined into the shared module; root display follows ScrollPanelStyle. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "components/lib/scrollpanel/ScrollPanelBase.js",
+    "ultimateDestination": "packages/uix-styles/src/scrollpanel/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeReact 10.9.9 ScrollPanelBase layout declarations adapted and combined into the shared module; Ultimate's former local colour is replaced by scrollpanel design tokens. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/scrollpanel/style/ScrollPanelStyle.js",
+    "ultimateDestination": "packages/uix-styles/src/scrollpanel/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeVue 4.5.5 ScrollPanel structural declarations adapted and combined into the shared module. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "src/scrollpanel/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/scrollpanel/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 ScrollPanel structural rules; selectors are adapted to Ultimate DOM classes and combined with the framework-specific pinned ScrollPanel rules recorded below. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "src/steps/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/steps/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 steps rules with selectors adapted to Ultimate's DOM (GAP-064 G3-C1 mapping, packages/themes/test/utils/g3c1-port.mjs; exceptions PX-C1, PX-C2, FX-C4). Shared by the three steps style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Steps source disclosure\"."
+  },
+  {
+    "originalPath": "src/skeleton/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/skeleton/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, #269). @primeuix/styles 2.0.3 skeleton rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs). Shared by the three skeleton style modules (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+  },
+  {
+    "originalPath": "src/splitter/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/splitter/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). @primeuix/styles 2.0.3 splitter rules with selectors adapted to Ultimate's DOM. Shared by the three splitter style modules (ADR-082, ADR-117). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Splitter source disclosure\"."
+  },
+  {
+    "originalPath": "src/stepper/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/stepper/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Adapted from checksum-verified @primeuix/styles 2.0.3 Stepper CSS: selectors and tokens are mapped to Ultimate's u- and dt() names and aligned to Ultimate framework markup. Shared by Angular, React and Vue per ADR-082. Source comparison is documented in docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "src/terminal/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/terminal/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #274. @primeuix/styles 2.0.3 terminal rules with selectors adapted to Ultimate's DOM (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs; PX-A5 retained rules). Shared by Angular, React and Vue per ADR-082. Source comparison is documented in docs/architecture/PROVENANCE.md, \"Terminal (#274)\"."
+  },
+  {
+    "originalPath": "src/toast/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/toast/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #276. Adapted from @primeuix/styles 2.0.3 Toast CSS: selectors, tokens, and enter/leave keyframes are mapped to Ultimate's u- and dt() names and shared by Angular, React and Vue per ADR-082. Source comparison is documented in docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
+  },
+  {
+    "originalPath": "src/timeline/index.ts",
+    "ultimateDestination": "packages/uix-styles/src/timeline/index.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #275. @primeuix/styles 2.0.3 timeline rules (all 30, including left/right/alternate/bottom alignment) with selectors and tokens mapped to Ultimate's u- and dt() names. Shared by Angular, React and Vue per ADR-082. Source comparison is documented in docs/architecture/PROVENANCE.md, \"Timeline (#275)\"."
   }
 ]

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "angular-disclosure-steps",
-  "revision": "fcd2e02d28e0b9a678262d4731bb7ae31732d574",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/ng",
@@ -73,12 +73,32 @@
       "reason": "Supporting Storybook usage example; not a runtime export."
     },
     {
+      "path": "packages/ng/src/steps/steps-gaps.spec.ts",
+      "reason": "Supporting behavioral test source; presence is not execution evidence."
+    },
+    {
       "path": "packages/ng/src/steps/steps.spec.ts",
       "reason": "Supporting behavioral test source; presence is not execution evidence."
     },
     {
       "path": "packages/ng/src/steps/steps.stories.ts",
       "reason": "Supporting Storybook usage example; not a runtime export."
+    },
+    {
+      "path": "packages/ng/src/accordion/accordion.api.mdx",
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/tabs/tabs.api.mdx",
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/stepper/stepper.api.mdx",
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/steps/steps.api.mdx",
+      "reason": "API documentation generated from @ultimate/component-metadata; not exported runtime API."
     }
   ],
   "pending": [
@@ -96,6 +116,36 @@
       "id": "package.ultimate.themes.presets",
       "batch": "ticket-151",
       "reason": "External reconciled identity; this batch describes its source relationship without completing the owning ticket."
+    },
+    {
+      "id": "package.ultimate.uix-styles.steps",
+      "batch": "ticket-146",
+      "reason": "The Steps style adapter imports the shared structural CSS."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "ticket-153",
+      "reason": "The component metadata registry includes the Steps API record."
+    },
+    {
+      "id": "uixstyles.stepper",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.ng-core.bind",
+      "batch": "ticket-148",
+      "reason": "Imported by this family; detailed inventory belongs to the owning ticket."
+    },
+    {
+      "id": "package.ultimate.uix-motion.root",
+      "batch": "ticket-147",
+      "reason": "Imported by this family; detailed inventory belongs to the owning ticket."
+    },
+    {
+      "id": "package.ultimate.uix-utils.root",
+      "batch": "ticket-157",
+      "reason": "Imported by this family; detailed inventory belongs to the owning ticket."
     }
   ],
   "ownership": {
@@ -127,7 +177,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Data-model-driven collapsible panel disclosure with one shared content template.",
-      "surface": "Selector u-accordion; one standalone UAccordion, not separate panel/header/content components. Public UAccordionPanel has required value: string | number, header?: string, disabled?: boolean; UAccordionTabEvent has originalEvent?: Event and index: string | number (the panel value, not positional index); UAccordionContentContext has $implicit: UAccordionPanel. Inputs panels: UAccordionPanel[] = [], multiple=false (booleanAttribute), value: string | number | (string | number)[] | undefined. Outputs valueChange of that same value union and onOpen/onClose: UAccordionTabEvent. ContentChild panelContent uses descendants:false and TemplateRef<UAccordionContentContext>, instantiated only for active panels. internalValue is fallback when value() is nullish; clicks update internal state and emit even with external value supplied. Multiple mode starts from an array or [], single mode toggles matching value to undefined. Disabled headers ignore interaction; click/Enter/Space toggle and preventDefault; headers expose role=button, aria-expanded/disabled and native Tab order, not arrow-key roving. AccordionClassesParams (active?/disabled?) and accordionStyleModule are source-only exports, absent from family barrel. All owned components extend UBaseComponent; inherited dt?: Record<string,unknown> and unstyled?: boolean inputs exist. Base ngOnInit registers theme variables and local structural CSS under componentName=accordion; local dt() token CSS and Aura accordion registration establish an indirect theme relationship, not a direct themes import or rendered-theme proof. No direct UIX style import, owned factories, base classes, hooks, separate directives or dedicated component-metadata record were found. No metadata relationship is inferred from names. Consumer availability: @ultimate/ng#UAccordion, @ultimate/ng/accordion#UAccordion, @ultimate/ng#UAccordionPanel, @ultimate/ng/accordion#UAccordionPanel, @ultimate/ng#UAccordionTabEvent, @ultimate/ng/accordion#UAccordionTabEvent, @ultimate/ng#UAccordionContentContext, @ultimate/ng/accordion#UAccordionContentContext. Manifest dist targets declare consumer entries, not verified publication/build artifacts. All remaining local css/classes constants, signals, DI references, DOM handlers and private/protected helpers in owned files belong to this family, not independent public products. Prime source comments are neutral provenance references only.",
+      "surface": "Selector u-accordion; one standalone UAccordion, not separate panel/header/content components. Public UAccordionPanel has required value: string | number, header?: string, disabled?: boolean; UAccordionTabEvent has originalEvent?: Event and index: string | number (the panel value, not positional index); UAccordionContentContext has $implicit: UAccordionPanel. Inputs panels: UAccordionPanel[] = [], multiple=false (booleanAttribute), value: string | number | (string | number)[] | undefined. Outputs valueChange of that same value union and onOpen/onClose: UAccordionTabEvent. ContentChild panelContent uses descendants:false and TemplateRef<UAccordionContentContext>, instantiated only for active panels. internalValue is fallback when value() is nullish; clicks update internal state and emit even with external value supplied. Multiple mode starts from an array or [], single mode toggles matching value to undefined. Disabled headers ignore interaction; click/Enter/Space toggle and preventDefault; headers expose role=button, aria-expanded/disabled and native Tab order, not arrow-key roving. AccordionClassesParams (active?/disabled?) and accordionStyleModule are source-only exports, absent from family barrel. All owned components inherit dt, unstyled, pt and ptOptions from UBaseComponent. Instance/global unstyled skips theme and component CSS registration and cx() classes; dt writes scoped variables. These templates bind no pt sections. When styled, base ngOnInit registers theme variables and local structural CSS under componentName=accordion; local dt() token CSS and Aura accordion registration establish an indirect theme relationship, not a direct themes import or rendered-theme proof. No direct UIX style import, owned factories, base classes, hooks, separate directives were found. Consumer availability: @ultimate/ng#UAccordion, @ultimate/ng/accordion#UAccordion, @ultimate/ng#UAccordionPanel, @ultimate/ng/accordion#UAccordionPanel, @ultimate/ng#UAccordionTabEvent, @ultimate/ng/accordion#UAccordionTabEvent, @ultimate/ng#UAccordionContentContext, @ultimate/ng/accordion#UAccordionContentContext. Manifest dist targets declare consumer entries, not verified publication/build artifacts. All remaining local css/classes constants, signals, DI references, DOM handlers and private/protected helpers in owned files belong to this family, not independent public products. Prime source comments are neutral provenance references only. Metadata: ACCORDION_METADATA.",
       "files": [
         "packages/ng/src/accordion/accordion-style.ts",
         "packages/ng/src/accordion/accordion.ts",
@@ -175,7 +225,8 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -184,19 +235,19 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded four-family Angular specs passed once (48 tests).",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{accordion,tabs,stepper,steps}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "fcd2e02d28e0b9a678262d4731bb7ae31732d574",
-          "output": "Exit 0. Vitest 4.0.8: Test Files 4 passed (4); Tests 48 passed (48). accordion 8, tabs 13, stepper 6, steps 21. Angular build completed; warnings NG8113 (UStepList and UStepPanels unused in VerticalStepperHost in src/g3c1-aura-styles.spec.ts), NG8102 (src/input-number/input-number.ts:90:19 step() ?? 1).",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-disclosure-steps/product-run.json",
-          "limitations": "Local Angular unit-test environment only; not browser/visual, Storybook, package build, publication or remote CI verification. Coverage includes imported foundations, not full family/platform coverage; warnings were not repaired."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including @ultimate/ng ng test --project=ng. Configuration only, not an observed successful remote run. Inventory tests are not in provenance-only test:scripts.",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional !cancelled() and classification scope != docs; branch protection and remote executions not observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -206,7 +257,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Value-linked tab triggers and persistent projected panels with overflow navigation.",
-      "surface": "UTabs (u-tabs) owns value = model<string | number | undefined>(undefined), including generated valueChange; inputs selectOnFocus=false and showNavigators=true (booleanAttribute), tabindex=0. Public updateValue(newValue: string | number | undefined) directly sets the model. UTabList (u-tab-list) projects triggers into role=tablist with optional Previous/Next buttons, no own inputs; public updateInkBar() measures the active tab and sets indicator width/left. Browser-only ResizeObserver updates overflow state on init/resize and is disconnected on destroy; scroll also updates buttons. UTab (u-tab) requires value: string | number, disabled=false; injects both UTabs and UTabList. Active equality drives aria-selected, data state and tabindex (disabled or inactive -1). Focus activates only with selectOnFocus; click and Enter/Space/NumpadEnter activate enabled tabs. ArrowRight/Left wrap across eligible sibling u-tab elements, Home/End jump, focus scrolls into view; activation schedules updateInkBar() with setTimeout. UTabPanels (u-tab-panels) is a stateless role=presentation projection wrapper. UTabPanel (u-tab-panel) requires value: string | number; role=tabpanel, [hidden] when inactive, projected content stays mounted. All five classes are public components (not attribute directives). tabsStyleModule is source-only; its tab class resolver uses inline active?/disabled? parameter types, no named class-parameter interface. All owned components extend UBaseComponent; inherited dt?: Record<string,unknown> and unstyled?: boolean inputs exist. Base ngOnInit registers theme variables and local structural CSS under componentName=tabs; local dt() token CSS and Aura tabs registration establish an indirect theme relationship, not a direct themes import or rendered-theme proof. No direct UIX style import, owned factories, base classes, hooks, separate directives or dedicated component-metadata record were found. No metadata relationship is inferred from names. Consumer availability: @ultimate/ng#UTabs, @ultimate/ng/tabs#UTabs, @ultimate/ng#UTabList, @ultimate/ng/tabs#UTabList, @ultimate/ng#UTab, @ultimate/ng/tabs#UTab, @ultimate/ng#UTabPanels, @ultimate/ng/tabs#UTabPanels, @ultimate/ng#UTabPanel, @ultimate/ng/tabs#UTabPanel. Manifest dist targets declare consumer entries, not verified publication/build artifacts. All remaining local css/classes constants, signals, DI references, DOM handlers and private/protected helpers in owned files belong to this family, not independent public products. Prime source comments are neutral provenance references only.",
+      "surface": "UTabs (u-tabs) owns value = model<string | number | undefined>(undefined), including generated valueChange; inputs selectOnFocus=false and showNavigators=true (booleanAttribute), tabindex=0. Public updateValue(newValue: string | number | undefined) directly sets the model. UTabList (u-tab-list) projects triggers into role=tablist with optional Previous/Next buttons, no own inputs; public updateInkBar() measures the active tab and sets indicator width/left. Browser-only ResizeObserver updates overflow state on init/resize and is disconnected on destroy; scroll also updates buttons. UTab (u-tab) requires value: string | number, disabled=false; injects both UTabs and UTabList. Active equality drives aria-selected, data state and tabindex (disabled or inactive -1). Focus activates only with selectOnFocus; click and Enter/Space/NumpadEnter activate enabled tabs. ArrowRight/Left wrap across eligible sibling u-tab elements, Home/End jump, focus scrolls into view; activation schedules updateInkBar() with setTimeout. UTabPanels (u-tab-panels) is a stateless role=presentation projection wrapper. UTabPanel (u-tab-panel) requires value: string | number; role=tabpanel, [hidden] when inactive, projected content stays mounted. All five classes are public components (not attribute directives). tabsStyleModule is source-only; its tab class resolver uses inline active?/disabled? parameter types, no named class-parameter interface. All owned components inherit dt, unstyled, pt and ptOptions from UBaseComponent. Instance/global unstyled skips theme and component CSS registration and cx() classes; dt writes scoped variables. These templates bind no pt sections. When styled, base ngOnInit registers theme variables and local structural CSS under componentName=tabs; local dt() token CSS and Aura tabs registration establish an indirect theme relationship, not a direct themes import or rendered-theme proof. No direct UIX style import, owned factories, base classes, hooks, separate directives were found. Consumer availability: @ultimate/ng#UTabs, @ultimate/ng/tabs#UTabs, @ultimate/ng#UTabList, @ultimate/ng/tabs#UTabList, @ultimate/ng#UTab, @ultimate/ng/tabs#UTab, @ultimate/ng#UTabPanels, @ultimate/ng/tabs#UTabPanels, @ultimate/ng#UTabPanel, @ultimate/ng/tabs#UTabPanel. Manifest dist targets declare consumer entries, not verified publication/build artifacts. All remaining local css/classes constants, signals, DI references, DOM handlers and private/protected helpers in owned files belong to this family, not independent public products. Prime source comments are neutral provenance references only. Metadata: TABS_METADATA. Observation: updateInkBar is scheduled only by UTab activation, not by initial or externally changed value or ResizeObserver; the active indicator may remain stale.",
       "files": [
         "packages/ng/src/tabs/index.ts",
         "packages/ng/src/tabs/tab-list.ts",
@@ -276,7 +327,8 @@
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -285,19 +337,19 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded four-family Angular specs passed once (48 tests).",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{accordion,tabs,stepper,steps}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "fcd2e02d28e0b9a678262d4731bb7ae31732d574",
-          "output": "Exit 0. Vitest 4.0.8: Test Files 4 passed (4); Tests 48 passed (48). accordion 8, tabs 13, stepper 6, steps 21. Angular build completed; warnings NG8113 (UStepList and UStepPanels unused in VerticalStepperHost in src/g3c1-aura-styles.spec.ts), NG8102 (src/input-number/input-number.ts:90:19 step() ?? 1).",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-disclosure-steps/product-run.json",
-          "limitations": "Local Angular unit-test environment only; not browser/visual, Storybook, package build, publication or remote CI verification. Coverage includes imported foundations, not full family/platform coverage; warnings were not repaired."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including @ultimate/ng ng test --project=ng. Configuration only, not an observed successful remote run. Inventory tests are not in provenance-only test:scripts.",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional !cancelled() and classification scope != docs; branch protection and remote executions not observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -307,7 +359,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Value-linked wizard headers and content panels with consumer-controlled navigation.",
-      "surface": "UStepper (u-stepper, role=tablist) owns value = model<number | undefined>(undefined), including valueChange, and linear=false (booleanAttribute). Public updateValue(value: number) sets value without gating; isStepActive(value: number) compares equality. UStepList (u-step-list) and UStepPanels (u-step-panels) are stateless projection wrappers. UStepItem (u-step-item) requires numeric value, injects UStepper and exposes active styling for vertical grouping. UStep (u-step) requires numeric value and disabled=false; projects title beside the value number in a button. Exact disabled condition is !active && (linear || disabled): linear disables every non-active step, not only future steps; the active step remains enabled even when disabled input is true. Button click calls updateValue; native button activation, not custom arrow roving. UStepPanel (u-step-panel, exportAs uStepPanel) requires numeric value and hides inactive projected content with [hidden]; public activate(value: number) delegates directly to parent, with validation/gating left to the consumer. UStepperSeparator (u-stepper-separator) is empty visual projection-free connector with aria-hidden=true. All seven classes are public components. stepperStyleModule is source-only with inline active?/disabled? resolver parameters, no named class-parameter interface; CSS explicitly hides .u-step-panel[hidden]. All owned components extend UBaseComponent; inherited dt?: Record<string,unknown> and unstyled?: boolean inputs exist. Base ngOnInit registers theme variables and local structural CSS under componentName=stepper; local dt() token CSS and Aura stepper registration establish an indirect theme relationship, not a direct themes import or rendered-theme proof. No direct UIX style import, owned factories, base classes, hooks, separate directives or dedicated component-metadata record were found. No metadata relationship is inferred from names. Consumer availability: @ultimate/ng#UStepper, @ultimate/ng/stepper#UStepper, @ultimate/ng#UStepList, @ultimate/ng/stepper#UStepList, @ultimate/ng#UStepItem, @ultimate/ng/stepper#UStepItem, @ultimate/ng#UStep, @ultimate/ng/stepper#UStep, @ultimate/ng#UStepPanels, @ultimate/ng/stepper#UStepPanels, @ultimate/ng#UStepPanel, @ultimate/ng/stepper#UStepPanel, @ultimate/ng#UStepperSeparator, @ultimate/ng/stepper#UStepperSeparator. Manifest dist targets declare consumer entries, not verified publication/build artifacts. All remaining local css/classes constants, signals, DI references, DOM handlers and private/protected helpers in owned files belong to this family, not independent public products. Prime source comments are neutral provenance references only.",
+      "surface": "UStepper (u-stepper, role=tablist) owns value = model<number | undefined>(undefined), valueChange and linear=false. updateValue(value: number) sets the model directly and isStepActive(value: number) compares values. UStepList tracks the order of its direct steps. UStep inserts a separator after each horizontal header except the last, including custom headers. UStepPanels projects its children. UStepItem groups a header and panel vertically. UStep and UStepPanel use the internal injectStepContext helper to read the enclosing UStepItem value in vertical mode or their own value in horizontal mode. A missing value disables the header and hides the panel. UStep marks the active host with aria-current=step. Its default button (role=tab) shows the number and projected title. The disabled input defaults to false. With a value, the button uses !active && (linear || disabled). The button references UStepPanel (role=tabpanel, exportAs uStepPanel) through aria-controls. The panel references the button through aria-labelledby. Inactive panels stay mounted with [hidden]. In a styled vertical group, u-collapsible motion delays hiding until leave completes. The optional motionOptions input overrides stepper pt.motion, which overrides panel pt.motion. Both #content templates expose active, value and activateCallback. UStepContentTemplateContext activates the header's own value and UStepPanelContentTemplateContext accepts a target value, like activate(value: number). The header callback respects the same disabled guard as a click; the panel callback updates the model directly without linear gating. The header context also exposes id, ariaControls and disabled. Nested step items are used only when they belong to the same stepper. UStepperSeparator has aria-hidden=true. All seven public components extend UBaseComponent and expose pt, ptOptions, unstyled and per-instance dt. UBind applies host and section attributes. The source-only stepperStyleModule uses @ultimate/uix-styles/stepper with the Aura stepper key. The root and @ultimate/ng/stepper barrels export the components and both template context types. Metadata: STEPPER_METADATA.",
       "files": [
         "packages/ng/src/stepper/index.ts",
         "packages/ng/src/stepper/step-item.ts",
@@ -333,7 +385,11 @@
         "@ultimate/ng#UStepPanel",
         "@ultimate/ng/stepper#UStepPanel",
         "@ultimate/ng#UStepperSeparator",
-        "@ultimate/ng/stepper#UStepperSeparator"
+        "@ultimate/ng/stepper#UStepperSeparator",
+        "@ultimate/ng#UStepContentTemplateContext",
+        "@ultimate/ng/stepper#UStepContentTemplateContext",
+        "@ultimate/ng#UStepPanelContentTemplateContext",
+        "@ultimate/ng/stepper#UStepPanelContentTemplateContext"
       ],
       "evidence": [
         {
@@ -350,7 +406,7 @@
         },
         {
           "path": "packages/ng/src/stepper/stepper-style.ts",
-          "contains": "export const stepperStyleModule = { css, classes };"
+          "contains": "export const stepperStyleModule = { css: style, classes };"
         },
         {
           "path": "packages/ng-core/src/basecomponent/base-component.ts",
@@ -387,32 +443,64 @@
         {
           "path": "packages/ng/src/stepper/stepper.ts",
           "contains": "export class UStepper extends UBaseComponent"
+        },
+        {
+          "path": "packages/ng/src/stepper/step.ts",
+          "contains": "export interface UStepContentTemplateContext {"
+        },
+        {
+          "path": "packages/ng/src/stepper/step-panel.ts",
+          "contains": "export interface UStepPanelContentTemplateContext {"
+        },
+        {
+          "path": "packages/ng/src/stepper/step-panel.ts",
+          "contains": "options.name ??= \"u-collapsible\";"
+        },
+        {
+          "path": "packages/ng/src/stepper/stepper.ts",
+          "contains": "motionOptions = input<MotionOptions | undefined>(undefined);"
+        },
+        {
+          "path": "packages/ng/src/stepper/step.ts",
+          "contains": "@if (showSeparator())"
+        },
+        {
+          "path": "packages/ng/src/stepper/stepper-style.ts",
+          "contains": "import { style } from \"@ultimate/uix-styles/stepper\";"
+        },
+        {
+          "path": "packages/component-metadata/src/records/stepper.ts",
+          "contains": "export const STEPPER_METADATA: ComponentMetadata = {"
         }
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.stepper",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind",
+        "package.ultimate.uix-motion.root"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Source implementation, public composition/types and local style adapters exist; source evidence alone is not execution."
+          "behavior": "Source inspection for #271 confirms the Stepper API, shared style import and metadata record. The recorded product runs apply to their historical revision."
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded four-family Angular specs passed once (48 tests).",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{accordion,tabs,stepper,steps}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "fcd2e02d28e0b9a678262d4731bb7ae31732d574",
-          "output": "Exit 0. Vitest 4.0.8: Test Files 4 passed (4); Tests 48 passed (48). accordion 8, tabs 13, stepper 6, steps 21. Angular build completed; warnings NG8113 (UStepList and UStepPanels unused in VerticalStepperHost in src/g3c1-aura-styles.spec.ts), NG8102 (src/input-number/input-number.ts:90:19 step() ?? 1).",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-disclosure-steps/product-run.json",
-          "limitations": "Local Angular unit-test environment only; not browser/visual, Storybook, package build, publication or remote CI verification. Coverage includes imported foundations, not full family/platform coverage; warnings were not repaired."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including @ultimate/ng ng test --project=ng. Configuration only, not an observed successful remote run. Inventory tests are not in provenance-only test:scripts.",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional !cancelled() and classification scope != docs; branch protection and remote executions not observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     },
@@ -422,17 +510,22 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Flat workflow progress indicator with optional command and router selection.",
-      "surface": "USteps (u-steps) is an indicator driven by model: UMenuItem[] = [], activeIndex=0 (numberAttribute), readonly=true (booleanAttribute), not a UStepper composition. onSelect emits {originalEvent: MouseEvent; item: UMenuItem; index: number}; there is no activeIndexChange or internal selection update. UMenuItem is imported from ng-core, not declared or re-exported by this family. Visible items render labels and one-based model-index numbers; routerLink is used only when !readonly and !item.disabled, otherwise url or # anchor. isItemDisabled is item.disabled || (readonly && index !== activeIndex); current readonly item can receive focus, but onItemClick rejects all readonly activation. Enabled clicks emit onSelect then command with the same payload and preventDefault if no url. Keyboard ArrowRight/Left (nonwrapping), Home/End move among enabled anchors. rendered entries preserve original model indices when invisible items are removed. Consumes label, visible, disabled, routerLink, url, target and command, not every UMenuItem field. stepsStyleModule is source-only with inline active?/disabled? resolver parameters; no named class-parameter interface. All owned components extend UBaseComponent; inherited dt?: Record<string,unknown> and unstyled?: boolean inputs exist. Base ngOnInit registers theme variables and local structural CSS under componentName=steps; local dt() token CSS and Aura steps registration establish an indirect theme relationship, not a direct themes import or rendered-theme proof. No direct UIX style import, owned factories, base classes, hooks, separate directives or dedicated component-metadata record were found. No metadata relationship is inferred from names. Consumer availability: @ultimate/ng#USteps, @ultimate/ng/steps#USteps. Manifest dist targets declare consumer entries, not verified publication/build artifacts. All remaining local css/classes constants, signals, DI references, DOM handlers and private/protected helpers in owned files belong to this family, not independent public products. Prime source comments are neutral provenance references only.",
+      "surface": "USteps (u-steps) extends UBaseComponent. Inputs include model (UStepsItem[] = []), activeIndex (0), readonly (true), styleClass, style and inherited dt, unstyled, pt and ptOptions. Instance or global unstyled skips theme and component CSS registration and cx() classes; dt writes scoped variables. Its template binds no pt sections. UStepsItem extends UMenuItem with styleClass and style for each rendered li. Native attributes stay on the host. The internal link template renders the original one-based model number and label. The longest matching visible routerLink determines aria-current. With a router and no match, activeIndex applies only to a plain step. Enabled links use roving focus with ArrowLeft, ArrowRight, Home and End. Enter and Space activate the link. A writable selection emits onSelect and invokes item.command with originalEvent, item and index. The stepsStyleModule adapter imports the shared structural CSS from @ultimate/uix-styles/steps. Metadata: STEPS_METADATA.",
       "files": [
         "packages/ng/src/steps/index.ts",
         "packages/ng/src/steps/steps-style.ts",
         "packages/ng/src/steps/steps.ts"
       ],
-      "exports": ["@ultimate/ng#USteps", "@ultimate/ng/steps#USteps"],
+      "exports": [
+        "@ultimate/ng#USteps",
+        "@ultimate/ng/steps#USteps",
+        "@ultimate/ng#UStepsItem",
+        "@ultimate/ng/steps#UStepsItem"
+      ],
       "evidence": [
         {
           "path": "packages/ng/src/steps/index.ts",
-          "contains": "export { USteps } from \"./steps\";"
+          "contains": "export { USteps, type UStepsItem } from \"./steps\";"
         },
         {
           "path": "packages/ng/src/index.ts",
@@ -461,12 +554,31 @@
         {
           "path": "packages/ng/src/steps/steps.ts",
           "contains": "import { UBaseComponent, type UMenuItem } from \"@ultimate/ng-core\";"
+        },
+        {
+          "path": "packages/ng/src/steps/steps.ts",
+          "contains": "router.isActive(tree, false)"
+        },
+        {
+          "path": "packages/ng/src/steps/steps.ts",
+          "contains": "protected readonly tabStop = computed("
+        },
+        {
+          "path": "packages/ng/src/steps/steps-style.ts",
+          "contains": "import { style as css } from \"@ultimate/uix-styles/steps\";"
+        },
+        {
+          "path": "packages/component-metadata/src/records/steps.ts",
+          "contains": "export const STEPS_METADATA: ComponentMetadata = {"
         }
       ],
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.themes.presets",
-        "package.ultimate.ng-core.api"
+        "package.ultimate.ng-core.api",
+        "package.ultimate.uix-styles.steps",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.uix-utils.root"
       ],
       "claims": [
         {
@@ -475,19 +587,19 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing bounded four-family Angular specs passed once (48 tests).",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{accordion,tabs,stepper,steps}/*.spec.ts'",
+          "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+          "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "fcd2e02d28e0b9a678262d4731bb7ae31732d574",
-          "output": "Exit 0. Vitest 4.0.8: Test Files 4 passed (4); Tests 48 passed (48). accordion 8, tabs 13, stepper 6, steps 21. Angular build completed; warnings NG8113 (UStepList and UStepPanels unused in VerticalStepperHost in src/g3c1-aura-styles.spec.ts), NG8102 (src/input-number/input-number.ts:90:19 step() ?? 1).",
+          "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
           "run": "docs/inventory/angular-disclosure-steps/product-run.json",
-          "limitations": "Local Angular unit-test environment only; not browser/visual, Storybook, package build, publication or remote CI verification. Coverage includes imported foundations, not full family/platform coverage; warnings were not repaired."
+          "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step runs root pnpm run test, recursively including @ultimate/ng ng test --project=ng. Configuration only, not an observed successful remote run. Inventory tests are not in provenance-only test:scripts.",
+          "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
           "workflow": ".github/workflows/ci.yml",
-          "limitations": "Conditional !cancelled() and classification scope != docs; branch protection and remote executions not observed."
+          "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
         }
       ]
     }

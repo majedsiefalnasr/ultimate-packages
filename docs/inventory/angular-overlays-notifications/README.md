@@ -2,18 +2,20 @@
 
 Implements live [#122](https://github.com/majedsiefalnasr/ultimate-packages/issues/122)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `02810e3a8a6ca5ccf75eb596a1ddccdb86257c9b`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage, not platform closeout, parity or defect-free certification.
+All ten records were re-read against the current source for #327. No browser verification is
+claimed.
 
 ## Authorship and ownership
 
 Edit `scripts/inventory/angular-overlays-notifications.json`, not generated details. The existing
 pilot pipeline and family-alias resolution are reused unchanged. Scope: dialog, drawer,
 popover, confirm-dialog, confirm-popup, dynamic-dialog, tooltip, toast, message and block-ui
-under `packages/ng/src`. Each family owns its index, component and style module. `spec.ts`,
-`stories.ts` and the generated `dialog.api.mdx` / `tooltip.api.mdx` files are explicit
-supporting-file exclusions; every scoped file has an owner or exclusion.
+under `packages/ng/src`. Each family owns its index, component and style module. The `spec.ts`,
+`stories.ts` and generated `api.mdx` files are explicit supporting-file exclusions; every
+scoped file has an owner or exclusion.
 
 Entry points differ by family, and each record states its own: tooltip, popover, toast,
 message and block-ui have both a manifest subpath and a root barrel re-export; dialog,
@@ -27,14 +29,16 @@ Family aliases (`package.ultimate.ng.<family>`) resolve to the ten records; none
 same-ticket pending, and `package-coverage.json` already reserved them for #122 (tooltip
 included) and is unchanged. Identities owned by other tickets stay explicitly pending with
 their owning ticket in validation: ng-core (148), `ng.button` (107), themes presets (151),
-`uix-styles.dialog` and `uix-styles.tooltip` (146), uix-utils escape, zindex and scroll-lock
-(144) and dom (143), uix-motion config (147) and component-metadata records (153);
-relationships here do not complete those tickets. Aura registry keys were checked against
+`uix-styles.base`, `uix-styles.dialog` and `uix-styles.tooltip` (146), `uix-styles.message`
+(261), `uix-styles.toast` (276), uix-utils dom (143), escape, scroll-lock, uuid and zindex
+(144), uix-motion config (147) and component-metadata records (153); relationships here do not
+complete those tickets. Aura registry keys were checked against
 `packages/themes/src/presets/aura/index.ts`: `blockui`, `confirmdialog` and `confirmpopup`
 differ from the hyphenated folder names, and dynamic-dialog has no Aura registry key.
-Component-metadata records exist only for dialog and tooltip, and only those two have an
-`@ultimate/uix-styles` export; the other eight records state that and link no such
-relationship.
+All ten families have a component-metadata record, which each inventory record links; the
+metadata records' own content was not audited. Dialog, message, toast and tooltip take CSS from
+a dedicated `@ultimate/uix-styles` export; the other six keep their CSS locally. Dialog and
+block-ui also rely on overlay-mask classes from `@ultimate/uix-styles/base`.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:
 
@@ -47,18 +51,16 @@ pnpm exec prettier --check scripts/inventory/angular-overlays-notifications.json
 
 ## Executed evidence
 
-Executed locally: `node --test scripts/inventory/*.test.mjs`, scoped ESLint on the new
-test and Prettier on the new files, using the main checkout's installed tooling through
-a temporary symlink (not committed) because the worktree has no `node_modules`.
+Executed locally: this scope's node test, ESLint on the test file and Prettier on the
+authored files.
 
 ## Product check: unavailable / not run
 
 The bounded Angular suite (`pnpm --filter @ultimate/ng exec ng test ...`, see each
-record's claim) was **not run**: the task limited local load (no `ng test`, build or
-Storybook) and the worktree has no installed dependencies. No product assertions were
-executed, so nothing is claimed about runtime behavior. Spec files present are not pass
-evidence. CI enforcement is recorded as workflow configuration only; no CI run was
-observed. No parity or gap judgment is made.
+record's claim) was **not run**: this update was source inspection only. No product
+assertions were executed, so nothing is claimed about runtime behavior. Spec files present
+are not pass evidence. CI enforcement is recorded as workflow configuration only; no CI run
+was observed. No parity or gap judgment is made.
 
 ## Source observations (recorded, not repaired)
 
@@ -81,11 +83,13 @@ conditions; nothing was repaired:
   outside clicks and window resize call `hide()` without `reject`, while its Escape
   registration calls `onReject`.
 - dynamic-dialog subscribes to `open$` with no unsubscribe, and does not read `config.data`.
-- tooltip has no vertical clamp or flip, no delay and no Escape or touch handling.
+- tooltip assigns an unescaped string to `innerHTML` without sanitizing, and handles no
+  touch events, window resize or scroll.
 - toast shares a module-level `nextId` across instances; message auto-close via `life`
   does not emit `onClose` and reads `life` once.
-- block-ui's `ZIndex.set` applies only when the `maskRef` view child is already resolved
-  when the effect runs; this was not established at runtime.
+- block-ui emits `onBlocked` before the mask is rendered, emits `onUnblocked` only after
+  the mask is removed, and keeps a full-screen mask in place instead of appending it to
+  `body`.
 
 The full wording and conditions are in the records.
 

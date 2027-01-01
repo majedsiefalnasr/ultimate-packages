@@ -8,9 +8,9 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * - Vue: packages/vue/src/block-ui/BaseBlockUI.ts, packages/vue/src/block-ui/BlockUI.vue
  *
  * All three frameworks declare `blocked`, `autoZIndex` (default true), `baseZIndex` (default 0) and
- * `fullScreen`; React also declares `children`, `className` and `style`. Angular emits the `onBlocked` and
- * `onUnblocked` outputs, React calls the `onBlocked` and `onUnblocked` callback props, and Vue emits
- * `blocked` and `unblocked` (`BlockUI.vue`).
+ * `fullScreen`; Angular also declares `target`, and React declares `children`, `template`, `unstyled`,
+ * `pt` and `ptOptions`. Angular emits the `onBlocked` and `onUnblocked` outputs, React calls the
+ * `onBlocked` and `onUnblocked` callback props, and Vue emits `blocked` and `unblocked` (`BlockUI.vue`).
  * Accessibility: the root sets `aria-busy` from `blocked` in all three sources.
  *
  * Deliberately not recorded: slots and projected templates, and the base-component inputs `pt`,
@@ -38,6 +38,7 @@ export const BLOCK_UI_METADATA: ComponentMetadata = {
         { name: "autoZIndex", type: "boolean", default: "true", required: false },
         { name: "baseZIndex", type: "number", default: "0", required: false },
         { name: "fullScreen", type: "boolean", default: "false", required: false },
+        { name: "target", type: "UBlockableUI | null | undefined", required: false },
       ],
       events: [
         {
@@ -61,8 +62,14 @@ export const BLOCK_UI_METADATA: ComponentMetadata = {
         { name: "baseZIndex", type: "number | undefined", default: "0", required: false },
         { name: "fullScreen", type: "boolean | undefined", default: "false", required: false },
         { name: "children", type: "React.ReactNode", required: false },
-        { name: "className", type: "string | undefined", required: false },
-        { name: "style", type: "React.CSSProperties | undefined", required: false },
+        {
+          name: "template",
+          type: "React.ReactNode | ((props: UBlockUIProps) => React.ReactNode) | undefined",
+          required: false,
+        },
+        { name: "unstyled", type: "boolean | undefined", required: false },
+        { name: "pt", type: "PassThrough | undefined", required: false },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
       ],
       events: [
         {

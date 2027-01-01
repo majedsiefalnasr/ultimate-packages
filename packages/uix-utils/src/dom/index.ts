@@ -2,6 +2,8 @@ export { default as absolutePosition } from "./methods/absolutePosition";
 export { default as addClass } from "./methods/addClass";
 export { default as addStyle } from "./methods/addStyle";
 export { default as alignOverlay } from "./methods/alignOverlay";
+export { default as alignTooltip } from "./methods/alignTooltip";
+export type { AlignTooltipOptions, TooltipSide } from "./methods/alignTooltip";
 export { default as appendChild } from "./methods/appendChild";
 export { default as calculateBodyScrollbarWidth } from "./methods/calculateBodyScrollbarWidth";
 export { default as calculateScrollbarHeight } from "./methods/calculateScrollbarHeight";
@@ -25,6 +27,7 @@ export { default as getCSSVariableByRegex } from "./methods/getCSSVariableByRege
 export { default as getCursorOffset } from "./methods/getCursorOffset";
 export { default as getFirstFocusableElement } from "./methods/getFirstFocusableElement";
 export { default as getFocusableElements } from "./methods/getFocusableElements";
+export { default as getFocusTrapBoundary } from "./methods/getFocusTrapBoundary";
 export { default as getHeight } from "./methods/getHeight";
 export { default as getHiddenElementDimensions } from "./methods/getHiddenElementDimensions";
 export { default as getHiddenElementOuterHeight } from "./methods/getHiddenElementOuterHeight";

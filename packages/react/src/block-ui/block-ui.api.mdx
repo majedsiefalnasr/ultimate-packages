@@ -19,8 +19,10 @@ A mask that blocks interaction with a region, or the whole screen, while it is b
 - **baseZIndex** (type number &#124; undefined, optional, default 0)
 - **fullScreen** (type boolean &#124; undefined, optional, default false)
 - **children** (type React.ReactNode, optional)
-- **className** (type string &#124; undefined, optional)
-- **style** (type React.CSSProperties &#124; undefined, optional)
+- **template** (type React.ReactNode &#124; ((props: UBlockUIProps) =&#62; React.ReactNode) &#124; undefined, optional)
+- **unstyled** (type boolean &#124; undefined, optional)
+- **pt** (type PassThrough &#124; undefined, optional)
+- **ptOptions** (type PassThroughOptions &#124; undefined, optional)
 
 ## Events
 

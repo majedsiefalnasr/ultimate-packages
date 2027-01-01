@@ -229,7 +229,6 @@ test("Vue/Inplace G3-B layout", async ({ page }) => {
 });
 
 test("Vue/Splitter G3-B layout", async ({ page }) => {
-  // Vue renders no resizing state (FX-B7); only the retained touch-action rule applies.
   for (const story of ["vue-splitter--default", "vue-splitter--vertical"]) {
     await page.goto(storyUrl(story));
     await expect(page.locator(".u-splitter-gutter"), story).toHaveCSS("touch-action", "none");

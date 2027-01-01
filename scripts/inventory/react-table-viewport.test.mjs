@@ -25,9 +25,9 @@ test("React table and viewport data reconciles every scoped file and actual publ
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 23);
-  assert.equal(new Set(accounted).size, 23);
-  assert.equal(input.dispositions.length, 11);
+  assert.equal(listed.length, 24);
+  assert.equal(new Set(accounted).size, 24);
+  assert.equal(input.dispositions.length, 12);
   const manifest = JSON.parse(read("packages/react/package.json"));
   for (const family of families) {
     assert.ok(read("packages/react/src/index.ts").includes(`export * from "./${family}";`));

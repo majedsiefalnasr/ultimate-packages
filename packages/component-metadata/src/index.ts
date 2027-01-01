@@ -16,6 +16,7 @@ import { BUTTON_GROUP_METADATA } from "./records/button-group";
 import { CARD_METADATA } from "./records/card";
 import { CAROUSEL_METADATA } from "./records/carousel";
 import { CASCADE_SELECT_METADATA } from "./records/cascade-select";
+import { CHART_METADATA } from "./records/chart";
 import { CHECKBOX_METADATA } from "./records/checkbox";
 import { CHECKBOX_GROUP_METADATA } from "./records/checkbox-group";
 import { CHIP_METADATA } from "./records/chip";
@@ -32,10 +33,12 @@ import { DIVIDER_METADATA } from "./records/divider";
 import { DOCK_METADATA } from "./records/dock";
 import { DRAWER_METADATA } from "./records/drawer";
 import { DYNAMIC_DIALOG_METADATA } from "./records/dynamic-dialog";
+import { EDITOR_METADATA } from "./records/editor";
 import { FIELDSET_METADATA } from "./records/fieldset";
 import { FILE_UPLOAD_METADATA } from "./records/file-upload";
 import { FLOAT_LABEL_METADATA } from "./records/float-label";
 import { FLUID_METADATA } from "./records/fluid";
+import { FOCUS_TRAP_METADATA } from "./records/focus-trap";
 import { GALLERIA_METADATA } from "./records/galleria";
 import { ICON_FIELD_METADATA } from "./records/icon-field";
 import { IFTA_LABEL_METADATA } from "./records/ifta-label";
@@ -59,6 +62,7 @@ import { MENTION_METADATA } from "./records/mention";
 import { MENU_METADATA } from "./records/menu";
 import { MENUBAR_METADATA } from "./records/menubar";
 import { MESSAGE_METADATA } from "./records/message";
+import { MESSAGES_METADATA } from "./records/messages";
 import { METER_GROUP_METADATA } from "./records/meter-group";
 import { MULTI_SELECT_METADATA } from "./records/multi-select";
 import { MULTI_STATE_CHECKBOX_METADATA } from "./records/multi-state-checkbox";
@@ -121,6 +125,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   CARD_METADATA,
   CAROUSEL_METADATA,
   CASCADE_SELECT_METADATA,
+  CHART_METADATA,
   CHECKBOX_METADATA,
   CHECKBOX_GROUP_METADATA,
   CHIP_METADATA,
@@ -137,10 +142,12 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   DOCK_METADATA,
   DRAWER_METADATA,
   DYNAMIC_DIALOG_METADATA,
+  EDITOR_METADATA,
   FIELDSET_METADATA,
   FILE_UPLOAD_METADATA,
   FLOAT_LABEL_METADATA,
   FLUID_METADATA,
+  FOCUS_TRAP_METADATA,
   GALLERIA_METADATA,
   ICON_FIELD_METADATA,
   IFTA_LABEL_METADATA,
@@ -164,6 +171,7 @@ export const ALL_COMPONENTS: ComponentMetadata[] = [
   MENU_METADATA,
   MENUBAR_METADATA,
   MESSAGE_METADATA,
+  MESSAGES_METADATA,
   METER_GROUP_METADATA,
   MULTI_SELECT_METADATA,
   MULTI_STATE_CHECKBOX_METADATA,

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-choice-range; source revision: 638b5a660b62be5b39a9402db09bccc2a9e9d2e4
+Scope: vue-choice-range; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -18,3 +18,7 @@ package.ultimate.vue.ripple: ticket-142: Detailed inventory remains owned by [#1
 package.ultimate.uix-utils.object: ticket-144: Detailed inventory remains owned by [#144](https://github.com/majedsiefalnasr/ultimate-packages/issues/144). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
 package.ultimate.uix-styles.checkboxgroup: ticket-146: Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
 package.ultimate.uix-utils.root: ticket-157: Detailed inventory remains owned by [#157](https://github.com/majedsiefalnasr/ultimate-packages/issues/157). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+package.ultimate.uix-styles.toggleswitch: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.rating: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.slider: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-styles.knob: packages: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.

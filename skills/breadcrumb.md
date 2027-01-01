@@ -34,6 +34,10 @@ frameworks: [ng, react, vue]
 - `home`: UMenuItem | undefined
 - `homeAriaLabel`: string | undefined
 - `className`: string | undefined
+- `separatorIcon`: React.ReactNode | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### react events
 

@@ -2,7 +2,9 @@ import {
   createElement,
   focus,
   getFirstFocusableElement,
+  getFocusTrapBoundary,
   getLastFocusableElement,
+  isFocusableElement,
 } from "@ultimate/uix-utils/dom";
 import { createDirective, type DirectiveBinding } from "../directive/base-directive";
 
@@ -12,6 +14,17 @@ export interface FocusTrapBindingValue {
   autoFocusSelector?: string;
   firstFocusableSelector?: string;
   lastFocusableSelector?: string;
+  tabIndex?: number;
+  onFocusIn?: (event: FocusEvent) => void;
+  onFocusOut?: (event: FocusEvent) => void;
+}
+
+export interface FocusTrapPublicApi {
+  autoFocus(options?: FocusTrapBindingValue): void;
+}
+
+export interface FocusTrapElement extends HTMLElement {
+  $focustrap?: FocusTrapPublicApi;
 }
 
 interface TrapState {
@@ -28,10 +41,10 @@ function getComputedSelector(selector?: string): string {
   return `:not(.u-hidden-focusable):not([data-u-hidden-focusable="true"])${selector ?? ""}`;
 }
 
-function createSentinel(onFocus: (event: FocusEvent) => void): HTMLElement {
+function createSentinel(tabIndex: number, onFocus: (event: FocusEvent) => void): HTMLElement {
   const el = createElement("span", {
     class: "u-hidden-accessible u-hidden-focusable",
-    tabIndex: 0,
+    tabIndex,
     role: "presentation",
     "aria-hidden": true,
     "data-u-hidden-accessible": true,
@@ -49,40 +62,60 @@ function bind(el: HTMLElement, binding: FocusTrapBindingValue): void {
   const onFirstHiddenFocus = (event: FocusEvent) => {
     const related = event.relatedTarget as HTMLElement | null;
     const target =
-      related === state.lastSentinel || !el.contains(related)
+      getFocusTrapBoundary(el, related, state.lastSentinel, "first") === "first"
         ? getFirstFocusableElement(el, getComputedSelector(binding.firstFocusableSelector))
-        : state.lastSentinel;
+        : getLastFocusableElement(el, getComputedSelector(binding.lastFocusableSelector));
     if (target) focus(target as HTMLElement);
   };
 
   const onLastHiddenFocus = (event: FocusEvent) => {
     const related = event.relatedTarget as HTMLElement | null;
     const target =
-      related === state.firstSentinel || !el.contains(related)
+      getFocusTrapBoundary(el, related, state.firstSentinel, "last") === "last"
         ? getLastFocusableElement(el, getComputedSelector(binding.lastFocusableSelector))
-        : state.firstSentinel;
+        : getFirstFocusableElement(el, getComputedSelector(binding.firstFocusableSelector));
     if (target) focus(target as HTMLElement);
   };
 
-  state.firstSentinel = createSentinel(onFirstHiddenFocus);
-  state.lastSentinel = createSentinel(onLastHiddenFocus);
+  state.firstSentinel = createSentinel(binding.tabIndex ?? 0, onFirstHiddenFocus);
+  state.lastSentinel = createSentinel(binding.tabIndex ?? 0, onLastHiddenFocus);
   el.prepend(state.firstSentinel);
   el.append(state.lastSentinel);
 
   state.observer = new MutationObserver((mutations) => {
-    for (const mutation of mutations) {
-      if (mutation.type === "childList" && !el.contains(document.activeElement)) {
-        const next = getFirstFocusableElement(el, getComputedSelector());
-        if (next) focus(next as HTMLElement);
+    const selector = getComputedSelector();
+    const findNextFocusableElement = (node: Node | null): HTMLElement | null => {
+      if (!node) return null;
+      if (node instanceof HTMLElement) {
+        if (isFocusableElement(node)) {
+          return isFocusableElement(node, selector)
+            ? node
+            : (getFirstFocusableElement(el, selector) as HTMLElement | null);
+        }
+        const nested = getFirstFocusableElement(node, selector) as HTMLElement | null;
+        if (nested) return nested;
       }
+      return findNextFocusableElement(node.nextSibling);
+    };
+
+    for (const mutation of mutations) {
+      if (mutation.type !== "childList" || el.contains(document.activeElement)) continue;
+      const target = findNextFocusableElement(mutation.nextSibling);
+      if (target) focus(target);
     }
   });
   state.observer.observe(el, { childList: true });
 
-  state.focusInListener = () => {};
-  state.focusOutListener = () => {};
+  state.focusInListener = (event) => binding.onFocusIn?.(event);
+  state.focusOutListener = (event) => binding.onFocusOut?.(event);
   el.addEventListener("focusin", state.focusInListener);
   el.addEventListener("focusout", state.focusOutListener);
+}
+
+function attachPublicApi(el: HTMLElement): void {
+  (el as FocusTrapElement).$focustrap = {
+    autoFocus: (options) => autoElementFocus(el, { ...options, autoFocus: true }),
+  };
 }
 
 function unbind(el: HTMLElement): void {
@@ -105,16 +138,12 @@ function autoElementFocus(el: HTMLElement, binding: FocusTrapBindingValue): void
   if (target) focus(target as HTMLElement);
 }
 
-// Sentinel-span + MutationObserver mechanism, matching verified FocusTrap.js
-// exactly (spec §14). disabled=true -> unbound/inactive: mounted skips setup
-// entirely. disabled=false -> bound/active. Does NOT restore focus on unmount
-// (verified — no such logic upstream); that is UDialog's responsibility
-// (Task 21).
 export const focusTrapDirective = createDirective<FocusTrapBindingValue | undefined>({
   name: "focustrap",
   hooks: {
     mounted(el, binding: DirectiveBinding<FocusTrapBindingValue | undefined>) {
       const value = binding.value ?? {};
+      attachPublicApi(el);
       if (!value.disabled) {
         bind(el, value);
         autoElementFocus(el, value);
@@ -125,6 +154,7 @@ export const focusTrapDirective = createDirective<FocusTrapBindingValue | undefi
     },
     unmounted(el) {
       unbind(el);
+      delete (el as FocusTrapElement).$focustrap;
     },
   },
 });

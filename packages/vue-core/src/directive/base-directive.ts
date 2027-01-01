@@ -3,6 +3,7 @@ import type { ObjectDirective, DirectiveBinding as VueDirectiveBinding } from "v
 export interface DirectiveBinding<TValue = unknown> {
   value: TValue;
   oldValue?: TValue;
+  modifiers: Partial<Record<string, boolean>>;
 }
 
 export interface DirectiveInstanceOptions<TValue = unknown> {
@@ -25,7 +26,11 @@ export function createDirective<TValue = unknown>(
   const { hooks } = options;
 
   function toBinding(binding: VueDirectiveBinding<TValue>): DirectiveBinding<TValue> {
-    return { value: binding.value, oldValue: binding.oldValue ?? undefined };
+    return {
+      value: binding.value,
+      oldValue: binding.oldValue ?? undefined,
+      modifiers: binding.modifiers,
+    };
   }
 
   return {

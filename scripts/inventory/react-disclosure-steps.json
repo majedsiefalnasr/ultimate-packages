@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "react-disclosure-steps",
-  "revision": "ac4fc25447d81612681a7a7a075ce569e0490498",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/react",
@@ -73,12 +73,32 @@
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     },
     {
+      "path": "packages/react/src/steps/steps-gaps.spec.tsx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
       "path": "packages/react/src/steps/steps.spec.tsx",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     },
     {
       "path": "packages/react/src/steps/steps.stories.tsx",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/accordion/accordion.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/react/src/tabs/tabs.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/react/src/stepper/stepper.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
+    },
+    {
+      "path": "packages/react/src/steps/steps.api.mdx",
+      "reason": "Generated component API reference; its source ownership is recorded in component metadata."
     }
   ],
   "pending": [
@@ -96,6 +116,21 @@
       "id": "package.ultimate.themes.presets",
       "batch": "ticket-151",
       "reason": "Detailed inventory remains owned by #151; reconciled package identity is linked from source evidence here, not claimed as external-ticket completion."
+    },
+    {
+      "id": "package.ultimate.uix-styles.steps",
+      "batch": "ticket-146",
+      "reason": "The Steps style adapter imports the shared structural CSS."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "ticket-153",
+      "reason": "The component metadata registry includes the Steps API record."
+    },
+    {
+      "id": "uixstyles.stepper",
+      "batch": "ticket-146",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
   "aliases": [
@@ -127,7 +162,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Collapsible panel group with single or multiple expansion.",
-      "surface": "UAccordion forwards HTMLDivElement. UAccordionProps: panels (UAccordionPanel[]), multiple=false, value, defaultValue (string | number | array of those), onValueChange(value | undefined), onTabOpen and onTabClose (UAccordionTabEvent with optional originalEvent and the panel value as index), className. UAccordionPanel: value, header, disabled, content. State is controlled when value !== undefined, otherwise internal state seeded from defaultValue. In multiple mode toggling adds or removes the value in an array; in single mode an open panel toggles to undefined. onValueChange fires first, then onTabOpen or onTabClose based on the prior active state. Header is a div role=button with tabIndex 0 (-1 when disabled), aria-expanded, aria-disabled, data-u-active and data-u-disabled; Enter and Space activate. A disabled panel returns before preventDefault. Content is rendered only while active (unmounted otherwise) inside role=region. Glyphs are aria-hidden. AccordionClassesParams is exported from accordion-style.ts but is not re-exported by the barrel (source-only). accordionStyleModule is exported untyped, unlike the other three families. accordionStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. The family uses useComponentBase from react-core/base with componentName \"accordion\", whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/accordion expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers accordion; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision, so no metadata relationship is claimed. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.",
+      "surface": "UAccordion forwards HTMLDivElement. UAccordionProps: panels (UAccordionPanel[]), multiple=false, value, defaultValue (string | number | array of those), onValueChange(value | undefined), onTabOpen and onTabClose (UAccordionTabEvent with optional originalEvent and the panel value as index), className. UAccordionPanel: value, header, disabled, content. State is controlled when value !== undefined, otherwise internal state seeded from defaultValue. In multiple mode toggling adds or removes the value in an array; in single mode an open panel toggles to undefined. onValueChange fires first, then onTabOpen or onTabClose based on the prior active state. Header is a div role=button with tabIndex 0 (-1 when disabled), aria-expanded, aria-disabled, data-u-active and data-u-disabled; Enter and Space activate. A disabled panel returns before preventDefault. Content is rendered only while active (unmounted otherwise) inside role=region. Glyphs are aria-hidden. AccordionClassesParams is exported from accordion-style.ts but is not re-exported by the barrel (source-only). accordionStyleModule is exported untyped, unlike the other three families. accordionStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. The family uses useComponentBase from react-core/base with componentName \"accordion\", whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/accordion expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers accordion; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Prime mentions in source comments are provenance context only; no parity or gap judgment is made. Metadata: ACCORDION_METADATA.",
       "files": [
         "packages/react/src/accordion/accordion-style.ts",
         "packages/react/src/accordion/accordion.tsx",
@@ -201,7 +236,8 @@
         "package.ultimate.react.accordion",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -210,17 +246,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing React product specifications passed: 4 test files and 65 tests.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config /tmp/vitest-react129.config.mjs --maxWorkers=1 --no-file-parallelism",
+          "behavior": "The scoped React disclosure-steps run passed (5 files, 102 tests). This is the aggregate result for the scope.",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "ac4fc25447d81612681a7a7a075ce569e0490498",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 65 passed (65). React act(...) warnings appeared during accordion tests; all assertions passed.",
-          "limitations": "Node v24.15.0 and pnpm; temporary Vitest config supplied css.postcss.plugins=[] to bypass discovery of the unrelated host /Users/majedsiefalnasr/postcss.config.mjs, which requires unavailable postcss-import. CSS PostCSS processing was therefore not exercised. React emitted act(...) warnings during accordion tests; all assertions passed.",
+          "output": "Vitest: Test Files 5 passed (5)\nTests 102 passed (102)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
           "run": "docs/inventory/react-disclosure-steps/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. test:scripts is provenance-only and does not include inventory tests.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs); test:scripts covers provenance only.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); upstream dependencies may prevent execution. No remote CI observed."
         }
@@ -232,7 +268,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Tabbed content views with panel markers, plus a model-driven tab navigation strip.",
-      "surface": "Three public components share one family and one tabsStyleModule. UTabView forwards HTMLDivElement. UTabViewProps: activeIndex, onTabChange({originalEvent,index}), tabIndex=0, scrollable=false, onBeforeTabClose (returning false cancels), onTabClose, children, className. UTabView is controlled only when onTabChange is supplied (activeIndex defaults to 0 then); otherwise internal state is used. Children are filtered by child.type === UTabPanel, so other children are ignored. UTabPanel is a marker declared React.FC<UTabPanelProps> = () => null and never rendered itself; UTabPanelProps: header, disabled, closable, closeIcon, children. Closed tabs are tracked in internal hiddenTabs state keyed by an explicit React key (EXPLICIT_KEY regex) else by index, and are not synced back to props. findVisibleActiveTab picks the first enabled visible tab at or after the closed index, else the nearest before. Tab list items are role=tab with aria-selected; the button tabIndex is the configured tabIndex only when selected, else -1. Keyboard: ArrowRight/ArrowLeft wrap, Home/End jump, Enter and Space activate; focus alone does not activate. Close button has aria-label Close and default glyph \u00d7. Scrollable mode adds Previous Page and Next Page buttons shown only when scrolling is possible, recomputed by an effect on every render and on scroll using getComputedStyle widths. Panels are role=tabpanel and hidden when unselected; all non-closed panels stay mounted. The tabViewInkbar class exists in local CSS but is never rendered. UTabMenu forwards HTMLDivElement. UTabMenuProps: model (UMenuItem[], type-only import from ../menu), activeIndex, onTabChange({originalEvent,value,index}), className; controlled only when onTabChange is supplied. Items render role=tab with aria-selected and an anchor (href item.url ?? #, tabIndex -1 when disabled). Disabled clicks preventDefault; item.command runs; navigation is prevented when no url. Icon is a class-name string, not a ReactNode. UTabMenu has no panels and no keyboard handler, and ignores visible, separator and nested items; tabMenuInkbar is likewise unused. Public types are UTabViewProps, UTabPanelProps and UTabMenuProps. tabsStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. The family uses useComponentBase from react-core/base with componentName \"tabs\", whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/tabs expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers tabs; registration is not rendered theme verification. UTabMenu reuses UMenuItem from the React menu family as a type only; react.menu is not an owned part of this scope. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision, so no metadata relationship is claimed. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.",
+      "surface": "Three public components share one family and one tabsStyleModule. UTabView forwards HTMLDivElement. UTabViewProps: activeIndex, onTabChange({originalEvent,index}), tabIndex=0, scrollable=false, onBeforeTabClose (returning false cancels), onTabClose, children, className. UTabView is controlled only when onTabChange is supplied (activeIndex defaults to 0 then); otherwise internal state is used. Children are filtered by child.type === UTabPanel, so other children are ignored. UTabPanel is a marker declared React.FC<UTabPanelProps> = () => null and never rendered itself; UTabPanelProps: header, disabled, closable, closeIcon, children. Closed tabs are tracked in internal hiddenTabs state keyed by an explicit React key (EXPLICIT_KEY regex) else by index, and are not synced back to props. findVisibleActiveTab picks the first enabled visible tab at or after the closed index, else the nearest before. Tab list items are role=tab with aria-selected; the button tabIndex is the configured tabIndex only when selected, else -1. Keyboard: ArrowRight/ArrowLeft wrap, Home/End jump, Enter and Space activate; focus alone does not activate. Close button has aria-label Close and default glyph ×. Scrollable mode adds Previous Page and Next Page buttons shown only when scrolling is possible, recomputed by an effect on every render and on scroll using getComputedStyle widths. Panels are role=tabpanel and hidden when unselected; all non-closed panels stay mounted. The tabViewInkbar class exists in local CSS but is never rendered. UTabMenu forwards HTMLDivElement. UTabMenuProps: model (UMenuItem[], type-only import from ../menu), activeIndex, onTabChange({originalEvent,value,index}), className; controlled only when onTabChange is supplied. Items render role=tab with aria-selected and an anchor (href item.url ?? #, tabIndex -1 when disabled). Disabled clicks preventDefault; item.command runs; navigation is prevented when no url. Icon is a class-name string, not a ReactNode. UTabMenu has no panels and no keyboard handler, and ignores visible, separator and nested items; tabMenuInkbar is likewise unused. Public types are UTabViewProps, UTabPanelProps and UTabMenuProps. tabsStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. The family uses useComponentBase from react-core/base with componentName \"tabs\", whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/tabs expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers tabs; registration is not rendered theme verification. UTabMenu reuses UMenuItem from the React menu family as a type only; react.menu is not an owned part of this scope. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. Prime mentions in source comments are provenance context only; no parity or gap judgment is made. Metadata: TABS_METADATA.",
       "files": [
         "packages/react/src/tabs/index.ts",
         "packages/react/src/tabs/tab-menu.tsx",
@@ -324,7 +360,8 @@
         "package.ultimate.react.tabs",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -333,17 +370,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing React product specifications passed: 4 test files and 65 tests.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config /tmp/vitest-react129.config.mjs --maxWorkers=1 --no-file-parallelism",
+          "behavior": "The scoped React disclosure-steps run passed (5 files, 102 tests). This is the aggregate result for the scope.",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "ac4fc25447d81612681a7a7a075ce569e0490498",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 65 passed (65). React act(...) warnings appeared during accordion tests; all assertions passed.",
-          "limitations": "Node v24.15.0 and pnpm; temporary Vitest config supplied css.postcss.plugins=[] to bypass discovery of the unrelated host /Users/majedsiefalnasr/postcss.config.mjs, which requires unavailable postcss-import. CSS PostCSS processing was therefore not exercised. React emitted act(...) warnings during accordion tests; all assertions passed.",
+          "output": "Vitest: Test Files 5 passed (5)\nTests 102 passed (102)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
           "run": "docs/inventory/react-disclosure-steps/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. test:scripts is provenance-only and does not include inventory tests.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs); test:scripts covers provenance only.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); upstream dependencies may prevent execution. No remote CI observed."
         }
@@ -354,8 +391,8 @@
       "name": "React UStepper",
       "framework": "react",
       "availability": "public",
-      "purpose": "Step container with a header strip and panel markers rendering per-step content.",
-      "surface": "UStepper forwards HTMLDivElement. UStepperProps: activeStep=0, linear=false, onChangeStep({originalEvent | undefined, index}), children, className. Children are filtered to UStepperPanel elements. UStepperPanel is a marker declared React.FC<UStepperPanelProps> = () => null and never rendered itself. UStepperPanelProps: header, disabled, children as ReactNode or a render function receiving UStepperPanelRenderProps {index, active, prevCallback, nextCallback}. Internal activeStepState is synced from the activeStep prop by an effect, so the component is not purely controlled: clicks always update state and fire onChangeStep. The programmatic activeStep prop bypasses linear gating. Root is role=tablist; the header list item carries aria-current=step for the active step; header buttons are disabled when (linear and not active) or the panel is disabled, so a disabled active step is also disabled. Panels are role=tabpanel and hidden unless active, but every panel content is rendered each render, and render-prop children are invoked for every panel. prevCallback and nextCallback are no-ops at the ends. No keyboard handler exists. The separator class is defined in local CSS but never rendered. Public types are UStepperProps, UStepperPanelProps and UStepperPanelRenderProps. stepperStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. The family uses useComponentBase from react-core/base with componentName \"stepper\", whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/stepper expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers stepper; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision, so no metadata relationship is claimed. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.",
+      "purpose": "Horizontal or vertical step navigation with customizable headers and panel content.",
+      "surface": "UStepper forwards an HTMLDivElement ref. UStepperProps includes activeStep=0, linear=false, orientation=\"horizontal\", headerPosition=\"right\", onChangeStep, children, className, unstyled, pt and ptOptions. Horizontal headers support top, right, bottom and left title positions. Vertical layout pairs each header with its panel and uses u-collapsible motion in styled mode. The activeStep prop syncs internal state and bypasses linear gating. In non-linear mode, clicking an enabled, inactive header updates state and calls onChangeStep({originalEvent, index}). Linear mode blocks header activation. UStepperPanel is a marker, never rendered directly. UStepperPanelProps accepts header, headerTemplate, disabled, children, pt and ptOptions. The default button (role=tab) targets a tabpanel via aria-controls, and aria-labelledby points back to the button. The root is a tablist and the active header carries aria-current=step. A custom header receives UStepperPanelHeaderTemplateProps with index, active, disabled, id, ariaControls and clickCallback. Panels stay mounted, including inactive content. Render-function children receive UStepperPanelRenderProps with index, active, prevCallback and nextCallback. Navigation callbacks respect the first and last bounds and bypass header gating. The source-only stepperStyleModule combines @ultimate/uix-styles/stepper with local position rules. useComponentBase uses the Aura stepper key. Panel sections merge pt.stepperpanel with the panel's own pt. Both the root and @ultimate/react/stepper export the two components and four public types. Metadata: STEPPER_METADATA.",
       "files": [
         "packages/react/src/stepper/index.ts",
         "packages/react/src/stepper/stepper-panel.tsx",
@@ -372,7 +409,9 @@
         "@ultimate/react#UStepperPanelProps",
         "@ultimate/react/stepper#UStepperPanelProps",
         "@ultimate/react#UStepperPanelRenderProps",
-        "@ultimate/react/stepper#UStepperPanelRenderProps"
+        "@ultimate/react/stepper#UStepperPanelRenderProps",
+        "@ultimate/react#UStepperPanelHeaderTemplateProps",
+        "@ultimate/react/stepper#UStepperPanelHeaderTemplateProps"
       ],
       "evidence": [
         {
@@ -401,11 +440,11 @@
         },
         {
           "path": "packages/react/src/stepper/stepper.tsx",
-          "contains": "aria-current={active ? \"step\" : undefined}"
+          "contains": "\"aria-current\": active ? (\"step\" as const) : undefined,"
         },
         {
           "path": "packages/react/src/stepper/stepper.tsx",
-          "contains": "role=\"tablist\""
+          "contains": "{ role: \"tablist\" },"
         },
         {
           "path": "packages/react/src/index.ts",
@@ -430,32 +469,54 @@
         {
           "path": "package.json",
           "contains": "\"test:scripts\": \"node --test scripts/provenance/*.test.mjs\""
+        },
+        {
+          "path": "packages/react/src/stepper/stepper-panel.tsx",
+          "contains": "export interface UStepperPanelHeaderTemplateProps {"
+        },
+        {
+          "path": "packages/react/src/stepper/stepper.tsx",
+          "contains": "\"aria-labelledby\": headerIdFor(index)"
+        },
+        {
+          "path": "packages/react/src/stepper/stepper.tsx",
+          "contains": "animate={vertical && !isUnstyled}"
+        },
+        {
+          "path": "packages/react/src/stepper/stepper-style.ts",
+          "contains": "import { style } from \"@ultimate/uix-styles/stepper\";"
+        },
+        {
+          "path": "packages/component-metadata/src/records/stepper.ts",
+          "contains": "export const STEPPER_METADATA: ComponentMetadata = {"
         }
       ],
       "relationships": [
         "package.ultimate.react.stepper",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "uixstyles.stepper",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
           "state": "implemented",
-          "behavior": "Inspected component, types, owned composition and local style sources exist. Source interpretation and supporting spec presence are not passing runtime verification."
+          "behavior": "Inspected component, types, owned composition, shared style import and metadata record exist in source. Source inspection is not a passing test."
         },
         {
           "state": "verified",
-          "behavior": "Existing React product specifications passed: 4 test files and 65 tests.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config /tmp/vitest-react129.config.mjs --maxWorkers=1 --no-file-parallelism",
+          "behavior": "The scoped React disclosure-steps run passed (5 files, 102 tests). This is the aggregate result for the scope.",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "ac4fc25447d81612681a7a7a075ce569e0490498",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 65 passed (65). React act(...) warnings appeared during accordion tests; all assertions passed.",
-          "limitations": "Node v24.15.0 and pnpm; temporary Vitest config supplied css.postcss.plugins=[] to bypass discovery of the unrelated host /Users/majedsiefalnasr/postcss.config.mjs, which requires unavailable postcss-import. CSS PostCSS processing was therefore not exercised. React emitted act(...) warnings during accordion tests; all assertions passed.",
+          "output": "Vitest: Test Files 5 passed (5)\nTests 102 passed (102)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
           "run": "docs/inventory/react-disclosure-steps/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. test:scripts is provenance-only and does not include inventory tests.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs); test:scripts covers provenance only.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); upstream dependencies may prevent execution. No remote CI observed."
         }
@@ -467,7 +528,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Model-driven step indicator navigation with optional readonly mode.",
-      "surface": "USteps forwards HTMLElement (nav, ol, li, a). UStepsProps: model (UMenuItem[], type-only import from ../menu), activeIndex=0, readonly=true, onSelect({originalEvent,item,index}), className. activeIndex is consumer-owned and never mutated internally. An item is disabled when item.disabled or (readonly and index differs from activeIndex). Clicks on readonly or disabled items preventDefault and return, so even the active item does not fire onSelect in readonly mode; otherwise onSelect then item.command run, and default navigation is prevented unless the item has a url. The ol handles ArrowRight, ArrowLeft, Home and End via event.code to move focus across enabled links; disabled links get tabIndex -1. The active li carries aria-current=step, links carry aria-disabled and href item.url ?? #. Items with visible === false are skipped but numbering keeps the model index. Only item.label is rendered; icon is not. Public type is UStepsProps. stepsStyleModule is the owned source-only StyleModule adapter (css and classes), not a public package export. The family uses useComponentBase from react-core/base with componentName \"steps\", whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/steps expose the same named barrel surface; manifest paths declare dist artifacts, not proof of a published/installable package. Aura registers steps; registration is not rendered theme verification. No family implementation imports @ultimate/uix-styles, @ultimate/uix-utils or @ultimate/uix-motion. No dedicated component-metadata record exists for this family at the inspected revision, so no metadata relationship is claimed. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.",
+      "surface": "USteps forwards a ref and native attributes to nav. UStepsProps includes model, consumer-owned activeIndex (0), readonly (true), className, style, unstyled, pt and ptOptions. UStepsItem extends UMenuItem with target, className, style and template. The default link renders string icons as classes and other icons as React nodes. A template receives the item and UStepsTemplateOptions including the default element, click handler, classes, tabIndex, index and active and disabled flags. Hidden items retain their model positions. The active li carries aria-current=\"step\". ArrowLeft, ArrowRight, Home and End move the roving tab stop. Enter and Space activate the focused link. A readonly or disabled item does not fire onSelect. Otherwise onSelect and item.command receive originalEvent, item and index. The stepsStyleModule adapter imports the shared Steps CSS. Its style module imports @ultimate/uix-styles/steps. Metadata: STEPS_METADATA.",
       "files": [
         "packages/react/src/steps/index.ts",
         "packages/react/src/steps/steps-style.ts",
@@ -477,7 +538,11 @@
         "@ultimate/react#USteps",
         "@ultimate/react/steps#USteps",
         "@ultimate/react#UStepsProps",
-        "@ultimate/react/steps#UStepsProps"
+        "@ultimate/react/steps#UStepsProps",
+        "@ultimate/react#UStepsItem",
+        "@ultimate/react/steps#UStepsItem",
+        "@ultimate/react#UStepsTemplateOptions",
+        "@ultimate/react/steps#UStepsTemplateOptions"
       ],
       "evidence": [
         {
@@ -494,7 +559,7 @@
         },
         {
           "path": "packages/react/src/steps/steps.tsx",
-          "contains": "export interface UStepsProps {"
+          "contains": "export interface UStepsProps extends Omit<"
         },
         {
           "path": "packages/react/src/steps/steps.tsx",
@@ -502,7 +567,7 @@
         },
         {
           "path": "packages/react/src/steps/steps.tsx",
-          "contains": "aria-current={active ? \"step\" : undefined}"
+          "contains": "\"aria-current\": active ? (\"step\" as const) : undefined"
         },
         {
           "path": "packages/react/src/steps/steps.tsx",
@@ -535,13 +600,31 @@
         {
           "path": "package.json",
           "contains": "\"test:scripts\": \"node --test scripts/provenance/*.test.mjs\""
+        },
+        {
+          "path": "packages/react/src/steps/index.ts",
+          "contains": "export type { UStepsProps, UStepsItem, UStepsTemplateOptions } from \"./steps\";"
+        },
+        {
+          "path": "packages/react/src/steps/steps.tsx",
+          "contains": "item.command?.(selection)"
+        },
+        {
+          "path": "packages/react/src/steps/steps-style.ts",
+          "contains": "import { style as css } from \"@ultimate/uix-styles/steps\";"
+        },
+        {
+          "path": "packages/component-metadata/src/records/steps.ts",
+          "contains": "export const STEPS_METADATA: ComponentMetadata = {"
         }
       ],
       "relationships": [
         "package.ultimate.react.steps",
         "package.ultimate.react-core.base",
         "package.ultimate.react-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.steps",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -550,17 +633,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing React product specifications passed: 4 test files and 65 tests.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/ --config /tmp/vitest-react129.config.mjs --maxWorkers=1 --no-file-parallelism",
+          "behavior": "The scoped React disclosure-steps run passed (5 files, 102 tests). This is the aggregate result for the scope.",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/accordion/ src/tabs/ src/stepper/ src/steps/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "revision": "ac4fc25447d81612681a7a7a075ce569e0490498",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 65 passed (65). React act(...) warnings appeared during accordion tests; all assertions passed.",
-          "limitations": "Node v24.15.0 and pnpm; temporary Vitest config supplied css.postcss.plugins=[] to bypass discovery of the unrelated host /Users/majedsiefalnasr/postcss.config.mjs, which requires unavailable postcss-import. CSS PostCSS processing was therefore not exercised. React emitted act(...) warnings during accordion tests; all assertions passed.",
+          "output": "Vitest: Test Files 5 passed (5)\nTests 102 passed (102)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
           "run": "docs/inventory/react-disclosure-steps/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. test:scripts is provenance-only and does not include inventory tests.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs); test:scripts covers provenance only.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); upstream dependencies may prevent execution. No remote CI observed."
         }

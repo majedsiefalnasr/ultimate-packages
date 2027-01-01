@@ -21,18 +21,20 @@ export const Default: Story = {
   render: (args) => ({
     props: args,
     template: `
-      <u-stepper [value]="value">
-        <u-step-list>
-          <u-step [value]="1">Personal</u-step>
-          <u-step [value]="2">Payment</u-step>
-          <u-step [value]="3">Confirmation</u-step>
-        </u-step-list>
-        <u-step-panels>
-          <u-step-panel [value]="1">Personal details</u-step-panel>
-          <u-step-panel [value]="2">Payment details</u-step-panel>
-          <u-step-panel [value]="3">Confirmation</u-step-panel>
-        </u-step-panels>
-      </u-stepper>
+      <main>
+        <u-stepper [value]="value">
+          <u-step-list>
+            <u-step [value]="1">Personal</u-step>
+            <u-step [value]="2">Payment</u-step>
+            <u-step [value]="3">Confirmation</u-step>
+          </u-step-list>
+          <u-step-panels>
+            <u-step-panel [value]="1">Personal details</u-step-panel>
+            <u-step-panel [value]="2">Payment details</u-step-panel>
+            <u-step-panel [value]="3">Confirmation</u-step-panel>
+          </u-step-panels>
+        </u-stepper>
+      </main>
     `,
   }),
 };
@@ -42,18 +44,20 @@ export const Linear: Story = {
   render: (args) => ({
     props: args,
     template: `
-      <u-stepper [value]="value" [linear]="linear">
-        <u-step-list>
-          <u-step [value]="1">Personal</u-step>
-          <u-step [value]="2">Payment</u-step>
-          <u-step [value]="3">Confirmation</u-step>
-        </u-step-list>
-        <u-step-panels>
-          <u-step-panel [value]="1">Personal details</u-step-panel>
-          <u-step-panel [value]="2">Payment details</u-step-panel>
-          <u-step-panel [value]="3">Confirmation</u-step-panel>
-        </u-step-panels>
-      </u-stepper>
+      <main>
+        <u-stepper [value]="value" [linear]="linear">
+          <u-step-list>
+            <u-step [value]="1">Personal</u-step>
+            <u-step [value]="2">Payment</u-step>
+            <u-step [value]="3">Confirmation</u-step>
+          </u-step-list>
+          <u-step-panels>
+            <u-step-panel [value]="1">Personal details</u-step-panel>
+            <u-step-panel [value]="2">Payment details</u-step-panel>
+            <u-step-panel [value]="3">Confirmation</u-step-panel>
+          </u-step-panels>
+        </u-stepper>
+      </main>
     `,
   }),
 };
@@ -65,20 +69,22 @@ export const Vertical: Story = {
   render: (args) => ({
     props: args,
     template: `
-      <u-stepper [value]="value">
-        <u-step-item [value]="1">
-          <u-step [value]="1">Personal</u-step>
-          <u-step-panel [value]="1">Personal details</u-step-panel>
-        </u-step-item>
-        <u-step-item [value]="2">
-          <u-step [value]="2">Payment</u-step>
-          <u-step-panel [value]="2">Payment details</u-step-panel>
-        </u-step-item>
-        <u-step-item [value]="3">
-          <u-step [value]="3">Confirmation</u-step>
-          <u-step-panel [value]="3">Confirmation</u-step-panel>
-        </u-step-item>
-      </u-stepper>
+      <main>
+        <u-stepper [value]="value">
+          <u-step-item [value]="1">
+            <u-step [value]="1">Personal</u-step>
+            <u-step-panel [value]="1">Personal details</u-step-panel>
+          </u-step-item>
+          <u-step-item [value]="2">
+            <u-step [value]="2">Payment</u-step>
+            <u-step-panel [value]="2">Payment details</u-step-panel>
+          </u-step-item>
+          <u-step-item [value]="3">
+            <u-step [value]="3">Confirmation</u-step>
+            <u-step-panel [value]="3">Confirmation</u-step-panel>
+          </u-step-item>
+        </u-stepper>
+      </main>
     `,
   }),
 };

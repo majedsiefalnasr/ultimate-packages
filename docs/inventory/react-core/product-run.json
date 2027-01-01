@@ -1,0 +1,8 @@
+{
+  "command": "pnpm --filter @ultimate/react-core exec vitest run",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+  "outcome": "passed",
+  "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+  "preparation": "Node v24.15.0 on PATH; run from the repository root with the worktree's existing node_modules and workspace build output (not rebuilt for this run).",
+  "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence."
+}

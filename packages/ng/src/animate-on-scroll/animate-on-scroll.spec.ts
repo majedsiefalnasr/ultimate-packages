@@ -9,9 +9,11 @@ class MockIntersectionObserver {
   static instances: MockIntersectionObserver[] = [];
   callback: IntersectionObserverCallback;
   observedElements: Element[] = [];
+  options?: IntersectionObserverInit;
 
-  constructor(callback: IntersectionObserverCallback) {
+  constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
     this.callback = callback;
+    this.options = options;
     MockIntersectionObserver.instances.push(this);
   }
   observe(el: Element): void {
@@ -124,5 +126,68 @@ describe("UAnimateOnScroll", () => {
     expect(el.classList.contains("fade-in")).toBe(true);
     el.dispatchEvent(new Event("animationend"));
     expect(el.classList.contains("fade-in")).toBe(false);
+  });
+
+  it("passes root, rootMargin and an explicit threshold of 0 to the observer", () => {
+    @Component({
+      standalone: true,
+      imports: [UAnimateOnScroll],
+      template: `<div #box></div>
+        <div uAnimateOnScroll [root]="box" rootMargin="10px 0px" [threshold]="0"></div>`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    vi.runAllTimers();
+
+    const [observer] = MockIntersectionObserver.instances;
+    expect(observer.options).toEqual({
+      root: fixture.nativeElement.querySelector("div"),
+      rootMargin: "10px 0px",
+      threshold: 0,
+    });
+  });
+
+  it("falls back to a threshold of 0.5 when the bound threshold is undefined", () => {
+    @Component({
+      standalone: true,
+      imports: [UAnimateOnScroll],
+      template: `<div uAnimateOnScroll [threshold]="undefined"></div>`,
+    })
+    class HostComponent {}
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    vi.runAllTimers();
+
+    const [observer] = MockIntersectionObserver.instances;
+    expect(observer.options?.threshold).toBe(0.5);
+  });
+});
+
+describe("UAnimateOnScroll review follow-ups (#247)", () => {
+  it("does not observe an element destroyed before the deferred bind", () => {
+    const observe = vi.fn();
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe = observe;
+        unobserve = vi.fn();
+        disconnect = vi.fn();
+      }
+    );
+    vi.useFakeTimers();
+    @Component({
+      standalone: true,
+      imports: [UAnimateOnScroll],
+      template: `<div uAnimateOnScroll enterClass="in"></div>`,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    fixture.destroy();
+    vi.runAllTimers();
+    expect(observe).not.toHaveBeenCalled();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 });

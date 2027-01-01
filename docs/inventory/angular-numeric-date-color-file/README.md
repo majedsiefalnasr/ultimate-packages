@@ -2,7 +2,7 @@
 
 Implements live [#119](https://github.com/majedsiefalnasr/ultimate-packages/issues/119)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `73cc77945ad2e4213695c2d140166822dc1ad12c`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage, not platform closeout, parity or defect-free certification.
 
@@ -28,10 +28,7 @@ ticket in validation: ng-core base classes and overlay (ticket 148), `ng.fluid` 
 relationships here do not complete those tickets. The Aura registry keys were checked
 against `packages/themes/src/presets/aura/index.ts`: they are `inputnumber`, `datepicker`,
 `colorpicker` and `fileupload`, which differ from the hyphenated folder and selector names.
-No component-metadata record exists for any of the four families. Only input-number has
-an `@ultimate/uix-styles` export (`inputnumber`) and is linked to it. color-picker imports
-the shared `@ultimate/uix-styles/colorpicker` module (ADR-104); the dependency is described
-in its surface and not linked, as in the choice-range Knob record. date-picker and
+Every family here has a component-metadata record, and each record links it. Input-number is linked to `@ultimate/uix-styles/inputnumber` and color-picker to `@ultimate/uix-styles/colorpicker`. The color-picker import follows ADR-104. date-picker and
 file-upload have no dedicated export, so no uix-styles relationship is linked for them.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:
@@ -45,15 +42,13 @@ pnpm exec prettier --check scripts/inventory/angular-numeric-date-color-file.jso
 
 ## Executed evidence
 
-Executed locally: `node --test scripts/inventory/*.test.mjs`, scoped ESLint on the new
-test and Prettier on the new files, using the main checkout's installed tooling through
-a temporary symlink (not committed) because the worktree has no `node_modules`.
+Executed locally at revision `f3918c3b79710309009e0d41bd13a1939765031d`: `node --test scripts/inventory/angular-numeric-date-color-file.test.mjs`, scoped ESLint on the test file, and Prettier on the authored `.json`, `.test.mjs` and `README.md`.
 
 ## Product check: unavailable / not run
 
 The bounded Angular suite (`pnpm --filter @ultimate/ng exec ng test ...`, see each
-record's claim) was **not run**: the task limited local load (no `ng test`, build or
-Storybook) and the worktree has no installed dependencies. No product assertions were
+record's claim) was **not run** during this inventory re-read (source-only audit; no
+`ng test`, build or Storybook executed). No product assertions were
 executed, so nothing is claimed about runtime behavior. Spec files present are not pass
 evidence. CI enforcement is recorded as workflow configuration only; no CI run was
 observed. No parity or gap judgment is made. The few numeric edge cases noted below
@@ -84,9 +79,12 @@ Each item is recorded in the named record's surface, read from source and not re
   even when empty, and `formatSize` caps the unit label at TB without capping the
   divisor. The `fileThumbnail` class is defined but unused, and validation messages carry
   no role or live region.
-- All four components inherit `dt` and `unstyled` from the base class; neither is read in
-  ng-core. The Aura token spec lists approved unresolved CSS variables for date-picker (9),
-  color-picker (1) and file-upload (11), none for input-number; that spec was not run here.
+- All four components inherit `dt`, `unstyled`, `pt` and `ptOptions` from
+  `UBaseComponent`. `UBaseComponent` reads `$unstyled` (skipping theme variables, shared
+  base, box-model and component CSS registration and returning `undefined` from `cx()`
+  while true) and applies non-empty `dt` via `ScopedTheme` outside SSR. The Aura token
+  spec lists approved unresolved CSS variables for date-picker (9), color-picker (1) and
+  file-upload (11), none for input-number; that spec was not run here.
 
 The full wording and conditions are in the records.
 

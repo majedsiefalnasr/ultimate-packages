@@ -1,6 +1,13 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from "@angular/core";
-import { UBaseComponent } from "@ultimate/ng-core";
-import { dividerStyleModule } from "./divider-style";
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  computed,
+  inject,
+  input,
+} from "@angular/core";
+import { UBaseComponent, UBind } from "@ultimate/ng-core";
+import { dividerRootStyle, dividerStyleModule } from "./divider-style";
 
 /**
  * Ultimate-owned adaptation of PrimeNG's `Divider` component (see
@@ -8,27 +15,26 @@ import { dividerStyleModule } from "./divider-style";
  * horizontal or vertical rule, with an optional projected label centered
  * on the rule — matching real source's own `layout`/`type`/`align`
  * structural shape.
- *
- * Deliberately excludes real source's `type` (`solid`/`dashed`/`dotted`)
- * and `align` inputs — this port renders a solid rule only, centered
- * content only, same "smaller surface than upstream" precedent as every
- * sibling component.
  */
 @Component({
   standalone: true,
   selector: "u-divider",
+  imports: [UBind],
   template: `
-    <div [class]="cx('content')">
+    <div [uBind]="ptm('content')" [class]="cx('content')">
       <ng-content></ng-content>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    "[class]": "cx('root', { layout: layout() })",
+    "[class]": "cx('root', { layout: layout(), type: type(), align: align() })",
+    "[style]": "rootStyle()",
+    "[attr.data-p]": "dataP()",
     "[attr.aria-orientation]": "layout()",
     role: "separator",
   },
+  hostDirectives: [UBind],
 })
 export class UDivider extends UBaseComponent {
   protected override readonly componentName = "divider";
@@ -36,4 +42,19 @@ export class UDivider extends UBaseComponent {
 
   /** Specifies the orientation. */
   layout = input<"horizontal" | "vertical">("horizontal");
+  /** Border style of the rule. */
+  type = input<"solid" | "dashed" | "dotted">("solid");
+  /** Position of the content along the rule. */
+  align = input<"left" | "center" | "right" | "top" | "bottom">();
+
+  private readonly bindDirective = inject(UBind, { self: true });
+
+  protected readonly rootStyle = computed(() => dividerRootStyle(this.layout(), this.align()));
+  protected readonly dataP = computed(
+    () => [this.align(), this.layout(), this.type()].filter(Boolean).join(" ") || null
+  );
+
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
 }

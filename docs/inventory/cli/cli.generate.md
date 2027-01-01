@@ -10,7 +10,7 @@ Prints a usage snippet for a known component from registry metadata; metadata-li
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). `runGenerate(projectDir: string, componentName: string): GenerateResult`. It requires a detected framework, looks the name up in ALL_COMPONENTS (eight proof-set components) and refuses others, then prints an import line and a tag with required props, using placeholders derived only from the documented prop type ("", false, 0, otherwise undefined). It writes no file.
+See [authored signatures and interpretation](README.md). `runGenerate(projectDir: string, componentName: string): GenerateResult`. It requires a detected framework, looks the name up in ALL_COMPONENTS (107 records at this revision, matched on the exact record name) and refuses others, then prints an import line that imports the record name from the framework package and a JSX-style tag with required props, the same shape for Angular, React and Vue, using placeholders derived only from the documented prop type ("", false, 0, otherwise undefined). It writes no file.
 
 ## Public exports
 
@@ -52,7 +52,7 @@ package.ultimate.component-schema.root (pending cross-batch)
   {
     "state": "verified",
     "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/cli.json --out docs/inventory/cli (run twice; authored README SHA-256 checked before and after)",
-    "revision": "bad6cc52abbeaa74c357dfcdc0a5a4338c781a86",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
     "output": "Scoped reconciliation completed with no problems: 16 source files accounted for, 0 root export identities (the root barrel is empty), cross-scope references recorded as pending.",
     "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution, binary execution and product behavior are not asserted.",

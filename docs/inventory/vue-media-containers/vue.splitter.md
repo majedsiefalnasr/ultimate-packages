@@ -10,7 +10,7 @@ Config-driven resizable panels with mouse, touch and keyboard gutters.
 
 ## Framework surface
 
-USplitter and createBaseSplitter are public; source-only splitterStyleModule. Props panels (readonly array, default []), layout (horizontal), gutterSize (4), step (5). Emits resizestart and resizeend with {originalEvent,sizes:[...]}. Default scoped slot receives {item,index}. Panels are configuration objects with minSize; there is no SplitterPanel composition component. Panel sizes initialize equally without a panels watcher; flex basis subtracts total gutter size. Focusable gutter handles have separator role, orientation and value ARIA. Mouse/touch drag uses document listeners and minSize clamping. Horizontal arrows decrement/increment for Left/Right; vertical Down decrements and Up increments. Keyboard resizing starts immediately and repeats with setInterval at 40ms; keyup clears the timer and emits resizeend with a synthetic keyup event. Unmount cleans listeners and timer. The SFC has inheritAttrs:false and extends its family base factory, which extends createBaseComponent from @ultimate/vue-core. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. The local style module exports css/classes from its source file but is not barrel-exported. No component-metadata record or @ultimate/uix-styles entry exists for this family at this revision. Aura preset registration is a source relationship, not rendered appearance evidence. Prime references are neutral provenance context.
+USplitter and createBaseSplitter are public; source-only splitterStyleModule. Props panels (default []), layout (horizontal), gutterSize (4), step (5), stateKey (null) and stateStorage (session), plus inherited pt, ptOptions, unstyled and dt. Emits resizestart, resize and resizeend with {originalEvent,sizes}. Default scoped slot receives {item,index}. Panels are configuration objects {size,minSize,attrs}; there is no SplitterPanel composition component. Sizes come from size with equal-share fallback, re-initialize when the configured sizes change, are restored from web storage and saved on resize end; resetState() re-initializes from persisted valid sizes when present, otherwise configured sizes; it does not clear storage. A panel whose slot content is a USplitter gets u-splitter-panel-nested. pt sections are root, panel, gutter and gutterHandle; other attributes fall through to the root. A resize keeps the adjacent pair's total and clamps each side to its minSize. Horizontal drag is inverted in right-to-left using isRTL from @ultimate/uix-utils; keyboard direction is unchanged. Gutters have separator role, tabindex=0, aria-orientation=layout and aria-valuenow for the preceding panel. Arrows move the gutter (ArrowDown grows the panel above a vertical one), repeating every 40ms until keyup. Unmount cleans listeners and timer. Source observations: keyup calls resizeEnd even for non-resize keys; there is no touchcancel handler. The local style module takes its css from @ultimate/uix-styles/splitter. Both the component and base factory are public at the package root and family subpath; declared dist paths do not establish publication. Uses setInterval for repeated gutter arrow-key resizing. Metadata: SPLITTER_METADATA.
 
 ## Public exports
 
@@ -45,6 +45,9 @@ packages/vue/src/splitter/Splitter.vue: this.repeatTimer = setInterval(repeat, 4
 package.ultimate.vue-core.base (pending cross-batch)
 package.ultimate.vue-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
+uixstyles.splitter (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
+package.ultimate.uix-utils.dom (pending cross-batch)
 
 ## Verification
 
@@ -56,17 +59,17 @@ package.ultimate.themes.presets (pending cross-batch)
   },
   {
     "state": "verified",
-    "behavior": "Existing scoped Vue product specifications passed: 10 files and 79 tests.",
+    "behavior": "Existing scoped Vue product specifications passed: 12 files and 123 tests.",
     "run": "docs/inventory/vue-media-containers/product-run.json",
-    "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/carousel/ src/galleria/ src/image/ src/image-compare/ src/card/ src/panel/ src/fieldset/ src/splitter/ src/divider/ src/scroll-panel/ --config ../../scripts/inventory/vue-disclosure-vitest.config.mjs --maxWorkers=1 --no-file-parallelism",
-    "revision": "cc6e7ab39f0a963bbfddc0dd6a181dc3c6feffc6",
+    "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/card/ src/carousel/ src/divider/ src/fieldset/ src/galleria/ src/image-compare/ src/image/ src/panel/ src/scroll-panel/ src/splitter/ --maxWorkers=1 --no-file-parallelism",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Vitest 2.1.9, Node v24.15.0: Test Files 10 passed (10); Tests 79 passed (79): galleria 21, carousel 9, image 8, splitter 7, scroll-panel 7, fieldset 7, panel 7, card 5, image-compare 4, divider 4.",
-    "limitations": "The repository config scripts/inventory/vue-disclosure-vitest.config.mjs extends the Vue package config with css.postcss.plugins=[] to bypass the host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were already built. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence. No warnings were observed."
+    "output": "Test Files  12 passed (12)\nTests  123 passed (123)",
+    "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+    "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
   }

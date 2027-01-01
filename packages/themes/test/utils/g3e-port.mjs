@@ -169,7 +169,11 @@ const ORGANIZATIONCHART_MAPPING = [
   ["text", ".p-organizationchart-node-toggle-button", OC_TOGGLE],
   ["text", ".p-organizationchart-node-toggle-button:hover", `${OC_TOGGLE}:hover`],
   ["text", ".p-organizationchart-node-toggle-button:focus-visible", `${OC_TOGGLE}:focus-visible`],
-  ["text", ".p-organizationchart-node-toggle-button-icon", `${OC_TOGGLE} > span`],
+  [
+    "text",
+    ".p-organizationchart-node-toggle-button-icon",
+    `${OC_TOGGLE} > span, ${OC_TOGGLE} > svg`,
+  ],
   [
     "text",
     ".p-organizationchart-node-selectable",
@@ -394,16 +398,24 @@ const DATAVIEW_LOADING_ICON =
   ".u-data-view > [role=\"status\"] svg { color: dt('text.hover.color'); }";
 const ORGANIZATIONCHART_RETAINED = [
   ".u-organization-chart { display: flex; justify-content: center; overflow: auto; }",
-  ".u-organization-chart-node { position: relative; display: flex; flex-direction: column; align-items: center; min-width: max-content; }",
-  ".u-organization-chart-children { position: relative; display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; padding-top: 1.5rem; }",
-  '.u-organization-chart-children::before { content: ""; position: absolute; top: 0; left: 12.5%; right: 12.5%; border-top: 1px solid currentColor; }',
-  '.u-organization-chart-children > .u-organization-chart-node::before { content: ""; position: absolute; top: -1.5rem; height: 1.5rem; border-left: 1px solid currentColor; }',
+  ".u-organization-chart-node { position: relative; display: flex; flex-direction: column; align-items: center; min-width: max-content; padding: 0 dt('organizationchart.gutter'); }",
+  ".u-organization-chart-children { position: relative; display: flex; justify-content: center; margin-block-start: dt('organizationchart.connector.height'); padding-block-start: dt('organizationchart.connector.height'); }",
+  ".u-organization-chart-children::before { content: \"\"; position: absolute; inset-block-start: calc(-1 * dt('organizationchart.connector.height')); inset-inline-start: 50%; margin-inline-start: -0.5px; width: 1px; height: dt('organizationchart.connector.height'); background: dt('organizationchart.connector.color'); }",
+  ".u-organization-chart-children > .u-organization-chart-node::before { content: \"\"; box-sizing: border-box; position: absolute; inset-block-start: calc(-1 * dt('organizationchart.connector.height')); inset-inline-start: 0; width: 50%; height: dt('organizationchart.connector.height'); border-inline-end: 1px solid dt('organizationchart.connector.color'); border-block-start: 1px solid dt('organizationchart.connector.color'); }",
+  ".u-organization-chart-children > .u-organization-chart-node::after { content: \"\"; box-sizing: border-box; position: absolute; inset-block-start: calc(-1 * dt('organizationchart.connector.height')); inset-inline-end: 0; width: 50%; height: dt('organizationchart.connector.height'); border-block-start: 1px solid dt('organizationchart.connector.color'); }",
+  ".u-organization-chart-children > .u-organization-chart-node:first-child::before { border-block-start: 0 none; border-inline-end: 0 none; }",
+  ".u-organization-chart-children > .u-organization-chart-node:first-child::after { border-inline-start: 1px solid dt('organizationchart.connector.color'); border-start-start-radius: dt('organizationchart.connector.border.radius'); }",
+  ".u-organization-chart-children > .u-organization-chart-node:last-child::after { border-block-start: 0 none; }",
+  ".u-organization-chart-children > .u-organization-chart-node:last-child::before { border-start-end-radius: dt('organizationchart.connector.border.radius'); }",
+  ".u-organization-chart-children > .u-organization-chart-node:only-child::before { border-inline-end: 1px solid dt('organizationchart.connector.color'); border-start-end-radius: 0; }",
+  ".u-organization-chart-children > .u-organization-chart-node:only-child::after { border-inline-start: 0 none; border-start-start-radius: 0; }",
 ];
 export const RETAINED = {
   ng: {
     image: [],
     imagecompare: [
-      ".u-image-compare > span { position: absolute; inset: 0; top: auto; bottom: auto; height: 100%; }",
+      ".u-image-compare > span { position: absolute; inset: 0; }",
+      ".u-image-compare > span { top: auto; bottom: auto; height: 100%; }",
     ],
     carousel: CAROUSEL_RETAINED,
     galleria: [],
@@ -497,7 +509,33 @@ export function styleFile(fw, key) {
 }
 
 export function actualCssText(fw, key) {
-  const src = readFileSync(styleFile(fw, key), "utf8");
+  // ADR-082: the Vue OrganizationChart CSS is shared.
+  const file =
+    key === "organizationchart"
+      ? path.join(REPO, "packages/uix-styles/src/organizationchart/index.ts")
+      : styleFile(fw, key);
+  const src = readFileSync(file, "utf8");
+  if (key === "imagecompare") {
+    // ADR-082: resolve the explicitly imported shared CSS, preserving Angular's final override.
+    const shared = readFileSync(
+      path.join(REPO, "packages/uix-styles/src/imagecompare/index.ts"),
+      "utf8"
+    );
+    const sharedBlock = shared.match(/\/\*css\*\/\s*`([^`]+)`/);
+    if (!sharedBlock || sharedBlock[1].includes("${"))
+      throw new Error("imagecompare: expected a literal shared CSS block");
+    if (
+      !src.includes(
+        'import { style as imageCompareStyle } from "@ultimate/uix-styles/imagecompare";'
+      )
+    )
+      throw new Error(`${fw}/${key}: expected shared style import`);
+    if (fw === "vue" && src.includes("const css = imageCompareStyle;")) return sharedBlock[1];
+    const composed = src.match(/\/\*css\*\/\s*`\s*\$\{imageCompareStyle\}([\s\S]*?)`/);
+    if (fw !== "ng" || !composed || composed[1].includes("${"))
+      throw new Error(`${fw}/${key}: expected shared CSS followed by literal override`);
+    return sharedBlock[1] + composed[1];
+  }
   const blocks = [...src.matchAll(/\/\*css\*\/\s*`([\s\S]*?)`/g)];
   if (blocks.length !== 1)
     throw new Error(`${fw}/${key}: expected exactly one /*css*/ block, found ${blocks.length}`);

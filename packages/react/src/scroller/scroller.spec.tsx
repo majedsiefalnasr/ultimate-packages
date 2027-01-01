@@ -2,7 +2,7 @@
 import * as React from "react";
 import { createRef } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, cleanup, act } from "@testing-library/react";
+import { render, cleanup, act, fireEvent } from "@testing-library/react";
 import { UScroller } from "./scroller";
 import type { UScrollerHandle } from "./scroller";
 
@@ -55,31 +55,13 @@ describe("UScroller", () => {
 
   it("measures the root viewport element's offsetHeight and computes numItemsInViewport from it, matching real PrimeReact's measured element/property", () => {
     const { container, rerender } = render(
-      <UScroller items={Array.from({ length: 1000 }, (_, i) => i)} itemSize={20} />
+      <UScroller items={Array.from({ length: 1000 }, (_, i) => i)} itemSize={20} resizeDelay={0} />
     );
     const root = container.firstChild as HTMLElement;
     mockViewportHeight(root, 200);
-    rerender(<UScroller items={Array.from({ length: 1000 }, (_, i) => i)} itemSize={20} />);
-    // The ResizeObserver mock's synchronous observe() callback fires once on
-    // mount, before offsetHeight is stubbed post-render — a real re-render
-    // does not by itself re-measure (the component's effect has an empty
-    // dependency array, so it does not re-run on rerender). Re-invoking the
-    // *component's own* captured resizeObserverCallback simulates a real
-    // browser firing the observer again on an actual resize, which is what
-    // drives UScroller's internal contentSizeState.
-    //
-    // Deviation from the brief: the brief's literal example constructs a
-    // *new* ResizeObserver(() => {}) and calls .observe(root) on it. The
-    // mock's `resizeObserverCallback` is a single module-scope variable
-    // shared by every instance, so that `new ResizeObserver(...)`
-    // constructor call overwrites it with the test's own no-op callback
-    // before .observe() invokes it — silently discarding the component's
-    // real setContentSizeState callback captured at mount. This mirrors the
-    // exact brief-test bug Task 3 (Angular) hit and fixed by re-invoking the
-    // captured resizeObserverCallback directly instead of constructing a new
-    // observer (see packages/ng/src/scroller/scroller.spec.ts:95). The call
-    // is wrapped in act() because it synchronously triggers a React state
-    // update (setContentSizeState) outside of React's own event handling.
+    rerender(
+      <UScroller items={Array.from({ length: 1000 }, (_, i) => i)} itemSize={20} resizeDelay={0} />
+    );
     act(() => {
       resizeObserverCallback?.(
         [{ target: root } as unknown as ResizeObserverEntry],
@@ -91,13 +73,10 @@ describe("UScroller", () => {
 
   it("renders only the windowed subset of items, not the full array, given a mocked 200px viewport", () => {
     const { container } = render(
-      <UScroller items={Array.from({ length: 1000 }, (_, i) => i)} itemSize={20} />
+      <UScroller items={Array.from({ length: 1000 }, (_, i) => i)} itemSize={20} resizeDelay={0} />
     );
     const root = container.firstChild as HTMLElement;
     mockViewportHeight(root, 200);
-    // See the deviation note on the preceding test: re-invoke the
-    // component's captured resizeObserverCallback directly rather than
-    // constructing a new ResizeObserver, which would clobber it.
     act(() => {
       resizeObserverCallback?.(
         [{ target: root } as unknown as ResizeObserverEntry],
@@ -105,14 +84,24 @@ describe("UScroller", () => {
       );
     });
     const renderedItems = container.querySelectorAll("[data-u-scroller-item]");
-    // numItemsInViewport=10, numToleratedItems defaults to ceil(10/2)=5,
-    // calculateLast(0, 10, 5) = 0+10+2*5=20, clamped to items.length (1000) -> 20.
     expect(renderedItems.length).toBe(20);
   });
 
-  it("renders loader markup with .u-scroller-loader when loading is true", () => {
-    const { container } = render(<UScroller items={[]} itemSize={20} loading />);
+  it("renders loader markup with .u-scroller-loader when showLoader and loading are true", () => {
+    const { container } = render(<UScroller items={[]} itemSize={20} loading showLoader />);
     expect(container.querySelector(".u-scroller-loader")).not.toBeNull();
+  });
+
+  it("does not render loader markup when loading is true but showLoader is default false", () => {
+    const { container } = render(<UScroller items={[]} itemSize={20} loading />);
+    expect(container.querySelector(".u-scroller-loader")).toBeNull();
+  });
+
+  it("does not render loader markup when loaderDisabled is true even if showLoader and loading are true", () => {
+    const { container } = render(
+      <UScroller items={[]} itemSize={20} loading showLoader loaderDisabled />
+    );
+    expect(container.querySelector(".u-scroller-loader")).toBeNull();
   });
 
   it("does not render loader markup when loading is false or unset", () => {
@@ -156,6 +145,7 @@ describe("UScroller", () => {
         items={Array.from({ length: 1000 }, (_, i) => i)}
         itemSize={20}
         lazy
+        resizeDelay={0}
         onLazyLoad={onLazyLoad}
       />
     );
@@ -280,6 +270,7 @@ describe("UScroller content template (Task 3)", () => {
       <UScroller
         items={items}
         itemSize={30}
+        resizeDelay={0}
         contentTemplate={({ items: visible }) => (
           <table data-test-content-template>
             <tbody>
@@ -312,6 +303,7 @@ describe("UScroller content template (Task 3)", () => {
       <UScroller
         items={items}
         itemSize={30}
+        resizeDelay={0}
         contentTemplate={({ items: visible }) => (
           <table data-test-content-template>
             <tbody>
@@ -341,8 +333,6 @@ describe("UScroller content template (Task 3)", () => {
     expect(tbody?.parentElement).toBe(table);
 
     const rows = tbody!.querySelectorAll(":scope > tr");
-    // numItemsInViewport=200/30 rounded=7, numToleratedItems=ceil(7/2)=4,
-    // calculateLast(0, 7, 4)=0+7+2*4=15, clamped to items.length (50) -> 15.
     expect(rows.length).toBe(15);
     expect(rows.length).toBeLessThan(50);
     rows.forEach((row) => {
@@ -351,7 +341,9 @@ describe("UScroller content template (Task 3)", () => {
   });
 
   it("still renders the built-in item divs when no contentTemplate is supplied (existing behavior unchanged)", () => {
-    const { container } = render(<UScroller items={["a", "b", "c"]} itemSize={30} />);
+    const { container } = render(
+      <UScroller items={["a", "b", "c"]} itemSize={30} resizeDelay={0} />
+    );
     const root = container.firstChild as HTMLElement;
     mockViewportHeight(root, 200);
     act(() => {
@@ -369,6 +361,7 @@ describe("UScroller content template (Task 3)", () => {
       <UScroller
         items={items}
         itemSize={30}
+        resizeDelay={0}
         contentTemplate={({ items: visible, getItemOptions }) => (
           <table data-test-content-template>
             <tbody>
@@ -420,16 +413,390 @@ describe("UScroller content template (Task 3)", () => {
     expect(container.querySelectorAll("tr[data-index]").length).toBe(50);
   });
 
-  it("still renders the existing built-in loader when loading=true, independent of whether contentTemplate is supplied", () => {
+  it("renders the loader and hides content while showLoader and loading are true", () => {
     const { container } = render(
       <UScroller
         items={["a", "b"]}
         itemSize={30}
         loading
+        showLoader
         contentTemplate={() => <table data-test-content-template />}
       />
     );
     expect(container.querySelector(".u-scroller-loader")).not.toBeNull();
-    expect(container.querySelector("[data-test-content-template]")).not.toBeNull();
+    expect(container.querySelector("[data-test-content-template]")).toBeNull();
+  });
+});
+
+describe("UScroller Phase 4 gap features", () => {
+  let resizeObserverCallback: ResizeObserverCallback | undefined;
+
+  beforeEach(() => {
+    resizeObserverCallback = undefined;
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(cb: ResizeObserverCallback) {
+          resizeObserverCallback = cb;
+        }
+        observe(target: Element) {
+          resizeObserverCallback?.(
+            [{ target } as ResizeObserverEntry],
+            this as unknown as ResizeObserver
+          );
+        }
+        disconnect() {}
+      }
+    );
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    cleanup();
+  });
+
+  it("supports horizontal and both orientations with spacer and translate3d", () => {
+    const { container: hContainer } = render(
+      <UScroller
+        items={["A", "B", "C", "D"]}
+        itemSize={50}
+        orientation="horizontal"
+        scrollWidth="120px"
+        resizeDelay={0}
+      />
+    );
+    const hRoot = hContainer.firstChild as HTMLElement;
+    expect(hRoot.classList.contains("u-scroller-horizontal")).toBe(true);
+    expect(hRoot.style.width).toBe("120px");
+    expect((hContainer.querySelector(".u-scroller-spacer") as HTMLElement).style.width).toBe(
+      "200px"
+    );
+
+    const { container: bContainer } = render(
+      <UScroller
+        items={[
+          ["r0c0", "r0c1", "r0c2"],
+          ["r1c0", "r1c1", "r1c2"],
+        ]}
+        itemSize={[30, 60]}
+        orientation="both"
+        scrollHeight="60px"
+        scrollWidth="120px"
+        resizeDelay={0}
+      />
+    );
+    const bRoot = bContainer.firstChild as HTMLElement;
+    expect(bRoot.classList.contains("u-scroller-both")).toBe(true);
+    expect(bRoot.style.height).toBe("60px");
+    expect(bRoot.style.width).toBe("120px");
+    const bSpacer = bContainer.querySelector(".u-scroller-spacer") as HTMLElement;
+    expect(bSpacer.style.height).toBe("60px");
+    expect(bSpacer.style.width).toBe("180px");
+  });
+
+  it("batches lazy range emission by step when step > 0", async () => {
+    const onLazyLoad = vi.fn();
+    const { container } = render(
+      <UScroller
+        items={Array.from({ length: 100 }, (_, i) => i)}
+        itemSize={20}
+        lazy
+        step={20}
+        resizeDelay={0}
+        onLazyLoad={onLazyLoad}
+      />
+    );
+    const root = container.firstChild as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    act(() => {
+      resizeObserverCallback?.(
+        [{ target: root } as unknown as ResizeObserverEntry],
+        {} as unknown as ResizeObserver
+      );
+    });
+    await Promise.resolve();
+    onLazyLoad.mockClear();
+    Object.defineProperty(root, "scrollTop", { value: 500, writable: true, configurable: true });
+    act(() => {
+      root.dispatchEvent(new Event("scroll"));
+    });
+    await Promise.resolve();
+    expect(onLazyLoad).toHaveBeenCalledWith({ first: 20, last: 40 });
+  });
+
+  it("renders custom loaderTemplate and loadingIconTemplate", () => {
+    const { container } = render(
+      <UScroller
+        items={Array.from({ length: 20 }, (_, i) => i)}
+        itemSize={20}
+        loading
+        showLoader
+        resizeDelay={0}
+        loaderTemplate={(options) => (
+          <div className="custom-loader-row" data-index={options.index}>
+            Loading row
+          </div>
+        )}
+      />
+    );
+    const root = container.firstChild as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 60, configurable: true });
+    act(() => {
+      resizeObserverCallback?.(
+        [{ target: root } as unknown as ResizeObserverEntry],
+        {} as unknown as ResizeObserver
+      );
+    });
+    expect(container.querySelectorAll(".custom-loader-row").length).toBe(3);
+    expect(
+      container.querySelector(".u-scroller-loader")?.classList.contains("u-scroller-loader-mask")
+    ).toBe(false);
+
+    const { container: iconContainer } = render(
+      <UScroller
+        items={[]}
+        itemSize={20}
+        loading
+        showLoader
+        loadingIconTemplate={() => <span className="custom-loading-icon">...</span>}
+      />
+    );
+    expect(iconContainer.querySelector(".custom-loading-icon")).not.toBeNull();
+  });
+
+  it("supports scrollInView to-start and to-end and getRenderedRange", () => {
+    const ref = createRef<UScrollerHandle>();
+    const { container } = render(
+      <UScroller
+        ref={ref}
+        items={Array.from({ length: 100 }, (_, i) => i)}
+        itemSize={20}
+        resizeDelay={0}
+      />
+    );
+    const root = container.firstChild as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    act(() => {
+      resizeObserverCallback?.(
+        [{ target: root } as unknown as ResizeObserverEntry],
+        {} as unknown as ResizeObserver
+      );
+    });
+    const scrollToSpy = vi.fn();
+    root.scrollTo = scrollToSpy;
+    Object.defineProperty(root, "scrollTop", { value: 100, writable: true, configurable: true });
+
+    ref.current?.scrollInView(2, "to-start");
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 40, behavior: "auto" });
+
+    scrollToSpy.mockClear();
+    ref.current?.scrollInView(12, "to-end");
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 160, behavior: "auto" });
+
+    expect(ref.current?.getRenderedRange()).toEqual({
+      first: 0,
+      last: 11,
+      viewport: { first: 5, last: 10 },
+    });
+  });
+
+  it("emits onScroll and onScrollIndexChange and supports debounced delay", () => {
+    vi.useFakeTimers();
+    const onScrollSpy = vi.fn();
+    const onIndexChangeSpy = vi.fn();
+    const { container } = render(
+      <UScroller
+        items={Array.from({ length: 100 }, (_, i) => i)}
+        itemSize={20}
+        delay={50}
+        resizeDelay={0}
+        onScroll={onScrollSpy}
+        onScrollIndexChange={onIndexChangeSpy}
+      />
+    );
+    const root = container.firstChild as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    act(() => {
+      resizeObserverCallback?.(
+        [{ target: root } as unknown as ResizeObserverEntry],
+        {} as unknown as ResizeObserver
+      );
+    });
+    Object.defineProperty(root, "scrollTop", { value: 200, writable: true, configurable: true });
+    act(() => {
+      root.dispatchEvent(new Event("scroll"));
+    });
+    expect(onScrollSpy).toHaveBeenCalledTimes(1);
+    expect(onIndexChangeSpy).not.toHaveBeenCalled();
+
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
+    expect(onIndexChangeSpy).toHaveBeenCalledWith({ first: 10, last: 24 });
+  });
+
+  it("supports appendOnly, inline, showSpacer=false, trackBy, id/className/style/rest, pt/ptOptions, and unstyled", () => {
+    const { container, rerender } = render(
+      <UScroller
+        id="my-scroller"
+        className="custom-scroller"
+        style={{ border: "1px solid red" }}
+        data-custom="abc"
+        items={[
+          { id: "a", label: "Alpha" },
+          { id: "b", label: "Beta" },
+        ]}
+        itemSize={20}
+        inline
+        showSpacer={false}
+        appendOnly
+        trackBy={(_, item) => (item as { id: string }).id}
+        pt={{ root: { "data-pt-root": "yes" } }}
+        ptOptions={{ mergeProps: true }}
+      />
+    );
+    const root = container.querySelector("#my-scroller") as HTMLElement;
+    expect(root).not.toBeNull();
+    expect(root.classList.contains("custom-scroller")).toBe(true);
+    expect(root.classList.contains("u-scroller-inline")).toBe(true);
+    expect(root.style.border).toBe("1px solid red");
+    expect(root.getAttribute("data-custom")).toBe("abc");
+    expect(root.getAttribute("data-pt-root")).toBe("yes");
+    expect(root.getAttribute("tabindex")).toBe("0");
+    expect(container.querySelector(".u-scroller-spacer")).toBeNull();
+
+    rerender(<UScroller id="my-scroller" items={[]} itemSize={20} unstyled />);
+    expect(root.classList.contains("u-scroller")).toBe(false);
+  });
+
+  it("measures before the first lazy range and clears the debounce loader", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(100);
+    const onLazyLoad = vi.fn();
+    const { container } = render(
+      <UScroller
+        items={["A", "B"]}
+        columns={Array.from({ length: 100 }, (_, i) => i)}
+        itemSize={10}
+        orientation="horizontal"
+        lazy
+        delay={50}
+        showLoader
+        onLazyLoad={onLazyLoad}
+      />
+    );
+    await act(async () => {});
+    expect(onLazyLoad.mock.calls[0]![0].last).toBeGreaterThan(0);
+
+    const root = container.firstChild as HTMLElement;
+    Object.defineProperty(root, "scrollLeft", { value: 200, configurable: true });
+    await act(async () => {
+      fireEvent.scroll(root);
+    });
+    expect(container.querySelector(".u-scroller-loader")).not.toBeNull();
+    await act(async () => {
+      vi.advanceTimersByTime(50);
+    });
+    expect(container.querySelector(".u-scroller-loader")).toBeNull();
+    expect(onLazyLoad.mock.calls.at(-1)![0].first).toBe(20);
+  });
+
+  it("clears the debounce loader when loading is explicitly false with lazy", async () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <UScroller
+        items={Array.from({ length: 100 }, (_, i) => i)}
+        itemSize={20}
+        lazy
+        loading={false}
+        showLoader
+        delay={50}
+        resizeDelay={0}
+      />
+    );
+    const root = container.firstChild as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    act(() => {
+      resizeObserverCallback?.(
+        [{ target: root } as unknown as ResizeObserverEntry],
+        {} as unknown as ResizeObserver
+      );
+    });
+    Object.defineProperty(root, "scrollTop", { value: 200, writable: true, configurable: true });
+    await act(async () => {
+      fireEvent.scroll(root);
+    });
+    expect(container.querySelector(".u-scroller-loader")).not.toBeNull();
+
+    await act(async () => {
+      vi.advanceTimersByTime(50);
+    });
+    expect(container.querySelector(".u-scroller-loader")).toBeNull();
+  });
+
+  it("debounces ResizeObserver updates when resizeDelay > 0", () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <UScroller items={Array.from({ length: 100 }, (_, i) => i)} itemSize={20} resizeDelay={40} />
+    );
+    const root = container.firstChild as HTMLElement;
+    let height = 100;
+    Object.defineProperty(root, "offsetHeight", { get: () => height, configurable: true });
+    act(() => {
+      resizeObserverCallback?.(
+        [{ target: root } as unknown as ResizeObserverEntry],
+        {} as unknown as ResizeObserver
+      );
+      vi.advanceTimersByTime(40);
+    });
+    expect(root.getAttribute("data-num-items-in-viewport")).toBe("5");
+
+    height = 200;
+    act(() => {
+      resizeObserverCallback?.(
+        [{ target: root } as unknown as ResizeObserverEntry],
+        {} as unknown as ResizeObserver
+      );
+    });
+    expect(root.getAttribute("data-num-items-in-viewport")).toBe("5");
+
+    act(() => {
+      vi.advanceTimersByTime(40);
+    });
+    expect(root.getAttribute("data-num-items-in-viewport")).toBe("10");
+  });
+
+  it("keeps items anchored from index 0 in appendOnly mode and invokes trackBy", () => {
+    const ref = createRef<UScrollerHandle>();
+    const trackBy = vi.fn((_: number, item: unknown) => (item as { id: string }).id);
+    const { container } = render(
+      <UScroller
+        ref={ref}
+        items={Array.from({ length: 50 }, (_, i) => ({ id: `row-${i}`, label: `Item ${i}` }))}
+        itemSize={20}
+        appendOnly
+        trackBy={trackBy}
+        resizeDelay={0}
+      />
+    );
+    const root = container.firstChild as HTMLElement;
+    Object.defineProperty(root, "offsetHeight", { value: 100, configurable: true });
+    act(() => {
+      resizeObserverCallback?.(
+        [{ target: root } as unknown as ResizeObserverEntry],
+        {} as unknown as ResizeObserver
+      );
+    });
+    Object.defineProperty(root, "scrollTop", { value: 200, writable: true, configurable: true });
+    act(() => {
+      fireEvent.scroll(root);
+    });
+
+    const content = container.querySelector(".u-scroller-content") as HTMLElement;
+    const renderedItems = container.querySelectorAll("[data-u-scroller-item]");
+    expect(content.style.transform).toBe("translate3d(0px, 0px, 0px)");
+    expect(renderedItems.length).toBe(ref.current?.getRenderedRange().last);
+    expect(trackBy).toHaveBeenCalled();
   });
 });

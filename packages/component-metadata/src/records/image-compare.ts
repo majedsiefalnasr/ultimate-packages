@@ -9,6 +9,7 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * ImageCompare has no React implementation. Angular and Vue declare `tabindex`, `ariaLabelledby` and
  * `ariaLabel`; Vue defaults `tabindex` to 0. Neither framework declares an event.
  * Accessibility: the root sets `aria-label` and `aria-labelledby` in both sources.
+ * Pass-through sections: Angular `host`, `root` and `slider`; Vue `root` and `slider`.
  *
  * Deliberately not recorded: slots and projected templates, and the base-component inputs `pt`,
  * `ptOptions`, `unstyled` and `dt` that Angular and Vue inherit.
@@ -16,9 +17,10 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
 export const IMAGE_COMPARE_METADATA: ComponentMetadata = {
   name: "ImageCompare",
   category: "Media",
-  description: "Two images stacked with a slider that reveals more of one or the other.",
+  description:
+    "Two images stacked with a slider that reveals more of one or the other, with direction-aware clipping.",
   schemaVersion: SCHEMA_VERSION,
-  metadataVersion: 1,
+  metadataVersion: 2,
   packages: {
     ng: {
       packageName: "@ultimate/ng",

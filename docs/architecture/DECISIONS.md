@@ -198,6 +198,8 @@ Status: Accepted (Phase 4 spec, confirmed by implementation). `primevue@4.5.5` i
 
 Status: Accepted (uix-data spec, confirmed by implementation). Six sequential architecture research passes, each verified against real pinned PrimeNG 21.1.9, PrimeReact 10.9.9, and PrimeVue 4.5.5 source, established that a shared framework-neutral Data contract is supported by evidence only for a narrow set of concepts — not a universal Data-component abstraction. `@ultimate/uix-data` (package name provisional) was created as a new dedicated package, sibling to `uix-utils`/`uix-styled`/`uix-styles`/`uix-motion`, exposing exactly six items: `equals` (re-exported unchanged from `@ultimate/uix-utils/object`, per the same "verify zero load-bearing framework coupling, then centralize" pattern established by ADR-036), `SelectionMode`, `SortMeta`/`SortMode`, `FilterMatchMode`/`FilterMetadata` (simple non-operator shape only — the operator/constraints variant is verifiably real but differently normalized between PrimeReact and PrimeNG, and is deferred until real `Table` implementation evidence justifies it), `PaginationState`/`getPageCount`, and `calculateNumItemsInViewport`/`calculateLast` (the latter adopting Angular's verified real zero-guard, which PrimeReact's and PrimeVue's real implementations lack and would otherwise divide `0/0` into `NaN`). Hierarchical (Tree-family: Tree/TreeTable/TreeSelect/OrganizationChart) identity/selection/expansion was verified structurally incompatible across frameworks — PrimeNG mutates `TreeNode` object references in place, while PrimeReact and PrimeVue both use external `{[key]: boolean}` key-maps — and is explicitly excluded from any shared contract, remaining framework-native unless future evidence establishes genuine shared semantics. A final consumption-readiness pass, simulating real usage against actual Prime call sites, confirmed no additional primitive was needed: candidates including a sort-toggle cycle (verified present in React/Vue's real source but entirely absent from Angular's), page-link display math (verified identical across all three but classified as a rendering concern), and live-state-coupled virtualization helpers (`calculateFirst` family, called with 5-7 mutable instance fields in real source) were each investigated and rejected as either failing the cross-framework-identity bar or smuggling framework-owned state into a package that must remain pure.
 
+**Amended by ticket #278 (VirtualScroller, 2027-01-01):** the pure virtualization module now also exports `ScrollerOrientation`, `ScrollerAxisSize`, `resolveItemSize`, `calculateLazyRange`, `calculateScrollInViewPosition` (ADR-118), and `calculateContentTranslate`. Each is stateless pure math with no framework coupling.
+
 ## ADR-044 — Phase 10 testing/documentation tooling: Storybook + Playwright, distinct responsibilities
 
 Status: Accepted (architecture discussion 2026-09-08-phase-10-architecture-discussion.md §2). Storybook is adopted as the platform's component documentation/testing surface (Blueprint §27) and as the mechanism for visual-regression coverage (§28). Playwright is adopted as the mechanism for real-browser and cross-browser interaction testing (§28/§31) and for SSR/hydration verification (§31) once a minimal servable harness exists (see the SSR/GAP-008 scope decision, §5). The two tools have non-overlapping primary responsibilities and both remain additive to the existing Vitest/jsdom/TestBed unit-and-component testing tier, which is unchanged. Specific screenshot-diff mechanism, CI job structure, and per-framework Storybook instance topology are deferred to Specification.
@@ -478,6 +480,8 @@ Status: Accepted (user decision, 2026-10-11, K-8 Architecture Discussion). Does 
 - CI enforcement (a validator that rejects unapproved non-framework runtime dependencies or peers) is specified through its own Spec.
 - An Angular Chart must load Chart.js lazily, although PrimeNG imports it statically.
 - Chart and Editor still need their own Specs and Plans.
+
+**Amended by ADR-110 (2026-12-26, Editor dependency replacement):** `quill` `^2.0.3` is withdrawn from the approved optional-peer list for Editor and replaced by the six Tiptap 3 packages at `^3.35.3` (`@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-text-style`, `@tiptap/extension-text-align`, `@tiptap/extension-image`). `quill` 2.0.3 fails the ADR-055 clean-audit requirement due to `GHSA-v3m3-f69x-jf25` (`CVE-2025-15056`, patched version `null`). All other ADR-055 policy requirements (license allowlist, clean `pnpm audit --prod`, install-script review, recorded bundle cost, optional peer with lazy loading, and CI validation via `runtime-dependency-approval:validate`) remain unchanged. `chart.js` `^4.5` is unchanged.
 
 ## ADR-056 — No `config`, `passthrough` or shared `api` surface is needed for the approved component scope; icons are need-driven
 
@@ -1282,7 +1286,7 @@ Status: Accepted (user approval confirmed 2026-11-24; gap-closing spec [#167](ht
 5. **Pass-through (row 18).** Angular binds `ptms(["host", "root"])` through the `UBind` host directive. React and Vue apply `ptm("root")`. `unstyled` drops the Ultimate classes. React `dt` stays N because PrimeReact has no per-instance `dt`.
 6. **Angular-only invalid style (row 8).** The `.ng-invalid.ng-dirty` rules stay in the Angular style module, with their reason documented there. Angular forms set those classes. React and Vue have no counterpart, so the shared module cannot carry them (ADR-082 framework-local exception).
 7. **React `keyfilter`, `tooltip` and `validatePattern` (rows 12 to 14) are I.** They stay separate composition (`useKeyFilter`, `UTooltip`), as in Angular and Vue, instead of props of `UInputText`. This is an intentional difference from PrimeReact. Defects inside the key filter and the tooltip belong to the KeyFilter and Tooltip family tickets.
-8. **Vue Fluid (row 6) stays P.** The explicit `fluid` prop works. Ancestor fluid detection needs a Fluid provider, and Vue has none. The Fluid family ticket is in L0b.
+8. **Vue Fluid (row 6) stays P (resolved in L0b, ticket #256).** At ADR-086 time the explicit `fluid` prop worked and ancestor fluid detection had no Vue Fluid provider; L0b ticket #256 adds Vue `UFluid` providing `pcFluid`.
 
 **Divergences from Prime.**
 
@@ -2550,3 +2554,257 @@ Standing rulings applied: `ptOptions` stays P until the global `pt` source exist
 **Browser checks.** The Tag G3-A screenshot specs in Angular and Vue (`g3a-aura-styles.spec.ts`, grep `/tag/i`: Default, Severity, All severities; chromium, firefox, webkit) passed with `--update-snapshots=none`: 18 tests per framework. The run used the Playwright v1.63.0 Docker image on Node 24.20.0, not CI's 24.15.0. No PNG was updated.
 
 **Not covered.** React has no Tag screenshot spec, so React's look under the shared stylesheet is not browser-verified. No accessibility run and no check of real focus order or screen-reader output was done for Tag.
+
+## ADR-109 — Chart: `chart.js` as an optional lazy peer in all three frameworks, `generateLegend` omitted, no shared stylesheet, a default `role="img"` canvas, and recorded exclusions (L0b, ticket #251)
+
+Status: Proposed (for user review in the PR; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0b, ticket [#251](https://github.com/majedsiefalnasr/ultimate-packages/issues/251)).
+
+User rulings for this ticket:
+
+- **D-1, `generateLegend` (row 13).** The method is not ported. Chart.js 4 has no `generateLegend()`; PrimeVue and PrimeNG expose a method that only works with Chart.js 2 and 3. Row 13 is recorded as an intentional omission, not a gap.
+- **D-2, peer range.** `chart.js` is an optional peer dependency at exactly `^4.5` (ADR-055), and a dev dependency at 4.6.3.
+- **D-3, approval check.** A CI validator (`runtime-dependency-approval:validate`) enforces ADR-055 for the `chart.js` and `quill` peers.
+- **D-4, size gate.** The size gate measures the wrapper only. The `chart.js/auto` cost (about 75 KB gzip, 65 KB brotli) is recorded as a consumer cost, not charged to the wrapper.
+- **D-5, N rows.** Rows that Prime does not provide in a framework stay N (React 09, 10, 12, 18, 22; Angular 10, 17, 18; Vue 17, 18).
+- **A1-a, accessibility.** All three canvases render `role="img"` by default. Angular and Vue take `ariaLabel` and `ariaLabelledBy`. React takes `ariaLabel`, falling back to `options.plugins.title.text`.
+- **A1-b, styling (row 23).** Prime ships no Chart CSS and no Chart design tokens, so there is no `@ultimate/uix-styles/chart` module and no Aura preset key. Row 23 is recorded as not applicable.
+- **A1-c, reinitialisation.** `type`, `data`, `options` and `plugins` all reinitialise the chart. `options` is cloned and never mutated.
+- **A1-d, `loaded`.** Vue emits `loaded` only with a real chart instance.
+
+Standing rulings applied: `chart.js` and `quill` as optional peers (ADR-055); `ptOptions` stays P until the global `pt` source exists (ADR-080); the shared structural CSS lives in `@ultimate/uix-styles` when a CSS source exists (ADR-082).
+
+**Context.**
+
+- Chart is a wrapper around Chart.js. It has no visual design of its own: the library draws into a `<canvas>`.
+- PrimeVue, PrimeNG and PrimeReact import Chart.js statically (PrimeReact and PrimeVue lazily or from a global). Ultimate cannot bundle it, because ADR-055 makes it an optional peer.
+- Chart.js 4 removed `generateLegend()`. Legends are produced by the legend plugin.
+
+**Decision.**
+
+1. **Lazy optional peer.** `chart.js/auto` is imported on first mount through one function per framework (`load-chart.ts`). A missing package logs one clear error (`console.error`, nothing is thrown) naming the peer and the install command; the component stays empty.
+2. **Race guard.** A late import after unmount, or after a newer initialisation started, is ignored. Prime leaks the chart in Vue and has no guard in Angular.
+3. **`generateLegend` omitted (row 13).** None of the three components exposes it. Consumers use the Chart.js legend plugin through `options.plugins.legend`.
+4. **Styling (row 23).** The root carries `u-chart u-component` (the repo-wide `u-*` convention of ADR-081 and ADR-082; Chart is new, so it has no earlier `p-*` class to preserve) and an inline layout style (`position: relative`; Angular and React also apply `width` and `height`, and Angular adds `display: block`). No stylesheet is added to `@ultimate/uix-styles`, and no Aura tokens are read.
+5. **Angular.** `UChart` takes `type`, `data`, `options`, `plugins`, string `width` and `height`, `responsive`, `ariaLabel` and `ariaLabelledBy`. `onDataSelect` carries `{ originalEvent, element, dataset }`. The public `chart` property and `getCanvas`, `getBase64Image`, `refresh` and `reinit` are exposed. `pt` sections are `host`, `root` and `canvas`. The loader is the injection token `U_CHART_LOADER`, so tests and consumers can replace it.
+6. **Vue.** `UChart` emits `select` and `loaded` and exposes `getCanvas`, `getChart`, `getBase64Image`, `refresh` and `reinit`. `width` and `height` are numbers (defaults 300 and 150).
+7. **React.** `UChart` is a `forwardRef` component with a handle (`getCanvas`, `getChart`, `getBase64Image`, `getElement`, `refresh`). It has no `select`, `loaded` or `reinit`; consumers read the chart through the ref.
+
+**Choices made while implementing (not separately ruled; they stay as written unless this ADR is amended).**
+
+1. Angular's loader is an injection token, because `vi.mock` is not supported for relative imports under the Angular unit-test builder.
+2. When `responsive` is on and `width` or `height` is set, Angular sets `maintainAspectRatio: false` on a copy of the options, unless the consumer set it.
+3. The click handler uses `getElementsAtEventForMode(event, 'nearest', { intersect: true }, false)` for the element and `'dataset'` for the dataset, as Prime does.
+4. PrimeReact's script-tag global `Chart` fallback (PrimeReact #3059) is not ported.
+5. `cloneOptions` is copied in each framework package; there is no shared helper.
+6. Angular omits the canvas `width` and `height` attributes whenever `responsive` is on, even when `width` is set (Prime omits them only when `responsive` is on and `width` is unset); the root `width` and `height` styles still apply.
+7. The select event fires on a click that hits a data element. Angular tests `element.length > 0 || dataset.length > 0`, Vue tests `element[0]`; the two agree for real Chart.js clicks.
+8. React reinitialises the chart whenever the reference of `data`, `options` or `plugins` changes, so inline literals recreate it on every parent render; pass stable references.
+
+**Classification after this ticket (source re-read; not browser-verified for every row).**
+
+- Angular: C 17, P 1, I 1, N-A 1, N 3. Open P: row 20 `ptOptions` (ADR-080). I: row 13. N-A: row 23. N: rows 10, 17 and 18.
+- React: C 15, P 1, I 1, N-A 1, N 5. Open P: row 20. I: row 13. N-A: row 23. N: rows 9, 10, 12, 18 and 22.
+- Vue: C 18, P 1, I 1, N-A 1, N 2. Open P: row 20. I: row 13. N-A: row 23. N: rows 17 and 18.
+- All other rows were M (the component did not exist) and are now C. Rows 20 to 22 are inherited from the base component; the Angular and Vue chart specs do not test them (React's spec mentions them twice), so that evidence was weak until the `chart-gaps.spec.*` files added tests for `pt`, `ptOptions`, `unstyled` and `dt` (React has no `dt`).
+- Row 13 is I because the omission is a recorded intentional divergence (D-1). Row 23 is N-A because Prime ships no Chart CSS or tokens (A1-b). Both letters were ruled by the user.
+
+**Browser checks.** Real `chart.js` 4.6.3 in Chromium, Firefox and WebKit: the canvas is painted, labelled and `role="img"`, it follows its container when the container is resized, a real click on a bar changes the story's selected value (Vue and Angular `select` event; React through the ref handle, since React has no select callback), and the axe scans show only the baselined Storybook shell findings. The last run passed 48 of 48 browser tests (six framework and engine projects: each framework in Chromium, plus Vue in Firefox, React and Angular in WebKit)..
+
+**Not covered.** There is no Prime rendered comparison for Chart (it draws into a canvas), so `PARITY_PLAYBOOK.md` has no Chart entry. The behaviour of `ptOptions` stays P (ADR-080). The full-suite size gate is red for reasons Chart does not cause (see the source disclosure in `PROVENANCE.md`).
+
+## ADR-110 — Editor: replace Quill with Tiptap 3 as optional lazy peers in all three frameworks, a per-framework wrapper over the Tiptap core, Prime-parity trade-offs, and recorded exclusions (L0b, ticket #255)
+
+Status: Proposed (for user review in the PR; gap-closing spec [#167](https://github.com/majedsiefalnasr/ultimate-packages/issues/167), Stage 2 layer L0b, ticket [#255](https://github.com/majedsiefalnasr/ultimate-packages/issues/255)). Amends ADR-055.
+
+User rulings for this ticket (2026-12-26):
+
+- **D-1, ADR-110 approval.** Amend ADR-055 to replace `quill` `^2.0.3` with the six `@tiptap/*` packages at `^3.35.3` (`peerDependenciesMeta.optional: true`). The earlier 2026-12-22 deferral ruling (waiting for a patched Quill release) is superseded.
+- **D-2, peer list.** Exact 6-package peer set: `@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-text-style`, `@tiptap/extension-text-align`, `@tiptap/extension-image`. No extra placeholder peer and no framework-specific Tiptap bindings (`@tiptap/react`, `@tiptap/vue-3`, `ngx-tiptap`).
+- **D-3, Quill-specific API replacement.** Replace `modules`/`formats` with `extensions` (row 5), `getQuill()` with `getEditor()` (row 11), and omit Quill `delta` from event payloads (rows 9–10).
+- **D-4, Link & Image input.** Use a small inline input bar inside the toolbar (no `window.prompt`, no extra overlay dependency) for setting/unsetting Link URLs (rejecting `javascript:` and `data:text/html`) and inserting Image URLs.
+- **D-5, legacy Quill embeds.** `formula` and `video` embeds are out of scope for v1 (not bundled; recorded as intentional omission).
+- **D-6, size gate.** Following Chart ADR-109 D-4, measure the wrapper only; record the ~130 KB gzip / ~111 KB brotli Tiptap bundle as a lazy consumer cost in `docs/architecture/DEPENDENCIES.md`.
+- **Deprecated prop exclusion.** PrimeNG's `styleClass` (deprecated since v20) is not ported; use `class` / `className` and `pt`.
+
+Standing rulings applied: external runtime dependency approval policy and optional lazy peers (ADR-055); `ptOptions` stays P until the global `pt` source exists (ADR-080); shared structural CSS lives in `@ultimate/uix-styles` when a CSS source exists (ADR-082); `u-*` class prefix convention (ADR-081/ADR-082).
+
+**Context.**
+
+- ADR-055 originally listed `quill` `^2.0.3` as an approved optional peer for Editor, subject to policy checks being recorded.
+- On 2026-12-22 and re-verified on 2026-12-26, `quill@2.0.3` is the only installable version in `^2.0.3` (published 2024-11-30; last push to `slab/quill` 2025-07-25) and is affected by `GHSA-v3m3-f69x-jf25` / `CVE-2025-15056` (low, CVSS 6.1, patched version `null`). Upstream PR `slab/quill#4771` was closed without merge on 2026-01-26.
+- Because `quill@2.0.3` cannot satisfy ADR-055's clean `pnpm audit --prod` requirement and upstream maintenance appears dormant, the user evaluated actively maintained MIT-licensed alternatives (Tiptap 3.35.3 and Lexical 0.54.0) against ADR-055 criteria on 2026-12-26.
+- Tiptap 3.35.3 passed every ADR-055 check:
+  - `pnpm audit --prod`: clean (`0` vulnerabilities across 45 packages in closure).
+  - Licenses: 45 of 45 packages are `MIT` (on the CI license allowlist).
+  - Install scripts: none (`preinstall`, `install`, `postinstall`).
+  - Bundle cost (esbuild 0.28.2, minified ESM, browser): `StarterKit + TextStyleKit + TextAlign + Image` = 413,030 B raw / 130,031 B gzip / 111,389 B brotli (`StarterKit` alone = 396,257 B raw / 125,877 B gzip / 107,962 B brotli). Loaded lazily; paid only by consumers who use Editor.
+  - Hostile HTML probe (jsdom 25.0.1, 9 cases): `0` live active-content hits on exported HTML (real-browser paste testing is required during verification).
+- Lexical 0.54.0 also passed ADR-055 checks (17 packages, MIT, 0 scripts, 93 KB gzip without image node or toolbar), but dropped inline text color on import in the probe, lacks a built-in image node, and ships breaking changes in recent minor releases (`0.51`–`0.54`).
+- ProseMirror (Tiptap's foundation) is actively maintained; its repositories moved from GitHub to `code.haverbeke.berlin/prosemirror/*` and continue publishing to npm (e.g., `prosemirror-view@1.45.0` published 2026-12-22).
+
+**Decision.**
+
+1. **Approved optional peers (amends ADR-055).** Remove `quill` `^2.0.3` from `APPROVED` in `scripts/provenance/validate-runtime-dependency-approval.mjs` and mark it withdrawn in `docs/architecture/DEPENDENCIES.md`. Add the six Tiptap packages at exact peer range `^3.35.3` (`peerDependenciesMeta.<pkg>.optional = true`) and pin `3.35.3` as `devDependencies` in `@ultimate/ng`, `@ultimate/react`, and `@ultimate/vue`.
+2. **Lazy loading & race guard.** Each framework isolates the dynamic imports in `load-editor.ts` (and an injection token `U_EDITOR_LOADER` in Angular, following Chart ADR-109). If a peer package is missing, log one clear `console.error` naming the missing packages and the install command; do not throw; leave the surface empty. Ignore late resolutions after unmount or after a newer init started.
+3. **HTML value contract & security note.** Editor accepts and emits HTML strings (`getHTML()`). Empty-document normalization follows Prime per framework: Angular and React emit `null` for an empty document; Vue emits `''`. Tiptap escapes active content in the tested cases, **but Editor is not an HTML sanitizer**: consuming applications MUST sanitize untrusted HTML before persisting or rendering it outside the editor.
+4. **Intentional divergences from Prime (Quill-specific APIs).**
+   - Row 5 (`modules` and `formats`): replaced with Tiptap `extensions`.
+   - Row 11 (`getQuill`): replaced with `getEditor()` returning the `@tiptap/core` `Editor` instance.
+   - Events (rows 8–10): retain Prime event names where applicable with `{ htmlValue, textValue, source, instance }` payloads (no Quill `delta`).
+   - Legacy Quill embeds (`formula`, `video`): omitted in v1.
+5. **Size gate.** Wrapper only; ~130 KB gzip / ~111 KB brotli recorded as a lazy consumer cost.
+6. **Styling.** Aura `editor` design tokens in `packages/themes` and shared structural styles in `@ultimate/uix-styles/editor` (ADR-082), adapted for `u-editor`, `u-editor-toolbar`, and `u-editor-content`.
+7. **Ongoing security maintenance.** Tiptap and `prosemirror-view` had historical high-severity advisories fixed in 2026 (`GHSA-j95f-988m-3j2f`, `GHSA-c8x8-7fp4-3x9w`), both patched in `3.35.3` / `1.45.0`. Keep them covered by `audit:validate` and periodic upgrades.
+
+**Not established.**
+
+- Whether company policy requires a legal review for the Tiptap packages (Blueprint §8) is not established from the repository; no legal review is claimed.
+
+**Consequences.**
+
+- Ultimate gains an actively maintained, MIT-licensed, shared rich-text engine across Angular, React, and Vue without a vulnerable dormant dependency.
+- Consumers who use `UEditor` install 6 optional peer packages (~130 KB gzip) instead of 1 (`quill`, ~60 KB gzip).
+- Direct drop-in migration from Prime's Quill-specific props (`modules`, `formats`, `getQuill()`, `delta` event payloads) is intentionally broken and must be documented in `@ultimate/component-metadata` and migration notes.
+
+## ADR-111 — Vue `UBlockUI` restores focus after a full-screen block (amends #248)
+
+Status: Accepted (user ruling, 2026-12-26)
+
+**Context.** A full-screen block blurs the focused element. PrimeReact 10.9.9 focuses it again when the mask is removed; PrimeVue 4.5.5 only blurs. Ultimate Vue restores focus. Spec #167 (Q1) matches Prime unless an ADR says otherwise.
+
+**Decision.** Keep the Vue focus restore, so a keyboard user returns to the element they were on, and React and Vue behave alike.
+
+**Consequences.** This is a recorded divergence from PrimeVue. The `unblocked` timing is not part of it: Angular, React and Vue report it after the mask is removed, as PrimeReact and PrimeVue do.
+
+## ADR-112 — Inplace: omit the deprecated Angular built-in close button, share structural CSS, and keep React's built-in close control (L0b, ticket #259)
+
+Status: Accepted (maintainer-approved decision recorded in ticket #259, 2026-12-26)
+
+**Context.** The Phase 4 gap report (`docs/architecture/research/phase4/batch2/inplace.md`) recorded Angular row 10 (built-in close button: `closable`, `closeIcon`, `closeAriaLabel`, and the `closeicon` template) as `missing` because the exclusion lived only in a source comment in `packages/ng/src/inplace/inplace.ts`. PrimeNG 21.1.9 deprecates `closable` (`@deprecated since v20.0.0, use closeCallback within content template`) and `closeIcon`, and PrimeVue 4.5.5 ships no built-in close button. By contrast, PrimeReact 10.9.9 still ships `closable`, `closeIcon`, and the close button's accessible label.
+
+**Decision.**
+
+1. **Angular row 10 is `intentional`.** Ultimate Angular `UInplace` omits the built-in close button, the deprecated `closable`, `closeIcon`, and `closeAriaLabel` inputs, and the `closeicon` template. Consumers render their own close affordance inside `#content` and invoke the template context's `closeCallback`.
+2. **React keeps the built-in close button.** Under Spec #167 (Q1), React `UInplace` adds `closable`, `closeIcon`, and `closeAriaLabel` (defaulting to `"Close"`), rendering an accessible close button with `UTimesIcon` by default when `closable` is enabled.
+3. **One shared stylesheet (ADR-082).** The `@primeuix/styles` 2.0.3 structural CSS for `inplace` lives in `@ultimate/uix-styles/inplace` and is shared by Angular, React, and Vue so all three read the Aura `inplace` tokens (replacing React's prior hand-written CSS). React appends the close-button styles for `.u-inplace-closable` and `.u-inplace-content-close` (layout, spacing, border/background/radius, transitions, hover, and focus-visible ring using Aura `inplace` tokens).
+4. **Parts API unchanged.** Angular retains `[displayContent]` projection + `#content` template; React retains `display` + render-prop `children(closeCallback)`; Vue retains named `display` and `content` slots.
+
+**Consequences.**
+
+- Angular consumers migrating from PrimeNG's deprecated `closable` API must supply a button inside `#content` wired to `closeCallback`.
+- Angular avoids an unnecessary `UButton` dependency inside `UInplace`.
+- The frozen Phase 4 report (`docs/architecture/research/phase4/batch2/inplace.md`) remains unchanged; current classifications are recorded here and in ticket #259.
+
+## ADR-113 — KeyFilter: Prime-parity behaviour with recorded divergences (L0b, ticket #260)
+
+Status: Accepted (user ruling, 2026-12-26)
+
+**Context.** Ticket #260 closes the KeyFilter Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise. Prime's three implementations differ from each other (whole value plus key in PrimeNG, one key in PrimeReact and PrimeVue), and each framework keeps its own oracle.
+
+**Decision.**
+
+1. **Angular `ngModelChange`.** `UKeyFilter` declares no `ngModelChange` output. An output of that name on a second directive splits `[(ngModel)]` and fails template compilation (NG8007). When the directive reverts an Android input it updates the host's `NgControl` (`setValue`, which also runs the view-to-model update), so `NgModel` itself emits `ngModelChange`. The control is looked up lazily because it depends on the directive through `NG_VALIDATORS`. Without a forms directive on the host, nothing emits.
+2. **Angular key codes.** Control keys and the legacy Safari key codes 63232-63277 are let through without testing. PrimeNG's Opera branch is not ported.
+3. **React host integration.** There is no `keyfilter` prop on `UInputText` or `UInputTextarea`. `useKeyFilter` composes with their forwarded ref (ADR-086, ADR-097). `UChips` belongs to the Chips family and is not wired here.
+4. **React `onValidate`.** `useKeyFilter` reports the whole value's validity through an `onValidate(valid, event)` option, because a hook has no input props to extend.
+5. **Vue `email` mask.** The hyphen is escaped. PrimeVue's `.-@` is a character range, which is a reference defect.
+6. **Vue `validateOnly` input.** The value is never rewritten on `input` or after composition when `validateOnly` is set.
+7. **Vue `v-model`.** After the directive removes a rejected character it dispatches one `input` event, so `v-model` matches the field.
+8. **Vue `pt` and `ptOptions`.** Not added. PrimeVue's directive base provides them, but the KeyFilter directive renders nothing for them to target.
+9. **Vue `Enter`.** `Enter` and `Tab` are never tested, so a filtered field still submits its form. PrimeVue exempts only `Tab`.
+10. **Angular Android revert target.** The value to restore is read on `beforeinput`. PrimeNG starts from an empty string, so a first invalid keystroke in a pre-filled field clears it, which is a reference defect.
+
+**Consequences.** `useKeyFilter` and `v-key-filter` now test a single typed key, as their oracles do, so an anchored whole-value regular expression such as `/^\d{3}$/` no longer works as a key filter there. Vue `validateOnly` now blocks keys and paste that would produce an invalid value.
+
+## ADR-117 — Splitter: Prime-parity sizing, keyboard and persistence with recorded divergences (L0b, ticket #270)
+
+Status: Accepted (ticket #270; approved by the user and merged with its pull request)
+
+**Context.** Ticket #270 closes the Splitter Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise. The three Prime splitters differ from each other, and the old Ultimate clamp did not keep the size of a gutter's two panels.
+
+**Decision.**
+
+1. **Resize clamp.** A resize keeps the total of the two panels next to the gutter. Each side is clamped to its own minimum, and nothing moves when the total is smaller than both minimums. PrimeNG and PrimeReact reject such a move instead of clamping it, and PrimeVue clamps against `100 - otherMin`, which is wrong with three or more panels. PrimeNG's use of `minSizes[0]` and `minSizes[1]` for every gutter is not copied.
+2. **Vertical keyboard direction.** `ArrowDown` grows the panel above the gutter, as in all three Prime splitters. Ultimate previously did the opposite.
+3. **Step unit.** `step` stays a percentage of the splitter. Prime treats it as pixels.
+4. **Panel configuration.** Panels are configured by directive in Angular and by the `panels` prop in React and Vue (`size`, `minSize`, `attrs`). There are no `SplitterPanel` components.
+5. **Pass-through sections.** `root`, `panel`, `gutter` and `gutterHandle`. React keeps PrimeReact's name `gutterHandler`, and uses one `panel` section where PrimeReact has `splitterpanel.root` per panel.
+6. **Separator ARIA.** React follows PrimeReact: the separator is the handle and its `aria-orientation` is the opposite of `layout`. Angular and Vue follow their own oracles, where it equals `layout`.
+7. **Persistence.** `stateKey` and `stateStorage` (`session` by default) save on resize end and restore on mount and when the panel count changes, so panels that arrive after mount keep their saved sizes. Stored data that does not parse or does not match the panel count is ignored.
+8. **Size changes.** In React and Vue, changing the configured sizes applies the saved sizes when they fit and the configured ones otherwise, as PrimeVue does; Vue `resetState()` does the same. PrimeReact ignores such changes after mount, and Ultimate applies them because panels are a prop. A new `stateKey` or `stateStorage` in React loads its saved sizes, as in PrimeReact. In Angular, changing `panelSizes` applies the new sizes, as PrimeNG does.
+9. **Nested splitters.** Angular marks every panel of a splitter that contains a splitter, as PrimeNG does (`nestedState` belongs to the splitter, not the panel). React marks a panel when a splitter sits anywhere inside it, as PrimeReact does; it reads the DOM after render (the root carries `data-u-splitter`), so server markup has no nested class. Vue marks a panel only when a splitter is a direct child of its slot content, as PrimeVue does. The frameworks differ from each other because each follows its own Prime source.
+
+**Consequences.** Vertical keyboard resizing now moves the other way. React's separator orientation changes from `layout` to its opposite, and React panel `tabIndex`, `aria-label` and `aria-labelledby` apply to the handle.
+
+## ADR-114 — ScrollPanel: `#content` template only, no `pTemplate`; inline display decision superseded (L0b, ticket #268)
+
+Status: Accepted (user approval, 2026-12-27)
+
+**Context.** Ticket #268 closes the ScrollPanel Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise, and Q7 requires an ADR for any row classified `I`.
+
+**Decision.**
+
+1. **Named content template.** Angular accepts the named `#content` template only. PrimeNG's `pTemplate="content"` form is not supported, following the `pTemplate` exclusion recorded in ADR-089 (Toolbar).
+2. **Angular host `display: block`.** Set inline through a host binding, not in the style module. The style module is pinned to the upstream `@primeuix` rules, and the theme fidelity test (C3) rejects extra rules. A consumer class therefore cannot override it.
+
+**Consequences.** Row 6 is classified complete against the `#content` template. Consumers who need PrimeNG's `pTemplate` form must use `#content`. The inline host style is a recorded divergence from PrimeNG's stylesheet rule.
+
+## ADR-115 — ScrollPanel uses one shared structural style module (amends ADR-114; L0b, ticket #268)
+
+Status: Accepted (user approval, 2026-12-27)
+
+**Context.** ADR-082 requires a shared `@ultimate/uix-styles` module when a family is first touched, unless the framework DOMs need distinct styles. ScrollPanel uses the same structural DOM in Angular, React and Vue. Ticket #268's browser check also found that the Angular host needed `display: block` for `max-height` sizing.
+
+**Decision.** Move ScrollPanel structural CSS to `@ultimate/uix-styles/scrollpanel` and import it from all three framework style adapters. Keep the framework-specific `classes` maps local. Put the host's `display: block` rule in the shared module, so it is omitted with the module when `unstyled` is true and consumers can override it through CSS. React also registers the `scrollpanel` preset key for the shared `dt()` tokens while retaining its `scroll-panel` component identity.
+
+**Consequences.** ADR-114's decision to set Angular host `display: block` inline is superseded. The provenance manifest and ticket evidence record the shared module and framework adapters.
+
+**Evidence.** `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`.
+
+## ADR-116 — ScrollPanel `#content` template is Angular-only; Vue and React keep their own content contract (amends ADR-114; L0b, ticket #268)
+
+Status: Accepted (user approval, 2026-12-28)
+
+**Context.** PrimeVue 4.5.5 `ScrollPanel.vue` accepts a `#content` slot override. Ultimate Vue deliberately does not expose it, so its content is the default slot only. ADR-114 covers only Angular's `#content` template. Spec #167 (Q7) requires an ADR for every row classified `I`.
+
+**Decision.**
+
+1. **Angular.** Keeps the named `#content` template, as ADR-114 records.
+2. **Vue.** Renders the default slot only and does not support a `#content` slot override. Consumers pass content through the default slot.
+3. **React.** Renders `children` as its content and does not support a named content template.
+
+**Consequences.** Vue and React divergences from PrimeVue's `#content` override are recorded here. Row 6 stays complete for Angular only. Consumers migrating a PrimeVue `#content` slot to Ultimate Vue move that content to the default slot.
+
+**Evidence.** `docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md`; `packages/vue/src/scroll-panel/ScrollPanel.vue` (no `#content` slot override).
+
+## ADR-118 — VirtualScroller `scrollInView` always aligns the requested item (L0b, ticket #278)
+
+Status: Accepted (behavior chosen by the user on 2027-01-01 while implementing ticket #278; takes effect when its pull request is merged).
+
+**Context.** PrimeNG 21.1.9 `Scroller.scrollInView(index, to)` and PrimeVue 4.5.5 `VirtualScroller.scrollInView` move by one item relative to the current viewport, and only when a condition on the rendered range holds. In other positions, including `to-start` from the top of the list, the call does nothing, so the requested item is not brought into view.
+
+**Decision.** In Angular, React and Vue, `scrollInView(index, 'to-start' | 'to-end', behavior)` always scrolls so the requested item is the first visible item for `to-start` and the last visible item for `to-end`. The offset is clamped at zero. The calculation is `calculateScrollInViewPosition` in `@ultimate/uix-data`. Without `to`, the item is aligned to the viewport start.
+
+**Consequences.** This is a deliberate divergence from Prime, so report row 13 is recorded as complete against this decision. Code migrated from Prime that relies on `scrollInView` being a no-op in some positions will now scroll.
+
+**Evidence.** `packages/uix-data/test/virtualization.test.ts`; the ScrollInView cases in `packages/{ng,react,vue}/e2e/scroller.spec.ts(x)`.
+
+## ADR-119 — Tooltip: Prime-parity options on a directive (Angular, Vue) and a composition component (React) (L0b, ticket #277)
+
+Status: Proposed (ticket #277; accepted when its pull request is approved and merged)
+
+**Context.** Ticket #277 closes the Tooltip Phase 4 gap rows against PrimeNG 21.1.9, PrimeReact 10.9.9 and PrimeVue 4.5.5. Spec #167 (Q1) matches Prime unless an ADR says otherwise.
+
+**Decision.**
+
+1. **Trigger event default.** Angular and Vue keep showing on hover and focus (`"both"`), where PrimeNG and PrimeVue default to hover only, so keyboard users keep getting the tooltip without opting in. Angular adds `uTooltipEvent`; Vue adds the `event` binding option and the `.focus` modifier. React keeps PrimeReact's `"hover"` default.
+2. **Placement.** All three frameworks place the tooltip with `alignTooltip` from `@ultimate/uix-utils/dom`: the requested side, then the other sides, then the requested side again. It positions relative to the tooltip's containing block, so `appendTo` targets that are positioned still line up.
+3. **Default side.** Vue now defaults to `right`, as PrimeVue does; it used to place the tooltip below the target. Angular keeps `top` (PrimeNG defaults to `right`).
+4. **Pass-through names.** The Angular directive uses the base `pt`, `ptOptions`, `unstyled` and `dt` inputs, as ADR-095 (InputMask) records for directives, not `pTooltipPT`. Vue takes `pt`, `ptOptions`, `unstyled` and `dt` in the binding value. React has no `dt`, like PrimeReact. Sections are `root`, `arrow` and `text`.
+5. **Escaping.** Angular takes a string or a `TemplateRef`, with `uTooltipEscape`. React takes a `ReactNode` and has no raw-HTML mode, as PrimeReact has none in its typed API.
+6. **Vue Escape and auto-hide.** The Phase 4 report classified both as complete, but the source had no Escape handler and `autoHide: false` never hid the tooltip. Both now follow PrimeVue.
+7. **Not ported.** `life`, `positionStyle`, `positionTop`/`positionLeft`, `tooltipStyleClass`, `tooltipOptions`, React `data-pr-*` overrides, `showOnDisabled`, `at`/`my`, touch events, and hiding on window resize or scroll. None of them is a Phase 4 gap row.
+
+**Consequences.** Vue tooltips move from below the target to its right. React tooltips are now visible: they were rendered off screen before. Tooltip visual baselines change in all three frameworks.
+
+**Evidence.** `docs/architecture/research/phase4/batch7/tooltip-ticket-277.md`.

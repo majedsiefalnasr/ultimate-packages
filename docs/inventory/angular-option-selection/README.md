@@ -2,7 +2,7 @@
 
 Implements live [#116](https://github.com/majedsiefalnasr/ultimate-packages/issues/116)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `f8fc98fc26ad56886dfe9af8714fb6b6f66e78a7`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage, not platform closeout, parity or defect-free certification.
 
@@ -11,7 +11,7 @@ This is bounded coverage, not platform closeout, parity or defect-free certifica
 Edit `scripts/inventory/angular-option-selection.json`, not generated details. The existing
 pilot pipeline and family-alias resolution are reused unchanged. Scope: autocomplete,
 select, multi-select, cascade-select and listbox under `packages/ng/src`. Each family owns
-its index, component and style module. `spec.ts` and `stories.ts` files are explicit
+its index, component and style module. `spec.ts`, `stories.ts` and `api.mdx` files are explicit
 supporting-file exclusions; every scoped file has an owner or exclusion. All five families
 have an `@ultimate/ng/<family>` manifest subpath and a root barrel re-export.
 
@@ -21,9 +21,7 @@ unchanged. Identities owned by other tickets (ng-core base classes and overlay, 
 presets) stay explicitly pending with their owning ticket in validation; relationships here
 do not complete those tickets. The Aura registry keys were checked against
 `packages/themes/src/presets/aura/index.ts`; `multiselect` and `cascadeselect` differ from
-the folder and selector names. No component-metadata record exists for any of the five
-families, and no `@ultimate/uix-styles` export exists for them, so neither relationship is
-linked.
+the folder and selector names. Every family here has a component-metadata record, and each record links it. No `@ultimate/uix-styles` export exists for these families, so none is linked.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:
 
@@ -36,15 +34,14 @@ pnpm exec prettier --check scripts/inventory/angular-option-selection.json scrip
 
 ## Executed evidence
 
-Executed locally: `node --test scripts/inventory/*.test.mjs`, scoped ESLint on the new
-test and Prettier on the new files, using the main checkout's installed tooling through
-a temporary symlink (not committed) because the worktree has no `node_modules`.
+Executed locally in this worktree: `node --test scripts/inventory/angular-option-selection.test.mjs`,
+scoped ESLint on the test file, and Prettier check on the authored files.
 
 ## Product check: unavailable / not run
 
 The bounded Angular suite (`pnpm --filter @ultimate/ng exec ng test ...`, see each
-record's claim) was **not run**: the task limited local load (no `ng test`, build or
-Storybook) and the worktree has no installed dependencies. No product assertions were
+record's claim) was **not run** during this source-only inventory re-read (no `ng test`, build or
+Storybook executed). No product assertions were
 executed, so nothing is claimed about runtime behavior. Spec files present are not pass
 evidence. CI enforcement is recorded as workflow configuration only; no CI run was
 observed. No parity or gap judgment is made.

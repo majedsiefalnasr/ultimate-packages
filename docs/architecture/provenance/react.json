@@ -33,13 +33,13 @@
     "originalPath": "components/lib/tooltip/Tooltip.js",
     "ultimateDestination": "packages/react/src/tooltip/tooltip.tsx",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream (Tooltip.js, 571 lines, full read; Tooltip.spec.js, all 13 tests read): target-based component, resolves target via ref/HTMLElement/selector, imperatively addEventListener's show/hide events on the resolved node, portal-renders a role='tooltip' panel only while visible. Ultimate decision: intentional accessibility improvement (spec \u00a79) \u2014 adds aria-describedby on the target while visible (verified absent upstream), additive to any pre-existing value, removes only its own owned id on cleanup; multi-tooltip-same-target explicitly a non-goal. data-pr-* attribute config channel and mouse-tracking excluded per spec \u00a79 (not React-idiomatic, no Ultimate internal convention needs it)."
+    "modificationDescription": "Verified upstream (Tooltip.js, 571 lines, full read; Tooltip.spec.js, all 13 tests read): target-based component, resolves target via ref/HTMLElement/selector, imperatively addEventListener's show/hide events on the resolved node, portal-renders a role='tooltip' panel only while visible. Ultimate decision: intentional accessibility improvement (spec \u00a79) \u2014 adds aria-describedby on the target while visible (verified absent upstream), additive to any pre-existing value, removes only its own owned id on cleanup; multi-tooltip-same-target explicitly a non-goal. data-pr-* attribute config channel and mouse-tracking excluded per spec \u00a79 (not React-idiomatic, no Ultimate internal convention needs it). Ticket #277 (ADR-119) adds placement with collision fallback, auto-hide, mouse tracking, append target and pass-through, compared with Tooltip.js and TooltipBase.js."
   },
   {
     "originalPath": "components/lib/tooltip/TooltipBase.js",
     "ultimateDestination": "packages/react/src/tooltip/tooltip-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Verified upstream classes/css shape, .p-*->.u-* renamed."
+    "modificationDescription": "Verified upstream classes/css shape, .p-*->.u-* renamed. Ticket #277: the CSS now comes from @ultimate/uix-styles/tooltip (ADR-067)."
   },
   {
     "originalPath": "n/a",
@@ -129,13 +129,13 @@
     "originalPath": "components/lib/virtualscroller/VirtualScroller.js",
     "ultimateDestination": "packages/react/src/scroller/scroller.tsx",
     "modificationStatus": "adapted",
-    "modificationDescription": "Verified real PrimeReact 10.9.9 VirtualScroller measurement/windowing architecture (VirtualScroller.js:185-186): elementRef.current.offsetHeight content measurement (zero ResizeObserver usage upstream) informed this task's own ResizeObserver-based substitute, a deliberate modern-architecture deviation documented in the plan's Global Constraints and self-review, not a silent divergence. calculateNumItemsInViewport/calculateLast consumed from @ultimate/uix-data (see that package's own provenance entry) rather than reimplemented locally, with numToleratedItems honored from this task onward (not silently hardcoded past its own declaration, per the plan's revision fix). getLast(last, isCols=false) array-bounds clamp ported with isCols declared but unreachable in this vertical-only plan. Loader markup (.u-scroller-loader/.u-scroller-loading-icon), scrollTo/scrollToIndex imperative handle (useImperativeHandle), disabled passthrough mode, lazy-load firing via Promise.resolve().then() with {first,last} payload, and aria-busy binding all adapted from verified upstream behavior with full Ultimate namespace rename. Excludes horizontal/both orientation, getRenderedRange(), rich virtualized-grid ARIA (aria-rowcount/aria-setsize) beyond aria-busy, and step-batched lazy-load-page grouping \u2014 each a real, confirmed upstream feature deliberately scoped out of this plan (see plan's Explicitly Deferred section)."
+    "modificationDescription": "Verified real PrimeReact 10.9.9 VirtualScroller measurement/windowing architecture (VirtualScroller.js:185-186): elementRef.current.offsetHeight content measurement (zero ResizeObserver usage upstream) informed this task's own ResizeObserver-based substitute, a deliberate modern-architecture deviation documented in the plan's Global Constraints and self-review, not a silent divergence. calculateNumItemsInViewport/calculateLast consumed from @ultimate/uix-data (see that package's own provenance entry) rather than reimplemented locally, with numToleratedItems honored from this task onward (not silently hardcoded past its own declaration, per the plan's revision fix). getLast(last, isCols=false) array-bounds clamp ported. Loader markup (.u-scroller-loader/.u-scroller-loading-icon), scrollTo/scrollToIndex imperative handle (useImperativeHandle), disabled passthrough mode, lazy-load firing via Promise.resolve().then() with {first,last} payload, and aria-busy binding all adapted from verified upstream behavior with full Ultimate namespace rename. Initial vertical-only phase excluded horizontal/both orientation, getRenderedRange(), and step-batched lazy-load-page grouping; those were subsequently added in ticket #278 (rich virtualized-grid ARIA beyond aria-busy remains excluded). Ticket #278 (spec #167): COPY (ADR-064): adds horizontal and two-axis orientation, page-step lazy ranges, loader props and templates, scroll and resize debounce, appendOnly, inline, autoSize, spacer, trackBy, root attributes, pt, ptOptions and unstyled, and an always-aligning scrollInView (ADR-118). Source class and comparison are in docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\"."
   },
   {
     "originalPath": "components/lib/virtualscroller/VirtualScroller.js",
     "ultimateDestination": "packages/react/src/scroller/scroller-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Structural layout CSS (.u-scroller/.u-scroller-content/.u-scroller-item/.u-scroller-loader) adapted from real PrimeReact VirtualScroller's own rendered structure, reshaped to a plain {css, classes} object matching UBaseComponent's styleModule contract. Composes Task 1's ported @ultimate/uix-styles/virtualscroller loader mask/icon tokens via ${virtualscrollerStyle} interpolation, following the same composition pattern already established by packages/ng/src/scroller/scroller-style.ts (Angular Task 3). Real PrimeNG/PrimeReact loader class names (.p-virtualscroller-loader/.p-virtualscroller-loading-icon) renamed .p-*\u2192.u-*."
+    "modificationDescription": "Structural layout CSS (.u-scroller/.u-scroller-content/.u-scroller-item/.u-scroller-loader) adapted from real PrimeReact VirtualScroller's own rendered structure, reshaped to a plain {css, classes} object matching UBaseComponent's styleModule contract. Composes Task 1's ported @ultimate/uix-styles/virtualscroller loader mask/icon tokens via ${virtualscrollerStyle} interpolation, following the same composition pattern already established by packages/ng/src/scroller/scroller-style.ts (Angular Task 3). Real PrimeNG/PrimeReact loader class names (.p-virtualscroller-loader/.p-virtualscroller-loading-icon) renamed .p-*\u2192.u-*. Ticket #278 (spec #167): COPY (ADR-064): adds the spacer, translated content, loader mask, inline, horizontal and grid layout rules; the ADR-067 exception is unchanged. Source class and comparison are in docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\". Structural layout CSS subsequently moved to @ultimate/uix-styles/virtualscroller per ADR-082."
   },
   {
     "originalPath": "n/a",
@@ -177,13 +177,13 @@
     "originalPath": "components/lib/virtualscroller/VirtualScroller.js",
     "ultimateDestination": "packages/react/src/scroller/scroller.tsx",
     "modificationStatus": "adapted",
-    "modificationDescription": "UScroller's optional content-level composition point is informed by real PrimeReact 10.9.9 VirtualScroller's own content-render mechanism (commit d0f574e39122668292fc7a740f081bae1b93b1e9), specifically the `contentTemplate` prop and the `defaultOptions` object it is invoked with (VirtualScroller.js:716-753), and `getOptions`'s real per-item metadata shape. Ultimate's implementation is informed by this cited upstream mechanism, not copied verbatim \u2014 the render-prop's context type, dispatch structure, and getItemOptions naming are Ultimate's own, matching useComponentBase's existing conventions; only the architectural mechanism (an optional content render-prop carrying generic per-item metadata) is mirrored."
+    "modificationDescription": "UScroller's optional content-level composition point is informed by real PrimeReact 10.9.9 VirtualScroller's own content-render mechanism (commit d0f574e39122668292fc7a740f081bae1b93b1e9), specifically the `contentTemplate` prop and the `defaultOptions` object it is invoked with (VirtualScroller.js:716-753), and `getOptions`'s real per-item metadata shape. Ultimate's implementation is informed by this cited upstream mechanism, not copied verbatim \u2014 the render-prop's context type, dispatch structure, and getItemOptions naming are Ultimate's own, matching useComponentBase's existing conventions; only the architectural mechanism (an optional content render-prop carrying generic per-item metadata) is mirrored. Ticket #278 (spec #167): contentTemplate also receives column-sliced rows in both orientation; see docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\"."
   },
   {
     "originalPath": "components/lib/datatable/DataTable.js",
     "ultimateDestination": "packages/react/src/table/table.tsx",
     "modificationStatus": "adapted",
-    "modificationDescription": "Verified real PrimeReact 10.9.9 DataTable source (DataTable.js and siblings, commit d0f574e39122668292fc7a740f081bae1b93b1e9), adapted with full Ultimate namespace rename across Tasks 17-22: sort (single/multi mode, aria-sort, sort emit), filter (operator+constraints per column) and controlled-selection prop/callback surface adapted from verified upstream behavior; row equality for selection uses @ultimate/uix-utils/object's deepEquals rather than reimplementing an object-diff locally; pagination composes the real UPaginator instance (Tasks 7-9) rather than reimplementing paging; virtualization composes the real UScroller instance (Tasks 7-9) via its content-render-prop composition point rather than reimplementing windowing. Excludes column resize/reorder, frozen columns/rows, row expansion, export-to-CSV, and context-menu selection \u2014 each a real, confirmed upstream feature deliberately scoped out of this plan's task set (Tasks 17-22)."
+    "modificationDescription": "Verified real PrimeReact 10.9.9 DataTable source (DataTable.js and siblings, commit d0f574e39122668292fc7a740f081bae1b93b1e9), adapted with full Ultimate namespace rename across Tasks 17-22: sort (single/multi mode, aria-sort, sort emit), filter (operator+constraints per column) and controlled-selection prop/callback surface adapted from verified upstream behavior; row equality for selection uses @ultimate/uix-utils/object's deepEquals rather than reimplementing an object-diff locally; pagination composes the real UPaginator instance (Tasks 7-9) rather than reimplementing paging; virtualization composes the real UScroller instance (Tasks 7-9) via its content-render-prop composition point rather than reimplementing windowing. Excludes column resize/reorder, frozen columns/rows, row expansion, export-to-CSV, and context-menu selection \u2014 each a real, confirmed upstream feature deliberately scoped out of this plan's task set (Tasks 17-22). Ticket #278 (spec #167): Table row positioning accepts the widened itemSize type (number or [row, column]). Source class and comparison are in docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\"."
   },
   {
     "originalPath": "components/lib/datatable/DataTable.js",
@@ -296,14 +296,14 @@
   {
     "originalPath": "components/lib/organizationchart/OrganizationChart.js",
     "ultimateDestination": "packages/react/src/organization-chart/organization-chart.tsx",
-    "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Batch 3 framework-native OrganizationChart; behavior referenced from the pinned PrimeReact 10.9.9 source; disclosed cuts remain excluded."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Component behaviour is reimplemented with reference to the pinned source; the chevron-up and chevron-down path data are copied from PrimeVue 4.5.5 packages/icons (#264). Batch 3 framework-native OrganizationChart; behavior referenced from the pinned PrimeReact 10.9.9 source;"
   },
   {
-    "originalPath": "n/a",
+    "originalPath": "@primeuix/styles@2.0.3 organizationchart",
     "ultimateDestination": "packages/react/src/organization-chart/organization-chart-style.ts",
-    "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored OrganizationChart test, story, barrel, or structural style."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). The style module composes @ultimate/uix-styles/organizationchart (ADR-082), whose node and toggle rules come from @primeuix/styles 2.0.3; the layout and token connectors are Ultimate's (#264). The children-rows rule is local because only React chunks rows."
   },
   {
     "originalPath": "n/a",
@@ -369,7 +369,7 @@
     "originalPath": "components/lib/chip/package.json",
     "ultimateDestination": "packages/react/src/chip/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeReact 10.9.9 chip/ directory's entry is a package.json pointing at built chip files; this barrel shares only the exported component (UChip, plus its props type). Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeReact 10.9.9 chip/ directory's entry is a package.json pointing at built chip files; this barrel shares only the exported component (UChip, plus its props type). Added in c42f709d."
   },
   {
     "originalPath": "components/lib/tag/Tag.js",
@@ -399,19 +399,19 @@
     "originalPath": "components/lib/tag/package.json",
     "ultimateDestination": "packages/react/src/tag/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeReact 10.9.9 tag/ directory's entry is a package.json pointing at built tag files; this barrel shares only the exported component (UTag, plus its props type). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeReact 10.9.9 tag/ directory's entry is a package.json pointing at built tag files; this barrel shares only the exported component (UTag, plus its props type). Added in be9f35e4."
   },
   {
     "originalPath": "components/lib/divider/Divider.js",
     "ultimateDestination": "packages/react/src/divider/divider.tsx",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064; GAP-094 backfill batch 3). Compared with PrimeReact 10.9.9 Divider.js: every statement is rewritten (no mergeProps, inline styles or imperative handle). Shared are only standard ARIA (role=\"separator\", aria-orientation bound to layout), the layout prop and its 'horizontal' default, and the equivalent root/content div output; the content div is rendered only when children exist, where upstream always renders it. Added in c42f709d (Phase C Batch 1, Divider row)."
+    "modificationDescription": "REFERENCE (ADR-064; GAP-094 backfill batch 3; updated by #254). Compared with PrimeReact 10.9.9 Divider.js: statements are rewritten. Shared are standard ARIA (role=\"separator\", aria-orientation bound to layout), the layout, type and align props with Prime's defaults, the root/content div output with the content div always rendered, and the use of mergeProps with ptm('root') and ptm('content') (ADR-077). The alignment inline style comes from dividerRootStyle (Prime's sx('root')); data-p is added for parity with PrimeNG and PrimeVue. The imperative handle is not kept (the ref is the root div)."
   },
   {
     "originalPath": "components/lib/divider/package.json",
     "ultimateDestination": "packages/react/src/divider/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeReact 10.9.9 divider/ directory's entry is a package.json pointing at built divider files; this barrel shares only the exported component (UDivider, plus its props type). Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeReact 10.9.9 divider/ directory's entry is a package.json pointing at built divider files; this barrel shares only the exported component (UDivider, plus its props type). Added in c42f709d."
   },
   {
     "originalPath": "components/lib/toolbar/Toolbar.js",
@@ -423,19 +423,19 @@
     "originalPath": "components/lib/toolbar/package.json",
     "ultimateDestination": "packages/react/src/toolbar/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeReact 10.9.9 toolbar/ directory's entry is a package.json pointing at built toolbar files; this barrel shares only the exported component (UToolbar, plus its props type). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeReact 10.9.9 toolbar/ directory's entry is a package.json pointing at built toolbar files; this barrel shares only the exported component (UToolbar, plus its props type). Added in be9f35e4."
   },
   {
     "originalPath": "components/lib/divider/DividerBase.js",
     "ultimateDestination": "packages/react/src/divider/divider-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 batch 3 follow-up). Keeps PrimeReact 10.9.9 DividerBase.js's style rules declaration by declaration under renamed selectors: vertical min-height: 100%, margin: 0 1rem and justify-content: center; the vertical ::before with content \"\", position: absolute, top: 0 and left: 50%; horizontal width: 100% and align-items: center; content z-index: 1. The class map is root (with layout) and content. Uncertainty stated: most declarations are common layout CSS; the rule-by-rule retention, including the literal margin: 0 1rem, is the evidence. Theme screening (ADR-064 clarification, 2026-10-16), on matching selectors: horizontal margin 1rem 0 in 29 of 56 themes (15 families), content padding 0 0.5rem in 56, content background #fff in 28 (15 families), and the #dee2e6 border (Bootstrap gray-300) in 7 themes across three families (saga, bootstrap4-light, nano). No combination of three or more occurs only within one family, so the screen is negative and no theme entry is added. Added in c42f709d."
+    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 batch 3 follow-up; superseded in part by #254). The style module no longer keeps DividerBase.js's literal rules: it now carries the same 14 @primeuix/styles groups as the Angular and Vue modules (see the @primeuix/styles entry), and the class map and dividerRootStyle follow DividerBase.js's classes and inlineStyles (type and align classes, inline justify-content and align-items). The vertical-dotted selector defect at DividerBase.js:103 is not copied. Added in c42f709d. The CSS now lives in @ultimate/uix-styles/divider (ADR-082); this file keeps the class map and dividerRootStyle."
   },
   {
     "originalPath": "@primeuix/styles@2.0.3 divider",
     "ultimateDestination": "packages/react/src/divider/divider-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 batch 3 follow-up): second in-boundary source for this file. Compared with @primeuix/styles 2.0.3 divider on its own: the file keeps a subset of upstream's properties per rule, including five declarations not in DividerBase.js: a horizontal margin, a 1px solid border on the horizontal ::before (border-top), a 1px solid border on the vertical ::before (border-left), a content background, and content padding (on .p-divider-horizontal .p-divider-content upstream). Literal values replace dt() tokens and physical properties replace logical ones. Ultimate drops the rules' padding, the horizontal ::before's display/inset/width/height positioning (using flex: 1 1 0% instead), the vertical ::before's height: 100% (using bottom: 0), and the content color. Uncertainty stated: the declarations are common layout CSS and the selectors follow public class names."
+    "modificationDescription": "COPY, conservative under ADR-064's ambiguity rule (GAP-094 batch 3 follow-up; updated by #254). The style module is now the same 14 @primeuix/styles 2.0.3 divider groups the Angular and Vue modules carry, with selectors adapted to .u-divider and the dt() tokens kept (the literal values, physical properties and the flex: 1 1 0% positioning are gone), including the dashed/dotted type rules and the :dir(rtl) rule."
   },
   {
     "originalPath": "components/lib/toolbar/ToolbarBase.js",
@@ -784,5 +784,383 @@
     "ultimateDestination": "packages/react/src/radio-button/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "components/lib/chart/Chart.js",
+    "ultimateDestination": "packages/react/src/chart/chart.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeReact 10.9.9 Chart.js (Chart.js wrapper). ADR-109: reinit only when type/data/options/plugins change (Prime recreates the chart on every render), options cloned not mutated, late-import guard on unmount and on a newer init, one clear error when the chart.js peer is missing, no generateLegend (absent from Chart.js 4), ariaLabel falls back to options.plugins.title.text as Prime does. The script-tag global Chart fallback (PrimeReact #3059) is not ported."
+  },
+  {
+    "originalPath": "components/lib/chart/ChartBase.js",
+    "ultimateDestination": "packages/react/src/chart/chart-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeReact 10.9.9 ChartBase css: root class u-chart; the position:relative rule is applied inline on the root. Prime ships no Chart tokens, so no uix-styles/chart exists (ADR-109)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/chart/load-chart.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored lazy loader for the optional chart.js peer."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/chart/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/chart/chart.spec.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored tests."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/chart/chart.stories.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored stories (line, bar, pie)."
+  },
+  {
+    "originalPath": "components/lib/deferredcontent/DeferredContent.js",
+    "ultimateDestination": "packages/react/src/deferred-content/deferred-content.tsx",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "REFERENCE (ADR-064). A TypeScript forwardRef rewrite that follows PrimeReact 10.9.9's load rule (mount check, then window scroll). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\". Changed for #253."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/deferred-content/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel: PrimeReact 10.9.9 components/lib/deferredcontent/ has no index module to port. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\". Changed for #253."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/editor/editor.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored React UEditor built on Tiptap 3 (ADR-110, amending ADR-055). Lazy optional peer loading with unmount race guard, inline URL input bar with sanitizeEditorUrl (no window.prompt), forwardRef UEditorHandle, and pt/ptOptions/unstyled support."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/editor/editor-style.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored style module wrapping @ultimate/uix-styles/editor with u-editor-* classes."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/editor/load-editor.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored lazy loader for the optional Tiptap 3 peers and sanitizeEditorUrl helper."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/editor/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel for @ultimate/react/editor."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/editor/editor.spec.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored unit tests for UEditor (React)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/editor/editor-gaps.spec.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Phase 4 gap row tests for UEditor (React)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/editor/editor.stories.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Storybook stories for UEditor (React)."
+  },
+  {
+    "originalPath": "components/lib/message/MessageBase.js",
+    "ultimateDestination": "packages/react/src/message/message-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared Aura-backed structural CSS from @ultimate/uix-styles/message (ADR-067, ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "components/lib/message/Message.js",
+    "ultimateDestination": "packages/react/src/message/message.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Typed forwardRef component matching PrimeReact truthy content/text overrides, aria-atomic=\"true\", pt/ptOptions with defaulted severity (ADR-077), and unstyled (ADR-085), keeping Ultimate's optional closable/life/closeIcon/onClose additions. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/message/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Barrel exporting UMessage and UMessageProps; no corresponding barrel exists in components/lib/message/."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/ripple/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored barrel exporting URipple and local props, ref and pass-through types from ./ripple (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/ripple/ripple-style.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored style module wrapper importing shared CSS from @ultimate/uix-styles/ripple (#267, ADR-074, ADR-082)."
+  },
+  {
+    "originalPath": "components/lib/ripple/Ripple.js",
+    "ultimateDestination": "packages/react/src/ripple/ripple.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), PrimeReact 10.9.9. Retains memo/forwardRef and imperative handle structure, pointer geometry and dimension statements, class toggling and root PT merge; adapts to Ultimate config, shared styling and PT helpers, adds 401ms timeout cleanup, host-class observer and u-* markers (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "components/lib/ripple/ripple.d.ts",
+    "ultimateDestination": "packages/react/src/ripple/ripple.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), PrimeReact 10.9.9. Public root/pt/ptOptions declaration shapes inform the Ultimate span-specific types; no declaration comments or upstream type implementation retained. Per-instance unstyled and dt remain excluded (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "components/lib/progressspinner/ProgressSpinner.js",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Typed forwardRef adaptation of PrimeReact 10.9.9 ProgressSpinner with imperative handle, root attribute forwarding, pt/ptOptions, and unstyled support (#266). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressspinner/index.ts",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Thin style-module adapter consuming shared @ultimate/uix-styles/progressspinner (ADR-082, derived from @primeuix/styles@2.0.3) with Aura dt() token wiring (ADR-067, ADR-078, #266). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/progress-spinner/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored barrel for @ultimate/react/progress-spinner. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "components/lib/progressspinner/ProgressSpinner.spec.js",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.spec.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Compared with upstream ProgressSpinner.spec.js; no upstream expression retained. Ultimate-authored unit tests for UProgressSpinner (React), including #266 rows 5-13. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/progress-spinner/progress-spinner.stories.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored Storybook stories for UProgressSpinner (React). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "components/lib/keyfilter/KeyFilter.js",
+    "ultimateDestination": "packages/react/src/key-filter/key-filter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeReact 10.9.9 KeyFilter.js: single-character masks and keypress, beforeinput (Android), paste and validation logic, exposed as the useKeyFilter hook. ADR-113: onValidate option and no keyfilter prop on the input components."
+  },
+  {
+    "originalPath": "components/lib/progressbar/ProgressBar.js",
+    "ultimateDestination": "packages/react/src/progress-bar/progress-bar.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, conservative; #265). Keeps PrimeReact 10.9.9 ProgressBar's label condition, displayValueTemplate and color props, inline fill width, and indeterminate container; rewritten in TypeScript on useComponentBase and createPassThrough. The invalid-mode throw is not ported. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "components/lib/progressbar/ProgressBarBase.js",
+    "ultimateDestination": "packages/react/src/progress-bar/progress-bar-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; #265). Keeps the class map of PrimeReact 10.9.9 ProgressBarBase with renamed classes; the CSS comes from @ultimate/uix-styles/progressbar (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "src/metergroup/index.ts",
+    "ultimateDestination": "packages/react/src/meter-group/meter-group-style.ts",
+    "modificationStatus": "reference-derived",
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 metergroup, matching the Angular and Vue style modules (ticket #263)."
+  },
+  {
+    "originalPath": "components/lib/messages/Messages.js",
+    "ultimateDestination": "packages/react/src/messages/messages.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), from Messages.js: the collection, imperative API and remove matching. Uses createMotion instead of react-transition-group, and createPassThrough / useComponentBase (ADR-077, ADR-085). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/messages/UIMessage.js",
+    "ultimateDestination": "packages/react/src/messages/messages.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), from UIMessage.js: the single-message render, life timer, close button and icon slots. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/icons/infocircle/index.js",
+    "ultimateDestination": "packages/react/src/messages/messages-icons.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064) of the infocircle SVG paths as a private icon of UMessages. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/icons/exclamationtriangle/index.js",
+    "ultimateDestination": "packages/react/src/messages/messages-icons.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064) of the exclamationtriangle SVG paths as a private icon of UMessages. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/icons/timescircle/index.js",
+    "ultimateDestination": "packages/react/src/messages/messages-icons.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064) of the timescircle SVG paths as a private icon of UMessages. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "components/lib/messages/MessagesBase.js",
+    "ultimateDestination": "packages/react/src/messages/messages-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064) of the class map and layout rules; colours and sizes come from the Aura message tokens (ADR-067). Framework-local under ADR-082: only React ships a Messages family, so there is no stylesheet to share. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/messages/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored barrel for @ultimate/react/messages. Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/messages/messages.spec.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored unit tests for UMessages (React). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/messages/messages.stories.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored Storybook stories for UMessages (React). Evidence: docs/architecture/research/phase4/batch2/messages-ticket-262.md"
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/scroll-panel/scroll-panel-gaps.spec.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored tests for the UScrollPanel (React) Phase 4 gap rows (ticket #268). Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md"
+  },
+  {
+    "originalPath": "components/lib/scrollpanel/ScrollPanelBase.js",
+    "ultimateDestination": "packages/react/src/scroll-panel/scroll-panel-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). React framework style adapter retains the pinned PrimeReact 10.9.9 ScrollPanel style module contract and class mapping; structural CSS is consolidated in @ultimate/uix-styles/scrollpanel, while Ultimate class names and the shared CSS import are adapted. Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "components/lib/scrollpanel/ScrollPanel.js",
+    "ultimateDestination": "packages/react/src/scroll-panel/scroll-panel.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeReact 10.9.9 ScrollPanel component source; Ultimate adapts the component and ref API with Ultimate composition, pass-through and design-token integration. Ticket changes and comparison evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "components/lib/skeleton/Skeleton.js",
+    "ultimateDestination": "packages/react/src/skeleton/skeleton.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeReact 10.9.9 Skeleton's size-or-width/height style branching on a single aria-hidden div. Merges component attributes, other props and ptm('root'), then applies the combined style and clears children in a fourth argument. Rewritten in TypeScript on useComponentBase and createPassThrough. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+  },
+  {
+    "originalPath": "components/lib/skeleton/SkeletonBase.js",
+    "ultimateDestination": "packages/react/src/skeleton/skeleton-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, #269). Only the class-name facts (shape and animation modifiers) are shared; the CSS is imported from @ultimate/uix-styles/skeleton (ADR-082). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/splitter/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064; PROVENANCE.md, Splitter source comparison). Ultimate barrel re-exporting Ultimate files."
+  },
+  {
+    "originalPath": "components/lib/splitter/SplitterBase.js",
+    "ultimateDestination": "packages/react/src/splitter/splitter-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, #270). Imports the shared @ultimate/uix-styles/splitter structural CSS (ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Splitter source comparison\"."
+  },
+  {
+    "originalPath": "components/lib/splitter/Splitter.js",
+    "ultimateDestination": "packages/react/src/splitter/splitter.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, Splitter source comparison). Adapted from PrimeReact 10.9.9 Splitter.js: resize, keyboard handling, state persistence, separator ARIA and nested detection. ADR-117: pair-total clamp, percentage step, panels configured by prop."
+  },
+  {
+    "originalPath": "components/lib/stepper/Stepper.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeReact 10.9.9 Stepper.js statements for previous/next callback bounds and linear header gating, adapted to typed props, useId ids, pt sections and the vertical motion. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepperpanel/StepperPanel.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper-panel.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. Reimplements the PrimeReact StepperPanel marker with typed header, header template, disabled, panel pt/ptOptions and render-function content. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/StepperBase.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Maps PrimeReact Stepper classes; structural CSS is shared from @ultimate/uix-styles/stepper per ADR-082. ADR-082 exception (framework-local rules): the headerPosition top/right/bottom/left layout rules stay in this file because headerPosition is a PrimeReact-only API that Angular and Vue do not offer, so the three frameworks cannot share one stylesheet for it. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/package.json",
+    "ultimateDestination": "packages/react/src/stepper/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. PrimeReact publishes Stepper and StepperPanel as separate package entries. Ultimate exports both components and their TypeScript types from one module. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/Stepper.spec.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper.spec.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. PrimeReact tests selection, external control, change events and navigation buttons. Ultimate uses separate Vitest fixtures and assertions for header callbacks, pass-through, layout and motion. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react/src/stepper/stepper.stories.tsx",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064), ticket #271. Authored React Stepper default, linear, vertical and header-position examples. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/StepperContent.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeReact 10.9.9 StepperContent.js tabpanel attributes (id, role, aria-labelledby) and the index/active/previous/next content callback shape, adapted to typed render-function children, panels that stay mounted while hidden, and u-collapsible motion through createMotion. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/StepperHeader.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeReact 10.9.9 StepperHeader.js button attributes (id, role, type, tabIndex, aria-controls) and the number and title spans, adapted to typed props, a native disabled attribute and a header template that receives the tab IDs. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/stepper/StepperSeparator.js",
+    "ultimateDestination": "packages/react/src/stepper/stepper.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeReact 10.9.9 StepperSeparator.js aria-hidden span and its pt section, inlined in the Stepper render without the separator template. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "components/lib/terminal/TerminalBase.js",
+    "ultimateDestination": "packages/react/src/terminal/terminal-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #274. React framework style adapter uses the canonical .u-terminal-* class names and imports shared structural CSS from @ultimate/uix-styles/terminal (ADR-082), derived from @primeuix/styles@2.0.3 terminal. Source comparison: docs/architecture/PROVENANCE.md, \"Terminal (#274)\"."
+  },
+  {
+    "originalPath": "src/toast/index.ts",
+    "ultimateDestination": "packages/react/src/toast/toast-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared structural CSS from @ultimate/uix-styles/toast (ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
+  },
+  {
+    "originalPath": "components/lib/toast/Toast.js",
+    "ultimateDestination": "packages/react/src/toast/toast.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #276. Retains PrimeReact 10.9.9 Toast.js and ToastMessage.js show/remove/clear handle, life/sticky timers with restart on mouse leave and toast z-index layer; adds content renderer, motion, portal and pass-through on Ultimate hooks. Source comparison: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
+  },
+  {
+    "originalPath": "components/lib/timeline/Timeline.js",
+    "ultimateDestination": "packages/react/src/timeline/timeline.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #275. Adapts PrimeReact 10.9.9 Timeline.js (value, align including alternate, layout, dataKey via resolveFieldData, static-or-renderer opposite/marker/content receiving (item, index), forwardRef getElement(), native root props, pt/ptOptions/unstyled). Source comparison: docs/architecture/PROVENANCE.md, \"Timeline (#275)\"."
+  },
+  {
+    "originalPath": "components/lib/timeline/TimelineBase.js",
+    "ultimateDestination": "packages/react/src/timeline/timeline-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #275. Locally authored class names with reference to PrimeReact 10.9.9 TimelineBase.js classes. The structural CSS comes from @ultimate/uix-styles/timeline (ADR-082) and is recorded in uix-styles.json."
+  },
+  {
+    "originalPath": "components/lib/timeline/package.json",
+    "ultimateDestination": "packages/react/src/timeline/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #275. Exports UTimeline and TypeScript types UTimelineHandle, UTimelineProps, and UTimelineSlot."
   }
 ]

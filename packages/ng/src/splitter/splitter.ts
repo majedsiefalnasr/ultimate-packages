@@ -1,20 +1,29 @@
 import {
+  ChangeDetectorRef,
   ChangeDetectionStrategy,
   Component,
   ContentChildren,
   DestroyRef,
   Directive,
+  OnChanges,
   QueryList,
+  SimpleChanges,
   TemplateRef,
   ViewEncapsulation,
+  afterNextRender,
+  contentChild,
+  forwardRef,
   inject,
   input,
   numberAttribute,
   output,
   signal,
 } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CommonModule } from "@angular/common";
-import { UBaseComponent } from "@ultimate/ng-core";
+import { UBaseComponent, UBind, U_PARENT_INSTANCE } from "@ultimate/ng-core";
+import { cn } from "@ultimate/uix-utils/classnames";
+import { isRTL } from "@ultimate/uix-utils";
 import { splitterStyleModule } from "./splitter-style";
 
 /** Marks an `ng-template` as one `USplitter` panel's content, with an optional per-panel minimum size (percent, 0-100). */
@@ -40,52 +49,47 @@ export interface USplitterResizeEvent {
  * relative to the gutter's start position, clamped against each panel's
  * own `minSize`, plus an `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`
  * keyboard-repeat path stepping by `step` on a 40ms interval while held.
- * This port keeps that same real mechanism (mouse-drag + min/max clamping
- * + keyboard arrow-step resize).
- *
- * Real source scans `SplitterPanel` child components/slot children to
- * build its panel list (a genuine multi-component family per framework).
- * This port instead takes an array of `ng-template[uSplitterPanel]`
- * `ContentChildren` — an explicit, config-driven panel list rather than a
- * child-component-scanning tree — same "reduce a multi-component family to
- * one component with a config surface" precedent as this session's
- * `UAccordion`/`UPanelMenu` reductions, disclosed here rather than
- * silently presented as matching upstream's own nested-component shape.
- *
- * Deliberately excludes real source's `stateStorage`/`stateKey`
- * session/localStorage persistence, RTL-aware drag-direction flip, and
- * touch-drag support (touch listeners are wired for parity but genuine
- * touch-event testing is out of this task's scope) — same "smaller
- * surface than upstream" precedent as every sibling component; nested
- * splitters (a `USplitter` panel containing another `USplitter`) are not
- * specially detected (no `nested` `data-p` attribute), also disclosed.
+ * Differences from real source, recorded in the Splitter ADR:
+ * - panels are an explicit list of `ng-template[uSplitterPanel]`
+ *   `ContentChildren` rather than `p-splitter`'s `#panel` templates;
+ * - a resize keeps the adjacent pair's total and clamps each side to its
+ *   own `minSize` (real source reads `minSizes[0]`/`[1]` for every gutter);
+ * - `step` is a percentage of the splitter, not a pixel count.
  */
 @Component({
   standalone: true,
   selector: "u-splitter",
-  imports: [CommonModule],
+  imports: [CommonModule, UBind],
   template: `
     @for (panel of panels(); track $index; let last = $last) {
-      <div [class]="cx('panel')" [style.flex-basis]="panelBasis($index)" tabindex="-1">
+      <div
+        [uBind]="
+          ptm('panel', { context: { index: $index, nested: nestedSplitter() !== undefined } })
+        "
+        [class]="panelClass()"
+        [ngStyle]="panelStyle()"
+        [style.flex-basis]="panelBasis($index)"
+        tabindex="-1"
+      >
         <ng-container *ngTemplateOutlet="panel.templateRef"></ng-container>
       </div>
       @if (!last) {
         <div
           #gutter
+          [uBind]="ptm('gutter')"
           [class]="cx('gutter')"
           role="separator"
           tabindex="-1"
           (mousedown)="onGutterMouseDown($event, $index)"
           (touchstart)="onGutterTouchStart($event, $index)"
-          (touchmove)="onGutterTouchMove($event)"
-          (touchend)="onGutterTouchEnd($event)"
         >
           <div
+            [uBind]="ptm('gutterHandle')"
             [class]="cx('gutterHandle')"
             tabindex="0"
             [style]="gutterStyle()"
             [attr.aria-orientation]="layout()"
-            [attr.aria-valuenow]="panelSizes()[$index]"
+            [attr.aria-valuenow]="sizes()[$index]"
             (keyup)="onGutterKeyUp()"
             (keydown)="onGutterKeyDown($event, $index)"
           ></div>
@@ -95,12 +99,14 @@ export interface USplitterResizeEvent {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [{ provide: U_PARENT_INSTANCE, useExisting: USplitter }],
   host: {
     "[class]": "cx('root', { layout: layout() })",
     "[attr.data-resizing]": "dragging() || null",
   },
+  hostDirectives: [UBind],
 })
-export class USplitter extends UBaseComponent {
+export class USplitter extends UBaseComponent implements OnChanges {
   protected override readonly componentName = "splitter";
   protected override readonly styleModule = splitterStyleModule;
 
@@ -110,6 +116,16 @@ export class USplitter extends UBaseComponent {
   gutterSize = input(4, { transform: numberAttribute });
   /** Step factor to increment/decrement panel size while pressing the arrow keys. */
   step = input(5, { transform: numberAttribute });
+  /** Size of each panel as a percentage, in panel order. Unset panels share the space evenly. */
+  panelSizes = input<number[]>();
+  /** Inline style applied to every panel. */
+  panelStyle = input<Record<string, unknown> | null>();
+  /** Style class applied to every panel. */
+  panelStyleClass = input<string>();
+  /** Storage key under which the panel sizes are saved. Nothing is saved when unset. */
+  stateKey = input<string | null>(null);
+  /** Web storage used with `stateKey`. */
+  stateStorage = input<"session" | "local">("session");
 
   /** Emitted when a resize drag/keyboard-step ends. */
   onResizeEnd = output<USplitterResizeEvent>();
@@ -118,13 +134,19 @@ export class USplitter extends UBaseComponent {
 
   @ContentChildren(USplitterPanel) protected panels_!: QueryList<USplitterPanel>;
 
-  protected readonly panelSizes = signal<number[]>([]);
+  /** A splitter declared inside one of this splitter's panels. */
+  protected readonly nestedSplitter = contentChild(forwardRef(() => USplitter));
+
+  protected readonly sizes = signal<number[]>([]);
+
+  private readonly bindDirective = inject(UBind, { self: true });
 
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly dragging = signal(false);
   private size = 0;
   private startPos = 0;
+  private direction = 1;
   private prevPanelIndex = 0;
   private prevPanelSize = 0;
   private nextPanelSize = 0;
@@ -133,21 +155,100 @@ export class USplitter extends UBaseComponent {
   private touchMoveListener?: (event: TouchEvent) => void;
   private touchEndListener?: (event: TouchEvent) => void;
   private repeatTimer?: ReturnType<typeof setInterval>;
+  private rendered = false;
+  private readonly changeDetector = inject(ChangeDetectorRef);
 
   protected panels(): USplitterPanel[] {
     return this.panels_?.toArray() ?? [];
   }
 
-  ngAfterContentInit(): void {
-    const count = this.panels().length;
-    if (count > 0 && this.panelSizes().length === 0) {
-      this.panelSizes.set(this.panels().map(() => 100 / count));
+  constructor() {
+    super();
+    // Browser only: web storage does not exist on the server.
+    afterNextRender(() => {
+      this.rendered = true;
+      this.restoreState();
+    });
+    this.destroyRef.onDestroy(() => {
+      this.clearRepeatTimer();
+      this.unbindMouseListeners();
+      this.unbindTouchListeners();
+    });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes["panelSizes"] && this.panels_) {
+      this.initializeSizes();
     }
-    this.destroyRef.onDestroy(() => this.unbindMouseListeners());
+  }
+
+  ngAfterContentInit(): void {
+    this.initializeSizes();
+    this.panels_.changes.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      // Sizes reset only when the panel count changes; a same-count template swap keeps them.
+      if (this.panels().length === this.sizes().length) {
+        this.changeDetector.markForCheck();
+        return;
+      }
+      this.initializeSizes();
+      if (this.rendered) this.restoreState();
+      // With no panels the view reads no signal, so nothing else would refresh it.
+      this.changeDetector.markForCheck();
+    });
+  }
+
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
+
+  private initializeSizes(): void {
+    const count = this.panels().length;
+    this.sizes.set(this.panels().map((_, i) => this.panelSizes()?.[i] ?? 100 / count));
+  }
+
+  private getStorage(): Storage {
+    const storage = this.stateStorage();
+    if (storage !== "local" && storage !== "session") {
+      throw new Error(
+        `${storage} is not a valid value for the state storage, supported values are "local" and "session".`
+      );
+    }
+    return storage === "local" ? localStorage : sessionStorage;
+  }
+
+  private saveState(): void {
+    const key = this.stateKey();
+    if (key) {
+      this.getStorage().setItem(key, JSON.stringify(this.sizes()));
+    }
+  }
+
+  private restoreState(): void {
+    const key = this.stateKey();
+    const saved = key ? this.getStorage().getItem(key) : null;
+    if (!saved) return;
+    let sizes: unknown;
+    try {
+      sizes = JSON.parse(saved);
+    } catch {
+      return;
+    }
+    if (
+      Array.isArray(sizes) &&
+      sizes.length === this.panels().length &&
+      sizes.every((size) => Number.isFinite(size))
+    ) {
+      this.sizes.set(sizes);
+    }
+  }
+
+  protected panelClass(): string {
+    const nested = this.nestedSplitter() !== undefined;
+    return cn(this.cx("panel", { nested }), this.panelStyleClass()) ?? "";
   }
 
   protected panelBasis(index: number): string {
-    const sizes = this.panelSizes();
+    const sizes = this.sizes();
     const size = sizes[index] ?? 100 / Math.max(this.panels().length, 1);
     const gutterCount = Math.max(this.panels().length - 1, 0);
     return `calc(${size}% - ${gutterCount * this.gutterSize()}px)`;
@@ -165,8 +266,9 @@ export class USplitter extends UBaseComponent {
 
   /** Extracts a `{pageX, pageY}` point from a mouse or touch event. */
   private pointFromEvent(event: Event): { pageX: number; pageY: number } {
-    if (event instanceof TouchEvent) {
-      const touch = event.changedTouches[0];
+    // Not `instanceof TouchEvent`: desktop Firefox has no such global.
+    if ("changedTouches" in event) {
+      const touch = (event as TouchEvent).changedTouches[0];
       return { pageX: touch.pageX, pageY: touch.pageY };
     }
     const mouseEvent = event as MouseEvent;
@@ -178,12 +280,13 @@ export class USplitter extends UBaseComponent {
     this.size = this.layout() === "horizontal" ? rootEl.offsetWidth : rootEl.offsetHeight;
 
     if (!isKeyDown) {
+      this.direction = this.layout() === "horizontal" && isRTL(rootEl) ? -1 : 1;
       this.dragging.set(true);
       const point = this.pointFromEvent(event);
       this.startPos = this.layout() === "horizontal" ? point.pageX : point.pageY;
     }
 
-    const sizes = this.panelSizes();
+    const sizes = this.sizes();
     this.prevPanelIndex = index;
     this.prevPanelSize = sizes[index] ?? 0;
     this.nextPanelSize = sizes[index + 1] ?? 0;
@@ -193,33 +296,28 @@ export class USplitter extends UBaseComponent {
 
   private resize(event: Event, step?: number, isKeyDown = false): void {
     let newPrevPanelSize: number;
-    let newNextPanelSize: number;
 
     if (isKeyDown) {
-      newPrevPanelSize = this.prevPanelSize + (step ?? 0);
-      newNextPanelSize = this.nextPanelSize - (step ?? 0);
+      // ArrowDown (a negative step) moves the gutter down, growing the panel above it.
+      const delta = this.layout() === "horizontal" ? (step ?? 0) : -(step ?? 0);
+      newPrevPanelSize = this.prevPanelSize + delta;
     } else {
+      if (this.size === 0) return;
       const point = this.pointFromEvent(event);
       const pos = this.layout() === "horizontal" ? point.pageX : point.pageY;
-      const delta = ((pos - this.startPos) * 100) / this.size;
+      const delta = (this.direction * (pos - this.startPos) * 100) / this.size;
       newPrevPanelSize = this.prevPanelSize + delta;
-      newNextPanelSize = this.nextPanelSize - delta;
     }
 
     const prevMin = this.minSizeOf(this.prevPanelIndex);
     const nextMin = this.minSizeOf(this.prevPanelIndex + 1);
+    const pairSize = this.prevPanelSize + this.nextPanelSize;
+    if (pairSize < prevMin + nextMin) return;
 
-    if (
-      newPrevPanelSize < prevMin ||
-      newNextPanelSize < nextMin ||
-      newPrevPanelSize > 100 - nextMin ||
-      newNextPanelSize > 100 - prevMin
-    ) {
-      newPrevPanelSize = Math.min(Math.max(prevMin, newPrevPanelSize), 100 - nextMin);
-      newNextPanelSize = Math.min(Math.max(nextMin, newNextPanelSize), 100 - prevMin);
-    }
+    newPrevPanelSize = Math.min(Math.max(prevMin, newPrevPanelSize), pairSize - nextMin);
+    const newNextPanelSize = pairSize - newPrevPanelSize;
 
-    this.panelSizes.update((sizes) => {
+    this.sizes.update((sizes) => {
       const next = [...sizes];
       next[this.prevPanelIndex] = newPrevPanelSize;
       next[this.prevPanelIndex + 1] = newNextPanelSize;
@@ -228,7 +326,8 @@ export class USplitter extends UBaseComponent {
   }
 
   private resizeEnd(event: Event): void {
-    this.onResizeEnd.emit({ originalEvent: event, sizes: [...this.panelSizes()] });
+    this.saveState();
+    this.onResizeEnd.emit({ originalEvent: event, sizes: [...this.sizes()] });
     this.clear();
   }
 
@@ -238,17 +337,12 @@ export class USplitter extends UBaseComponent {
   }
 
   protected onGutterTouchStart(event: TouchEvent, index: number): void {
+    // A touch that is already scrolling cannot be cancelled, as in PrimeNG.
+    if (!event.cancelable) return;
     this.resizeStart(event, index);
     this.bindTouchListeners();
-  }
-
-  protected onGutterTouchMove(event: TouchEvent): void {
-    this.resize(event);
-  }
-
-  protected onGutterTouchEnd(event: TouchEvent): void {
-    this.resizeEnd(event);
-    this.unbindTouchListeners();
+    // Stops the emulated mouse events from starting a second resize.
+    event.preventDefault();
   }
 
   protected onGutterKeyUp(): void {

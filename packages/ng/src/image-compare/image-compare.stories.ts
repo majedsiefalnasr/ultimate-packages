@@ -39,7 +39,7 @@ export const Rtl: Story = {
   render: () => ({
     template: `
       <div dir="rtl" style="width: 20rem; display: flex;">
-        <u-image-compare>
+        <u-image-compare [tabindex]="0" [ariaLabel]="'Compare images'">
           <img left src="/media/landscape-1.png" alt="before" />
           <img right src="/media/landscape-2.png" alt="after" />
         </u-image-compare>

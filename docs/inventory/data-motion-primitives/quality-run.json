@@ -1,5 +1,5 @@
 {
-  "revision": "75271f0ae536520ff9179f33b4309e7950b7aab4",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "runs": [
     {
       "command": "pnpm exec eslint scripts/inventory --max-warnings=0",
@@ -7,7 +7,7 @@
       "output": "ESLint passed with no warnings on the inventory scripts."
     },
     {
-      "command": "pnpm exec prettier --check docs/inventory/data-motion-primitives docs/inventory/README.md scripts/inventory",
+      "command": "pnpm exec prettier --check docs/inventory/data-motion-primitives docs/inventory/README.md scripts/inventory/data-motion-primitives.json",
       "outcome": "passed",
       "output": "All matched files used Prettier code style."
     },

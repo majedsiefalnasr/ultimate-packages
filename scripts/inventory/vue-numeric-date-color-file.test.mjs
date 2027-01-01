@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import ts from "typescript";
 import { inventory } from "./pilot.mjs";
 
@@ -245,18 +245,18 @@ test("props, emits, model, overlay, accessibility, math, upload and source-only 
   assert.ok(base("date-picker").includes("extends: createBaseInput()"));
   assert.ok(base("color-picker").includes("extends: createBaseEditableHolder({"));
   assert.ok(base("file-upload").includes("createBaseComponent({"));
-  // Aura registry keys and metadata: names differ from keys; no metadata records.
+  // Aura registry keys and metadata: names differ from keys.
   const registry = readFileSync("packages/themes/src/presets/aura/index.ts", "utf8");
-  const records = readdirSync("packages/component-metadata/src/records");
   for (const f of families) {
     const key = f.replace(/-/g, "");
     assert.ok(new RegExp(`^\\s+${key}: \\w+,$`, "m").test(registry), `${f} registry key`);
     assert.ok(by(`vue.${f}`).relationships.includes("package.ultimate.themes.presets"), f);
-    assert.ok(
-      !by(`vue.${f}`).relationships.includes("package.ultimate.component-metadata.records"),
+    assert.equal(
+      by(`vue.${f}`).relationships.includes("package.ultimate.component-metadata.records"),
+      existsSync(`packages/component-metadata/src/records/${f}.ts`),
       f
     );
-    assert.ok(!records.includes(`${f}.ts`), f);
+    assert.match(by(`vue.${f}`).surface, /Metadata: [A-Z_]+_METADATA\./, f);
     assert.ok(by(`vue.${f}`).relationships.includes("package.ultimate.vue-core.base"), f);
     assert.ok(by(`vue.${f}`).relationships.includes("package.ultimate.vue-core.styling"), f);
   }
@@ -317,12 +317,24 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
     const owner = coverage.find((o) => o.id === pending.id);
     assert.ok(owner && !owner.tickets.includes(121), pending.id);
   }
+  const productRun = JSON.parse(
+    readFileSync("docs/inventory/vue-numeric-date-color-file/product-run.json", "utf8")
+  );
+  assert.equal(productRun.revision, input.revision);
+  assert.equal(productRun.outcome, "passed");
+  assert.equal(productRun.output, "Test Files  4 passed (4)\nTests  56 passed (56)");
   for (const record of input.records) {
-    assert.ok(!record.claims.some((c) => ["verified", "failed"].includes(c.state)));
+    assert.ok(!record.claims.some((c) => ["not-run", "failed"].includes(c.state)));
     const check = record.claims.find((c) => c.command);
-    assert.equal(check.state, "not-run");
+    assert.equal(check.state, "verified");
+    assert.equal(check.run, "docs/inventory/vue-numeric-date-color-file/product-run.json");
+    assert.equal(check.command, productRun.command);
+    assert.equal(check.revision, productRun.revision);
+    assert.equal(check.outcome, productRun.outcome);
+    assert.equal(check.output, productRun.output);
     assert.ok(check.limitations.length > 0);
-    assert.ok(record.claims.some((c) => c.state === "ci-enforced"));
+    const ci = record.claims.find((c) => c.state === "ci-enforced");
+    assert.ok(ci && ci.behavior.includes("Inventory tests"));
   }
   const views = run(input).views;
   for (const alias of input.aliases)

@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-overlays-notifications; source revision: ce6cb351653cbbb19cc0b0246942082dd0aff73d
+Scope: vue-overlays-notifications; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -26,3 +26,7 @@ package.ultimate.uix-utils.dom: ticket-143: Detailed inventory remains owned by 
 package.ultimate.uix-utils.escape: ticket-144: Detailed inventory remains owned by [#144](https://github.com/majedsiefalnasr/ultimate-packages/issues/144). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
 package.ultimate.uix-utils.uuid: ticket-144: Detailed inventory remains owned by [#144](https://github.com/majedsiefalnasr/ultimate-packages/issues/144). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
 package.ultimate.vue.ripple: ticket-142: Detailed inventory remains owned by [#142](https://github.com/majedsiefalnasr/ultimate-packages/issues/142). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+uixstyles.toast: ticket-146: Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+uixstyles.message: ticket-146: Detailed inventory remains owned by [#146](https://github.com/majedsiefalnasr/ultimate-packages/issues/146). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+package.ultimate.uix-utils: ticket-143: Detailed inventory remains owned by [#143](https://github.com/majedsiefalnasr/ultimate-packages/issues/143). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+package.ultimate.uix-styled: ticket-145: Detailed inventory remains owned by [#145](https://github.com/majedsiefalnasr/ultimate-packages/issues/145). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.

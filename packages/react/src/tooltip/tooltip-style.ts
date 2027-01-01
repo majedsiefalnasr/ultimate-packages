@@ -1,8 +1,10 @@
 import type { StyleModule } from "@ultimate/react-core";
+import { style as tooltipStyle } from "@ultimate/uix-styles/tooltip";
 
+// The structural CSS is the shared `@ultimate/uix-styles/tooltip` module
+// (ADR-067), so it reads the Aura `tooltip` tokens in all three frameworks.
 const css = /*css*/ `
-.u-tooltip { position: absolute; padding: .25em .5rem; top: -9999px; left: -9999px; }
-.u-tooltip-text { white-space: pre-line; word-break: break-word; }
+    ${tooltipStyle}
 `;
 
 const classes = {
@@ -10,6 +12,7 @@ const classes = {
     "u-tooltip u-component",
     `u-tooltip-${params.position ?? "right"}`,
   ],
+  arrow: "u-tooltip-arrow",
   text: "u-tooltip-text",
 };
 

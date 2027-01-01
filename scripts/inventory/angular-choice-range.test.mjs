@@ -148,9 +148,11 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
   }
   const aura = readFileSync("packages/themes/src/presets/aura/index.ts", "utf8");
   for (const record of input.records) {
-    assert.ok(!record.claims.some((c) => ["verified", "failed"].includes(c.state)));
+    assert.ok(!record.claims.some((c) => ["failed", "not-run"].includes(c.state)));
     const check = record.claims.find((c) => c.command);
-    assert.equal(check.state, "not-run");
+    assert.equal(check.state, "verified");
+    assert.equal(check.outcome, "passed");
+    assert.equal(check.revision, input.revision);
     assert.ok(check.limitations.length > 0);
     assert.ok(record.claims.some((c) => c.state === "ci-enforced"));
     for (const e of record.evidence) {

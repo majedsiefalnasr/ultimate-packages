@@ -1,7 +1,9 @@
+import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { beforeAll, describe, expect, it } from "vitest";
 import { applyUltimateTheme } from "@ultimate/themes";
 import { UButton } from "./button";
+import { UFluid } from "../fluid";
 
 describe("UButton", () => {
   beforeAll(() => {
@@ -118,5 +120,23 @@ describe("UButton", () => {
 
     expect(ngCss).toContain("var(--u-button-primary-background");
     expect(ngCss).not.toContain("dt(");
+  });
+});
+
+describe("UButton inside UFluid (#256)", () => {
+  it("takes the fluid class from the wrapper unless fluid is set", () => {
+    @Component({
+      standalone: true,
+      imports: [UButton, UFluid],
+      template: `<u-fluid><u-button label="A" /><u-button label="B" [fluid]="false" /></u-fluid
+        ><u-button label="C" />`,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const classes = [...(fixture.nativeElement as HTMLElement).querySelectorAll("button")].map(
+      (button) => button.classList.contains("u-button-fluid")
+    );
+    expect(classes).toEqual([true, false, false]);
   });
 });

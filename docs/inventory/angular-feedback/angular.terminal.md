@@ -10,7 +10,7 @@ Command-entry display connected to the Angular terminal service.
 
 ## Framework surface
 
-UTerminal; Inputs welcomeMessage?:string and prompt:string="$". Enter on nonempty input appends an owned TerminalCommand {text:string;response?:string}, calls UTerminalService.sendCommand and clears the input. The response subscription updates the latest command and ignores responses before a command exists; it unsubscribes on destroy. Host click focuses the input; responses use aria-live=polite. No component outputs; service commandHandler/responseHandler are the communication seam, owned externally by ng-core. Internal command state, input handlers and TerminalCommand are attributed to this record. Standalone OnPush component, selector u-terminal, extends UBaseComponent with inherited dt:Record<string,unknown>|undefined and unstyled:boolean|undefined. Owned source-only terminalStyleModule exports css/classes; it is not barrel-exported and does not import @ultimate/uix-styles. componentName "terminal" selects the Aura components key terminal; base initialization registers theme variables and styles. No record for this family exists in the current ALL_COMPONENTS metadata registry. Consumer availability is the root and matching secondary manifest entry.
+UTerminal; Inputs welcomeMessage?:string prompt:string="$" and autofocus=true (booleanAttribute). Enter on nonempty input appends an owned TerminalCommand {text:string;response?:string}, calls UTerminalService.sendCommand and clears the input. The response subscription updates the latest command and ignores responses before a command exists; it unsubscribes on destroy. Host click focuses the input; responses use aria-live=polite. No component outputs; service commandHandler/responseHandler are the communication seam, owned externally by ng-core. Internal command state, input handlers and TerminalCommand are attributed to this record. Standalone OnPush component, selector u-terminal, extends UBaseComponent with inherited dt, unstyled, pt and ptOptions. Owned source-only terminalStyleModule exports css/classes; it is not barrel-exported and takes its css from @ultimate/uix-styles/terminal. componentName "terminal" selects the Aura components key terminal; base initialization registers theme variables and styles. Consumer availability is the root and matching secondary manifest entry. Its style module imports @ultimate/uix-styles/terminal. Metadata: TERMINAL_METADATA. Instance or global unstyled suppresses cx() classes and theme-variable and component CSS registration; dt supplies scoped variables. Provides U_PARENT_INSTANCE and binds host/root, welcomeMessage, commandList, command, promptLabel, commandValue, commandResponse, prompt and promptValue pass-through sections.
 
 ## Public exports
 
@@ -42,6 +42,9 @@ packages/ng-core/src/terminal-service/terminal-service.ts: export class UTermina
 package.ultimate.ng-core.basecomponent (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.ng-core.terminal-service (pending cross-batch)
+uixstyles.terminal (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
+package.ultimate.ng-core.bind (pending cross-batch)
 
 ## Verification
 
@@ -53,18 +56,19 @@ package.ultimate.ng-core.terminal-service (pending cross-batch)
   },
   {
     "state": "verified",
-    "behavior": "The existing scoped spec suite passed once: terminal.spec.ts. Only assertions in the cited tests are verified; the full authored surface is source evidence.",
-    "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{progress-bar,progress-spinner,meter-group,skeleton,terminal,inplace,scroll-top,ripple,autofocus,fluid,key-filter,style-class,animate-on-scroll}/*.spec.ts'",
+    "behavior": "The full Angular package spec suite, including this record’s specs where they exist, passed once at this revision.",
+    "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "revision": "c531e881dfa14e18449553ecfe45b0ab17d3210a",
+    "output": "Exit 0. Test Files 107 passed (107); Tests 1670 passed (1670). Angular warnings NG8113 and NG8102 and runtime NG0912 notices from test hosts were printed.",
     "run": "docs/inventory/angular-feedback/product-run.json",
-    "output": "Vitest 4.0.8: Test Files 13 passed (13); Tests 62 passed (62). key-filter 8; animate-on-scroll 5; style-class 9; autofocus 1; progress-bar 5; fluid 2; progress-spinner 4; scroll-top 4; skeleton 7; inplace 6; meter-group 5; terminal 5; ripple 1. Compiler warnings: NG8113 unused UStepList/UStepPanels in VerticalStepperHost; NG8102 step() ?? 1 in InputNumber. Runtime warning: NG0912 SsrHostComponent/HostComponent component-ID collision in style-class toggle test.",
-    "limitations": "One bounded local jsdom unit run under Node 24.15.0 after worktree-local prerequisite builds; no browser, visual, accessibility, Storybook, full platform/build, installed-package or publication proof. IntersectionObserver is mocked in animate-on-scroll; ripple only checks ink-span presence and fluid checks host class/DOM content. Coverage includes imported foundations and Button, not just this scope; existing tests are not exhaustive."
+    "limitations": "Node 24.15.0, full Angular package suite in one run, against already-built workspace packages/*/dist (not rebuilt in this run). Only the assertions in the spec files are verified; the authored surface is source inspection. No browser, visual or remote CI run."
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configuration only: the non-docs CI Test step invokes root pnpm run test, whose recursive package tests include Angular. This does not prove a remote run or branch protection. Inventory node tests are outside provenance-only test:scripts.",
-    "workflow": ".github/workflows/ci.yml"
+    "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+    "workflow": ".github/workflows/ci.yml",
+    "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
   }
 ]
 ```

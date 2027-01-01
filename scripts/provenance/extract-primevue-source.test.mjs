@@ -5,12 +5,22 @@ import { existsSync, readFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+const ARCHIVE = ".vendor-cache/primevue-4.5.5.tar.gz";
+
+function requireArchive() {
+  assert.ok(
+    existsSync(ARCHIVE),
+    `Missing pinned archive ${ARCHIVE}. Fetch it with: pnpm run vendor:fetch -- primevue`
+  );
+}
+
 test("extracts a real packages/primevue/src/<name> directory (components root)", () => {
+  requireArchive();
   const outDir = mkdtempSync(join(tmpdir(), "extract-primevue-test-"));
   try {
     execFileSync("node", [
       "scripts/provenance/extract-primevue-source.mjs",
-      ".vendor-cache/primevue-4.5.5.tar.gz",
+      ARCHIVE,
       "primevue",
       "button",
       outDir,
@@ -25,11 +35,12 @@ test("extracts a real packages/primevue/src/<name> directory (components root)",
 });
 
 test("extracts a real packages/core/src/<name> directory (foundation root)", () => {
+  requireArchive();
   const outDir = mkdtempSync(join(tmpdir(), "extract-primevue-test-"));
   try {
     execFileSync("node", [
       "scripts/provenance/extract-primevue-source.mjs",
-      ".vendor-cache/primevue-4.5.5.tar.gz",
+      ARCHIVE,
       "core",
       "basecomponent",
       outDir,

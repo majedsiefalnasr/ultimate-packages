@@ -26,3 +26,21 @@ export const Indeterminate: Story = {
     template: `<UProgressBar v-bind="args" />`,
   }),
 };
+
+export const Zero: Story = {
+  args: { value: 0 },
+  render: (args) => ({
+    components: { UProgressBar },
+    setup: () => ({ args }),
+    template: `<UProgressBar v-bind="args" />`,
+  }),
+};
+
+export const CustomLabel: Story = {
+  args: { value: 60 },
+  render: (args) => ({
+    components: { UProgressBar },
+    setup: () => ({ args }),
+    template: `<UProgressBar v-bind="args">{{ args.value }} of 100 files</UProgressBar>`,
+  }),
+};

@@ -1,6 +1,6 @@
 # UIX value and event utilities — ticket #144
 
-This is a bounded, source-backed inventory of the eight UIX utility families assigned to #144. It describes the current source and documented package configuration. It does not make framework parity claims or assert platform-wide completeness. Source facts were inspected at `7a06beb32487f04ccd84a765f7722ac606825c74`; the structured input and generated views account for 55 source files, 64 named public symbols, and 128 root/subpath export identities. See the [generated index](index.md), [scoped validation](validation.md), and [structured input](../../../scripts/inventory/uix-utils-values.json).
+This is a bounded, source-backed inventory of the eight UIX utility families assigned to #144. It describes the current source and documented package configuration. It does not make framework parity claims or assert platform-wide completeness. Source facts were inspected at `f3918c3b79710309009e0d41bd13a1939765031d`; the structured input and generated views account for 55 source files, 64 named public symbols, and 128 root/subpath export identities. See the [generated index](index.md), [scoped validation](validation.md), and [structured input](../../../scripts/inventory/uix-utils-values.json).
 
 ## Package availability and scope
 
@@ -23,7 +23,7 @@ The barrel at `packages/uix-utils/src/object/index.ts:1-43` re-exports one defau
 
 - `compare<T = unknown>(value1: T, value2: T, comparator: (val1: T, val2: T) => number, order: number = 1): number` — compares values, using the comparator for strings and `order` for empty values. `packages/uix-utils/src/object/methods/compare.ts:3-20`
 - `contains<T = unknown>(value: T, list: T[]): boolean` — checks for a value using `equals`. `packages/uix-utils/src/object/methods/contains.ts:3-11`
-- `deepEquals(obj1: unknown, obj2: unknown): boolean` — compares nested arrays/objects, dates and regular expressions; repeated or circular references compare unequal. `packages/uix-utils/src/object/methods/deepEquals.ts:1-70`
+- `deepEquals(obj1: unknown, obj2: unknown): boolean` — compares nested arrays/objects, dates and regular expressions; revisiting either of two different object references during recursion makes comparison fail; identical references match immediately. `packages/uix-utils/src/object/methods/deepEquals.ts:1-70`
 - `deepMerge(...args: Record<string, unknown>[]): Record<string, unknown>` — recursively merges objects. `packages/uix-utils/src/object/methods/deepMerge.ts:3-32`
 - `equals(obj1: any, obj2: any, field?: string): boolean` — deep comparison, or comparison of resolved field values when `field` is supplied. `packages/uix-utils/src/object/methods/equals.ts:4-6`
 - `filter<T = any>(value: T[], fields: string[], filterValue: string): T[]` — keeps items whose named field includes a case-insensitive substring. `packages/uix-utils/src/object/methods/filter.ts:3-21`
@@ -52,7 +52,7 @@ The barrel at `packages/uix-utils/src/object/index.ts:1-43` re-exports one defau
 - `removeAccents(str: string): string` — replaces listed Latin accented characters with mapped ASCII letter sequences. `packages/uix-utils/src/object/methods/removeAccents.ts:1-60`
 - `reorderArray<T>(value: T[], from: number, to: number): void` — moves an array element in place. `packages/uix-utils/src/object/methods/reorderArray.ts:1-10`
 - `resolve<T, P extends unknown[], R>(obj: T | ((...params: P) => R), ...params: P): T | R` — invokes function inputs with params; otherwise returns the input. `packages/uix-utils/src/object/methods/resolve.ts:3-8`
-- `resolveFieldData(data: any, field: any): any` — resolves direct, function or dotted nested field data; returns null for a missing/invalid path. `packages/uix-utils/src/object/methods/resolveFieldData.ts:4-41`
+- `resolveFieldData(data: any, field: any): any` — resolves direct, function or dotted nested field data; returns null for falsy data/field or a nullish intermediate value, but may return undefined for a missing final field. `packages/uix-utils/src/object/methods/resolveFieldData.ts:4-41`
 - `shallowEqualProps(propsA: Record<string, unknown>, propsB: Record<string, unknown>): boolean` — shallow prop comparison; source skips comparing a pair when both values are functions. `packages/uix-utils/src/object/methods/shallowEqualProps.ts:5-31`
 - `shallowEquals(objA: unknown, objB: unknown): boolean` — shallow value/object/array comparison including first-level own properties. `packages/uix-utils/src/object/methods/shallowEquals.ts:18-81`
 - `sort<T>(value1: T, value2: T, order: number = 1, comparator: (val1: T, val2: T) => number, nullSortOrder: number = 1): number` — compares values with direction and configurable empty-value ordering. `packages/uix-utils/src/object/methods/sort.ts:4-20`
@@ -74,7 +74,7 @@ Source: `packages/uix-utils/src/mergeprops/index.ts:1-39`.
 - `mergeProps(...props: any[]): object | undefined` — shallow, left-to-right prop merge. `style` is shallow-merged; `class` and `className` use `cn`; function-valued properties chain the earlier function before the later one.
 - `mergeDefaultProps(...props: any[]): object | undefined` — same composition but skips a later `undefined` value.
 
-The implementation imports `cn` from `classnames` and `isFunction` from `object`. A repository source scan under `packages/` found no production imports; `packages/uix-utils/test/mergeprops.test.ts:2-5` is the observed consumer. This records observed usage only; absence from that scan is not a product defect or a completeness claim.
+The implementation imports `cn` from `classnames` and `isFunction` from `object`. Production consumers include `packages/ng-core/src/basecomponent/passthrough.ts:1`, `packages/ng-core/src/basecomponent/base-component.ts:1`, `packages/react-core/src/base/passthrough.ts:2`, and `packages/vue/src/toast/Toast.vue:84`. The package also has `packages/uix-utils/test/mergeprops.test.ts`.
 
 ## Event bus
 
@@ -93,7 +93,7 @@ Each instance stores listeners in its own `Map<string, Handler[]>`; `emit` invok
 
 Source: `packages/uix-utils/src/escape/index.ts:1-5` and the implementation files under `packages/uix-utils/src/escape/`.
 
-- `ESCAPE_PRIORITIES` is the frozen-as-const object: `SIDEBAR: 100`, `DIALOG: 300`, `IMAGE: 400`, `MENU: 500`, `OVERLAY_PANEL: 600`, `TOOLTIP: 1200` (`packages/uix-utils/src/escape/priorities.ts:22-29`).
+- `ESCAPE_PRIORITIES` is a TypeScript `as const` object (not frozen at runtime): `SIDEBAR: 100`, `DIALOG: 300`, `IMAGE: 400`, `MENU: 500`, `OVERLAY_PANEL: 600`, `TOOLTIP: 1200` (`packages/uix-utils/src/escape/priorities.ts:22-29`).
 - `EscapeListener = (event: KeyboardEvent) => void`
 - `EscapeRegistry.register(primary: number, secondary: number, callback: EscapeListener): void`
 - `EscapeRegistry.unregister(primary: number, secondary: number): void`
@@ -141,10 +141,18 @@ The singleton keeps a module-local stack, uses default base index `999`, and rea
 
 Comments in the source mention prior project phases or historical extraction context. They are retained as source comments only; this inventory makes no Prime parity, equivalence, or behavior judgment.
 
+## Source observations
+
+- `deepEquals` may reject otherwise equal acyclic object graphs when one nested object is shared across multiple branches, because it tracks each object separately in a single visited set.
+- `findLastIndex` fallback performs `lastIndexOf` on the matching value, rather than preserving the callback index, and can return the wrong index for duplicate values or an unmatched `undefined`.
+- `removeAccents` mapping for lowercase `k` contains a literal comma, so when the accent check succeeds it also replaces commas with `k`.
+- `toMs` multiplies every string numeric portion by 1000, including strings ending in `ms`.
+- `shallowEqualProps` compares values without requiring corresponding own keys, so differently named keys with undefined values may compare equal.
+
 ## Verification and CI
 
 - Structured input: `scripts/inventory/uix-utils-values.json`; generated index, eight generated records, and scoped validation are under this directory. Regenerate with `node scripts/inventory/pilot.mjs --root . --input scripts/inventory/uix-utils-values.json --out docs/inventory/uix-utils-values`.
 - The scoped pilot validates files, named exports, package root and wildcard-subpath mappings, source evidence, ownership and in-scope references. The #143 DOM dependency is documented in a pending cross-scope reference because the pilot resolves references within one input only. It does not claim global coverage or test built Node/package resolution.
 - Product runtime tests were not run, per the documentation-only scope. No product code was changed.
 - The repository docs-only CI path runs lint and format checks; its conditions skip build, typecheck, and product tests for docs-only changes. No remote CI result is claimed here.
-- Lint, typecheck, formatting, repository validation, and product-test scope are captured in [quality evidence](quality-run.json); scoped regeneration evidence is in [pilot run evidence](pilot-run.json).
+- Scoped lint, typecheck and formatting checks are captured in [quality evidence](quality-run.json); scoped regeneration evidence is in [pilot run evidence](pilot-run.json). Repository-wide validation and product tests were not rerun.

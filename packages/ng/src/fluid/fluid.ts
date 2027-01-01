@@ -1,37 +1,34 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from "@angular/core";
-import { U_FLUID_ANCESTOR } from "@ultimate/ng-core";
+import { ChangeDetectionStrategy, Component, inject, ViewEncapsulation } from "@angular/core";
+import { UBaseComponent, UBind, U_FLUID_ANCESTOR, U_PARENT_INSTANCE } from "@ultimate/ng-core";
 
-/**
- * Ultimate-owned adaptation of PrimeNG's `Fluid` component. A layout
- * component that makes descendant components span the full width of their
- * container.
- *
- * PrimeNG's real `Fluid` (`.vendor-extracted/ng/fluid/fluid.ts`) is a
- * component with selector `p-fluid` and an `<ng-content>` template, applying
- * `cx('root')` (`.p-fluid`) to its host — NOT an attribute directive with a
- * `[pFluid]` selector as this task's brief illustratively described. No
- * `[pFluid]` selector exists anywhere in upstream source; adapted here to
- * match the real mechanism, per the brief's own instruction to verify
- * against the extracted source.
- *
- * Deliberately excludes PrimeNG's `Bind`/passthrough `hostDirectives` wiring
- * and `FLUID_INSTANCE`/`PARENT_INSTANCE` injection-token parent lookup — see
- * `UBaseComponent`'s doc comment for the same architectural exclusion
- * pattern (Option B).
- *
- * Provides {@link U_FLUID_ANCESTOR} on itself so `ng-core`-tier classes
- * (e.g. `UBaseInput`) can detect an ancestor `<u-fluid>` wrapper via DI
- * without `ng-core` depending on `ng`.
- */
+const fluidStyleModule = {
+  css: "",
+  classes: { root: "u-fluid" },
+};
+
+/** A layout wrapper that marks descendant form controls as fluid. */
 @Component({
   standalone: true,
   selector: "u-fluid",
   template: `<ng-content></ng-content>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [
+    { provide: U_FLUID_ANCESTOR, useValue: true },
+    { provide: U_PARENT_INSTANCE, useExisting: UFluid },
+  ],
   host: {
-    class: "u-fluid",
+    "[class]": "cx('root')",
   },
-  providers: [{ provide: U_FLUID_ANCESTOR, useValue: true }],
+  hostDirectives: [UBind],
 })
-export class UFluid {}
+export class UFluid extends UBaseComponent {
+  protected override readonly componentName = "fluid";
+  protected override readonly styleModule = fluidStyleModule;
+
+  private readonly bindDirective = inject(UBind, { self: true });
+
+  ngAfterViewChecked(): void {
+    this.bindDirective.setAttrs(this.ptms(["host", "root"]));
+  }
+}

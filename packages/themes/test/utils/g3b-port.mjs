@@ -93,34 +93,26 @@ const SHARED = {
     ["prefix", ".p-scrollpanel", ".u-scroll-panel"],
   ],
 };
+const SPLITTER = [
+  ["prefix", ".p-splitterpanel", ".u-splitter-panel"],
+  ["class", ".p-splitter-resizing", "[data-resizing]"],
+];
 export const MAPPING = {
   ng: {
     ...SHARED,
     accordion: ACCORDION_NG,
-    splitter: [
-      ["prefix", ".p-splitterpanel", ".u-splitter-panel"],
-      ["class", ".p-splitter-resizing", "[data-resizing]"],
-    ],
+    splitter: SPLITTER,
   },
   vue: {
     ...SHARED,
     accordion: ACCORDION_VUE,
-    splitter: [["prefix", ".p-splitterpanel", ".u-splitter-panel"]],
+    splitter: SPLITTER,
   },
 };
 
 /** D2 — Spec §5.3: omitted upstream group numbers (1-based source order) with their FX tag. */
 const OMIT_SHARED = {
   accordion: { 15: "FX-B1" },
-  divider: {
-    8: "FX-B3",
-    9: "FX-B3",
-    10: "FX-B3",
-    11: "FX-B3",
-    12: "FX-B3",
-    13: "FX-B3",
-    14: "FX-B4",
-  },
   fieldset: { 11: "FX-B1" },
 };
 export const OMITTED = {
@@ -128,12 +120,10 @@ export const OMITTED = {
     ...OMIT_SHARED,
     card: { 2: "FX-B2" },
     panel: { 6: "FX-B1", 8: "FX-B5" },
-    splitter: { 13: "FX-B6" },
   },
   vue: {
     ...OMIT_SHARED,
     panel: { 6: "FX-B1" },
-    splitter: { 6: "FX-B7", 7: "FX-B7", 13: "FX-B6" },
   },
 };
 
@@ -142,15 +132,18 @@ export const COUNTS = {
   accordion: [16, 15, 15],
   blockui: [4, 4, 4],
   card: [5, 4, 5],
-  divider: [14, 7, 7],
+  divider: [14, 14, 14],
   fieldset: [12, 11, 11],
   inplace: [4, 4, 4],
   panel: [8, 6, 7],
   scrollpanel: [10, 10, 10],
-  splitter: [14, 13, 11],
+  splitter: [14, 14, 14],
   toolbar: [2, 2, 2],
 };
-export const TOTALS = { upstream: 89, ported: 76, omitted: 13 };
+export const TOTALS = {
+  ng: { upstream: 89, ported: 84, omitted: 5 },
+  vue: { upstream: 89, ported: 86, omitted: 3 },
+};
 
 const DISABLED_ROLE = (sel) => [
   `${sel}, ${sel} * { cursor: default; pointer-events: none; user-select: none; }`,
@@ -192,10 +185,7 @@ export const BASE_SOURCES = [
 
 /** D4 — Spec §5.5 PX-B6: inline-role rules, exact text, after the D1 groups. */
 export const INLINE_ROLE = {
-  divider: [
-    ".u-divider-horizontal { justify-content: center; }",
-    ".u-divider-vertical { align-items: center; }",
-  ],
+  scrollpanel: [".u-scroll-panel{display: block;position: relative;}"],
 };
 
 /** D5 — Spec §5.5 PX-B9: the only retained Ultimate-only rules, exact text, last. */
@@ -268,6 +258,9 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
+  // The divider, inplace, scrollpanel and splitter CSS are shared by all frameworks (ADR-082).
+  if (["divider", "inplace", "scrollpanel", "splitter"].includes(key))
+    return path.join(REPO, `packages/uix-styles/src/${key}/index.ts`);
   return path.join(REPO, "packages", fw, "src", DIRS[key], `${DIRS[key]}-style.ts`);
 }
 

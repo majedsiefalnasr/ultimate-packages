@@ -1,6 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { mount } from "@vue/test-utils";
-import { focusTrapDirective } from "./focus-trap";
+import { focusTrapDirective, type FocusTrapElement } from "./focus-trap";
 
 function template() {
   return `
@@ -89,6 +89,103 @@ describe("v-focustrap", () => {
 
     expect(document.activeElement?.id).toBe("second");
     wrapper.unmount();
+  });
+
+  it("recovers focus to the next focusable sibling after the focused child is removed", async () => {
+    const wrapper = mount(
+      {
+        template: `
+          <div v-focustrap>
+            <button id="first">First</button>
+            <button v-if="showMiddle" id="middle">Middle</button>
+            <button id="last">Last</button>
+          </div>
+        `,
+        data: () => ({ showMiddle: true }),
+      },
+      { global: { directives: { focustrap: focusTrapDirective } }, attachTo: document.body }
+    );
+    (document.getElementById("middle") as HTMLElement).focus();
+    await wrapper.setData({ showMiddle: false });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.activeElement?.id).toBe("last");
+    wrapper.unmount();
+  });
+
+  it("applies both configured boundary selectors and sentinel tabIndex", () => {
+    const wrapper = mount(
+      {
+        template: `
+          <div v-focustrap="{ firstFocusableSelector: '[data-first]', lastFocusableSelector: '[data-last]', tabIndex: -1 }">
+            <button data-first>First match</button>
+            <button>Middle</button>
+            <button data-last>Last match</button>
+          </div>
+        `,
+      },
+      { global: { directives: { focustrap: focusTrapDirective } }, attachTo: document.body }
+    );
+    const sentinels = wrapper.findAll("span");
+    expect(sentinels.map((sentinel) => sentinel.element.tabIndex)).toEqual([-1, -1]);
+
+    (wrapper.findAll("button")[1].element as HTMLElement).focus();
+    (sentinels[0].element as HTMLElement).focus();
+    expect(document.activeElement?.textContent).toBe("Last match");
+
+    (wrapper.findAll("button")[1].element as HTMLElement).focus();
+    (sentinels[1].element as HTMLElement).focus();
+    expect(document.activeElement?.textContent).toBe("First match");
+    wrapper.unmount();
+  });
+
+  it("calls focus-in and focus-out callbacks on container transitions", () => {
+    const onFocusIn = vi.fn();
+    const onFocusOut = vi.fn();
+    const wrapper = mount(
+      {
+        template: `<div v-focustrap="{ onFocusIn, onFocusOut }"><button id="inside">Inside</button></div>`,
+        data: () => ({ onFocusIn, onFocusOut }),
+      },
+      { global: { directives: { focustrap: focusTrapDirective } }, attachTo: document.body }
+    );
+    const button = wrapper.find("#inside").element as HTMLElement;
+    button.focus();
+    button.blur();
+    expect(onFocusIn).toHaveBeenCalledTimes(1);
+    expect(onFocusOut).toHaveBeenCalledTimes(1);
+    wrapper.unmount();
+  });
+
+  it("exposes an imperative autoFocus method on the bound element", () => {
+    const wrapper = mount(
+      {
+        template: `<div v-focustrap="{ firstFocusableSelector: '#last' }"><button id="first">First</button><button id="last">Last</button></div>`,
+      },
+      { global: { directives: { focustrap: focusTrapDirective } }, attachTo: document.body }
+    );
+    const host = wrapper.element as FocusTrapElement;
+    expect(host.$focustrap).toBeDefined();
+    host.$focustrap?.autoFocus();
+    expect(document.activeElement?.id).toBe("first");
+    host.$focustrap?.autoFocus({ firstFocusableSelector: "#last" });
+    expect(document.activeElement?.id).toBe("last");
+    wrapper.unmount();
+  });
+
+  it("exposes autoFocus when mounted disabled and removes the API on unmount", () => {
+    const wrapper = mount(
+      {
+        template: `<div v-focustrap="{ disabled: true }"><button id="first">First</button></div>`,
+      },
+      { global: { directives: { focustrap: focusTrapDirective } }, attachTo: document.body }
+    );
+    const host = wrapper.element as FocusTrapElement;
+    expect(host.$focustrap).toBeDefined();
+    host.$focustrap?.autoFocus();
+    expect(document.activeElement?.id).toBe("first");
+
+    wrapper.unmount();
+    expect(host.$focustrap).toBeUndefined();
   });
 
   it("unbinds the MutationObserver and listeners when disabled transitions to true on update", async () => {

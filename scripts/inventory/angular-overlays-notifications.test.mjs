@@ -19,8 +19,19 @@ const families = [
   "message",
   "block-ui",
 ];
-const metadata = { dialog: "DIALOG_METADATA", tooltip: "TOOLTIP_METADATA" };
-const uixStyles = { dialog: "dialog", tooltip: "tooltip" };
+const metadata = {
+  dialog: "DIALOG_METADATA",
+  drawer: "DRAWER_METADATA",
+  popover: "POPOVER_METADATA",
+  "confirm-dialog": "CONFIRM_DIALOG_METADATA",
+  "confirm-popup": "CONFIRM_POPUP_METADATA",
+  "dynamic-dialog": "DYNAMIC_DIALOG_METADATA",
+  tooltip: "TOOLTIP_METADATA",
+  toast: "TOAST_METADATA",
+  message: "MESSAGE_METADATA",
+  "block-ui": "BLOCK_UI_METADATA",
+};
+const uixStyles = { dialog: "dialog", tooltip: "tooltip", toast: "toast", message: "message" };
 const auraLine = {
   dialog: "    dialog,",
   drawer: "    drawer,",
@@ -157,7 +168,7 @@ test("inputs, outputs, services, overlay, timers, accessibility and cleanup fact
       "directive",
       "aria-describedby",
       "ComponentIdGenerator",
-      "no vertical",
+      "alignTooltip",
       "TOOLTIP_METADATA",
       "tooltipStyleModule",
     ],
@@ -172,13 +183,23 @@ test("inputs, outputs, services, overlay, timers, accessibility and cleanup fact
     "angular.message": [
       "setTimeout",
       "does not emit onClose",
+      "200ms",
       "life",
       "aria-live",
       "messageStyleModule",
     ],
     "angular.block-ui": [
-      "wasBlocked",
+      "isBlocked",
+      "maskVisible",
       "maskRef",
+      "block()",
+      "unblock()",
+      "getElement()",
+      "getBlockableElement()",
+      "ng-template #content",
+      "onUnblocked is emitted after the mask has left the DOM",
+      "300 ms",
+      "1100 + baseZIndex",
       "scroll lock",
       "aria-busy",
       "blockUiStyleModule",
@@ -186,6 +207,113 @@ test("inputs, outputs, services, overlay, timers, accessibility and cleanup fact
     ],
   }))
     for (const term of terms) assert.ok(by(id).surface.includes(term), `${id}: ${term}`);
+});
+
+const ngCoreIds = {
+  UBaseComponent: "basecomponent",
+  UBind: "bind",
+  UOverlay: "overlay",
+  UFocusTrap: "focus-trap",
+  UTimesIcon: "icons",
+  ComponentIdGenerator: "id",
+  UConfirmationService: "confirmation",
+  UConfirmation: "confirmation",
+  UDialogService: "dialog-service",
+  UDynamicDialogOpenRequest: "dialog-service",
+  UToastService: "toast-service",
+  UToastMessageOptions: "toast-service",
+};
+// Families whose template uses overlay-mask classes that only the shared base stylesheet defines.
+const sharedBaseClasses = { dialog: "u-overlay-mask", "block-ui": "u-overlay-mask" };
+const parse = (file) =>
+  ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+
+function dependencies(file) {
+  const ids = [];
+  for (const statement of parse(file).statements) {
+    if (!ts.isImportDeclaration(statement)) continue;
+    const from = statement.moduleSpecifier.text;
+    if (from.startsWith("@angular/")) continue;
+    const names = (statement.importClause?.namedBindings?.elements ?? []).map((e) => e.name.text);
+    const subpath = from.match(/^@ultimate\/(uix-styles|uix-utils)\/(.+)$/);
+    if (subpath) ids.push(`${subpath[1]}.${subpath[2]}`);
+    else if (from === "@ultimate/uix-utils")
+      ids.push(...names.map((n) => `uix-utils.${n.toLowerCase()}`));
+    else if (from === "@ultimate/uix-motion") ids.push("uix-motion.config");
+    else if (from === "@ultimate/ng-core")
+      ids.push(...names.map((n) => `ng-core.${ngCoreIds[n] ?? `unmapped-${n}`}`));
+    else if (/^\.\.\/([\w-]+)\/\1$/.test(from)) ids.push(`ng.${from.split("/")[1]}`);
+    else if (!from.startsWith("./")) ids.push(`unmapped-${from}`);
+  }
+  return ids;
+}
+
+test("relationships are exactly the dependencies the family sources import", () => {
+  const base = readFileSync("packages/uix-styles/src/base/index.ts", "utf8");
+  for (const record of load().records) {
+    const family = record.id.slice(8);
+    const expected = new Set([`ng.${family}`, "component-metadata.records"]);
+    if (family !== "dynamic-dialog") expected.add("themes.presets");
+    for (const file of record.files) for (const id of dependencies(file)) expected.add(id);
+    if (sharedBaseClasses[family]) {
+      assert.ok(base.includes(sharedBaseClasses[family]));
+      expected.add("uix-styles.base");
+    }
+    const canonical = {
+      "uix-styles.toast": "uixstyles.toast",
+      "uix-styles.message": "uixstyles.message",
+    };
+    assert.deepEqual(
+      [...record.relationships].sort(),
+      [...expected].map((id) => canonical[id] ?? `package.ultimate.${id}`).sort(),
+      record.id
+    );
+  }
+});
+
+test("every declared input, output and pass-through section is recorded", () => {
+  for (const record of load().records) {
+    const family = record.id.slice(8);
+    const file = `packages/ng/src/${family}/${family}.ts`;
+    const text = readFileSync(file, "utf8");
+    const listed = record.surface.slice(record.surface.search(/Inputs?:|No inputs/));
+    const declared = { input: [], output: [] };
+    const source = parse(file);
+    const visit = (node) => {
+      if (ts.isPropertyDeclaration(node) && node.initializer) {
+        const call = node.initializer;
+        if (ts.isCallExpression(call) && ["input", "output"].includes(call.expression.getText()))
+          declared[call.expression.getText()].push(node.name.getText(source));
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+    const inputs = listed.split(/Outputs?:|No outputs/)[0];
+    const outputs = listed.slice(inputs.length).split(". ")[0];
+    const named = (part, name) => new RegExp(`\\b${name}\\b`).test(part);
+    for (const name of declared.input) assert.ok(named(inputs, name), `${family} input ${name}`);
+    for (const name of declared.output) assert.ok(named(outputs, name), `${family} output ${name}`);
+    const sections = [
+      ...text.matchAll(/ptm\("(\w+)"|ptms\(\["(\w+)", "(\w+)"\]|createSection\("(\w+)"/g),
+    ]
+      .flatMap((m) => m.slice(1))
+      .filter(Boolean);
+    const none = record.surface.includes("applies no pass-through section");
+    assert.equal(none, sections.length === 0, `${family} pass-through statement`);
+    if (!none) {
+      const list = record.surface.match(/[Pp]ass-through sections:? ([^.)]*)/)[1];
+      for (const name of sections) assert.ok(named(list, name), `${family} pt ${name}`);
+    }
+  }
+});
+
+test("generated API pages are excluded as generated files", () => {
+  const pages = load().dispositions.filter((d) => d.path.endsWith(".api.mdx"));
+  assert.equal(pages.length, families.length);
+  for (const page of pages) {
+    assert.ok(readFileSync(page.path, "utf8").startsWith("{/* Generated by"), page.path);
+    assert.ok(page.reason.startsWith("Generated API documentation"), page.path);
+  }
 });
 
 test("aliases, pending targets and product checks keep ticket boundaries and honest claims", () => {
@@ -198,9 +326,17 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
   assert.equal(input.ownership.ticket, 122);
   for (const alias of input.aliases)
     assert.deepEqual(coverage.find((o) => o.id === alias.id).tickets, [122]);
+  const styles = JSON.parse(readFileSync("scripts/inventory/shared-component-styles.json", "utf8"));
   for (const pending of input.pending) {
     const owner = coverage.find((o) => o.id === pending.id);
-    assert.ok(owner && !owner.tickets.includes(122), pending.id);
+    if (owner) assert.ok(!owner.tickets.includes(122), pending.id);
+    else {
+      assert.ok(
+        styles.records.some((r) => r.id === pending.id),
+        pending.id
+      );
+      assert.equal(styles.ownership.ticket, 146);
+    }
   }
   const aura = readFileSync("packages/themes/src/presets/aura/index.ts", "utf8");
   for (const record of input.records) {
@@ -210,18 +346,22 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
     assert.equal(check.state, "not-run");
     assert.ok(check.limitations.length > 0);
     assert.ok(record.claims.some((c) => c.state === "ci-enforced"));
-    if (metadata[family]) {
-      assert.ok(record.surface.includes(metadata[family]), record.id);
-      assert.ok(record.relationships.includes("package.ultimate.component-metadata.records"));
-    } else {
-      assert.ok(record.surface.includes("no component-metadata record"), record.id);
-      assert.ok(!record.relationships.some((r) => r.includes("component-metadata")), record.id);
-    }
+    const source = `packages/component-metadata/src/records/${family}.ts`;
+    assert.ok(
+      record.surface.includes(`Metadata: ${metadata[family]} exists in ${source}`),
+      record.id
+    );
+    assert.ok(
+      record.evidence.some(
+        (e) => e.path === source && e.contains === `export const ${metadata[family]}`
+      ),
+      record.id
+    );
+    assert.ok(!record.surface.includes("no metadata relationship"), record.id);
     if (uixStyles[family]) {
-      assert.ok(record.relationships.includes(`package.ultimate.uix-styles.${uixStyles[family]}`));
+      assert.ok(record.surface.includes(`@ultimate/uix-styles/${uixStyles[family]}`), record.id);
     } else {
       assert.ok(record.surface.includes("No dedicated @ultimate/uix-styles"), record.id);
-      assert.ok(!record.relationships.some((r) => r.includes("uix-styles")), record.id);
     }
     for (const e of record.evidence) {
       assert.ok(readFileSync(e.path, "utf8").includes(e.contains), `${record.id}: ${e.contains}`);

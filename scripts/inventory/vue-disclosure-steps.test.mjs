@@ -34,8 +34,8 @@ test("Vue disclosure and steps reconcile every scoped source and public entry", 
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 43);
-  assert.equal(input.dispositions.length, 8);
+  assert.equal(listed.length, 51);
+  assert.equal(input.dispositions.length, 16);
   assert.equal(new Set(accounted).size, listed.length);
   assert.equal(input.records.flatMap((r) => r.exports).length, 48);
   const manifest = JSON.parse(read("packages/vue/package.json"));
@@ -89,31 +89,40 @@ test("owned declarations, compositions and contracts have consumer interpretatio
   )
     .trim()
     .split("\n");
-  assert.ok(!metadataRecords.some((path) => /accordion|tabs|stepper|steps/.test(path)));
+  for (const family of families)
+    assert.ok(metadataRecords.includes(`packages/component-metadata/src/records/${family}.ts`));
   const input = load();
   const attempts = JSON.parse(read("docs/inventory/vue-disclosure-steps/product-attempts.json"));
   for (const record of input.records) {
-    assert.ok(
-      record.surface.includes(
-        "No direct UIX style-module import or component-metadata record exists"
-      )
-    );
-    assert.ok(
-      record.files.every(
-        (path) => !/\b(?:from|import)\s*(?:\(\s*)?["']@ultimate\/uix-styles\//.test(read(path))
-      )
-    );
-    const failures = record.claims.filter((claim) => claim.state === "failed");
-    assert.equal(failures.length, 2);
-    for (const claim of failures)
+    if (record.id === "vue.steps") {
+      assert.ok(record.relationships.includes("package.ultimate.uix-styles.steps"));
+      assert.ok(record.relationships.includes("package.ultimate.component-metadata.records"));
       assert.ok(
-        attempts.attempts.some(
-          (attempt) =>
-            attempt.command === claim.command &&
-            attempt.outcome === claim.outcome &&
-            attempt.output === claim.output
+        read("packages/vue/src/steps/steps-style.ts").includes("@ultimate/uix-styles/steps")
+      );
+    } else if (record.id === "vue.stepper") {
+      assert.ok(record.surface.includes("@ultimate/uix-styles/stepper"));
+      assert.ok(record.surface.includes("Metadata: STEPPER_METADATA."));
+      assert.ok(record.relationships.includes("package.ultimate.component-metadata.records"));
+      assert.ok(record.files.some((path) => read(path).includes("@ultimate/uix-styles/stepper")));
+    } else {
+      assert.ok(record.surface.includes("No direct UIX style-module import"));
+      assert.ok(
+        record.files.every(
+          (path) => !/\b(?:from|import)\s*(?:\(\s*)?["']@ultimate\/uix-styles\//.test(read(path))
         )
       );
+    }
+    const verified = record.claims.filter((claim) => claim.state === "verified");
+    assert.equal(verified.length, 1);
+    assert.equal(verified[0].revision, input.revision);
+    assert.equal(verified[0].outcome, "passed");
+    assert.equal(
+      verified[0].output,
+      "Vitest 2.1.9: 5 files passed, 98 tests passed (accordion 9, tabs 17, stepper 34, steps 16, steps-gaps 22)."
+    );
+    assert.equal(attempts.attempts.length, 2);
+    assert.ok(attempts.attempts.every((attempt) => attempt.outcome === "failed"));
     const ci = record.claims.find((claim) => claim.state === "ci-enforced");
     assert.ok(ci);
     assert.ok(

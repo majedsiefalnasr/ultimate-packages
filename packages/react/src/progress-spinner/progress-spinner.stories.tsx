@@ -9,4 +9,27 @@ const meta: Meta<typeof UProgressSpinner> = {
 export default meta;
 type Story = StoryObj<typeof UProgressSpinner>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  args: {
+    ariaLabel: "Loading",
+  },
+};
+
+export const CustomStroke: Story = {
+  args: {
+    ariaLabel: "Loading",
+    strokeWidth: "6",
+    animationDuration: "1s",
+  },
+};
+
+export const Unstyled: Story = {
+  args: {
+    ariaLabel: "Loading",
+    unstyled: true,
+    pt: {
+      root: { style: { width: "48px", height: "48px", display: "inline-block" } },
+      circle: { style: { stroke: "rebeccapurple" } },
+    },
+  },
+};

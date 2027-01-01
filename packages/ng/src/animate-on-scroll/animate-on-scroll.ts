@@ -73,15 +73,22 @@ export class UAnimateOnScroll {
     // Deferred to a macrotask matching real source's own `setTimeout(() =>
     // observer.observe(...), 0)` — avoids observing before the element has
     // its final layout position on first paint.
-    setTimeout(() => this.bindIntersectionObserver(), 0);
+    const bindTimer = setTimeout(() => this.bindIntersectionObserver(), 0);
     this.destroyRef.onDestroy(() => {
+      clearTimeout(bindTimer);
       this.unbindAnimationEvents();
       this.unbindIntersectionObserver();
     });
   }
 
   private get options(): IntersectionObserverInit {
-    return { root: this.root(), rootMargin: this.rootMargin(), threshold: this.threshold() || 0.5 };
+    // `numberAttribute` turns a bound `undefined` into NaN, which the observer rejects.
+    const threshold = this.threshold();
+    return {
+      root: this.root(),
+      rootMargin: this.rootMargin(),
+      threshold: Number.isNaN(threshold) ? 0.5 : threshold,
+    };
   }
 
   private bindIntersectionObserver(): void {

@@ -5,8 +5,9 @@ import {
   booleanAttribute,
   input,
   output,
+  inject,
 } from "@angular/core";
-import { UBaseComponent, USpinnerIcon } from "@ultimate/ng-core";
+import { UBaseComponent, USpinnerIcon, U_FLUID_ANCESTOR } from "@ultimate/ng-core";
 import { URipple } from "@ultimate/ng/ripple";
 import { buttonStyleModule } from "./button-style";
 
@@ -49,16 +50,11 @@ import { buttonStyleModule } from "./button-style";
  *     behavior change, not a documentation nit (confirmed against
  *     `UAutoFocus`'s own spec, which binds `[uAutoFocus]="true"` explicitly
  *     to trigger that same behavior).
- *   - PrimeNG's real `Button` never renders a `<p-fluid>` element itself —
- *     it DI-injects `Fluid` (`inject(Fluid, { optional, host, skipSelf })`,
- *     `.vendor-extracted/ng/button/button.ts` line 851) purely to detect an
- *     *ancestor* `<p-fluid>` wrapper, a host-DI-lookup mechanism
- *     `UBaseComponent`'s scoped-down Option B architecture has no
- *     equivalent for. `UButton`'s own `fluid` input already drives
- *     `.u-button-fluid` directly via `ButtonStyle`'s `classes.root`.
+ *   - PrimeNG's real `Button` detects an ancestor `<p-fluid>` when `fluid` is
+ *     unset; `UButton` does the same through `U_FLUID_ANCESTOR`.
  *   - Real PrimeNG's `<p-badge>` is rendered only conditionally on a
  *     `badge` input this task's Interfaces section doesn't define.
- * A future task adding `autofocus`/`fluid`-wrapper/`badge` support to
+ * A future task adding `autofocus`/`badge` support to
  * `UButton` can add these imports back alongside the corresponding inputs.
  */
 @Component({
@@ -115,7 +111,13 @@ export class UButton extends UBaseComponent {
   /** Defines the size of the button. */
   size = input<"small" | "large">();
   /** Spans 100% width of the container when enabled. */
-  fluid = input(false, { transform: booleanAttribute });
+  fluid = input<boolean | undefined>(undefined, { transform: booleanAttribute });
+
+  private readonly fluidAncestor = inject(U_FLUID_ANCESTOR, {
+    optional: true,
+    host: true,
+    skipSelf: true,
+  });
 
   /** Callback to execute when button is clicked. */
   onClick = output<MouseEvent>();
@@ -139,7 +141,7 @@ export class UButton extends UBaseComponent {
       text: this.text(),
       outlined: this.outlined(),
       size: this.size(),
-      fluid: this.fluid(),
+      fluid: this.fluid() ?? !!this.fluidAncestor,
       iconPos: this.iconPos(),
     };
   }

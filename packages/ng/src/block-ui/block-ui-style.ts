@@ -18,9 +18,11 @@ const css = /*css*/ `
 
 const classes = {
   root: () => ["u-blockui-container"],
-  mask: (params: { fullScreen?: boolean } = {}) => [
+  mask: (params: { fullScreen?: boolean; leaving?: boolean } = {}) => [
     "u-blockui-mask",
     { "u-blockui-mask-document": params.fullScreen },
+    // Enter/leave motion comes from the shared base styles (`@ultimate/uix-styles/base`).
+    params.leaving ? "u-overlay-mask-leave-active" : "u-overlay-mask-enter-active",
   ],
 };
 

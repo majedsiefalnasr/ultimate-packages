@@ -17,6 +17,7 @@ const css = /*css*/ `
 /** Params passed into `cx('mask', params)`. */
 export interface BlockUIMaskParams {
   fullScreen?: boolean;
+  leaving?: boolean;
 }
 
 const classes = {
@@ -24,6 +25,8 @@ const classes = {
   mask: (params: BlockUIMaskParams = {}) => [
     "u-blockui-mask",
     { "u-blockui-mask-document": !!params.fullScreen },
+    // Enter/leave motion comes from the shared base styles (`@ultimate/uix-styles/base`).
+    params.leaving ? "u-overlay-mask-leave-active" : "u-overlay-mask-enter-active",
   ],
 };
 

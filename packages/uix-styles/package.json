@@ -69,6 +69,11 @@
       "import": "./dist/iftalabel/index.mjs",
       "default": "./dist/iftalabel/index.mjs"
     },
+    "./imagecompare": {
+      "types": "./dist/imagecompare/index.d.mts",
+      "import": "./dist/imagecompare/index.mjs",
+      "default": "./dist/imagecompare/index.mjs"
+    },
     "./inputgroup": {
       "types": "./dist/inputgroup/index.d.mts",
       "import": "./dist/inputgroup/index.mjs",
@@ -139,6 +144,11 @@
       "import": "./dist/rating/index.mjs",
       "default": "./dist/rating/index.mjs"
     },
+    "./ripple": {
+      "types": "./dist/ripple/index.d.mts",
+      "import": "./dist/ripple/index.mjs",
+      "default": "./dist/ripple/index.mjs"
+    },
     "./textarea": {
       "types": "./dist/textarea/index.d.mts",
       "import": "./dist/textarea/index.mjs",
@@ -148,6 +158,81 @@
       "types": "./dist/virtualscroller/index.d.mts",
       "import": "./dist/virtualscroller/index.mjs",
       "default": "./dist/virtualscroller/index.mjs"
+    },
+    "./steps": {
+      "types": "./dist/steps/index.d.mts",
+      "import": "./dist/steps/index.mjs",
+      "default": "./dist/steps/index.mjs"
+    },
+    "./progressbar": {
+      "types": "./dist/progressbar/index.d.mts",
+      "import": "./dist/progressbar/index.mjs",
+      "default": "./dist/progressbar/index.mjs"
+    },
+    "./divider": {
+      "types": "./dist/divider/index.d.mts",
+      "import": "./dist/divider/index.mjs",
+      "default": "./dist/divider/index.mjs"
+    },
+    "./scrollpanel": {
+      "types": "./dist/scrollpanel/index.d.mts",
+      "import": "./dist/scrollpanel/index.mjs",
+      "default": "./dist/scrollpanel/index.mjs"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton/index.d.mts",
+      "import": "./dist/skeleton/index.mjs",
+      "default": "./dist/skeleton/index.mjs"
+    },
+    "./editor": {
+      "types": "./dist/editor/index.d.mts",
+      "import": "./dist/editor/index.mjs",
+      "default": "./dist/editor/index.mjs"
+    },
+    "./timeline": {
+      "types": "./dist/timeline/index.d.mts",
+      "import": "./dist/timeline/index.mjs",
+      "default": "./dist/timeline/index.mjs"
+    },
+    "./stepper": {
+      "types": "./dist/stepper/index.d.mts",
+      "import": "./dist/stepper/index.mjs",
+      "default": "./dist/stepper/index.mjs"
+    },
+    "./message": {
+      "types": "./dist/message/index.d.mts",
+      "import": "./dist/message/index.mjs",
+      "default": "./dist/message/index.mjs"
+    },
+    "./organizationchart": {
+      "types": "./dist/organizationchart/index.d.mts",
+      "import": "./dist/organizationchart/index.mjs",
+      "default": "./dist/organizationchart/index.mjs"
+    },
+    "./progressspinner": {
+      "types": "./dist/progressspinner/index.d.mts",
+      "import": "./dist/progressspinner/index.mjs",
+      "default": "./dist/progressspinner/index.mjs"
+    },
+    "./splitter": {
+      "types": "./dist/splitter/index.d.mts",
+      "import": "./dist/splitter/index.mjs",
+      "default": "./dist/splitter/index.mjs"
+    },
+    "./inplace": {
+      "types": "./dist/inplace/index.d.mts",
+      "import": "./dist/inplace/index.mjs",
+      "default": "./dist/inplace/index.mjs"
+    },
+    "./terminal": {
+      "types": "./dist/terminal/index.d.mts",
+      "import": "./dist/terminal/index.mjs",
+      "default": "./dist/terminal/index.mjs"
+    },
+    "./toast": {
+      "types": "./dist/toast/index.d.mts",
+      "import": "./dist/toast/index.mjs",
+      "default": "./dist/toast/index.mjs"
     }
   },
   "files": [
@@ -156,7 +241,7 @@
     "THIRD-PARTY-NOTICES.md"
   ],
   "scripts": {
-    "build": "tsup && node scripts/rename-dts.mjs",
+    "build": "tsup && tsc --declaration --emitDeclarationOnly --outDir dist && node scripts/rename-dts.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit"

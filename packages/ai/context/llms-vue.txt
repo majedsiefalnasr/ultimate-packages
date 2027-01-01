@@ -190,6 +190,24 @@ A dropdown that picks one value from nested option groups shown as cascading lis
 ### Accessibility
 Roles: combobox, tree, treeitem, button
 
+## Chart
+Category: Data
+A Chart.js wrapper that draws a chart into a labelled canvas. chart.js is an optional peer dependency imported lazily; the chart is recreated when type, data, options or plugins change.
+### vue API
+- `type`: String
+- `data`: null
+- `options`: null
+- `plugins`: null
+- `width`: Number
+- `height`: Number
+- `canvasProps`: null
+- `ariaLabel`: String
+- `ariaLabelledBy`: String
+- event `select` (emit)
+- event `loaded` (emit)
+### Accessibility
+Roles: img
+
 ## Checkbox
 Category: Form
 A checkbox rendered as a native input and a styled box. It holds a single checked value or, in Angular and Vue, an array of selected values.
@@ -290,6 +308,8 @@ Roles: menu, menuitem, separator
 ## DataScroller
 Category: Data
 A list that loads more rows as the user scrolls, in the page or in its own container.
+### Accessibility
+Roles: list, listitem
 
 ## DataView
 Category: Data
@@ -376,6 +396,8 @@ Category: Misc
 A separator line, horizontal or vertical, with optional inline content.
 ### vue API
 - `layout`: String
+- `type`: String
+- `align`: String
 ### Accessibility
 Roles: separator
 
@@ -413,6 +435,27 @@ Roles: complementary
 Category: Overlay
 A host that renders dialogs opened at runtime through the dialog service.
 ### vue API
+
+## Editor
+Category: Form
+A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline URL input bar (no window.prompt), and Prime-compatible formatting controls. Migrating from Prime: `modules`/`formats` are replaced by `extensions` (a same-named extension replaces the default), `getQuill()` by `getEditor()`, text-change events carry no `delta`, and Quill formula/video embeds are not supported. Data images are kept only with `Image.configure({ allowBase64: true })`. Links are limited to http, https, mailto and relative URLs, including in loaded and pasted content, so other schemes (for example `tel:`) are dropped. Editor is not an HTML sanitizer: sanitize untrusted HTML in the consuming application.
+### vue API
+- `modelValue`: String
+- `defaultValue`: String
+- `placeholder`: String
+- `readonly`: Boolean
+- `extensions`: Array
+- `editorStyle`: String | Object
+- `showHeader`: Boolean
+- `toolbarLabel`: String
+- `editorLabel`: String
+- event `update:modelValue` (emit)
+- event `value-change` (emit)
+- event `load` (emit)
+- event `text-change` (emit)
+- event `selection-change` (emit)
+### Accessibility
+Roles: toolbar, textbox, alert
 
 ## Fieldset
 Category: Container
@@ -463,6 +506,20 @@ A wrapper that floats a label over, in or on its input when the input has focus 
 ## Fluid
 Category: Container
 A wrapper that makes the form controls inside it fill the available width.
+### vue API
+
+## FocusTrap
+Category: Misc
+Keeps keyboard focus inside a container by wrapping Tab navigation at its boundaries and redirecting outside focus back in. An attribute directive in Angular and Vue; a wrapper component in React.
+### vue API
+- `disabled`: boolean
+- `autoFocus`: boolean
+- `autoFocusSelector`: string
+- `firstFocusableSelector`: string
+- `lastFocusableSelector`: string
+- `tabIndex`: number
+- `onFocusIn`: (event: FocusEvent) => void
+- `onFocusOut`: (event: FocusEvent) => void
 
 ## Galleria
 Category: Media
@@ -508,7 +565,7 @@ Roles: dialog
 
 ## ImageCompare
 Category: Media
-Two images stacked with a slider that reveals more of one or the other.
+Two images stacked with a slider that reveals more of one or the other, with direction-aware clipping.
 ### vue API
 - `tabindex`: Number
 - `ariaLabelledby`: String
@@ -531,6 +588,7 @@ A region that shows display content and switches to edit content on activation.
 - `active`: Boolean
 - `disabled`: Boolean
 - `preventClick`: Boolean
+- `displayProps`: Record<string, unknown>
 - event `open` (emit)
 - event `close` (emit)
 - event `update:active` (emit)
@@ -744,6 +802,12 @@ An inline message with a severity, an optional icon and an optional close button
 ### Accessibility
 Roles: alert
 
+## Messages
+Category: Misc
+An in-flow multi-notice container for React with an imperative ref API (show, replace, remove, clear, getElement), per-message severity/summary/detail/custom content, timers, transitions, and pass-through support.
+### Accessibility
+Roles: alert
+
 ## MeterGroup
 Category: Data
 A bar that shows several values as proportions of a total, horizontally or vertically.
@@ -752,6 +816,8 @@ A bar that shows several values as proportions of a total, horizontally or verti
 - `min`: Number
 - `max`: Number
 - `orientation`: String
+- `labelPosition`: String
+- `labelOrientation`: String
 ### Accessibility
 Roles: meter
 
@@ -822,6 +888,10 @@ A tree diagram of nodes with optional selection and collapsible branches.
 - `collapsedKeys`: Object
 - event `update:selectionKeys` (emit)
 - event `update:collapsedKeys` (emit)
+- event `node-select` (emit)
+- event `node-unselect` (emit)
+- event `node-expand` (emit)
+- event `node-collapse` (emit)
 ### Accessibility
 Roles: tree, treeitem, group
 
@@ -994,7 +1064,10 @@ Roles: radio, group
 
 ## Ripple
 Category: Misc
-A directive that adds a ripple effect to an element on pointer press.
+A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
+### vue API
+- `pt`: PassThrough<{ root?: Record<string, unknown> | string }>
+- `ptOptions`: PassThroughOptions
 
 ## ScrollPanel
 Category: Container
@@ -1018,15 +1091,32 @@ A floating button that appears after the user scrolls and scrolls back to the to
 
 ## Scroller
 Category: Data
-A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
+A virtual-scroll windowing component that renders only the items currently within (plus a tolerated buffer around) the visible viewport, supporting vertical, horizontal and two-axis scrolling, lazy loading, custom loaders, and programmatic scroll positioning.
 ### vue API
 - `items`: Array
-- `itemSize`: Number
+- `itemSize`: Number | Array
 - `numToleratedItems`: Number
 - `disabled`: Boolean
 - `loading`: Boolean
 - `lazy`: Boolean
+- `scrollHeight`: String
+- `scrollWidth`: String
+- `orientation`: String
+- `columns`: Array
+- `delay`: Number
+- `resizeDelay`: Number
+- `step`: Number
+- `loaderDisabled`: Boolean
+- `showLoader`: Boolean
+- `showSpacer`: Boolean
+- `appendOnly`: Boolean
+- `inline`: Boolean
+- `autoSize`: Boolean
+- `tabindex`: Number
+- `trackBy`: Function
 - event `lazy-load` (emit)
+- event `scroll` (emit)
+- event `scroll-index-change` (emit)
 
 ## Select
 Category: Form
@@ -1145,6 +1235,9 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: String
 - `gutterSize`: Number
 - `step`: Number
+- `stateKey`: String
+- `stateStorage`: String
+- event `resize` (emit)
 - event `resizestart` (emit)
 - event `resizeend` (emit)
 ### Accessibility
@@ -1168,6 +1261,7 @@ A row of numbered steps that shows progress through a sequence of menu items.
 - `readonly`: Boolean
 - `activeStep`: Number
 - event `select` (emit)
+- event `update:activeStep` (emit)
 ### Accessibility
 
 ## StyleClass
@@ -1281,6 +1375,7 @@ A list of events along a line, vertical or horizontal, with content, marker and 
 - `value`: Array
 - `align`: String
 - `layout`: String
+- `dataKey`: String
 
 ## Toast
 Category: Overlay
@@ -1289,6 +1384,10 @@ Stacked notification messages that appear in a screen corner and close after a d
 - `group`: String
 - `position`: String
 - `life`: Number
+- `appendTo`: String | Object
+- `baseZIndex`: Number
+- `autoZIndex`: Boolean
+- `breakpoints`: Object
 ### Accessibility
 Roles: alert
 
@@ -1350,6 +1449,12 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `showDelay`: number
 - `hideDelay`: number
 - `autoHide`: boolean
+- `event`: "hover" | "focus" | "both"
+- `position`: "top" | "bottom" | "left" | "right"
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `unstyled`: boolean | undefined
+- `dt`: Record<string, unknown> | undefined
 
 ## TriStateCheckbox
 Category: Form

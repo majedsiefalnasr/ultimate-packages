@@ -36,9 +36,9 @@ test("Vue media and containers reconciles every scoped file and actual public en
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 61);
-  assert.equal(new Set(accounted).size, 61);
-  assert.equal(input.dispositions.length, 20);
+  assert.equal(listed.length, 73);
+  assert.equal(new Set(accounted).size, 73);
+  assert.equal(input.dispositions.length, 32);
   assert.equal(input.records.flatMap((r) => r.exports).length, 40);
   const manifest = JSON.parse(read("packages/vue/package.json"));
   for (const family of families) {
@@ -82,12 +82,27 @@ test("owned declarations, base factories and source-only composition receive int
     carousel: ["CarouselRootParams", "CarouselIndicatorParams", "autoplayInterval", "page-change"],
     galleria: ["UGalleriaContent", "fullScreenActive", "thumbnail", "activeIndex"],
     image: ["ESCAPE_PRIORITIES", "imageError", "preview", "TimesIcon"],
-    "image-compare": ["clipPath", "left", "right", "tabindex"],
+    "image-compare": [
+      "--u-imagecompare-scope-x",
+      ":dir(rtl)",
+      "left",
+      "right",
+      "tabindex",
+      "ptmi('root')",
+      "ptm('slider')",
+    ],
     card: ["subtitle", "footer", "no default slot"],
     panel: ["UButton", "before-toggle", "showHeader"],
     fieldset: ["NumpadEnter", "legend", "update:collapsed"],
     splitter: ["minSize", "resizestart", "setInterval", "no SplitterPanel"],
-    divider: ["aria-orientation", "layout", "solid"],
+    divider: [
+      "aria-orientation",
+      "layout",
+      "solid",
+      "align (null",
+      "dividerRootStyle",
+      "ptmi('root')",
+    ],
     "scroll-panel": ["contentId", "setTimeout", "refresh()", "scrollTop(value)"],
   }))
     for (const term of terms)

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "angular-text-entry",
-  "revision": "07ced02e76e763352e806fc53006976eb0f6259d",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/ng",
@@ -91,7 +91,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Container that positions a projected label over or in a projected form control according to a variant.",
-      "surface": "Component selector u-float-label; standalone, OnPush, ViewEncapsulation.None; extends UBaseComponent; template projects content. Signal input variant: 'in'|'over'|'on' (default 'over'); no outputs. Host class cx('root', {variant}) producing u-float-label plus u-float-label-over, -on or -in; the root is bound through the UBind host directive (ptms host and root, so pt and ptOptions reach the root) and the component provides itself as U_PARENT_INSTANCE. pt, unstyled and dt come from UBaseComponent. componentName floatlabel; Theme identity floatlabel matches the Aura components registry and CSS reads dt('floatlabel.*'). The CSS is the shared @ultimate/uix-styles/floatlabel module (ADR-082) plus one Angular-only rule for .ng-invalid.ng-dirty; the module keys the float state on the classes the sibling fields emit (u-inputtext, u-textarea, p-filled, p-invalid, p-inputwrapper-filled and -focus, u-select-label, u-multi-select-label, u-cascade-select-label), so the filled and invalid label states apply to UInputText. The decisions are in ADR-090. Public API: UFloatLabel (class). Owned source-only declarations: FloatLabelClassesParams, floatLabelStyleModule. Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier; it extends UBaseComponent so it inherits dt/unstyled. No dedicated component-metadata record exists in the current records directory. Also exposed via @ultimate/ng/float-label. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "surface": "Component selector u-float-label; standalone, OnPush, ViewEncapsulation.None; extends UBaseComponent; template projects content. Signal input variant: 'in'|'over'|'on' (default 'over'); no outputs. Host class cx('root', {variant}) producing u-float-label plus u-float-label-over, -on or -in; the root is bound through the UBind host directive (ptms host and root, so pt and ptOptions reach the root) and the component provides itself as U_PARENT_INSTANCE. pt, unstyled and dt come from UBaseComponent. componentName floatlabel; Theme identity floatlabel matches the Aura components registry and CSS reads dt('floatlabel.*'). The CSS is the shared @ultimate/uix-styles/floatlabel module (ADR-082) plus one Angular-only rule for .ng-invalid.ng-dirty; the module keys the float state on the classes the sibling fields emit (u-inputtext, u-textarea, p-filled, p-invalid, p-inputwrapper-filled and -focus, u-select-label, u-multi-select-label, u-cascade-select-label), so the filled and invalid label states apply to UInputText. The decisions are in ADR-090. Public API: UFloatLabel (class). Owned source-only declarations: FloatLabelClassesParams, floatLabelStyleModule. Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier; it extends UBaseComponent so it inherits dt/unstyled. Also exposed via @ultimate/ng/float-label. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Metadata: FLOAT_LABEL_METADATA.",
       "files": [
         "packages/ng/src/float-label/index.ts",
         "packages/ng/src/float-label/float-label.ts",
@@ -135,7 +135,9 @@
       "relationships": [
         "package.ultimate.ng.float-label",
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.floatlabel",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -147,12 +149,12 @@
           "behavior": "Bounded Angular product suite for the text-entry families was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{input-text,textarea,input-mask,input-otp,password,float-label,ifta-label,icon-field,input-group}/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "07ced02e76e763352e806fc53006976eb0f6259d",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this inventory re-read (source-only audit; ng test, build and Storybook were not executed). The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. A separate CI Inventory tests step runs node --test scripts/inventory/*.test.mjs when not cancelled.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -164,7 +166,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Composition pair placing a projected icon beside a projected input inside a shared field wrapper.",
-      "surface": "Two standalone OnPush components in one file. UIconField selector u-icon-field extends UBaseComponent, projects content and declares iconPosition: 'left'|'right' (default 'left'); the input only adds the root class u-icon-field-left or u-icon-field-right through cx('root', {iconPosition}), and the CSS positions the icon with :first-child and :last-child against DOM order. UInputIcon selector u-input-icon extends UBaseComponent, projects the icon content, has no inputs, and sets the host attribute aria-hidden=\"true\" by default (an attribute written in the template or a pt entry replaces it). Both hosts bind the root through the UBind host directive (ptms host and root in ngAfterViewChecked) and provide themselves as U_PARENT_INSTANCE. componentNames are iconfield and inputicon; Theme identity iconfield matches the Aura components registry, while inputicon has no registry key. UIconField's style module owns the shared CSS, which is the @ultimate/uix-styles/iconfield module (ADR-082, ADR-091) keyed on u-inputtext and p-inputwrapper; UInputIcon's style module has empty css. Public API: UIconField, UInputIcon (classes). Owned source-only declarations: iconFieldStyleModule, inputIconStyleModule. Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier; it extends UBaseComponent so it inherits dt, unstyled and pt. No dedicated component-metadata record exists in the current records directory. Also exposed via @ultimate/ng/icon-field. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "surface": "Two standalone OnPush components in one file. UIconField selector u-icon-field extends UBaseComponent, projects content and declares iconPosition: 'left'|'right' (default 'left'); the input only adds the root class u-icon-field-left or u-icon-field-right through cx('root', {iconPosition}), and the CSS positions the icon with :first-child and :last-child against DOM order. UInputIcon selector u-input-icon extends UBaseComponent, projects the icon content, has no inputs, and sets the host attribute aria-hidden=\"true\" by default (an attribute written in the template or a pt entry replaces it). Both hosts bind the root through the UBind host directive (ptms host and root in ngAfterViewChecked) and provide themselves as U_PARENT_INSTANCE. componentNames are iconfield and inputicon; Theme identity iconfield matches the Aura components registry, while inputicon has no registry key. UIconField's style module owns the shared CSS, which is the @ultimate/uix-styles/iconfield module (ADR-082, ADR-091) keyed on u-inputtext and p-inputwrapper; UInputIcon's style module has empty css. Public API: UIconField, UInputIcon (classes). Owned source-only declarations: iconFieldStyleModule, inputIconStyleModule. Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier; it extends UBaseComponent so it inherits dt, unstyled and pt. Also exposed via @ultimate/ng/icon-field. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. The style module exports IconFieldClassesParams. Metadata: ICON_FIELD_METADATA.",
       "files": [
         "packages/ng/src/icon-field/index.ts",
         "packages/ng/src/icon-field/icon-field.ts",
@@ -217,7 +219,9 @@
       "relationships": [
         "package.ultimate.ng.icon-field",
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.iconfield",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -229,12 +233,12 @@
           "behavior": "Bounded Angular product suite for the text-entry families was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{input-text,textarea,input-mask,input-otp,password,float-label,ifta-label,icon-field,input-group}/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "07ced02e76e763352e806fc53006976eb0f6259d",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this inventory re-read (source-only audit; ng test, build and Storybook were not executed). The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. A separate CI Inventory tests step runs node --test scripts/inventory/*.test.mjs when not cancelled.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -246,7 +250,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Container for a projected label and control using the inline top-aligned label layout.",
-      "surface": "Component selector u-ifta-label; standalone, OnPush, ViewEncapsulation.None; extends UBaseComponent; template projects content; no own inputs or outputs. Host class cx('root') = 'u-ifta-label'. The root is bound through the UBind host directive (ptms host and root in ngAfterViewChecked) and the component provides itself as U_PARENT_INSTANCE. componentName iftalabel; Theme identity iftalabel matches the Aura components registry. The style module is the shared @ultimate/uix-styles/iftalabel module (ADR-082, ADR-092) plus one Angular-only rule, .u-ifta-label:has(.ng-invalid.ng-dirty) label; it selects descendants by the classes the siblings emit (u-inputtext, u-textarea, u-input-icon, p-invalid and p-inputwrapper-focus). No component emits p-inputwrapper-focus yet, so the focus colour reaches plain inputs and textareas only. Public API: UIftaLabel (class). Owned source-only declaration: iftaLabelStyleModule (no class-parameter interface). Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier; it extends UBaseComponent so it inherits dt, unstyled and pt. No dedicated component-metadata record exists in the current records directory. Also exposed via @ultimate/ng/ifta-label. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "surface": "Component selector u-ifta-label; standalone, OnPush, ViewEncapsulation.None; extends UBaseComponent; template projects content; no own inputs or outputs. Host class cx('root') = 'u-ifta-label'. The root is bound through the UBind host directive (ptms host and root in ngAfterViewChecked) and the component provides itself as U_PARENT_INSTANCE. componentName iftalabel; Theme identity iftalabel matches the Aura components registry. The style module is the shared @ultimate/uix-styles/iftalabel module (ADR-082, ADR-092) plus one Angular-only rule, .u-ifta-label:has(.ng-invalid.ng-dirty) label; it selects descendants by the classes the siblings emit (u-inputtext, u-textarea, u-input-icon, p-invalid and p-inputwrapper-focus). No component emits p-inputwrapper-focus yet, so the focus colour reaches plain inputs and textareas only. Public API: UIftaLabel (class). Owned source-only declaration: iftaLabelStyleModule (no class-parameter interface). Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier; it extends UBaseComponent so it inherits dt, unstyled and pt. Also exposed via @ultimate/ng/ifta-label. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Metadata: IFTA_LABEL_METADATA.",
       "files": [
         "packages/ng/src/ifta-label/index.ts",
         "packages/ng/src/ifta-label/ifta-label.ts",
@@ -286,7 +290,9 @@
       "relationships": [
         "package.ultimate.ng.ifta-label",
         "package.ultimate.ng-core.basecomponent",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.iftalabel",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -298,12 +304,12 @@
           "behavior": "Bounded Angular product suite for the text-entry families was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{input-text,textarea,input-mask,input-otp,password,float-label,ifta-label,icon-field,input-group}/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "07ced02e76e763352e806fc53006976eb0f6259d",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this inventory re-read (source-only audit; ng test, build and Storybook were not executed). The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. A separate CI Inventory tests step runs node --test scripts/inventory/*.test.mjs when not cancelled.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -315,7 +321,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Composition pair joining projected controls and addons into one connected group.",
-      "surface": "Two standalone OnPush components in one file. UInputGroup selector u-input-group extends UBaseComponent, projects content, no inputs or outputs, host class u-input-group. UInputGroupAddon selector u-input-group-addon extends UBaseComponent, projects content, declares inlineStyle: Record<string, unknown>|null|undefined bound to host [style], host class u-input-group-addon. Both bind the host through the UBind host directive (ptms host and root in ngAfterViewChecked), so pt, ptOptions, unstyled and per-instance dt apply (ADR-093). componentNames inputgroup and inputgroupaddon; the Aura components registry has inputgroup but no inputgroupaddon key. The group style module owns the CSS: the shared @ultimate/uix-styles/inputgroup module (ADR-082, ADR-093), which also lays out nested .u-icon-field, .u-float-label and .u-ifta-label, plus the Angular-only rules for the u-button and u-input-mask host elements; the addon style module has empty css. Public API: UInputGroup, UInputGroupAddon (classes). Owned source-only declarations: inputGroupStyleModule, inputGroupAddonStyleModule; no class-parameter interface. Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier. No dedicated component-metadata record exists in the current records directory. Also exposed via @ultimate/ng/input-group. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "surface": "Two standalone OnPush components in one file. UInputGroup selector u-input-group extends UBaseComponent, projects content, no inputs or outputs, host class u-input-group. UInputGroupAddon selector u-input-group-addon extends UBaseComponent, projects content, declares inlineStyle: Record<string, unknown>|null|undefined bound to host [style], host class u-input-group-addon. Both bind the host through the UBind host directive (ptms host and root in ngAfterViewChecked), so pt, ptOptions, unstyled and per-instance dt apply (ADR-093). componentNames inputgroup and inputgroupaddon; the Aura components registry has inputgroup but no inputgroupaddon key. The group style module owns the CSS: the shared @ultimate/uix-styles/inputgroup module (ADR-082, ADR-093), which also lays out nested .u-icon-field, .u-float-label and .u-ifta-label, plus the Angular-only rules for the u-button and u-input-mask host elements; the addon style module has empty css. Public API: UInputGroup, UInputGroupAddon (classes). Owned source-only declarations: inputGroupStyleModule, inputGroupAddonStyleModule; no class-parameter interface. Layout-only wrapper: template is <ng-content>, no ControlValueAccessor or model tier. Also exposed via @ultimate/ng/input-group. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Metadata: INPUT_GROUP_METADATA.",
       "files": [
         "packages/ng/src/input-group/index.ts",
         "packages/ng/src/input-group/input-group.ts",
@@ -379,7 +385,9 @@
         "package.ultimate.themes.presets",
         "angular.icon-field",
         "angular.float-label",
-        "angular.ifta-label"
+        "angular.ifta-label",
+        "package.ultimate.uix-styles.inputgroup",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -391,12 +399,12 @@
           "behavior": "Bounded Angular product suite for the text-entry families was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{input-text,textarea,input-mask,input-otp,password,float-label,ifta-label,icon-field,input-group}/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "07ced02e76e763352e806fc53006976eb0f6259d",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this inventory re-read (source-only audit; ng test, build and Storybook were not executed). The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. A separate CI Inventory tests step runs node --test scripts/inventory/*.test.mjs when not cancelled.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -408,7 +416,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Native text input that formats typed and pasted characters against a mask pattern and reports completion and the unmasked value.",
-      "surface": "Two public classes. UInputMask (selector u-input-mask; standalone, OnPush, ViewEncapsulation.None) extends UBaseInput, provides NG_VALUE_ACCESSOR (useExisting UInputMask, multi) and renders one native <input> (ViewChild) plus an optional clear icon (a #clearicon template or UTimesIcon). UInputMaskDirective (selector [uInputMask], exportAs uInputMask) extends UBaseComponent and masks a host input. Both delegate the DOM listeners and the buffer algorithm to InputMaskEngine (input-mask-engine.ts): focus, blur, keydown, keypress, input, paste, compositionstart and compositionend; Backspace, Delete, Escape (restores the value held at focus) and Enter (blurs); keepBuffer; an Android Chrome branch; a deferred paste reformat that runs after the browser applies the paste; and a re-entrancy flag for the engine's own synthetic input event. Component signal inputs: mask, slotChar ('_'), autoClear (true), characterPattern, keepBuffer, unmask, readonly, placeholder, invalid, showClear, type, inputId, name, title, autocomplete, tabindex, ariaLabel, ariaLabelledBy, ariaRequired, required and autofocus. Outputs: onCompleteEvent, onUnmaskedChange, onFocus, onBlur, onKeydown, onInput and onClear; methods focus() and clear(). A value written before the view exists is applied in ngAfterViewInit, and a changed mask re-initializes and reformats. aria-invalid is set on the input. The directive has outputs onComplete and onUnmaskedChange and uses the unprefixed pt, ptOptions, unstyled and dt of the base (ADR-095). From UBaseInput the component inherits fluid, variant, size, inputSize and the min/max attributes; hasFluid is true when fluid() is set or an ancestor UFluid provides U_FLUID_ANCESTOR. componentName is inputmask (component) and inputmaskdirective (directive). The component binds UBind with ptms(['host','root']) and provides U_PARENT_INSTANCE (ADR-079, ADR-080); ptOptions has no visible effect until the global pt source exists. Host class cx('root', ...) is u-inputmask u-component p-inputwrapper with p-invalid, p-variant-filled and u-inputmask-fluid; the inner input uses cx('pcInputText') to produce the InputText classes. The style module includes the shared @ultimate/uix-styles/inputtext CSS (ADR-082) and the clear icon, fluid and .ng-invalid.ng-dirty rules. Owned source-only declarations: InputMaskClassesParams, InputMaskInputClassesParams, inputMaskStyleModule and inputMaskDirectiveStyleModule. The Aura registry has no inputmask key. Mobile and IME paths are tested with simulated events only. No dedicated component-metadata record exists in the current records directory. Also exposed via @ultimate/ng/input-mask. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "surface": "Two public classes. UInputMask (selector u-input-mask; standalone, OnPush, ViewEncapsulation.None) extends UBaseInput, provides NG_VALUE_ACCESSOR (useExisting UInputMask, multi) and renders one native <input> (ViewChild) plus an optional clear icon (a #clearicon template or UTimesIcon). UInputMaskDirective (selector [uInputMask], exportAs uInputMask) extends UBaseComponent and masks a host input. Both delegate the DOM listeners and the buffer algorithm to InputMaskEngine (input-mask-engine.ts): focus, blur, keydown, keypress, input, paste, compositionstart and compositionend; Backspace, Delete, Escape (restores the value held at focus) and Enter (blurs); keepBuffer; an Android Chrome branch; a deferred paste reformat that runs after the browser applies the paste; and a re-entrancy flag for the engine's own synthetic input event. Component signal inputs: mask, slotChar ('_'), autoClear (true), characterPattern, keepBuffer, unmask, readonly, placeholder, invalid, showClear, type, inputId, name, title, autocomplete, tabindex, ariaLabel, ariaLabelledBy, ariaRequired, required and autofocus. Outputs: onCompleteEvent, onUnmaskedChange, onFocus, onBlur, onKeydown, onInput and onClear; methods focus() and clear(). A value written before the view exists is applied in ngAfterViewInit, and a changed mask re-initializes and reformats. aria-invalid is set on the input. The directive has outputs onComplete and onUnmaskedChange and uses the unprefixed pt, ptOptions, unstyled and dt of the base (ADR-095). From UBaseInput the component inherits fluid, variant, size, inputSize and the min/max attributes; hasFluid is true when fluid() is set or an ancestor UFluid provides U_FLUID_ANCESTOR. componentName is inputmask (component) and inputmaskdirective (directive). The component binds UBind with ptms(['host','root']) and provides U_PARENT_INSTANCE (ADR-079, ADR-080); ptOptions has no visible effect until the global pt source exists. Host class cx('root', ...) is u-inputmask u-component p-inputwrapper with p-invalid, p-variant-filled and u-inputmask-fluid; the inner input uses cx('pcInputText') to produce the InputText classes. The style module includes the shared @ultimate/uix-styles/inputtext CSS (ADR-082) and the clear icon, fluid and .ng-invalid.ng-dirty rules. Owned source-only declarations: InputMaskClassesParams, InputMaskInputClassesParams, inputMaskStyleModule and inputMaskDirectiveStyleModule. The Aura registry has no inputmask key. Mobile and IME paths are tested with simulated events only. Also exposed via @ultimate/ng/input-mask. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. The engine module exports InputMaskEngineHost. Metadata: INPUT_MASK_METADATA.",
       "files": [
         "packages/ng/src/input-mask/index.ts",
         "packages/ng/src/input-mask/input-mask-engine.ts",
@@ -486,7 +494,8 @@
         "package.ultimate.ng-core.model-holder",
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng.fluid",
-        "package.ultimate.uix-styles.inputtext"
+        "package.ultimate.uix-styles.inputtext",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -498,12 +507,12 @@
           "behavior": "Bounded Angular product suite for the text-entry families was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{input-text,textarea,input-mask,input-otp,password,float-label,ifta-label,icon-field,input-group}/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "07ced02e76e763352e806fc53006976eb0f6259d",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this inventory re-read (source-only audit; ng test, build and Storybook were not executed). The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. A separate CI Inventory tests step runs node --test scripts/inventory/*.test.mjs when not cancelled.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -515,7 +524,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "One-time-code entry rendering one single-character native input per segment backed by one string model value.",
-      "surface": "Component selector u-input-otp; standalone, OnPush, ViewEncapsulation.None; extends UBaseEditableHolder (not UBaseInput) and provides NG_VALUE_ACCESSOR via forwardRef. Template loops over range() rendering native inputs with maxlength 1, type from inputType() (password when mask), inputmode from inputMode() (numeric when integerOnly), disabled/readonly attributes and input, keydown, paste and focus handlers. Signal inputs: length (4), mask, integerOnly, readonly. Outputs: onChange: output<{ value: string }>(), onFocus: output<Event>(), onBlur: output<Event>(); onChange and onFocus have emit sites, onBlur is declared but has no emit site in this source. Public readonly computed inputMode and inputType. Local private tokens signal holds one character per segment; keyboard navigation (ArrowLeft/ArrowRight/Backspace via sibling traversal), integerOnly keydown filtering and paste splitting are implemented; writeControlValue override populates tokens. It inherits disabled and the CVA methods from UBaseEditableHolder and modelValue/$filled from UModelHolder, not the UBaseInput signal inputs. componentName inputotp; Theme identity inputotp matches the Aura components registry. Public API: UInputOtp (class). Segment inputs use cx('pcInputText') = 'u-inputtext u-inputotp-input' (class-name coupling to inputtext, no import). Owned source-only declarations: InputOtpClassesParams (Record<string, never>), inputOtpStyleModule. The doc comment records omitted upstream inputTemplate and passthrough. No dedicated component-metadata record exists in the current records directory. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Also exposed via @ultimate/ng/input-otp. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "surface": "Component selector u-input-otp; standalone, OnPush, ViewEncapsulation.None; extends UBaseEditableHolder (not UBaseInput) and provides NG_VALUE_ACCESSOR via forwardRef. Template loops over range() rendering native inputs with maxlength 1, type from inputType() (password when mask), inputmode from inputMode() (numeric when integerOnly), disabled/readonly attributes and input, keydown, paste and focus handlers. Signal inputs: length (4), mask, integerOnly, readonly. Outputs: onChange: output<{ value: string }>(), onFocus: output<Event>(), onBlur: output<Event>(); onChange and onFocus have emit sites, onBlur is declared but has no emit site in this source. Public readonly computed inputMode and inputType. Local private tokens signal holds one character per segment; keyboard navigation (ArrowLeft/ArrowRight/Backspace via sibling traversal), integerOnly keydown filtering and paste splitting are implemented; writeControlValue override populates tokens. It inherits disabled and the CVA methods from UBaseEditableHolder and modelValue/$filled from UModelHolder, not the UBaseInput signal inputs. componentName inputotp; Theme identity inputotp matches the Aura components registry. Public API: UInputOtp (class). Segment inputs use cx('pcInputText') = 'u-inputtext u-inputotp-input' (class-name coupling to inputtext, no import). Owned source-only declarations: InputOtpClassesParams (Record<string, never>), inputOtpStyleModule. The doc comment records omitted upstream inputTemplate and passthrough. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent, which reads both: $unstyled resolves unstyled() ?? config.unstyled(), making cx() return undefined and skipping registerThemeVariables, registerSharedBase, registerBoxModel and registerComponentCss while true (still registering registerHiddenAccessible and registerIconSpin), with a constructor effect re-running registerStyles() if it becomes false; a second effect applies non-empty dt via ScopedTheme and a pc* host attribute (skipped on SSR via isPlatformServer). Also exposed via @ultimate/ng/input-otp. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Metadata: INPUT_OTP_METADATA.",
       "files": [
         "packages/ng/src/input-otp/index.ts",
         "packages/ng/src/input-otp/input-otp.ts",
@@ -578,7 +587,8 @@
         "package.ultimate.ng-core.model-holder",
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.uix-styles.inputtext",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -590,12 +600,12 @@
           "behavior": "Bounded Angular product suite for the text-entry families was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{input-text,textarea,input-mask,input-otp,password,float-label,ifta-label,icon-field,input-group}/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "07ced02e76e763352e806fc53006976eb0f6259d",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this inventory re-read (source-only audit; ng test, build and Storybook were not executed). The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. A separate CI Inventory tests step runs node --test scripts/inventory/*.test.mjs when not cancelled.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -607,7 +617,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Styles a native input element in place, mirrors its value into model state for filled styling, and exposes size, pass-through, unstyled and per-instance dt; not a wrapping component.",
-      "surface": "Attribute directive (selector [uInputText], exportAs uInputText) applied to a native <input>, not a wrapping component; there is no template. Standalone; extends UModelHolder directly (skipping UBaseEditableHolder) so it has no disabled input of its own. It injects NgControl optionally (self) read-only and does not implement ControlValueAccessor or provide NG_VALUE_ACCESSOR: Angular's native DefaultValueAccessor stays the only accessor, and the directive only mirrors NgControl.value (or the native value) into modelValue/$filled for styling via the native input event, ngAfterViewInit, NgControl.valueChanges (takeUntilDestroyed) and ngDoCheck. Optionally injects an ancestor UFluid (host, skipSelf); hasFluid is fluid() ?? presence of that ancestor. Signal inputs: variant ('filled'|'outlined'|undefined), uSize ('small'|'large'|undefined, named so it does not collide with the native size attribute), fluid and invalid (boolean attribute transforms). Computed $variant. hostDirectives [UBind]; ngAfterViewChecked applies ptms(['host','root']) to the input, so pt and ptOptions reach it. Host binds class via cx('root', classesParams()) and host attribute data-p from a cn() token string (invalid, fluid, variant-derived filled, size token). The p-filled class is value-derived ($filled). componentName inputtext; imports cn from @ultimate/uix-utils/classnames. Public API: UInputText (class). The doc comment records the omitted hostName lookup, inputSize attribute and NgModule wrapper; no outputs are declared. Theme identity inputtext matches componentName and the Aura components registry; dt() resolves those token references via base registration. CSS comes from @ultimate/uix-styles/inputtext (style import) with local inputTextStyleModule supplying css/classes: root class 'u-inputtext u-component' plus p-filled, p-invalid, u-inputtext-fluid, p-variant-filled, u-inputtext-sm and u-inputtext-lg modifiers; the local css adds the Angular-only .u-inputtext.ng-invalid.ng-dirty border and placeholder rules. Owned source-only declarations: InputTextClassesParams, inputTextStyleModule. No dedicated component-metadata record exists in the current records directory. Inherits dt, unstyled, pt and ptOptions from UBaseComponent (ADR-077, ADR-085); a unit test shows unstyled drops the classes and dt writes a scoped variable block, and ptOptions has no visible effect until the global pt source exists (ADR-080). The decisions for this family are in ADR-086. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "surface": "Attribute directive (selector [uInputText], exportAs uInputText) applied to a native <input>, not a wrapping component; there is no template. Standalone; extends UModelHolder directly (skipping UBaseEditableHolder) so it has no disabled input of its own. It injects NgControl optionally (self) read-only and does not implement ControlValueAccessor or provide NG_VALUE_ACCESSOR: Angular's native DefaultValueAccessor stays the only accessor, and the directive only mirrors NgControl.value (or the native value) into modelValue/$filled for styling via the native input event, ngAfterViewInit, NgControl.valueChanges (takeUntilDestroyed) and ngDoCheck. Optionally injects an ancestor UFluid (host, skipSelf); hasFluid is fluid() ?? presence of that ancestor. Signal inputs: variant ('filled'|'outlined'|undefined), uSize ('small'|'large'|undefined, named so it does not collide with the native size attribute), fluid and invalid (boolean attribute transforms). Computed $variant. hostDirectives [UBind]; ngAfterViewChecked applies ptms(['host','root']) to the input, so pt and ptOptions reach it. Host binds class via cx('root', classesParams()) and host attribute data-p from a cn() token string (invalid, fluid, variant-derived filled, size token). The p-filled class is value-derived ($filled). componentName inputtext; imports cn from @ultimate/uix-utils/classnames. Public API: UInputText (class). The doc comment records the omitted hostName lookup, inputSize attribute and NgModule wrapper; no outputs are declared. Theme identity inputtext matches componentName and the Aura components registry; dt() resolves those token references via base registration. CSS comes from @ultimate/uix-styles/inputtext (style import) with local inputTextStyleModule supplying css/classes: root class 'u-inputtext u-component' plus p-filled, p-invalid, u-inputtext-fluid, p-variant-filled, u-inputtext-sm and u-inputtext-lg modifiers; the local css adds the Angular-only .u-inputtext.ng-invalid.ng-dirty border and placeholder rules. Owned source-only declarations: InputTextClassesParams, inputTextStyleModule. Inherits dt, unstyled, pt and ptOptions from UBaseComponent (ADR-077, ADR-085); a unit test shows unstyled drops the classes and dt writes a scoped variable block, and ptOptions has no visible effect until the global pt source exists (ADR-080). The decisions for this family are in ADR-086. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Metadata: INPUT_TEXT_METADATA.",
       "files": [
         "packages/ng/src/input-text/index.ts",
         "packages/ng/src/input-text/input-text.ts",
@@ -675,7 +685,8 @@
         "package.ultimate.ng.fluid",
         "package.ultimate.uix-styles.inputtext",
         "package.ultimate.uix-utils.classnames",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -687,12 +698,12 @@
           "behavior": "Bounded Angular product suite for the text-entry families was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{input-text,textarea,input-mask,input-otp,password,float-label,ifta-label,icon-field,input-group}/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "07ced02e76e763352e806fc53006976eb0f6259d",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this inventory re-read (source-only audit; ng test, build and Storybook were not executed). The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. A separate CI Inventory tests step runs node --test scripts/inventory/*.test.mjs when not cancelled.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -704,7 +715,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Password field with optional visibility toggle and an overlay strength meter driven by configurable regular expressions.",
-      "surface": "Component selector u-password; standalone, OnPush, ViewEncapsulation.None; imports UOverlay and extends UBaseInput; provides NG_VALUE_ACCESSOR. Template: a native input switching type between password and text via the unmasked signal, optional inline SVG toggle icons (role=button, aria-labels 'Show Password'/'Hide Password') when toggleMask, and, when feedback, a uOverlay appended to body containing a meter bar and info text. Signal inputs: ariaLabel, inputId, placeholder, feedback (true), toggleMask (false), promptLabel, weakLabel, mediumLabel, strongLabel, mediumRegex and strongRegex (string patterns). Outputs onFocus: output<Event>() and onBlur: output<Event>() are declared but have no emit site in this source (the handlers only toggle the overlay and mark touched). Strength levels weak/medium/strong set meter width 33.33%/66.66%/100%; Escape key hides the overlay. writeControlValue override normalizes the value to a string and refreshes meter state. There is no invalid input; classesParams passes invalid: false constantly. From UBaseInput it inherits signal inputs fluid, variant, size, inputSize, pattern, min, max, step, minlength and maxlength; from UBaseEditableHolder disabled, the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. hasFluid is true when fluid() is set or an ancestor UFluid provides U_FLUID_ANCESTOR. componentName password; Theme identity password matches the Aura components registry. Public API: UPassword (class). Owned source-only declarations: PasswordClassesParams, passwordStyleModule (keys root, pcInputText, maskIcon, unmaskIcon, clearIcon, overlay, meter, meterLabel, meterText; clearIcon has a class key and CSS but no template element in this source). A comment records that no @ultimate/uix-styles/password subpath exists, so CSS is local. No dedicated component-metadata record exists in the current records directory. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent; these declared inputs are not evidence that unstyled suppresses registration. Also exposed via @ultimate/ng/password. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "surface": "Component selector u-password; standalone, OnPush, ViewEncapsulation.None; imports UOverlay and extends UBaseInput; provides NG_VALUE_ACCESSOR. Template: a native input switching type between password and text via the unmasked signal, optional inline SVG toggle icons (role=button, aria-labels 'Show Password'/'Hide Password') when toggleMask, and, when feedback, a uOverlay appended to body containing a meter bar and info text. Signal inputs: ariaLabel, inputId, placeholder, feedback (true), toggleMask (false), promptLabel, weakLabel, mediumLabel, strongLabel, mediumRegex and strongRegex (string patterns). Outputs onFocus: output<Event>() and onBlur: output<Event>() are declared but have no emit site in this source (the handlers only toggle the overlay and mark touched). Strength levels weak/medium/strong set meter width 33.33%/66.66%/100%; Escape key hides the overlay. writeControlValue override normalizes the value to a string and refreshes meter state. There is no invalid input; classesParams passes invalid: false constantly. From UBaseInput it inherits signal inputs fluid, variant, size, inputSize, pattern, min, max, step, minlength and maxlength; from UBaseEditableHolder disabled, the ControlValueAccessor methods writeValue/registerOnChange/registerOnTouched/setDisabledState, and from UModelHolder the modelValue/$filled signals. hasFluid is true when fluid() is set or an ancestor UFluid provides U_FLUID_ANCESTOR. componentName password; Theme identity password matches the Aura components registry. Public API: UPassword (class). Owned source-only declarations: PasswordClassesParams, passwordStyleModule (keys root, pcInputText, maskIcon, unmaskIcon, clearIcon, overlay, meter, meterLabel, meterText; clearIcon has a class key and CSS but no template element in this source). A comment records that no @ultimate/uix-styles/password subpath exists, so CSS is local. Inherits dt: Record<string, unknown>|undefined and unstyled: boolean|undefined from UBaseComponent, which reads both: $unstyled resolves unstyled() ?? config.unstyled(), making cx() return undefined and skipping registerThemeVariables, registerSharedBase, registerBoxModel and registerComponentCss while true (still registering registerHiddenAccessible and registerIconSpin), with a constructor effect re-running registerStyles() if it becomes false; a second effect applies non-empty dt via ScopedTheme and a pc* host attribute (skipped on SSR via isPlatformServer). Also exposed via @ultimate/ng/password. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Metadata: PASSWORD_METADATA.",
       "files": [
         "packages/ng/src/password/index.ts",
         "packages/ng/src/password/password.ts",
@@ -765,7 +776,8 @@
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng-core.overlay",
         "package.ultimate.ng.fluid",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -777,12 +789,12 @@
           "behavior": "Bounded Angular product suite for the text-entry families was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{input-text,textarea,input-mask,input-otp,password,float-label,ifta-label,icon-field,input-group}/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "07ced02e76e763352e806fc53006976eb0f6259d",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this inventory re-read (source-only audit; ng test, build and Storybook were not executed). The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. A separate CI Inventory tests step runs node --test scripts/inventory/*.test.mjs when not cancelled.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -794,7 +806,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Styles a native textarea in place, mirrors its value into model state and optionally grows with content.",
-      "surface": "Attribute directive (selector [uTextarea], exportAs uTextarea) applied to a native <textarea>, not a wrapping component; there is no template. Standalone; extends UModelHolder directly (skipping UBaseEditableHolder) so it has no disabled input of its own. It injects NgControl optionally (self) read-only and does not implement ControlValueAccessor or provide NG_VALUE_ACCESSOR: Angular's native DefaultValueAccessor stays the only accessor, and the directive only mirrors NgControl.value (or the native value) into modelValue/$filled for styling via the native input event, ngAfterViewInit, NgControl.valueChanges (takeUntilDestroyed) and ngDoCheck. Optionally injects an ancestor UFluid (host, skipSelf); hasFluid is fluid() ?? presence of that ancestor. Signal inputs: variant ('filled'|'outlined'|undefined), uSize ('small'|'large'|undefined), fluid and invalid (boolean attribute transforms), plus autoResize (boolean attribute) and the output onResize: output<Event | Record<string, never>>() emitted by the private resize(), which resets height to auto, sets height from scrollHeight and switches overflow/overflowY according to an inline max-height; a missing max-height means no cap, so the textarea only grows. autoResize runs it from ngAfterViewInit, each input event and each NgControl.valueChanges emission. Computed $variant. Host binds class via cx('root', classesParams()) and a data-p token; the UBind host directive binds ptms(['host', 'root']) in ngAfterViewChecked, so pt, ptOptions, unstyled and dt come from UBaseComponent. componentName textarea. Public API: UTextarea (class). Theme identity textarea matches componentName and the Aura components registry. The CSS is the shared @ultimate/uix-styles/textarea module (ADR-082) plus Angular-only .ng-invalid.ng-dirty rules; root class 'u-textarea u-component' plus p-filled (value-derived), p-invalid, u-textarea-fluid, p-variant-filled, u-textarea-resizable and u-textarea-sm or u-textarea-lg. Owned source-only declarations: TextareaClassesParams, textareaStyleModule. No dedicated component-metadata record exists in the current records directory. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components.",
+      "surface": "Attribute directive (selector [uTextarea], exportAs uTextarea) applied to a native <textarea>, not a wrapping component; there is no template. Standalone; extends UModelHolder directly (skipping UBaseEditableHolder) so it has no disabled input of its own. It injects NgControl optionally (self) read-only and does not implement ControlValueAccessor or provide NG_VALUE_ACCESSOR: Angular's native DefaultValueAccessor stays the only accessor, and the directive only mirrors NgControl.value (or the native value) into modelValue/$filled for styling via the native input event, ngAfterViewInit, NgControl.valueChanges (takeUntilDestroyed) and ngDoCheck. Optionally injects an ancestor UFluid (host, skipSelf); hasFluid is fluid() ?? presence of that ancestor. Signal inputs: variant ('filled'|'outlined'|undefined), uSize ('small'|'large'|undefined), fluid and invalid (boolean attribute transforms), plus autoResize (boolean attribute) and the output onResize: output<Event | Record<string, never>>() emitted by the private resize(), which resets height to auto, sets height from scrollHeight and switches overflow/overflowY according to an inline max-height; a missing max-height means no cap, so the textarea only grows. autoResize runs it from ngAfterViewInit, each input event and each NgControl.valueChanges emission. Computed $variant. Host binds class via cx('root', classesParams()) and a data-p token; the UBind host directive binds ptms(['host', 'root']) in ngAfterViewChecked, so pt, ptOptions, unstyled and dt come from UBaseComponent. componentName textarea. Public API: UTextarea (class). Theme identity textarea matches componentName and the Aura components registry. The CSS is the shared @ultimate/uix-styles/textarea module (ADR-082) plus Angular-only .ng-invalid.ng-dirty rules; root class 'u-textarea u-component' plus p-filled (value-derived), p-invalid, u-textarea-fluid, p-variant-filled, u-textarea-resizable and u-textarea-sm or u-textarea-lg. Owned source-only declarations: TextareaClassesParams, textareaStyleModule. No dedicated manifest subpath; root entry only. Style module exports and class-parameter interfaces are source-only internals, not barrel exports or independent rendered components. Metadata: TEXTAREA_METADATA.",
       "files": [
         "packages/ng/src/textarea/index.ts",
         "packages/ng/src/textarea/textarea.ts",
@@ -844,7 +856,9 @@
         "package.ultimate.ng-core.model-holder",
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng.fluid",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.uix-styles.textarea",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -856,12 +870,12 @@
           "behavior": "Bounded Angular product suite for the text-entry families was not executed for this inventory.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/{input-text,textarea,input-mask,input-otp,password,float-label,ifta-label,icon-field,input-group}/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "07ced02e76e763352e806fc53006976eb0f6259d",
-          "limitations": "Not run by instruction to avoid heavy local load (no ng test, build or Storybook); node_modules is absent in the worktree. The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run during this inventory re-read (source-only audit; ng test, build and Storybook were not executed). The #107 record of a compile-time failure of this suite at 4ad39332 covered other families at another revision and is not evidence for this one. No product or host repair attempted; presence of spec files is not pass evidence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/ng test. This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. A separate CI Inventory tests step runs node --test scripts/inventory/*.test.mjs when not cancelled.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
         }
@@ -940,6 +954,42 @@
     {
       "path": "packages/ng/src/textarea/textarea.stories.ts",
       "reason": "Storybook example source, not a separately exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/float-label/float-label.api.mdx",
+      "reason": "Storybook example source, not a separately exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/icon-field/icon-field.api.mdx",
+      "reason": "Storybook example source, not a separately exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/ifta-label/ifta-label.api.mdx",
+      "reason": "Storybook example source, not a separately exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/input-group/input-group.api.mdx",
+      "reason": "Storybook example source, not a separately exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/input-mask/input-mask.api.mdx",
+      "reason": "Storybook example source, not a separately exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/input-otp/input-otp.api.mdx",
+      "reason": "Storybook example source, not a separately exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/input-text/input-text.api.mdx",
+      "reason": "Storybook example source, not a separately exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/password/password.api.mdx",
+      "reason": "Storybook example source, not a separately exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/textarea/textarea.api.mdx",
+      "reason": "Storybook example source, not a separately exported runtime API."
     }
   ],
   "pending": [
@@ -987,6 +1037,36 @@
       "id": "package.ultimate.uix-utils.classnames",
       "batch": "ticket-144",
       "reason": "Reconciled cross-batch identity; source relationship described here without claiming completion of its owning ticket."
+    },
+    {
+      "id": "package.ultimate.uix-styles.floatlabel",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.component-metadata.records",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.iconfield",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.iftalabel",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.inputgroup",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
+    },
+    {
+      "id": "package.ultimate.uix-styles.textarea",
+      "batch": "packages",
+      "reason": "Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here."
     }
   ],
   "ownership": {

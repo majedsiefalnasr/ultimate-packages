@@ -6,16 +6,22 @@ Framework: shared; availability: public
 
 ## Authored interpretation
 
-Runtime windowing calculations for virtualized scrolling.
+Framework-neutral windowing, sizing, lazy-range and scroll-position calculations for virtualized scrolling.
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). Root export of @ultimate/uix-data only (the package declares a single "." export and tsup builds one entry). Runtime functions only: calculateNumItemsInViewport(contentSize: number, itemSize: number): number (zero-guarded ceil division) and calculateLast(first, numItemsInViewport, numToleratedItems, isColumns?): number, whose isColumns parameter is declared but unused in source. Callers must clamp against their own collection length.
+See [authored signatures and interpretation](README.md). Root export of @ultimate/uix-data only (the package declares a single "." export and tsup builds one entry). Runtime functions: calculateNumItemsInViewport(contentSize, itemSize): number (zero-guarded ceil division); calculateLast(first, numItemsInViewport, numToleratedItems, isColumns?): number, whose isColumns parameter is declared but unused; resolveItemSize(itemSize: number | readonly number[], orientation): ScrollerAxisSize (a tuple gives rows = [0] ?? 0 and cols = [1] ?? rows regardless of orientation; a number gives {rows: 0, cols: size} for horizontal and {rows: size, cols: size} otherwise); calculateLazyRange(first, last, count, step): {first, last}, a range clamped to [0, count] and aligned to step when step > 0; calculateScrollInViewPosition(index, itemSize, visibleCount, to?): number, which always aligns the requested item (viewport end for to-end, otherwise viewport start); calculateContentTranslate(first, itemSize, orientation, appendOnly): string, a CSS translate3d value that stays at zero in appendOnly mode. Types: ScrollerOrientation = "vertical" | "horizontal" | "both" and ScrollerAxisSize { rows: number; cols: number }. calculateLast does not clamp against the collection length.
 
 ## Public exports
 
+@ultimate/uix-data#ScrollerAxisSize
+@ultimate/uix-data#ScrollerOrientation
+@ultimate/uix-data#calculateContentTranslate
 @ultimate/uix-data#calculateLast
+@ultimate/uix-data#calculateLazyRange
 @ultimate/uix-data#calculateNumItemsInViewport
+@ultimate/uix-data#calculateScrollInViewPosition
+@ultimate/uix-data#resolveItemSize
 
 ## Owned source and evidence
 
@@ -50,9 +56,9 @@ uixdata.root
   {
     "state": "verified",
     "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/data-motion-primitives.json --out docs/inventory/data-motion-primitives (run twice; authored README SHA-256 checked before and after)",
-    "revision": "75271f0ae536520ff9179f33b4309e7950b7aab4",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Scoped reconciliation passed twice with identical generated views: 11 source files, 34 named symbols, 34 root export identities, 11 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
+    "output": "Scoped reconciliation passed twice with identical generated views: 11 source files, 40 root export identities, 11 records, no problems; the authored README SHA-256 was unchanged. Cross-scope relationships remain in the pending ledger because the pilot resolves references within one input. Global completeness, installed package resolution, and product behavior are not asserted.",
     "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
     "run": "docs/inventory/data-motion-primitives/pilot-run.json",
     "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."

@@ -2,7 +2,7 @@
   "mode": "packages",
   "version": 1,
   "scope": "packages",
-  "revision": "81ed699f",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "tickets": [
     {
       "number": 107,
@@ -207,6 +207,86 @@
     {
       "number": 157,
       "title": "Ultimate inventory: inventory reconciliation and closeout"
+    },
+    {
+      "number": 251,
+      "title": "05 Chart: close the Phase 4 gap rows"
+    },
+    {
+      "number": 254,
+      "title": "08 Divider: close the Phase 4 gap rows"
+    },
+    {
+      "number": 255,
+      "title": "09 Editor: close the Phase 4 gap rows"
+    },
+    {
+      "number": 256,
+      "title": "10 Fluid: close the Phase 4 gap rows"
+    },
+    {
+      "number": 258,
+      "title": "12 ImageCompare: close the Phase 4 gap rows"
+    },
+    {
+      "number": 259,
+      "title": "13 InPlace: close the Phase 4 gap rows"
+    },
+    {
+      "number": 270,
+      "title": "24 Splitter: close the Phase 4 gap rows"
+    },
+    {
+      "number": 261,
+      "title": "15 Message: close the Phase 4 gap rows"
+    },
+    {
+      "number": 262,
+      "title": "16 Messages: close the Phase 4 gap rows"
+    },
+    {
+      "number": 263,
+      "title": "17 MeterGroup: close the Phase 4 gap rows"
+    },
+    {
+      "number": 264,
+      "title": "18 OrganizationChart: close the Phase 4 gap rows"
+    },
+    {
+      "number": 265,
+      "title": "19 ProgressBar: close the Phase 4 gap rows"
+    },
+    {
+      "number": 266,
+      "title": "20 ProgressSpinner: close the Phase 4 gap rows"
+    },
+    {
+      "number": 267,
+      "title": "21 Ripple: close the Phase 4 gap rows"
+    },
+    {
+      "number": 271,
+      "title": "25 Stepper: close the Phase 4 gap rows"
+    },
+    {
+      "number": 275,
+      "title": "29 Timeline: close the Phase 4 gap rows"
+    },
+    {
+      "number": 268,
+      "title": "22 ScrollPanel: close the Phase 4 gap rows"
+    },
+    {
+      "number": 269,
+      "title": "23 Skeleton: close the Phase 4 gap rows"
+    },
+    {
+      "number": 274,
+      "title": "28 Terminal: close the Phase 4 gap rows"
+    },
+    {
+      "number": 276,
+      "title": "30 Toast: close the Phase 4 gap rows"
     }
   ],
   "ownership": [
@@ -375,6 +455,10 @@
       "tickets": [116]
     },
     {
+      "id": "package.ultimate.ng.chart",
+      "tickets": [251]
+    },
+    {
       "id": "package.ultimate.ng.checkbox",
       "tickets": [113]
     },
@@ -425,6 +509,10 @@
     {
       "id": "package.ultimate.ng.dynamic-dialog",
       "tickets": [122]
+    },
+    {
+      "id": "package.ultimate.ng.editor",
+      "tickets": [255]
     },
     {
       "id": "package.ultimate.ng.fieldset",
@@ -787,6 +875,10 @@
       "tickets": [117]
     },
     {
+      "id": "package.ultimate.react.chart",
+      "tickets": [251]
+    },
+    {
       "id": "package.ultimate.react.checkbox",
       "tickets": [114]
     },
@@ -841,6 +933,10 @@
     {
       "id": "package.ultimate.react.drawer",
       "tickets": [123]
+    },
+    {
+      "id": "package.ultimate.react.editor",
+      "tickets": [255]
     },
     {
       "id": "package.ultimate.react.fieldset",
@@ -939,6 +1035,10 @@
       "tickets": [123]
     },
     {
+      "id": "package.ultimate.react.messages",
+      "tickets": [262]
+    },
+    {
       "id": "package.ultimate.react.meter-group",
       "tickets": [141]
     },
@@ -997,6 +1097,10 @@
     {
       "id": "package.ultimate.react.rating",
       "tickets": [114]
+    },
+    {
+      "id": "package.ultimate.react.ripple",
+      "tickets": [267]
     },
     {
       "id": "package.ultimate.react.scroll-panel",
@@ -1097,6 +1201,10 @@
     {
       "id": "package.ultimate.react-core.base",
       "tickets": [149]
+    },
+    {
+      "id": "package.ultimate.react-core.config",
+      "tickets": [267]
     },
     {
       "id": "package.ultimate.react-core.confirmation",
@@ -1255,6 +1363,14 @@
       "tickets": [146]
     },
     {
+      "id": "package.ultimate.uix-styles.divider",
+      "tickets": [254]
+    },
+    {
+      "id": "package.ultimate.uix-styles.editor",
+      "tickets": [255]
+    },
+    {
       "id": "package.ultimate.uix-styles.root",
       "tickets": [146]
     },
@@ -1269,6 +1385,18 @@
     {
       "id": "package.ultimate.uix-styles.iftalabel",
       "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.imagecompare",
+      "tickets": [258]
+    },
+    {
+      "id": "package.ultimate.uix-styles.inplace",
+      "tickets": [259]
+    },
+    {
+      "id": "package.ultimate.uix-styles.splitter",
+      "tickets": [270]
     },
     {
       "id": "package.ultimate.uix-styles.inputgroup",
@@ -1299,6 +1427,14 @@
       "tickets": [146]
     },
     {
+      "id": "package.ultimate.uix-styles.message",
+      "tickets": [261]
+    },
+    {
+      "id": "package.ultimate.uix-styles.ripple",
+      "tickets": [267]
+    },
+    {
       "id": "package.ultimate.uix-styles.knob",
       "tickets": [146]
     },
@@ -1319,7 +1455,27 @@
       "tickets": [146]
     },
     {
+      "id": "package.ultimate.uix-styles.organizationchart",
+      "tickets": [264]
+    },
+    {
       "id": "package.ultimate.uix-styles.paginator",
+      "tickets": [146]
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressbar",
+      "tickets": [265]
+    },
+    {
+      "id": "package.ultimate.uix-styles.progressspinner",
+      "tickets": [266]
+    },
+    {
+      "id": "package.ultimate.uix-styles.stepper",
+      "tickets": [271]
+    },
+    {
+      "id": "package.ultimate.uix-styles.steps",
       "tickets": [146]
     },
     {
@@ -1439,6 +1595,10 @@
       "tickets": [118]
     },
     {
+      "id": "package.ultimate.vue.chart",
+      "tickets": [251]
+    },
+    {
       "id": "package.ultimate.vue.checkbox",
       "tickets": [115]
     },
@@ -1499,8 +1659,16 @@
       "tickets": [124]
     },
     {
+      "id": "package.ultimate.vue.editor",
+      "tickets": [255]
+    },
+    {
       "id": "package.ultimate.vue.fieldset",
       "tickets": [139]
+    },
+    {
+      "id": "package.ultimate.vue.fluid",
+      "tickets": [256]
     },
     {
       "id": "package.ultimate.vue.file-upload",
@@ -1763,6 +1931,10 @@
       "tickets": [150]
     },
     {
+      "id": "package.ultimate.vue-core.config",
+      "tickets": [267]
+    },
+    {
       "id": "package.ultimate.vue-core.directive",
       "tickets": [150]
     },
@@ -1805,6 +1977,26 @@
     {
       "id": "package.ultimate.vue-core.zindex",
       "tickets": [150]
+    },
+    {
+      "id": "package.ultimate.uix-styles.timeline",
+      "tickets": [275]
+    },
+    {
+      "id": "package.ultimate.uix-styles.scrollpanel",
+      "tickets": [268]
+    },
+    {
+      "id": "package.ultimate.uix-styles.skeleton",
+      "tickets": [269]
+    },
+    {
+      "id": "package.ultimate.uix-styles.terminal",
+      "tickets": [274]
+    },
+    {
+      "id": "package.ultimate.uix-styles.toast",
+      "tickets": [276]
     }
   ]
 }

@@ -21,6 +21,8 @@ frameworks: [ng, react, vue]
 ### ng props
 
 - `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast" (default: "info")
+- `text`: string | undefined
+- `escape`: boolean (default: true)
 - `closable`: boolean (default: false)
 - `icon`: string | undefined
 - `closeIcon`: string | undefined
@@ -39,8 +41,13 @@ frameworks: [ng, react, vue]
 - `closeIcon`: React.ReactNode
 - `life`: number | undefined
 - `closeAriaLabel`: string | undefined (default: "Close")
+- `text`: React.ReactNode
+- `content`: React.ReactNode | ((props: UMessageProps) => React.ReactNode)
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### react events
 
@@ -72,7 +79,7 @@ frameworks: [ng, react, vue]
 <!-- ultimate:generated:start section="accessibility-guidance" -->
 
 Roles: alert
-ARIA attributes: aria-live, aria-label, aria-hidden
+ARIA attributes: aria-live, aria-atomic, aria-label, aria-hidden
 
 <!-- ultimate:generated:end section="accessibility-guidance" -->
 

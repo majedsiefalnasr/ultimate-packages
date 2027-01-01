@@ -2,7 +2,7 @@
 
 Implements live [#110](https://github.com/majedsiefalnasr/ultimate-packages/issues/110)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `07ced02e76e763352e806fc53006976eb0f6259d`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage, not platform closeout, parity or defect-free certification.
 
@@ -12,7 +12,7 @@ Edit `scripts/inventory/angular-text-entry.json`, not generated details. The exi
 pilot pipeline and family-alias resolution are reused unchanged. Scope: input-text,
 textarea, input-mask, input-otp, password, float-label, ifta-label, icon-field and
 input-group under `packages/ng/src`. Each family owns its index, component or directive
-source and style module. `spec.ts` and `stories.ts` files are explicit supporting-file
+source and style module. `spec.ts`, `stories.ts` and `api.mdx` files are explicit supporting-file
 exclusions; every scoped file has an owner or exclusion. `UInputIcon` and
 `UInputGroupAddon` are recorded inside their composition records.
 `input-text` and `textarea` have no `@ultimate/ng/<family>` manifest
@@ -23,7 +23,7 @@ Family aliases (`package.ultimate.ng.<family>`) resolve to the records; none are
 same-ticket pending. Identities owned by other tickets (ng-core base classes,
 overlay, fluid, themes presets, uix-styles inputtext, uix-utils classnames) stay
 explicitly pending with their owning ticket in validation; relationships here do not
-complete those tickets. No dedicated component-metadata record exists for these families.
+complete those tickets. Every family here has a component-metadata record, and each record links it.
 
 Regenerate and validate from a checkout with dependencies, under Node 24.15.0:
 
@@ -36,15 +36,14 @@ pnpm exec prettier --check scripts/inventory/angular-text-entry.json scripts/inv
 
 ## Executed evidence
 
-Executed locally: `node --test scripts/inventory/*.test.mjs` (41 tests, all passed),
-scoped ESLint on the new test and Prettier on the new files, using the main checkout's
-installed tooling because the worktree has no `node_modules`.
+Executed locally in this worktree: `node --test scripts/inventory/angular-text-entry.test.mjs`,
+scoped ESLint on the test file, and Prettier check on the authored files.
 
 ## Product check: unavailable / not run
 
 The bounded Angular suite (`pnpm --filter @ultimate/ng exec ng test ...`, see each
-record's claim) was **not run**: the task limited local load (no `ng test`, build or
-Storybook) and the worktree has no installed dependencies. No product assertions were
+record's claim) was **not run** during this source-only inventory re-read (no `ng test`, build or
+Storybook executed). No product assertions were
 executed, so nothing is claimed about runtime behavior. Spec files present are not pass
 evidence. CI enforcement is recorded as workflow configuration only; no CI run was
 observed. No parity or gap judgment is made.

@@ -35,10 +35,10 @@ test("Angular media and containers reconciles every scoped file and public expor
     .split("\n")
     .sort();
   assert.deepEqual(result.facts.files, tracked);
-  assert.equal(result.facts.files.length, 50);
+  assert.equal(result.facts.files.length, 62);
   assert.equal(result.facts.exports.length, 29);
   assert.equal(input.records.flatMap((r) => r.files).length, 30);
-  assert.equal(input.dispositions.length, 20);
+  assert.equal(input.dispositions.length, 32);
   const manifest = JSON.parse(readFileSync("packages/ng/package.json", "utf8"));
   const rootBarrel = readFileSync("packages/ng/src/index.ts", "utf8");
   for (const family of families) {
@@ -77,7 +77,11 @@ test("owned declarations, templates, styles and observed behavior have authored 
         `${record.id}: ${evidence.contains}`
       );
     assert.ok(record.surface.includes("UBaseComponent"));
-    assert.ok(record.surface.includes("component-metadata"));
+    assert.match(record.surface, /Metadata: [A-Z_]+_METADATA\./, record.id);
+    assert.ok(
+      record.relationships.includes("package.ultimate.component-metadata.records"),
+      record.id
+    );
     assert.ok(record.surface.includes("@ultimate/uix-styles"));
     const verified = record.claims.find((c) => c.state === "verified");
     assert.equal(verified.outcome, "passed");
@@ -111,7 +115,14 @@ test("owned declarations, templates, styles and observed behavior have authored 
       "constructor",
     ],
     image: ["onImageError", "ESCAPE_PRIORITIES.IMAGE", "imageDisplayOrderUid", "0.1", "UFocusTrap"],
-    "image-compare": ["[left]", "[right]", "clipPath", ":dir(rtl)", "no outputs"],
+    "image-compare": [
+      "[left]",
+      "[right]",
+      "--u-imagecompare-scope-x",
+      ":dir(rtl)",
+      "ptm('slider')",
+      "no outputs",
+    ],
     card: ["subheader", "[card-header]", "[card-footer]", "no outputs"],
     panel: ["UButton", "onBeforeToggle", "onAfterToggle", "toggledCollapsed"],
     fieldset: ["legend", "collapsedChange", "aria-controls", "toggledCollapsed"],
@@ -149,8 +160,18 @@ test("local aliases reject same-ticket deferrals and broken references", () => {
     families.map((f) => [`package.ultimate.ng.${f}`, `angular.${f}`]).sort()
   );
   const ownership = JSON.parse(readFileSync(input.ownership.path, "utf8")).ownership;
-  for (const pending of input.pending)
-    assert.ok(!ownership.find((o) => o.id === pending.id).tickets.includes(137));
+  const styles = JSON.parse(readFileSync("scripts/inventory/shared-component-styles.json", "utf8"));
+  for (const pending of input.pending) {
+    const owner = ownership.find((o) => o.id === pending.id);
+    if (owner) assert.ok(!owner.tickets.includes(137), pending.id);
+    else {
+      assert.ok(
+        styles.records.some((r) => r.id === pending.id),
+        pending.id
+      );
+      assert.equal(styles.ownership.ticket, 146);
+    }
+  }
   const deferred = load();
   const alias = deferred.aliases.shift();
   deferred.pending.push({ id: alias.id, batch: "ticket-137", reason: "Invalid local deferral" });

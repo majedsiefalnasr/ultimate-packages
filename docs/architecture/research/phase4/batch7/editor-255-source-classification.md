@@ -1,0 +1,8 @@
+# #255 Editor: source classification (ADR-064)
+
+Compared with the checksum-verified pinned archives `@primeuix/themes@2.0.3` and `@primeuix/styles@2.0.3`.
+
+| Ultimate file                                | Upstream file                                 | Class | Comparison                                                                                                                                                                                                                                                                                   |
+| -------------------------------------------- | --------------------------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/themes/src/presets/aura/editor.ts` | `package/dist/aura/editor/index.mjs` (themes) | COPY  | Sections `toolbar`, `toolbarItem`, `overlay`, `overlayOption`, `content` have the same members and values. Re-serialized with a type and a new doc comment.                                                                                                                                  |
+| `packages/uix-styles/src/editor/index.ts`    | `package/dist/editor/index.mjs` (styles)      | COPY  | The `.p-editor-toolbar` and `.p-editor-content` token declarations (background, border color and radius, text color) are retained under `u-` class names. The Quill `.ql-*` rules are not ported; the remaining rules are Ultimate-authored. Mixed origin, so COPY under the ambiguity rule. |

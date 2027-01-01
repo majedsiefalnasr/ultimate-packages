@@ -46,6 +46,7 @@ const VUE_TSC = join(VUE_DIR, "node_modules", ".bin", "vue-tsc");
 const DIAGNOSTICS = process.argv.includes("--diagnostics");
 const REQUIRED_FIXTURES = ["ValidUsage.vue", "InvalidUsage.vue"];
 const VUE_CORE_DIR = join(PACKAGES_DIR, "vue-core");
+const ROOT_PACKAGE_MANAGER = readManifest(join(PACKAGES_DIR, "..")).packageManager;
 const MANIFEST_PATH = join(
   PACKAGES_DIR,
   "..",
@@ -185,6 +186,7 @@ function writeConsumer(consumerDir, tarballs, vueVersion) {
         name: "ultimate-vue-consumer-types",
         private: true,
         type: "module",
+        ...(ROOT_PACKAGE_MANAGER ? { packageManager: ROOT_PACKAGE_MANAGER } : {}),
         dependencies,
         pnpm: { overrides },
       },

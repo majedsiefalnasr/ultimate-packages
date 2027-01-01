@@ -5,23 +5,56 @@
  * contract. No `@ultimate/uix-styles/divider` entry exists yet, so
  * `css`/`classes` are authored locally (same precedent as `cardStyleModule`).
  */
-const css = /*css*/ `
-.u-divider { display: flex; position: relative; }
-.u-divider-horizontal { width: 100%; margin: 1rem 0; align-items: center; }
-.u-divider-horizontal::before { content: ""; flex: 1 1 0%; border-top: 1px solid var(--u-divider-border-color, #dee2e6); }
-.u-divider-vertical { min-height: 100%; margin: 0 1rem; justify-content: center; }
-.u-divider-vertical::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--u-divider-border-color, #dee2e6); }
-.u-divider-content { padding: 0 0.5rem; z-index: 1; background: var(--u-divider-content-background, #fff); }
-`;
+import { style as css } from "@ultimate/uix-styles/divider";
 
 const classes = {
-  root: (params?: Record<string, unknown>) => [
-    "u-divider u-component",
-    { "u-divider-horizontal": params?.["layout"] !== "vertical" },
-    { "u-divider-vertical": params?.["layout"] === "vertical" },
-  ],
+  root: (params?: Record<string, unknown>) => {
+    const layout = params?.["layout"] === "vertical" ? "vertical" : "horizontal";
+    const type = (params?.["type"] as string | undefined) ?? "solid";
+    const align = params?.["align"] as string | null | undefined;
+    const horizontal = layout === "horizontal";
+    return [
+      "u-divider u-component",
+      `u-divider-${layout}`,
+      `u-divider-${type}`,
+      {
+        "u-divider-left": horizontal && (!align || align === "left"),
+        "u-divider-center": horizontal ? align === "center" : !align || align === "center",
+        "u-divider-right": horizontal && align === "right",
+        "u-divider-top": !horizontal && align === "top",
+        "u-divider-bottom": !horizontal && align === "bottom",
+      },
+    ];
+  },
   content: "u-divider-content",
 };
+
+/** Position of the rule's content: Prime's `inlineStyles.root` as a plain object. */
+export function dividerRootStyle(
+  layout: string | undefined,
+  align: string | null | undefined
+): Record<string, string> | undefined {
+  if (layout === "vertical") {
+    const alignItems =
+      !align || align === "center"
+        ? "center"
+        : align === "top"
+          ? "flex-start"
+          : align === "bottom"
+            ? "flex-end"
+            : null;
+    return alignItems ? { alignItems } : undefined;
+  }
+  const justifyContent =
+    !align || align === "center"
+      ? "center"
+      : align === "left"
+        ? "flex-start"
+        : align === "right"
+          ? "flex-end"
+          : null;
+  return justifyContent ? { justifyContent } : undefined;
+}
 
 /** `useComponentBase`-shaped style module for `UDivider`. */
 export const dividerStyleModule = { css, classes };

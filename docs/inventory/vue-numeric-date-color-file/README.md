@@ -2,7 +2,7 @@
 
 Implements live [#121](https://github.com/majedsiefalnasr/ultimate-packages/issues/121)
 under [#98](https://github.com/majedsiefalnasr/ultimate-packages/issues/98).
-Source revision: `3143b1f248e72addb28087e65a31014466c5969d`.
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`.
 Start at the [generated index](index.md) and [validation](validation.md).
 This is bounded coverage of four families, not platform closeout.
 
@@ -12,14 +12,14 @@ Edit `scripts/inventory/vue-numeric-date-color-file.json`, not generated details
 existing pilot pipeline is reused unchanged. Families: input-number, date-picker,
 color-picker and file-upload. Each record owns its SFC component, its `createBase*`
 factory (a public export) and its style module (color-picker's imports the shared
-`@ultimate/uix-styles/colorpicker` CSS, not linked, as in the choice-range Knob record). Specs and stories are explicit
+`@ultimate/uix-styles/colorpicker` CSS, which its record links). Specs and stories are explicit
 supporting-file exclusions; every other scoped file has an owner.
 
 Root and secondary entries resolve to the same records; #121 family identities are
 aliases, never same-ticket pending entries. Foundation (`vue-core` base and styling,
 plus overlay for the two families that compose `UPortal`; #150), theme presets (#151)
 and the `vue.progress-bar` record that file-upload imports (#142) remain explicitly
-pending. No `component-metadata` record exists for these families, so none is linked.
+pending. Every family here has a component-metadata record, and each record links it.
 Aura registry keys exist for all four families and differ from the hyphenated
 names: `inputnumber`, `datepicker`, `colorpicker` and `fileupload`, which are also the
 registered style names.
@@ -42,19 +42,19 @@ pnpm exec prettier --check scripts/inventory/vue-numeric-date-color-file.json sc
 
 ## Executed product evidence
 
-**Not run.** The bounded product check
+Source revision: `f3918c3b79710309009e0d41bd13a1939765031d`. Node 24.15.0 was used. The bounded product check below passed with the repository default Vitest config: four files and 56 tests.
 
 ```sh
-pnpm --filter @ultimate/vue exec vitest run src/input-number/ src/date-picker/ src/color-picker/ src/file-upload/
+NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/input-number/ src/date-picker/ src/color-picker/ src/file-upload/ --maxWorkers=1 --no-file-parallelism
 ```
 
-was not executed: the task forbade vitest, builds, Storybook and installs to limit
-local load. Only the inventory Node tests ran. No browser rendering, build,
-publication or accessibility testing was done.
+Existing workspace package `dist` outputs (newer than every non-spec source file) were used; no build was run for this pass. The run does not verify visual CSS or browser layout. See [product-run.json](product-run.json) for the matching recorded run. No remote CI run was observed.
 
 `.github/workflows/ci.yml` has a conditional root `pnpm run test` step when scope
 is not docs; this is configuration evidence only, not observed CI execution.
-The root `test:scripts` glob does not include inventory tests.
+The scoped inventory Node tests run in the separate CI step "Inventory tests"
+(`node --test scripts/inventory/*.test.mjs`, if `!cancelled()`), not through
+`test:scripts`.
 
 ## Local review
 

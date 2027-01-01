@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: vue-feedback; source revision: fdd42818185ed77ae0c025f732310672581c1cea
+Scope: vue-feedback; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 
@@ -19,3 +19,12 @@ package.ultimate.vue-core.motion: ticket-150: Detailed inventory remains owned b
 package.ultimate.vue-core.overlay: ticket-150: Detailed inventory remains owned by [#150](https://github.com/majedsiefalnasr/ultimate-packages/issues/150). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
 package.ultimate.vue-core.styling: ticket-150: Detailed inventory remains owned by [#150](https://github.com/majedsiefalnasr/ultimate-packages/issues/150). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
 package.ultimate.vue-core.zindex: ticket-150: Detailed inventory remains owned by [#150](https://github.com/majedsiefalnasr/ultimate-packages/issues/150). Reconciled identity: [package index](../packages/packages.md); source relationship is described here, not external-ticket completion.
+uixstyles.progressbar: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.progressspinner: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.skeleton: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.terminal: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.inplace: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+uixstyles.ripple: ticket-146: Identity reconciled against package-coverage ownership; detailed external foundation/theme/metadata inventory belongs to its separate batch, not fabricated here.
+package.ultimate.uix-utils.eventbus: ticket-144: Direct dependency used by terminal implementation.
+vuecore.config: ticket-150: Direct dependency used by ripple implementation.
+package.ultimate.vue.button: ticket-109: Direct dependency used by scroll-top implementation.

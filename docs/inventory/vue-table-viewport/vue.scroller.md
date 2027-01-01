@@ -6,11 +6,11 @@ Framework: vue; availability: public
 
 ## Authored interpretation
 
-Render a vertical window over items with optional lazy-load notifications and a content slot.
+Render a window over items or a grid with lazy-load notifications and slots.
 
 ## Framework surface
 
-Each is an Options API SFC extending its exported base factory, which extends createBaseComponent from @ultimate/vue-core; mounted registers its component style and cx resolves its local class map. Source-only style module is not re-exported by the family barrel. No plugin, directive or composable is exported by the family entry. UScroller and createBaseScroller; source-only scrollerStyleModule. The base declares items (empty array), itemSize (0), numToleratedItems (null); the SFC adds disabled, loading and lazy (false) and emits lazy-load. It measures vertical viewport height on mount, observes resize with ResizeObserver and disconnects on unmount; itemSize and items changes recompute the window. calculateNumItemsInViewport and calculateLast come from @ultimate/uix-data; default overscan is ceil(viewport/2), with last clamped to live items length. visibleItems contains {index,value} for the window, or all items when disabled; disabled does not disable scroll processing. The content slot receives items, getItemOptions, itemSize and loading; default rows are interpolated and positioned absolutely at index*itemSize within a content element of items.length*itemSize height. onScroll computes first from scrollTop/(itemSize||1); when first changes, lazy mode emits {first,last} asynchronously via Promise, not on initial mount. Instance methods include scrollTo(options), scrollToIndex(index, behavior='auto'), getItemOptions(index) returning {index,count,first,last,even,odd}, getLast(last=0,isCols=false), recompute and onScroll. getLast uses the same item length for either isCols branch. scrollerStyleModule imports @ultimate/uix-styles/virtualscroller and defines local u-scroller CSS and class names.
+Each is an Options API SFC extending its exported base factory, which extends createBaseComponent from @ultimate/vue-core; mounted registers its component style and cx resolves its local class map. Source-only style module is not re-exported by the family barrel. No plugin, directive or composable is exported by the family entry. UScroller and createBaseScroller; source-only scrollerStyleModule. The base declares items (empty array), itemSize (0; number or [row, column]), orientation ('vertical', 'horizontal' or 'both'), columns (null; horizontal axis in both mode), numToleratedItems (null), scrollHeight, scrollWidth, step (0), delay (0), resizeDelay (10), showLoader (false), loaderDisabled (false), showSpacer (true), appendOnly (false), inline (false), autoSize (false), tabindex (0) and trackBy; the SFC adds disabled (false), lazy (false) and loading (undefined). It measures the root on mount, observes resize with ResizeObserver (debounced by resizeDelay after the first measurement) and disconnects on unmount; items, itemSize, numToleratedItems, orientation and columns changes recompute the window. calculateNumItemsInViewport, calculateLast, resolveItemSize, calculateContentTranslate, calculateLazyRange and calculateScrollInViewPosition come from @ultimate/uix-data; default overscan is ceil(viewport/2), and getLast(last=0, isCols=false) clamps to the items length, or to the column count when isCols is true. visibleItems holds {index,value} for the window, or all items when disabled or when horizontal with columns; disabled does not stop scroll processing. Emits lazy-load, scroll and scroll-index-change. Slots are content, loader and loadingicon; the content slot receives items, getItemOptions, getLoaderOptions, itemSize, loading, columns, contentStyle, spacerStyle, vertical, horizontal and both, and default rows are interpolated. With delay above 0, scroll processing is debounced. first is floor(scrollTop/(row size||1)) and the column index likewise from scrollLeft. In lazy mode lazy-load {first,last} is emitted asynchronously via Promise on mount and again only when the step-adjusted range changes; step batches ranges into pages. The loader overlay renders only when showLoader is set, loaderDisabled is not, and loading (or the debounced scroll state) is true. The content is translated by calculateContentTranslate and an optional spacer carries the total scroll size. The root sets tabindex, aria-busy while loading and data-first/data-last/data-num-items-in-viewport, and forwards non-class attributes and class through ptmi. Methods include scrollTo(options), scrollToIndex(index, behavior='auto'), scrollInView(index, 'to-start'|'to-end', behavior) which always aligns the item to that viewport edge (ADR-118), getRenderedRange returning first, last and viewport, getItemOptions(index) returning {index,count,first,last,even,odd}, getLast, recompute and onScroll. Pass-through sections are root, content, item, row, spacer, loader and loadingIcon; pt, ptOptions, unstyled and dt apply. scrollerStyleModule uses the @ultimate/uix-styles/virtualscroller stylesheet unchanged and declares only the u-scroller class resolvers. Metadata: SCROLLER_METADATA.
 
 ## Public exports
 
@@ -35,9 +35,11 @@ packages/vue/src/index.ts: export * from "./scroller";
 packages/vue/package.json: "./scroller": {
 packages/vue/src/scroller/Scroller.vue: new ResizeObserver(
 packages/vue/src/scroller/Scroller.vue: Promise.resolve().then(() => {
-packages/vue/src/scroller/Scroller.vue: this.$emit("lazy-load", { first, last });
+packages/vue/src/scroller/Scroller.vue: this.$emit("lazy-load", range);
 packages/vue/src/scroller/Scroller.vue: :get-item-options="getItemOptions"
 packages/vue/src/scroller/Scroller.vue: return this.items.map((value, index) => ({ index, value }));
+packages/vue/src/scroller/Scroller.vue: this.emitLazyLoad(this.activeFirst, this.activeLast, true);
+packages/vue/src/scroller/scroller-style.ts: const css = virtualscrollerStyle;
 ```
 
 ## Relationships
@@ -62,15 +64,15 @@ package.ultimate.uix-styles.virtualscroller (pending cross-batch)
     "state": "verified",
     "behavior": "The bounded existing Vue table, paginator and scroller specs passed together in the documented local run.",
     "run": "docs/inventory/vue-table-viewport/product-run.json",
-    "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/vue exec vitest run src/table/ src/paginator/ src/scroller/ --config /tmp/vitest-vue133.config.mjs --maxWorkers=1 --no-file-parallelism",
-    "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+    "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/table/ src/paginator/ src/scroller/ --maxWorkers=1 --no-file-parallelism",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Test Files  3 passed (3)\nTests  97 passed (97)",
-    "limitations": "Temporary external config uses the Vue plugin and jsdom with css.postcss.plugins=[] to bypass the host ancestor PostCSS config; CSS processing and visuals are not verified. Prerequisite workspace builds were run. A single local run at the source revision; not a remote CI run."
+    "output": "Test Files  3 passed (3)\nTests  109 passed (109)",
+    "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. CSS processing, visuals and browser layout are not verified; not a remote CI run."
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests are not included in test:scripts.",
+    "behavior": "Configured conditional non-docs CI Test step runs root pnpm run test, which invokes the Vue test script; this describes workflow configuration, not a successful run or branch protection. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on scope != docs and !cancelled(); earlier steps can prevent execution. No remote CI run observed."
   }

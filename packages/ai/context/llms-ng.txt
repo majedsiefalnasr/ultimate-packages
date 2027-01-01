@@ -100,6 +100,7 @@ A mask that blocks interaction with a region, or the whole screen, while it is b
 - `autoZIndex`: boolean
 - `baseZIndex`: number
 - `fullScreen`: boolean
+- `target`: UBlockableUI | null | undefined
 - event `onBlocked` (output)
 - event `onUnblocked` (output)
 ### Accessibility
@@ -177,6 +178,23 @@ A dropdown that picks one value from nested option groups shown as cascading lis
 - event `onBlurEmit` (output)
 ### Accessibility
 Roles: combobox, tree, treeitem, button
+
+## Chart
+Category: Data
+A Chart.js wrapper that draws a chart into a labelled canvas. chart.js is an optional peer dependency imported lazily; the chart is recreated when type, data, options or plugins change.
+### ng API
+- `type`: string | undefined
+- `data`: unknown
+- `options`: unknown
+- `plugins`: unknown[]
+- `width`: string | undefined
+- `height`: string | undefined
+- `responsive`: boolean
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- event `onDataSelect` (output)
+### Accessibility
+Roles: img
 
 ## Checkbox
 Category: Form
@@ -276,6 +294,8 @@ Roles: menu, menuitem, separator
 ## DataScroller
 Category: Data
 A list that loads more rows as the user scrolls, in the page or in its own container.
+### Accessibility
+Roles: list, listitem
 
 ## DataView
 Category: Data
@@ -352,6 +372,8 @@ Category: Misc
 A separator line, horizontal or vertical, with optional inline content.
 ### ng API
 - `layout`: "horizontal" | "vertical"
+- `type`: "solid" | "dashed" | "dotted"
+- `align`: "left" | "center" | "right" | "top" | "bottom" | undefined
 ### Accessibility
 Roles: separator
 
@@ -387,6 +409,23 @@ Roles: complementary
 Category: Overlay
 A host that renders dialogs opened at runtime through the dialog service.
 ### ng API
+
+## Editor
+Category: Form
+A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline URL input bar (no window.prompt), and Prime-compatible formatting controls. Migrating from Prime: `modules`/`formats` are replaced by `extensions` (a same-named extension replaces the default), `getQuill()` by `getEditor()`, text-change events carry no `delta`, and Quill formula/video embeds are not supported. Data images are kept only with `Image.configure({ allowBase64: true })`. Links are limited to http, https, mailto and relative URLs, including in loaded and pasted content, so other schemes (for example `tel:`) are dropped. Editor is not an HTML sanitizer: sanitize untrusted HTML in the consuming application.
+### ng API
+- `readonly`: boolean
+- `placeholder`: string | undefined
+- `showHeader`: boolean
+- `toolbarLabel`: string
+- `editorLabel`: string
+- `extensions`: AnyExtension[] | undefined
+- `editorStyle`: Record<string, string | number> | null | undefined
+- event `onInit` (output)
+- event `onTextChange` (output)
+- event `onSelectionChange` (output)
+### Accessibility
+Roles: toolbar, textbox, alert
 
 ## Fieldset
 Category: Container
@@ -438,6 +477,12 @@ Category: Container
 A wrapper that makes the form controls inside it fill the available width.
 ### ng API
 
+## FocusTrap
+Category: Misc
+Keeps keyboard focus inside a container by wrapping Tab navigation at its boundaries and redirecting outside focus back in. An attribute directive in Angular and Vue; a wrapper component in React.
+### ng API
+- `uFocusTrapDisabled`: boolean
+
 ## Galleria
 Category: Media
 An item viewer with thumbnails, previous and next buttons, autoplay and an optional full-screen overlay.
@@ -481,7 +526,7 @@ Roles: dialog
 
 ## ImageCompare
 Category: Media
-Two images stacked with a slider that reveals more of one or the other.
+Two images stacked with a slider that reveals more of one or the other, with direction-aware clipping.
 ### ng API
 - `tabindex`: number | undefined
 - `ariaLabelledby`: string | undefined
@@ -683,12 +728,20 @@ Category: Misc
 An inline message with a severity, an optional icon and an optional close button.
 ### ng API
 - `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast"
+- `text`: string | undefined
+- `escape`: boolean
 - `closable`: boolean
 - `icon`: string | undefined
 - `closeIcon`: string | undefined
 - `life`: number | undefined
 - `closeAriaLabel`: string
 - event `onClose` (output)
+### Accessibility
+Roles: alert
+
+## Messages
+Category: Misc
+An in-flow multi-notice container for React with an imperative ref API (show, replace, remove, clear, getElement), per-message severity/summary/detail/custom content, timers, transitions, and pass-through support.
 ### Accessibility
 Roles: alert
 
@@ -700,6 +753,8 @@ A bar that shows several values as proportions of a total, horizontally or verti
 - `min`: number
 - `max`: number
 - `orientation`: "horizontal" | "vertical"
+- `labelPosition`: "start" | "end"
+- `labelOrientation`: "horizontal" | "vertical"
 ### Accessibility
 Roles: meter
 
@@ -873,10 +928,12 @@ Roles: dialog
 Category: Misc
 A horizontal bar showing a determinate percentage or an indeterminate busy state.
 ### ng API
-- `value`: number
+- `value`: number | null | undefined
 - `showValue`: boolean
 - `unit`: string
 - `mode`: "determinate" | "indeterminate"
+- `color`: string | undefined
+- `valueStyleClass`: string | undefined
 ### Accessibility
 Roles: progressbar
 
@@ -931,7 +988,7 @@ Roles: radio, group
 
 ## Ripple
 Category: Misc
-A directive that adds a ripple effect to an element on pointer press.
+A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
 ### ng API
 
 ## ScrollPanel
@@ -956,15 +1013,35 @@ A floating button that appears after the user scrolls and scrolls back to the to
 
 ## Scroller
 Category: Data
-A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
+A virtual-scroll windowing component that renders only the items currently within (plus a tolerated buffer around) the visible viewport, supporting vertical, horizontal and two-axis scrolling, lazy loading, custom loaders, and programmatic scroll positioning.
 ### ng API
 - `items`: unknown[]
-- `itemSize`: number
+- `itemSize`: number | number[]
 - `numToleratedItems`: number | undefined
 - `loading`: boolean | undefined
 - `disabled`: boolean
 - `lazy`: boolean
+- `id`: string | undefined
+- `style`: Record<string, unknown> | undefined
+- `styleClass`: string | undefined
+- `scrollHeight`: string | undefined
+- `scrollWidth`: string | undefined
+- `orientation`: 'vertical' | 'horizontal' | 'both'
+- `columns`: unknown[] | undefined
+- `delay`: number
+- `resizeDelay`: number
+- `loaderDisabled`: boolean
+- `showLoader`: boolean
+- `showSpacer`: boolean
+- `step`: number
+- `appendOnly`: boolean
+- `inline`: boolean
+- `autoSize`: boolean
+- `tabindex`: number | undefined
+- `trackBy`: (index: number, item: unknown) => unknown
 - event `onLazyLoad` (output)
+- event `onScroll` (output)
+- event `onScrollIndexChange` (output)
 
 ## Select
 Category: Form
@@ -1078,6 +1155,11 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: "horizontal" | "vertical"
 - `gutterSize`: number
 - `step`: number
+- `panelSizes`: number[]
+- `panelStyle`: Record<string, unknown> | null
+- `panelStyleClass`: string
+- `stateKey`: string | null
+- `stateStorage`: "session" | "local"
 - event `onResizeStart` (output)
 - event `onResizeEnd` (output)
 ### Accessibility
@@ -1089,6 +1171,7 @@ A step sequence in which one step at a time is active and shows its panel.
 ### ng API
 - `value`: number | undefined
 - `linear`: boolean
+- `motionOptions`: MotionOptions | undefined
 ### Accessibility
 Roles: tablist, tab, tabpanel, presentation
 
@@ -1096,9 +1179,11 @@ Roles: tablist, tab, tabpanel, presentation
 Category: Navigation
 A row of numbered steps that shows progress through a sequence of menu items.
 ### ng API
-- `model`: UMenuItem[]
+- `model`: UStepsItem[]
 - `activeIndex`: number
 - `readonly`: boolean
+- `styleClass`: string | undefined
+- `style`: Record<string, string> | null | undefined
 - event `onSelect` (output)
 ### Accessibility
 
@@ -1117,6 +1202,7 @@ A directive that toggles CSS classes on a target element when its host is clicke
 - `hideOnOutsideClick`: boolean
 - `hideOnEscape`: boolean
 - `hideOnResize`: boolean
+- `resizeSelector`: string | undefined
 
 ## Table
 Category: Data
@@ -1192,6 +1278,7 @@ A command-line style surface that shows a prompt and the responses to entered co
 ### ng API
 - `welcomeMessage`: string | undefined
 - `prompt`: string
+- `autofocus`: boolean
 ### Accessibility
 
 ## Textarea
@@ -1223,7 +1310,7 @@ Category: Data
 A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
 ### ng API
 - `value`: T[]
-- `align`: "left" | "right" | "top" | "bottom"
+- `align`: "left" | "right" | "top" | "bottom" | "alternate"
 - `layout`: "vertical" | "horizontal"
 
 ## Toast
@@ -1233,6 +1320,12 @@ Stacked notification messages that appear in a screen corner and close after a d
 - `key`: string | undefined
 - `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center"
 - `life`: number
+- `baseZIndex`: number
+- `autoZIndex`: boolean
+- `breakpoints`: Record<string, Record<string, string>> | undefined
+- `preventOpenDuplicates`: boolean
+- `preventDuplicates`: boolean
+- `motionOptions`: MotionOptions | undefined
 ### Accessibility
 Roles: alert
 
@@ -1276,8 +1369,18 @@ Roles: toolbar
 Category: Overlay
 Shows advisory content next to a host/target element on hover or focus. An attribute directive in Angular and Vue; a target-based component in React.
 ### ng API
-- `uTooltip`: string | undefined
+- `uTooltip`: string | TemplateRef<unknown> | undefined
 - `uTooltipPosition`: "top" | "bottom" | "left" | "right"
+- `uTooltipEvent`: "hover" | "focus" | "both"
+- `uTooltipShowDelay`: number
+- `uTooltipHideDelay`: number
+- `uTooltipEscape`: boolean
+- `uTooltipAutoHide`: boolean
+- `uTooltipHideOnEscape`: boolean
+- `uTooltipAppendTo`: "body" | "target" | HTMLElement
+- `uTooltipZIndex`: "auto" | number
+- `uTooltipFitContent`: boolean
+- `uTooltipShowOnEllipsis`: boolean
 - `uTooltipDisabled`: boolean
 
 ## TriStateCheckbox

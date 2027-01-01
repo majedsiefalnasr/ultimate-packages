@@ -96,27 +96,33 @@ Re-baselined row (`react-core`), measured 2026-11-26 against commit `8bc56f06` (
 
 Re-baselined rows (`ng-core`, `react-core`), measured 2026-12-11 against commit `6834abe0` (`develop` after PR #245, Node v24.15.0, pnpm 9.6.0) via `pnpm run build && pnpm run size:measure`: `ng-core` gzip went from 19.18 KB to 20.04 KB (+4.5%), and `react-core` from 7.65 KB to 7.82 KB (+2.2%). PR #245's bundle-size check used its merge base (`85b05bdc`), which recorded 16.53 KB for `ng-core` and 6.76 KB for `react-core`. The CI log reported increases of 21.3% and 15.6% against those values.
 
+Re-baselined row (`react`), measured 2026-12-28 against ticket base `8ba2d301` (`feat/gap-l0b`, Node v24.15.0, pnpm 9.6.0) via `pnpm run build && pnpm run size:measure`: `react` gzip went from 102.43 KB (`05fa901b`) to 117.07 KB (+14.3%), from L0b components merged before #268. Ticket #268 itself adds 1.17 KB (118.24 KB at its HEAD, +1.0%), within the 15% gate. The 15% gate was exceeded only because the old baseline predated the L0b work; the baseline is re-set to the ticket base.
+
+Re-baselined rows (`component-metadata`, `react`), measured 2026-12-22 against commit `05fa901b` (Node v24.15.0, pnpm 9.6.0) via `pnpm run build && pnpm run size:measure`: `component-metadata` gzip went from 10.03 KB to 38.97 KB as Stage 2 component records were added, and `react` from 87.16 KB to 102.43 KB as L0b components were added. These measurements record the integrated L0b state before the next ticket cycle.
+
+Re-baselined 2027-01-01 against commit `f3918c3b` (`feat/gap-l0b`, Node v24.15.0, pnpm 9.6.0) via `pnpm run build && pnpm run size:measure`, refreshing the Phase 10 table to the integrated L0b state (#327). The growth below is accepted. Against `origin/develop` four gzip entries exceed the 15% gate: `component-metadata` (10.03 KB → 43.54 KB, +334.1%; metadata records added for every component, #289), `react` (87.16 KB → 125.52 KB, +44.0%) and `vue` (132.3 KB → 163.03 KB, +23.2%; L0b components), and `uix-data` (0.34 KB → 0.80 KB, +135.5%; VirtualScroller work, #278, on a very small entry). `ng` drops from 202.86 KB to 67.58 KB (-66.7%) because the old value was recorded before the barrel started re-exporting secondary entries by package specifier (GAP-081, `28e0212e`) and was not refreshed then; this column measures only the barrel file. `uix-motion` and `uix-styled` are unchanged.
+
 ### Package size
 
 | Package                     | dist/ size | dist/ file count | index.mjs gzip size |
 | --------------------------- | ---------- | ---------------- | ------------------- |
-| packages/ai                 | 162.7 KB   | 12               | 3.35 KB             |
-| packages/cli                | 84.0 KB    | 5                | 0.05 KB             |
-| packages/component-metadata | 214.4 KB   | 3                | 10.03 KB            |
-| packages/component-schema   | 29.3 KB    | 3                | 2.37 KB             |
-| packages/mcp                | 93.0 KB    | 5                | 2.97 KB             |
-| packages/ng-core            | 234.9 KB   | 6                | 20.04 KB            |
-| packages/ng                 | 5281.3 KB  | 286              | 202.86 KB           |
-| packages/react-core         | 92.7 KB    | 3                | 7.82 KB             |
-| packages/react              | 3390.8 KB  | 439              | 87.16 KB            |
-| packages/themes             | 482.9 KB   | 3                | 13.55 KB            |
-| packages/uix-data           | 7.0 KB     | 3                | 0.34 KB             |
+| packages/ai                 | 137.4 KB   | 7                | 3.35 KB             |
+| packages/cli                | 100.5 KB   | 6                | 0.05 KB             |
+| packages/component-metadata | 1226.8 KB  | 3                | 43.54 KB            |
+| packages/component-schema   | 30.3 KB    | 3                | 2.43 KB             |
+| packages/mcp                | 95.9 KB    | 6                | 3.07 KB             |
+| packages/ng-core            | 241.9 KB   | 6                | 20.46 KB            |
+| packages/ng                 | 3883.7 KB  | 294              | 67.58 KB            |
+| packages/react-core         | 99.1 KB    | 3                | 8.22 KB             |
+| packages/react              | 4661.4 KB  | 473              | 125.52 KB           |
+| packages/themes             | 503.6 KB   | 3                | 13.85 KB            |
+| packages/uix-data           | 13.6 KB    | 3                | 0.80 KB             |
 | packages/uix-motion         | 32.8 KB    | 3                | 2.06 KB             |
 | packages/uix-styled         | 151.0 KB   | 3                | 10.28 KB            |
-| packages/uix-styles         | 195.7 KB   | 33               | 0.65 KB             |
-| packages/uix-utils          | 397.4 KB   | 30               | 14.16 KB            |
-| packages/vue-core           | 149.0 KB   | 3                | 10.48 KB            |
-| packages/vue                | 5282.9 KB  | 575              | 132.30 KB           |
+| packages/uix-styles         | 505.6 KB   | 182              | 0.60 KB             |
+| packages/uix-utils          | 421.4 KB   | 30               | 14.97 KB            |
+| packages/vue-core           | 154.0 KB   | 3                | 10.81 KB            |
+| packages/vue                | 7456.2 KB  | 604              | 163.03 KB           |
 
 ### Coverage
 

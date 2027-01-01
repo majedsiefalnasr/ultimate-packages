@@ -11,7 +11,7 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * - Angular declares two string inputs, `header` and `subheader`; the header and
  *   footer are also projected templates, which the schema does not model.
  * - React declares `header`, `title`, `subTitle` and `footer` as nodes, plus
- *   `children`, `className`, `pt` and `ptOptions`.
+ *   `children`, `className`, `unstyled`, `pt` and `ptOptions`.
  * - Vue declares no props and no `emits`: every section is a named slot.
  * - No framework declares an event.
  *
@@ -42,12 +42,29 @@ export const CARD_METADATA: ComponentMetadata = {
     },
     react: {
       props: [
-        { name: "header", type: "React.ReactNode", required: false },
-        { name: "title", type: "React.ReactNode", required: false },
-        { name: "subTitle", type: "React.ReactNode", required: false },
-        { name: "footer", type: "React.ReactNode", required: false },
+        {
+          name: "header",
+          type: "React.ReactNode | ((props: UCardProps) => React.ReactNode)",
+          required: false,
+        },
+        {
+          name: "title",
+          type: "React.ReactNode | ((props: UCardProps) => React.ReactNode)",
+          required: false,
+        },
+        {
+          name: "subTitle",
+          type: "React.ReactNode | ((props: UCardProps) => React.ReactNode)",
+          required: false,
+        },
+        {
+          name: "footer",
+          type: "React.ReactNode | ((props: UCardProps) => React.ReactNode)",
+          required: false,
+        },
         { name: "children", type: "React.ReactNode", required: false },
         { name: "className", type: "string | undefined", required: false },
+        { name: "unstyled", type: "boolean | undefined", required: false },
         { name: "pt", type: "PassThrough | undefined", required: false },
         { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
       ],

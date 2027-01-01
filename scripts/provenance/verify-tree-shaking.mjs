@@ -64,6 +64,19 @@ const alias = {
   "@ultimate/uix-styles/tooltip": distEntry("uix-styles", "tooltip/index.mjs"),
   "@ultimate/uix-styles/dialog": distEntry("uix-styles", "dialog/index.mjs"),
   "@ultimate/uix-styles/menu": distEntry("uix-styles", "menu/index.mjs"),
+  "@ultimate/uix-styles/message": distEntry("uix-styles", "message/index.mjs"),
+  "@ultimate/uix-styles/stepper": distEntry("uix-styles", "stepper/index.mjs"),
+  "@ultimate/uix-styles/timeline": distEntry("uix-styles", "timeline/index.mjs"),
+  "@ultimate/uix-styles/progressspinner": distEntry("uix-styles", "progressspinner/index.mjs"),
+  "@ultimate/uix-styles/imagecompare": distEntry("uix-styles", "imagecompare/index.mjs"),
+  "@ultimate/uix-styles/inplace": distEntry("uix-styles", "inplace/index.mjs"),
+  "@ultimate/uix-styles/toast": distEntry("uix-styles", "toast/index.mjs"),
+  "@ultimate/uix-styles/progressbar": distEntry("uix-styles", "progressbar/index.mjs"),
+  "@ultimate/uix-styles/scrollpanel": distEntry("uix-styles", "scrollpanel/index.mjs"),
+  "@ultimate/uix-styles/terminal": distEntry("uix-styles", "terminal/index.mjs"),
+  "@ultimate/uix-styles/steps": distEntry("uix-styles", "steps/index.mjs"),
+  "@ultimate/uix-styles/skeleton": distEntry("uix-styles", "skeleton/index.mjs"),
+  "@ultimate/uix-styles/splitter": distEntry("uix-styles", "splitter/index.mjs"),
 };
 
 const workDir = mkdtempSync(join(tmpdir(), "verify-tree-shaking-"));

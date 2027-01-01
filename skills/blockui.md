@@ -24,6 +24,7 @@ frameworks: [ng, react, vue]
 - `autoZIndex`: boolean (default: true)
 - `baseZIndex`: number (default: 0)
 - `fullScreen`: boolean (default: false)
+- `target`: UBlockableUI | null | undefined
 
 ### ng events
 
@@ -37,8 +38,10 @@ frameworks: [ng, react, vue]
 - `baseZIndex`: number | undefined (default: 0)
 - `fullScreen`: boolean | undefined (default: false)
 - `children`: React.ReactNode
-- `className`: string | undefined
-- `style`: React.CSSProperties | undefined
+- `template`: React.ReactNode | ((props: UBlockUIProps) => React.ReactNode) | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### react events
 

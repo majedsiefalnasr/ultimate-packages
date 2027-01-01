@@ -171,7 +171,7 @@
     "originalPath": "components/lib/focustrap/FocusTrap.js",
     "ultimateDestination": "packages/react-core/src/focus-trap/focus-trap.tsx",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream mechanism: hidden sentinel-span pair bracketing children, onFocus handlers on each sentinel redirect real DOM focus back into the trapped region via getFirstFocusableElement/getLastFocusableElement lookups. Reuses @ultimate/uix-utils's already-built getFirstFocusableElement/getLastFocusableElement (already consumed today by Angular's UFocusTrap/UAutoFocus) rather than reimplementing focusable-element lookup. Materially different mechanism than Angular's UFocusTrap (keydown Tab/Shift+Tab interception) — intentional, per spec §14. Simplified relative to verified source: does not distinguish forward-vs-backward cycling direction via relatedTarget, since the Phase 3 proof set's only consumer (UDialog) is a single-level, non-nested trap. No test file exists for FocusTrap in PrimeReact 10.9.9 (verified absent) — this test suite is entirely Ultimate-authored."
+    "modificationDescription": "Verified upstream mechanism: hidden sentinel-span pair bracketing children, onFocus handlers on each sentinel redirect real DOM focus back into the trapped region via getFirstFocusableElement/getLastFocusableElement lookups. Reuses @ultimate/uix-utils's already-built getFirstFocusableElement/getLastFocusableElement (already consumed today by Angular's UFocusTrap/UAutoFocus) rather than reimplementing focusable-element lookup. Materially different mechanism than Angular's UFocusTrap (keydown Tab/Shift+Tab interception) — intentional, per spec §14. Updated in #257 to redirect using relatedTarget, support both firstFocusableSelector and lastFocusableSelector (fixing PrimeReact's omission of lastFocusableSelector), add tabIndex (default 0), and expose { props, getInk, getTarget } via forwardRef/useImperativeHandle. No test file exists for FocusTrap in PrimeReact 10.9.9 (verified absent) — this test suite is entirely Ultimate-authored."
   },
   {
     "originalPath": "n/a",
@@ -328,5 +328,23 @@
     "ultimateDestination": "packages/react-core/src/icons/render-icon.tsx",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "Source class REFERENCE (ADR-064). Covers what Checkbox and Rating need from PrimeReact 10.9.9 `IconUtils.getJSXIcon`: a class string becomes a `span`, a function receives the icon props, and an element is cloned with them. Moved from the React Rating component for #195 (ADR-106)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/react-core/src/config/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel export for React UltimateConfig context (#267)."
+  },
+  {
+    "originalPath": "components/lib/api/PrimeReactContext.js",
+    "ultimateDestination": "packages/react-core/src/config/ultimate-config.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), PrimeReact 10.9.9. Compared context/provider ripple default false; Ultimate uses typed context defaults and memoized partial value, not upstream multi-field state/effects (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "components/lib/api/PrimeReact.js",
+    "ultimateDestination": "packages/react-core/src/config/ultimate-config.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), PrimeReact 10.9.9. Compared static ripple = false default; Ultimate uses context rather than static mutable class configuration (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   }
 ]

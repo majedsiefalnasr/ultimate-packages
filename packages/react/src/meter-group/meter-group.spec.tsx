@@ -4,14 +4,14 @@ import { render, screen } from "@testing-library/react";
 import { UMeterGroup, type UMeterItem } from "./meter-group";
 
 describe("UMeterGroup", () => {
-  it("renders one meter segment per non-zero value item", () => {
+  it("renders one meter segment per item including zero values", () => {
     const value: UMeterItem[] = [
       { label: "A", value: 30, color: "red" },
       { label: "B", value: 20, color: "blue" },
       { label: "C", value: 0, color: "green" },
     ];
     const { container } = render(<UMeterGroup value={value} />);
-    expect(container.querySelectorAll(".u-meter-group-meter").length).toBe(2);
+    expect(container.querySelectorAll(".u-meter-group-meter").length).toBe(3);
   });
 
   it("computes segment widths proportional to min/max range", () => {

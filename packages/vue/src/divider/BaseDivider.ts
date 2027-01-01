@@ -10,6 +10,8 @@ export function createBaseDivider() {
     extends: createBaseComponent({ componentName: "divider", styleModule: dividerStyleModule }),
     props: {
       layout: { type: String, default: "horizontal" },
+      type: { type: String, default: "solid" },
+      align: { type: String, default: null },
     },
   });
 }

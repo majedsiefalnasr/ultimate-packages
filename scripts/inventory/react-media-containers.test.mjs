@@ -36,12 +36,12 @@ test("React media and containers reconciles every scoped file and actual public 
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 45);
-  assert.equal(new Set(accounted).size, 45);
-  assert.equal(input.dispositions.length, 18);
+  assert.equal(listed.length, 56);
+  assert.equal(new Set(accounted).size, 56);
+  assert.equal(input.dispositions.length, 29);
   assert.equal(input.records.length, 9);
-  assert.equal(input.records.flatMap((r) => r.exports).length, 44);
-  assert.equal(new Set(input.records.flatMap((r) => r.exports)).size, 44);
+  assert.equal(input.records.flatMap((r) => r.exports).length, 48);
+  assert.equal(new Set(input.records.flatMap((r) => r.exports)).size, 48);
   const manifest = JSON.parse(read("packages/react/package.json"));
   for (const family of families) {
     assert.ok(read("packages/react/src/index.ts").includes(`export * from "./${family}";`));
@@ -87,7 +87,7 @@ test("owned declarations, public types and source-only composition receive inter
     panel: ["UButton", "#108", "showHeader"],
     fieldset: ["NumpadEnter", "aria-labelledby", "Non-toggleable"],
     splitter: ["USplitterPanelConfig", "USplitterResizeEvent", "40ms"],
-    divider: ["children != null", "aria-orientation", "solid"],
+    divider: ["content div is always rendered", "aria-orientation", "solid"],
     "scroll-panel": ["UScrollPanelHandle", "contentId", "does not reschedule"],
   }))
     for (const term of terms)

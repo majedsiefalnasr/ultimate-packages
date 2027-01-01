@@ -104,6 +104,21 @@ test.describe("React/Dialog", () => {
     await expect(closeButton).toBeFocused();
   });
 
+  test("Open story: sentinel redirects focus entering from outside to the first focusable descendant", async ({
+    page,
+  }) => {
+    await page.goto(storyUrl("react-dialog--open"));
+    const dialog = page.getByRole("dialog", { name: "Confirm" });
+    await expect(dialog).toBeVisible();
+
+    const outside = page.getByRole("button", { name: "Show dialog" });
+    const firstSentinel = dialog.locator("..").locator('[data-u-hidden-focusable="true"]').first();
+    const closeButton = page.getByRole("button", { name: "Close" });
+    await outside.focus();
+    await firstSentinel.focus();
+    await expect(closeButton).toBeFocused();
+  });
+
   test("Open story: visual regression", async ({ page }) => {
     await page.goto(storyUrl("react-dialog--open"));
     await expect(page.getByRole("dialog")).toBeVisible();

@@ -14,8 +14,18 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 
 ## Props
 
-- **uTooltip** (type string &#124; undefined, optional): Content of the tooltip.
-- **uTooltipPosition** (type "top" &#124; "bottom" &#124; "left" &#124; "right", optional, default "top"): Position of the tooltip.
+- **uTooltip** (type string &#124; TemplateRef&#60;unknown&#62; &#124; undefined, optional): Content of the tooltip.
+- **uTooltipPosition** (type "top" &#124; "bottom" &#124; "left" &#124; "right", optional, default "top"): Preferred side. Another side is used when this one leaves the viewport.
+- **uTooltipEvent** (type "hover" &#124; "focus" &#124; "both", optional, default "both"): Which host events show the tooltip.
+- **uTooltipShowDelay** (type number, optional, default 0)
+- **uTooltipHideDelay** (type number, optional, default 0)
+- **uTooltipEscape** (type boolean, optional, default true): When false, a string is rendered as raw HTML. Only use trusted content.
+- **uTooltipAutoHide** (type boolean, optional, default true): When false, the tooltip stays open while the pointer is over it.
+- **uTooltipHideOnEscape** (type boolean, optional, default true)
+- **uTooltipAppendTo** (type "body" &#124; "target" &#124; HTMLElement, optional, default "body"): Where the tooltip is rendered.
+- **uTooltipZIndex** (type "auto" &#124; number, optional, default "auto")
+- **uTooltipFitContent** (type boolean, optional, default true)
+- **uTooltipShowOnEllipsis** (type boolean, optional, default false): Shows the tooltip only when the host content is truncated.
 - **uTooltipDisabled** (type boolean, optional, default false): When present, it specifies that the tooltip should be disabled.
 
 ## Events

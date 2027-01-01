@@ -3,7 +3,7 @@
  * for the Navigation port (breadcrumb, dock, steps, stepper, tabs), in the
  * Spec §8 categories:
  *   D1 ported component groups (with the §4 selector mapping),
- *   D2 omitted component groups (FX-C1..FX-C6),
+ *   D2 omitted component groups (FX-C1..FX-C5),
  *   D3 C-7 base-role rules (disabled; never for steps, PX-C1),
  *   D5 C-8 retained Ultimate-only rules (R-C1..R-C3).
  * D4 (inline roles) and D6 (base exclusions) are empty in C1.
@@ -71,7 +71,7 @@ const OMIT_SHARED = {
   steps: { 13: "FX-C4" },
 };
 export const OMITTED = {
-  ng: { ...OMIT_SHARED, stepper: { 6: "FX-C5", 23: "FX-C6", 24: "FX-C6" } },
+  ng: { ...OMIT_SHARED, stepper: { 6: "FX-C5" } },
   vue: { ...OMIT_SHARED, stepper: { 6: "FX-C5" } },
 };
 
@@ -80,11 +80,11 @@ export const COUNTS = {
   breadcrumb: [11, 10, 10],
   dock: [17, 11, 11],
   steps: [15, 14, 14],
-  stepper: [28, 25, 27],
+  stepper: [28, 27, 27],
   tabs: [19, 19, 19],
 };
 export const TOTALS = {
-  ng: { upstream: 90, ported: 79, omitted: 11 },
+  ng: { upstream: 90, ported: 81, omitted: 9 },
   vue: { upstream: 90, ported: 81, omitted: 9 },
 };
 
@@ -121,9 +121,10 @@ const DOCK_RETAINED = [
   ".u-dock-item-link { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: bottom center; }",
   '.u-dock-item-link:hover, .u-dock-item-link[data-u-active="true"] { transform: scale(1.5); }',
 ];
+const STEPPER_RETAINED = [".u-step-panel[hidden] { display: none; }"];
 export const RETAINED = {
-  ng: { dock: DOCK_RETAINED, stepper: [".u-step-panel[hidden] { display: none; }"] },
-  vue: { dock: DOCK_RETAINED },
+  ng: { dock: DOCK_RETAINED, stepper: STEPPER_RETAINED },
+  vue: { dock: DOCK_RETAINED, stepper: STEPPER_RETAINED },
 };
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -178,6 +179,10 @@ export function declarations(ruleText) {
 }
 
 export function styleFile(fw, key) {
+  // Stepper structural CSS is shared by the frameworks (ADR-082, #271).
+  if (key === "stepper") return path.join(REPO, "packages/uix-styles/src/stepper/index.ts");
+  // The steps CSS is shared by all frameworks (ADR-082).
+  if (key === "steps") return path.join(REPO, "packages/uix-styles/src/steps/index.ts");
   return path.join(REPO, "packages", fw, "src", key, `${key}-style.ts`);
 }
 

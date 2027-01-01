@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { inventory } from "./pilot.mjs";
 
@@ -123,7 +123,7 @@ test("props, state, overlay, accessibility, styles and source-only quirks are re
       "non-terminating",
       "aria-multiselectable",
       "multiple",
-      "never emits null",
+      "there is no dedicated clear operation and selecting an option with a null value can still emit null",
       "no aria-activedescendant",
       "filter input stays enabled",
       "UListboxChangeEvent",
@@ -150,16 +150,18 @@ test("props, state, overlay, accessibility, styles and source-only quirks are re
       "Scroller",
     ])
       assert.ok(!src(f).includes(pattern), `${f}: ${pattern}`);
-  // Theme links follow the Aura registry; no scoped family has a metadata record.
+  // Theme links follow the Aura registry; metadata links follow current records.
   const registry = readFileSync("packages/themes/src/presets/aura/index.ts", "utf8");
   for (const f of families) {
     const key = f.replace(/-/g, "");
     assert.ok(new RegExp(`^\\s+(${key}|${key}: \\w+),$`, "m").test(registry), `${f} registry key`);
     assert.ok(by(`react.${f}`).relationships.includes("package.ultimate.themes.presets"), f);
-    assert.ok(
-      !by(`react.${f}`).relationships.includes("package.ultimate.component-metadata.records"),
+    assert.equal(
+      by(`react.${f}`).relationships.includes("package.ultimate.component-metadata.records"),
+      existsSync(`packages/component-metadata/src/records/${f}.ts`),
       f
     );
+    assert.match(by(`react.${f}`).surface, /Metadata: [A-Z_]+_METADATA\./, f);
   }
   assert.ok(by("react.multi-select").surface.includes("multiselect"));
   assert.ok(by("react.cascade-select").surface.includes("cascadeselect"));

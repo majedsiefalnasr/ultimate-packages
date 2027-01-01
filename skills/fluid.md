@@ -1,7 +1,7 @@
 ---
 component: Fluid
-metadataVersion: 1
-frameworks: [ng]
+metadataVersion: 2
+frameworks: [ng, vue]
 ---
 
 # Fluid

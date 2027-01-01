@@ -10,7 +10,7 @@ Controlled native radio input with a ref handle, accessible names, focus and blu
 
 ## Framework surface
 
-URadioButton is a React.forwardRef component whose ref is URadioButtonHandle {focus(), getElement(): HTMLDivElement | null, getInput(): HTMLInputElement | null}, exported as a type from index.ts. URadioButtonProps extends React.HTMLAttributes<HTMLDivElement> minus onChange, onFocus, onBlur and children, requires checked:boolean and adds value:unknown, onChange, onFocus and onBlur (React.FocusEvent<HTMLInputElement>), disabled, readOnly, required, invalid, variant (outlined or filled; there is no global input style), name, id, inputId, inputRef:React.Ref<HTMLInputElement>, tabIndex, autoFocus, className, unstyled, pt and ptOptions. useComponentBase({componentName: 'radiobutton', styleModule, unstyled}) supplies cx, and createPassThrough('radiobutton') supplies ptm for the root, input, box and icon sections with a {checked, disabled} context, merged through useMergeProps; ptOptions stays partial (ADR-080). The handle is created with useImperativeHandle; inputRef (function or object) is still merged by setInputRef, which stores the node in internalInputRef.current and forwards it. Props starting with aria- go on the native input and every other prop not destructured goes on the root div. Root: class from cx('root', {checked, disabled, invalid, filled}) plus className, id, data-p-checked and data-p-disabled. Input: type=radio, id=inputId, class cx('input'), name, checked, disabled, readOnly, required, tabIndex, autoFocus, aria-invalid when invalid, onChange, onFocus and onBlur; a box div with an icon div follows. There is no value attribute on the input. handleChange returns early when disabled, readOnly or no onChange is set; otherwise it calls onChange with {originalEvent, value, checked: nextChecked, target: {type 'radio', name, id, value, checked}} where nextChecked is !checked, and it never flips internal state, so the caller owns the state and radios sharing a name are grouped by that state (no registry, ADR-107). There is no binary option (checked is already a boolean) and no tooltip prop; compose with UTooltip (ADR-107). CSS: radioButtonStyleModule imports @ultimate/uix-styles/radiobutton and registers under the Aura radiobutton key; classes root u-radio-button u-component with u-radio-button-checked, p-disabled, p-invalid and p-variant-filled, and box, input and icon classes; there is no size prop. Root @ultimate/react re-exports URadioButton, URadioButtonProps, URadioButtonChangeEvent and URadioButtonHandle, also exposed via @ultimate/react/radio-button.
+URadioButton is a React.forwardRef component whose ref is URadioButtonHandle {focus(), getElement(): HTMLDivElement | null, getInput(): HTMLInputElement | null}, exported as a type from index.ts. URadioButtonProps extends React.HTMLAttributes<HTMLDivElement> minus onChange, onFocus, onBlur and children, requires checked:boolean and adds value:unknown, onChange, onFocus and onBlur (React.FocusEvent<HTMLInputElement>), disabled, readOnly, required, invalid, variant (outlined or filled; there is no global input style), name, id, inputId, inputRef:React.Ref<HTMLInputElement>, tabIndex, autoFocus, className, unstyled, pt and ptOptions. useComponentBase({componentName: 'radiobutton', styleModule, unstyled}) supplies cx, and createPassThrough('radiobutton') supplies ptm for the root, input, box and icon sections with a {checked, disabled} context, merged through useMergeProps; ptOptions stays partial (ADR-080). The handle is created with useImperativeHandle; inputRef (function or object) is still merged by setInputRef, which stores the node in internalInputRef.current and forwards it. Props starting with aria- go on the native input and every other prop not destructured goes on the root div. Root: class from cx('root', {checked, disabled, invalid, filled}) plus className, id, data-p-checked and data-p-disabled. Input: type=radio, id=inputId, class cx('input'), name, checked, disabled, readOnly, required, tabIndex, autoFocus, aria-invalid when invalid, onChange, onFocus and onBlur; a box div with an icon div follows. There is no value attribute on the input. handleChange returns early when disabled, readOnly or no onChange is set; otherwise it calls onChange with {originalEvent, value, checked: nextChecked, target: {type 'radio', name, id, value, checked}} where nextChecked is !checked, and it never flips internal state, so the caller owns the state and radios sharing a name are grouped by that state (no registry, ADR-107). There is no binary option (checked is already a boolean) and no tooltip prop; compose with UTooltip (ADR-107). CSS: radioButtonStyleModule imports @ultimate/uix-styles/radiobutton and registers under the Aura radiobutton key; classes root u-radio-button u-component with u-radio-button-checked, p-disabled, p-invalid and p-variant-filled, and box, input and icon classes; there is no size prop. Root @ultimate/react re-exports URadioButton, URadioButtonProps, URadioButtonChangeEvent and URadioButtonHandle, also exposed via @ultimate/react/radio-button. Metadata: RADIO_BUTTON_METADATA.
 
 ## Public exports
 
@@ -55,6 +55,7 @@ package.ultimate.react-core.base (pending cross-batch)
 package.ultimate.react-core.styling (pending cross-batch)
 package.ultimate.themes.presets (pending cross-batch)
 package.ultimate.uix-styles.radiobutton (pending cross-batch)
+package.ultimate.component-metadata.records (pending cross-batch)
 
 ## Verification
 
@@ -65,16 +66,18 @@ package.ultimate.uix-styles.radiobutton (pending cross-batch)
     "behavior": "Component, declared props and shared style module exist in source with a colocated spec; source inspection is not a passing test."
   },
   {
-    "state": "not-run",
-    "behavior": "Bounded React product spec for the choice and range families was not executed for this inventory.",
+    "state": "verified",
+    "behavior": "The scoped React choice-range run passed (11 files, 204 tests). This is the aggregate result for the scope.",
     "command": "pnpm --filter @ultimate/react exec vitest run src/checkbox/ src/radio-button/ src/toggle-button/ src/input-switch/ src/select-button/ src/multi-state-checkbox/ src/tri-state-checkbox/ src/rating/ src/slider/ src/knob/",
-    "outcome": "not-run",
-    "revision": "8d8d52094058993d3ca29823d1c2cd922805570e",
-    "limitations": "Not run by instruction to avoid heavy local load (no vitest, build or Storybook); node_modules is absent in the worktree. No product or host repair attempted; presence of spec files is not pass evidence."
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+    "outcome": "passed",
+    "output": "Vitest: Test Files 11 passed (11)\nTests 204 passed (204)",
+    "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+    "run": "docs/inventory/react-choice-range/product-run.json"
   },
   {
     "state": "ci-enforced",
-    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob).",
+    "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking the @ultimate/react test script (vitest run). This is workflow configuration evidence only, not a successful CI execution or branch-protection claim. Scoped inventory Node tests are not included in test:scripts (provenance-only glob); inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs).",
     "workflow": ".github/workflows/ci.yml",
     "limitations": "Conditional on classification scope != docs and !cancelled(); upstream steps/dependencies can prevent assertions. No remote CI observed."
   }

@@ -1,6 +1,6 @@
 ---
 component: DeferredContent
-metadataVersion: 1
+metadataVersion: 2
 frameworks: [react, vue]
 ---
 
@@ -22,6 +22,9 @@ frameworks: [react, vue]
 
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### react events
 

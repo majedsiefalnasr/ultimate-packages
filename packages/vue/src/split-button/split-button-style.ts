@@ -17,10 +17,15 @@ const css = /*css*/ `
 .u-splitbutton-dropdown.u-button{border-start-start-radius: 0;border-end-start-radius: 0;}
 `;
 
+// Upstream's `.p-splitbutton-fluid` rule. The G3-D port omitted it (FX-D5) before
+// Vue had a `Fluid` wrapper, so it sits outside the ported block.
+const fluidCss = ".u-splitbutton-fluid{display: flex;}";
+
 const classes = {
   root: "u-splitbutton u-component",
+  fluid: "u-splitbutton-fluid",
   pcButton: "u-splitbutton-button",
   pcDropdown: "u-splitbutton-dropdown",
 };
 
-export const splitButtonStyleModule: StyleModule = { css, classes };
+export const splitButtonStyleModule: StyleModule = { css: css + fluidCss, classes };

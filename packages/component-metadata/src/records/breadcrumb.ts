@@ -8,7 +8,7 @@ import type { ComponentMetadata } from "@ultimate/component-schema";
  * - Vue: packages/vue/src/breadcrumb/BaseBreadcrumb.ts, packages/vue/src/breadcrumb/Breadcrumb.vue
  *
  * All three frameworks declare `model` (the items), `home` and `homeAriaLabel`; React also declares
- * `className`. Angular emits the `onItemClick` output, React calls the `onItemClick` callback prop, and
+ * `className`, `separatorIcon`, `unstyled`, `pt` and `ptOptions`. Angular emits the `onItemClick` output, React calls the `onItemClick` callback prop, and
  * Vue emits `item-select` (`Breadcrumb.vue`), each with the originating event and the item.
  * Accessibility: separators set `role="separator"`; the home link sets `aria-label` from `homeAriaLabel`;
  * items set `aria-disabled` when disabled; the last item sets `aria-current="page"`. All three sources.
@@ -55,6 +55,10 @@ export const BREADCRUMB_METADATA: ComponentMetadata = {
         { name: "home", type: "UMenuItem | undefined", required: false },
         { name: "homeAriaLabel", type: "string | undefined", required: false },
         { name: "className", type: "string | undefined", required: false },
+        { name: "separatorIcon", type: "React.ReactNode | undefined", required: false },
+        { name: "unstyled", type: "boolean | undefined", required: false },
+        { name: "pt", type: "PassThrough | undefined", required: false },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
       ],
       events: [
         {

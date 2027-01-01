@@ -45,6 +45,7 @@ export const Default: Story = {
 
 /** Left-positioned tooltip, per tooltip.spec.tsx's position-specific class coverage. */
 export const LeftPosition: Story = {
+  parameters: { layout: "centered" },
   args: {
     content: "Save changes",
     position: "left",
@@ -57,6 +58,16 @@ export const Disabled: Story = {
   args: {
     content: "Save changes",
     disabled: true,
+  },
+  render: (args) => <TooltipHarness {...args} />,
+};
+
+/** The tooltip moves with the pointer while it is over the target. */
+export const MouseTrack: Story = {
+  args: {
+    content: "Save changes",
+    mouseTrack: true,
+    position: "bottom",
   },
   render: (args) => <TooltipHarness {...args} />,
 };

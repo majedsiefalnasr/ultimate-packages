@@ -26,9 +26,9 @@ test("Vue collection presentation reconciles every scoped file and actual public
     ...input.dispositions.map((d) => d.path),
   ];
   assert.deepEqual(accounted.sort(), listed.sort());
-  assert.equal(listed.length, 30);
-  assert.equal(new Set(accounted).size, 30);
-  assert.equal(input.dispositions.length, 10);
+  assert.equal(listed.length, 35);
+  assert.equal(new Set(accounted).size, 35);
+  assert.equal(input.dispositions.length, 15);
   const manifest = JSON.parse(read("packages/vue/package.json"));
   for (const family of families) {
     assert.ok(read("packages/vue/src/index.ts").includes(`export * from "./${family}";`));
@@ -72,7 +72,7 @@ test("owned declarations, base factories and source-only composition receive int
     "order-list": ["Move up", "Listbox", "update:modelValue", "matchMedia"],
     "organization-chart": ["SelectionMode", "role tree", "selectionKeys", "collapsedKeys"],
     "pick-list": ["All To Target", "Listbox", "update:modelValue", "moveToTarget"],
-    timeline: ["createBaseTimeline", "align", "messageStyleModule", "opposite"],
+    timeline: ["createBaseTimeline", "align", "timelineStyleModule", "opposite"],
   }))
     for (const term of terms)
       assert.ok(records[`vue.${family}`].surface.includes(term), `${family}: ${term}`);

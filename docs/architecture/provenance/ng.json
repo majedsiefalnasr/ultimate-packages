@@ -3,7 +3,7 @@
     "originalPath": "packages/primeng/src/ripple/ripple.ts",
     "ultimateDestination": "packages/ng/src/ripple/ripple.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Ripple\u2192URipple, selector [pRipple]\u2192[uRipple], .p-ink/.p-ink-active class names renamed to .u-ink/.u-ink-active, @primeuix/utils DOM helper imports rewritten to @ultimate/uix-utils/dom equivalents. Deliberately excludes upstream's BaseComponent/RippleStyle DI-styling registration and UltimateConfig ripple-toggle gating (not required by this task's brief or test; the ripple effect is applied unconditionally) \u2014 see UBaseComponent's doc comment for the same Option B architectural exclusion pattern."
+    "modificationDescription": "COPY (ADR-064), PrimeNG 21.1.9. Retains directive effect, mousedown geometry, ink lookup/attributes, timeout and animation cleanup; adapts u-* names and DOM utilities, standalone DI, global ripple gating and shared style registration (hidden-accessible always, styled registrations skipped when globally unstyled), with duplicate-listener and timeout cleanup guards (#267). No per-instance PT, ptOptions, unstyled or dt. Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   },
   {
     "originalPath": "packages/ng/src/ripple/ripple.spec.ts",
@@ -39,13 +39,13 @@
     "originalPath": "packages/primeng/src/fluid/fluid.ts",
     "ultimateDestination": "packages/ng/src/fluid/fluid.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Fluid\u2192UFluid, selector p-fluid\u2192u-fluid, host class .p-fluid\u2192.u-fluid. Real upstream Fluid is a component with an <ng-content> template and a `p-fluid` element selector, NOT an attribute directive with a [pFluid] selector as this task's brief illustratively described \u2014 no [pFluid] selector exists anywhere in upstream source; adapted to match the real mechanism per the brief's own instruction to verify against extracted source. Deliberately excludes upstream's Bind/passthrough hostDirectives wiring and FLUID_INSTANCE/PARENT_INSTANCE injection-token parent lookup \u2014 see UBaseComponent's doc comment for the same Option B architectural exclusion pattern."
+    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Fluid->UFluid, selector p-fluid->u-fluid, host class .p-fluid->.u-fluid. Updated by #256: extends UBaseComponent with UBind host directive, binds [class]=\"cx('root')\", forwards ptms([\"host\", \"root\"]) in ngAfterViewChecked(), and provides U_FLUID_ANCESTOR (useValue: true) and U_PARENT_INSTANCE (useExisting: UFluid). Closes Phase 4 rows 4, 6 and 7 (pt, unstyled, per-instance dt); row 5 (ptOptions) remains P until the global pt source exists (ADR-080)."
   },
   {
     "originalPath": "packages/ng/src/fluid/fluid.spec.ts",
     "ultimateDestination": "packages/ng/src/fluid/fluid.spec.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored test, not derived from upstream's fluid.spec.ts. Tests UFluid as a component (TestBed.createComponent(UFluid)) rather than as an attribute directive, matching the real upstream mechanism."
+    "modificationDescription": "Ultimate-authored tests for UFluid: root class, content projection, ambient fluid injection inside/outside, parent-instance provider, pt/ptOptions/unstyled/native attributes, and scoped per-instance dt updates."
   },
   {
     "originalPath": "n/a",
@@ -111,7 +111,7 @@
     "originalPath": "packages/primeng/src/tooltip/tooltip.ts",
     "ultimateDestination": "packages/ng/src/tooltip/tooltip.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Tooltip\u2192UTooltip, selector [pTooltip]\u2192[uTooltip], extends UBaseComponent (Task 4). Deliberately excludes upstream's much larger prop surface (tooltipEvent/positionStyle/tooltipStyleClass/tooltipZIndex/escape/showDelay/hideDelay/life/positionTop/positionLeft/autoHide/fitContent/hideOnEscape/showOnEllipsis/tooltipOptions/appendTo), its TemplateRef content type, its touch/click/document-escape/scroll/resize listener wiring, its ConnectedOverlayScrollHandler, its p-dialog ancestor special-case, and its ellipsis-detection gate \u2014 none of these appear in this task's Interfaces section, which defines a smaller, spec-mandated signal-input surface (uTooltip/uTooltipPosition/uTooltipDisabled). DISCREPANCY: upstream's align() tries up to 4 positions in a priority-fallback order via isOutOfBounds()/getHostOffset()/preAlign(); this task's brief only asks to position the tooltip per the single uTooltipPosition input (matching UTooltipOptions' plain `position` field, which has no fallback-order concept), so a single fixed-position alignment was implemented instead of porting the 4-way fallback search, with a horizontal-only viewport clamp using getViewport() (per this task's Interfaces section) rather than upstream's full out-of-bounds re-alignment. Z-index: upstream calls ZIndexUtils.set('tooltip', el, this.config.zIndex.tooltip) (a global-config-driven base); this project's UltimateConfig (Task 4's scoped-down config) has no zIndex sub-config, so a literal base of 1100 is used via @ultimate/uix-utils's ZIndex singleton (ZIndex.set(key, element, baseZIndex) \u2014 matching packages/ng-core/src/overlay/overlay.ts's established call pattern), placed above UOverlay's 1000 base."
+    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Tooltip\u2192UTooltip, selector [pTooltip]\u2192[uTooltip], extends UBaseComponent (Task 4). Deliberately excludes upstream's much larger prop surface (tooltipEvent/positionStyle/tooltipStyleClass/tooltipZIndex/escape/showDelay/hideDelay/life/positionTop/positionLeft/autoHide/fitContent/hideOnEscape/showOnEllipsis/tooltipOptions/appendTo), its TemplateRef content type, its touch/click/document-escape/scroll/resize listener wiring, its ConnectedOverlayScrollHandler, its p-dialog ancestor special-case, and its ellipsis-detection gate \u2014 none of these appear in this task's Interfaces section, which defines a smaller, spec-mandated signal-input surface (uTooltip/uTooltipPosition/uTooltipDisabled). DISCREPANCY: upstream's align() tries up to 4 positions in a priority-fallback order via isOutOfBounds()/getHostOffset()/preAlign(); this task's brief only asks to position the tooltip per the single uTooltipPosition input (matching UTooltipOptions' plain `position` field, which has no fallback-order concept), so a single fixed-position alignment was implemented instead of porting the 4-way fallback search, with a horizontal-only viewport clamp using getViewport() (per this task's Interfaces section) rather than upstream's full out-of-bounds re-alignment. Z-index: upstream calls ZIndexUtils.set('tooltip', el, this.config.zIndex.tooltip) (a global-config-driven base); this project's UltimateConfig (Task 4's scoped-down config) has no zIndex sub-config, so a literal base of 1100 is used via @ultimate/uix-utils's ZIndex singleton (ZIndex.set(key, element, baseZIndex) \u2014 matching packages/ng-core/src/overlay/overlay.ts's established call pattern), placed above UOverlay's 1000 base. Ticket #277 (ADR-119) adds the event, delay, escape, auto-hide, Escape, append-target, z-index, fit-content and ellipsis inputs, template content, pass-through and collision-aware placement; the exclusions listed above for those features no longer apply."
   },
   {
     "originalPath": "packages/primeng/src/tooltip/style/tooltipstyle.ts",
@@ -243,13 +243,13 @@
     "originalPath": "packages/primeng/src/scroller/scroller.ts",
     "ultimateDestination": "packages/ng/src/scroller/scroller.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Verified real PrimeNG 21.1.9 Scroller measurement/windowing architecture (scroller.ts:682-689,852-856,1142-1152): elementViewChild.nativeElement.offsetHeight/offsetWidth content measurement (zero ResizeObserver usage upstream, window resize/orientationchange listener instead) informed this task's own ResizeObserver-based substitute, a deliberate modern-architecture deviation documented in the plan's Global Constraints and self-review, not a silent divergence. calculateNumItemsInViewport/calculateLast consumed from @ultimate/uix-data (see that package's own provenance entry) rather than reimplemented locally. getLast(last, isCols=false) array-bounds clamp ported with isCols declared but unreachable in this vertical-only plan. Loader markup (.u-scroller-loader/.u-scroller-loading-icon), scrollTo/scrollToIndex public API, disabled passthrough mode, lazy-load firing via Promise.resolve().then() with {first,last} payload, and aria-busy binding all adapted from verified upstream behavior with full Ultimate namespace rename. Excludes horizontal/both orientation, getRenderedRange(), rich virtualized-grid ARIA (aria-rowcount/aria-setsize) beyond aria-busy, and step-batched lazy-load-page grouping \u2014 each a real, confirmed upstream feature deliberately scoped out of this plan (see plan's Explicitly Deferred section)."
+    "modificationDescription": "Verified real PrimeNG 21.1.9 Scroller measurement/windowing architecture (scroller.ts:682-689,852-856,1142-1152): elementViewChild.nativeElement.offsetHeight/offsetWidth content measurement (zero ResizeObserver usage upstream, window resize/orientationchange listener instead) informed this task's own ResizeObserver-based substitute, a deliberate modern-architecture deviation documented in the plan's Global Constraints and self-review, not a silent divergence. calculateNumItemsInViewport/calculateLast consumed from @ultimate/uix-data (see that package's own provenance entry) rather than reimplemented locally. getLast(last, isCols=false) array-bounds clamp ported. Loader markup (.u-scroller-loader/.u-scroller-loading-icon), scrollTo/scrollToIndex public API, disabled passthrough mode, lazy-load firing via Promise.resolve().then() with {first,last} payload, and aria-busy binding all adapted from verified upstream behavior with full Ultimate namespace rename. Initial vertical-only phase excluded horizontal/both orientation, getRenderedRange(), and step-batched lazy-load-page grouping; those were subsequently added in ticket #278 (rich virtualized-grid ARIA beyond aria-busy remains excluded). Ticket #278 (spec #167): COPY (ADR-064): adds horizontal and two-axis orientation, page-step lazy ranges, loader inputs and templates, scroll and resize debounce, appendOnly, inline, autoSize, spacer, trackBy, root attributes, pt and ptOptions wiring, and an always-aligning scrollInView (ADR-118). Source class and comparison are in docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\"."
   },
   {
     "originalPath": "packages/primeng/src/scroller/scroller.ts",
     "ultimateDestination": "packages/ng/src/scroller/scroller-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Structural layout CSS (.u-scroller/.u-scroller-content/.u-scroller-item/.u-scroller-loader) adapted from real PrimeNG Scroller's own rendered structure, reshaped to a plain {css, classes} object matching UBaseComponent's styleModule contract (no @Injectable DI service, matching the same adaptation already established by ButtonStyle/CheckboxStyle/TooltipStyle/DialogStyle/MenuStyle/BadgeStyle). Composes Task 1's ported @ultimate/uix-styles/virtualscroller loader mask/icon tokens via ${virtualscrollerStyle} interpolation, following button-style.ts's established composition pattern. Real PrimeNG loader class names (.p-virtualscroller-loader/.p-virtualscroller-loading-icon) renamed .p-*\u2192.u-*."
+    "modificationDescription": "Structural layout CSS (.u-scroller/.u-scroller-content/.u-scroller-item/.u-scroller-loader) adapted from real PrimeNG Scroller's own rendered structure, reshaped to a plain {css, classes} object matching UBaseComponent's styleModule contract (no @Injectable DI service, matching the same adaptation already established by ButtonStyle/CheckboxStyle/TooltipStyle/DialogStyle/MenuStyle/BadgeStyle). Composes Task 1's ported @ultimate/uix-styles/virtualscroller loader mask/icon tokens via ${virtualscrollerStyle} interpolation, following button-style.ts's established composition pattern. Real PrimeNG loader class names (.p-virtualscroller-loader/.p-virtualscroller-loading-icon) renamed .p-*\u2192.u-*. Ticket #278 (spec #167): COPY (ADR-064): adds the spacer, translated content, loader mask, inline, horizontal and grid layout rules. Source class and comparison are in docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\". Structural layout CSS subsequently moved to @ultimate/uix-styles/virtualscroller per ADR-082."
   },
   {
     "originalPath": "packages/ng/src/scroller/scroller.spec.ts",
@@ -291,7 +291,7 @@
     "originalPath": "packages/primeng/src/scroller/scroller.ts",
     "ultimateDestination": "packages/ng/src/scroller/scroller.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "UScroller's optional content-level composition point is informed by real PrimeNG 21.1.9 Scroller's own content-projection mechanism (commit c493b1c6d9f7cdffbe1c4dc195493dd73d733593), specifically: the `@ContentChild('content', {descendants: false})` template query (scroller.ts:450), the `ngTemplateOutlet` dispatch that renders it in place of the built-in windowed item markup (scroller.ts:54-56), and `getOptions(renderedIndex)`'s real per-item metadata shape (scroller.ts:1213-1224, {index, count, first, last, even, odd}). Ultimate's implementation is informed by this cited upstream mechanism, not copied verbatim \u2014 the content-template context type, dispatch structure, and getItemOptions naming are Ultimate's own, matching UBaseComponent's existing conventions; only the architectural mechanism (a named content template query rendered via ngTemplateOutlet, carrying generic per-item metadata) is mirrored."
+    "modificationDescription": "UScroller's optional content-level composition point is informed by real PrimeNG 21.1.9 Scroller's own content-projection mechanism (commit c493b1c6d9f7cdffbe1c4dc195493dd73d733593), specifically: the `@ContentChild('content', {descendants: false})` template query (scroller.ts:450), the `ngTemplateOutlet` dispatch that renders it in place of the built-in windowed item markup (scroller.ts:54-56), and `getOptions(renderedIndex)`'s real per-item metadata shape (scroller.ts:1213-1224, {index, count, first, last, even, odd}). Ultimate's implementation is informed by this cited upstream mechanism, not copied verbatim \u2014 the content-template context type, dispatch structure, and getItemOptions naming are Ultimate's own, matching UBaseComponent's existing conventions; only the architectural mechanism (a named content template query rendered via ngTemplateOutlet, carrying generic per-item metadata) is mirrored. Ticket #278 (spec #167): content template also receives column-sliced rows in both orientation; see docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\"."
   },
   {
     "originalPath": "packages/primeng/src/table/table.ts",
@@ -340,12 +340,6 @@
     "ultimateDestination": "packages/ng/src/input-number/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel re-export, no upstream equivalent file. Exports UInputNumber via secondary entry point @ultimate/ng/input-number."
-  },
-  {
-    "originalPath": "packages/primeng/src/fluid/fluid.ts",
-    "ultimateDestination": "packages/ng/src/fluid/fluid.ts",
-    "modificationStatus": "adapted",
-    "modificationDescription": "Extracted via extract-primeng-source.mjs from primeng@21.1.9. Fluid\u2192UFluid, selector p-fluid\u2192u-fluid, host class .p-fluid\u2192.u-fluid. Real upstream Fluid is a component with an <ng-content> template and a `p-fluid` element selector, NOT an attribute directive with a [pFluid] selector as this task's brief illustratively described \u2014 no [pFluid] selector exists anywhere in upstream source; adapted to match the real mechanism per the brief's own instruction to verify against extracted source. Deliberately excludes upstream's Bind/passthrough hostDirectives wiring and FLUID_INSTANCE/PARENT_INSTANCE injection-token parent lookup \u2014 see UBaseComponent's doc comment for the same Option B architectural exclusion pattern. Provides U_FLUID_ANCESTOR token on itself (providers: [{provide: U_FLUID_ANCESTOR, useValue: true}]) so ng-core-tier classes (e.g. UBaseInput) can detect an ancestor <u-fluid> wrapper via DI injection without ng-core depending on ng (avoids circular workspace dependency)."
   },
   {
     "originalPath": "packages/primeng/src/orderlist/orderlist.ts",
@@ -459,7 +453,7 @@
     "originalPath": "src/skeleton/index.ts",
     "ultimateDestination": "packages/ng/src/skeleton/skeleton-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 skeleton, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A3, PX-A6, FX-A2."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 skeleton, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A3, PX-A6, FX-A2. Since #269 the CSS lives in packages/uix-styles/src/skeleton/index.ts (ADR-082); this file imports it and holds the class map."
   },
   {
     "originalPath": "src/overlaybadge/index.ts",
@@ -477,13 +471,13 @@
     "originalPath": "src/progressbar/index.ts",
     "ultimateDestination": "packages/ng/src/progress-bar/progress-bar-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 progressbar, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A1."
+    "modificationDescription": "Class map. The CSS ported from @primeuix/styles 2.0.3 progressbar now lives in @ultimate/uix-styles/progressbar (ADR-082; updated by #265)."
   },
   {
     "originalPath": "src/progressspinner/index.ts",
     "ultimateDestination": "packages/ng/src/progress-spinner/progress-spinner-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 progressspinner, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Thin style-module adapter consuming shared @ultimate/uix-styles/progressspinner (ADR-082, derived from @primeuix/styles@2.0.3 progressspinner, GAP-064 G3-A mapping). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
   },
   {
     "originalPath": "src/metergroup/index.ts",
@@ -495,25 +489,25 @@
     "originalPath": "src/timeline/index.ts",
     "ultimateDestination": "packages/ng/src/timeline/timeline-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 timeline, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A3."
+    "modificationDescription": "Style module for UTimeline: locally authored classes that consume the structural CSS from @ultimate/uix-styles/timeline (ADR-082, ticket #275). The CSS and its @primeuix/styles 2.0.3 provenance are recorded in uix-styles.json."
   },
   {
     "originalPath": "src/terminal/index.ts",
     "ultimateDestination": "packages/ng/src/terminal/terminal-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 terminal, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A5, FX-A4."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #274. Framework style adapter retains the PrimeNG Terminal class map; structural CSS moved to @ultimate/uix-styles/terminal (ADR-082), derived from @primeuix/styles@2.0.3 terminal (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs; exceptions PX-A5, FX-A4). Source comparison: docs/architecture/PROVENANCE.md, \"Terminal (#274)\"."
   },
   {
-    "originalPath": "src/message/index.ts",
+    "originalPath": "packages/primeng/src/message/style/messagestyle.ts",
     "ultimateDestination": "packages/ng/src/message/message-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 message, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A5."
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared structural CSS from @ultimate/uix-styles/message (ADR-082) and maps Ultimate DOM class slots (contentWrapper, content, icon, text, closeButton, closeIcon). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {
     "originalPath": "src/toast/index.ts",
     "ultimateDestination": "packages/ng/src/toast/toast-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 toast, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A4, FX-A7."
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared structural CSS from @ultimate/uix-styles/toast (ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
   },
   {
     "originalPath": "src/accordion/index.ts",
@@ -537,7 +531,7 @@
     "originalPath": "src/divider/index.ts",
     "ultimateDestination": "packages/ng/src/divider/divider-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 divider, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B6, FX-B3, FX-B4."
+    "modificationDescription": "Class map and dividerRootStyle (Prime's inlineStyles.root). The CSS ported from @primeuix/styles 2.0.3 divider now lives in @ultimate/uix-styles/divider (ADR-082)."
   },
   {
     "originalPath": "src/fieldset/index.ts",
@@ -549,7 +543,7 @@
     "originalPath": "src/inplace/index.ts",
     "ultimateDestination": "packages/ng/src/inplace/inplace-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 inplace, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B2, PX-B5."
+    "modificationDescription": "Thin adapter importing the shared @ultimate/uix-styles/inplace structural CSS (ADR-082, ADR-112, ticket #259) and defining Angular's class map; originally ported from @primeuix/styles@2.0.3 inplace per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B2, PX-B5."
   },
   {
     "originalPath": "src/panel/index.ts",
@@ -567,7 +561,7 @@
     "originalPath": "src/splitter/index.ts",
     "ultimateDestination": "packages/ng/src/splitter/splitter-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 splitter, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B8, PX-B9, FX-B6."
+    "modificationDescription": "Thin adapter importing the shared @ultimate/uix-styles/splitter structural CSS (ADR-082, ADR-117, ticket #270) and defining Angular's class map; originally ported from @primeuix/styles@2.0.3 splitter per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B8, PX-B9."
   },
   {
     "originalPath": "src/toolbar/index.ts",
@@ -591,7 +585,7 @@
     "originalPath": "src/steps/index.ts",
     "ultimateDestination": "packages/ng/src/steps/steps-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 steps, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions PX-C1, PX-C2, FX-C4."
+    "modificationDescription": "Class map. The CSS ported from @primeuix/styles 2.0.3 steps now lives in @ultimate/uix-styles/steps (ADR-082; updated by #272)."
   },
   {
     "originalPath": "src/stepper/index.ts",
@@ -831,7 +825,7 @@
     "originalPath": "@primeuix/styles@2.0.3 imagecompare",
     "ultimateDestination": "packages/ng/src/image-compare/image-compare-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "GAP-064 G3-E E-1: 12 ImageCompare upstream groups ported with the approved selector mapping in packages/themes/test/utils/g3e-port.mjs. The final D5 retained span rule is Ultimate-authored, not an upstream declaration. E1-V2 C1 adapts that rule with top:auto, bottom:auto and height:100%, preserving the absolute span as image/clipping carrier. The approved Firefox thumb declaration, undefined border-style token and E1-B1 assertions remain unchanged."
+    "modificationDescription": "GAP-064 G3-E E-1: 12 ImageCompare upstream groups ported with the approved selector mapping in packages/themes/test/utils/g3e-port.mjs. The final D5 retained span rule is Ultimate-authored, not an upstream declaration. E1-V2 C1 adapts that rule with top:auto, bottom:auto and height:100%, preserving the absolute span as image/clipping carrier. The approved Firefox thumb declaration, undefined border-style token and E1-B1 assertions remain unchanged. Ticket #258 moves the structural CSS to @ultimate/uix-styles/imagecompare (ADR-082); the adapter keeps the local class map. The E1-V2 C1 Angular-only positioning adjustment remains local to preserve the approved Angular layout. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
   },
   {
     "originalPath": "@primeuix/styles@2.0.3 image",
@@ -843,7 +837,25 @@
     "originalPath": "packages/primeng/src/imagecompare/imagecompare.ts",
     "ultimateDestination": "packages/ng/src/image-compare/image-compare.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Adapted from PrimeNG ImageCompare (ImageCompare\u2192UImageCompare), adapted to Ultimate's DOM. Version: the PrimeNG 21.1.9 source baseline recorded in docs/architecture/PROVENANCE.md; the local vendor extract this file cites carries no version stamp. GAP-064 G3-E E-1: style key renamed to the Aura key (ADR-051)"
+    "modificationDescription": "Adapted from PrimeNG ImageCompare (ImageCompare\u2192UImageCompare), adapted to Ultimate's DOM. Version: the PrimeNG 21.1.9 source baseline recorded in docs/architecture/PROVENANCE.md; the local vendor extract this file cites carries no version stamp. GAP-064 G3-E E-1: style key renamed to the Aura key (ADR-051). Ticket #258 resolves imagecompare.scope.x through $dt so CSS :dir(rtl) updates during dragging and after ancestor direction changes; wires host/root/slider PT through the Angular base APIs (ADR-077/079). Styled reveal uses shared CSS; unstyled input retains a direction-aware inline clip, matching PrimeNG. The reveal is also rewritten on ThemeService theme:change and the listener is removed on destroy. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/imagecompare/public_api.ts",
+    "ultimateDestination": "packages/ng/src/image-compare/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Named Ultimate component export compared with the PrimeNG wildcard barrel; only the entry-point interface is shared. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/imagecompare/imagecompare.spec.ts",
+    "ultimateDestination": "packages/ng/src/image-compare/image-compare.spec.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate Vitest standalone fixture and reveal/theme/PT assertions compared with the upstream Angular test suite; shared scenarios concern public behavior and Angular testing APIs. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/e2e/image-compare.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate Playwright browser test for keyboard tab order and accessible slider naming; no ImageCompare browser-test counterpart in the pinned archives. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
   },
   {
     "originalPath": "n/a",
@@ -915,7 +927,7 @@
     "originalPath": "packages/primeng/src/chip/public_api.ts",
     "ultimateDestination": "packages/ng/src/chip/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeNG 21.1.9 chip/ entry public_api.ts re-exports primeng/types/chip, ./chip and ./style/chipstyle with export *; this barrel shares only the component re-export (export { UChip } from ./chip), not upstream's re-export structure. Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeNG 21.1.9 chip/ entry public_api.ts re-exports primeng/types/chip, ./chip and ./style/chipstyle with export *; this barrel shares only the component re-export (export { UChip } from ./chip), not upstream's re-export structure. Added in c42f709d."
   },
   {
     "originalPath": "packages/primeng/src/tag/tag.ts",
@@ -927,19 +939,19 @@
     "originalPath": "packages/primeng/src/tag/public_api.ts",
     "ultimateDestination": "packages/ng/src/tag/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeNG 21.1.9 tag/ entry public_api.ts re-exports primeng/types/tag, ./tag and ./style/tagstyle with export *; this barrel shares only the component re-export (export { UTag } from ./tag). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeNG 21.1.9 tag/ entry public_api.ts re-exports primeng/types/tag, ./tag and ./style/tagstyle with export *; this barrel shares only the component re-export (export { UTag } from ./tag). Added in be9f35e4."
   },
   {
     "originalPath": "packages/primeng/src/divider/divider.ts",
     "ultimateDestination": "packages/ng/src/divider/divider.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 3). Keeps PrimeNG 21.1.9 Divider's template (a content div with cx('content') wrapping ng-content), its host role=\"separator\" and aria-orientation bound to layout, and the layout input's doc text verbatim (\"Specifies the orientation.\") with default 'horizontal'. Rewritten as a signal input on UBaseComponent; drops the type and align inputs, styleClass, pt/Bind, dataP and DividerModule. Added in c42f709d (Phase C Batch 1, Divider row)."
+    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 3; updated by #254). Keeps PrimeNG 21.1.9 Divider's template (a content div with cx('content') wrapping ng-content), its host role=\"separator\", aria-orientation bound to layout, the host style and data-p bindings, and the layout input's doc text verbatim (\"Specifies the orientation.\") with default 'horizontal'. Rewritten as signal inputs on UBaseComponent: layout, type (default 'solid') and align are ported; pt is wired through the UBind host directive (ADR-077); drops styleClass (the native class attribute replaces it) and DividerModule."
   },
   {
     "originalPath": "packages/primeng/src/divider/public_api.ts",
     "ultimateDestination": "packages/ng/src/divider/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeNG 21.1.9 divider/ entry public_api.ts re-exports ./divider and ./style/dividerstyle with export *; this barrel shares only the component re-export (export { UDivider } from ./divider). Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeNG 21.1.9 divider/ entry public_api.ts re-exports ./divider and ./style/dividerstyle with export *; this barrel shares only the component re-export (export { UDivider } from ./divider). Added in c42f709d."
   },
   {
     "originalPath": "packages/primeng/src/toolbar/toolbar.ts",
@@ -951,7 +963,7 @@
     "originalPath": "packages/primeng/src/toolbar/public_api.ts",
     "ultimateDestination": "packages/ng/src/toolbar/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeNG 21.1.9 toolbar/ entry public_api.ts re-exports primeng/types/toolbar, ./toolbar and ./style/toolbarstyle with export *; this barrel shares only the component re-export (export { UToolbar } from ./toolbar). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeNG 21.1.9 toolbar/ entry public_api.ts re-exports primeng/types/toolbar, ./toolbar and ./style/toolbarstyle with export *; this barrel shares only the component re-export (export { UToolbar } from ./toolbar). Added in be9f35e4."
   },
   {
     "originalPath": "packages/primeng/src/card/card.ts",
@@ -1240,5 +1252,251 @@
     "ultimateDestination": "packages/ng/src/radio-button/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "packages/primeng/src/chart/chart.ts",
+    "ultimateDestination": "packages/ng/src/chart/chart.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeNG 21.1.9 chart.ts (UIChart, a Chart.js wrapper). ADR-109: chart.js is imported lazily through U_CHART_LOADER (Prime imports it statically) with a race guard on destroy and on a newer init; type/data/options/plugins/responsive all reinitialize (Prime reinitializes on data/options only); options is cloned, never mutated; canvas role=img with ariaLabel/ariaLabelledBy; onDataSelect carries {originalEvent, element, dataset}; one clear error when the chart.js peer is missing; no generateLegend (absent from Chart.js 4); no loaded output, getElement or templates (rows 10, 17, 18 stay N). Ultimate wires uBind pt sections host/root/canvas."
+  },
+  {
+    "originalPath": "packages/primeng/src/chart/style/chartstyle.ts",
+    "ultimateDestination": "packages/ng/src/chart/chart-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeNG 21.1.9 chartstyle.ts: root class u-chart only. Prime ships no Chart tokens, so no uix-styles/chart exists; the root layout (display:block, position:relative, width, height) is a host style binding in chart.ts (ADR-109)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/load-chart.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored lazy loader for the optional chart.js peer."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/chart.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored tests."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/chart/chart.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored stories (line, bar, pie)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/chart/ng-package.json",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored secondary entry point for @ultimate/ng/chart."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/editor/editor.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Angular UEditor built on Tiptap 3 (ADR-110, amending ADR-055). Lazy optional peer loading via U_EDITOR_LOADER with destroy race guard, inline URL input bar with sanitizeEditorUrl (no window.prompt), ControlValueAccessor, and uBind pt sections."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/editor/editor-style.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored style module wrapping @ultimate/uix-styles/editor with u-editor-* classes."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/editor/load-editor.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored lazy loader for the optional Tiptap 3 peers and sanitizeEditorUrl helper."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/editor/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel for @ultimate/ng/editor."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/editor/editor.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored unit tests for UEditor (Angular)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/editor/editor-gaps.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Phase 4 gap row tests for UEditor (Angular)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/editor/editor.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Storybook stories for UEditor (Angular)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/editor/ng-package.json",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored secondary entry point for @ultimate/ng/editor."
+  },
+  {
+    "originalPath": "packages/primeng/src/message/message.ts",
+    "ultimateDestination": "packages/ng/src/message/message.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Reimplemented on UBaseComponent with text/escape inputs, direct-child #container/#icon/#closeicon template queries (#container replaces text region while keeping icon and close button outside), pt/ptOptions via UBind (ADR-077), unstyled and per-instance dt (ADR-085), and u-message-enter-active / u-message-leave-active transitions with animationend handling. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/message/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Barrel exporting UMessage and UMessageContainerTemplateContext; no corresponding barrel exists in packages/primeng/src/message/."
+  },
+  {
+    "originalPath": "src/progressspinner/progressspinner.ts",
+    "ultimateDestination": "packages/ng/src/progress-spinner/progress-spinner.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Adapted from PrimeNG 21.1.9 ProgressSpinner with UBaseComponent/UBind pass-through wiring (ADR-077, ADR-080, ADR-085). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressspinner/public_api.ts",
+    "ultimateDestination": "packages/ng/src/progress-spinner/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Compared with upstream public_api.ts; no upstream expression retained. Ultimate-authored barrel for @ultimate/ng/progress-spinner. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressspinner/progressspinner.spec.ts",
+    "ultimateDestination": "packages/ng/src/progress-spinner/progress-spinner.spec.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Compared with upstream progressspinner.spec.ts; no upstream expression retained. Ultimate-authored unit tests for UProgressSpinner (Angular), including #266 rows 11-14. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/keyfilter/keyfilter.ts",
+    "ultimateDestination": "packages/ng/src/key-filter/key-filter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeNG 21.1.9 keyfilter.ts: masks, keypress, paste, Android input, Safari key codes and validator logic, renamed to uKeyFilter. ADR-113: no ngModelChange output (the host NgControl is updated instead) and no Opera branch."
+  },
+  {
+    "originalPath": "packages/primeng/src/progressbar/progressbar.ts",
+    "ultimateDestination": "packages/ng/src/progress-bar/progress-bar.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, conservative; #265). Keeps PrimeNG 21.1.9 ProgressBar's template structure (value div with label div, content template context $implicit, indeterminate value div), host ARIA bindings, unit default and the color and valueStyleClass inputs; rewritten as signal inputs on UBaseComponent with UBind pt wiring. aria-level and the deprecated styleClass are not ported. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/scroll-panel/scroll-panel-gaps.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored tests for the UScrollPanel (Angular) Phase 4 gap rows (ticket #268). Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md"
+  },
+  {
+    "originalPath": "packages/primeng/src/scrollpanel/scrollpanel.ts",
+    "ultimateDestination": "packages/ng/src/scroll-panel/scroll-panel.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeNG 21.1.9 ScrollPanel component source; Ultimate adapts the behavior and Angular API with UBaseComponent pass-through, unstyled and design-token integration. Ticket changes and comparison evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/skeleton/skeleton.ts",
+    "ultimateDestination": "packages/ng/src/skeleton/skeleton.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeNG 21.1.9 Skeleton's empty template, host bindings, shape/animation/borderRadius/size/width/height inputs and their defaults, the containerStyle branching (including no inline sizing when unstyled) and the ptms(['host','root']) call through Ultimate's UBind host directive (ADR-077). Rewritten as signal inputs on UBaseComponent; drops styleClass, data-p and SkeletonModule. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/styleclass/styleclass.ts",
+    "ultimateDestination": "packages/ng/src/style-class/style-class.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Angular signal inputs, `u` prefix, four selector keywords, native listeners; `resizeSelector` with a ResizeObserver path (#273). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"StyleClass (#273)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/splitter/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064; PROVENANCE.md, Splitter source comparison). Ultimate barrel re-exporting Ultimate files."
+  },
+  {
+    "originalPath": "packages/primeng/src/splitter/splitter.ts",
+    "ultimateDestination": "packages/ng/src/splitter/splitter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, Splitter source comparison). Adapted from PrimeNG 21.1.9 splitter.ts: resize, keyboard repeat, state persistence, nested detection and pass-through sections. ADR-117: pair-total clamp, percentage step, directive-based panels."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/stepper.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeNG 21.1.9 stepper.ts Stepper statements (value model, linear and motionOptions inputs, stepItems content query, updateValue, isStepActive), adapted to UBaseComponent and UBind, with a computed last step item for the vertical separators. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/step.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeNG 21.1.9 stepper.ts statements for step activity and disabled logic (active = isStepActive(value); disabled = !active && (linear || disabled)), adapted to UBaseComponent, UBind pt sections, #content context, tab IDs and automatic horizontal separators. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/step-item.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 stepper.ts StepItem template and active statement (pcStepper.value() === value()), adapted to UBaseComponent and UBind. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/step-list.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 StepList child query and pass-through host. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/step-panel.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 stepper.ts StepPanel active statement, #content context shape and contentWrapper > separator + content structure, adapted to UBaseComponent and UBind, reciprocal tab/panel IDs, a separator rule based on the last step item, and u-collapsible motion through createMotion. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/step-panels.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 StepPanels structural container and pass-through host. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.ts",
+    "ultimateDestination": "packages/ng/src/stepper/stepper-separator.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeNG 21.1.9 StepperSeparator host and pass-through section. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/public_api.ts",
+    "ultimateDestination": "packages/ng/src/stepper/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. PrimeNG exports the component and style modules with wildcards. Ultimate names seven components and two template context types from separate files. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/stepper/stepper.spec.ts",
+    "ultimateDestination": "packages/ng/src/stepper/stepper.spec.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. PrimeNG tests component inputs, IDs and navigation. Ultimate uses its own TestBed hosts and assertions for nested steppers, motion, pass-through and ARIA relationships. Shared Angular testing calls are framework APIs. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/ng/src/stepper/stepper.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064), ticket #271. Authored Angular Stepper usage and verification stories. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/toast/toast.ts",
+    "ultimateDestination": "packages/ng/src/toast/toast.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #276. Retains PrimeNG 21.1.9 Toast message service routing, duplicate suppression, life/sticky timers with restart on mouse leave and ZIndex layering; adds templates, motion, breakpoints and pass-through on Ultimate bases. Source comparison: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/timeline/timeline.ts",
+    "ultimateDestination": "packages/ng/src/timeline/timeline.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #275. Adapts PrimeNG 21.1.9 timeline.ts (value/align/layout including alternate, data-p, getBlockableElement(), UBind pt sections and host/root ptms) to UBaseComponent and @for template syntax. Source comparison: docs/architecture/PROVENANCE.md, \"Timeline (#275)\"."
+  },
+  {
+    "originalPath": "packages/primeng/src/timeline/public_api.ts",
+    "ultimateDestination": "packages/ng/src/timeline/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #275. Exports UTimeline standalone component without PrimeNG TimelineModule."
   }
 ]

@@ -1,30 +1,40 @@
 {
-  "revision": "84805a04a25704f0d942148892b9935d41c89b7c",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "runs": [
     {
       "command": "pnpm exec eslint scripts/inventory --max-warnings=0",
       "outcome": "passed",
-      "output": "Exit code 0, no warnings; scoped to inventory scripts."
+      "output": "Exit code 0, no warnings; scoped to inventory JS/MJS scripts (ESLint ignores .json files)."
     },
     {
-      "command": "pnpm exec prettier --check docs/inventory/ai docs/inventory/README.md scripts/inventory",
+      "command": "pnpm exec prettier --check scripts/inventory/ai.json docs/inventory/ai/README.md docs/inventory/ai/pilot-run.json docs/inventory/ai/quality-run.json",
       "outcome": "passed",
-      "output": "All matched files use Prettier code style; scoped to inventory files."
+      "output": "All matched authored AI inventory files use Prettier code style."
     },
     {
       "command": "pnpm --filter @ultimate/ai typecheck",
       "outcome": "passed",
-      "output": "Exit code 0; package TypeScript check only, not runtime behavior."
+      "output": "Exit code 0; package TypeScript check passed."
     },
     {
       "command": "pnpm --filter @ultimate/ai test",
-      "outcome": "failed",
-      "output": "Exit code 1 before tests ran: host ancestor /Users/majedsiefalnasr/postcss.config.mjs could not load postcss-import. No product test result was obtained."
+      "outcome": "passed",
+      "output": "Exit code 0: 8 test files passed, 278 tests passed, 0 type errors (including committed-artifacts.test.ts validating all 107 committed skills/*.md files and packaging.test.ts checking npm pack/install of node_modules/@ultimate/ai/context/)."
+    },
+    {
+      "command": "pnpm run boundary:validate:ai",
+      "outcome": "passed",
+      "output": "Exit code 0: scanned 6 framework package(s) and packages/ai — zero AI dependency-direction violations."
     },
     {
       "command": "pnpm --filter @ultimate/ai validate",
+      "outcome": "passed",
+      "output": "Exit code 0: 107 of 107 Skill file(s) passed; 5 of 5 LLM-context file(s) reproducible. Executed against the pre-existing worktree packages/ai/dist/bin-validate.mjs without running build."
+    },
+    {
+      "command": "pnpm --filter @ultimate/ai build",
       "outcome": "not-run",
-      "output": "Requires built artifacts; build was not run because it rewrites committed skill and context outputs."
+      "output": "Not run because the build script executes dist/bin-generate.mjs ../../skills context and rewrites committed skill and context outputs."
     }
   ]
 }

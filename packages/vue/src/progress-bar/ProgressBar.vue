@@ -4,12 +4,24 @@
     role="progressbar"
     aria-valuemin="0"
     aria-valuemax="100"
-    :aria-valuenow="mode === 'determinate' ? value : undefined"
+    :aria-valuenow="value ?? undefined"
+    v-bind="ptmi('root')"
   >
-    <div v-if="mode === 'determinate'" :class="cx('value')" :style="{ width: value + '%' }">
-      <div v-if="showValue" :class="cx('label')">{{ value }}{{ unit }}</div>
+    <div
+      v-if="mode === 'determinate'"
+      :class="cx('value')"
+      :style="{ width: value != null ? value + '%' : undefined }"
+      v-bind="ptm('value')"
+    >
+      <div
+        v-if="showValue && value != null && value !== 0"
+        :class="cx('label')"
+        v-bind="ptm('label')"
+      >
+        <slot>{{ value + unit }}</slot>
+      </div>
     </div>
-    <div v-else :class="cx('value')"></div>
+    <div v-else :class="cx('value')" v-bind="ptm('value')"></div>
   </div>
 </template>
 
@@ -21,9 +33,8 @@
 // `determinate` (numeric `value` + optional label) and `indeterminate`
 // (animated, no value) modes.
 //
-// Deliberately excludes real source's `#content`/`#value` slot overrides
-// and `color`/`valueStyle`/`valueClass` styling escape hatches — same
-// "smaller surface than upstream" precedent as every sibling component.
+// As in PrimeVue, there is no default value, the label is hidden without a
+// value (or at 0), and the default slot replaces the label text.
 import { createBaseProgressBar } from "./BaseProgressBar";
 
 export default {

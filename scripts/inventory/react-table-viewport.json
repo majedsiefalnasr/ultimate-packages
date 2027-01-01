@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "react-table-viewport",
-  "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/react",
@@ -91,6 +91,10 @@
     {
       "path": "packages/react/src/data-scroller/data-scroller.stories.tsx",
       "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
+    },
+    {
+      "path": "packages/react/src/data-scroller/data-scroller.api.mdx",
+      "reason": "Supporting test, story or API documentation; not an independent runtime product or public type. Test presence is not executed passing evidence."
     }
   ],
   "pending": [
@@ -169,7 +173,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Render tabular data with sorting, filtering, selection, editing, grouping, pagination and optional virtual scrolling.",
-      "surface": "UTable<T> renders value and columns (UTableColumn<T>: field, header, optional body). UTableProps<T> exposes dataKey, sortMode, sortField, sortOrder, multiSortMeta, onSort, filters, onFilter, selectionMode, selection, onSelectionChange, compareSelectionBy, selectionColumn, paginator, first, rows, totalRecords, onPage, virtualScrollerOptions, lazy, onLazyLoad, editMode, editingRows, onRowEditChange, onRowEditInit, onRowEditSave, onRowEditCancel, cellEditValidator, onCellEditComplete, onCellEditCancel, expandedRowKeys, onExpandedRowKeysChange, onRowExpand, onRowCollapse, rowGroupMode, groupRowsBy and loading. UTableSortEvent is source-exported but omitted from the public barrel. onFilter and the cell-edit callbacks and validator are accepted but not invoked. Sort, selection and pagination are controlled; row editing and expansion have internal fallbacks. The table composes UPaginator and UScroller; virtualization renders the filtered value separately and keyboard navigation reaches mounted rows. custom filtering returns false. tableStyleModule composes @ultimate/uix-styles/table; equals and types come from @ultimate/uix-data and deepEquals from @ultimate/uix-utils/object. tableStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/table expose the same named barrel surface; declared dist artifacts do not prove publication. Aura has no matching family registration at this revision. Component metadata references this React source; metadata is not runtime integration. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.",
+      "surface": "UTable<T> renders value and columns (UTableColumn<T>: field, header, optional body). UTableProps<T> exposes dataKey, sortMode, sortField, sortOrder, multiSortMeta, onSort, filters, onFilter, selectionMode, selection, onSelectionChange, compareSelectionBy, selectionColumn, paginator, first, rows, totalRecords, onPage, virtualScrollerOptions, lazy, onLazyLoad, editMode, editingRows, onRowEditChange, onRowEditInit, onRowEditSave, onRowEditCancel, cellEditValidator, onCellEditComplete, onCellEditCancel, expandedRowKeys, onExpandedRowKeysChange, onRowExpand, onRowCollapse, rowGroupMode, groupRowsBy and loading. UTableSortEvent is source-exported but omitted from the public barrel. onFilter and the cell-edit callbacks and validator are accepted but not invoked. Sort, selection and pagination are controlled; row editing and expansion have internal fallbacks. The table composes UPaginator and UScroller; virtualization renders the filtered value in a separate table, without paginator slicing, grouping, selection, expansion or edit columns, or loading and empty rows, and keyboard navigation reaches mounted rows. Row expansion toggles appear when dataKey is set, and the expansion row has an empty cell. custom filtering returns false. tableStyleModule composes @ultimate/uix-styles/table; equals and types come from @ultimate/uix-data and deepEquals from @ultimate/uix-utils/object. tableStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/table expose the same named barrel surface; declared dist artifacts do not prove publication. Aura has no matching family registration at this revision. Component metadata references this React source; metadata is not runtime integration. Prime mentions in source comments are provenance context only; no parity or gap judgment is made. Metadata: TABLE_METADATA.",
       "files": [
         "packages/react/src/table/table-style.ts",
         "packages/react/src/table/table.tsx",
@@ -247,17 +251,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped React product specifications passed: 4 test files and 103 tests.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/table/ src/paginator/ src/scroller/ src/data-scroller/ --config /tmp/vitest-react132.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "behavior": "Existing scoped React product specifications passed: 4 test files and 128 tests.",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/table/ src/paginator/ src/scroller/ src/data-scroller/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 103 passed (103): table 70, paginator 7, scroller 20, data-scroller 6.",
-          "limitations": "Temporary config outside the repository set css.postcss.plugins=[] to bypass host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were built before this run.",
+          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 128 passed (128): table 70, paginator 7, scroller 32, data-scroller 19.",
+          "limitations": "Ran directly in the ticket worktree using packages/react/vitest.config.ts, whose packages/*/src matches the source revision, against already-built workspace dependency dist output; dependencies were not rebuilt for this run. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
           "run": "docs/inventory/react-table-viewport/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. test:scripts is provenance-only and does not include inventory tests.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. A separate Inventory tests step runs node --test scripts/inventory/*.test.mjs; test:scripts covers provenance tests only. Workflow configuration only, not an observed successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); upstream dependencies may prevent execution. No remote CI observed."
         }
@@ -269,7 +273,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Offer controlled page navigation.",
-      "surface": "UPaginatorProps requires first, rows, totalRecords and onPageChange; pageLinkSize is optional. PaginatorPageChangeEvent carries page, first, rows and pageCount. UPaginator is controlled and emits changes without owning page state. It renders first, previous, next, last and page controls. getPageCount comes from @ultimate/uix-data; paginatorStyleModule composes @ultimate/uix-styles/paginator. paginatorStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/paginator expose the same named barrel surface; declared dist artifacts do not prove publication. Aura registers paginator; registration is not rendered theme verification. Component metadata references this React source; metadata is not runtime integration. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.",
+      "surface": "UPaginatorProps requires first, rows, totalRecords and onPageChange; pageLinkSize is optional. PaginatorPageChangeEvent carries page, first, rows and pageCount. UPaginator is controlled and emits changes without owning page state. It renders first, previous, next, last and page controls. getPageCount comes from @ultimate/uix-data; paginatorStyleModule composes @ultimate/uix-styles/paginator. paginatorStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/paginator expose the same named barrel surface; declared dist artifacts do not prove publication. Aura registers paginator; registration is not rendered theme verification. Component metadata references this React source; metadata is not runtime integration. Prime mentions in source comments are provenance context only; no parity or gap judgment is made. Metadata: PAGINATOR_METADATA.",
       "files": [
         "packages/react/src/paginator/paginator-style.ts",
         "packages/react/src/paginator/paginator.tsx",
@@ -345,17 +349,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped React product specifications passed: 4 test files and 103 tests.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/table/ src/paginator/ src/scroller/ src/data-scroller/ --config /tmp/vitest-react132.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "behavior": "Existing scoped React product specifications passed: 4 test files and 128 tests.",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/table/ src/paginator/ src/scroller/ src/data-scroller/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 103 passed (103): table 70, paginator 7, scroller 20, data-scroller 6.",
-          "limitations": "Temporary config outside the repository set css.postcss.plugins=[] to bypass host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were built before this run.",
+          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 128 passed (128): table 70, paginator 7, scroller 32, data-scroller 19.",
+          "limitations": "Ran directly in the ticket worktree using packages/react/vitest.config.ts, whose packages/*/src matches the source revision, against already-built workspace dependency dist output; dependencies were not rebuilt for this run. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
           "run": "docs/inventory/react-table-viewport/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. test:scripts is provenance-only and does not include inventory tests.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. A separate Inventory tests step runs node --test scripts/inventory/*.test.mjs; test:scripts covers provenance tests only. Workflow configuration only, not an observed successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); upstream dependencies may prevent execution. No remote CI observed."
         }
@@ -366,8 +370,8 @@
       "name": "React UScroller",
       "framework": "react",
       "availability": "public",
-      "purpose": "Render a windowed vertical list and support lazy loading.",
-      "surface": "UScrollerProps accepts items, itemSize, numToleratedItems, disabled, lazy, loading, onLazyLoad and contentTemplate. UScrollerHandle exposes scrollTo and scrollToIndex through a forwarded ref; UScrollerContentOptions describes visible items, getItemOptions, itemSize and loading. ResizeObserver measures the viewport and lazy callbacks are scheduled on scrolling. calculateLast and calculateNumItemsInViewport come from @ultimate/uix-data; scrollerStyleModule composes @ultimate/uix-styles/virtualscroller. scrollerStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/scroller expose the same named barrel surface; declared dist artifacts do not prove publication. Aura has no matching family registration at this revision. Component metadata references this React source; metadata is not runtime integration. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.",
+      "purpose": "Render a windowed list or grid and support lazy loading.",
+      "surface": "UScrollerProps requires items and itemSize (a number, or [row, column]). orientation is vertical (default), horizontal or both; columns supplies column data for horizontal and both modes. Further props: numToleratedItems (half the viewport count when omitted), step (0) to batch lazy ranges into pages, delay (0) to debounce scroll, resizeDelay (10) to debounce later resize measurements, disabled (renders every item), lazy, loading, showLoader (false), loaderDisabled (false), showSpacer (true), appendOnly, inline, autoSize, tabIndex (0), scrollHeight, scrollWidth, trackBy, unstyled, pt and ptOptions; className, style and remaining root attributes are forwarded. The loader overlay renders only with showLoader, without loaderDisabled, and while loading is true or a delayed scroll update is pending. Callbacks are onLazyLoad (once on mount and when the lazy range changes), onScroll and onScrollIndexChange; contentTemplate, loaderTemplate and loadingIconTemplate customize rendering. UScrollerHandle, exposed through a forwarded ref, has scrollTo, scrollToIndex, scrollInView(index, 'to-start'|'to-end', behavior), which aligns the requested item to that viewport edge (ADR-118), and getRenderedRange, which returns first, last and viewport. UScrollerContentOptions carries items, getItemOptions, getLoaderOptions, itemSize, loading, columns, contentStyle, spacerStyle, vertical, horizontal and both. Without contentTemplate, items render as strings. The root sets aria-busy while loading and data-first, data-last and data-num-items-in-viewport. Pass-through sections are root, content, item, row, spacer, loader and loadingIcon. Exported types also include UScrollerItemOptions, UScrollerIndexRange, UScrollerRangeEvent and UScrollerRenderedRange. Outside disabled and inline modes the content is translated by calculateContentTranslate (no offset with appendOnly), and the spacer carries the total scroll size. ResizeObserver measures the viewport. resolveItemSize, calculateNumItemsInViewport, calculateLast, calculateLazyRange, calculateScrollInViewPosition and calculateContentTranslate come from @ultimate/uix-data; scrollerStyleModule supplies classes and the @ultimate/uix-styles/virtualscroller stylesheet. scrollerStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase, createPassThrough and useMergeProps from react-core; useComponentBase calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/scroller expose the same named barrel surface; declared dist artifacts do not prove publication. Aura has no matching family registration at this revision. Component metadata references this React source; metadata is not runtime integration. Prime mentions in source comments are provenance context only; no parity or gap judgment is made. Metadata: SCROLLER_METADATA.",
       "files": [
         "packages/react/src/scroller/scroller-style.ts",
         "packages/react/src/scroller/scroller.tsx",
@@ -381,7 +385,15 @@
         "@ultimate/react#UScrollerHandle",
         "@ultimate/react/scroller#UScrollerHandle",
         "@ultimate/react#UScrollerContentOptions",
-        "@ultimate/react/scroller#UScrollerContentOptions"
+        "@ultimate/react/scroller#UScrollerContentOptions",
+        "@ultimate/react#UScrollerItemOptions",
+        "@ultimate/react/scroller#UScrollerItemOptions",
+        "@ultimate/react#UScrollerIndexRange",
+        "@ultimate/react/scroller#UScrollerIndexRange",
+        "@ultimate/react#UScrollerRangeEvent",
+        "@ultimate/react/scroller#UScrollerRangeEvent",
+        "@ultimate/react#UScrollerRenderedRange",
+        "@ultimate/react/scroller#UScrollerRenderedRange"
       ],
       "evidence": [
         {
@@ -440,17 +452,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped React product specifications passed: 4 test files and 103 tests.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/table/ src/paginator/ src/scroller/ src/data-scroller/ --config /tmp/vitest-react132.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "behavior": "Existing scoped React product specifications passed: 4 test files and 128 tests.",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/table/ src/paginator/ src/scroller/ src/data-scroller/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 103 passed (103): table 70, paginator 7, scroller 20, data-scroller 6.",
-          "limitations": "Temporary config outside the repository set css.postcss.plugins=[] to bypass host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were built before this run.",
+          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 128 passed (128): table 70, paginator 7, scroller 32, data-scroller 19.",
+          "limitations": "Ran directly in the ticket worktree using packages/react/vitest.config.ts, whose packages/*/src matches the source revision, against already-built workspace dependency dist output; dependencies were not rebuilt for this run. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
           "run": "docs/inventory/react-table-viewport/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. test:scripts is provenance-only and does not include inventory tests.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. A separate Inventory tests step runs node --test scripts/inventory/*.test.mjs; test:scripts covers provenance tests only. Workflow configuration only, not an observed successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); upstream dependencies may prevent execution. No remote CI observed."
         }
@@ -462,7 +474,7 @@
       "framework": "react",
       "availability": "public",
       "purpose": "Load and render an accumulating sequence of data items.",
-      "surface": "UDataScrollerProps<T> exposes value, rows, inline, lazy, loader, buffer, scrollHeight, header, footer, itemTemplate, emptyMessage, onLazyLoad and className. UDataScrollerRef exposes load and reset, and UDataScrollerLazyLoadEvent supplies first and rows. UDataScroller loads an accumulating slice, or delegates lazy loading through the callback; loader disables its scroll listener. It does not compose UScroller. dataScrollerStyleModule supplies local CSS and classes. dataScrollerStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase from react-core/base, whose implementation calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/data-scroller expose the same named barrel surface; declared dist artifacts do not prove publication. Aura has no matching family registration at this revision. No dedicated component-metadata record exists for this family at the inspected revision. Prime mentions in source comments are provenance context only; no parity or gap judgment is made.",
+      "surface": "UDataScrollerProps<T> extends the div HTML attributes (without children) and exposes value, rows (0), inline (false), lazy (false), loader (false), buffer (0.9), scrollHeight, header, footer, itemTemplate, emptyMessage (node or function of the props), onLazyLoad, className, unstyled, pt and ptOptions; remaining attributes go to the root. Pass-through sections are root, header, content, list, item, emptyMessage and footer. It renders a ul/li list, with \"No records found\" as the default empty item. UDataScrollerRef exposes load, reset, getElement, getContent and props, and UDataScrollerLazyLoadEvent supplies first and rows. UDataScroller loads an accumulating slice as the window scrolls (the content element with inline, where scrollHeight sets its max height), or delegates lazy loading through the callback and renders value as given. In eager mode the first window is in the initial render and replacing value restarts at it; loader disables the scroll listener. It does not compose UScroller. dataScrollerStyleModule supplies local CSS and classes. dataScrollerStyleModule is a source-only adapter, not a public barrel export. The family uses useComponentBase, createPassThrough and useMergeProps from react-core; useComponentBase calls useComponentStyle from react-core/styling. No separate base class, props factory, directive, context/provider or exported hook exists under this family root. Root @ultimate/react and secondary @ultimate/react/data-scroller expose the same named barrel surface; declared dist artifacts do not prove publication. Aura has no matching family registration at this revision. Prime mentions in source comments are provenance context only; no parity or gap judgment is made. Component metadata references this React source; metadata is not runtime integration. Metadata: DATA_SCROLLER_METADATA.",
       "files": [
         "packages/react/src/data-scroller/data-scroller-style.ts",
         "packages/react/src/data-scroller/data-scroller.tsx",
@@ -506,12 +518,17 @@
         {
           "path": "package.json",
           "contains": "\"test:scripts\": \"node --test scripts/provenance/*.test.mjs\""
+        },
+        {
+          "path": "packages/component-metadata/src/records/data-scroller.ts",
+          "contains": "packages/react/src/data-scroller/data-scroller.tsx"
         }
       ],
       "relationships": [
         "package.ultimate.react.data-scroller",
         "package.ultimate.react-core.base",
-        "package.ultimate.react-core.styling"
+        "package.ultimate.react-core.styling",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -520,17 +537,17 @@
         },
         {
           "state": "verified",
-          "behavior": "Existing scoped React product specifications passed: 4 test files and 103 tests.",
-          "command": "NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @ultimate/react exec vitest run src/table/ src/paginator/ src/scroller/ src/data-scroller/ --config /tmp/vitest-react132.config.mjs --maxWorkers=1 --no-file-parallelism",
-          "revision": "3864a1d23b5ef0c5601ff740c104fdec4584d14d",
+          "behavior": "Existing scoped React product specifications passed: 4 test files and 128 tests.",
+          "command": "pnpm --filter @ultimate/react exec vitest run src/table/ src/paginator/ src/scroller/ src/data-scroller/",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 103 passed (103): table 70, paginator 7, scroller 20, data-scroller 6.",
-          "limitations": "Temporary config outside the repository set css.postcss.plugins=[] to bypass host ancestor /Users/majedsiefalnasr/postcss.config.mjs requiring missing postcss-import; PostCSS processing was not exercised. Workspace dependencies were built before this run.",
+          "output": "Vitest 2.1.9, Node v24.15.0: Test Files 4 passed (4); Tests 128 passed (128): table 70, paginator 7, scroller 32, data-scroller 19.",
+          "limitations": "Ran directly in the ticket worktree using packages/react/vitest.config.ts, whose packages/*/src matches the source revision, against already-built workspace dependency dist output; dependencies were not rebuilt for this run. Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
           "run": "docs/inventory/react-table-viewport/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. Workflow configuration only, not an observed successful CI execution or branch-protection claim. test:scripts is provenance-only and does not include inventory tests.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react vitest run. A separate Inventory tests step runs node --test scripts/inventory/*.test.mjs; test:scripts covers provenance tests only. Workflow configuration only, not an observed successful CI execution or branch-protection claim.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on scope != docs and !cancelled(); upstream dependencies may prevent execution. No remote CI observed."
         }

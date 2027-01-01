@@ -1,5 +1,5 @@
 <template>
-  <div :class="cx('stepperRoot')" role="tablist">
+  <div v-bind="ptmi('root')" :class="cx('stepperRoot')" role="tablist">
     <slot></slot>
   </div>
 </template>
@@ -17,6 +17,7 @@
 // `d_value` is derived directly from `this.value` (the `value` prop),
 // independently of any parent tier's own `data()`, per this task's own
 // documented Vue multi-tier-`data()` pitfall.
+import { useId } from "vue";
 import { createBaseStepper } from "./BaseStepper";
 
 export default {
@@ -24,6 +25,11 @@ export default {
   extends: createBaseStepper(),
   inheritAttrs: false,
   emits: ["update:value"],
+  // Per-instance, SSR-safe prefix for the ids that link each step header with
+  // its panel (same setup() + useId() pattern as Dialog.vue and ContextMenu.vue).
+  setup() {
+    return { stepperId: `u-stepper-${useId()}` };
+  },
   data() {
     return {
       d_value: this.value,
@@ -32,6 +38,7 @@ export default {
   provide() {
     return {
       $pcStepper: this,
+      $pcStepItem: null,
     };
   },
   watch: {
@@ -40,6 +47,20 @@ export default {
     },
   },
   methods: {
+    stepValueFor(item, value) {
+      return item ? item.value : value;
+    },
+    stepIdFor(section, value) {
+      if (value === undefined) return undefined;
+      const key = typeof value === "string" ? `s-${encodeURIComponent(value)}` : value;
+      return `${this.stepperId}_${section}_${key}`;
+    },
+    headerIdFor(value) {
+      return this.stepIdFor("step", value);
+    },
+    panelIdFor(value) {
+      return this.stepIdFor("steppanel", value);
+    },
     updateValue(newValue) {
       if (this.d_value !== newValue) {
         this.d_value = newValue;

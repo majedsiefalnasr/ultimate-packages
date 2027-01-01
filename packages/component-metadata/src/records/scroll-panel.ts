@@ -2,14 +2,15 @@ import { SCHEMA_VERSION } from "@ultimate/component-schema";
 import type { ComponentMetadata } from "@ultimate/component-schema";
 
 /**
- * Ground truth for every field below (ticket #289):
+ * Ground truth for every field below (ticket #268):
  * - Angular: packages/ng/src/scroll-panel/scroll-panel.ts
  * - React: packages/react/src/scroll-panel/scroll-panel.tsx
  * - Vue: packages/vue/src/scroll-panel/BaseScrollPanel.ts, packages/vue/src/scroll-panel/ScrollPanel.vue
  *
  * All three frameworks declare `step` (default 5, the pixels scrolled per arrow-key repeat); React also
- * declares `className` and `children`. No framework declares an event. Each exposes `scrollTop(value)` and
- * `refresh()` as methods; methods are not recorded.
+ * declares `className`, `children`, `unstyled`, `pt` and `ptOptions`, and passes other `div` attributes to
+ * the root. No framework declares an event. Each exposes `scrollTop(value)` and `refresh()` as methods
+ * (React also `getElement`, `getContent`, `getXBar` and `getYBar`); methods are not recorded.
  * Accessibility: both custom bars set `role="scrollbar"`, `aria-orientation`, `aria-valuenow` and
  * `aria-controls` in all three sources.
  *
@@ -44,6 +45,9 @@ export const SCROLL_PANEL_METADATA: ComponentMetadata = {
         { name: "step", type: "number | undefined", default: "5", required: false },
         { name: "className", type: "string | undefined", required: false },
         { name: "children", type: "React.ReactNode", required: false },
+        { name: "unstyled", type: "boolean | undefined", required: false },
+        { name: "pt", type: "PassThrough | undefined", required: false },
+        { name: "ptOptions", type: "PassThroughOptions | undefined", required: false },
       ],
       events: [],
     },

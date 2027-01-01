@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { UltimateConfig } from "./ultimate-config";
 
 describe("UltimateConfig", () => {
-  it("defaults unstyled to false and ripple to true", () => {
+  it("defaults unstyled and ripple to false", () => {
     const config = TestBed.inject(UltimateConfig);
     expect(config.unstyled()).toBe(false);
-    expect(config.ripple()).toBe(true);
+    expect(config.ripple()).toBe(false);
   });
 
   it("is a singleton across injections (providedIn root)", () => {

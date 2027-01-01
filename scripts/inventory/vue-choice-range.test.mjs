@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { inventory } from "./pilot.mjs";
 
@@ -139,13 +139,13 @@ test("props, emits, slots, v-model, composition and source-only quirks are recor
     );
     assert.equal(
       record.relationships.includes("package.ultimate.component-metadata.records"),
-      record.id === "vue.checkbox",
-      `${record.id}: only the checkbox has a metadata record`
+      existsSync(`packages/component-metadata/src/records/${record.id.slice("vue.".length)}.ts`),
+      `${record.id}: metadata link`
     );
     assert.equal(
       record.relationships.includes("package.ultimate.uix-styles.checkbox"),
       record.id === "vue.checkbox",
-      `${record.id}: only checkbox-style.ts imports uix-styles`
+      `${record.id}: only vue.checkbox links the checkbox styles`
     );
   }
   assert.ok(by("vue.toggle-button").relationships.includes("package.ultimate.vue.ripple"));
@@ -168,9 +168,12 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
     assert.ok(owner && !owner.tickets.includes(115), pending.id);
   }
   for (const record of input.records) {
-    assert.ok(!record.claims.some((c) => ["verified", "failed"].includes(c.state)));
+    assert.ok(!record.claims.some((c) => c.state === "failed"));
     const check = record.claims.find((c) => c.command);
-    assert.equal(check.state, "not-run");
+    assert.equal(check.state, "verified");
+    assert.equal(check.outcome, "passed");
+    assert.equal(check.revision, input.revision);
+    assert.ok(check.command.includes(`src/${record.id.slice("vue.".length)}/`), record.id);
     assert.ok(check.limitations.length > 0);
     assert.ok(record.claims.some((c) => c.state === "ci-enforced"));
   }

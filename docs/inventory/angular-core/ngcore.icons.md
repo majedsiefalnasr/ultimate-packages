@@ -10,7 +10,7 @@ Abstract icon base and the check, minus, spinner, times and window maximize and 
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). Root exports UBaseIcon (abstract, with aria-label alias input and spin flag), UCheckIcon, UMinusIcon, USpinnerIcon, UTimesIcon, UWindowMaximizeIcon and UWindowMinimizeIcon with selectors u-check-icon, u-minus-icon, u-spinner-icon, u-times-icon, u-window-maximize-icon and u-window-minimize-icon. The spinner builds a path id with crypto.randomUUID. UCheckIcon and UMinusIcon carry the PrimeNG check and minus path data and are used by UCheckbox.
+See [authored signatures and interpretation](README.md). Root exports UBaseIcon (abstract, with aria-label alias input and spin flag), UCheckIcon, UMinusIcon, USpinnerIcon, UTimesIcon, UWindowMaximizeIcon and UWindowMinimizeIcon with selectors u-check-icon, u-minus-icon, u-spinner-icon, u-times-icon, u-window-maximize-icon and u-window-minimize-icon. The spinner builds a path id with crypto.randomUUID. UCheckIcon and UMinusIcon carry the PrimeNG check and minus path data and are used by UCheckbox. Each icon binds the u-icon-spin class when spin is true. The spinner and both window icons use pathId for clip-path and id; pathId contains url(#...) itself, so the referenced ID does not match the actual clipPath ID.
 
 ## Public exports
 
@@ -56,23 +56,20 @@ None recorded.
     "behavior": "Source implementation for Icon primitives is present; this record describes the current source without asserting framework parity."
   },
   {
-    "state": "not-run",
-    "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/ng-core/src exist but their presence is not a passing result."
+    "state": "verified",
+    "behavior": "The Angular core spec suite passed once at this source revision.",
+    "command": "pnpm --filter @ultimate/ng-core exec ng test --project=ng-core --watch=false",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+    "outcome": "passed",
+    "output": "Exit 0; 19 files and 124 tests passed.",
+    "run": "docs/inventory/angular-core/product-run.json",
+    "limitations": "Scope is the spec assertions; dependent workspace packages used already-built dist. No browser, publication or remote CI run."
   },
   {
     "state": "ci-enforced",
-    "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
-    "workflow": ".github/workflows/ci.yml"
-  },
-  {
-    "state": "verified",
-    "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/angular-core.json --out docs/inventory/angular-core (run twice; authored README SHA-256 checked before and after)",
-    "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
-    "outcome": "passed",
-    "output": "Scoped reconciliation completed with no problems: 60 source files accounted for, 33 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-    "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-    "run": "docs/inventory/angular-core/pilot-run.json",
-    "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+    "behavior": "Configuration only: the CI Test step runs root pnpm run test, which includes @ultimate/ng-core ng test, and the Inventory tests step runs node --test scripts/inventory/*.test.mjs. No remote run or branch protection was observed.",
+    "workflow": ".github/workflows/ci.yml",
+    "limitations": "The Test step is conditional on classification scope != docs and !cancelled(); the Inventory tests step on !cancelled() only."
   }
 ]
 ```

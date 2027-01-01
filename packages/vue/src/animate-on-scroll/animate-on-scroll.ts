@@ -6,11 +6,12 @@ export interface AnimateOnScrollValue {
   root?: HTMLElement | null;
   rootMargin?: string;
   threshold?: number;
-  /** Whether to stop observing after the first enter animation (matches Angular's `once` input; real PrimeVue realizes this as a `v-animateonscroll.once` directive modifier — folded into the value object here since `createDirective`'s `DirectiveBinding` does not surface modifiers). */
+  /** Whether to stop observing after the first enter animation (matches Angular's `once` input). The `.once` directive modifier does the same, as in PrimeVue. */
   once?: boolean;
 }
 
 interface AnimateOnScrollState {
+  bindTimer?: ReturnType<typeof setTimeout>;
   observer?: IntersectionObserver;
   resetObserver?: IntersectionObserver;
   isObserverActive: boolean;
@@ -41,17 +42,21 @@ export const animateOnScrollDirective = createDirective<AnimateOnScrollValue>({
   name: "animate-on-scroll",
   hooks: {
     mounted(el, binding) {
-      const value = binding.value ?? {};
+      const value: AnimateOnScrollValue = {
+        ...binding.value,
+        once: binding.modifiers.once || binding.value?.once,
+      };
       el.style.opacity = value.enterClass ? "0" : "";
 
       const state: AnimateOnScrollState = { isObserverActive: false };
       stateByElement.set(el, state);
 
-      setTimeout(() => bindIntersectionObserver(el, value, state), 0);
+      state.bindTimer = setTimeout(() => bindIntersectionObserver(el, value, state), 0);
     },
     unmounted(el) {
       const state = stateByElement.get(el);
       if (!state) return;
+      clearTimeout(state.bindTimer);
       unbindAnimationEvents(el, state);
       unbindIntersectionObserver(el, state);
       stateByElement.delete(el);
@@ -60,10 +65,12 @@ export const animateOnScrollDirective = createDirective<AnimateOnScrollValue>({
 });
 
 function observerOptions(value: AnimateOnScrollValue): IntersectionObserverInit {
+  // The observer rejects NaN, so it falls back like a missing value.
+  const threshold = value.threshold ?? 0.5;
   return {
     root: value.root ?? null,
     rootMargin: value.rootMargin,
-    threshold: value.threshold || 0.5,
+    threshold: Number.isNaN(threshold) ? 0.5 : threshold,
   };
 }
 

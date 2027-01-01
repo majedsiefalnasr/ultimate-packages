@@ -66,11 +66,12 @@ test("classifyBundle: Angular fesm entry and differently-spelled style dirs are 
     meta({
       "dist/fesm2022/ultimate-ng-dialog.mjs": { bytesInOutput: 5 },
       "../uix-styles/dist/inputnumber/index.mjs": { bytesInOutput: 5 },
+      "../uix-styles/dist/imagecompare/index.mjs": { bytesInOutput: 5 },
     }),
     "button",
-    ["dialog", "input-number", "checkbox"]
+    ["dialog", "input-number", "image-compare", "checkbox"]
   );
-  assert.deepEqual(r.foreignComponents, ["dialog", "input-number"]);
+  assert.deepEqual(r.foreignComponents, ["dialog", "image-compare", "input-number"]);
 });
 
 test("classifyBundle: a module that contributes zero bytes is not present code", () => {

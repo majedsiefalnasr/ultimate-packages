@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "react-core-149",
-  "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "ownership": {
     "ticket": 149,
     "path": "scripts/inventory/package-coverage.json"
@@ -78,7 +78,7 @@
       "name": "React core entry",
       "framework": "react",
       "purpose": "The package entry barrel that selects which React core primitives are public.",
-      "surface": "See [authored signatures and interpretation](README.md). src/index.ts star re-exports eleven modules (base, confirmation, escape, focus-trap, hooks, icons, motion, overlay, scroll-lock, styling, zindex). Availability is internal because the barrel owns no export identities; the identities it forwards are attributed to the module records.",
+      "surface": "See [authored signatures and interpretation](README.md). src/index.ts star re-exports twelve modules (base, config, confirmation, escape, focus-trap, hooks, icons, motion, overlay, scroll-lock, styling, zindex). Availability is internal because the barrel owns no export identities; the identities it forwards are attributed to the module records.",
       "files": ["packages/react-core/src/index.ts"],
       "availability": "internal",
       "exports": [],
@@ -90,6 +90,10 @@
         {
           "path": "packages/react-core/src/index.ts",
           "contains": "export * from \"./zindex\";"
+        },
+        {
+          "path": "packages/react-core/src/index.ts",
+          "contains": "export * from \"./config\";"
         }
       ],
       "relationships": [
@@ -103,7 +107,8 @@
         "reactcore.overlay",
         "reactcore.scroll-lock",
         "reactcore.styling",
-        "reactcore.zindex"
+        "reactcore.zindex",
+        "reactcore.config"
       ],
       "claims": [
         {
@@ -111,23 +116,19 @@
           "behavior": "Source implementation for React core entry is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -181,23 +182,19 @@
           "behavior": "Source implementation for Component base hook is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -235,23 +232,19 @@
           "behavior": "Source implementation for Confirmation event bus is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -295,23 +288,19 @@
           "behavior": "Source implementation for Escape and display order is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -319,18 +308,26 @@
       "id": "reactcore.focus-trap",
       "name": "Focus trap component",
       "framework": "react",
-      "purpose": "Component that wraps children with hidden sentinel elements to keep tab focus inside and optionally auto-focuses on mount.",
-      "surface": "See [authored signatures and interpretation](README.md). Root exports FocusTrap and the type FocusTrapProps (children, autoFocus, disabled, autoFocusSelector, firstFocusableSelector). Hidden focusable elements are excluded through the u-hidden-focusable selector.",
+      "purpose": "Component that wraps children with hidden sentinel elements to wrap keyboard focus at configured boundaries, supports outside-entry redirection, and optionally auto-focuses on mount.",
+      "surface": "See [authored signatures and interpretation](README.md). Root exports FocusTrap, FocusTrapProps and FocusTrapHandle (props, getInk, getTarget). FocusTrapProps includes children, autoFocus, disabled, autoFocusSelector, firstFocusableSelector, lastFocusableSelector and tabIndex. Hidden focusable elements are excluded through the u-hidden-focusable selector.",
       "files": [
         "packages/react-core/src/focus-trap/index.ts",
         "packages/react-core/src/focus-trap/focus-trap.tsx"
       ],
       "availability": "public",
-      "exports": ["@ultimate/react-core#FocusTrap", "@ultimate/react-core#FocusTrapProps"],
+      "exports": [
+        "@ultimate/react-core#FocusTrap",
+        "@ultimate/react-core#FocusTrapProps",
+        "@ultimate/react-core#FocusTrapHandle"
+      ],
       "evidence": [
         {
           "path": "packages/react-core/src/focus-trap/focus-trap.tsx",
-          "contains": "export function FocusTrap({"
+          "contains": "export const FocusTrap = React.forwardRef<FocusTrapHandle, FocusTrapProps>("
+        },
+        {
+          "path": "packages/react-core/src/focus-trap/focus-trap.tsx",
+          "contains": "export interface FocusTrapHandle {"
         },
         {
           "path": "packages/react-core/src/focus-trap/focus-trap.tsx",
@@ -344,23 +341,19 @@
           "behavior": "Source implementation for Focus trap component is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -420,23 +413,19 @@
           "behavior": "Source implementation for Lifecycle, event, resize and merge-props hooks is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -500,23 +489,19 @@
           "behavior": "Source implementation for Base icons is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -545,23 +530,19 @@
           "behavior": "Source implementation for Motion hook is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -570,7 +551,7 @@
       "name": "Overlay portal and listeners",
       "framework": "react",
       "purpose": "Portal component and a hook that reports outside clicks and viewport changes for overlays.",
-      "surface": "See [authored signatures and interpretation](README.md). Root exports Portal, PortalProps, useOverlayListener, UseOverlayListenerOptions and OverlayListenerMeta. Portal renders nothing until mounted on the client and defaults to document.body; appendTo accepts an element, a function or self. useOverlayListener returns [bind, unbind] and reports outside, resize, orientationchange and scroll events.",
+      "surface": "See [authored signatures and interpretation](README.md). Root exports Portal, PortalProps, useOverlayListener, UseOverlayListenerOptions and OverlayListenerMeta. Portal renders nothing until mounted on the client and defaults to document.body; appendTo accepts an element, a function or self. useOverlayListener returns [bind, unbind] and binds only document click (reporting type \"outside\") and window resize (reporting type \"resize\"). Observation: OverlayListenerMeta.type also includes \"orientationchange\" and \"scroll\", but neither listener is bound or emitted.",
       "files": [
         "packages/react-core/src/overlay/index.ts",
         "packages/react-core/src/overlay/portal.tsx",
@@ -601,23 +582,19 @@
           "behavior": "Source implementation for Overlay portal and listeners is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -646,23 +623,19 @@
           "behavior": "Source implementation for Scroll lock hook is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -708,23 +681,19 @@
           "behavior": "Source implementation for Style sheet and component style hook is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
         }
       ]
     },
@@ -757,23 +726,66 @@
           "behavior": "Source implementation for Z-index hook is present; this record describes the current source without asserting framework parity."
         },
         {
-          "state": "not-run",
-          "behavior": "Product behavior and type tests were not run for this documentation-only inventory; no product source was changed. Test files beside the sources under packages/react-core/src exist but their presence is not a passing result."
-        },
-        {
           "state": "ci-enforced",
-          "behavior": "The documentation-only CI path runs lint and format checks; build, typecheck and product tests are skipped for docs-only changes.",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run; docs-only changes skip product tests. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
           "workflow": ".github/workflows/ci.yml"
         },
         {
           "state": "verified",
-          "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/react-core.json --out docs/inventory/react-core (run twice; authored README SHA-256 checked before and after)",
-          "revision": "b9051a6668bf08b91654c23925a41cdcd9b84119",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
           "outcome": "passed",
-          "output": "Scoped reconciliation completed with no problems: 56 source files accounted for, 46 root export identities each attributed to one public record, cross-scope references recorded as pending.",
-          "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
-          "run": "docs/inventory/react-core/pilot-run.json",
-          "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
+        }
+      ]
+    },
+    {
+      "id": "reactcore.config",
+      "name": "Global UltimateConfig (ripple)",
+      "framework": "react",
+      "purpose": "Minimal global configuration carrying the ripple flag, off by default as in Prime (#267).",
+      "surface": "UltimateConfig { ripple: boolean }; UltimateConfigProvider takes value (partial config) and children; UltimateConfigProviderProps is its props type; useUltimateConfig returns the context value, ripple false without a provider.",
+      "files": [
+        "packages/react-core/src/config/index.ts",
+        "packages/react-core/src/config/ultimate-config.tsx"
+      ],
+      "availability": "public",
+      "exports": [
+        "@ultimate/react-core#UltimateConfig",
+        "@ultimate/react-core#UltimateConfigProvider",
+        "@ultimate/react-core#UltimateConfigProviderProps",
+        "@ultimate/react-core#useUltimateConfig"
+      ],
+      "evidence": [
+        {
+          "path": "packages/react-core/src/config/ultimate-config.tsx",
+          "contains": "export function UltimateConfigProvider("
+        }
+      ],
+      "relationships": [],
+      "claims": [
+        {
+          "state": "implemented",
+          "behavior": "Source declares the global ripple flag with a default of false."
+        },
+        {
+          "state": "verified",
+          "behavior": "The @ultimate/react-core Vitest suite passed (22 test files, 123 tests). This is the aggregate result for the package.",
+          "command": "pnpm --filter @ultimate/react-core exec vitest run",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "outcome": "passed",
+          "output": "Vitest: Test Files 22 passed (22)\nTests 123 passed (123)",
+          "limitations": "Local jsdom unit tests only; not browser, accessibility, visual, Storybook, publication or remote CI evidence.",
+          "run": "docs/inventory/react-core/product-run.json"
+        },
+        {
+          "state": "ci-enforced",
+          "behavior": "Configured non-docs CI Test step runs root pnpm run test, recursively invoking @ultimate/react-core vitest run. Inventory tests run in a separate ci.yml step (node --test scripts/inventory/*.test.mjs). Workflow configuration only, not observed remote CI.",
+          "workflow": ".github/workflows/ci.yml",
+          "limitations": "Conditional on classification scope != docs and !cancelled(); no remote CI observed."
         }
       ]
     }
@@ -858,6 +870,10 @@
     {
       "path": "packages/react-core/src/styling/additional-preset-keys.spec.tsx",
       "reason": "Supporting behavioral tests; presence alone is not passing execution."
+    },
+    {
+      "path": "packages/react-core/src/config/ultimate-config.spec.tsx",
+      "reason": "Unit spec for the global ripple configuration."
     }
   ],
   "pending": [

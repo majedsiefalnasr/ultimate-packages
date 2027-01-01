@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "vue-menu-navigation",
-  "revision": "c15f80a751deffcf91566d7a4353d95d73548589",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/vue",
@@ -168,6 +168,42 @@
     {
       "path": "packages/vue/src/speed-dial/speed-dial.stories.ts",
       "reason": "Supporting test, story or API documentation, not an independent runtime export; presence is not passing execution evidence."
+    },
+    {
+      "path": "packages/vue/src/context-menu/context-menu.api.mdx",
+      "reason": "Supporting test, story or API documentation, not an independent runtime export; presence is not passing execution evidence."
+    },
+    {
+      "path": "packages/vue/src/breadcrumb/breadcrumb.api.mdx",
+      "reason": "Supporting test, story or API documentation, not an independent runtime export; presence is not passing execution evidence."
+    },
+    {
+      "path": "packages/vue/src/mega-menu/mega-menu.api.mdx",
+      "reason": "Supporting test, story or API documentation, not an independent runtime export; presence is not passing execution evidence."
+    },
+    {
+      "path": "packages/vue/src/menubar/menubar.api.mdx",
+      "reason": "Supporting test, story or API documentation, not an independent runtime export; presence is not passing execution evidence."
+    },
+    {
+      "path": "packages/vue/src/panel-menu/panel-menu.api.mdx",
+      "reason": "Supporting test, story or API documentation, not an independent runtime export; presence is not passing execution evidence."
+    },
+    {
+      "path": "packages/vue/src/tiered-menu/tiered-menu.api.mdx",
+      "reason": "Supporting test, story or API documentation, not an independent runtime export; presence is not passing execution evidence."
+    },
+    {
+      "path": "packages/vue/src/dock/dock.api.mdx",
+      "reason": "Supporting test, story or API documentation, not an independent runtime export; presence is not passing execution evidence."
+    },
+    {
+      "path": "packages/vue/src/speed-dial/speed-dial.api.mdx",
+      "reason": "Supporting test, story or API documentation, not an independent runtime export; presence is not passing execution evidence."
+    },
+    {
+      "path": "packages/vue/src/breadcrumb/breadcrumb-gaps.spec.ts",
+      "reason": "Behavioral test source, not an additional public API or executed verification."
     }
   ],
   "pending": [
@@ -281,7 +317,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Flat command list; nested model entries are skipped.",
-      "surface": "Flat command list; nested model entries are skipped. UMenuitem is source-only (not barrel exported): item/id/focusedOptionId props, item-click/item-mousemove emits, ripple directive. List focus uses aria-activedescendant, ArrowUp/Down, Home/End, Enter/Space and local Escape/Tab dismissal. Public instance show/hide/toggle manages popup state and target alignment; UPortal is disabled inline. Motion hooks drive show/hide emits and onAfterLeave clears z-index. Outside click, resize and scroll listeners are removed on hide/unmount. No focus trap or shared global Escape adapter. Default/start/end/item slots are not implemented; model renders fixed markup. Public root and secondary entry exports: UMenu, createBaseMenu. All SFC names: UMenu, UMenuitem. createBaseMenu, MenuItemClassesParams, menuStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: MenuItemClassesParams: focused?: boolean; disabled?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, popup: { type: Boolean, default: false }, appendTo: { type: [String, Object], default: \"body\" }, autoZIndex: { type: Boolean, default: true }, baseZIndex: { type: Number, default: 0 }, tabindex: { type: Number, default: 0 }, ariaLabel: { type: String, default: null }, ariaLabelledby: { type: String, default: null }. Declared main emits: \"show\", \"hide\", \"focus\", \"blur\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent registers local structural CSS/classes on mount through registerComponentStyle; styling registers theme variables for componentName then CSS idempotently. Aura key menu exists. menuStyleModule imports shared @ultimate/uix-styles/menu CSS; other navigation families author local structural CSS. Menu metadata exists but is selective and source line references may be historical; current Vue emits include focus/blur. Prime source references in style comments are provenance, not parity or gap judgments. UMenuitem requires item:Object and id:String; focusedOptionId:String|Number|null defaults null; its direct base registers componentName menuitem with the menu style module.",
+      "surface": "Flat command list; nested model entries are skipped. UMenuitem is source-only (not barrel exported): item/id/focusedOptionId props, item-click/item-mousemove emits, ripple directive. List focus uses aria-activedescendant, ArrowUp/Down, Home/End, Enter/NumpadEnter/Space and local Escape/Tab dismissal. Mouse activation hides the popup; keyboard activation invokes the command directly and focuses the trigger without explicitly hiding the popup. Source observation: getEnabledItems filters raw disabled and separator fields but omits visibility and nesting checks, whereas UMenuitem evaluates disabled/visible functions and nested items are never rendered. Keyboard focus can therefore point at absent DOM or skip function-disabled items regardless of their result. Public instance show/hide/toggle manages popup state and target alignment; UPortal is disabled inline. Motion hooks drive show/hide emits and onAfterLeave clears z-index. Outside click, resize and scroll listeners are removed on hide/unmount. No focus trap or shared global Escape adapter. Default/start/end/item slots are not implemented; model renders fixed markup. Public root and secondary entry exports: UMenu, createBaseMenu. All SFC names: UMenu, UMenuitem. createBaseMenu, MenuItemClassesParams, menuStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: MenuItemClassesParams: focused?: boolean; disabled?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, popup: { type: Boolean, default: false }, appendTo: { type: [String, Object], default: \"body\" }, autoZIndex: { type: Boolean, default: true }, baseZIndex: { type: Number, default: 0 }, tabindex: { type: Number, default: 0 }, ariaLabel: { type: String, default: null }, ariaLabelledby: { type: String, default: null }. Declared main emits: \"show\", \"hide\", \"focus\", \"blur\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent contributes pt, ptOptions, unstyled and dt; when styled, mount registers theme variables and structural CSS idempotently through registerComponentStyle, and cx resolves classes. In unstyled mode only base styles register and cx returns undefined. Scoped dt applies through the base lifecycle. The template has no explicit ptm/ptmi bindings. Aura key menu exists. menuStyleModule imports shared @ultimate/uix-styles/menu CSS; other navigation families author local structural CSS. Menu metadata exists but is selective and source line references may be historical; current Vue emits include focus/blur. Prime source references in style comments are provenance, not parity or gap judgments. UMenuitem requires item:Object and id:String; focusedOptionId:String|Number|null defaults null; its direct base registers componentName menuitem with the menu style module. Metadata: MENU_METADATA.",
       "files": [
         "packages/vue/src/menu/BaseMenu.ts",
         "packages/vue/src/menu/Menu.vue",
@@ -356,17 +392,18 @@
           "behavior": "Owned Vue component/base/style/helper sources and declared interfaces inspected; this is not executed runtime verification."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded existing Vue product specs attempted; startup aborted before assertions, not a component assertion failure.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "c15f80a751deffcf91566d7a4353d95d73548589",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; require stack /Users/majedsiefalnasr/postcss.config.mjs; exit 1",
-          "limitations": "Vitest 2.1.9 on Node v24.22.2 / pnpm 9.6.0. No product assertions, host or product repair, visual/browser checks or CI run. Inventory tests are separate."
+          "state": "verified",
+          "behavior": "Existing bounded Vue product specifications passed: 9 files and 150 tests.",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  9 passed (9)\nTests  150 passed (150)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. jsdom emitted navigation-not-implemented messages during context-menu and breadcrumb tests. CSS processing, visuals and browser layout are not verified; not a remote CI run.",
+          "run": "docs/inventory/vue-menu-navigation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. Inventory Node tests are not claimed CI-enforced.",
+          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional scope and upstream steps; no branch-protection claim."
         }
@@ -378,7 +415,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Flat contextual command list; global=false uses the default slot trigger wrapper, global=true binds document contextmenu.",
-      "surface": "Flat contextual command list; global=false uses the default slot trigger wrapper, global=true binds document contextmenu. show(event) reads pageX/pageY, prevents native menu, focuses the list; hide dismisses. UPortal and z-index, shared global Escape/display-order, outside-click and resize cleanup. aria-activedescendant, ArrowUp/Down, Home/End and Enter/Space activation; Tab closes. No recursive submenu or item template slot. Public root and secondary entry exports: UContextMenu. All SFC names: UContextMenu. createBaseContextMenu, ContextMenuItemClassesParams, contextMenuStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. createBaseContextMenu is source-only, not a package export. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: ContextMenuItemClassesParams: disabled?: boolean; focused?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, global: { type: Boolean, default: false }. Declared main emits: \"show\", \"hide\", \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent registers local structural CSS/classes on mount through registerComponentStyle; styling registers theme variables for componentName then CSS idempotently. Aura key contextmenu exists. No dedicated component-metadata record found for this family. Prime source references in style comments are provenance, not parity or gap judgments.",
+      "surface": "Flat contextual command list; global=false uses the default slot trigger wrapper, global=true binds document contextmenu. show(event) reads pageX/pageY, prevents native menu, focuses the list; hide dismisses. UPortal and z-index, shared global Escape/display-order, outside-click and resize cleanup. aria-activedescendant, ArrowUp/Down, Home/End and Enter/Space activation; Tab closes. No recursive submenu or item template slot. Manual position uses page coordinates and viewport bounds. Source observations: global contextmenu registration occurs only on mount; hide does not clear z-index, and unmount can only clear it if the container ref still exists. Public root and secondary entry exports: UContextMenu. All SFC names: UContextMenu. createBaseContextMenu, ContextMenuItemClassesParams, contextMenuStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. createBaseContextMenu is source-only, not a package export. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: ContextMenuItemClassesParams: disabled?: boolean; focused?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, global: { type: Boolean, default: false }. Declared main emits: \"show\", \"hide\", \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent contributes pt, ptOptions, unstyled and dt; when styled, mount registers theme variables and structural CSS idempotently through registerComponentStyle, and cx resolves classes. In unstyled mode only base styles register and cx returns undefined. Scoped dt applies through the base lifecycle. The template has no explicit ptm/ptmi bindings. Aura key contextmenu exists. Prime source references in style comments are provenance, not parity or gap judgments. Metadata: CONTEXT_MENU_METADATA.",
       "files": [
         "packages/vue/src/context-menu/BaseContextMenu.ts",
         "packages/vue/src/context-menu/ContextMenu.vue",
@@ -428,7 +465,8 @@
         "package.ultimate.vue-core.overlay",
         "package.ultimate.vue-core.zindex",
         "package.ultimate.vue-core.escape",
-        "package.ultimate.uix-utils.escape"
+        "package.ultimate.uix-utils.escape",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -436,17 +474,18 @@
           "behavior": "Owned Vue component/base/style/helper sources and declared interfaces inspected; this is not executed runtime verification."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded existing Vue product specs attempted; startup aborted before assertions, not a component assertion failure.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "c15f80a751deffcf91566d7a4353d95d73548589",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; require stack /Users/majedsiefalnasr/postcss.config.mjs; exit 1",
-          "limitations": "Vitest 2.1.9 on Node v24.22.2 / pnpm 9.6.0. No product assertions, host or product repair, visual/browser checks or CI run. Inventory tests are separate."
+          "state": "verified",
+          "behavior": "Existing bounded Vue product specifications passed: 9 files and 150 tests.",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  9 passed (9)\nTests  150 passed (150)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. jsdom emitted navigation-not-implemented messages during context-menu and breadcrumb tests. CSS processing, visuals and browser layout are not verified; not a remote CI run.",
+          "run": "docs/inventory/vue-menu-navigation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. Inventory Node tests are not claimed CI-enforced.",
+          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional scope and upstream steps; no branch-protection claim."
         }
@@ -458,7 +497,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Navigation landmark and ordered path with optional home.",
-      "surface": "Navigation landmark and ordered path with optional home. homeAriaLabel labels home; aria-current=page is conditional on the raw last model index and URL matching location.pathname, not simply last visible entry. Functional visible/disabled accepted; routerLink suppresses href but does not render a router component. item-select and item.command invocation on enabled links. Native anchor focus; no bespoke arrow-key system or slots. Public root and secondary entry exports: UBreadcrumb, createBaseBreadcrumb. All SFC names: UBreadcrumb. createBaseBreadcrumb, BreadcrumbClassesParams, breadcrumbStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: BreadcrumbClassesParams: disabled?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, home: { type: Object, default: null }, homeAriaLabel: { type: String, default: null }. Declared main emits: \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent registers local structural CSS/classes on mount through registerComponentStyle; styling registers theme variables for componentName then CSS idempotently. Aura key breadcrumb exists. No dedicated component-metadata record found for this family. Prime source references in style comments are provenance, not parity or gap judgments.",
+      "surface": "Navigation landmark and ordered path with optional home. homeAriaLabel labels the fallback home link. Every visible entry (including home) independently receives aria-current=page when url or to/routerLink matches location.pathname. Functional label/visible/disabled accepted; hidden entries are removed before separators are rendered. href uses url, then to/routerLink (object.path), then #; enabled links without url invoke $router.push when a router and resolvable target exist. Enabled activation invokes item.command then emits item-select. Native anchor focus; no bespoke arrow-key system. Slots separator, item ({item,label,props:{action,icon,label}}) and itemicon ({item,class}) are implemented. Root attributes use ptmi and list, separator, homeItem, item and fallback link/icon/label parts use ptm. The custom item slot receives an action click handler and aria-current but is responsible for rendering the remaining link semantics. Public root and secondary entry exports: UBreadcrumb, createBaseBreadcrumb. All SFC names: UBreadcrumb. createBaseBreadcrumb, BreadcrumbClassesParams, breadcrumbStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: BreadcrumbClassesParams: disabled?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, home: { type: Object, default: null }, homeAriaLabel: { type: String, default: null }. Declared main emits: \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent contributes pt, ptOptions, unstyled and dt; when styled, mount registers theme variables and structural CSS idempotently through registerComponentStyle, and cx resolves classes. In unstyled mode only base styles register and cx returns undefined. Scoped dt applies through the base lifecycle. Aura key breadcrumb exists. Prime source references in style comments are provenance, not parity or gap judgments. Metadata: BREADCRUMB_METADATA.",
       "files": [
         "packages/vue/src/breadcrumb/BaseBreadcrumb.ts",
         "packages/vue/src/breadcrumb/Breadcrumb.vue",
@@ -503,13 +542,22 @@
         {
           "path": "packages/themes/src/presets/aura/index.ts",
           "contains": "breadcrumb"
+        },
+        {
+          "path": "packages/vue/src/breadcrumb/Breadcrumb.vue",
+          "contains": "v-bind=\"ptmi('root')\""
+        },
+        {
+          "path": "packages/vue/src/breadcrumb/Breadcrumb.vue",
+          "contains": "this.$router.push(item.to ?? item.routerLink);"
         }
       ],
       "relationships": [
         "package.ultimate.vue.breadcrumb",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -517,17 +565,18 @@
           "behavior": "Owned Vue component/base/style/helper sources and declared interfaces inspected; this is not executed runtime verification."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded existing Vue product specs attempted; startup aborted before assertions, not a component assertion failure.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "c15f80a751deffcf91566d7a4353d95d73548589",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; require stack /Users/majedsiefalnasr/postcss.config.mjs; exit 1",
-          "limitations": "Vitest 2.1.9 on Node v24.22.2 / pnpm 9.6.0. No product assertions, host or product repair, visual/browser checks or CI run. Inventory tests are separate."
+          "state": "verified",
+          "behavior": "Existing bounded Vue product specifications passed: 9 files and 150 tests.",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  9 passed (9)\nTests  150 passed (150)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. jsdom emitted navigation-not-implemented messages during context-menu and breadcrumb tests. CSS processing, visuals and browser layout are not verified; not a remote CI run.",
+          "run": "docs/inventory/vue-menu-navigation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. Inventory Node tests are not claimed CI-enforced.",
+          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional scope and upstream steps; no branch-protection claim."
         }
@@ -539,7 +588,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Horizontal root with inline columns/groups, not arbitrary recursive nesting.",
-      "surface": "Horizontal root with inline columns/groups, not arbitrary recursive nesting. UMegaMenuColumnGroup is a public composition export with required group prop and item-select emit, extending the shared base/style directly. toRaw preserves open-item identity. Root ArrowLeft/ArrowRight, Home/End and Enter/Space open; group leaves use ArrowUp/Down, Escape closes/refocuses root. Inline overlay DOM, no portal or shared z-index. Fixed item markup and no named template slots. Public root and secondary entry exports: UMegaMenu, UMegaMenuColumnGroup, createBaseMegaMenu. All SFC names: UMegaMenu, UMegaMenuColumnGroup. createBaseMegaMenu, MegaMenuClassesParams, megaMenuStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: MegaMenuClassesParams: disabled?: boolean; open?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, ariaLabel: { type: String, default: null }. Declared main emits: \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent registers local structural CSS/classes on mount through registerComponentStyle; styling registers theme variables for componentName then CSS idempotently. Aura key megamenu exists. No dedicated component-metadata record found for this family. Prime source references in style comments are provenance, not parity or gap judgments.",
+      "surface": "Horizontal root with inline columns/groups, not arbitrary recursive nesting. UMegaMenuColumnGroup is a public composition export with required group prop and item-select emit, extending the shared base/style directly. toRaw preserves open-item identity. Root ArrowLeft/ArrowRight wrap among enabled root items; Enter/Space opens columns and focuses the first matching leaf anchor; group leaves use ArrowUp/Down, Escape closes/refocuses root. No Home/End handler. Source observation: focusFirstOverlayItem selects the first leaf without filtering disabled anchors. Inline overlay DOM, no portal or shared z-index. Fixed item markup and no named template slots. Public root and secondary entry exports: UMegaMenu, UMegaMenuColumnGroup, createBaseMegaMenu. All SFC names: UMegaMenu, UMegaMenuColumnGroup. createBaseMegaMenu, MegaMenuClassesParams, megaMenuStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: MegaMenuClassesParams: disabled?: boolean; open?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, ariaLabel: { type: String, default: null }. Declared main emits: \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent contributes pt, ptOptions, unstyled and dt; when styled, mount registers theme variables and structural CSS idempotently through registerComponentStyle, and cx resolves classes. In unstyled mode only base styles register and cx returns undefined. Scoped dt applies through the base lifecycle. The template has no explicit ptm/ptmi bindings. Aura key megamenu exists. Prime source references in style comments are provenance, not parity or gap judgments. Metadata: MEGA_MENU_METADATA.",
       "files": [
         "packages/vue/src/mega-menu/BaseMegaMenu.ts",
         "packages/vue/src/mega-menu/MegaMenu.vue",
@@ -597,7 +646,8 @@
         "package.ultimate.vue.mega-menu",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -605,17 +655,18 @@
           "behavior": "Owned Vue component/base/style/helper sources and declared interfaces inspected; this is not executed runtime verification."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded existing Vue product specs attempted; startup aborted before assertions, not a component assertion failure.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "c15f80a751deffcf91566d7a4353d95d73548589",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; require stack /Users/majedsiefalnasr/postcss.config.mjs; exit 1",
-          "limitations": "Vitest 2.1.9 on Node v24.22.2 / pnpm 9.6.0. No product assertions, host or product repair, visual/browser checks or CI run. Inventory tests are separate."
+          "state": "verified",
+          "behavior": "Existing bounded Vue product specifications passed: 9 files and 150 tests.",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  9 passed (9)\nTests  150 passed (150)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. jsdom emitted navigation-not-implemented messages during context-menu and breadcrumb tests. CSS processing, visuals and browser layout are not verified; not a remote CI run.",
+          "run": "docs/inventory/vue-menu-navigation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. Inventory Node tests are not claimed CI-enforced.",
+          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional scope and upstream steps; no branch-protection claim."
         }
@@ -627,7 +678,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "UMenubar delegates to public recursive UMenubarSub (items default [], root default false, item-select).",
-      "surface": "UMenubar delegates to public recursive UMenubarSub (items default [], root default false, item-select). toRaw compares open-item identity. Horizontal root ArrowRight/Left; vertical submenu ArrowDown/Up; Home/End, Enter/Space open and focus first child. Escape closes innermost open submenu and stops propagation. Inline CSS-positioned submenus, no portal/global overlay manager; enabled leaf invokes command then item-select. No named template slots. Public root and secondary entry exports: UMenubar, UMenubarSub, createBaseMenubar. All SFC names: UMenubar, UMenubarSub. createBaseMenubar, MenubarClassesParams, menubarStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: MenubarClassesParams: disabled?: boolean; open?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, ariaLabel: { type: String, default: null }. Declared main emits: \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent registers local structural CSS/classes on mount through registerComponentStyle; styling registers theme variables for componentName then CSS idempotently. Aura key menubar exists. No dedicated component-metadata record found for this family. Prime source references in style comments are provenance, not parity or gap judgments.",
+      "surface": "UMenubar delegates to public recursive UMenubarSub (items default [], root default false, item-select). toRaw compares open-item identity. Horizontal root ArrowRight/Left; vertical submenu ArrowDown/Up; Enter/Space opens and attempts to focus the first child anchor. There is no Home/End handler; the first-child selector can miss a leading separator or focus a disabled anchor. Escape closes innermost open submenu and stops propagation. Inline CSS-positioned submenus, no portal/global overlay manager; enabled leaf invokes command then item-select. No named template slots. Public root and secondary entry exports: UMenubar, UMenubarSub, createBaseMenubar. All SFC names: UMenubar, UMenubarSub. createBaseMenubar, MenubarClassesParams, menubarStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: MenubarClassesParams: disabled?: boolean; open?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, ariaLabel: { type: String, default: null }. Declared main emits: \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent contributes pt, ptOptions, unstyled and dt; when styled, mount registers theme variables and structural CSS idempotently through registerComponentStyle, and cx resolves classes. In unstyled mode only base styles register and cx returns undefined. Scoped dt applies through the base lifecycle. The template has no explicit ptm/ptmi bindings. Aura key menubar exists. Prime source references in style comments are provenance, not parity or gap judgments. Metadata: MENUBAR_METADATA.",
       "files": [
         "packages/vue/src/menubar/BaseMenubar.ts",
         "packages/vue/src/menubar/Menubar.vue",
@@ -685,7 +736,8 @@
         "package.ultimate.vue.menubar",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -693,17 +745,18 @@
           "behavior": "Owned Vue component/base/style/helper sources and declared interfaces inspected; this is not executed runtime verification."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded existing Vue product specs attempted; startup aborted before assertions, not a component assertion failure.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "c15f80a751deffcf91566d7a4353d95d73548589",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; require stack /Users/majedsiefalnasr/postcss.config.mjs; exit 1",
-          "limitations": "Vitest 2.1.9 on Node v24.22.2 / pnpm 9.6.0. No product assertions, host or product repair, visual/browser checks or CI run. Inventory tests are separate."
+          "state": "verified",
+          "behavior": "Existing bounded Vue product specifications passed: 9 files and 150 tests.",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  9 passed (9)\nTests  150 passed (150)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. jsdom emitted navigation-not-implemented messages during context-menu and breadcrumb tests. CSS processing, visuals and browser layout are not verified; not a remote CI run.",
+          "run": "docs/inventory/vue-menu-navigation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. Inventory Node tests are not claimed CI-enforced.",
+          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional scope and upstream steps; no branch-protection claim."
         }
@@ -715,7 +768,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "UPanelMenu owns expandedItems Set with position-derived hierarchical keys, passes it to public recursive UPanelMenuList (items/nodeKey/expandedItems/multiple props, item-select).",
-      "surface": "UPanelMenu owns expandedItems Set with position-derived hierarchical keys, passes it to public recursive UPanelMenuList (items/nodeKey/expandedItems/multiple props, item-select). multiple=false enforces sibling exclusivity; expansion is internal, not controlled expandedKeys. Tree/treeitem roles and aria-expanded; vertical arrows/Home/End and Enter/Space toggle or activate; no Escape system. v-if removes collapsed children; no overlay or transition service. No named template slots. Public root and secondary entry exports: UPanelMenu, UPanelMenuList, createBasePanelMenu. All SFC names: UPanelMenu, UPanelMenuList. createBasePanelMenu, PanelMenuClassesParams, panelMenuStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: PanelMenuClassesParams: disabled?: boolean; expanded?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, multiple: { type: Boolean, default: false }. Declared main emits: \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent registers local structural CSS/classes on mount through registerComponentStyle; styling registers theme variables for componentName then CSS idempotently. Aura key panelmenu exists. No dedicated component-metadata record found for this family. Prime source references in style comments are provenance, not parity or gap judgments. UPanelMenuList items:Array defaults [], nodeKey:String defaults empty string, expandedItems:Object is required, multiple:Boolean defaults false.",
+      "surface": "UPanelMenu owns expandedItems Set with position-derived hierarchical keys, passes it to public recursive UPanelMenuList (items/nodeKey/expandedItems/multiple props, item-select). multiple=false enforces sibling exclusivity; expansion is internal, not controlled expandedKeys. Tree/treeitem roles and aria-expanded; vertical arrows wrap among enabled siblings, and Enter/Space explicitly toggles group nodes; no Home/End handler or custom leaf keyboard activation; no Escape system. v-if removes collapsed children; no overlay or transition service. No named template slots. Public root and secondary entry exports: UPanelMenu, UPanelMenuList, createBasePanelMenu. All SFC names: UPanelMenu, UPanelMenuList. createBasePanelMenu, PanelMenuClassesParams, panelMenuStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: PanelMenuClassesParams: disabled?: boolean; expanded?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, multiple: { type: Boolean, default: false }. Declared main emits: \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent contributes pt, ptOptions, unstyled and dt; when styled, mount registers theme variables and structural CSS idempotently through registerComponentStyle, and cx resolves classes. In unstyled mode only base styles register and cx returns undefined. Scoped dt applies through the base lifecycle. The template has no explicit ptm/ptmi bindings. Aura key panelmenu exists. Prime source references in style comments are provenance, not parity or gap judgments. UPanelMenuList items:Array defaults [], nodeKey:String defaults empty string, expandedItems:Object is required, multiple:Boolean defaults false. Metadata: PANEL_MENU_METADATA.",
       "files": [
         "packages/vue/src/panel-menu/BasePanelMenu.ts",
         "packages/vue/src/panel-menu/PanelMenu.vue",
@@ -773,7 +826,8 @@
         "package.ultimate.vue.panel-menu",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -781,17 +835,18 @@
           "behavior": "Owned Vue component/base/style/helper sources and declared interfaces inspected; this is not executed runtime verification."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded existing Vue product specs attempted; startup aborted before assertions, not a component assertion failure.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "c15f80a751deffcf91566d7a4353d95d73548589",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; require stack /Users/majedsiefalnasr/postcss.config.mjs; exit 1",
-          "limitations": "Vitest 2.1.9 on Node v24.22.2 / pnpm 9.6.0. No product assertions, host or product repair, visual/browser checks or CI run. Inventory tests are separate."
+          "state": "verified",
+          "behavior": "Existing bounded Vue product specifications passed: 9 files and 150 tests.",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  9 passed (9)\nTests  150 passed (150)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. jsdom emitted navigation-not-implemented messages during context-menu and breadcrumb tests. CSS processing, visuals and browser layout are not verified; not a remote CI run.",
+          "run": "docs/inventory/vue-menu-navigation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. Inventory Node tests are not claimed CI-enforced.",
+          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional scope and upstream steps; no branch-protection claim."
         }
@@ -803,7 +858,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "UTieredMenu composes public recursive UTieredMenuSub (items/root props, item-select), with toRaw open identity.",
-      "surface": "UTieredMenu composes public recursive UTieredMenuSub (items/root props, item-select), with toRaw open identity. Vertical arrows/Home/End at each level, ArrowRight and Enter/Space open child; Escape closes innermost submenu with stopPropagation. Root popup show/hide/toggle uses document Escape and outside-click listeners with cleanup; no portal or target-coordinate alignment. Local CSS overlay root starts at top/left -9999px, a source observation not repaired. Fixed templates; no named slots. Public root and secondary entry exports: UTieredMenu, UTieredMenuSub, createBaseTieredMenu. All SFC names: UTieredMenu, UTieredMenuSub. createBaseTieredMenu, TieredMenuClassesParams, tieredMenuStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: TieredMenuClassesParams: disabled?: boolean; open?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, popup: { type: Boolean, default: false }. Declared main emits: \"item-select\", \"show\", \"hide\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent registers local structural CSS/classes on mount through registerComponentStyle; styling registers theme variables for componentName then CSS idempotently. Aura key tieredmenu exists. No dedicated component-metadata record found for this family. Prime source references in style comments are provenance, not parity or gap judgments. UTieredMenuSub items:Array defaults [], root:Boolean defaults false.",
+      "surface": "UTieredMenu composes public recursive UTieredMenuSub (items/root props, item-select), with toRaw open identity. Vertical arrows wrap among enabled siblings at each level, ArrowRight and Enter/Space open child (first-child selector can miss a leading separator or focus a disabled anchor); no Home/End handler; Escape closes innermost submenu with stopPropagation. Root popup show/hide/toggle uses a document Escape listener with cleanup; no portal or target-coordinate alignment. Source observation: local CSS overlay root starts at top/left -9999px and no code positions it onscreen; there is no outside-click listener. Fixed templates; no named slots. Public root and secondary entry exports: UTieredMenu, UTieredMenuSub, createBaseTieredMenu. All SFC names: UTieredMenu, UTieredMenuSub. createBaseTieredMenu, TieredMenuClassesParams, tieredMenuStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. Class parameter fields: TieredMenuClassesParams: disabled?: boolean; open?: boolean;. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, popup: { type: Boolean, default: false }. Declared main emits: \"item-select\", \"show\", \"hide\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent contributes pt, ptOptions, unstyled and dt; when styled, mount registers theme variables and structural CSS idempotently through registerComponentStyle, and cx resolves classes. In unstyled mode only base styles register and cx returns undefined. Scoped dt applies through the base lifecycle. The template has no explicit ptm/ptmi bindings. Aura key tieredmenu exists. Prime source references in style comments are provenance, not parity or gap judgments. UTieredMenuSub items:Array defaults [], root:Boolean defaults false. Metadata: TIERED_MENU_METADATA.",
       "files": [
         "packages/vue/src/tiered-menu/BaseTieredMenu.ts",
         "packages/vue/src/tiered-menu/TieredMenu.vue",
@@ -861,7 +916,8 @@
         "package.ultimate.vue.tiered-menu",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -869,17 +925,18 @@
           "behavior": "Owned Vue component/base/style/helper sources and declared interfaces inspected; this is not executed runtime verification."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded existing Vue product specs attempted; startup aborted before assertions, not a component assertion failure.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "c15f80a751deffcf91566d7a4353d95d73548589",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; require stack /Users/majedsiefalnasr/postcss.config.mjs; exit 1",
-          "limitations": "Vitest 2.1.9 on Node v24.22.2 / pnpm 9.6.0. No product assertions, host or product repair, visual/browser checks or CI run. Inventory tests are separate."
+          "state": "verified",
+          "behavior": "Existing bounded Vue product specifications passed: 9 files and 150 tests.",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  9 passed (9)\nTests  150 passed (150)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. jsdom emitted navigation-not-implemented messages during context-menu and breadcrumb tests. CSS processing, visuals and browser layout are not verified; not a remote CI run.",
+          "run": "docs/inventory/vue-menu-navigation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. Inventory Node tests are not claimed CI-enforced.",
+          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional scope and upstream steps; no branch-protection claim."
         }
@@ -891,7 +948,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Flat command dock positioned bottom by default; visible!==false filters model, disabled items cannot activate.",
-      "surface": "Flat command dock positioned bottom by default; visible!==false filters model, disabled items cannot activate. Position controls horizontal/vertical arrow axis with Home and End. item-select is emitted then command callback invoked. Native anchors and aria-label, CSS hover/active scale(1.5), no JS magnification engine or overlay/portal. No item template slot. Public root and secondary entry exports: UDock, createBaseDock. All SFC names: UDock. createBaseDock, dockStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. No named class-parameter interface is declared for this family. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, position: { type: String, default: \"bottom\" }, ariaLabel: { type: String, default: null }. Declared main emits: \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent registers local structural CSS/classes on mount through registerComponentStyle; styling registers theme variables for componentName then CSS idempotently. Aura key dock exists. No dedicated component-metadata record found for this family. Prime source references in style comments are provenance, not parity or gap judgments.",
+      "surface": "Flat command dock positioned bottom by default; visible!==false filters model, disabled items cannot activate. Position controls horizontal/vertical arrow axis with Home and End; movement skips disabled items. Source observation: disabled anchors have aria-disabled but no tabindex=-1, so native Tab can still reach them. item-select is emitted then command callback invoked. Native anchors and aria-label, CSS hover/active scale(1.5), no JS magnification engine or overlay/portal. No item template slot. Public root and secondary entry exports: UDock, createBaseDock. All SFC names: UDock. createBaseDock, dockStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. No named class-parameter interface is declared for this family. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, position: { type: String, default: \"bottom\" }, ariaLabel: { type: String, default: null }. Declared main emits: \"item-select\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent contributes pt, ptOptions, unstyled and dt; when styled, mount registers theme variables and structural CSS idempotently through registerComponentStyle, and cx resolves classes. In unstyled mode only base styles register and cx returns undefined. Scoped dt applies through the base lifecycle. The template has no explicit ptm/ptmi bindings. Aura key dock exists. Prime source references in style comments are provenance, not parity or gap judgments. Metadata: DOCK_METADATA.",
       "files": [
         "packages/vue/src/dock/BaseDock.ts",
         "packages/vue/src/dock/Dock.vue",
@@ -942,7 +999,8 @@
         "package.ultimate.vue.dock",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -950,17 +1008,18 @@
           "behavior": "Owned Vue component/base/style/helper sources and declared interfaces inspected; this is not executed runtime verification."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded existing Vue product specs attempted; startup aborted before assertions, not a component assertion failure.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "c15f80a751deffcf91566d7a4353d95d73548589",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; require stack /Users/majedsiefalnasr/postcss.config.mjs; exit 1",
-          "limitations": "Vitest 2.1.9 on Node v24.22.2 / pnpm 9.6.0. No product assertions, host or product repair, visual/browser checks or CI run. Inventory tests are separate."
+          "state": "verified",
+          "behavior": "Existing bounded Vue product specifications passed: 9 files and 150 tests.",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  9 passed (9)\nTests  150 passed (150)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. jsdom emitted navigation-not-implemented messages during context-menu and breadcrumb tests. CSS processing, visuals and browser layout are not verified; not a remote CI run.",
+          "run": "docs/inventory/vue-menu-navigation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. Inventory Node tests are not claimed CI-enforced.",
+          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional scope and upstream steps; no branch-protection claim."
         }
@@ -972,7 +1031,7 @@
       "framework": "vue",
       "availability": "public",
       "purpose": "Native toggle/action buttons and optional mask, d_visible initialized/watched from visible; emits update:visible/click/show/hide.",
-      "surface": "Native toggle/action buttons and optional mask, d_visible initialized/watched from visible; emits update:visible/click/show/hide. linear, circle, semi-circle and quarter-circle item geometry uses radius and transitionDelay. Hidden items stay in DOM with CSS visibility, focus search skips hidden/disabled items. Direction controls arrow axis, Home/End, Escape closes/refocuses. document Escape binds on show and unbinds hide/unmount; external visible watch updates state without show/hide lifecycle. No UButton dependency, portal, motion service or named template slot. Public root and secondary entry exports: USpeedDial, createBaseSpeedDial. All SFC names: USpeedDial. createBaseSpeedDial, speedDialStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. No named class-parameter interface is declared for this family. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, visible: { type: Boolean, default: false }, icon: { type: String, default: undefined }, direction: { type: String, default: \"up\" }, type: { type: String, default: \"linear\" }, radius: { type: Number, default: 0 }, transitionDelay: { type: Number, default: 30 }, mask: { type: Boolean, default: false }, disabled: { type: Boolean, default: false }, closeOnEscape: { type: Boolean, default: true }, ariaLabel: { type: String, default: null }. Declared main emits: \"update:visible\", \"click\", \"show\", \"hide\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent registers local structural CSS/classes on mount through registerComponentStyle; styling registers theme variables for componentName then CSS idempotently. Aura key speeddial exists. No dedicated component-metadata record found for this family. Prime source references in style comments are provenance, not parity or gap judgments.",
+      "surface": "Native toggle/action buttons and optional mask, d_visible initialized/watched from visible; emits update:visible/click/show/hide. linear, circle, semi-circle and quarter-circle item geometry uses radius and transitionDelay. Hidden items stay in DOM with CSS visibility, focus search skips hidden/disabled items. Direction controls arrow axis; Escape closes through the document listener without explicitly restoring focus. No Home/End handler. document Escape binds on show and unbinds hide/unmount; external visible watch updates state without show/hide listener lifecycle. Source observation: semi-circle and quarter-circle geometry divide by length - 1, yielding invalid coordinates for one item. No UButton dependency, portal, motion service or named template slot. Public root and secondary entry exports: USpeedDial, createBaseSpeedDial. All SFC names: USpeedDial. createBaseSpeedDial, speedDialStyleModule: base factories return defineComponent Options API objects extending createBaseComponent, not composables/hooks or plugin installers. The base factory is public through both barrels. Style modules and class parameter interfaces are source-only (not re-exported); their consumer is cx(key,params) in the component/base, not a supported package subpath. No named class-parameter interface is declared for this family. Props source/default declarations: model: { type: Array as PropType<readonly unknown[]>, default: () => [] }, visible: { type: Boolean, default: false }, icon: { type: String, default: undefined }, direction: { type: String, default: \"up\" }, type: { type: String, default: \"linear\" }, radius: { type: Number, default: 0 }, transitionDelay: { type: Number, default: 30 }, mask: { type: Boolean, default: false }, disabled: { type: Boolean, default: false }, closeOnEscape: { type: Boolean, default: true }, ariaLabel: { type: String, default: null }. Declared main emits: \"update:visible\", \"click\", \"show\", \"hide\". All families declare model as readonly unknown[] (runtime Array) default []; no independently exported MenuItem model type. createBaseComponent contributes pt, ptOptions, unstyled and dt; when styled, mount registers theme variables and structural CSS idempotently through registerComponentStyle, and cx resolves classes. In unstyled mode only base styles register and cx returns undefined. Scoped dt applies through the base lifecycle. The template has no explicit ptm/ptmi bindings. Aura key speeddial exists. Prime source references in style comments are provenance, not parity or gap judgments. Metadata: SPEED_DIAL_METADATA.",
       "files": [
         "packages/vue/src/speed-dial/BaseSpeedDial.ts",
         "packages/vue/src/speed-dial/SpeedDial.vue",
@@ -1023,7 +1082,8 @@
         "package.ultimate.vue.speed-dial",
         "package.ultimate.vue-core.base",
         "package.ultimate.vue-core.styling",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -1031,17 +1091,18 @@
           "behavior": "Owned Vue component/base/style/helper sources and declared interfaces inspected; this is not executed runtime verification."
         },
         {
-          "state": "failed",
-          "behavior": "Bounded existing Vue product specs attempted; startup aborted before assertions, not a component assertion failure.",
-          "command": "pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --minWorkers=1",
-          "outcome": "failed",
-          "revision": "c15f80a751deffcf91566d7a4353d95d73548589",
-          "output": "Failed to load PostCSS config: Loading PostCSS Plugin failed: Cannot find module 'postcss-import'; require stack /Users/majedsiefalnasr/postcss.config.mjs; exit 1",
-          "limitations": "Vitest 2.1.9 on Node v24.22.2 / pnpm 9.6.0. No product assertions, host or product repair, visual/browser checks or CI run. Inventory tests are separate."
+          "state": "verified",
+          "behavior": "Existing bounded Vue product specifications passed: 9 files and 150 tests.",
+          "command": "NODE_OPTIONS=--max-old-space-size=2048 pnpm --filter @ultimate/vue exec vitest run src/menu/menu.spec.ts src/context-menu/context-menu.spec.ts src/breadcrumb/breadcrumb.spec.ts src/mega-menu/mega-menu.spec.ts src/menubar/menubar.spec.ts src/panel-menu/panel-menu.spec.ts src/tiered-menu/tiered-menu.spec.ts src/dock/dock.spec.ts src/speed-dial/speed-dial.spec.ts --maxWorkers=1 --no-file-parallelism",
+          "outcome": "passed",
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "output": "Test Files  9 passed (9)\nTests  150 passed (150)",
+          "limitations": "A single local run on Node 24.15.0 with the repository default Vitest config and Vitest 2.1.9; existing workspace package dist outputs (newer than every non-spec source file) were used, not rebuilt for this run. jsdom emitted navigation-not-implemented messages during context-menu and breadcrumb tests. CSS processing, visuals and browser layout are not verified; not a remote CI run.",
+          "run": "docs/inventory/vue-menu-navigation/product-run.json"
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. Inventory Node tests are not claimed CI-enforced.",
+          "behavior": "Configured root pnpm run test invokes Vue vitest for non-docs CI classification; configuration evidence only, not observed CI execution. The scoped inventory Node tests run in the separate CI step 'Inventory tests' (node --test scripts/inventory/*.test.mjs, if !cancelled()), not through test:scripts.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional scope and upstream steps; no branch-protection claim."
         }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "angular-menu-navigation",
-  "revision": "e661ec4539053d25da39594441225520e5dd07ab",
+  "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
   "packages": [
     {
       "path": "packages/ng",
@@ -164,6 +164,42 @@
     {
       "path": "packages/ng/src/speed-dial/speed-dial.stories.ts",
       "reason": "Storybook example source; supporting usage context, not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/context-menu/context-menu.api.mdx",
+      "reason": "Storybook example source; supporting usage context, not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/breadcrumb/breadcrumb.api.mdx",
+      "reason": "Storybook example source; supporting usage context, not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/mega-menu/mega-menu.api.mdx",
+      "reason": "Storybook example source; supporting usage context, not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/menubar/menubar.api.mdx",
+      "reason": "Storybook example source; supporting usage context, not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/panel-menu/panel-menu.api.mdx",
+      "reason": "Storybook example source; supporting usage context, not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/tiered-menu/tiered-menu.api.mdx",
+      "reason": "Storybook example source; supporting usage context, not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/dock/dock.api.mdx",
+      "reason": "Storybook example source; supporting usage context, not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/speed-dial/speed-dial.api.mdx",
+      "reason": "Storybook example source; supporting usage context, not exported runtime API."
+    },
+    {
+      "path": "packages/ng/src/breadcrumb/breadcrumb-gaps.spec.ts",
+      "reason": "Behavioral test source, not an additional public API or executed verification."
     }
   ],
   "pending": [
@@ -221,6 +257,16 @@
       "id": "package.ultimate.uix-utils.zindex",
       "batch": "ticket-144",
       "reason": "External reconciled identity; this batch describes its source relationship without completing the owning ticket."
+    },
+    {
+      "id": "package.ultimate.ng-core.bind",
+      "batch": "ticket-148",
+      "reason": "External reconciled identity; this batch describes its source relationship without completing the owning ticket."
+    },
+    {
+      "id": "package.ultimate.ng.badge",
+      "batch": "ticket-107",
+      "reason": "External reconciled identity; this batch describes its source relationship without completing the owning ticket."
     }
   ],
   "ownership": {
@@ -272,7 +318,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Flat navigation or command list, inline or imperatively opened as a popup anchored to a triggering element.",
-      "surface": "Selector u-menu. Inputs model: UMenuItem[] = [], popup=false (booleanAttribute), appendTo?: HTMLElement | (() => HTMLElement), baseZIndex=0 (numberAttribute), closeOnEscape=true (booleanAttribute). Outputs onShow/onHide: void. Public toggle(event), show(event), hide(event?) manage popup visibility; show is a no-op in inline mode. Enabled item activation calls command with the raw MouseEvent and closes a popup. ArrowDown/ArrowUp move native focus among anchors, skipping disabled anchors. Provides ComponentIdGenerator for composed UTooltip; composes URipple, RouterModule and UOverlay. Resolves appendTo per open; positions below target in a microtask, sets ZIndex, and registers outside-click/resize and display-order Escape resources released on hide/destroy. MenuClassesParams (popup/focused/disabled) and menuStyleModule are source-only style exports, not barrel API. menuStyleModule wraps @ultimate/uix-styles/menu CSS with local class resolvers. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UMenu via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the menu component token family; this is source configuration, not rendered-theme verification. MENU_METADATA in component-metadata records links to the Angular implementation; generated menu.api.mdx is supporting documentation. Inherited inputs dt?: Record<string,unknown> and unstyled?: boolean come from UBaseComponent; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. Shared UMenuItem supports optional label/icon/url/routerLink/command/items/separator/disabled/visible/target/tooltip; each component consumes only the fields described above, not automatically every field in the shared type.",
+      "surface": "Selector u-menu. Inputs model: UMenuItem[] = [], popup=false (booleanAttribute), appendTo?: HTMLElement | (() => HTMLElement), baseZIndex=0 (numberAttribute), closeOnEscape=true (booleanAttribute). Outputs onShow/onHide: void. Public toggle(event), show(event), hide(event?) manage popup visibility; show is a no-op in inline mode. Enabled item activation calls command with the raw MouseEvent and closes a popup. ArrowDown/ArrowUp move native focus among anchors, skipping disabled anchors. Provides ComponentIdGenerator for composed UTooltip; composes URipple, RouterModule and UOverlay. Resolves appendTo per open; positions below target in a microtask, sets ZIndex, and registers outside-click/resize and display-order Escape resources released on hide/destroy. MenuClassesParams (popup/focused/disabled) and menuStyleModule are source-only style exports, not barrel API. menuStyleModule wraps @ultimate/uix-styles/menu CSS with local class resolvers. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UMenu via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the menu component token family; this is source configuration, not rendered-theme verification. MENU_METADATA in component-metadata records links to the Angular implementation; generated menu.api.mdx is supporting documentation. UBaseComponent supplies the inputs dt, unstyled, pt and ptOptions; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. unstyled makes cx() return no classes and skips the component stylesheet. The template never calls ptm, so pt sections have no effect here. The initial tab stop is the first non-separator entry, even when it is disabled. Source observation (not browser-verified): an entry without routerLink renders an anchor with no href and there is no Enter/Space handler, so command-only entries cannot be activated from the keyboard. From UMenuItem it reads label, icon, routerLink, command, separator, disabled and tooltip; url, target, visible and items are ignored, so visible:false entries still render.",
       "files": [
         "packages/ng/src/menu/index.ts",
         "packages/ng/src/menu/menu-style.ts",
@@ -340,12 +386,12 @@
           "behavior": "Angular menu product checks NOT RUN.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/menu/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "e661ec4539053d25da39594441225520e5dd07ab",
-          "limitations": "Explicit resource limits prohibit installs, builds, Vitest, ng test, Storybook and watchers. No product runtime success or failure inferred from source/test presence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run at this revision during the #327 record re-read; no product runtime success or failure is inferred from source or spec presence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; test:scripts selects provenance tests, not these inventory tests.",
+          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on !cancelled() and classification scope != docs; dependencies can prevent assertions. Remote CI not observed."
         }
@@ -357,7 +403,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Context-triggered flat command list positioned at pointer page coordinates.",
-      "surface": "Selector u-context-menu. Inputs model: UMenuItem[] = [], global=false. Outputs onShow/onHide: void and onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}. Public show(event: MouseEvent) suppresses default and propagation, reads pageX/pageY, binds listeners and Escape, positions afterNextRender and focuses the list; hide() releases dismissal listeners and Escape. global is read in ngOnInit to bind document contextmenu; otherwise the host event triggers show. Template uses UOverlay appendTo body and aria-activedescendant on a tabindex=0 list. ArrowDown/ArrowUp (non-wrapping), Home/End, Enter/Space activation and Tab dismissal operate on eligible model entries. Enabled activation invokes command with {originalEvent,item}, emits onItemSelect then hides. ContextMenuClassesParams (disabled/focused) and contextMenuStyleModule are source-only exports owned here; local CSS consumes contextmenu tokens. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UContextMenu, @ultimate/ng/context-menu#UContextMenu via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the contextmenu component token family; this is source configuration, not rendered-theme verification. Metadata relationship is not inferred from a matching component name; this record relies on direct implementation and styling evidence. Inherited inputs dt?: Record<string,unknown> and unstyled?: boolean come from UBaseComponent; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. Shared UMenuItem supports optional label/icon/url/routerLink/command/items/separator/disabled/visible/target/tooltip; each component consumes only the fields described above, not automatically every field in the shared type.",
+      "surface": "Selector u-context-menu. Inputs model: UMenuItem[] = [], global=false. Outputs onShow/onHide: void and onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}. Public show(event: MouseEvent) suppresses default and propagation, reads pageX/pageY, binds listeners and Escape, positions afterNextRender and focuses the list; hide() releases dismissal listeners and Escape. global is read in ngOnInit to bind document contextmenu; otherwise the host event triggers show. Template uses UOverlay appendTo body and aria-activedescendant on a tabindex=0 list. ArrowDown/ArrowUp (non-wrapping), Home/End, Enter/Space activation and Tab dismissal operate on eligible model entries. Enabled activation invokes command with {originalEvent,item}, emits onItemSelect then hides. ContextMenuClassesParams (disabled/focused) and contextMenuStyleModule are source-only exports owned here; local CSS consumes contextmenu tokens. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UContextMenu, @ultimate/ng/context-menu#UContextMenu via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the contextmenu component token family; this is source configuration, not rendered-theme verification. This record relies on direct implementation and styling evidence. UBaseComponent supplies the inputs dt, unstyled, pt and ptOptions; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. unstyled makes cx() return no classes and skips the component stylesheet. The template never calls ptm, so pt sections have no effect here. Source observation (not browser-verified): global has no booleanAttribute transform, so the bare attribute `<u-context-menu global>` passes an empty string and does not enable document-wide opening; bind [global]=\"true\". From UMenuItem it reads label, icon, url, command, separator, disabled and visible; routerLink, items, target and tooltip are ignored. Metadata: CONTEXT_MENU_METADATA.",
       "files": [
         "packages/ng/src/context-menu/context-menu-style.ts",
         "packages/ng/src/context-menu/context-menu.ts",
@@ -404,7 +450,8 @@
         "package.ultimate.themes.presets",
         "package.ultimate.ng-core.overlay",
         "package.ultimate.uix-utils.escape",
-        "package.ultimate.uix-utils.zindex"
+        "package.ultimate.uix-utils.zindex",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -416,12 +463,12 @@
           "behavior": "Angular context-menu product checks NOT RUN.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/context-menu/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "e661ec4539053d25da39594441225520e5dd07ab",
-          "limitations": "Explicit resource limits prohibit installs, builds, Vitest, ng test, Storybook and watchers. No product runtime success or failure inferred from source/test presence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run at this revision during the #327 record re-read; no product runtime success or failure is inferred from source or spec presence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; test:scripts selects provenance tests, not these inventory tests.",
+          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on !cancelled() and classification scope != docs; dependencies can prevent assertions. Remote CI not observed."
         }
@@ -433,7 +480,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Trail of navigation links with optional home item and separators.",
-      "surface": "Selector u-breadcrumb. Inputs model: UMenuItem[] = [], home?: UMenuItem, homeAriaLabel?: string. Output onItemClick: {originalEvent: MouseEvent; item: UMenuItem}. RouterModule handles routerLink and ordinary anchors use url; visible=false omits entries and disabled activation prevents default. onClick invokes command with {originalEvent,item} and emits the output. The component-local isCurrent compares window pathname after stripping one leading slash and sets aria-current=page only on the final model entry when matched. BreadcrumbClassesParams (disabled), breadcrumbStyleModule and isCurrentBreadcrumbItem are source-only exports owned here, not public barrel exports. isCurrentBreadcrumbItem is a separate helper accepting Pick<UMenuItem,\"routerLink\"> and normalizing repeated slashes for its pathname comparison; the component uses its own isCurrent instead. Local CSS consumes breadcrumb tokens. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UBreadcrumb, @ultimate/ng/breadcrumb#UBreadcrumb via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the breadcrumb component token family; this is source configuration, not rendered-theme verification. Metadata relationship is not inferred from a matching component name; this record relies on direct implementation and styling evidence. Inherited inputs dt?: Record<string,unknown> and unstyled?: boolean come from UBaseComponent; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. Shared UMenuItem supports optional label/icon/url/routerLink/command/items/separator/disabled/visible/target/tooltip; each component consumes only the fields described above, not automatically every field in the shared type.",
+      "surface": "Selector u-breadcrumb. Inputs model: UBreadcrumbItem[] = [], home?: UBreadcrumbItem, homeAriaLabel?: string. Output onItemClick: {originalEvent: MouseEvent; item: UBreadcrumbItem}. UBreadcrumbItem extends UMenuItem with badge, badgeStyleClass, escape, title, tabindex, automationId, styleClass, style, queryParams, fragment, queryParamsHandling, preserveFragment, skipLocationChange, replaceUrl and state; breadcrumb.ts declares it with export, but neither the family index nor the root barrel re-exports it. Content templates #item (context $implicit = item; replaces the whole anchor, including its click, command and aria handling) and #separator (default \"\u203a\"). Renders nav > ol: the home entry (unless visible===false) followed by a separator when model entries exist, then entries with visible!==false separated by role=separator items; item styleClass and style apply to the li. An enabled entry with routerLink renders a RouterModule anchor with the router inputs and target; otherwise an anchor with href url or \"#\" and target. Anchors carry uTooltip (item.tooltip), title, data-automationid, aria-disabled and tabindex (-1 when disabled, else item.tabindex or 0); homeAriaLabel is the home entry aria-label. The home entry shows a built-in house SVG when it has no icon; escape===false renders the label through innerHTML; a truthy badge renders UBadge. Disabled activation prevents default and stops; otherwise default is prevented when there is neither url nor routerLink, command receives {originalEvent,item} and onItemClick emits. The component isCurrent compares window.location.pathname with the routerLink (arrays joined with \"/\"), each without one leading slash, and sets aria-current=page only on the last model entry. BreadcrumbClassesParams (disabled), breadcrumbStyleModule and isCurrentBreadcrumbItem are source-only exports owned here. isCurrentBreadcrumbItem accepts Pick<UMenuItem,\"routerLink\">, collapses repeated slashes before comparing and is not used by the component. Local CSS consumes breadcrumb tokens. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UBreadcrumb, @ultimate/ng/breadcrumb#UBreadcrumb via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the breadcrumb component token family; this is source configuration, not rendered-theme verification. This record relies on direct implementation and styling evidence. UBaseComponent supplies the inputs dt, unstyled, pt and ptOptions; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. unstyled makes cx() return no classes and skips the component stylesheet. The template applies pt sections host, root, list, homeItem, separator, item (context {item,index}), itemLink, itemIcon and itemLabel. From the inherited UMenuItem fields it reads label, icon, url, routerLink, target, command, disabled, visible and tooltip; items and separator are ignored. Metadata: BREADCRUMB_METADATA.",
       "files": [
         "packages/ng/src/breadcrumb/breadcrumb-style.ts",
         "packages/ng/src/breadcrumb/breadcrumb.ts",
@@ -477,7 +524,11 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng-core.api",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records",
+        "package.ultimate.ng-core.bind",
+        "package.ultimate.ng.badge",
+        "package.ultimate.ng.tooltip"
       ],
       "claims": [
         {
@@ -489,12 +540,12 @@
           "behavior": "Angular breadcrumb product checks NOT RUN.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/breadcrumb/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "e661ec4539053d25da39594441225520e5dd07ab",
-          "limitations": "Explicit resource limits prohibit installs, builds, Vitest, ng test, Storybook and watchers. No product runtime success or failure inferred from source/test presence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run at this revision during the #327 record re-read; no product runtime success or failure is inferred from source or spec presence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; test:scripts selects provenance tests, not these inventory tests.",
+          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on !cancelled() and classification scope != docs; dependencies can prevent assertions. Remote CI not observed."
         }
@@ -506,7 +557,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Top-level navigation with a multi-column overlay of labeled flat leaf groups.",
-      "surface": "Selector u-mega-menu. Inputs model: UMegaMenuItem[] = [], ariaLabel?: string. Output onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}. Public composition UMegaMenuColumnGroup (selector u-mega-menu-column-group) requires @Input group: UMegaMenuGroup and emits itemSelect of the same payload. UMegaMenuItem extends Omit<UMenuItem,\"items\"> with items?: UMegaMenuGroup[][]: columns of groups. UMegaMenuGroup extends Omit<UMenuItem,\"items\"> with items?: UMenuItem[]; it is exported by its source but not re-exported by the family barrel. Root click/hover opens a group overlay; leaf activation invokes command and emits selection, and nested leaf selection clears openItem. Root ArrowRight/Left move focus, Enter/Space open and defer focus into the overlay; Escape closes and restores trigger focus. Column groups handle ArrowDown/Up among eligible leaves and let Escape bubble. MegaMenuClassesParams (disabled/open) and megaMenuStyleModule are source-only exports owned here; local token CSS controls overlay display and grid/column flex layout. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UMegaMenu, @ultimate/ng/mega-menu#UMegaMenu, @ultimate/ng#UMegaMenuColumnGroup, @ultimate/ng/mega-menu#UMegaMenuColumnGroup, @ultimate/ng#UMegaMenuItem, @ultimate/ng/mega-menu#UMegaMenuItem via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the megamenu component token family; this is source configuration, not rendered-theme verification. Metadata relationship is not inferred from a matching component name; this record relies on direct implementation and styling evidence. Inherited inputs dt?: Record<string,unknown> and unstyled?: boolean come from UBaseComponent; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. Shared UMenuItem supports optional label/icon/url/routerLink/command/items/separator/disabled/visible/target/tooltip; each component consumes only the fields described above, not automatically every field in the shared type.",
+      "surface": "Selector u-mega-menu. Inputs model: UMegaMenuItem[] = [], ariaLabel?: string. Output onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}. Public composition UMegaMenuColumnGroup (selector u-mega-menu-column-group) requires @Input group: UMegaMenuGroup and emits itemSelect of the same payload. UMegaMenuItem extends Omit<UMenuItem,\"items\"> with items?: UMegaMenuGroup[][]: columns of groups. UMegaMenuGroup extends Omit<UMenuItem,\"items\"> with items?: UMenuItem[]; it is exported by its source but not re-exported by the family barrel. Root click/hover opens a group overlay; leaf activation invokes command and emits selection, and nested leaf selection clears openItem. Root ArrowRight/Left move focus, Enter/Space open and defer focus into the overlay; Escape closes and restores trigger focus. Column groups handle ArrowDown/Up among eligible leaves and let Escape bubble. MegaMenuClassesParams (disabled/open) and megaMenuStyleModule are source-only exports owned here; local token CSS controls overlay display and grid/column flex layout. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UMegaMenu, @ultimate/ng/mega-menu#UMegaMenu, @ultimate/ng#UMegaMenuColumnGroup, @ultimate/ng/mega-menu#UMegaMenuColumnGroup, @ultimate/ng#UMegaMenuItem, @ultimate/ng/mega-menu#UMegaMenuItem via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the megamenu component token family; this is source configuration, not rendered-theme verification. This record relies on direct implementation and styling evidence. UBaseComponent supplies the inputs dt, unstyled, pt and ptOptions; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. unstyled makes cx() return no classes and skips the component stylesheet. The template never calls ptm, so pt sections have no effect here. Hover and click open a column panel; there is no mouseleave or outside-click dismissal, and activating a root leaf does not close an open panel. For root and leaf entries it reads label, icon, url, routerLink, command, disabled and visible (root items also supply the columns); for a group only label and items are read. separator, target and tooltip are ignored. Metadata: MEGA_MENU_METADATA.",
       "files": [
         "packages/ng/src/mega-menu/index.ts",
         "packages/ng/src/mega-menu/mega-menu-column.ts",
@@ -559,7 +610,8 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng-core.api",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -571,12 +623,12 @@
           "behavior": "Angular mega-menu product checks NOT RUN.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/mega-menu/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "e661ec4539053d25da39594441225520e5dd07ab",
-          "limitations": "Explicit resource limits prohibit installs, builds, Vitest, ng test, Storybook and watchers. No product runtime success or failure inferred from source/test presence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run at this revision during the #327 record re-read; no product runtime success or failure is inferred from source or spec presence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; test:scripts selects provenance tests, not these inventory tests.",
+          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on !cancelled() and classification scope != docs; dependencies can prevent assertions. Remote CI not observed."
         }
@@ -588,7 +640,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Horizontal navigation bar composed from recursively nested submenu levels.",
-      "surface": "Selector u-menubar. Inputs model: UMenuItem[] = [], ariaLabel?: string. Output onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}. Public UMenubarSub (selector u-menubar-sub) has @Input items: UMenuItem[] = [], root=false and itemSelect output with the same payload. Recursive levels render separators, visible items, router/url links and submenu state. Hover opens enabled groups; click toggles groups or invokes leaf command and emits itemSelect. Root keys use ArrowRight/Left, nested levels ArrowDown/Up; Enter/Space opens children with deferred focus and Escape closes the nearest open level and restores its trigger. Private ITEM_LINK_SELECTOR limits native-focus lookup to a level’s own links; resolveOwnItem/renderedItems/moveFocus/focusFirstSubmenuItem/closeAndRefocus are owned implementation helpers. MenubarClassesParams (disabled/open/focused) and menubarStyleModule are source-only exports owned here. Local menubar token CSS controls nested submenu visibility. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UMenubar, @ultimate/ng/menubar#UMenubar, @ultimate/ng#UMenubarSub, @ultimate/ng/menubar#UMenubarSub via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the menubar component token family; this is source configuration, not rendered-theme verification. Metadata relationship is not inferred from a matching component name; this record relies on direct implementation and styling evidence. Inherited inputs dt?: Record<string,unknown> and unstyled?: boolean come from UBaseComponent; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. Shared UMenuItem supports optional label/icon/url/routerLink/command/items/separator/disabled/visible/target/tooltip; each component consumes only the fields described above, not automatically every field in the shared type.",
+      "surface": "Selector u-menubar. Inputs model: UMenuItem[] = [], ariaLabel?: string. Output onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}. Public UMenubarSub (selector u-menubar-sub) has @Input items: UMenuItem[] = [], root=false and itemSelect output with the same payload. Recursive levels render separators, visible items, router/url links and submenu state. Hover opens enabled groups; click toggles groups or invokes leaf command and emits itemSelect. Root keys use ArrowRight/Left, nested levels ArrowDown/Up; Enter/Space opens children with deferred focus and Escape closes the nearest open level and restores its trigger. Private ITEM_LINK_SELECTOR limits native-focus lookup to a level\u2019s own links; resolveOwnItem/renderedItems/moveFocus/focusFirstSubmenuItem/closeAndRefocus are owned implementation helpers. MenubarClassesParams (disabled/open/focused) and menubarStyleModule are source-only exports owned here. Local menubar token CSS controls nested submenu visibility. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UMenubar, @ultimate/ng/menubar#UMenubar, @ultimate/ng#UMenubarSub, @ultimate/ng/menubar#UMenubarSub via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the menubar component token family; this is source configuration, not rendered-theme verification. This record relies on direct implementation and styling evidence. UBaseComponent supplies the inputs dt, unstyled, pt and ptOptions; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. unstyled makes cx() return no classes and skips the component stylesheet. The template never calls ptm, so pt sections have no effect here. Open levels are not dismissed by mouseleave or outside click. From UMenuItem it reads label, icon, url, routerLink, command, items, separator, disabled and visible; target and tooltip are ignored. Metadata: MENUBAR_METADATA.",
       "files": [
         "packages/ng/src/menubar/index.ts",
         "packages/ng/src/menubar/menubar-style.ts",
@@ -638,7 +690,8 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng-core.api",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -650,12 +703,12 @@
           "behavior": "Angular menubar product checks NOT RUN.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/menubar/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "e661ec4539053d25da39594441225520e5dd07ab",
-          "limitations": "Explicit resource limits prohibit installs, builds, Vitest, ng test, Storybook and watchers. No product runtime success or failure inferred from source/test presence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run at this revision during the #327 record re-read; no product runtime success or failure is inferred from source or spec presence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; test:scripts selects provenance tests, not these inventory tests.",
+          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on !cancelled() and classification scope != docs; dependencies can prevent assertions. Remote CI not observed."
         }
@@ -667,7 +720,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Accordion-style command navigation with nested expansion in normal document flow.",
-      "surface": "Selector u-panel-menu. Inputs model: UMenuItem[] = [], multiple=false (booleanAttribute). Output onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}. Public UPanelMenuList (selector u-panel-menu-list) accepts @Input items: UMenuItem[] = [], required expandedItems: WritableSignal<Set<UMenuItem>>, multiple=false, and emits itemSelect with the same payload. Root owns expandedItems signal shared through recursion. Group click or Enter/Space toggles a copied Set; when multiple=false only this level’s siblings are deleted before adding a group. Leaf activation calls command and emits selection; ArrowDown/Up wrap among eligible siblings. Template uses tree/treeitem roles and aria-expanded; expanded children are conditionally rendered. resolveOwnItem/getItemLinks/renderedItems/moveFocus and toggleExpanded are owned helpers. PanelMenuClassesParams (disabled/expanded) and panelMenuStyleModule are source-only exports; local panelmenu token CSS styles expansion and indent. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UPanelMenu, @ultimate/ng/panel-menu#UPanelMenu, @ultimate/ng#UPanelMenuList, @ultimate/ng/panel-menu#UPanelMenuList via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the panelmenu component token family; this is source configuration, not rendered-theme verification. Metadata relationship is not inferred from a matching component name; this record relies on direct implementation and styling evidence. Inherited inputs dt?: Record<string,unknown> and unstyled?: boolean come from UBaseComponent; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. Shared UMenuItem supports optional label/icon/url/routerLink/command/items/separator/disabled/visible/target/tooltip; each component consumes only the fields described above, not automatically every field in the shared type.",
+      "surface": "Selector u-panel-menu. Inputs model: UMenuItem[] = [], multiple=false (booleanAttribute). Output onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}. Public UPanelMenuList (selector u-panel-menu-list) accepts @Input items: UMenuItem[] = [], required expandedItems: WritableSignal<Set<UMenuItem>>, multiple=false, and emits itemSelect with the same payload. Root owns expandedItems signal shared through recursion. Group click or Enter/Space toggles a copied Set; when multiple=false only this level\u2019s siblings are deleted before adding a group. Leaf activation calls command and emits selection; ArrowDown/Up wrap among eligible siblings. Template uses tree/treeitem roles and aria-expanded; expanded children are conditionally rendered. resolveOwnItem/getItemLinks/renderedItems/moveFocus and toggleExpanded are owned helpers. PanelMenuClassesParams (disabled/expanded) and panelMenuStyleModule are source-only exports; local panelmenu token CSS styles expansion and indent. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UPanelMenu, @ultimate/ng/panel-menu#UPanelMenu, @ultimate/ng#UPanelMenuList, @ultimate/ng/panel-menu#UPanelMenuList via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the panelmenu component token family; this is source configuration, not rendered-theme verification. This record relies on direct implementation and styling evidence. UBaseComponent supplies the inputs dt, unstyled, pt and ptOptions; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. unstyled makes cx() return no classes and skips the component stylesheet. The template never calls ptm, so pt sections have no effect here. Source observation: every nested list also has role=tree (not role=group). From UMenuItem it reads label, icon, url, routerLink, command, items, disabled and visible; separator, target and tooltip are ignored. Metadata: PANEL_MENU_METADATA.",
       "files": [
         "packages/ng/src/panel-menu/index.ts",
         "packages/ng/src/panel-menu/panel-menu-list.ts",
@@ -717,7 +770,8 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng-core.api",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -729,12 +783,12 @@
           "behavior": "Angular panel-menu product checks NOT RUN.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/panel-menu/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "e661ec4539053d25da39594441225520e5dd07ab",
-          "limitations": "Explicit resource limits prohibit installs, builds, Vitest, ng test, Storybook and watchers. No product runtime success or failure inferred from source/test presence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run at this revision during the #327 record re-read; no product runtime success or failure is inferred from source or spec presence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; test:scripts selects provenance tests, not these inventory tests.",
+          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on !cancelled() and classification scope != docs; dependencies can prevent assertions. Remote CI not observed."
         }
@@ -746,7 +800,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Vertical nested navigation, either inline or conditionally rendered as a popup.",
-      "surface": "Selector u-tiered-menu. Inputs model: UMenuItem[] = [], popup=false (booleanAttribute). Outputs onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}, onShow/onHide: void. Public toggle(), show(), hide() change the internal visible signal and emit transition events; popup gates template visibility and leaf selection hides when popup=true. document:keydown.escape hides a visible popup. Public UTieredMenuSub (selector u-tiered-menu-sub) accepts @Input items: UMenuItem[] = [], root=false and emits itemSelect with the same payload. Recursive levels use router/url links, hover/click group opening, ArrowDown/Up focus movement, ArrowRight/Enter/Space opening and Escape nearest-level closure/refocus. Private ITEM_LINK_SELECTOR and focus/index helpers are owned implementation details. TieredMenuClassesParams (disabled/open) and tieredMenuStyleModule are source-only exports. Local CSS positions submenus and gives popup root class u-tieredmenu-overlay absolute top/left -9999px; this record does not claim successful popup positioning. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UTieredMenu, @ultimate/ng/tiered-menu#UTieredMenu, @ultimate/ng#UTieredMenuSub, @ultimate/ng/tiered-menu#UTieredMenuSub via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the tieredmenu component token family; this is source configuration, not rendered-theme verification. Metadata relationship is not inferred from a matching component name; this record relies on direct implementation and styling evidence. Inherited inputs dt?: Record<string,unknown> and unstyled?: boolean come from UBaseComponent; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. Shared UMenuItem supports optional label/icon/url/routerLink/command/items/separator/disabled/visible/target/tooltip; each component consumes only the fields described above, not automatically every field in the shared type.",
+      "surface": "Selector u-tiered-menu. Inputs model: UMenuItem[] = [], popup=false (booleanAttribute). Outputs onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}, onShow/onHide: void. Public toggle(), show(), hide() change the internal visible signal and emit transition events; popup gates template visibility and leaf selection hides when popup=true. document:keydown.escape hides a visible popup. Public UTieredMenuSub (selector u-tiered-menu-sub) accepts @Input items: UMenuItem[] = [], root=false and emits itemSelect with the same payload. Recursive levels use router/url links, hover/click group opening, ArrowDown/Up focus movement, ArrowRight/Enter/Space opening and Escape nearest-level closure/refocus. Private ITEM_LINK_SELECTOR and focus/index helpers are owned implementation details. TieredMenuClassesParams (disabled/open) and tieredMenuStyleModule are source-only exports. Local CSS positions submenus and gives the popup root class u-tieredmenu-overlay position:absolute at top/left -9999px. There is no outside-click dismissal. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UTieredMenu, @ultimate/ng/tiered-menu#UTieredMenu, @ultimate/ng#UTieredMenuSub, @ultimate/ng/tiered-menu#UTieredMenuSub via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the tieredmenu component token family; this is source configuration, not rendered-theme verification. This record relies on direct implementation and styling evidence. UBaseComponent supplies the inputs dt, unstyled, pt and ptOptions; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. unstyled makes cx() return no classes and skips the component stylesheet. The template never calls ptm, so pt sections have no effect here. Source observations (not browser-verified): no code repositions the popup root, so a styled popup stays off-screen; role=menuitem is on each li while the focusable anchor has no role. From UMenuItem it reads label, icon, url, routerLink, command, items, separator, disabled and visible; target and tooltip are ignored. Metadata: TIERED_MENU_METADATA.",
       "files": [
         "packages/ng/src/tiered-menu/index.ts",
         "packages/ng/src/tiered-menu/tiered-menu-style.ts",
@@ -796,7 +850,8 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng-core.api",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -808,12 +863,12 @@
           "behavior": "Angular tiered-menu product checks NOT RUN.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/tiered-menu/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "e661ec4539053d25da39594441225520e5dd07ab",
-          "limitations": "Explicit resource limits prohibit installs, builds, Vitest, ng test, Storybook and watchers. No product runtime success or failure inferred from source/test presence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run at this revision during the #327 record re-read; no product runtime success or failure is inferred from source or spec presence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; test:scripts selects provenance tests, not these inventory tests.",
+          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on !cancelled() and classification scope != docs; dependencies can prevent assertions. Remote CI not observed."
         }
@@ -825,7 +880,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Positionable icon command bar with CSS hover magnification.",
-      "surface": "Selector u-dock. Inputs model: UMenuItem[] = [], position: bottom|top|left|right = bottom, ariaLabel?: string. Output onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}. Visible model entries render icon links, using RouterModule for enabled routerLink or url anchors with target. Enabled click emits selection then invokes command; it prevents default when item.url is absent. Hover state starts/resets at -3 and drives data-u-active. ArrowRight/Left for top/bottom and ArrowDown/Up for left/right wrap eligible focus; Home/End focus edges. DOM/model mapping helpers are owned here. dockStyleModule is a source-only export with inline parameter types for position and active/disabled; local dock token CSS applies scale(1.5) to hovered/data-u-active links. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UDock, @ultimate/ng/dock#UDock via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the dock component token family; this is source configuration, not rendered-theme verification. Metadata relationship is not inferred from a matching component name; this record relies on direct implementation and styling evidence. Inherited inputs dt?: Record<string,unknown> and unstyled?: boolean come from UBaseComponent; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. Shared UMenuItem supports optional label/icon/url/routerLink/command/items/separator/disabled/visible/target/tooltip; each component consumes only the fields described above, not automatically every field in the shared type.",
+      "surface": "Selector u-dock. Inputs model: UMenuItem[] = [], position: bottom|top|left|right = bottom, ariaLabel?: string. Output onItemSelect: {originalEvent: MouseEvent; item: UMenuItem}. Visible model entries render icon links, using RouterModule for enabled routerLink or url anchors with target. Enabled click emits selection then invokes command; it prevents default when item.url is absent. Hover state starts/resets at -3 and drives data-u-active. ArrowRight/Left for top/bottom and ArrowDown/Up for left/right wrap eligible focus; Home/End focus edges. DOM/model mapping helpers are owned here. dockStyleModule is a source-only export with inline parameter types for position and active/disabled; local dock token CSS applies scale(1.5) to hovered/data-u-active links. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#UDock, @ultimate/ng/dock#UDock via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the dock component token family; this is source configuration, not rendered-theme verification. This record relies on direct implementation and styling evidence. UBaseComponent supplies the inputs dt, unstyled, pt and ptOptions; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. unstyled makes cx() return no classes and skips the component stylesheet. The template never calls ptm, so pt sections have no effect here. Disabled links get no tabindex=-1 and stay in the tab order; enabled links render aria-disabled=\"false\". From UMenuItem it reads label (as aria-label only, no visible text), icon, url, routerLink, target, command, disabled and visible; items, separator and tooltip are ignored. Metadata: DOCK_METADATA.",
       "files": [
         "packages/ng/src/dock/dock-style.ts",
         "packages/ng/src/dock/dock.ts",
@@ -869,7 +924,8 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng-core.api",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -881,12 +937,12 @@
           "behavior": "Angular dock product checks NOT RUN.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/dock/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "e661ec4539053d25da39594441225520e5dd07ab",
-          "limitations": "Explicit resource limits prohibit installs, builds, Vitest, ng test, Storybook and watchers. No product runtime success or failure inferred from source/test presence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run at this revision during the #327 record re-read; no product runtime success or failure is inferred from source or spec presence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; test:scripts selects provenance tests, not these inventory tests.",
+          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on !cancelled() and classification scope != docs; dependencies can prevent assertions. Remote CI not observed."
         }
@@ -898,7 +954,7 @@
       "framework": "angular",
       "availability": "public",
       "purpose": "Floating toggle action button revealing a directionally arranged list of secondary command buttons.",
-      "surface": "Selector u-speed-dial. Inputs model: UMenuItem[] = [], icon?: string, direction=up, type=linear, radius=0 and transitionDelay=30 (numberAttribute), mask=false, disabled=false, closeOnEscape=true (booleanAttribute), ariaLabel?: string. Source-only SpeedDialDirection union: up/down/left/right/up-left/up-right/down-left/down-right; SpeedDialType: linear/circle/semi-circle/quarter-circle. Outputs onVisibleChange: boolean, onClick: MouseEvent, onShow/onHide: void. Public show()/hide() update visibility and emit visibility plus transition events. Toggle click changes visibility and emits onClick; action calls command with {originalEvent,item} then hides. document:keydown.escape checks closeOnEscape; mask click hides. listDirectionStyle, getItemStyle and calculatePointStyle own flex direction, stagger delay and trigonometric point placement; keyboard/index helpers wrap among eligible action buttons using direction-dependent axes. Hidden entries remain in DOM with a hidden class; action tabindex depends on disabled/visible state. speedDialStyleModule is source-only with inline direction/open/hidden parameter shapes; local speeddial token CSS controls scale/opacity and pointer-events. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#USpeedDial, @ultimate/ng/speed-dial#USpeedDial via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the speeddial component token family; this is source configuration, not rendered-theme verification. Metadata relationship is not inferred from a matching component name; this record relies on direct implementation and styling evidence. Inherited inputs dt?: Record<string,unknown> and unstyled?: boolean come from UBaseComponent; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. Shared UMenuItem supports optional label/icon/url/routerLink/command/items/separator/disabled/visible/target/tooltip; each component consumes only the fields described above, not automatically every field in the shared type.",
+      "surface": "Selector u-speed-dial. Inputs model: UMenuItem[] = [], icon?: string, direction=up, type=linear, radius=0 and transitionDelay=30 (numberAttribute), mask=false, disabled=false, closeOnEscape=true (booleanAttribute), ariaLabel?: string. Source-only SpeedDialDirection union: up/down/left/right/up-left/up-right/down-left/down-right; SpeedDialType: linear/circle/semi-circle/quarter-circle. Outputs onVisibleChange: boolean, onClick: MouseEvent, onShow/onHide: void. Public show()/hide() update visibility and emit visibility plus transition events. Toggle click changes visibility and emits onClick; action calls command with {originalEvent,item} then hides. document:keydown.escape checks closeOnEscape; mask click hides. listDirectionStyle, getItemStyle and calculatePointStyle own flex direction, stagger delay and trigonometric point placement; keyboard/index helpers wrap among eligible action buttons using direction-dependent axes. Hidden entries remain in DOM with a hidden class; action tabindex depends on disabled/visible state. speedDialStyleModule is source-only with inline direction/open/hidden parameter shapes; local speeddial token CSS controls scale/opacity and pointer-events. Extends UBaseComponent, which owns shared component lifecycle/style handling. Consumer availability: @ultimate/ng#USpeedDial, @ultimate/ng/speed-dial#USpeedDial via selected root/family barrels and manifest entries; source-only exports mentioned above are not package barrel API. All remaining class state, event/DOM handlers and local css/classes constants in the listed files are implementation parts owned by this record, not independent products. Aura preset registers the speeddial component token family; this is source configuration, not rendered-theme verification. This record relies on direct implementation and styling evidence. UBaseComponent supplies the inputs dt, unstyled, pt and ptOptions; its ngOnInit registers theme variables and component CSS through the per-document stylesheet. unstyled makes cx() return no classes and skips the component stylesheet. The template never calls ptm, so pt sections have no effect here. Action tabindex is -1 while the item is disabled or the dial is closed (item visibility does not change it). The toggle button has no default icon. Source observation (not browser-verified): the local CSS gives .u-speeddial-item no position property, so the left/top/right/bottom offsets computed for circle, semi-circle and quarter-circle cannot move items onto an arc. From UMenuItem it reads label (as aria-label), icon, command, disabled and visible; url, routerLink, target, items, separator and tooltip are ignored. Metadata: SPEED_DIAL_METADATA.",
       "files": [
         "packages/ng/src/speed-dial/index.ts",
         "packages/ng/src/speed-dial/speed-dial-style.ts",
@@ -942,7 +998,8 @@
       "relationships": [
         "package.ultimate.ng-core.basecomponent",
         "package.ultimate.ng-core.api",
-        "package.ultimate.themes.presets"
+        "package.ultimate.themes.presets",
+        "package.ultimate.component-metadata.records"
       ],
       "claims": [
         {
@@ -954,12 +1011,12 @@
           "behavior": "Angular speed-dial product checks NOT RUN.",
           "command": "pnpm --filter @ultimate/ng exec ng test --project=ng --watch=false --include='src/speed-dial/*.spec.ts'",
           "outcome": "not-run",
-          "revision": "e661ec4539053d25da39594441225520e5dd07ab",
-          "limitations": "Explicit resource limits prohibit installs, builds, Vitest, ng test, Storybook and watchers. No product runtime success or failure inferred from source/test presence."
+          "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
+          "limitations": "Not run at this revision during the #327 record re-read; no product runtime success or failure is inferred from source or spec presence."
         },
         {
           "state": "ci-enforced",
-          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; test:scripts selects provenance tests, not these inventory tests.",
+          "behavior": "Configured non-docs Test step invokes root pnpm run test, whose recursive command includes Angular test. Configuration only: no successful CI execution or branch protection inferred; Inventory tests are not part of test:scripts; commit 66ad1251, after the pinned revision, adds a separate CI Inventory tests step.",
           "workflow": ".github/workflows/ci.yml",
           "limitations": "Conditional on !cancelled() and classification scope != docs; dependencies can prevent assertions. Remote CI not observed."
         }

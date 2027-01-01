@@ -22,7 +22,16 @@ import fixture from "./fixtures/primeuix-styles-g3a.json";
  * and retained rules derived from the committed @primeuix/styles 2.0.3 fixture
  * of the 14 unique Aura keys — nothing more, nothing less.
  */
-const SHARED_STYLE_KEYS = ["avatar", "chip", "knob", "tag"];
+const SHARED_STYLE_KEYS = [
+  "avatar",
+  "chip",
+  "knob",
+  "message",
+  "progressspinner",
+  "skeleton",
+  "tag",
+  "terminal",
+];
 
 const CASES = (["ng", "vue"] as const).flatMap((fw) =>
   (FRAMEWORK_KEYS[fw] as string[])

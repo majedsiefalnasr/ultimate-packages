@@ -533,8 +533,13 @@ const REACH: ReadonlyArray<{ key: string; runs: ReadonlyArray<readonly [string, 
       ],
     },
   ];
-/** ADR-052 X-1 class K: emitted by a cited source under a state no story exercises (none expected). */
-const K: Record<string, Record<string, string>> = {};
+/** ADR-052 X-1 class K: emitted by a cited source under a state no story exercises. */
+const K: Record<string, Record<string, string>> = {
+  splitbutton: {
+    ".u-splitbutton-fluid":
+      "split-button-style.ts: PrimeUIX .p-splitbutton-fluid (G3-D FX-D5), emitted only inside UFluid, which no story uses",
+  },
+};
 const STATE =
   /::?(before|after|-webkit-[a-z-]+)\b|:(hover|focus-visible|focus|active|dir\([a-z]+\))/g;
 

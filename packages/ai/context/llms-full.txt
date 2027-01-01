@@ -199,6 +199,7 @@ A mask that blocks interaction with a region, or the whole screen, while it is b
 - `autoZIndex`: boolean
 - `baseZIndex`: number
 - `fullScreen`: boolean
+- `target`: UBlockableUI | null | undefined
 - event `onBlocked` (output)
 - event `onUnblocked` (output)
 ### react API
@@ -207,8 +208,10 @@ A mask that blocks interaction with a region, or the whole screen, while it is b
 - `baseZIndex`: number | undefined
 - `fullScreen`: boolean | undefined
 - `children`: React.ReactNode
-- `className`: string | undefined
-- `style`: React.CSSProperties | undefined
+- `template`: React.ReactNode | ((props: UBlockUIProps) => React.ReactNode) | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onBlocked` (callback-prop)
 - event `onUnblocked` (callback-prop)
 ### vue API
@@ -233,6 +236,10 @@ A trail of links that shows where the current page sits in a hierarchy.
 - `home`: UMenuItem | undefined
 - `homeAriaLabel`: string | undefined
 - `className`: string | undefined
+- `separatorIcon`: React.ReactNode | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onItemClick` (callback-prop)
 ### vue API
 - `model`: Array
@@ -322,12 +329,13 @@ A content container with optional header, title, subtitle, content and footer se
 - `header`: string | undefined
 - `subheader`: string | undefined
 ### react API
-- `header`: React.ReactNode
-- `title`: React.ReactNode
-- `subTitle`: React.ReactNode
-- `footer`: React.ReactNode
+- `header`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
+- `title`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
+- `subTitle`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
+- `footer`: React.ReactNode | ((props: UCardProps) => React.ReactNode)
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
 - `pt`: PassThrough | undefined
 - `ptOptions`: PassThroughOptions | undefined
 ### vue API
@@ -415,6 +423,47 @@ A dropdown that picks one value from nested option groups shown as cascading lis
 - event `select` (emit)
 ### Accessibility
 Roles: combobox, tree, treeitem, button
+
+## Chart
+Category: Data
+A Chart.js wrapper that draws a chart into a labelled canvas. chart.js is an optional peer dependency imported lazily; the chart is recreated when type, data, options or plugins change.
+### ng API
+- `type`: string | undefined
+- `data`: unknown
+- `options`: unknown
+- `plugins`: unknown[]
+- `width`: string | undefined
+- `height`: string | undefined
+- `responsive`: boolean
+- `ariaLabel`: string | undefined
+- `ariaLabelledBy`: string | undefined
+- event `onDataSelect` (output)
+### react API
+- `type`: string | undefined
+- `data`: unknown
+- `options`: unknown
+- `plugins`: unknown[] | undefined
+- `width`: string | number | undefined
+- `height`: string | number | undefined
+- `ariaLabel`: string | undefined
+- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+### vue API
+- `type`: String
+- `data`: null
+- `options`: null
+- `plugins`: null
+- `width`: Number
+- `height`: Number
+- `canvasProps`: null
+- `ariaLabel`: String
+- `ariaLabelledBy`: String
+- event `select` (emit)
+- event `loaded` (emit)
+### Accessibility
+Roles: img
 
 ## Checkbox
 Category: Form
@@ -658,9 +707,14 @@ A list that loads more rows as the user scrolls, in the page or in its own conta
 - `header`: React.ReactNode
 - `footer`: React.ReactNode
 - `itemTemplate`: (item: T, index: number) => React.ReactNode
-- `emptyMessage`: React.ReactNode
+- `emptyMessage`: React.ReactNode | ((props: UDataScrollerProps<T>) => React.ReactNode)
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onLazyLoad` (callback-prop)
+### Accessibility
+Roles: list, listitem
 
 ## DataView
 Category: Data
@@ -802,6 +856,9 @@ A wrapper that renders its content only once it scrolls into view.
 ### react API
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onLoad` (callback-prop)
 ### vue API
 - event `load` (emit)
@@ -861,12 +918,21 @@ Category: Misc
 A separator line, horizontal or vertical, with optional inline content.
 ### ng API
 - `layout`: "horizontal" | "vertical"
+- `type`: "solid" | "dashed" | "dotted"
+- `align`: "left" | "center" | "right" | "top" | "bottom" | undefined
 ### react API
 - `layout`: "horizontal" | "vertical" | undefined
+- `type`: "solid" | "dashed" | "dotted"
+- `align`: "left" | "center" | "right" | "top" | "bottom" | undefined
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `layout`: String
+- `type`: String
+- `align`: String
 ### Accessibility
 Roles: separator
 
@@ -938,6 +1004,57 @@ Category: Overlay
 A host that renders dialogs opened at runtime through the dialog service.
 ### ng API
 ### vue API
+
+## Editor
+Category: Form
+A rich-text editor built on Tiptap 3 with lazy optional peer loading, an inline URL input bar (no window.prompt), and Prime-compatible formatting controls. Migrating from Prime: `modules`/`formats` are replaced by `extensions` (a same-named extension replaces the default), `getQuill()` by `getEditor()`, text-change events carry no `delta`, and Quill formula/video embeds are not supported. Data images are kept only with `Image.configure({ allowBase64: true })`. Links are limited to http, https, mailto and relative URLs, including in loaded and pasted content, so other schemes (for example `tel:`) are dropped. Editor is not an HTML sanitizer: sanitize untrusted HTML in the consuming application.
+### ng API
+- `readonly`: boolean
+- `placeholder`: string | undefined
+- `showHeader`: boolean
+- `toolbarLabel`: string
+- `editorLabel`: string
+- `extensions`: AnyExtension[] | undefined
+- `editorStyle`: Record<string, string | number> | null | undefined
+- event `onInit` (output)
+- event `onTextChange` (output)
+- event `onSelectionChange` (output)
+### react API
+- `value`: string | null | undefined
+- `defaultValue`: string | null | undefined
+- `readOnly`: boolean
+- `placeholder`: string | undefined
+- `showHeader`: boolean
+- `headerTemplate`: React.ReactNode
+- `toolbarLabel`: string
+- `editorLabel`: string
+- `extensions`: AnyExtension[] | undefined
+- `editorStyle`: React.CSSProperties | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- event `onLoad` (callback-prop)
+- event `onTextChange` (callback-prop)
+- event `onSelectionChange` (callback-prop)
+- event `onFocus` (callback-prop)
+- event `onBlur` (callback-prop)
+### vue API
+- `modelValue`: String
+- `defaultValue`: String
+- `placeholder`: String
+- `readonly`: Boolean
+- `extensions`: Array
+- `editorStyle`: String | Object
+- `showHeader`: Boolean
+- `toolbarLabel`: String
+- `editorLabel`: String
+- event `update:modelValue` (emit)
+- event `value-change` (emit)
+- event `load` (emit)
+- event `text-change` (emit)
+- event `selection-change` (emit)
+### Accessibility
+Roles: toolbar, textbox, alert
 
 ## Fieldset
 Category: Container
@@ -1055,6 +1172,30 @@ A wrapper that floats a label over, in or on its input when the input has focus 
 Category: Container
 A wrapper that makes the form controls inside it fill the available width.
 ### ng API
+### vue API
+
+## FocusTrap
+Category: Misc
+Keeps keyboard focus inside a container by wrapping Tab navigation at its boundaries and redirecting outside focus back in. An attribute directive in Angular and Vue; a wrapper component in React.
+### ng API
+- `uFocusTrapDisabled`: boolean
+### react API
+- `children`: React.ReactNode
+- `autoFocus`: boolean
+- `disabled`: boolean
+- `autoFocusSelector`: string
+- `firstFocusableSelector`: string
+- `lastFocusableSelector`: string
+- `tabIndex`: number
+### vue API
+- `disabled`: boolean
+- `autoFocus`: boolean
+- `autoFocusSelector`: string
+- `firstFocusableSelector`: string
+- `lastFocusableSelector`: string
+- `tabIndex`: number
+- `onFocusIn`: (event: FocusEvent) => void
+- `onFocusOut`: (event: FocusEvent) => void
 
 ## Galleria
 Category: Media
@@ -1150,7 +1291,7 @@ Roles: dialog
 
 ## ImageCompare
 Category: Media
-Two images stacked with a slider that reveals more of one or the other.
+Two images stacked with a slider that reveals more of one or the other, with direction-aware clipping.
 ### ng API
 - `tabindex`: number | undefined
 - `ariaLabelledby`: string | undefined
@@ -1183,9 +1324,16 @@ A region that shows display content and switches to edit content on activation.
 - `active`: boolean | undefined
 - `disabled`: boolean | undefined
 - `preventClick`: boolean | undefined
+- `closable`: boolean | undefined
+- `closeIcon`: UIconSource | undefined
+- `closeAriaLabel`: string | undefined
+- `tabIndex`: number | undefined
+- `ariaLabel`: string | undefined
 - `display`: React.ReactNode
 - `children`: (closeCallback: (event?: React.SyntheticEvent) => void) => React.ReactNode
-- `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onToggle` (callback-prop)
 - event `onOpen` (callback-prop)
 - event `onClose` (callback-prop)
@@ -1193,6 +1341,7 @@ A region that shows display content and switches to edit content on activation.
 - `active`: Boolean
 - `disabled`: Boolean
 - `preventClick`: Boolean
+- `displayProps`: Record<string, unknown>
 - event `open` (emit)
 - event `close` (emit)
 - event `update:active` (emit)
@@ -1699,6 +1848,8 @@ Category: Misc
 An inline message with a severity, an optional icon and an optional close button.
 ### ng API
 - `severity`: "success" | "info" | "warn" | "error" | "secondary" | "contrast"
+- `text`: string | undefined
+- `escape`: boolean
 - `closable`: boolean
 - `icon`: string | undefined
 - `closeIcon`: string | undefined
@@ -1712,8 +1863,13 @@ An inline message with a severity, an optional icon and an optional close button
 - `closeIcon`: React.ReactNode
 - `life`: number | undefined
 - `closeAriaLabel`: string | undefined
+- `text`: React.ReactNode
+- `content`: React.ReactNode | ((props: UMessageProps) => React.ReactNode)
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onClose` (callback-prop)
 ### vue API
 - `severity`: String
@@ -1726,6 +1882,19 @@ An inline message with a severity, an optional icon and an optional close button
 ### Accessibility
 Roles: alert
 
+## Messages
+Category: Misc
+An in-flow multi-notice container for React with an imperative ref API (show, replace, remove, clear, getElement), per-message severity/summary/detail/custom content, timers, transitions, and pass-through support.
+### react API
+- `transitionOptions`: MotionOptions | undefined
+- `pt`: PassThrough<UMessagesPassThroughOptions> | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `unstyled`: boolean | undefined
+- event `onRemove` (callback-prop)
+- event `onClick` (callback-prop)
+### Accessibility
+Roles: alert
+
 ## MeterGroup
 Category: Data
 A bar that shows several values as proportions of a total, horizontally or vertically.
@@ -1734,17 +1903,30 @@ A bar that shows several values as proportions of a total, horizontally or verti
 - `min`: number
 - `max`: number
 - `orientation`: "horizontal" | "vertical"
+- `labelPosition`: "start" | "end"
+- `labelOrientation`: "horizontal" | "vertical"
 ### react API
 - `value`: UMeterItem[] | undefined
 - `min`: number | undefined
 - `max`: number | undefined
 - `orientation`: "horizontal" | "vertical" | undefined
+- `labelPosition`: "start" | "end" | undefined
+- `labelOrientation`: "horizontal" | "vertical" | undefined
+- `labelList`: React.ReactNode | ((options: UMeterGroupLabelListOptions) => React.ReactNode)
+- `meter`: ((options: UMeterItemTemplateOptions) => React.ReactNode) | undefined
+- `start`: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode)
+- `end`: React.ReactNode | ((options: UMeterGroupContentOptions) => React.ReactNode)
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `value`: Array
 - `min`: Number
 - `max`: Number
 - `orientation`: String
+- `labelPosition`: String
+- `labelOrientation`: String
 ### Accessibility
 Roles: meter
 
@@ -1904,11 +2086,18 @@ Roles: listbox, option, searchbox
 Category: Data
 A tree diagram of nodes with optional selection and collapsible branches.
 ### react API
-- `value`: OrganizationChartNodeData[]
+- `value`: OrganizationChartNodeData[] | null | undefined
 - `selectionMode`: SelectionMode | undefined
 - `selection`: OrganizationChartNodeData | OrganizationChartNodeData[] | null | undefined
+- `nodeTemplate`: ((node: OrganizationChartNodeData) => React.ReactNode) | undefined
+- `togglerIcon`: React.ReactNode | ((options: UOrganizationChartTogglerIconOptions) => React.ReactNode) | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onSelectionChange` (callback-prop)
+- event `onNodeSelect` (callback-prop)
+- event `onNodeUnselect` (callback-prop)
 ### vue API
 - `value`: null
 - `selectionKeys`: Object
@@ -1917,6 +2106,10 @@ A tree diagram of nodes with optional selection and collapsible branches.
 - `collapsedKeys`: Object
 - event `update:selectionKeys` (emit)
 - event `update:collapsedKeys` (emit)
+- event `node-select` (emit)
+- event `node-unselect` (emit)
+- event `node-expand` (emit)
+- event `node-collapse` (emit)
 ### Accessibility
 Roles: tree, treeitem, group
 
@@ -2163,16 +2356,23 @@ Roles: dialog
 Category: Misc
 A horizontal bar showing a determinate percentage or an indeterminate busy state.
 ### ng API
-- `value`: number
+- `value`: number | null | undefined
 - `showValue`: boolean
 - `unit`: string
 - `mode`: "determinate" | "indeterminate"
+- `color`: string | undefined
+- `valueStyleClass`: string | undefined
 ### react API
-- `value`: number | undefined
+- `value`: number | null | undefined
 - `showValue`: boolean | undefined
 - `unit`: string | undefined
 - `mode`: "determinate" | "indeterminate" | undefined
+- `displayValueTemplate`: ((value: number) => React.ReactNode) | undefined
+- `color`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `value`: Number
 - `showValue`: Boolean
@@ -2195,6 +2395,9 @@ A circular spinner that signals an indeterminate busy state.
 - `animationDuration`: string | undefined
 - `ariaLabel`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `strokeWidth`: String
 - `fill`: String
@@ -2307,8 +2510,15 @@ Roles: radio, group
 
 ## Ripple
 Category: Misc
-A directive that adds a ripple effect to an element on pointer press.
+A directive or primitive that adds a ripple effect to an element on pointer press when global ripple configuration is enabled (defaults to false).
 ### ng API
+### react API
+- `className`: string
+- `pt`: PassThrough<URipplePassThroughOptions>
+- `ptOptions`: PassThroughOptions
+### vue API
+- `pt`: PassThrough<{ root?: Record<string, unknown> | string }>
+- `ptOptions`: PassThroughOptions
 
 ## ScrollPanel
 Category: Container
@@ -2319,6 +2529,9 @@ A scrollable container that replaces the native scrollbars with custom, keyboard
 - `step`: number | undefined
 - `className`: string | undefined
 - `children`: React.ReactNode
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `step`: Number
 ### Accessibility
@@ -2353,31 +2566,90 @@ A floating button that appears after the user scrolls and scrolls back to the to
 
 ## Scroller
 Category: Data
-A virtual-scroll windowing primitive that renders only the items currently within (plus a tolerated buffer around) the visible viewport, used internally by Table and other large-list components rather than directly by end users.
+A virtual-scroll windowing component that renders only the items currently within (plus a tolerated buffer around) the visible viewport, supporting vertical, horizontal and two-axis scrolling, lazy loading, custom loaders, and programmatic scroll positioning.
 ### ng API
 - `items`: unknown[]
-- `itemSize`: number
+- `itemSize`: number | number[]
 - `numToleratedItems`: number | undefined
 - `loading`: boolean | undefined
 - `disabled`: boolean
 - `lazy`: boolean
+- `id`: string | undefined
+- `style`: Record<string, unknown> | undefined
+- `styleClass`: string | undefined
+- `scrollHeight`: string | undefined
+- `scrollWidth`: string | undefined
+- `orientation`: 'vertical' | 'horizontal' | 'both'
+- `columns`: unknown[] | undefined
+- `delay`: number
+- `resizeDelay`: number
+- `loaderDisabled`: boolean
+- `showLoader`: boolean
+- `showSpacer`: boolean
+- `step`: number
+- `appendOnly`: boolean
+- `inline`: boolean
+- `autoSize`: boolean
+- `tabindex`: number | undefined
+- `trackBy`: (index: number, item: unknown) => unknown
 - event `onLazyLoad` (output)
+- event `onScroll` (output)
+- event `onScrollIndexChange` (output)
 ### react API
 - `items`: unknown[]
-- `itemSize`: number
+- `itemSize`: number | number[]
 - `numToleratedItems`: number
 - `disabled`: boolean
 - `lazy`: boolean
 - `loading`: boolean
+- `scrollHeight`: string
+- `scrollWidth`: string
+- `orientation`: 'vertical' | 'horizontal' | 'both'
+- `columns`: unknown[]
+- `delay`: number
+- `resizeDelay`: number
+- `loaderDisabled`: boolean
+- `showLoader`: boolean
+- `showSpacer`: boolean
+- `step`: number
+- `appendOnly`: boolean
+- `inline`: boolean
+- `autoSize`: boolean
+- `tabIndex`: number
+- `trackBy`: (index: number, item: unknown) => unknown
+- `loaderTemplate`: (options: UScrollerItemOptions) => ReactNode
+- `loadingIconTemplate`: () => ReactNode
+- `unstyled`: boolean
+- `pt`: Record<string, unknown>
+- `ptOptions`: Record<string, unknown>
 - event `onLazyLoad` (callback-prop)
+- event `onScroll` (callback-prop)
+- event `onScrollIndexChange` (callback-prop)
 ### vue API
 - `items`: Array
-- `itemSize`: Number
+- `itemSize`: Number | Array
 - `numToleratedItems`: Number
 - `disabled`: Boolean
 - `loading`: Boolean
 - `lazy`: Boolean
+- `scrollHeight`: String
+- `scrollWidth`: String
+- `orientation`: String
+- `columns`: Array
+- `delay`: Number
+- `resizeDelay`: Number
+- `step`: Number
+- `loaderDisabled`: Boolean
+- `showLoader`: Boolean
+- `showSpacer`: Boolean
+- `appendOnly`: Boolean
+- `inline`: Boolean
+- `autoSize`: Boolean
+- `tabindex`: Number
+- `trackBy`: Function
 - event `lazy-load` (emit)
+- event `scroll` (emit)
+- event `scroll-index-change` (emit)
 
 ## Select
 Category: Form
@@ -2495,6 +2767,9 @@ A placeholder shape shown while content loads, with an optional wave animation.
 - `width`: string | undefined
 - `height`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `shape`: String
 - `animation`: String
@@ -2653,6 +2928,11 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: "horizontal" | "vertical"
 - `gutterSize`: number
 - `step`: number
+- `panelSizes`: number[]
+- `panelStyle`: Record<string, unknown> | null
+- `panelStyleClass`: string
+- `stateKey`: string | null
+- `stateStorage`: "session" | "local"
 - event `onResizeStart` (output)
 - event `onResizeEnd` (output)
 ### react API
@@ -2660,7 +2940,11 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: "horizontal" | "vertical" | undefined
 - `gutterSize`: number | undefined
 - `step`: number | undefined
-- `className`: string | undefined
+- `stateKey`: string | undefined
+- `stateStorage`: "session" | "local" | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onResizeStart` (callback-prop)
 - event `onResizeEnd` (callback-prop)
 ### vue API
@@ -2668,6 +2952,9 @@ Resizable panels separated by draggable gutters, laid out horizontally or vertic
 - `layout`: String
 - `gutterSize`: Number
 - `step`: Number
+- `stateKey`: String
+- `stateStorage`: String
+- event `resize` (emit)
 - event `resizestart` (emit)
 - event `resizeend` (emit)
 ### Accessibility
@@ -2679,11 +2966,17 @@ A step sequence in which one step at a time is active and shows its panel.
 ### ng API
 - `value`: number | undefined
 - `linear`: boolean
+- `motionOptions`: MotionOptions | undefined
 ### react API
 - `activeStep`: number | undefined
 - `linear`: boolean | undefined
+- `orientation`: "horizontal" | "vertical" | undefined
+- `headerPosition`: "top" | "right" | "bottom" | "left" | undefined
 - `children`: React.ReactNode
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onChangeStep` (callback-prop)
 ### vue API
 - `value`: String | Number
@@ -2696,21 +2989,27 @@ Roles: tablist, tab, tabpanel, presentation
 Category: Navigation
 A row of numbered steps that shows progress through a sequence of menu items.
 ### ng API
-- `model`: UMenuItem[]
+- `model`: UStepsItem[]
 - `activeIndex`: number
 - `readonly`: boolean
+- `styleClass`: string | undefined
+- `style`: Record<string, string> | null | undefined
 - event `onSelect` (output)
 ### react API
-- `model`: UMenuItem[] | undefined
+- `model`: UStepsItem[] | undefined
 - `activeIndex`: number | undefined
 - `readonly`: boolean | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 - event `onSelect` (callback-prop)
 ### vue API
 - `model`: Array
 - `readonly`: Boolean
 - `activeStep`: Number
 - event `select` (emit)
+- event `update:activeStep` (emit)
 ### Accessibility
 
 ## StyleClass
@@ -2728,6 +3027,7 @@ A directive that toggles CSS classes on a target element when its host is clicke
 - `hideOnOutsideClick`: boolean
 - `hideOnEscape`: boolean
 - `hideOnResize`: boolean
+- `resizeSelector`: string | undefined
 
 ## Table
 Category: Data
@@ -2911,10 +3211,14 @@ A command-line style surface that shows a prompt and the responses to entered co
 ### ng API
 - `welcomeMessage`: string | undefined
 - `prompt`: string
+- `autofocus`: boolean
 ### react API
 - `welcomeMessage`: string | undefined
 - `prompt`: string | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `welcomeMessage`: String
 - `prompt`: String
@@ -2968,20 +3272,25 @@ Category: Data
 A list of events along a line, vertical or horizontal, with content, marker and opposite slots.
 ### ng API
 - `value`: T[]
-- `align`: "left" | "right" | "top" | "bottom"
+- `align`: "left" | "right" | "top" | "bottom" | "alternate"
 - `layout`: "vertical" | "horizontal"
 ### react API
 - `value`: T[]
-- `align`: "left" | "right" | "top" | "bottom" | undefined
+- `align`: "left" | "right" | "top" | "bottom" | "alternate" | undefined
 - `layout`: "vertical" | "horizontal" | undefined
-- `content`: ((item: T) => React.ReactNode) | undefined
-- `opposite`: ((item: T) => React.ReactNode) | undefined
-- `marker`: ((item: T) => React.ReactNode) | undefined
+- `dataKey`: string | undefined
+- `content`: UTimelineSlot<T> | undefined
+- `opposite`: UTimelineSlot<T> | undefined
+- `marker`: UTimelineSlot<T> | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 ### vue API
 - `value`: Array
 - `align`: String
 - `layout`: String
+- `dataKey`: String
 
 ## Toast
 Category: Overlay
@@ -2990,14 +3299,31 @@ Stacked notification messages that appear in a screen corner and close after a d
 - `key`: string | undefined
 - `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center"
 - `life`: number
+- `baseZIndex`: number
+- `autoZIndex`: boolean
+- `breakpoints`: Record<string, Record<string, string>> | undefined
+- `preventOpenDuplicates`: boolean
+- `preventDuplicates`: boolean
+- `motionOptions`: MotionOptions | undefined
 ### react API
 - `position`: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center" | "center" | undefined
 - `life`: number | undefined
 - `className`: string | undefined
+- `appendTo`: HTMLElement | "self" | (() => HTMLElement) | undefined
+- `baseZIndex`: number | undefined
+- `autoZIndex`: boolean | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `motionOptions`: MotionOptions | undefined
 ### vue API
 - `group`: String
 - `position`: String
 - `life`: Number
+- `appendTo`: String | Object
+- `baseZIndex`: Number
+- `autoZIndex`: Boolean
+- `breakpoints`: Object
 ### Accessibility
 Roles: alert
 
@@ -3094,8 +3420,18 @@ Roles: toolbar
 Category: Overlay
 Shows advisory content next to a host/target element on hover or focus. An attribute directive in Angular and Vue; a target-based component in React.
 ### ng API
-- `uTooltip`: string | undefined
+- `uTooltip`: string | TemplateRef<unknown> | undefined
 - `uTooltipPosition`: "top" | "bottom" | "left" | "right"
+- `uTooltipEvent`: "hover" | "focus" | "both"
+- `uTooltipShowDelay`: number
+- `uTooltipHideDelay`: number
+- `uTooltipEscape`: boolean
+- `uTooltipAutoHide`: boolean
+- `uTooltipHideOnEscape`: boolean
+- `uTooltipAppendTo`: "body" | "target" | HTMLElement
+- `uTooltipZIndex`: "auto" | number
+- `uTooltipFitContent`: boolean
+- `uTooltipShowOnEllipsis`: boolean
 - `uTooltipDisabled`: boolean
 ### react API
 - `target`: React.RefObject<HTMLElement> | HTMLElement | string | string[]
@@ -3108,8 +3444,16 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `closeOnEscape`: boolean
 - `autoZIndex`: boolean
 - `baseZIndex`: number | undefined
+- `autoHide`: boolean
+- `mouseTrack`: boolean
+- `mouseTrackLeft`: number
+- `mouseTrackTop`: number
+- `appendTo`: HTMLElement | "self" | (() => HTMLElement) | undefined
 - `id`: string | undefined
 - `className`: string | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `unstyled`: boolean | undefined
 ### vue API
 - `value`: string
 - `disabled`: boolean | undefined
@@ -3120,6 +3464,12 @@ Shows advisory content next to a host/target element on hover or focus. An attri
 - `showDelay`: number
 - `hideDelay`: number
 - `autoHide`: boolean
+- `event`: "hover" | "focus" | "both"
+- `position`: "top" | "bottom" | "left" | "right"
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
+- `unstyled`: boolean | undefined
+- `dt`: Record<string, unknown> | undefined
 
 ## TriStateCheckbox
 Category: Form

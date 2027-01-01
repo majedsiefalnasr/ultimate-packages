@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { inventory } from "./pilot.mjs";
 
@@ -116,14 +116,7 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
       "live-region",
       "optionIcon",
     ],
-    "tri-state-checkbox": [
-      "mixed",
-      "u-hidden-accessible",
-      "aria-live",
-      "UTimesIcon",
-      "readOnly",
-      "sibling",
-    ],
+    "tri-state-checkbox": ["mixed", "u-hidden-accessible", "aria-live", "UTimesIcon", "readOnly"],
     rating: ["stars", 'role="radio"', "1 star", "cancel", "getElement", "pointerDown"],
     slider: [
       "onSlideEnd",
@@ -132,6 +125,7 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
       'role="slider"',
       "tabIndex",
       "SliderClassesParams",
+      "step || 1",
       "stale",
     ],
     knob: [
@@ -147,6 +141,7 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
     for (const term of terms) assert.ok(by(`react.${id}`).surface.includes(term), `${id}: ${term}`);
   const themed = [
     "checkbox",
+    "input-switch",
     "radio-button",
     "rating",
     "select-button",
@@ -163,7 +158,7 @@ test("props, refs, state, composition, styles and source-only quirks are recorde
   for (const record of load().records)
     assert.equal(
       record.relationships.includes("package.ultimate.component-metadata.records"),
-      record.id === "react.checkbox",
+      existsSync(`packages/component-metadata/src/records/${record.id.slice("react.".length)}.ts`),
       `${record.id}: metadata link`
     );
   assert.ok(
@@ -187,9 +182,14 @@ test("aliases, pending targets and product checks keep ticket boundaries and hon
     assert.ok(owner && !owner.tickets.includes(114), pending.id);
   }
   for (const record of input.records) {
-    assert.ok(!record.claims.some((c) => ["verified", "failed"].includes(c.state)));
+    assert.ok(!record.claims.some((c) => ["not-run", "unavailable", "failed"].includes(c.state)));
     const check = record.claims.find((c) => c.command);
-    assert.equal(check.state, "not-run");
+    assert.equal(check.state, "verified");
+    assert.equal(check.revision, input.revision);
+    assert.equal(check.outcome, "passed");
+    const run = JSON.parse(readFileSync(check.run, "utf8"));
+    for (const key of ["command", "revision", "outcome", "output", "limitations"])
+      assert.equal(check[key], run[key]);
     assert.ok(check.limitations.length > 0);
     assert.ok(record.claims.some((c) => c.state === "ci-enforced"));
   }

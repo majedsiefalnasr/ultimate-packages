@@ -1,6 +1,6 @@
 ---
 component: Timeline
-metadataVersion: 1
+metadataVersion: 2
 frameworks: [ng, react, vue]
 ---
 
@@ -21,24 +21,29 @@ frameworks: [ng, react, vue]
 ### ng props
 
 - `value`: T[] (default: [])
-- `align`: "left" | "right" | "top" | "bottom" (default: "left")
+- `align`: "left" | "right" | "top" | "bottom" | "alternate" (default: "left")
 - `layout`: "vertical" | "horizontal" (default: "vertical")
 
 ### react props
 
 - `value`: T[]
-- `align`: "left" | "right" | "top" | "bottom" | undefined (default: "left")
+- `align`: "left" | "right" | "top" | "bottom" | "alternate" | undefined (default: "left")
 - `layout`: "vertical" | "horizontal" | undefined (default: "vertical")
-- `content`: ((item: T) => React.ReactNode) | undefined
-- `opposite`: ((item: T) => React.ReactNode) | undefined
-- `marker`: ((item: T) => React.ReactNode) | undefined
+- `dataKey`: string | undefined
+- `content`: UTimelineSlot<T> | undefined
+- `opposite`: UTimelineSlot<T> | undefined
+- `marker`: UTimelineSlot<T> | undefined
 - `className`: string | undefined
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### vue props
 
 - `value`: Array (default: [])
 - `align`: String (default: "left")
 - `layout`: String (default: "vertical")
+- `dataKey`: String
 
 <!-- ultimate:generated:end section="allowed-apis" -->
 

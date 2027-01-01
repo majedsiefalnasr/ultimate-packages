@@ -1,6 +1,6 @@
 # Scoped validation
 
-Scope: root-files-157; source revision: 70b74575698fb77a72a18022b91181c66df41484
+Scope: root-files-157; source revision: f3918c3b79710309009e0d41bd13a1939765031d
 
 Global completeness: not asserted.
 

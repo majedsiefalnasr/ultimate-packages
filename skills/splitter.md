@@ -24,6 +24,11 @@ frameworks: [ng, react, vue]
 - `layout`: "horizontal" | "vertical" (default: "horizontal")
 - `gutterSize`: number (default: 4)
 - `step`: number (default: 5)
+- `panelSizes`: number[]
+- `panelStyle`: Record<string, unknown> | null
+- `panelStyleClass`: string
+- `stateKey`: string | null (default: null)
+- `stateStorage`: "session" | "local" (default: "session")
 
 ### ng events
 
@@ -32,11 +37,15 @@ frameworks: [ng, react, vue]
 
 ### react props
 
-- `panels`: USplitterPanelConfig[]
+- `panels`: USplitterPanelConfig[] (required)
 - `layout`: "horizontal" | "vertical" | undefined (default: "horizontal")
 - `gutterSize`: number | undefined (default: 4)
 - `step`: number | undefined (default: 5)
-- `className`: string | undefined
+- `stateKey`: string | undefined
+- `stateStorage`: "session" | "local" | undefined (default: "session")
+- `unstyled`: boolean | undefined
+- `pt`: PassThrough | undefined
+- `ptOptions`: PassThroughOptions | undefined
 
 ### react events
 
@@ -49,9 +58,12 @@ frameworks: [ng, react, vue]
 - `layout`: String (default: "horizontal")
 - `gutterSize`: Number (default: 4)
 - `step`: Number (default: 5)
+- `stateKey`: String (default: null)
+- `stateStorage`: String (default: "session")
 
 ### vue events
 
+- `resize` (emit): resize
 - `resizestart` (emit): resizeStart
 - `resizeend` (emit): resizeEnd
 

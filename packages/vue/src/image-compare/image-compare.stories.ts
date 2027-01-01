@@ -42,7 +42,7 @@ export const Rtl: Story = {
     components: { UImageCompare },
     template: `
       <div dir="rtl" style="width: 20rem; display: flex;">
-        <UImageCompare>
+        <UImageCompare :tabindex="0" :ariaLabel="'Compare images'">
           <template #left><img src="/media/landscape-1.png" alt="before" /></template>
           <template #right><img src="/media/landscape-2.png" alt="after" /></template>
         </UImageCompare>

@@ -19,7 +19,7 @@ describe("whole-set validation (cross-record checks)", () => {
     }
   });
 
-  it("contains exactly the 8 proof-set components plus the records added under #289, no more, no fewer", () => {
+  it("contains the exact proof-set and ticket records, including Fluid, with no extras", () => {
     const names = ALL_COMPONENTS.map((c) => c.name).sort();
     expect(names).toEqual([
       "Accordion",
@@ -39,6 +39,7 @@ describe("whole-set validation (cross-record checks)", () => {
       "Card",
       "Carousel",
       "CascadeSelect",
+      "Chart",
       "Checkbox",
       "CheckboxGroup",
       "Chip",
@@ -55,10 +56,12 @@ describe("whole-set validation (cross-record checks)", () => {
       "Dock",
       "Drawer",
       "DynamicDialog",
+      "Editor",
       "Fieldset",
       "FileUpload",
       "FloatLabel",
       "Fluid",
+      "FocusTrap",
       "Galleria",
       "IconField",
       "IftaLabel",
@@ -82,6 +85,7 @@ describe("whole-set validation (cross-record checks)", () => {
       "Menu",
       "Menubar",
       "Message",
+      "Messages",
       "MeterGroup",
       "MultiSelect",
       "MultiStateCheckbox",

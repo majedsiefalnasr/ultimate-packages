@@ -2,14 +2,20 @@
   {
     "originalPath": "packages/primevue/src/ripple/Ripple.js",
     "ultimateDestination": "packages/vue/src/ripple/ripple.ts",
-    "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream mechanism (read in full via extract-primevue-source.mjs from primevue@4.5.5, cross-checked against @primeuix/styles' ripple/index.mjs stylesheet): mousedown listener sets the ink element's width/height/top/left as inline pixel styles computed from the host's offset and outer size (getOffset, getOuterWidth/getOuterHeight, getWidth/getHeight), then toggles a u-ink-active class (renamed from upstream's p-ink-active) which triggers a 0.4s CSS keyframe animation (scale 0->2.5, fade opacity) defined in the theme stylesheet \u2014 CSS-driven, not JS-driven. Also ports upstream's animationend listener and 401ms setTimeout fallback that removes the active class after the animation completes. Corrects an earlier task-brief draft that assumed a --ink-size CSS custom property; no such property exists in the real upstream source \u2014 sizing/positioning are plain inline styles, confirmed by reading Ripple.js and the ripple stylesheet directly. Standalone directive primitive built via vue-core's createDirective factory, matching Angular's URipple precedent (packages/ng/src/ripple/ripple.ts) both in mechanism fidelity and in the same Option B exclusion: no BaseRipple/RippleStyle DI-styling registration, no UltimateConfig ripple-toggle gating \u2014 the ripple effect applies unconditionally. Full Ultimate namespace rename (u-ink/u-ink-active, not p-ink/p-ink-active)."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), PrimeVue 4.5.5. Retains mousedown sizing/positioning, active markers, ink attributes, 401ms fallback and animation cleanup; adapts to standalone createDirective with WeakMap lifecycle state, reactive config gating, shared styles, root PT at ink creation and host class restoration on update (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   },
   {
     "originalPath": "packages/primevue/src/ripple/BaseRipple.js",
     "ultimateDestination": "packages/vue/src/ripple/ripple.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream: BaseRipple.extend('ripple', { style: RippleStyle }) registers PrimeVue's DI-based BaseDirective/theming plumbing. This file's Ultimate equivalent uses vue-core's createDirective factory instead (Option B \u2014 no pt/ptm/ptmo passthrough, no PrimeVueService global config-change subscription); no separate BaseRipple-equivalent file needed."
+    "modificationDescription": "REFERENCE (ADR-064), PrimeVue 4.5.5. Compared upstream BaseDirective.extend({ style: RippleStyle }); Ultimate uses createDirective and registerComponentStyle instead of upstream DI plumbing, with no separate BaseRipple file. Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/ripple/Ripple.d.ts",
+    "ultimateDestination": "packages/vue/src/ripple/ripple.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), PrimeVue 4.5.5. Binding-value root/pt/ptOptions public shape informs RippleBindingValue using Ultimate PT types; no retained declaration comments or upstream type implementation. Per-instance unstyled and dt remain excluded (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   },
   {
     "originalPath": "n/a",
@@ -21,7 +27,7 @@
     "originalPath": "n/a",
     "ultimateDestination": "packages/vue/src/ripple/index.ts",
     "modificationStatus": "authored",
-    "modificationDescription": "Ultimate-authored barrel re-export, no upstream equivalent."
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored barrel exporting rippleDirective and local RippleBindingValue from ./ripple (#267). Evidence: docs/architecture/research/phase4/batch7/ripple-267-source-classification.md."
   },
   {
     "originalPath": "packages/primevue/src/button/Button.vue",
@@ -57,7 +63,7 @@
     "originalPath": "packages/primevue/src/tooltip/Tooltip.js",
     "ultimateDestination": "packages/vue/src/tooltip/tooltip.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified upstream target-based directive mechanism by extracting and reading Tooltip.js/BaseTooltip.js in full (extract-primevue-source.mjs from primevue@4.5.5): imperative event binding (mouseenter/mouseleave/focus/blur), floating panel created via createElement, ZIndex.set('tooltip', ...). Two-mode content-injection contract preserved exactly, confirmed against real upstream create(): `if (!el.$_ptooltipEscape) { tooltipText.innerHTML = el.$_ptooltipValue } else { tooltipText.textContent/createTextNode(...) }` \u2014 escape defaults to true (safe createTextNode path) in both the string-binding and object-binding branches of beforeMount/updated; escape: false is an explicit opt-in raw-innerHTML path only reachable when the caller passes an object binding with escape explicitly set to false (spec \u00a725's verified security-relevant divergence). Intentional deviation: adds aria-describedby wiring absent from verified upstream \u2014 additive to any pre-existing value, owned-id-only removal on cleanup (spec \u00a79). Simplified relative to upstream: this implementation always binds mouseenter/mouseleave/focus/blur (upstream's modifiers.focus branches to focus/blur-only OR mouseenter/mouseleave/click-only, plus keydown-Escape and window-resize handling, plus positional align()/alignTop/alignLeft/etc/arrow-element logic) \u2014 Option B's scoped-down architecture omits the modifier-driven placement/arrow system and click/keydown/resize handling as unnecessary complexity not required by this task's contract; simple fixed below-target positioning is used instead."
+    "modificationDescription": "Verified upstream target-based directive mechanism by extracting and reading Tooltip.js/BaseTooltip.js in full (extract-primevue-source.mjs from primevue@4.5.5): imperative event binding (mouseenter/mouseleave/focus/blur), floating panel created via createElement, ZIndex.set('tooltip', ...). Two-mode content-injection contract preserved exactly, confirmed against real upstream create(): `if (!el.$_ptooltipEscape) { tooltipText.innerHTML = el.$_ptooltipValue } else { tooltipText.textContent/createTextNode(...) }` \u2014 escape defaults to true (safe createTextNode path) in both the string-binding and object-binding branches of beforeMount/updated; escape: false is an explicit opt-in raw-innerHTML path only reachable when the caller passes an object binding with escape explicitly set to false (spec \u00a725's verified security-relevant divergence). Intentional deviation: adds aria-describedby wiring absent from verified upstream \u2014 additive to any pre-existing value, owned-id-only removal on cleanup (spec \u00a79). Simplified relative to upstream: this implementation always binds mouseenter/mouseleave/focus/blur (upstream's modifiers.focus branches to focus/blur-only OR mouseenter/mouseleave/click-only, plus keydown-Escape and window-resize handling, plus positional align()/alignTop/alignLeft/etc/arrow-element logic) \u2014 Option B's scoped-down architecture omits the modifier-driven placement/arrow system and click/keydown/resize handling as unnecessary complexity not required by this task's contract; simple fixed below-target positioning is used instead. Ticket #277 (ADR-119) adds the event and position options, arrow, collision-aware placement, Escape dismissal, auto-hide hover retention, pass-through, unstyled and scoped design tokens."
   },
   {
     "originalPath": "packages/primevue/src/tooltip/BaseTooltip.js",
@@ -201,19 +207,19 @@
     "originalPath": "packages/primevue/src/virtualscroller/VirtualScroller.vue",
     "ultimateDestination": "packages/vue/src/scroller/base-scroller.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "props (items/itemSize/numToleratedItems) adapted from real PrimeVue 4.5.5 VirtualScroller's own prop surface, composed with createBaseComponent (packages/vue-core) matching the same extends: createBase*() pattern already established by Button/Checkbox/Dialog/Menu. Wires in this component's own scrollerStyleModule."
+    "modificationDescription": "props (items/itemSize/numToleratedItems) adapted from real PrimeVue 4.5.5 VirtualScroller's own prop surface, composed with createBaseComponent (packages/vue-core) matching the same extends: createBase*() pattern already established by Button/Checkbox/Dialog/Menu. Wires in this component's own scrollerStyleModule. Ticket #278 (spec #167): COPY (ADR-064): adds the orientation, loader, debounce, layout, autoSize and trackBy props. Source class and comparison are in docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\"."
   },
   {
     "originalPath": "packages/primevue/src/virtualscroller/VirtualScroller.vue",
     "ultimateDestination": "packages/vue/src/scroller/Scroller.vue",
-    "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Verified real PrimeVue 4.5.5 VirtualScroller measurement/windowing architecture (VirtualScroller.vue:288-289,596-599): this.element.offsetHeight content measurement plus real ResizeObserver usage alongside a window-resize listener \u2014 the one framework of the three whose real upstream genuinely already uses ResizeObserver, confirming this plan's choice to use it for all three frameworks is a direct match to real upstream here (and a legitimate modern substitute for Angular/React, per the plan's targeted revision finding #2). calculateNumItemsInViewport/calculateLast consumed from @ultimate/uix-data (see that package's own provenance entry) rather than reimplemented locally. getLast(last, isCols=false) array-bounds clamp ported with isCols declared but unreachable in this vertical-only plan. Loader markup (.u-scroller-loader/.u-scroller-loading-icon), scrollTo/scrollToIndex instance methods, disabled passthrough mode, lazy-load firing via Promise.resolve().then() emitting lazy-load with {first,last} payload, and aria-busy binding all adapted from verified upstream behavior with full Ultimate namespace rename, using export default {...} (no nonexistent named export). Excludes horizontal/both orientation, getRenderedRange() (Vue's exact shape not independently re-verified at the call-site level this planning pass), rich virtualized-grid ARIA (aria-rowcount/aria-setsize) beyond aria-busy, and step-batched lazy-load-page grouping \u2014 each a real, confirmed upstream feature deliberately scoped out of this plan (see plan's Explicitly Deferred section)."
+    "modificationStatus": "adapted",
+    "modificationDescription": "Verified real PrimeVue 4.5.5 VirtualScroller measurement/windowing architecture (VirtualScroller.vue:288-289,596-599): this.element.offsetHeight content measurement plus real ResizeObserver usage alongside a window-resize listener \u2014 the one framework of the three whose real upstream genuinely already uses ResizeObserver, confirming this plan's choice to use it for all three frameworks is a direct match to real upstream here (and a legitimate modern substitute for Angular/React, per the plan's targeted revision finding #2). calculateNumItemsInViewport/calculateLast consumed from @ultimate/uix-data (see that package's own provenance entry) rather than reimplemented locally. getLast(last, isCols=false) array-bounds clamp ported. Loader markup (.u-scroller-loader/.u-scroller-loading-icon), scrollTo/scrollToIndex instance methods, disabled passthrough mode, lazy-load firing via Promise.resolve().then() emitting lazy-load with {first,last} payload, and aria-busy binding all adapted from verified upstream behavior with full Ultimate namespace rename, using export default {...} (no nonexistent named export). Initial vertical-only phase excluded horizontal/both orientation, getRenderedRange(), and step-batched lazy-load-page grouping; those were subsequently added in ticket #278 (rich virtualized-grid ARIA beyond aria-busy remains excluded). Ticket #278 (spec #167): COPY (ADR-064): adds horizontal and two-axis orientation, page-step lazy ranges, loader slots, scroll and resize debounce, appendOnly, inline, autoSize, spacer, trackBy, pass-through sections and an always-aligning scrollInView (ADR-118). Source class and comparison are in docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\"."
   },
   {
     "originalPath": "packages/primevue/src/virtualscroller/VirtualScroller.vue",
     "ultimateDestination": "packages/vue/src/scroller/scroller-style.ts",
     "modificationStatus": "adapted",
-    "modificationDescription": "Structural layout CSS (.u-scroller/.u-scroller-content/.u-scroller-item/.u-scroller-loader) adapted from real PrimeVue VirtualScroller's own rendered structure, reshaped to a plain {css, classes} object matching createBaseComponent's styleModule contract (same adaptation already established by button-style.ts/tooltip-style.ts/checkbox-style.ts/dialog-style.ts/menu-style.ts). Composes Task 1's ported @ultimate/uix-styles/virtualscroller loader mask/icon tokens via ${virtualscrollerStyle} interpolation, following the same composition pattern already established by packages/ng/src/scroller/scroller-style.ts (Angular Task 3) and packages/react/src/scroller/scroller-style.ts (React Task 8). Real PrimeVue loader class names renamed .p-*\u2192.u-*."
+    "modificationDescription": "Structural layout CSS (.u-scroller/.u-scroller-content/.u-scroller-item/.u-scroller-loader) adapted from real PrimeVue VirtualScroller's own rendered structure, reshaped to a plain {css, classes} object matching createBaseComponent's styleModule contract (same adaptation already established by button-style.ts/tooltip-style.ts/checkbox-style.ts/dialog-style.ts/menu-style.ts). Composes Task 1's ported @ultimate/uix-styles/virtualscroller loader mask/icon tokens via ${virtualscrollerStyle} interpolation, following the same composition pattern already established by packages/ng/src/scroller/scroller-style.ts (Angular Task 3) and packages/react/src/scroller/scroller-style.ts (React Task 8). Real PrimeVue loader class names renamed .p-*\u2192.u-*. Ticket #278 (spec #167): COPY (ADR-064): adds the spacer, translated content, loader mask, inline, horizontal and grid layout rules. Source class and comparison are in docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\". Structural layout CSS subsequently moved to @ultimate/uix-styles/virtualscroller per ADR-082."
   },
   {
     "originalPath": "n/a",
@@ -261,7 +267,7 @@
     "originalPath": "packages/primevue/src/virtualscroller/VirtualScroller.vue",
     "ultimateDestination": "packages/vue/src/scroller/Scroller.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "UScroller's optional content-level composition point is informed by real PrimeVue 4.5.5 VirtualScroller's own content-render mechanism (commit 66dde6788220fc9e6822342919d1ceb0e3460ece), specifically the `content` scoped slot and its props (VirtualScroller.vue:4-20), and `getOptions`'s real per-item metadata shape. Ultimate's implementation is informed by this cited upstream mechanism, not copied verbatim \u2014 the scoped-slot's props shape, dispatch structure, and getItemOptions naming are Ultimate's own, matching createBaseComponent's existing conventions; only the architectural mechanism (an optional content scoped slot carrying generic per-item metadata) is mirrored."
+    "modificationDescription": "UScroller's optional content-level composition point is informed by real PrimeVue 4.5.5 VirtualScroller's own content-render mechanism (commit 66dde6788220fc9e6822342919d1ceb0e3460ece), specifically the `content` scoped slot and its props (VirtualScroller.vue:4-20), and `getOptions`'s real per-item metadata shape. Ultimate's implementation is informed by this cited upstream mechanism, not copied verbatim \u2014 the scoped-slot's props shape, dispatch structure, and getItemOptions naming are Ultimate's own, matching createBaseComponent's existing conventions; only the architectural mechanism (an optional content scoped slot carrying generic per-item metadata) is mirrored. Ticket #278 (spec #167): content slot also receives column-sliced rows in both orientation; see docs/architecture/PROVENANCE.md, \"VirtualScroller (#278)\"."
   },
   {
     "originalPath": "packages/primevue/src/datatable/DataTable.vue",
@@ -410,8 +416,8 @@
   {
     "originalPath": "packages/primevue/src/organizationchart/OrganizationChart.vue",
     "ultimateDestination": "packages/vue/src/organization-chart/OrganizationChart.vue",
-    "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "Batch 3 framework-native OrganizationChart; behavior referenced from the pinned PrimeVue 4.5.5 source; disclosed cuts remain excluded."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Component behaviour is reimplemented with reference to the pinned source; the chevron-up and chevron-down path data are copied from PrimeVue 4.5.5 packages/icons (#264). Batch 3 framework-native OrganizationChart; behavior referenced from the pinned PrimeVue 4.5.5 source;"
   },
   {
     "originalPath": "n/a",
@@ -435,7 +441,7 @@
     "originalPath": "@primeuix/styles@2.0.3 organizationchart",
     "ultimateDestination": "packages/vue/src/organization-chart/organization-chart-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 organizationchart: 9 of 18 upstream groups (table layout and connectors omitted, GAP-127), selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-4 mapping (packages/themes/test/utils/g3e-port.mjs). Ultimate-authored, not upstream: the retained flex-tree layout and pseudo-element connector rules."
+    "modificationDescription": "The style module composes @ultimate/uix-styles/organizationchart (ADR-082), whose node and toggle rules come from @primeuix/styles 2.0.3; the layout and token connectors are Ultimate's (#264)."
   },
   {
     "originalPath": "packages/primevue/src/stepper/StepperSeparator.vue",
@@ -465,7 +471,7 @@
     "originalPath": "src/skeleton/index.ts",
     "ultimateDestination": "packages/vue/src/skeleton/skeleton-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 skeleton, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A3, PX-A6, FX-A2."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 skeleton, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A3, PX-A6, FX-A2. Since #269 the CSS lives in packages/uix-styles/src/skeleton/index.ts (ADR-082); this file imports it and holds the class map."
   },
   {
     "originalPath": "src/overlaybadge/index.ts",
@@ -483,13 +489,13 @@
     "originalPath": "src/progressbar/index.ts",
     "ultimateDestination": "packages/vue/src/progress-bar/progress-bar-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 progressbar, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A1."
+    "modificationDescription": "Class map. The CSS ported from @primeuix/styles 2.0.3 progressbar now lives in @ultimate/uix-styles/progressbar (ADR-082; updated by #265)."
   },
   {
     "originalPath": "src/progressspinner/index.ts",
     "ultimateDestination": "packages/vue/src/progress-spinner/progress-spinner-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 progressspinner, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions none."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Thin style-module adapter consuming shared @ultimate/uix-styles/progressspinner (ADR-082, derived from @primeuix/styles@2.0.3 progressspinner, GAP-064 G3-A mapping). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
   },
   {
     "originalPath": "src/metergroup/index.ts",
@@ -501,25 +507,25 @@
     "originalPath": "src/timeline/index.ts",
     "ultimateDestination": "packages/vue/src/timeline/timeline-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 timeline, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A3."
+    "modificationDescription": "Style module for UTimeline: locally authored classes that consume the structural CSS from @ultimate/uix-styles/timeline (ADR-082, ticket #275). The CSS and its @primeuix/styles 2.0.3 provenance are recorded in uix-styles.json."
   },
   {
     "originalPath": "src/terminal/index.ts",
     "ultimateDestination": "packages/vue/src/terminal/terminal-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 terminal, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A5, FX-A4."
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #274. Framework style adapter retains the PrimeVue Terminal class map; structural CSS moved to @ultimate/uix-styles/terminal (ADR-082), derived from @primeuix/styles@2.0.3 terminal (GAP-064 G3-A mapping, packages/themes/test/utils/g3a-port.mjs; exceptions PX-A5, FX-A4). Source comparison: docs/architecture/PROVENANCE.md, \"Terminal (#274)\"."
   },
   {
-    "originalPath": "src/message/index.ts",
+    "originalPath": "packages/primevue/src/message/style/MessageStyle.js",
     "ultimateDestination": "packages/vue/src/message/message-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 message, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions FX-A5."
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared structural CSS from @ultimate/uix-styles/message (ADR-082) and maps Ultimate DOM class slots (contentWrapper, content, icon, text, closeButton, closeIcon). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
   },
   {
     "originalPath": "src/toast/index.ts",
     "ultimateDestination": "packages/vue/src/toast/toast-style.ts",
-    "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 toast, selectors adapted to Ultimate's DOM per the GAP-064 G3-A mapping (packages/themes/test/utils/g3a-port.mjs); exceptions PX-A4, FX-A7."
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Imports shared structural CSS from @ultimate/uix-styles/toast (ADR-082) and maps Ultimate DOM class slots. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
   },
   {
     "originalPath": "src/inlinemessage/index.ts",
@@ -549,7 +555,7 @@
     "originalPath": "src/divider/index.ts",
     "ultimateDestination": "packages/vue/src/divider/divider-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 divider, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B6, FX-B3, FX-B4."
+    "modificationDescription": "Class map and dividerRootStyle (Prime's inlineStyles.root). The CSS ported from @primeuix/styles 2.0.3 divider now lives in @ultimate/uix-styles/divider (ADR-082)."
   },
   {
     "originalPath": "src/fieldset/index.ts",
@@ -561,7 +567,7 @@
     "originalPath": "src/inplace/index.ts",
     "ultimateDestination": "packages/vue/src/inplace/inplace-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 inplace, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B2, PX-B5."
+    "modificationDescription": "Thin adapter importing the shared @ultimate/uix-styles/inplace structural CSS (ADR-082, ADR-112, ticket #259) and defining Vue's class map; originally ported from @primeuix/styles@2.0.3 inplace per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B2, PX-B5."
   },
   {
     "originalPath": "src/panel/index.ts",
@@ -579,7 +585,7 @@
     "originalPath": "src/splitter/index.ts",
     "ultimateDestination": "packages/vue/src/splitter/splitter-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 splitter, selectors adapted to Ultimate's DOM per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B9, FX-B6, FX-B7."
+    "modificationDescription": "Thin adapter importing the shared @ultimate/uix-styles/splitter structural CSS (ADR-082, ADR-117, ticket #270) and defining Vue's class map; originally ported from @primeuix/styles@2.0.3 splitter per the GAP-064 G3-B mapping (packages/themes/test/utils/g3b-port.mjs); exceptions PX-B9."
   },
   {
     "originalPath": "src/toolbar/index.ts",
@@ -603,7 +609,7 @@
     "originalPath": "src/steps/index.ts",
     "ultimateDestination": "packages/vue/src/steps/steps-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 steps, selectors adapted to Ultimate's DOM per the GAP-064 G3-C1 mapping (packages/themes/test/utils/g3c1-port.mjs); exceptions PX-C1, PX-C2, FX-C4."
+    "modificationDescription": "Class map. The CSS ported from @primeuix/styles 2.0.3 steps now lives in @ultimate/uix-styles/steps (ADR-082; updated by #272)."
   },
   {
     "originalPath": "src/stepper/index.ts",
@@ -831,13 +837,37 @@
     "originalPath": "@primeuix/styles@2.0.3 imagecompare",
     "ultimateDestination": "packages/vue/src/image-compare/image-compare-style.ts",
     "modificationStatus": "reference-derived",
-    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 imagecompare: 12 of 12 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-1 mapping (packages/themes/test/utils/g3e-port.mjs). The final D5 retained span rule `.u-image-compare > span { position: absolute; inset: 0; }` is Ultimate-authored, not an upstream declaration (the E1-V2 C1 adaptation is Angular-only). The approved Firefox thumb declaration references the undefined imagecompare.handle.border.style token (E1-B1)."
+    "modificationDescription": "Ported (Option B \u2014 reference, not verbatim copy) from @primeuix/styles@2.0.3 imagecompare: 12 of 12 upstream groups, selectors adapted to Ultimate's DOM per the GAP-064 G3-E E-1 mapping (packages/themes/test/utils/g3e-port.mjs). The final D5 retained span rule `.u-image-compare > span { position: absolute; inset: 0; }` is Ultimate-authored, not an upstream declaration (the E1-V2 C1 adaptation is Angular-only). The approved Firefox thumb declaration references the undefined imagecompare.handle.border.style token (E1-B1). Ticket #258 moves the structural CSS to @ultimate/uix-styles/imagecompare (ADR-082); the adapter keeps the local class map. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
   },
   {
     "originalPath": "packages/primevue/src/imagecompare/BaseImageCompare.vue",
     "ultimateDestination": "packages/vue/src/image-compare/BaseImageCompare.ts",
     "modificationStatus": "adapted",
     "modificationDescription": "Adapted from PrimeVue BaseImageCompare. BaseImageCompare: the shared options base for UImageCompare, composed with createBaseComponent. Version: the PrimeVue 4.5.5 source baseline recorded in docs/architecture/PROVENANCE.md; the vendor extract this file cites is not present locally. GAP-064 G3-E E-1: style key renamed to the Aura key (ADR-051)"
+  },
+  {
+    "originalPath": "packages/primevue/src/imagecompare/ImageCompare.vue",
+    "ultimateDestination": "packages/vue/src/image-compare/ImageCompare.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 ImageCompare (ImageCompare\u2192UImageCompare), retaining the named slots and native range. Ticket #258 resolves the scoped reveal custom property through $dt so the existing :dir(rtl) style computes the clipping polygon and follows mounted ancestor direction changes; forwards root attributes and maps root/slider PT (ADR-077). The reveal depends on shared component CSS; unstyled mode relies on consumer styles, matching PrimeVue. The reveal is also rewritten on ThemeService theme:change and the listener is removed on destroy. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/imagecompare/package.json",
+    "ultimateDestination": "packages/vue/src/image-compare/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "Ultimate Vue barrel exporting the component and base factory; compared with the upstream package entry point (main/module SFC). Only the component export interface is shared, following the ADR-064 A1 barrel rule. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/image-compare/image-compare.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate Vue Vitest fixture and assertions; no Vue ImageCompare unit test exists in the pinned archives. The related PrimeNG Angular test was separately compared. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/e2e/image-compare.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate Playwright browser test for root/slider tab order and accessible naming; no ImageCompare browser-test counterpart in the pinned archives. Source classification evidence: docs/architecture/research/phase4/batch2/imagecompare-ticket-258-source-classification.md."
   },
   {
     "originalPath": "n/a",
@@ -921,7 +951,7 @@
     "originalPath": "packages/primevue/src/chip/package.json",
     "ultimateDestination": "packages/vue/src/chip/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeVue 4.5.5 chip/ directory's entry is a package.json pointing at Chip.vue; this barrel shares only the exported component (UChip, plus createBaseChip). Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeVue 4.5.5 chip/ directory's entry is a package.json pointing at Chip.vue; this barrel shares only the exported component (UChip, plus createBaseChip). Added in c42f709d."
   },
   {
     "originalPath": "packages/primevue/src/tag/Tag.vue",
@@ -939,25 +969,25 @@
     "originalPath": "packages/primevue/src/tag/package.json",
     "ultimateDestination": "packages/vue/src/tag/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 2). The same-named PrimeVue 4.5.5 tag/ directory's entry is a package.json pointing at Tag.vue; this barrel shares only the exported component (UTag, plus createBaseTag). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 2). The same-named PrimeVue 4.5.5 tag/ directory's entry is a package.json pointing at Tag.vue; this barrel shares only the exported component (UTag, plus createBaseTag). Added in be9f35e4."
   },
   {
     "originalPath": "packages/primevue/src/divider/Divider.vue",
     "ultimateDestination": "packages/vue/src/divider/Divider.vue",
     "modificationStatus": "adapted",
-    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 3). Keeps PrimeVue 4.5.5 Divider.vue's template: the root div with role=\"separator\" and aria-orientation bound to layout, and the content wrapper <div v-if=\"$slots.default\" :class=\"cx('content')\"> around the default slot. Drops sx, dataP, pt and the align/type props; the root passes layout to cx(). Added in c42f709d (Phase C Batch 1, Divider row)."
+    "modificationDescription": "COPY (ADR-064; GAP-094 backfill batch 3; updated by #254). Keeps PrimeVue 4.5.5 Divider.vue's template: the root div with role=\"separator\", aria-orientation bound to layout, the inline alignment style, data-p, ptmi('root'), and the content wrapper <div v-if=\"$slots.default\" :class=\"cx('content')\" v-bind=\"ptm('content')\"> around the default slot. The inline style comes from dividerRootStyle (Prime's sx('root')) and data-p from a computed property."
   },
   {
     "originalPath": "packages/primevue/src/divider/BaseDivider.vue",
     "ultimateDestination": "packages/vue/src/divider/BaseDivider.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064; GAP-094 backfill batch 3). Compared with PrimeVue 4.5.5 BaseDivider.vue: shares only the public layout prop (String, default 'horizontal'), in upstream's literal form; a single prop's name, type and default is treated as an interface fact, in a defineComponent factory extending createBaseComponent; the align and type props and provide are not kept. Added in c42f709d; f146ea8c (GAP-082) only added Vue typing."
+    "modificationDescription": "REFERENCE (ADR-064; GAP-094 backfill batch 3; updated by #254). Compared with PrimeVue 4.5.5 BaseDivider.vue: shares the public layout (default 'horizontal'), type (default 'solid') and align (default null) props, in upstream's literal form; a prop's name, type and default is treated as an interface fact, in a defineComponent factory extending createBaseComponent; provide is not kept. f146ea8c (GAP-082) added Vue typing."
   },
   {
     "originalPath": "packages/primevue/src/divider/package.json",
     "ultimateDestination": "packages/vue/src/divider/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeVue 4.5.5 divider/ directory's entry is a package.json pointing at Divider.vue; this barrel shares only the exported component (UDivider, plus createBaseDivider). Added in c42f709d."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeVue 4.5.5 divider/ directory's entry is a package.json pointing at Divider.vue; this barrel shares only the exported component (UDivider, plus createBaseDivider). Added in c42f709d."
   },
   {
     "originalPath": "packages/primevue/src/toolbar/Toolbar.vue",
@@ -975,7 +1005,7 @@
     "originalPath": "packages/primevue/src/toolbar/package.json",
     "ultimateDestination": "packages/vue/src/toolbar/index.ts",
     "modificationStatus": "reimplemented-with-reference",
-    "modificationDescription": "REFERENCE (ADR-064, GAP-094 Spec A1 barrel rule; GAP-094 backfill batch 3). The same-named PrimeVue 4.5.5 toolbar/ directory's entry is a package.json pointing at Toolbar.vue; this barrel shares only the exported component (UToolbar, plus createBaseToolbar). Added in be9f35e4."
+    "modificationDescription": "REFERENCE (ADR-064, GAP-094 ADR-109 barrel rule; GAP-094 backfill batch 3). The same-named PrimeVue 4.5.5 toolbar/ directory's entry is a package.json pointing at Toolbar.vue; this barrel shares only the exported component (UToolbar, plus createBaseToolbar). Added in be9f35e4."
   },
   {
     "originalPath": "packages/primevue/src/card/Card.vue",
@@ -1402,5 +1432,353 @@
     "ultimateDestination": "packages/vue/src/radio-button/index.ts",
     "modificationStatus": "authored",
     "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "packages/primevue/src/chart/Chart.vue",
+    "ultimateDestination": "packages/vue/src/chart/Chart.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 Chart.vue (Chart.js wrapper). ADR-109: default role=img with ariaLabel/ariaLabelledBy, type/data/options/plugins all reinitialize, options cloned not mutated, loaded only with a real instance, late-import-after-unmount guard, missing chart.js peer reports one clear error, no generateLegend (absent from Chart.js 4)."
+  },
+  {
+    "originalPath": "packages/primevue/src/chart/BaseChart.vue",
+    "ultimateDestination": "packages/vue/src/chart/BaseChart.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 BaseChart.vue props (type, data, options, plugins, width 300, height 150, canvasProps) on createBaseComponent, plus ariaLabel and ariaLabelledBy."
+  },
+  {
+    "originalPath": "packages/primevue/src/chart/style/ChartStyle.js",
+    "ultimateDestination": "packages/vue/src/chart/chart-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "Adapted from PrimeVue 4.5.5 ChartStyle: root class u-chart and inline position:relative. Prime ships no Chart CSS or Aura tokens, so no uix-styles/chart exists (ADR-109)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/load-chart.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored lazy loader for the optional chart.js peer."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/chart.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored tests."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/chart/chart.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored stories (line, bar, pie)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/deferred-content/BaseDeferredContent.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored base-component factory for DeferredContent; keeps the shared createBaseComponent configuration separate from the component SFC. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/fluid/style/FluidStyle.js",
+    "ultimateDestination": "packages/vue/src/fluid/fluid-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, #256). Reimplements the class-only PrimeVue 4.5.5 FluidStyle.js contract using the Ultimate StyleModule shape, root hook u-fluid and empty CSS; no upstream style class implementation is copied. Evidence: PROVENANCE.md#fluid-source-comparison."
+  },
+  {
+    "originalPath": "packages/primevue/src/fluid/BaseFluid.vue",
+    "ultimateDestination": "packages/vue/src/fluid/BaseFluid.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, #256). Compared with PrimeVue 4.5.5 BaseFluid.vue: defineComponent factory extending createBaseComponent({ componentName: \"fluid\", styleModule: fluidStyleModule }) and providing pcFluid: this to match Ultimate Vue consumers (instead of upstream $pcFluid); $parentInstance is provided by @ultimate/vue-core. Evidence: PROVENANCE.md#fluid-source-comparison."
+  },
+  {
+    "originalPath": "packages/primevue/src/fluid/Fluid.vue",
+    "ultimateDestination": "packages/vue/src/fluid/Fluid.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, #256). Keeps PrimeVue 4.5.5 Fluid.vue template: <div :class=\"cx('root')\" v-bind=\"ptmi('root')\"><slot /></div> with inheritAttrs: false, extending createBaseFluid(). Evidence: PROVENANCE.md#fluid-source-comparison."
+  },
+  {
+    "originalPath": "packages/primevue/src/fluid/package.json",
+    "ultimateDestination": "packages/vue/src/fluid/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064, #256). PrimeVue exposes Fluid.vue and its types through package.json. Ultimate exports UFluid and adds its own createBaseFluid factory. Evidence: PROVENANCE.md#fluid-source-comparison."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/fluid/fluid.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored unit tests for Vue UFluid covering Phase 4 rows 1-7 (wrapper root, ambient fluid, attr forwarding, pt/ptOptions, parent instance, unstyled, scoped dt). Evidence: PROVENANCE.md#fluid-source-comparison."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/fluid/fluid.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Storybook verification story for Vue UFluid, showing fluid InputText and Button descendants alongside a non-fluid outside InputText. Evidence: PROVENANCE.md#fluid-source-comparison."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/e2e/fluid.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Playwright width check for the controls in packages/vue/src/fluid/fluid.stories.ts. Evidence: PROVENANCE.md#fluid-source-comparison."
+  },
+  {
+    "originalPath": "packages/primevue/src/deferredcontent/DeferredContent.vue",
+    "ultimateDestination": "packages/vue/src/deferred-content/DeferredContent.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Keeps PrimeVue 4.5.5's template, data and scroll-listener methods; renamed, extends the Ultimate base factory, and emits load without an argument. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b review follow-ups\". Changed for #253."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/editor/Editor.vue",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Vue UEditor built on Tiptap 3 (ADR-110, amending ADR-055). Lazy optional peer loading with unmount race guard, inline URL input bar with sanitizeEditorUrl (no window.prompt), markRaw instance, and pt/ptOptions/unstyled support."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/editor/BaseEditor.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored base props definition for Vue UEditor on createBaseComponent."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/editor/editor-style.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored style module wrapping @ultimate/uix-styles/editor with u-editor-* classes."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/editor/load-editor.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored lazy loader for the optional Tiptap 3 peers and sanitizeEditorUrl helper."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/editor/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored barrel for @ultimate/vue/editor."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/editor/editor.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored unit tests for UEditor (Vue)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/editor/editor-gaps.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Phase 4 gap row tests for UEditor (Vue)."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/editor/editor.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored Storybook stories for UEditor (Vue)."
+  },
+  {
+    "originalPath": "packages/primevue/src/message/BaseMessage.vue",
+    "ultimateDestination": "packages/vue/src/message/BaseMessage.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Extends createBaseComponent inheriting pt/ptOptions (ADR-077) and unstyled/dt (ADR-085). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/message/Message.vue",
+    "ultimateDestination": "packages/vue/src/message/Message.vue",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Matches assertive/atomic alert semantics, <transition name=\"u-message\" appear>, #container/#icon/#closeicon slots. Adapts pass-through forwarding by using ptmi(\"root\") and ptm(\"transition\") instead of the pinned ptmi(\"transition\") and ptm(\"root\"), while keeping default severity icon classes inside the #icon slot fallback. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"Message (#261)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/message/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Barrel exporting UMessage and createBaseMessage; no corresponding barrel exists in packages/primevue/src/message/."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/ripple/ripple-style.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "Ultimate-authored style module wrapper importing shared CSS from @ultimate/uix-styles/ripple (#267, ADR-074, ADR-082)."
+  },
+  {
+    "originalPath": "src/progressspinner/ProgressSpinner.vue",
+    "ultimateDestination": "packages/vue/src/progress-spinner/ProgressSpinner.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Adapted from PrimeVue 4.5.5 ProgressSpinner with ptmi('root'), ptm('spin'), and ptm('circle') bindings (#266). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressspinner/BaseProgressSpinner.vue",
+    "ultimateDestination": "packages/vue/src/progress-spinner/BaseProgressSpinner.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Adapted from PrimeVue 4.5.5 BaseProgressSpinner using createBaseComponent. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/progress-spinner/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored barrel for @ultimate/vue/progress-spinner. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "src/progressspinner/ProgressSpinner.spec.js",
+    "ultimateDestination": "packages/vue/src/progress-spinner/progress-spinner.spec.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). Compared with upstream ProgressSpinner.spec.js; no upstream expression retained. Ultimate-authored unit tests for UProgressSpinner (Vue), including #266 rows 5, 6, 11-14. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressSpinner source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/keyfilter/KeyFilter.js",
+    "ultimateDestination": "packages/vue/src/key-filter/key-filter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, KeyFilter source comparison). Adapted from PrimeVue 4.5.5 KeyFilter.js: single-character masks, modifier presets and keypress, paste, input and composition handling. ADR-113: escaped email hyphen, no rewrite with validateOnly, v-model resync, Enter bypass, no pt/ptOptions."
+  },
+  {
+    "originalPath": "packages/primevue/src/progressbar/ProgressBar.vue",
+    "ultimateDestination": "packages/vue/src/progress-bar/ProgressBar.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, conservative; #265). Keeps PrimeVue 4.5.5 ProgressBar's root ARIA bindings, ptmi/ptm sections, label condition and default slot; adds the unit prop to the default label. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/progressbar/BaseProgressBar.vue",
+    "ultimateDestination": "packages/vue/src/progress-bar/BaseProgressBar.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064; #265). Shares the public value (default null), showValue and mode props as interface facts in a defineComponent factory extending createBaseComponent; unit is Ultimate's own. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b ProgressBar source disclosure\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/scroll-panel/scroll-panel-gaps.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064). Ultimate-authored tests for the UScrollPanel (Vue) Phase 4 gap rows (ticket #268). Evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md"
+  },
+  {
+    "originalPath": "packages/primevue/src/scrollpanel/ScrollPanel.vue",
+    "ultimateDestination": "packages/vue/src/scroll-panel/ScrollPanel.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). PrimeVue 4.5.5 ScrollPanel component source; Ultimate adapts the SFC behavior with Ultimate base composition, pass-through and design-token integration. Ticket changes and comparison evidence: docs/architecture/research/phase4/batch2/scrollpanel-ticket-268.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/skeleton/Skeleton.vue",
+    "ultimateDestination": "packages/vue/src/skeleton/Skeleton.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeVue 4.5.5 Skeleton's single aria-hidden div, inheritAttrs: false, ptmi('root') binding and the containerStyle computed. Drops data-p and styleClass. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/skeleton/BaseSkeleton.vue",
+    "ultimateDestination": "packages/vue/src/skeleton/BaseSkeleton.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, #269). Keeps PrimeVue 4.5.5 BaseSkeleton's props and defaults; rewritten as a factory on createBaseComponent. ADR-064 evidence: docs/architecture/PROVENANCE.md, \"L0b Skeleton source disclosure\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/styleclass/StyleClass.js",
+    "ultimateDestination": "packages/vue/src/style-class/style-class.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). Typed options object, per-element WeakMap state, four selector keywords, Ultimate `hideOnEscape`; `resizeSelector` with a ResizeObserver path (#273). ADR-064 evidence: docs/architecture/PROVENANCE.md, \"StyleClass (#273)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/splitter/index.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064; PROVENANCE.md, Splitter source comparison). Ultimate barrel re-exporting Ultimate files."
+  },
+  {
+    "originalPath": "packages/primevue/src/splitter/BaseSplitter.vue",
+    "ultimateDestination": "packages/vue/src/splitter/BaseSplitter.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, Splitter source comparison). Adapted from PrimeVue 4.5.5 BaseSplitter.vue props (layout, gutterSize, stateKey, stateStorage, step). ADR-117: panels prop."
+  },
+  {
+    "originalPath": "packages/primevue/src/splitter/Splitter.vue",
+    "ultimateDestination": "packages/vue/src/splitter/Splitter.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064; PROVENANCE.md, Splitter source comparison). Adapted from PrimeVue 4.5.5 Splitter.vue: resize, RTL drag, keyboard repeat, state persistence, resetState and nested detection. ADR-117: pair-total clamp, percentage step, panels configured by prop."
+  },
+  {
+    "originalPath": "packages/primevue/src/stepper/BaseStepper.vue",
+    "ultimateDestination": "packages/vue/src/stepper/BaseStepper.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains the PrimeVue 4.5.5 stepper/BaseStepper.vue prop declarations (value, linear), adapted to createBaseComponent and the Ultimate style module. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/stepper/Stepper.vue",
+    "ultimateDestination": "packages/vue/src/stepper/Stepper.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 Stepper.vue state statements (d_value, value watcher, updateValue, isStepActive, isStepDisabled), adapted to a per-instance useId stepperId and root pt forwarding. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/step/Step.vue",
+    "ultimateDestination": "packages/vue/src/stepper/Step.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 step/Step.vue's template structure, ARIA attributes and isStepDisabled logic; the script is rewritten (no BaseStep, asChild, isCompleted, dataP or getPTOptions), with activeValue retained to forward a parent UStepItem's value, reciprocal per-instance IDs, u- class slots and pt sections added. Ambiguity resolves to COPY. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/stepitem/StepItem.vue",
+    "ultimateDestination": "packages/vue/src/stepper/StepItem.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 stepitem/StepItem.vue template and isActive statement, with root pt forwarding. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/steplist/StepList.vue",
+    "ultimateDestination": "packages/vue/src/stepper/StepList.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 steplist/StepList.vue registration structure, with root pt forwarding. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/steppanel/StepPanel.vue",
+    "ultimateDestination": "packages/vue/src/stepper/StepPanel.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 steppanel/StepPanel.vue visibility and transition > contentWrapper > separator + content structure, with tabpanel labelling and pt sections. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/steppanels/StepPanels.vue",
+    "ultimateDestination": "packages/vue/src/stepper/StepPanels.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #271. Retains PrimeVue 4.5.5 steppanels/StepPanels.vue container template, with root pt forwarding. Source comparison: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/stepper/package.json",
+    "ultimateDestination": "packages/vue/src/stepper/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #271. PrimeVue points its package entry at Stepper.vue. Ultimate exports the component family and createBaseStepper from one TypeScript module. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/stepper/stepper.spec.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064), ticket #271. Authored component tests for ARIA associations, motion, pt, ptOptions, unstyled and per-instance dt. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "n/a",
+    "ultimateDestination": "packages/vue/src/stepper/stepper.stories.ts",
+    "modificationStatus": "authored",
+    "modificationDescription": "ORIGINAL (ADR-064), ticket #271. Authored Vue usage stories. Source comparison and current-source classifications: docs/architecture/PROVENANCE.md, \"Stepper (#271)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/toast/Toast.vue",
+    "ultimateDestination": "packages/vue/src/toast/Toast.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #276. Retains PrimeVue 4.5.5 Toast.vue and ToastMessage.vue event-bus routing, timer pause and resume, transition-group motion and ZIndex layering; adds message and container slots and breakpoints. Source comparison: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/toast/BaseToast.vue",
+    "ultimateDestination": "packages/vue/src/toast/BaseToast.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #276. Retains the PrimeVue 4.5.5 BaseToast.vue prop set, adapted to Ultimate's base component factory. Source comparison: docs/architecture/PROVENANCE.md, \"Toast (#276)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/timeline/BaseTimeline.vue",
+    "ultimateDestination": "packages/vue/src/timeline/BaseTimeline.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #275. Adapts PrimeVue 4.5.5 BaseTimeline.vue prop declarations (value, align, layout, dataKey) to createBaseComponent and timelineStyleModule. Source comparison: docs/architecture/PROVENANCE.md, \"Timeline (#275)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/timeline/Timeline.vue",
+    "ultimateDestination": "packages/vue/src/timeline/Timeline.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064), ticket #275. Adapts PrimeVue 4.5.5 Timeline.vue (<ol>/<li> markup, dataKey getKey(), opposite/marker/connector/content slots with { item, index }, data-p, ptmi/getPTOptions). Source comparison: docs/architecture/PROVENANCE.md, \"Timeline (#275)\"."
+  },
+  {
+    "originalPath": "packages/primevue/src/timeline/package.json",
+    "ultimateDestination": "packages/vue/src/timeline/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064), ticket #275. Exports UTimeline and createBaseTimeline."
   }
 ]

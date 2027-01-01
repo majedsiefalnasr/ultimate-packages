@@ -6,11 +6,11 @@ Framework: shared; availability: internal
 
 ## Authored interpretation
 
-Constituent per-component design-token modules registered by the Aura preset: 79 files, each exporting a token constant and, in 76 of them, a token interface.
+Constituent per-component design-token modules registered by the Aura preset: 81 files, each exporting a token constant and, in 78 of them, a token interface.
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). Not independently reachable from the package root; each constant (for example button, checkbox, dialog, menu, tooltip, paginator) is imported only by presets/aura/index.ts and registered under a lower-case key, so the token interfaces (for example ButtonColorSchemeTokens, TooltipColorSchemeTokens) are not importable from @ultimate/themes. 25 modules import contract types; the others declare module-local shapes. progress-spinner, select-button and skeleton export no interface.
+See [authored signatures and interpretation](README.md). Not independently reachable from the package root; each constant (for example button, checkbox, dialog, menu, tooltip, paginator) is imported only by presets/aura/index.ts and registered under a lower-case key, so the token interfaces (for example ButtonColorSchemeTokens, TooltipColorSchemeTokens) are not importable from @ultimate/themes. 26 modules import contract types; the others declare module-local shapes. progress-spinner, select-button and skeleton export no interface.
 
 ## Public exports
 
@@ -40,6 +40,7 @@ packages/themes/src/presets/aura/dialog.ts
 packages/themes/src/presets/aura/divider.ts
 packages/themes/src/presets/aura/dock.ts
 packages/themes/src/presets/aura/drawer.ts
+packages/themes/src/presets/aura/editor.ts
 packages/themes/src/presets/aura/fieldset.ts
 packages/themes/src/presets/aura/file-upload.ts
 packages/themes/src/presets/aura/float-label.ts
@@ -76,6 +77,7 @@ packages/themes/src/presets/aura/progress-bar.ts
 packages/themes/src/presets/aura/progress-spinner.ts
 packages/themes/src/presets/aura/radio-button.ts
 packages/themes/src/presets/aura/rating.ts
+packages/themes/src/presets/aura/ripple.ts
 packages/themes/src/presets/aura/scroll-panel.ts
 packages/themes/src/presets/aura/select-button.ts
 packages/themes/src/presets/aura/select.ts
@@ -105,6 +107,7 @@ packages/themes/src/presets/aura/dialog.ts: export const dialog: DialogComponent
 packages/themes/src/presets/aura/menu.ts: export const menu: MenuComponentTokens = {
 packages/themes/src/presets/aura/tooltip.ts: export const tooltip: ComponentTokens<TooltipColorSchemeTokens> = {
 packages/themes/src/presets/aura/skeleton.ts: export const skeleton
+packages/themes/src/presets/aura/editor.ts: export const editor: EditorComponentTokens = {
 ```
 
 ## Relationships
@@ -132,9 +135,9 @@ themes.contract
   {
     "state": "verified",
     "command": "node scripts/inventory/pilot.mjs --root . --input scripts/inventory/theme-contract.json --out docs/inventory/theme-contract (run twice; authored README SHA-256 checked before and after)",
-    "revision": "bced8db5905c1e1f38463c585063e110a93624ca",
+    "revision": "f3918c3b79710309009e0d41bd13a1939765031d",
     "outcome": "passed",
-    "output": "Scoped reconciliation completed with no problems: 93 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
+    "output": "Scoped reconciliation completed with no problems: 90 source files accounted for, 10 root export identities each attributed to one public record, cross-scope references recorded as pending.",
     "limitations": "Scoped source, export, ownership, evidence and in-scope reference reconciliation only; cross-scope relationships remain pending, and global completeness, installed package resolution and product behavior are not asserted.",
     "run": "docs/inventory/theme-contract/pilot-run.json",
     "behavior": "The scoped inventory reconciles owned source files, named exports, source evidence, ownership, aliases and in-scope references; repeated generation is stable and preserves the authored README hash."

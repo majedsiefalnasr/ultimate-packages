@@ -41,6 +41,7 @@ const classes = {
   itemIcon: "u-breadcrumb-item-icon",
   itemLabel: "u-breadcrumb-item-label",
   separator: "u-breadcrumb-separator",
+  separatorIcon: "u-breadcrumb-separator-icon",
 };
 
 export const breadcrumbStyleModule: StyleModule = { css, classes };

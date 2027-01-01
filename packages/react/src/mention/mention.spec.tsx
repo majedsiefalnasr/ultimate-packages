@@ -98,7 +98,11 @@ function type(textarea: HTMLTextAreaElement, text: string, caret = text.length) 
 
 async function typeAndOpen(textarea: HTMLTextAreaElement, text: string, caret?: number) {
   type(textarea, text, caret);
-  await waitFor(() => expect(panel()).not.toBeNull());
+  // The panel may render before the portal's alignment effect has run.
+  await waitFor(() => {
+    expect(panel()).not.toBeNull();
+    expect(panel()!.style.left).not.toBe("");
+  });
 }
 
 async function closed() {

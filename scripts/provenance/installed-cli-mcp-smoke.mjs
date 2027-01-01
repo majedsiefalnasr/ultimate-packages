@@ -28,6 +28,9 @@ import {
 import { getTransitiveClosure } from "./workspace-graph.mjs";
 
 export const REPO_ROOT = join(fileURLToPath(import.meta.url), "..", "..", "..");
+const ROOT_PACKAGE_MANAGER = JSON.parse(
+  readFileSync(join(REPO_ROOT, "package.json"), "utf8")
+).packageManager;
 
 export const CONSUMERS = [
   {
@@ -76,6 +79,7 @@ export function buildConsumerPackageJson(consumer, tarballByName) {
     name: `gap-131-smoke-${consumer.framework}`,
     version: "1.0.0",
     private: true,
+    ...(ROOT_PACKAGE_MANAGER ? { packageManager: ROOT_PACKAGE_MANAGER } : {}),
     dependencies: {
       ...consumer.dependencies,
       "@ultimate/cli": `file:${tarballByName.get("@ultimate/cli")}`,
