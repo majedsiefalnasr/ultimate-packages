@@ -21,10 +21,6 @@ import { UToolbar } from "./toolbar";
  * registry, GAP-078), as in G3-A.
  */
 const KEY_ATTR = "data-u-ng-style";
-/** Spec §5.6: the only unresolved references; every other list is empty. */
-const UNRESOLVED: Record<string, string[]> = {
-  scrollpanel: ["--u-scrollpanel-barfocus-ring-offset", "--u-scrollpanel-barfocus-ring-width"],
-};
 
 @Component({
   standalone: true,
@@ -388,9 +384,9 @@ describe("GAP-064 G3-B — Angular", () => {
       }
     });
 
-    it.each(c.mounts)("resolves every variable except the Spec §5.6 list (C2) %o", (inputs) => {
+    it.each(c.mounts)("resolves every variable (C2) %o", (inputs) => {
       const { doc } = mount(c.type, inputs);
-      expect(unresolved(doc, c.key)).toEqual(UNRESOLVED[c.key] ?? []);
+      expect(unresolved(doc, c.key)).toEqual([]);
       expect(cssFor(doc, c.key)).toContain(`var(--u-${c.key}-`);
     });
   });

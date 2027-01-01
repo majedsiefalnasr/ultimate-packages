@@ -3,7 +3,7 @@ import { createDirective } from "@ultimate/vue-core";
 import type { ObjectDirective } from "vue";
 
 export interface UStyleClassOptions {
-  /** Selector to define the target element: '@next', '@prev', '@parent', '@grandparent', or a CSS selector. */
+  /** Target element: '@next', '@prev', '@parent', '@grandparent', '@first', '@last', '@child', '@child[n]', 'body', 'window', 'document', or a CSS selector. */
   selector?: string;
   /** Style class to add when item begins to get displayed. */
   enterFromClass?: string;
@@ -42,18 +42,9 @@ interface BoundState {
 const boundState = new WeakMap<HTMLElement, BoundState>();
 
 function resolveTarget(el: HTMLElement, selector: string | undefined): HTMLElement | null {
-  switch (selector) {
-    case "@next":
-      return el.nextElementSibling as HTMLElement | null;
-    case "@prev":
-      return el.previousElementSibling as HTMLElement | null;
-    case "@parent":
-      return el.parentElement;
-    case "@grandparent":
-      return el.parentElement?.parentElement ?? null;
-    default:
-      return selector ? document.querySelector<HTMLElement>(selector) : null;
-  }
+  const target = getTargetElement(selector, el);
+  // `window` and `document` resolve, but have no classes to change.
+  return isElement(target) ? (target as HTMLElement) : null;
 }
 
 function isVisible(target: HTMLElement | null): boolean {

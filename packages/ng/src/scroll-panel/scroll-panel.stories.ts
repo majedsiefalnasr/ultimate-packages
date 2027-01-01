@@ -34,3 +34,14 @@ export const MaxHeight: Story = {
     `,
   }),
 };
+
+export const PassThrough: Story = {
+  render: () => ({
+    props: { pt: { barX: { "aria-label": "Horizontal", tabindex: "-1" } } },
+    template: `
+      <u-scroll-panel [unstyled]="true" [pt]="pt" style="width: 200px; height: 200px;">
+        <div style="width: 100px; height: 100px;">Fits</div>
+      </u-scroll-panel>
+    `,
+  }),
+};
