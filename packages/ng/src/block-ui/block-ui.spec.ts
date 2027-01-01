@@ -407,4 +407,25 @@ describe("UBlockUI full-screen mask placement (#346)", () => {
     expect(mask()).toBeNull();
     fixture.destroy();
   });
+
+  it("keeps the per-instance dt scope on the mask it moves to body", async () => {
+    const fixture = TestBed.createComponent(UBlockUI);
+    const settle = async () => {
+      fixture.detectChanges();
+      await fixture.whenStable();
+    };
+    const attr = fixture.componentInstance.$attrSelector;
+    const mask = () => document.querySelector(".u-blockui-mask");
+    fixture.componentRef.setInput("fullScreen", true);
+    fixture.componentRef.setInput("blocked", true);
+    await settle();
+    expect(mask()?.hasAttribute(attr)).toBe(false);
+    fixture.componentRef.setInput("dt", { mask: { background: "red" } });
+    await settle();
+    expect(mask()?.hasAttribute(attr)).toBe(true);
+    fixture.componentRef.setInput("dt", undefined);
+    await settle();
+    expect(mask()?.hasAttribute(attr)).toBe(false);
+    fixture.destroy();
+  });
 });

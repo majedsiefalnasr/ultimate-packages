@@ -129,7 +129,7 @@ export default {
     labelOf(item) {
       return typeof item.label === "function" ? item.label() : item.label;
     },
-    toOf(item) {
+    hrefTargetOf(item) {
       const to = item.to ?? item.routerLink;
       if (typeof to !== "object" || to === null) return to;
       // A named-route object has no `path`; only the router can turn it into one.
@@ -142,7 +142,7 @@ export default {
       }
     },
     hrefOf(item) {
-      return item.url || this.toOf(item) || "#";
+      return item.url || this.hrefTargetOf(item) || "#";
     },
     isVisible(item) {
       return typeof item.visible === "function" ? item.visible() : item.visible !== false;
@@ -153,18 +153,21 @@ export default {
     isCurrent(item) {
       if (typeof window === "undefined") return false;
       const path = window.location.pathname;
-      return (!!item.url && item.url === path) || (!!this.toOf(item) && this.toOf(item) === path);
+      return (
+        (!!item.url && item.url === path) ||
+        (!!this.hrefTargetOf(item) && this.hrefTargetOf(item) === path)
+      );
     },
     onClick(event, item) {
       if (this.isDisabled(item)) {
         event.preventDefault();
         return;
       }
-      const to = this.toOf(item);
-      if (!item.url && to && this.$router) {
+      const target = this.hrefTargetOf(item);
+      if (!item.url && target && this.$router) {
         event.preventDefault();
         this.$router.push(item.to ?? item.routerLink);
-      } else if (!item.url && !to) {
+      } else if (!item.url && !target) {
         event.preventDefault();
       }
       if (item.command) item.command({ originalEvent: event, item });

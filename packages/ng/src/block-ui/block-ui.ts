@@ -51,9 +51,10 @@ export interface UBlockableUI {
  * `getElement()` are the imperative API.
  *
  * Divergence from PrimeNG: the host is not the mask. The mask is its own
- * element, so the host keeps its content and `aria-busy`. As in PrimeNG, a
- * full-screen mask is appended to `body`, so no ancestor can constrain it; it
- * therefore does not inherit a per-instance `dt` scope.
+ * element, so the host keeps its content and `aria-busy`. A full-screen mask is
+ * appended to `body`, so no ancestor can constrain it. PrimeNG moves the host
+ * there; here only the mask moves, so it carries the instance's `dt` scope
+ * attribute itself.
  *
  * When `fullScreen` is set, the component also registers a body-scroll lock
  * through the shared `scrollLockRegistry`.
@@ -144,6 +145,7 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
       const baseZIndex = this.baseZIndex();
       const target = this.target();
       const fullScreen = this.fullScreen();
+      const dt = this.dt();
       untracked(() => {
         if (!mask) {
           this.releaseZIndex();
@@ -153,6 +155,8 @@ export class UBlockUI extends UBaseComponent implements AfterViewChecked, AfterV
           this.mountInTarget(mask, target);
         } else if (isPlatformBrowser(this.platformId)) {
           this.placeMask(mask, fullScreen);
+          // A moved mask leaves the host, so it carries the `dt` scope itself.
+          mask.toggleAttribute(this.$attrSelector, Object.keys(dt ?? {}).length > 0);
         }
         if (autoZIndex && this.isBlocked()) {
           this.releaseZIndex();

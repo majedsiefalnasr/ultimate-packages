@@ -1,7 +1,7 @@
 <template>
   <div ref="container" :class="cx('root')" :aria-busy="isBlocked" v-bind="ptmi('root')">
     <slot />
-    <Teleport to="body" :disabled="!(fullScreen && canTeleport)">
+    <Teleport to="body" :disabled="!(fullScreen && inActiveView)">
       <div
         v-if="visible"
         ref="mask"
@@ -44,13 +44,21 @@ const LEAVE_FALLBACK_MS = 300;
 
 let instanceCount = 0;
 
+/** Whether a <KeepAlive> above has deactivated the instance (Vue's internal flag). */
+function inDeactivatedView(instance) {
+  for (let current = instance; current; current = current.parent) {
+    if (current.isDeactivated) return true;
+  }
+  return false;
+}
+
 export default {
   name: "UBlockUI",
   extends: createBaseBlockUI(),
   inheritAttrs: false,
   emits: ["blocked", "unblocked"],
   data() {
-    return { isBlocked: this.blocked, visible: this.blocked, leaving: false, canTeleport: false };
+    return { isBlocked: this.blocked, visible: this.blocked, leaving: false, inActiveView: false };
   },
   created() {
     this.lockId = `u-block-ui-${++instanceCount}`;
@@ -61,15 +69,19 @@ export default {
     this.stopListening = undefined;
   },
   mounted() {
-    this.canTeleport = true;
+    // A view mounted while already deactivated gets no `deactivated` call.
+    this.inActiveView = !inDeactivatedView(this.$);
     if (this.blocked) this.block();
   },
-  // Under <KeepAlive> a teleported mask would stay on `body` over the next view.
+  // Under <KeepAlive> a teleported mask would stay on `body` over the next view,
+  // and its scroll lock would stay on the page.
   activated() {
-    this.canTeleport = true;
+    this.inActiveView = true;
+    if (this.engaged) this.lockScreen();
   },
   deactivated() {
-    this.canTeleport = false;
+    this.inActiveView = false;
+    this.dropLock();
   },
   beforeUnmount() {
     this.clearLeave();
@@ -98,12 +110,7 @@ export default {
       this.isBlocked = true;
       this.visible = true;
       this.leaving = false;
-      if (this.fullScreen) {
-        registerScrollLock(this.lockId);
-        this.locked = true;
-        this.activeElement = document.activeElement;
-        this.activeElement?.blur?.();
-      }
+      this.lockScreen();
       this.$nextTick(() => this.layerMask());
       this.$emit("blocked");
     },
@@ -158,13 +165,26 @@ export default {
       this.stopListening?.();
       this.stopListening = undefined;
     },
+    lockScreen() {
+      if (this.locked || !this.fullScreen || !this.inActiveView) return;
+      registerScrollLock(this.lockId);
+      this.locked = true;
+      // Keep the element focused before a <KeepAlive> round trip.
+      this.activeElement ??= document.activeElement;
+      document.activeElement?.blur?.();
+    },
+    /** Removes the scroll lock, leaving focus alone. */
+    dropLock() {
+      if (!this.locked) return;
+      unregisterScrollLock(this.lockId);
+      this.locked = false;
+    },
     releaseLock() {
       if (this.locked) {
-        unregisterScrollLock(this.lockId);
-        this.locked = false;
+        this.dropLock();
         this.activeElement?.focus?.();
-        this.activeElement = null;
       }
+      this.activeElement = null;
     },
   },
 };
