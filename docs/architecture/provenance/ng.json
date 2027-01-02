@@ -1954,5 +1954,47 @@
     "ultimateDestination": "packages/ng/src/select/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting USelect and USelectChangeEvent; upstream uses wildcard re-exports, so only component identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/breadcrumb/breadcrumb.ts",
+    "ultimateDestination": "packages/ng/src/breadcrumb/breadcrumb.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends UBaseComponent, inputs model/home/homeAriaLabel, output onItemClick, onClick handler, default home SVG, #item/#separator templates, item extras (badge, badgeStyleClass, tooltip, escape, title, tabindex, automationId, styleClass, style), routerLink extras, inherited pt/ptOptions (UBind/ptm), and visibleModel filtering. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/types/breadcrumb/breadcrumb.types.ts",
+    "ultimateDestination": "packages/ng/src/breadcrumb/breadcrumb.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the { originalEvent, item } payload shape of upstream BreadcrumbItemClickEvent ({ originalEvent: Event; item: MenuItem }), typed inline on onItemClick as output<{ originalEvent: MouseEvent; item: UBreadcrumbItem }>() (does not export/name BreadcrumbItemClickEvent). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/breadcrumb/public_api.ts",
+    "ultimateDestination": "packages/ng/src/breadcrumb/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UBreadcrumb; upstream uses wildcard re-exports (primeng/types/breadcrumb, ./breadcrumb, ./style/breadcrumbstyle), so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/dock/dock.ts",
+    "ultimateDestination": "packages/ng/src/dock/dock.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends UBaseComponent, inputs model/position/ariaLabel, role=\"menu\"/role=\"menuitem\", aria-disabled/aria-label, hover-index bookkeeping (renamed from currentIndex to hoveredIndex, initialized to -3), and onItemMouseEnter/onListMouseLeave/onItemClick structure. Adds onItemSelect output and keyboard navigation (onKeydown, moveFocus, focusEdge, resolveOwnItem, getItemLinks, renderedItems); omits ariaLabelledBy, breakpoint, id, styleClass, onBlur/onFocus, templates, pt. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/dock/public_api.ts",
+    "ultimateDestination": "packages/ng/src/dock/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UDock; upstream uses wildcard re-exports, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/steps/steps.ts",
+    "ultimateDestination": "packages/ng/src/steps/steps.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends UBaseComponent, inputs model/styleClass/activeIndex/readonly, isItemDisabled/onItemClick, aria-current/aria-disabled, routerLink active-route matching, and Space activation (case 'Space': at upstream line 197). Adds UStepsItem extends UMenuItem (styleClass, style), onSelect output (upstream emits activeIndexChange), and roving tab stop (tabStop, focusedIndex, onFocusOut, onKeydown). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/steps/public_api.ts",
+    "ultimateDestination": "packages/ng/src/steps/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting USteps and type UStepsItem; upstream uses wildcard re-exports, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
   }
 ]
