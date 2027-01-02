@@ -1288,5 +1288,35 @@
     "ultimateDestination": "packages/react/src/toast/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeReact package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/accordion/AccordionBase.js",
+    "ultimateDestination": "packages/react/src/accordion/accordion-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares root/panel/header/toggleIcon/content class-map role and basic header layout rules (display: flex, align-items: center, cursor: pointer, user-select: none), rewritten to u-accordion* / data-u-* and the useComponentBase { css, classes } contract. Screened negative against all 56 PrimeReact themes and 4 @primeuix/themes@2.0.3 accordion modules under ADR-064. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/accordion/style/accordionstyle.ts",
+    "ultimateDestination": "packages/react/src/accordion/accordion-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares the { active, disabled } class-predicate shape on panel only (upstream lines 31-37 vs plain string header at line 38), rewritten from p-accordionpanel to u-accordion-panel. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/accordion/Accordion.js",
+    "ultimateDestination": "packages/react/src/accordion/accordion.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares controlled-vs-internal state duality (value/defaultValue/onValueChange vs activeIndex/onTabChange), multiple mode, onTabOpen/onTabClose callbacks and { originalEvent, index } payload shape, container-owned rendering, Enter/Space toggling, and header/content ARIA roles. Reduced from AccordionTab marker scanning to a panels: UAccordionPanel[] data array. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/accordion/accordion.ts",
+    "ultimateDestination": "packages/react/src/accordion/accordion.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): cross-framework retention of PrimeNG Accordion.updateValue() multiple-mode update statement sequence (lines 575-582: Array.isArray copy, indexOf, splice/push) and single-mode collapse to undefined, differing from PrimeReact Accordion.js line 67 (filter/spread and null collapse). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/accordion/package.json",
+    "ultimateDestination": "packages/react/src/accordion/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeReact package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
   }
 ]

@@ -1,7 +1,5 @@
 {
   "ng": [
-    "packages/ng/src/accordion/accordion.ts",
-    "packages/ng/src/accordion/index.ts",
     "packages/ng/src/animate-on-scroll/animate-on-scroll.ts",
     "packages/ng/src/animate-on-scroll/index.ts",
     "packages/ng/src/autocomplete/autocomplete-style.ts",
@@ -92,9 +90,6 @@
     "packages/ng/src/toggle-button/toggle-button.ts"
   ],
   "react": [
-    "packages/react/src/accordion/accordion-style.ts",
-    "packages/react/src/accordion/accordion.tsx",
-    "packages/react/src/accordion/index.ts",
     "packages/react/src/autocomplete/autocomplete-style.ts",
     "packages/react/src/autocomplete/autocomplete.tsx",
     "packages/react/src/autocomplete/index.ts",
@@ -222,18 +217,6 @@
     "packages/react/src/toggle-button/toggle-button.tsx"
   ],
   "vue": [
-    "packages/vue/src/accordion-content/AccordionContent.vue",
-    "packages/vue/src/accordion-content/BaseAccordionContent.ts",
-    "packages/vue/src/accordion-content/index.ts",
-    "packages/vue/src/accordion-header/AccordionHeader.vue",
-    "packages/vue/src/accordion-header/BaseAccordionHeader.ts",
-    "packages/vue/src/accordion-header/index.ts",
-    "packages/vue/src/accordion-panel/AccordionPanel.vue",
-    "packages/vue/src/accordion-panel/BaseAccordionPanel.ts",
-    "packages/vue/src/accordion-panel/index.ts",
-    "packages/vue/src/accordion/Accordion.vue",
-    "packages/vue/src/accordion/BaseAccordion.ts",
-    "packages/vue/src/accordion/index.ts",
     "packages/vue/src/animate-on-scroll/animate-on-scroll.ts",
     "packages/vue/src/animate-on-scroll/index.ts",
     "packages/vue/src/autocomplete/AutoComplete.vue",

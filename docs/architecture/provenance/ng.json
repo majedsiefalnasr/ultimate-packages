@@ -1576,5 +1576,17 @@
     "ultimateDestination": "packages/ng/src/toast/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeNG public API; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/accordion/accordion.ts",
+    "ultimateDestination": "packages/ng/src/accordion/accordion.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the multiple-mode update statement sequence from PrimeNG Accordion.updateValue() (lines 572-592: Array.isArray copy, indexOf, splice/push), single-mode collapse to undefined, and { originalEvent, index } payload shape for onOpen/onClose (lines 216, 218). Reduced from the 4-component DI family to a single data-model component (panels: UAccordionPanel[] + #panelContent template outlet); excludes pt, motion, custom icons, and roving arrow-key navigation. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/accordion/public_api.ts",
+    "ultimateDestination": "packages/ng/src/accordion/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeNG public API (upstream uses export * across types, accordion, and style); no upstream re-export statements retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
   }
 ]
