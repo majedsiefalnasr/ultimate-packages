@@ -1492,5 +1492,77 @@
     "ultimateDestination": "packages/react/src/input-number/input-number.tsx",
     "modificationStatus": "adapted",
     "modificationDescription": "COPY: retains the change event interface members and prop names, with the type renamed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inputotp/InputOtp.js",
+    "ultimateDestination": "packages/react/src/input-otp/input-otp.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains segmented input rendering, insertFromPaste skip in onInput, deleteContentBackward, onPaste, onKeyDown navigation/filtering, per-position aria-label, and originalEvent/value change payload; adapted to fully-controlled value/onChange. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inputotp/BaseInputOtp.js",
+    "ultimateDestination": "packages/react/src/input-otp/input-otp.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains default prop values (length 4, mask/integerOnly/disabled/readOnly/invalid false). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inputotp/inputotp.d.ts",
+    "ultimateDestination": "packages/react/src/input-otp/input-otp.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the change event shape and prop names, renamed to UInputOtpProps and UInputOtpChangeEvent (upstream declares lowercase readonly whereas BaseInputOtp.js and Ultimate use readOnly). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inputotp/package.json",
+    "ultimateDestination": "packages/react/src/input-otp/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UInputOtp, UInputOtpProps, and UInputOtpChangeEvent. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/keyfilter/package.json",
+    "ultimateDestination": "packages/react/src/key-filter/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: hook barrel; upstream defines entry points only, so only the entry identity is shared. Exports useKeyFilter, UKeyFilterPattern, and UseKeyFilterOptions. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/password/Password.js",
+    "ultimateDestination": "packages/react/src/password/password.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains testStrength, updateUI widths (33.33%/66.66%/100%), focus/blur/keyup overlay toggling, useDisplayOrder/useGlobalEscapeKey integration, and literal 'Hide Password'/'Show Password' aria-label strings. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/password/PasswordBase.js",
+    "ultimateDestination": "packages/react/src/password/password.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains mediumRegex/strongRegex and feedback/toggleMask default prop values. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/password/password.d.ts",
+    "ultimateDestination": "packages/react/src/password/password.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains prop names renamed to UPasswordProps. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/icons/eye/index.js",
+    "ultimateDestination": "packages/react/src/password/password.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: embeds the 14x14 Eye SVG path data verbatim with JSX fillRule/clipRule attributes. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/icons/eyeslash/index.js",
+    "ultimateDestination": "packages/react/src/password/password.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: embeds the 14x14 EyeSlash SVG path data verbatim with JSX fillRule/clipRule attributes and no clipPath. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/password/PasswordBase.js",
+    "ultimateDestination": "packages/react/src/password/password-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains inline-flex/relative root, fluid display, min-width: 100% overlay, height: 10px meter, width: 0% with transition: width 1s ease-in-out meter label, and cursor: pointer on icons. Theme screening negative under ADR-064 Clarification §2-§3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/password/package.json",
+    "ultimateDestination": "packages/react/src/password/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UPassword and UPasswordProps. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
   }
 ]

@@ -2206,5 +2206,125 @@
     "ultimateDestination": "packages/vue/src/input-number/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UInputNumber and its base. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputotp/BaseInputOtp.vue",
+    "ultimateDestination": "packages/vue/src/input-otp/BaseInputOtp.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: extends createBaseInput() and retains the prop subset (readonly, tabindex, length, mask, integerOnly) with matching types and defaults. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/input-otp/BaseInputOtp.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains inherited disabled (false), invalid (default false vs upstream undefined), and name (default null vs upstream undefined) prop declarations. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputotp/InputOtp.vue",
+    "ultimateDestination": "packages/vue/src/input-otp/InputOtp.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the v-for='i in length' template, tokens watcher, inputMode/inputType, onInput, updateModel, onKeyDown, and onPaste (substring(0, this.length), isNaN(Number(pastedCode))). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/inputotp/inputotp.ts",
+    "ultimateDestination": "packages/vue/src/input-otp/InputOtp.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the index === 0 && value.length > 1 paste fallback in onInput and the paste helper (upstream handleOnPaste, renamed handlePaste; absent from PrimeVue InputOtp.vue). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputotp/style/InputOtpStyle.js",
+    "ultimateDestination": "packages/vue/src/input-otp/input-otp-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the root and pcInputText class keys, renamed to .u-input-otp selectors. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 inputotp",
+    "ultimateDestination": "packages/vue/src/input-otp/input-otp-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the flex/gap root and centered width input rules with dt('inputotp.*') tokens, renamed to .u-input-otp selectors. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputotp/package.json",
+    "ultimateDestination": "packages/vue/src/input-otp/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UInputOtp and its base createBaseInputOtp. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/keyfilter/package.json",
+    "ultimateDestination": "packages/vue/src/key-filter/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: directive barrel; upstream defines entry points only, so only the entry identity is shared. Exports UKeyFilter, UKeyFilterPattern, and UKeyFilterOptions. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/password/BasePassword.vue",
+    "ultimateDestination": "packages/vue/src/password/BasePassword.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: extends createBaseInput() and retains the prop subset (feedback, toggleMask, promptLabel, weakLabel, mediumLabel, strongLabel, mediumRegex, strongRegex, placeholder, inputId, ariaLabel, ariaLabelledby, appendTo). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/password/BasePassword.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the inherited disabled (default false) prop declaration. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/password/Password.vue",
+    "ultimateDestination": "packages/vue/src/password/Password.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains template disclosure ARIA (aria-haspopup, aria-expanded, aria-controls, role='dialog', aria-live='polite', hidden accessible span), UPortal :appendTo, testStrength, updateUI widths, and overlay event handlers. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/password/Password.js",
+    "ultimateDestination": "packages/vue/src/password/Password.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the literal 'Hide Password' and 'Show Password' aria-label strings (absent from PrimeVue Password.vue; ambiguity resolved to COPY). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/icons/eye/eye.ts",
+    "ultimateDestination": "packages/vue/src/password/Password.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: embeds the 14x14 Eye SVG path data verbatim with fill-rule/clip-rule attributes (admissible multi-source ambiguity; identical path data in PrimeReact icons/eye/index.js). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/icons/eyeslash/eyeslash.ts",
+    "ultimateDestination": "packages/vue/src/password/Password.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: embeds the 14x14 EyeSlash SVG path data verbatim with fill-rule/clip-rule attributes (admissible multi-source ambiguity; identical path data in PrimeReact icons/eyeslash/index.js; clipPath omitted). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/icons/eye/index.js",
+    "ultimateDestination": "packages/vue/src/password/Password.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: embeds the 14x14 Eye SVG path data verbatim (admissible multi-source ambiguity; identical path data in PrimeNG icons/eye/eye.ts). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/icons/eyeslash/index.js",
+    "ultimateDestination": "packages/vue/src/password/Password.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: embeds the 14x14 EyeSlash SVG path data verbatim with no clipPath (admissible multi-source ambiguity; identical path data in PrimeNG icons/eyeslash/eyeslash.ts). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/password/style/PasswordStyle.js",
+    "ultimateDestination": "packages/vue/src/password/password-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the class keys renamed to .u-password selectors. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 password",
+    "ultimateDestination": "packages/vue/src/password/password-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains inline-flex/relative root, fluid display, dt() overlay/meter/strength/icon rules, meter border-radius, and inset-inline-end icon layout (4 local dt() keys are not in @primeuix/styles@2.0.3 or @primeuix/themes@2.0.3; 4 upstream keys are omitted). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/password/PasswordBase.js",
+    "ultimateDestination": "packages/vue/src/password/password-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains position: absolute; top: 0; left: 0 overlay placement, height: 10px meter, width: 0% meter label, and cursor: pointer on mask/unmask/clear icons. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/password/package.json",
+    "ultimateDestination": "packages/vue/src/password/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UPassword and its base createBasePassword. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
   }
 ]
