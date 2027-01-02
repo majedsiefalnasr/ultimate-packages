@@ -1894,5 +1894,65 @@
     "ultimateDestination": "packages/ng/src/listbox/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting UListbox and UListboxChangeEvent; upstream uses wildcard re-exports, so only component identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/multiselect/multiselect.ts",
+    "ultimateDestination": "packages/ng/src/multi-select/multi-select.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends BaseEditableHolder, NG_VALUE_ACCESSOR provider, role=\"combobox\"/aria-haspopup=\"listbox\"/aria-expanded/aria-multiselectable=\"true\", and methods/computeds (getOptionLabel, getOptionValue, isOptionDisabled, isSelected, onContainerClick, onBlur, show, hide, onFilterInputChange, onFilterKeyDown, onKeyDown, onOptionSelect, toggleAll, clear, writeControlValue, visibleOptions, allSelected, isVisibleClearIcon). Omits grouped options, virtual scrolling, chip display, range selection, selectionLimit, templates, pt, NgModule; moveFocus/selectFocused are local-only. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/types/multiselect/multiselect.types.ts",
+    "ultimateDestination": "packages/ng/src/multi-select/multi-select.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: UMultiSelectChangeEvent ({ originalEvent: Event; value: unknown[] }) follows upstream MultiSelectChangeEvent (lines 133-146; omits itemValue). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/multiselect/style/multiselectstyle.ts",
+    "ultimateDestination": "packages/ng/src/multi-select/multi-select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains all 11/11 classes keys (root, label, clearIcon, dropdown, overlay, header, pcFilter, listContainer, list, option, emptyMessage), renamed to u-multi-select*; keeps p-disabled, p-focus, p-inputwrapper-filled, p-multiselect-open, p-multiselect-option-selected modifiers. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 multiselect",
+    "ultimateDestination": "packages/ng/src/multi-select/multi-select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 58/77 declarations are identical in selector and value after class rename (69/77 (property, value) pairs appear in @primeuix/styles/multiselect), including 30/31 unique / 35 total dt('multiselect.*') tokens (multiselect.option.disabled.color is local-only). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/multiselect/public_api.ts",
+    "ultimateDestination": "packages/ng/src/multi-select/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UMultiSelect and UMultiSelectChangeEvent; upstream uses wildcard re-exports, so only component identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/select/select.ts",
+    "ultimateDestination": "packages/ng/src/select/select.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends BaseInput, NG_VALUE_ACCESSOR provider, role=\"combobox\"/aria-haspopup=\"listbox\"/aria-expanded/aria-controls/aria-activedescendant, and methods/computeds (getOptionLabel, getOptionValue, isOptionDisabled, isSelected, onContainerClick, onBlur, show, hide, onFilterInputChange, onFilterKeyDown, onKeyDown, onOptionSelect, clear, writeControlValue, visibleOptions, isVisibleClearIcon, selectedOption, hasFluid). Omits grouped options, virtual scrolling, editable, checkmark, templates, pt, NgModule, i18n; moveFocus/selectFocused are local-only. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/types/select/select.types.ts",
+    "ultimateDestination": "packages/ng/src/select/select.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: USelectChangeEvent ({ originalEvent: Event; value: unknown }) follows upstream SelectChangeEvent (lines 157-166; originalEvent required vs optional upstream). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/select/style/selectstyle.ts",
+    "ultimateDestination": "packages/ng/src/select/select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains all 12/12 classes keys (root, label, clearIcon, dropdown, overlay, header, pcFilter, listContainer, list, optionGroup, option, emptyMessage), renamed to u-select*; keeps p-disabled, p-focus, p-invalid, p-inputwrapper-filled, p-select-open, p-select-option-selected modifiers. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 select",
+    "ultimateDestination": "packages/ng/src/select/select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 71/84 declarations are identical in selector and value after class rename (80/84 (property, value) pairs appear in @primeuix/styles/select), including 36/37 unique / 44 total dt('select.*') tokens (select.option.disabled.color is local-only). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/select/public_api.ts",
+    "ultimateDestination": "packages/ng/src/select/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting USelect and USelectChangeEvent; upstream uses wildcard re-exports, so only component identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
   }
 ]
