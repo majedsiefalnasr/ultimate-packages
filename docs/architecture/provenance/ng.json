@@ -1624,5 +1624,29 @@
     "ultimateDestination": "packages/ng/src/panel/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names (UPanel) are shared with the PrimeNG public API; no upstream re-export statements retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/buttongroup/style/buttongroupstyle.ts",
+    "ultimateDestination": "packages/ng/src/button-group/button-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the button-group style and class structure, including the not-last-child border-right rule; PrimeNG element selectors rewritten and logical radius rules replaced. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 buttongroup",
+    "ultimateDestination": "packages/ng/src/button-group/button-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the inline-flex, not-last border removal and focus stacking declarations, renamed to .u- selectors. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/buttongroup/buttongroup.ts",
+    "ultimateDestination": "packages/ng/src/button-group/button-group.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the span role=group content projection template and component configuration, adapted to the Ultimate base class. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/buttongroup/public_api.ts",
+    "ultimateDestination": "packages/ng/src/button-group/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UButtonGroup. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
   }
 ]

@@ -1402,5 +1402,95 @@
     "ultimateDestination": "packages/react/src/panel/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UPanel, UPanelProps. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/buttongroup/ButtonGroupBase.js",
+    "ultimateDestination": "packages/react/src/button-group/button-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the root class resolver structure, renamed to .u- classes. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 buttongroup",
+    "ultimateDestination": "packages/react/src/button-group/button-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the inline-flex, not-last border removal and focus stacking declarations, renamed to .u- selectors. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/buttongroup/style/buttongroupstyle.ts",
+    "ultimateDestination": "packages/react/src/button-group/button-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the not-last-child border-right: 0 none declaration, which the shared style expresses only logically; uncertainty resolved to COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/buttongroup/ButtonGroup.js",
+    "ultimateDestination": "packages/react/src/button-group/button-group.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the forwardRef span role=group structure and root class resolution; memo, single-child class and pass-through removed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/buttongroup/package.json",
+    "ultimateDestination": "packages/react/src/button-group/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UButtonGroup, UButtonGroupProps. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/chips/Chips.js",
+    "ultimateDestination": "packages/react/src/input-chips/input-chips.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains focus state, token list markup and ARIA roles, container and input keyboard handling, paste filtering and max handling; filtering, tooltip, templates and pass-through removed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputchips/InputChips.vue",
+    "ultimateDestination": "packages/react/src/input-chips/input-chips.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the separator key comparison on keydown, the aria-invalid binding, the input handler that stores the value and resets the focused index, and focusing the input after removal; uncertainty resolved to COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/chips/package.json",
+    "ultimateDestination": "packages/react/src/input-chips/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UInputChips, UInputChipsProps, UInputChipsAddEvent, UInputChipsRemoveEvent. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/chips/ChipsBase.js",
+    "ultimateDestination": "packages/react/src/input-chips/input-chips.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains default prop values such as allowDuplicate true, invalid false and readOnly false. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/chips/chips.d.ts",
+    "ultimateDestination": "packages/react/src/input-chips/input-chips.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the add and remove event interface members and prop names, with the types renamed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inputnumber/InputNumber.js",
+    "ultimateDestination": "packages/react/src/input-number/input-number.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains Intl.NumberFormat option and affix formatting, spinbutton ARIA, ArrowUp/ArrowDown stepping and stacked button markup; caret editing, paste parsing, hold-to-repeat and other layouts removed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/inputnumber/inputnumber.ts",
+    "ultimateDestination": "packages/react/src/input-number/input-number.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares the fluid input, which the PrimeReact component does not declare. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inputnumber/package.json",
+    "ultimateDestination": "packages/react/src/input-number/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UInputNumber and its types. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inputnumber/InputNumberBase.js",
+    "ultimateDestination": "packages/react/src/input-number/input-number.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains default prop values such as allowEmpty, format, mode decimal, showButtons false, step 1 and useGrouping. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inputnumber/inputnumber.d.ts",
+    "ultimateDestination": "packages/react/src/input-number/input-number.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the change event interface members and prop names, with the type renamed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
   }
 ]
