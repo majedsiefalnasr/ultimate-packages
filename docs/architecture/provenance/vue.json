@@ -1918,5 +1918,89 @@
     "ultimateDestination": "packages/vue/src/toast/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordioncontent/AccordionContent.vue",
+    "ultimateDestination": "packages/vue/src/accordion-content/AccordionContent.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains inject [\"$pcAccordion\", \"$pcAccordionPanel\"], inheritAttrs: false, v-show=\"$pcAccordionPanel.active\", role=\"region\", :data-p-active=\"$pcAccordionPanel.active\", inner :class=\"cx('content')\", and default slot. Excludes as/asChild, transition, contentWrapper, pt, id, and aria-labelledby. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordioncontent/BaseAccordionContent.vue",
+    "ultimateDestination": "packages/vue/src/accordion-content/BaseAccordionContent.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares component identity and no-props surface with PrimeVue BaseAccordionContent.vue; wraps createBaseComponent({ componentName: \"accordion\", styleModule: accordionStyleModule }) with no retained prop declarations or provide(). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordioncontent/package.json",
+    "ultimateDestination": "packages/vue/src/accordion-content/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordionheader/AccordionHeader.vue",
+    "ultimateDestination": "packages/vue/src/accordion-header/AccordionHeader.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains inject [\"$pcAccordion\", \"$pcAccordionPanel\"], inheritAttrs: false, default slot prop :active=\"$pcAccordionPanel.active\", #toggleicon slot with aria-hidden=\"true\", :aria-expanded, :data-p-disabled, :data-p-active, onClick, onKeydown for Enter/Space/NumpadEnter with preventDefault(), and $pcAccordion.updateValue($pcAccordionPanel.value). Excludes as/asChild, ripple, pt, roving arrow keys, selectOnFocus activation, id, and aria-controls. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordionheader/BaseAccordionHeader.vue",
+    "ultimateDestination": "packages/vue/src/accordion-header/BaseAccordionHeader.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares component identity and no-props surface with PrimeVue BaseAccordionHeader.vue; wraps createBaseComponent({ componentName: \"accordion\", styleModule: accordionStyleModule }) with no retained prop declarations or provide(). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordionheader/package.json",
+    "ultimateDestination": "packages/vue/src/accordion-header/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordionpanel/AccordionPanel.vue",
+    "ultimateDestination": "packages/vue/src/accordion-panel/AccordionPanel.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains inject [\"$pcAccordion\"], inheritAttrs: false, computed active() calling $pcAccordion.isItemActive(this.value), :data-p-disabled=\"disabled\", :data-p-active=\"active\", and default slot. Excludes as/asChild, pt, and data-pc-name. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordionpanel/BaseAccordionPanel.vue",
+    "ultimateDestination": "packages/vue/src/accordion-panel/AccordionPanel.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains provide() returning { $pcAccordionPanel: this } moved from PrimeVue BaseAccordionPanel.vue (lines 27-32) into AccordionPanel.vue, omitting $parentInstance: this. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordionpanel/BaseAccordionPanel.vue",
+    "ultimateDestination": "packages/vue/src/accordion-panel/BaseAccordionPanel.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the value ({ type: [String, Number], default: undefined }) and disabled ({ type: Boolean, default: false }) prop declarations from PrimeVue BaseAccordionPanel.vue. Excludes as/asChild; provide() moved to AccordionPanel.vue. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordionpanel/package.json",
+    "ultimateDestination": "packages/vue/src/accordion-panel/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordion/Accordion.vue",
+    "ultimateDestination": "packages/vue/src/accordion/Accordion.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains d_value: this.value, watch value(newValue), isItemActive(value), updateValue(newValue) branching on this.multiple, emits [\"update:value\", \"tab-open\", \"tab-close\"], and { originalEvent: undefined, index } payload. Changed: defensive Array.isArray copy, single-mode collapse to undefined instead of null, drops Number(newValue) cast; excludes deprecated activeIndex, AccordionTab, tab-click, and pt. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordion/BaseAccordion.vue",
+    "ultimateDestination": "packages/vue/src/accordion/Accordion.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains provide() returning { $pcAccordion: this } moved from PrimeVue BaseAccordion.vue (lines 44-49) into Accordion.vue, omitting $parentInstance: this. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordion/BaseAccordion.vue",
+    "ultimateDestination": "packages/vue/src/accordion/BaseAccordion.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the value, multiple, and selectOnFocus prop declarations from PrimeVue BaseAccordion.vue (value typed as PropType<string | number | readonly unknown[]> after GAP-082). Excludes lazy, tabindex, expandIcon, collapseIcon, and activeIndex; provide() moved to Accordion.vue. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/accordion/package.json",
+    "ultimateDestination": "packages/vue/src/accordion/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
   }
 ]
