@@ -1240,5 +1240,53 @@
     "ultimateDestination": "packages/react/src/image/image.tsx",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064). PrimeReact defines IMAGE as 400 in useGlobalOnEscapeKey.js; Image.js consumes it with secondary priority 0. UImage consumes this documented priority through ESCAPE_PRIORITIES.IMAGE and pairs it with dynamic displayOrder. No upstream hook implementation is retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/metergroup/package.json",
+    "ultimateDestination": "packages/react/src/meter-group/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeReact package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/metergroup/MeterGroup.js",
+    "ultimateDestination": "packages/react/src/meter-group/meter-group.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains percentage accumulation, clamping, meter ARIA, render ordering, pass-through keys and render contexts; TypeScript and Ultimate bases. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/metergroup/MeterGroupBase.js",
+    "ultimateDestination": "packages/react/src/meter-group/meter-group.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the default prop values. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/metergroup/metergroup.d.ts",
+    "ultimateDestination": "packages/react/src/meter-group/meter-group.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains MeterGroupProps and CustomRenderProps members and unions, with values renamed to value. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/metergroup/metergroup.ts",
+    "ultimateDestination": "packages/react/src/meter-group/meter-group.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: the zero-range guard (max equals min yields 100) is equivalent behavior with PrimeNG percent(); the destination class comes from its other rows; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/progressbar/package.json",
+    "ultimateDestination": "packages/react/src/progress-bar/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeReact package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/skeleton/package.json",
+    "ultimateDestination": "packages/react/src/skeleton/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeReact package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/toast/package.json",
+    "ultimateDestination": "packages/react/src/toast/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeReact package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
   }
 ]

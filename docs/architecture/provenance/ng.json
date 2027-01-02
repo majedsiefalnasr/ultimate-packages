@@ -1534,5 +1534,47 @@
     "ultimateDestination": "packages/ng/src/image/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064; GAP-094 Amendment A1). only entry-point identity shared; named UImage replaces wildcard types/component/style exports. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/metergroup/public_api.ts",
+    "ultimateDestination": "packages/ng/src/meter-group/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeNG public API; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/metergroup/metergroup.ts",
+    "ultimateDestination": "packages/ng/src/meter-group/meter-group.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains MeterGroup and MeterGroupLabel inputs, content children, percentage logic, pass-through binding and markup; label list folded into one component with signals and Ultimate bases. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/types/metergroup/metergroup.types.ts",
+    "ultimateDestination": "packages/ng/src/meter-group/meter-group.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: UMeterItem retains the MeterItem members, with value required. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/overlaybadge/public_api.ts",
+    "ultimateDestination": "packages/ng/src/overlay-badge/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeNG public API; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/progressbar/public_api.ts",
+    "ultimateDestination": "packages/ng/src/progress-bar/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeNG public API; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/skeleton/public_api.ts",
+    "ultimateDestination": "packages/ng/src/skeleton/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeNG public API; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/toast/public_api.ts",
+    "ultimateDestination": "packages/ng/src/toast/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeNG public API; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
   }
 ]
