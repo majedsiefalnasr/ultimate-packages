@@ -2686,5 +2686,65 @@
     "ultimateDestination": "packages/vue/src/steps/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting USteps and createBaseSteps; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/tabs/BaseTabs.vue",
+    "ultimateDestination": "packages/vue/src/tabs/BaseTabs.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the complete prop list and declarations: value ([String, Number], undefined), lazy, scrollable, showNavigators (default true), tabindex (Number, 0), selectOnFocus. Re-expressed as defineComponent over createBaseComponent; drops $pcTabs provide. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/tabs/Tabs.vue",
+    "ultimateDestination": "packages/vue/src/tabs/Tabs.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the <div><slot></slot></div> template, data() with d_value, the value watcher, and updateValue with the d_value !== newValue guard. The provide wiring comes from BaseTabs.vue (separate row). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/tabs/BaseTabs.vue",
+    "ultimateDestination": "packages/vue/src/tabs/Tabs.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains provide() { return { $pcTabs: this } }, as the local header comment states. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/tablist/TabList.vue",
+    "ultimateDestination": "packages/vue/src/tabs/TabList.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prev/next navigator buttons (v-if=\"showNavigators && isPrevButtonEnabled\" / isNextButtonEnabled), onPrevButtonClick/onNextButtonClick, updateButtonState, bindResizeObserver/unbindResizeObserver, updateInkBar, the showNavigators watcher, and mounted/beforeUnmount hooks. Drops pt. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/tab/Tab.vue",
+    "ultimateDestination": "packages/vue/src/tabs/Tab.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains onFocus/onClick, $pcTabs.updateValue(this.value), the keyboard switch (ArrowLeft, ArrowRight, Home, End, Enter, NumpadEnter, Space, PageUp, PageDown) with findNext/findPrev/findFirst/findLast, scrollIntoView({ block: 'nearest' }), selectOnFocus, selfCheck. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/tab/BaseTab.vue",
+    "ultimateDestination": "packages/vue/src/tabs/Tab.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the disabled: { type: Boolean, default: false } declaration and the [String, Number] type of value (made required locally). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/tabpanel/TabPanel.vue",
+    "ultimateDestination": "packages/vue/src/tabs/TabPanel.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the computed active() check against the injected $pcTabs value and the panel <script> structure. Drops lazy and aria-labelledby wiring. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/tabpanel/BaseTabPanel.vue",
+    "ultimateDestination": "packages/vue/src/tabs/TabPanel.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the value prop with type [String, Number] (made required locally). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/tabpanels/TabPanels.vue",
+    "ultimateDestination": "packages/vue/src/tabs/TabPanels.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the <div><slot></slot></div> wrapper template (upstream's BaseComponent inheritance sits in BaseTabPanels.vue, compared, no further retained declarations). Keeps role=\"presentation\". Very small surface; uncertainty resolves to COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/tabs/package.json",
+    "ultimateDestination": "packages/vue/src/tabs/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UTabs, UTabList, UTab, UTabPanels, UTabPanel and createBaseTabs; upstream defines the package entry point only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
   }
 ]
