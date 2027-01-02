@@ -2092,5 +2092,119 @@
     "ultimateDestination": "packages/vue/src/panel/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UPanel, createBasePanel. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/buttongroup/BaseButtonGroup.vue",
+    "ultimateDestination": "packages/vue/src/button-group/BaseButtonGroup.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the BaseComponent extension with component style registration; provide block removed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/buttongroup/ButtonGroup.vue",
+    "ultimateDestination": "packages/vue/src/button-group/ButtonGroup.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the span role=group slot template and inheritAttrs setting; pass-through binding removed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/buttongroup/style/ButtonGroupStyle.js",
+    "ultimateDestination": "packages/vue/src/button-group/button-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the style module class structure, renamed to .u- classes. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 buttongroup",
+    "ultimateDestination": "packages/vue/src/button-group/button-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the inline-flex, not-last border removal and focus stacking declarations, renamed to .u- selectors. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/buttongroup/style/buttongroupstyle.ts",
+    "ultimateDestination": "packages/vue/src/button-group/button-group-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the not-last-child border-right: 0 none declaration, which the shared style expresses only logically; uncertainty resolved to COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/buttongroup/package.json",
+    "ultimateDestination": "packages/vue/src/button-group/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UButtonGroup and its base. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputchips/BaseInputChips.vue",
+    "ultimateDestination": "packages/vue/src/input-chips/BaseInputChips.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the prop subset with the same types and defaults. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputchips/InputChips.vue",
+    "ultimateDestination": "packages/vue/src/input-chips/InputChips.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the keyboard, paste, model update and removal methods and list template; Chip component, slots and pass-through removed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/chips/Chips.js",
+    "ultimateDestination": "packages/vue/src/input-chips/InputChips.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the trimmed-part condition in the paste filter and the first-element extraction from splice on removal, neither of which the PrimeVue source has. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 inputchips",
+    "ultimateDestination": "packages/vue/src/input-chips/input-chips-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the inputchips declarations and tokens, renamed to .u- selectors; chip rules adapted for inline markup. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputchips/style/InputChipsStyle.js",
+    "ultimateDestination": "packages/vue/src/input-chips/input-chips-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the class resolver keys and state predicates. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputchips/package.json",
+    "ultimateDestination": "packages/vue/src/input-chips/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UInputChips and its base. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputnumber/BaseInputNumber.vue",
+    "ultimateDestination": "packages/vue/src/input-number/BaseInputNumber.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the prop subset with the same types and defaults over the BaseInput chain. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/input-number/BaseInputNumber.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the disabled, invalid and name prop declarations; invalid and name defaults changed from undefined to false and null. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputnumber/InputNumber.vue",
+    "ultimateDestination": "packages/vue/src/input-number/InputNumber.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the span and spinbutton input template, ARIA values, formatter, parsing and stepping; buttons and caret editing removed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 inputnumber",
+    "ultimateDestination": "packages/vue/src/input-number/input-number-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the wrapper, input flex and fluid declarations, renamed to .u- selectors; button and layout rules removed. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 inputtext",
+    "ultimateDestination": "packages/vue/src/input-number/input-number-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the input typography, token, transition, invalid and disabled declarations. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputnumber/style/InputNumberStyle.js",
+    "ultimateDestination": "packages/vue/src/input-number/input-number-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the array and object class resolver form and the fluid predicate, with the input key renamed and the invalid class moved to the input; uncertainty resolved to COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inputnumber/package.json",
+    "ultimateDestination": "packages/vue/src/input-number/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UInputNumber and its base. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
   }
 ]
