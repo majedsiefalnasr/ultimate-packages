@@ -624,7 +624,11 @@ test("component shape, overlay behaviour and cleanup recorded in surfaces match 
     "inline-message",
   ]);
   // Block UI emits and mount behaviour.
-  assert.ok(/mounted\(\) \{\s*if \(this\.blocked\) this\.block\(\);/.test(dflt("block-ui")));
+  assert.ok(
+    /mounted\(\) \{[\s\S]*?this\.inActiveView = !inDeactivatedView\(this\.\$\);[\s\S]*?if \(this\.blocked\) this\.block\(\);/.test(
+      dflt("block-ui")
+    )
+  );
   assert.ok(has("block-ui", "blocked at mount runs block() and emits blocked"));
   assert.ok(
     /beforeUnmount\(\) \{\s*this\.clearLeave\(\);\s*this\.releaseLock\(\);\s*clearZIndex/.test(

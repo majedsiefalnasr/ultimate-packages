@@ -92,7 +92,8 @@
 // Phase 4 gap closure (#249): `pt`/`ptOptions`/`unstyled`/`dt` come from the
 // vue-core base; the `separator`, `item` and `itemicon` slots follow
 // PrimeVue's; the home link takes `target`; `to` (or `routerLink`) resolves
-// the href and navigates through `$router.push` when a router is installed;
+// the href (named routes through `$router.resolve`) and navigates through
+// `$router.push` when a router is installed;
 // labels may be functions; hidden items no longer leave a trailing separator.
 //
 // `aria-current="page"` is applied to the last visible model item's link
@@ -128,12 +129,20 @@ export default {
     labelOf(item) {
       return typeof item.label === "function" ? item.label() : item.label;
     },
-    toOf(item) {
+    hrefTargetOf(item) {
       const to = item.to ?? item.routerLink;
-      return typeof to === "object" && to !== null ? to.path : to;
+      if (typeof to !== "object" || to === null) return to;
+      // A named-route object has no `path`; only the router can turn it into one.
+      if (to.path) return to.path;
+      try {
+        return this.$router?.resolve(to).href;
+      } catch {
+        // Unknown route name or missing param: this runs during render, so fall back to "#".
+        return undefined;
+      }
     },
     hrefOf(item) {
-      return item.url || this.toOf(item) || "#";
+      return item.url || this.hrefTargetOf(item) || "#";
     },
     isVisible(item) {
       return typeof item.visible === "function" ? item.visible() : item.visible !== false;
@@ -144,18 +153,21 @@ export default {
     isCurrent(item) {
       if (typeof window === "undefined") return false;
       const path = window.location.pathname;
-      return (!!item.url && item.url === path) || (!!this.toOf(item) && this.toOf(item) === path);
+      return (
+        (!!item.url && item.url === path) ||
+        (!!this.hrefTargetOf(item) && this.hrefTargetOf(item) === path)
+      );
     },
     onClick(event, item) {
       if (this.isDisabled(item)) {
         event.preventDefault();
         return;
       }
-      const to = this.toOf(item);
-      if (!item.url && to && this.$router) {
+      const target = this.hrefTargetOf(item);
+      if (!item.url && target && this.$router) {
         event.preventDefault();
         this.$router.push(item.to ?? item.routerLink);
-      } else if (!item.url && !to) {
+      } else if (!item.url && !target) {
         event.preventDefault();
       }
       if (item.command) item.command({ originalEvent: event, item });

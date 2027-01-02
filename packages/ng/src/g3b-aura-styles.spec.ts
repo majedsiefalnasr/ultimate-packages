@@ -182,6 +182,8 @@ interface StateRow {
   all: string;
   selector: string;
   expected: number[];
+  /** The matched elements are moved to `body`. */
+  onBody?: boolean;
 }
 const ACTIVE =
   ".u-accordion-panel:not(.u-accordion-panel-disabled).u-accordion-panel-active > .u-accordion-header";
@@ -315,6 +317,7 @@ const ROWS: StateRow[] = [
   },
   {
     name: "blockui document mask PX-B4",
+    onBody: true,
     key: "blockui",
     type: UBlockUI,
     inputs: { blocked: true, fullScreen: true },
@@ -396,7 +399,8 @@ describe("GAP-064 G3-B — Angular", () => {
         fixture.detectChanges();
       }
       expect(cssFor(doc, row.key), "selector styled").toContain(row.selector);
-      expect(matching(el, row.all, row.selector)).toEqual(row.expected);
+      const root = row.onBody ? doc.body : el;
+      expect(matching(root, row.all, row.selector)).toEqual(row.expected);
     });
   });
 });

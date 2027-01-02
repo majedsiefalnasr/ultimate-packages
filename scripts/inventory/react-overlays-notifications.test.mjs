@@ -199,10 +199,10 @@ test("component shape, hooks, refs and overlay behaviour recorded in surfaces ma
     only((f) => src(f).includes("useImperativeHandle")),
     ["popover", "toast", "block-ui"]
   );
-  // Portal usage, never createPortal directly.
+  // Portal usage: only block-ui calls createPortal directly (full-screen mask on body).
   assert.deepEqual(
     only((f) => src(f).includes("createPortal")),
-    []
+    ["block-ui"]
   );
   assert.deepEqual(
     only((f) => src(f).includes("<Portal")),

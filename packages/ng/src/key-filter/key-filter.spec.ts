@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormsModule, NgModel } from "@angular/forms";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -159,6 +159,45 @@ describe("UKeyFilter pinned behavior", () => {
     type(input, "12");
     expect(model.errors).toBeNull();
     type(input, "");
+    expect(model.errors).toBeNull();
+  });
+
+  it("re-runs form validation when validateOnly or the pattern changes (#346)", async () => {
+    @Component({
+      standalone: true,
+      imports: [UKeyFilter, FormsModule],
+      template: `<input
+        type="text"
+        [uKeyFilter]="pattern()"
+        [validateOnly]="validateOnly()"
+        ngModel="abc"
+      />`,
+    })
+    class HostComponent {
+      pattern = signal<RegExp | UKeyFilterPattern>("int");
+      validateOnly = signal(false);
+    }
+    const fixture = TestBed.createComponent(HostComponent);
+    const settle = async () => {
+      fixture.detectChanges();
+      await fixture.whenStable();
+    };
+    await settle();
+    await settle();
+    const model = fixture.debugElement.children[0]!.injector.get(NgModel);
+    const { pattern, validateOnly } = fixture.componentInstance;
+    expect(model.errors).toBeNull();
+    validateOnly.set(true);
+    await settle();
+    expect(model.errors).toEqual({ validatePattern: false });
+    pattern.set(/^[a-c]+$/);
+    await settle();
+    expect(model.errors).toBeNull();
+    pattern.set("int");
+    await settle();
+    expect(model.errors).toEqual({ validatePattern: false });
+    validateOnly.set(false);
+    await settle();
     expect(model.errors).toBeNull();
   });
 

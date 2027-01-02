@@ -281,6 +281,22 @@ describe("UDataScroller", () => {
     expect(root).toHaveAttribute("data-r", "1");
   });
 
+  it("shows the empty message for one commit when value arrives after mount (#346)", () => {
+    const commits: string[] = [];
+    const view = (value?: string[]) => (
+      <React.Profiler
+        id="ds"
+        onRender={() => commits.push(document.querySelector("ul")?.textContent ?? "")}
+      >
+        <UDataScroller value={value} rows={2} />
+      </React.Profiler>
+    );
+    const { rerender } = render(view());
+    commits.length = 0;
+    rerender(view(["a", "b", "c"]));
+    expect(commits).toEqual(["No records found", "ab"]);
+  });
+
   it("removes the scroll listener when loader turns on (no leak)", () => {
     const add = vi.spyOn(window, "addEventListener");
     const remove = vi.spyOn(window, "removeEventListener");
