@@ -2062,5 +2062,119 @@
     "ultimateDestination": "packages/react/src/tabs/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel also exporting UTabMenu and UTabMenuProps; upstream defines the package entry point only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/contextmenu/ContextMenu.js",
+    "ultimateDestination": "packages/react/src/context-menu/context-menu.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains show/hide state transitions, reset of focused index, event stopPropagation/preventDefault, native contextmenu document listener conditional on global, onShow/onHide callbacks, and especially the pageX/pageY + 1 positioning arithmetic, offsetWidth/offsetHeight, overflow flip and lower-bound fit, plus menu z-index and outside-click/resize hiding. Replaces processed recursive items, responsive transition and viewport/scroll helpers with flat local rendering and react-core hooks. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/contextmenu/ContextMenuSub.js",
+    "ultimateDestination": "packages/react/src/context-menu/context-menu.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains disabled-click guard with preventDefault and early return, command({ originalEvent: event, item }), no-URL preventDefault, separator/visibility branches and list-item/content/link/label markup with mouse-enter handling. Inlines a flat list and omits recursive submenus, template and PT support. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/contextmenu/ContextMenuBase.js",
+    "ultimateDestination": "packages/react/src/context-menu/context-menu.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Compared defaultProps: model, global=false, onShow, onHide and children are shared interface facts; local destructuring and callbacks differ from ComponentBase.extend. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/contextmenu/contextmenu.d.ts",
+    "ultimateDestination": "packages/react/src/context-menu/context-menu.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Compared ContextMenuProps and imperative show/hide declarations: shares model, global, onShow, onHide, children, show and hide as interface facts. Adapts event signatures, adds onItemSelect, and removes PT, responsive and z-index options. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/menuitem/menuitem.d.ts",
+    "ultimateDestination": "packages/react/src/context-menu/context-menu.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the declaration subset label, url, disabled, visible, separator with the same optional string/boolean types and command event members originalEvent: React.SyntheticEvent and item. Narrows icon to React.ReactNode, drops nested items, and inlines the command event. Ambiguity over retained declaration blocks resolves to COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/contextmenu/ContextMenuBase.js",
+    "ultimateDestination": "packages/react/src/context-menu/context-menu-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains list-reset declarations margin: 0; padding: 0; list-style: none, item position: relative, and link cursor: pointer; display: flex; align-items: center; text-decoration: none. Renames selectors to u-contextmenu-*, drops nested submenu and transition rules. Class-map keys follow PrimeVue ContextMenuStyle.js (separate row). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/contextmenu/style/ContextMenuStyle.js",
+    "ultimateDestination": "packages/react/src/context-menu/context-menu-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains 8/8 local classes keys (root, rootList, item, itemContent, itemLink, itemIcon, itemLabel, separator) from the 10-key PrimeVue ContextMenuStyle map (omits submenuIcon and submenu), renamed to u-contextmenu-*. At add commit b8e89232, the CSS and 8-key classes map were identical to packages/vue/src/context-menu/context-menu-style.ts. Theme screening negative under ADR-064 Clarification §2-§3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "src/contextmenu/index.ts",
+    "ultimateDestination": "packages/react/src/context-menu/context-menu-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Compared @primeuix/styles@2.0.3 contextmenu source-map content. Retains corresponding root-list margin/list-style, item relative positioning and item-link cursor/flex/align-items/text-decoration/user-select declarations and renamed selectors. Drops token-driven declarations and submenu rules. Ambiguity resolves to COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/contextmenu/package.json",
+    "ultimateDestination": "packages/react/src/context-menu/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Local barrel exports UContextMenu and its three public types; upstream package entry identifies the contextmenu module and types only. Only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/megamenu/MegaMenu.js",
+    "ultimateDestination": "packages/react/src/mega-menu/mega-menu.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains onCategoryClick disabled guard, command payload (adapted from upstream's item: props.item quirk to item: leafItem), and no-URL preventDefault/stopPropagation; root visibility filtering, item icon/label/link/content markup, menu role and nested category panel/grid/column mapping. Retains keyboard switch keys ArrowRight/ArrowLeft/Enter/Space/Escape with rewritten roving DOM focus; replaces processed items and active-item path machinery with a single openItem and local column groups, drops PT and mobile behavior. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/megamenu/MegaMenuBase.js",
+    "ultimateDestination": "packages/react/src/mega-menu/mega-menu.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Compared defaultProps: model and className are shared public interface facts; local component destructuring defaults model to [] and omits orientation, breakpoint, scrollHeight, start/end and other options. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/megamenu/megamenu.d.ts",
+    "ultimateDestination": "packages/react/src/mega-menu/mega-menu.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Compared MegaMenuProps: model and inherited className are interface facts. Locally narrows model to UMegaMenuItem[], adds ariaLabel and onItemSelect, and omits responsive and PT declarations. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/megamenu/MegaMenu.js",
+    "ultimateDestination": "packages/react/src/mega-menu/mega-menu-column.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains createSubmenu/createSubmenuItem structure: presentation-role group label, visible-item early return, menu list and li/content/a/icon/label hierarchy, onLeafClick disabled guard, command({ originalEvent, item }) payload and no-URL preventDefault, plus no-URL stopPropagation from onCategoryClick. Extracts one group into a component, replaces processed recursive item state with local roving focus and removes separator/template/PT handling. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/megamenu/MegaMenu.js",
+    "ultimateDestination": "packages/react/src/mega-menu/mega-menu-item.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Compared createColumns/createColumn/createSubmenu and category.items mapping; retains only the interface fact of two-dimensional columns containing labeled groups of leaves. Local Omit-based UMegaMenuGroup and UMegaMenuItem interfaces are separately written over Ultimate UMenuItem; upstream JS has no equivalent type declaration. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/menuitem/menuitem.d.ts",
+    "ultimateDestination": "packages/react/src/mega-menu/mega-menu-item.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Compared MenuItem.items?: MenuItem[] | MenuItem[][] | undefined. Only the nested-array interface fact is shared; local Omit-based group/root interfaces narrow the topology and reuse Ultimate UMenuItem, with no retained upstream declaration block. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/megamenu/MegaMenuBase.js",
+    "ultimateDestination": "packages/react/src/mega-menu/mega-menu-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains class-map roles (menuitem, content, action, icon, label, submenuIcon, grid, column, submenu) and root flex/center, root-list reset and flex/center, item relative position, action cursor/flex/center/text-decoration, hidden absolute panel with z-index: 1 and active-panel display:block, grid flex and submenu reset. Renames panel/item/action selectors and simplifies columns, orientation and responsive rules. The rootList, overlay and submenuLabel keys follow PrimeVue MegaMenuStyle.js (separate row). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/megamenu/style/MegaMenuStyle.js",
+    "ultimateDestination": "packages/react/src/mega-menu/mega-menu-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the rootList, overlay and submenuLabel classes keys and matching u-megamenu-* selectors absent from PrimeReact MegaMenuBase.js (which uses menubar/menu, panel and submenuHeader), alongside shared root, submenuIcon, grid, column and submenu roles. Drops inlineStyles, start/button/end/separator, responsive column-width switch, and uses PrimeReact-named item keys (menuitem, content, action, icon, label) in the hybrid map. Theme screening negative under ADR-064 Clarification §2-§3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "src/megamenu/index.ts",
+    "ultimateDestination": "packages/react/src/mega-menu/mega-menu-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Compared @primeuix/styles@2.0.3 megamenu source-map content. Retains corresponding root flex/center, root-list reset/flex/center, item-link cursor/flex/center/text-decoration/user-select, overlay display:none/absolute/z-index:1/left:0 and active-overlay display:block, grid flex and submenu margin/list-style. Drops token styling and replaces active class with data-u-open. Ambiguity resolves to COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/megamenu/package.json",
+    "ultimateDestination": "packages/react/src/mega-menu/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Local barrel exports UMegaMenu and its props, root item and group types; upstream package entry identifies the megamenu module and types only. Only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
   }
 ]
