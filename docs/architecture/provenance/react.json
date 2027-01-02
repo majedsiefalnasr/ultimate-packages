@@ -1768,5 +1768,83 @@
     "ultimateDestination": "packages/react/src/listbox/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting UListbox, UListboxProps, and UListboxChangeEvent. Upstream defines entry points only; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/multiselect/MultiSelect.js",
+    "ultimateDestination": "packages/react/src/multi-select/multi-select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains controlled selection/filtering/overlay behavior, getOptionLabel, getOptionValue, isOptionDisabled, isSelected, visibleOptions, show, hide, aria-expanded, and maxSelectedLabels/selectedItemsLabel summary formatting. Omits grouped options, virtual scroll, chip mode, Shift-click, selectionLimit, templates, global context. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/multiselect/MultiSelectBase.js",
+    "ultimateDestination": "packages/react/src/multi-select/multi-select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop/default names (optionLabel, optionValue, optionDisabled, placeholder, filter, filterPlaceholder, showClear, maxSelectedLabels, selectedItemsLabel, emptyMessage; upstream uses showSelectAll vs local showToggleAll). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/multiselect/MultiSelectHeader.js",
+    "ultimateDestination": "packages/react/src/multi-select/multi-select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains header checkbox + filter role=\"searchbox\" input with filterPlaceholder. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/multiselect/MultiSelectItem.js",
+    "ultimateDestination": "packages/react/src/multi-select/multi-select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains option checkbox rendering with aria-selected and tabIndex={-1} on inner checkbox. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/multiselect/MultiSelectPanel.js",
+    "ultimateDestination": "packages/react/src/multi-select/multi-select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains aria-multiselectable=\"true\" on listbox and emptyMessage rendering inside overlay panel. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/multiselect/multiselect.d.ts",
+    "ultimateDestination": "packages/react/src/multi-select/multi-select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: UMultiSelectChangeEvent<T> ({ originalEvent: React.SyntheticEvent; value: T[] }) follows upstream MultiSelectChangeEvent (lines 292-317; omits optional selectedOption, stopPropagation(), preventDefault(), and target). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/multiselect/package.json",
+    "ultimateDestination": "packages/react/src/multi-select/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UMultiSelect, UMultiSelectProps, and UMultiSelectChangeEvent; upstream defines entry points only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/dropdown/Dropdown.js",
+    "ultimateDestination": "packages/react/src/select/select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains controlled overlay/filtering/keyboard selection behavior, getOptionLabel, getOptionValue, isOptionDisabled, isSelected, visibleOptions, show, hide, aria-haspopup, aria-expanded, aria-activedescendant, and ArrowDown/ArrowUp/Home/End/Escape/Tab handling. Omits grouped options, virtual scroll, editable, checkmark, templates, global context. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/dropdown/DropdownBase.js",
+    "ultimateDestination": "packages/react/src/select/select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop/default names (optionLabel, optionValue, optionDisabled, placeholder, filter, filterPlaceholder, showClear, emptyMessage, inputId, ariaLabel). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/dropdown/DropdownItem.js",
+    "ultimateDestination": "packages/react/src/select/select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains option item rendering with aria-selected and selection handler (upstream also emits aria-label). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/dropdown/DropdownPanel.js",
+    "ultimateDestination": "packages/react/src/select/select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains header filter input structure and emptyMessage rendering (local adds role=\"searchbox\" on filter input). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/dropdown/dropdown.d.ts",
+    "ultimateDestination": "packages/react/src/select/select.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: USelectChangeEvent<T> ({ originalEvent: React.SyntheticEvent; value: T }) adapts upstream DropdownChangeEvent extends FormEvent (line 199; FormEvent in components/lib/ts-helpers.d.ts:23-30) and DropdownFilterEvent's { originalEvent: React.SyntheticEvent; ... } shape. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/dropdown/package.json",
+    "ultimateDestination": "packages/react/src/select/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting USelect, USelectProps, and USelectChangeEvent; upstream defines entry points only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
   }
 ]

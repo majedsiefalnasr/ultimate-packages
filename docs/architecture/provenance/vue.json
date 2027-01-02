@@ -2548,5 +2548,77 @@
     "ultimateDestination": "packages/vue/src/listbox/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting UListbox and createBaseListbox; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/multiselect/MultiSelect.vue",
+    "ultimateDestination": "packages/vue/src/multi-select/MultiSelect.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains Portal (UPortal), role=\"combobox\"/aria-haspopup=\"listbox\"/aria-expanded/role=\"searchbox\"/role=\"listbox\"/aria-multiselectable=\"true\"/role=\"option\"/aria-selected/aria-disabled, and methods (getOptionLabel, getOptionValue, isOptionDisabled, isSelected, onContainerClick, show, hide, onKeyDown, onOptionSelect, toggleAll, clear, writeValue). onFilterInputChange, moveFocus, selectFocused are local-only. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/multiselect/BaseMultiSelect.vue",
+    "ultimateDestination": "packages/vue/src/multi-select/BaseMultiSelect.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends: BaseInput chain and prop names (options, optionLabel, optionValue, optionDisabled, placeholder, filter, filterPlaceholder, showClear, showToggleAll, maxSelectedLabels, selectedItemsLabel, emptyMessage, appendTo). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/multi-select/BaseMultiSelect.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the inherited disabled (type: Boolean, default: false) prop declaration. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/multiselect/style/MultiSelectStyle.js",
+    "ultimateDestination": "packages/vue/src/multi-select/multi-select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains all 11/11 classes keys (root, label, clearIcon, dropdown, overlay, header, pcFilter, listContainer, list, option, emptyMessage), renamed to u-multi-select*; keeps p-disabled, p-inputwrapper-filled, p-multiselect-open modifiers. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 multiselect",
+    "ultimateDestination": "packages/vue/src/multi-select/multi-select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 50/67 declarations are identical in selector and value after class rename (61/67 (property, value) pairs appear in @primeuix/styles/multiselect), including 27/28 unique / 28 total dt('multiselect.*') tokens (multiselect.option.disabled.color is local-only). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/multiselect/package.json",
+    "ultimateDestination": "packages/vue/src/multi-select/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UMultiSelect and createBaseMultiSelect; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/select/Select.vue",
+    "ultimateDestination": "packages/vue/src/select/Select.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains Portal (UPortal), role=\"combobox\"/aria-haspopup=\"listbox\"/aria-expanded/aria-activedescendant/role=\"searchbox\"/role=\"listbox\"/role=\"option\"/aria-selected/aria-disabled, and methods (getOptionLabel, getOptionValue, isOptionDisabled, isSelected, onContainerClick, onBlur, show, hide, onFilterKeyDown, onKeyDown, onOptionSelect, clear, writeValue). onFilterInputChange, moveFocus, selectFocused are local-only. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/select/BaseSelect.vue",
+    "ultimateDestination": "packages/vue/src/select/BaseSelect.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends: BaseInput chain and prop names (options, optionLabel, optionValue, optionDisabled, placeholder, filter, filterPlaceholder, showClear, inputId, ariaLabel, emptyMessage, appendTo). ariaFilterLabel is local-only. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/select/BaseSelect.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the inherited disabled (type: Boolean, default: false) prop declaration. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/select/style/SelectStyle.js",
+    "ultimateDestination": "packages/vue/src/select/select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains all 11/11 classes keys (root, label, clearIcon, dropdown, overlay, header, pcFilter, listContainer, list, option, emptyMessage), renamed to u-select*; keeps p-disabled, p-inputwrapper-filled, p-select-open modifiers. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 select",
+    "ultimateDestination": "packages/vue/src/select/select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 61/74 declarations are identical in selector and value after class rename (70/74 (property, value) pairs appear in @primeuix/styles/select), including 30/31 unique / 35 total dt('select.*') tokens (select.option.disabled.color is local-only). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/select/package.json",
+    "ultimateDestination": "packages/vue/src/select/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting USelect and createBaseSelect; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
   }
 ]
