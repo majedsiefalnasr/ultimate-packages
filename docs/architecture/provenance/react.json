@@ -1318,5 +1318,89 @@
     "ultimateDestination": "packages/react/src/accordion/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeReact package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/fieldset/FieldsetBase.js",
+    "ultimateDestination": "packages/react/src/fieldset/fieldset-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares the root/legend/content class-map role and toggleable predicate; CSS is locally authored. Screened negative against the pinned PrimeReact themes under ADR-064. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/fieldset/style/fieldsetstyle.ts",
+    "ultimateDestination": "packages/react/src/fieldset/fieldset-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the class-key set (legendLabel, toggleButton, toggleIcon, contentContainer and others), renamed from p-fieldset-* to u-fieldset-*. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/fieldset/Fieldset.js",
+    "ultimateDestination": "packages/react/src/fieldset/fieldset.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the controlled/uncontrolled collapsed expression, id suffixes, toggle payload, preventDefault, keyboard check and ARIA wiring. Excludes CSSTransition, Ripple and SVG icons. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/fieldset/package.json",
+    "ultimateDestination": "packages/react/src/fieldset/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UFieldset, UFieldsetProps. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inplace/InplaceBase.js",
+    "ultimateDestination": "packages/react/src/inplace/inplace-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the root/display/content/closeButton class map and closable predicate, renamed to u-inplace-*. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 inplace",
+    "ultimateDestination": "packages/react/src/inplace/inplace-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): close-button rules reuse the @primeuix/styles inplace dt() declarations; shared structural CSS comes from @ultimate/uix-styles/inplace (ADR-082, ADR-112). Theme screen negative. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inplace/Inplace.js",
+    "ultimateDestination": "packages/react/src/inplace/inplace.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the active selection, open/close control flow, display keyboard handling, useUpdateEffect and getElement handle. Excludes InplaceDisplay/InplaceContent markers (ADR-112). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/inplace/inplace.ts",
+    "ultimateDestination": "packages/react/src/inplace/inplace.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares the preventClick prop and guard and the data-p-disabled display attribute, absent from PrimeReact Inplace.js. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/inplace/package.json",
+    "ultimateDestination": "packages/react/src/inplace/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UInplace, UInplaceHandle, UInplaceProps. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/panel/PanelBase.js",
+    "ultimateDestination": "packages/react/src/panel/panel-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares the root/header/title/content/footer class-map role and basic header and title rules; CSS is locally authored. Screened negative against the pinned PrimeReact themes under ADR-064. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/panel/style/panelstyle.ts",
+    "ultimateDestination": "packages/react/src/panel/panel-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the headerActions and contentContainer class-map keys, renamed from p-panel-* to u-panel-*. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/panel/Panel.js",
+    "ultimateDestination": "packages/react/src/panel/panel.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the id suffixes, controlled/uncontrolled collapsed selection, toggle payload and ARIA wiring. Composes UButton; excludes icon/header/footer render props and CSSTransition. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/panel/panel.ts",
+    "ultimateDestination": "packages/react/src/panel/panel.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares showHeader, the secondary/text/rounded toggle button attributes and the headerActions/contentContainer section names, absent from PrimeReact Panel.js. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/panel/package.json",
+    "ultimateDestination": "packages/react/src/panel/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UPanel, UPanelProps. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
   }
 ]
