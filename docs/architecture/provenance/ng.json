@@ -1996,5 +1996,41 @@
     "ultimateDestination": "packages/ng/src/steps/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting USteps and type UStepsItem; upstream uses wildcard re-exports, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/tabs/tabs.ts",
+    "ultimateDestination": "packages/ng/src/tabs/tabs.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the value model, the selectOnFocus and showNavigators inputs (with booleanAttribute), the tabindex input (without upstream's numberAttribute transform), the updateValue method, and component-family structure (OnPush, ViewEncapsulation.None). Drops scrollable, lazy, id, pt/Bind, the TabsStyle provider and the TABS_INSTANCE token (descendants inject UTabs directly); extends UBaseComponent. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/tabs/tablist.ts",
+    "ultimateDestination": "packages/ng/src/tabs/tab-list.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the prev/next navigator buttons (showNavigators() && isPrevButtonEnabled() / isNextButtonEnabled()), onPrevButtonClick/onNextButtonClick, updateButtonState, bindResizeObserver/unbindResizeObserver with ResizeObserver, updateInkBar, scrollLeft/scrollWidth arithmetic, and the isPlatformBrowser guard. Drops pt/Bind, templates and ngAfterViewChecked attribute binding. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/tabs/tab.ts",
+    "ultimateDestination": "packages/ng/src/tabs/tab.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains value/disabled inputs, onFocus/onClick/onKeyDown handlers, the ArrowLeft/ArrowRight/Home-style key switch with findNext/findPrev/findFirst/findLast, selfCheck, scrollIntoView({ block: 'nearest' }), updateValue on selection and selectOnFocus handling. Keeps role, aria-selected and aria-disabled; drops pt/Bind, id, aria-controls, PageUp/PageDown and the MutationObserver. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/tabs/tabpanel.ts",
+    "ultimateDestination": "packages/ng/src/tabs/tab-panel.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the pcTabs = inject(...) parent link, value input, active computed (pcTabs.value() === value()), role=tabpanel and [hidden]=\"!active()\" host bindings. Drops lazy, content template, id/aria-labelledby, pt. Header comment names tabpanel.ts as the source. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/tabs/tabpanels.ts",
+    "ultimateDestination": "packages/ng/src/tabs/tab-panels.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the content-projection wrapper component with role=\"presentation\" and a root class host binding (OnPush, ViewEncapsulation.None). Drops pt/Bind. Small surface; uncertainty resolves to COPY. Header comment names tabpanels.ts as the source. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/tabs/public_api.ts",
+    "ultimateDestination": "packages/ng/src/tabs/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UTabs, UTabList, UTab, UTabPanels, UTabPanel; upstream uses wildcard re-exports (./tabs, ./tabs.module, ./tablist, ./tab, ./tabpanel, ./tabpanels, ./style/tabsstyle), so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
   }
 ]

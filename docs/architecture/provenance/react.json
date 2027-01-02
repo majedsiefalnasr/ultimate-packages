@@ -1966,5 +1966,101 @@
     "ultimateDestination": "packages/react/src/steps/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting USteps, type UStepsProps, type UStepsItem, and type UStepsTemplateOptions; upstream defines package entry points only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabview/TabView.js",
+    "ultimateDestination": "packages/react/src/tabs/tab-view.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains changeActiveIndex, findVisibleActiveTab, updateButtonState, navBackward/navForward, the onKeyDown ArrowLeft/ArrowRight/Home/End/Enter/Space switch, width and scroll measurements (DomHandler.getWidth reimplemented as contentBoxWidth; scrollLeft, scrollWidth), hidden-tab state (hiddenTabs), onBeforeTabClose/onTabClose flow, and TabPanel children-based header rendering. Drops renderActiveOnly, templates, pt. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabview/TabViewBase.js",
+    "ultimateDestination": "packages/react/src/tabs/tab-view.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop names activeIndex, onTabChange, scrollable, onBeforeTabClose, onTabClose. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabview/tabview.d.ts",
+    "ultimateDestination": "packages/react/src/tabs/tab-view.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the { originalEvent: React.SyntheticEvent; index: number } members of the tab change and close events. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabmenu/TabMenu.js",
+    "ultimateDestination": "packages/react/src/tabs/tab-menu.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the itemClick handler (disabled guard with preventDefault, command, setActiveIndexState, !item.url preventDefault), activeIndexState controlled/uncontrolled pattern and the onTabChange call. Drops keyboard navigation (onKeyDownItem), ink bar measurement, templates, pt. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabmenu/TabMenuBase.js",
+    "ultimateDestination": "packages/react/src/tabs/tab-menu.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop names model, activeIndex, onTabChange. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabmenu/tabmenu.d.ts",
+    "ultimateDestination": "packages/react/src/tabs/tab-menu.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the doc comment \"An array of menuitems.\" verbatim and the onTabChange payload { originalEvent, value, index }. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabview/TabView.js",
+    "ultimateDestination": "packages/react/src/tabs/tab-panel.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the never-rendered marker component TabPanel = () => {} read by TabView through child props, and displayName. Types it as a React.FC returning null. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabview/TabViewBase.js",
+    "ultimateDestination": "packages/react/src/tabs/tab-panel.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains TabPanelBase prop names header, disabled, closable, closeIcon (upstream defaults closable: false, closeIcon: null, disabled: false, header: null). Drops header/content class and style props, templates, icons, visible. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabview/tabview.d.ts",
+    "ultimateDestination": "packages/react/src/tabs/tab-panel.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the TabPanelProps members header?: React.ReactNode, closable?, disabled? and children?: React.ReactNode. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabview/TabViewBase.js",
+    "ultimateDestination": "packages/react/src/tabs/tabs-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the style-module class-map structure of TabViewBase (root, nav, navcontainer, navcontent, prev/next buttons, inkbar, panel container, header with selected/disabled parameters, header action, close icon, panel). Class names, prefixes (u-) are renamed locally; no CSS is retained from TabViewBase.js, which carries none (see the styles rows and theme screening). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabmenu/TabMenuBase.js",
+    "ultimateDestination": "packages/react/src/tabs/tabs-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the style-module class-map structure of TabMenuBase (root, nav, inkbar, menu item with active/disabled parameters, action, icon, label). The CSS is partly adapted from the TabMenuBase.js inline styles (the .p-tabmenu-nav reset and the .p-tabmenu-nav a flex, alignment, decoration and cursor declarations) and otherwise local. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "src/tabview/index.ts",
+    "ultimateDestination": "packages/react/src/tabs/tabs-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Compared with @primeuix/styles@2.0.3 tabview. Local scroll-container rules (overflow-x: auto, scrollbar-width: none, hidden ::-webkit-scrollbar) match .p-tabview-tablist-scroll-container, and the navigator rules match .p-tabview-prev-button/.p-tabview-next-button (position: absolute, top: 0, z-index: 2, height: 100%, display: flex, align-items: center, left: 0/right: 0) and the relative tab-list container, and the nav-list reset matches .p-tabview-tablist, after renaming. Ambiguity resolves to COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "src/tabs/index.ts",
+    "ultimateDestination": "packages/react/src/tabs/tabs-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Compared with @primeuix/styles@2.0.3 tabs. The local root rule (display: flex, flex-direction: column) matches .p-tabs after renaming. Two generic declarations under a renamed root selector; whether they were copied or written independently cannot be established, so COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "src/tabmenu/index.ts",
+    "ultimateDestination": "packages/react/src/tabs/tabs-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Compared with @primeuix/styles@2.0.3 tabmenu. The local nav-list reset (display: flex, position: relative, margin: 0, padding: 0, no list style) matches .p-tabmenu-tablist, and the item action (display: flex, align-items: center, text-decoration: none, cursor: pointer) matches .p-tabmenu-item-link, after renaming. Ambiguity resolves to COPY. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabview/package.json",
+    "ultimateDestination": "packages/react/src/tabs/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UTabView, UTabPanel and their prop types; upstream defines the package entry point only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/tabmenu/package.json",
+    "ultimateDestination": "packages/react/src/tabs/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel also exporting UTabMenu and UTabMenuProps; upstream defines the package entry point only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
   }
 ]
