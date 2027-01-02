@@ -1648,5 +1648,83 @@
     "ultimateDestination": "packages/ng/src/button-group/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UButtonGroup. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b05-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/inputotp/inputotp.ts",
+    "ultimateDestination": "packages/ng/src/input-otp/input-otp.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains length/mask/integerOnly/readonly/tabindex inputs, tokens signal state, inputMode/inputType computed, onInput (with index === 0 paste fallback calling local handlePaste, adapted from upstream handleOnPaste), onKeyDown navigation/filtering, onPaste, updateModel, and writeControlValue array/string split. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/inputotp/style/inputotpstyle.ts",
+    "ultimateDestination": "packages/ng/src/input-otp/input-otp-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the root and pcInputText class keys, with pcInputText reusing u-inputtext and renamed to .u-inputotp selectors. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 inputotp",
+    "ultimateDestination": "packages/ng/src/input-otp/input-otp-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the flex/gap root and centered width input rules with dt('inputotp.*') tokens, renamed to .u-inputotp selectors. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/inputotp/public_api.ts",
+    "ultimateDestination": "packages/ng/src/input-otp/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UInputOtp. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/keyfilter/public_api.ts",
+    "ultimateDestination": "packages/ng/src/key-filter/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: directive barrel; upstream defines entry points only, so only the entry identity is shared. Exports UKeyFilter and UKeyFilterPattern. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/password/password.ts",
+    "ultimateDestination": "packages/ng/src/password/password.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains mediumRegex/strongRegex defaults, two-tier testStrength, updateUI widths (33.33%/66.66%/100%), prompt/weak/medium/strong label defaults, feedback/toggleMask, and focus/blur/keyup overlay handlers, adapted to UBaseInput and UOverlay. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/icons/eye/eye.ts",
+    "ultimateDestination": "packages/ng/src/password/password.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: embeds the 14x14 Eye SVG path data verbatim inside the toggle-mask button. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/icons/eyeslash/eyeslash.ts",
+    "ultimateDestination": "packages/ng/src/password/password.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: embeds the 14x14 EyeSlash SVG path data verbatim and retains the clipPath structure (renamed to u-password-eyeslash-clip). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/password/Password.js",
+    "ultimateDestination": "packages/ng/src/password/password.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the literal 'Hide Password' and 'Show Password' aria-label strings (absent from PrimeNG password.ts; ambiguity resolved to COPY). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/password/style/passwordstyle.ts",
+    "ultimateDestination": "packages/ng/src/password/password-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the class keys and min-width: 100% overlay rule, renamed to .u-password selectors. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 password",
+    "ultimateDestination": "packages/ng/src/password/password-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains inline-flex/relative root, fluid display, dt() overlay/meter/strength/icon rules, meter border-radius, and inset-inline-end icon layout (4 local dt() keys are not in @primeuix/styles@2.0.3 or @primeuix/themes@2.0.3; 4 upstream keys are omitted). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/password/PasswordBase.js",
+    "ultimateDestination": "packages/ng/src/password/password-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains position: absolute; top: 0; left: 0 overlay placement, height: 10px meter, width: 0% meter label, and cursor: pointer on mask/unmask icons. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/password/public_api.ts",
+    "ultimateDestination": "packages/ng/src/password/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UPassword. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
   }
 ]
