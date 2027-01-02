@@ -1642,5 +1642,65 @@
     "ultimateDestination": "packages/react/src/toggle-button/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only entry identity is shared. Exports UToggleButton, UToggleButtonProps, and UToggleButtonChangeEvent. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/autocomplete/AutoComplete.js",
+    "ultimateDestination": "packages/react/src/autocomplete/autocomplete.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains input-change timer flow (clearTimeout, empty query clears, minLength, delay), completeMethod({ originalEvent, query }), onSelect({ originalEvent, value }), combobox/aria-autocomplete=\"list\", keyboard handling. Header names this source. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/autocomplete/AutoCompleteBase.js",
+    "ultimateDestination": "packages/react/src/autocomplete/autocomplete.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop names and minLength: 1, delay: 300 defaults; emptyMessage/showEmptyMessage defaults differ. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/autocomplete/AutoCompletePanel.js",
+    "ultimateDestination": "packages/react/src/autocomplete/autocomplete.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the overlay list of options with an empty-message list item. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/autocomplete/autocomplete.d.ts",
+    "ultimateDestination": "packages/react/src/autocomplete/autocomplete.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Event types keep originalEvent/query and originalEvent/value. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/autocomplete/package.json",
+    "ultimateDestination": "packages/react/src/autocomplete/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UAutoComplete and types. Upstream defines entry points only; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/cascadeselect/CascadeSelect.js",
+    "ultimateDestination": "packages/react/src/cascade-select/cascade-select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains selection-path update, option label/value/children resolution, group vs leaf selection, show/hide, keyboard handling; onChange receives the value and onSelect receives { originalEvent, value }. Header names this source. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/cascadeselect/CascadeSelectSub.js",
+    "ultimateDestination": "packages/react/src/cascade-select/cascade-select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains recursive sublist rendering with per-option click and group detection. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/cascadeselect/CascadeSelectBase.js",
+    "ultimateDestination": "packages/react/src/cascade-select/cascade-select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop names (options, optionLabel, optionValue, optionGroupChildren, placeholder, disabled); the optionGroupChildren default differs, and emptyMessage and optionDisabled are not in upstream. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/cascadeselect/cascadeselect.d.ts",
+    "ultimateDestination": "packages/react/src/cascade-select/cascade-select.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: UCascadeSelectChangeEvent follows CascadeSelectChangeEvent (originalEvent, value). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/cascadeselect/package.json",
+    "ultimateDestination": "packages/react/src/cascade-select/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UCascadeSelect and types; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
   }
 ]

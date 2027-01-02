@@ -2398,5 +2398,83 @@
     "ultimateDestination": "packages/vue/src/toggle-button/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only entry identity is shared. Exports UToggleButton and createBaseToggleButton. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/autocomplete/AutoComplete.vue",
+    "ultimateDestination": "packages/vue/src/autocomplete/AutoComplete.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains onInput timer flow, complete payload { originalEvent, query }, disabled preventDefault, event.code switch, option-select, getOptionLabel, combobox/listbox/option roles. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/autocomplete/BaseAutoComplete.vue",
+    "ultimateDestination": "packages/vue/src/autocomplete/BaseAutoComplete.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends base-input chain, prop names and minLength: 1, delay: 300, appendTo: \"body\", showEmptyMessage: true defaults. The suggestions default changes from null to []; emptyMessage is an Ultimate addition. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/autocomplete/BaseAutoComplete.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the inherited disabled (type: Boolean, default: false) prop declaration. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/autocomplete/style/AutoCompleteStyle.js",
+    "ultimateDestination": "packages/vue/src/autocomplete/autocomplete-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains classes keys (root, pcInputText, loader, overlay, list, option, emptyMessage) and state modifiers, renamed to u-autocomplete*. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 autocomplete",
+    "ultimateDestination": "packages/vue/src/autocomplete/autocomplete-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 30/39 declarations identical after the class rename, including dt() tokens. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/autocomplete/package.json",
+    "ultimateDestination": "packages/vue/src/autocomplete/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UAutoComplete and createBaseAutoComplete; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/cascadeselect/CascadeSelect.vue",
+    "ultimateDestination": "packages/vue/src/cascade-select/CascadeSelect.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains activeOptionPath, option label/value/disabled resolution, show/hide, onOptionClick, onKeyDown, combobox with aria-haspopup=\"tree\". Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/cascadeselect/CascadeSelectSub.vue",
+    "ultimateDestination": "packages/vue/src/cascade-select/CascadeSelectSublist.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains recursive sublist with treeitem, aria-selected and aria-expanded by group/leaf; nested lists use role=\"tree\" where upstream uses role=\"group\". Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/cascadeselect/BaseCascadeSelect.vue",
+    "ultimateDestination": "packages/vue/src/cascade-select/BaseCascadeSelect.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends base-input chain and prop names (options, optionLabel, optionValue, optionDisabled, optionGroupChildren, placeholder, emptyMessage, appendTo: \"body\"); options, optionGroupChildren and emptyMessage gain defaults. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/cascade-select/BaseCascadeSelect.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the inherited disabled (type: Boolean, default: false) prop declaration. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/cascadeselect/style/CascadeSelectStyle.js",
+    "ultimateDestination": "packages/vue/src/cascade-select/cascade-select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains classes keys (root, label, dropdown, overlay, list, option, optionContent, groupIcon) renamed to u-cascade-select*. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 cascadeselect",
+    "ultimateDestination": "packages/vue/src/cascade-select/cascade-select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 39/68 declarations identical after the class rename, including dt() tokens; adds sublist positioning. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/cascadeselect/package.json",
+    "ultimateDestination": "packages/vue/src/cascade-select/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UCascadeSelect and createBaseCascadeSelect; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
   }
 ]

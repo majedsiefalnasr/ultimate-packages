@@ -1780,5 +1780,65 @@
     "ultimateDestination": "packages/ng/src/toggle-button/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel; upstream uses wildcard re-exports, so only component identity is shared. Exports UToggleButton. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/autocomplete/autocomplete.ts",
+    "ultimateDestination": "packages/ng/src/autocomplete/autocomplete.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains onInput timer flow (clearTimeout, minLength, delay), arrow/Enter/Escape handlers, option select emitting { originalEvent, value }, writeControlValue, option label resolution, combobox/listbox/option roles. Rewritten on signals; multiple mode, chips, dropdown and templates omitted. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/types/autocomplete/autocomplete.types.ts",
+    "ultimateDestination": "packages/ng/src/autocomplete/autocomplete.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: UAutoCompleteCompleteEvent (originalEvent, query) and UAutoCompleteSelectEvent (originalEvent, value) follow upstream event interfaces. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/autocomplete/style/autocompletestyle.ts",
+    "ultimateDestination": "packages/ng/src/autocomplete/autocomplete-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains classes keys (root, loader, overlay, list, option, emptyMessage, pcInputText) and the style/classes module shape, renamed to u-autocomplete*. Omits PrimeNG ng-invalid rules. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 autocomplete",
+    "ultimateDestination": "packages/ng/src/autocomplete/autocomplete-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 30/39 declarations are identical in selector and value after the u- to p- class rename, including dt('autocomplete.*') tokens. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/autocomplete/public_api.ts",
+    "ultimateDestination": "packages/ng/src/autocomplete/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UAutoComplete and event types; upstream uses wildcard re-exports, so only component identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/cascadeselect/cascadeselect.ts",
+    "ultimateDestination": "packages/ng/src/cascade-select/cascade-select.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains processed-option tree, activeOptionPath, group detection (by child count), onOptionClick group toggle / leaf select, option label/value/disabled resolution, optionGroupChildren, combobox/tree/treeitem roles with aria-selected. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/types/cascadeselect/cascadeselect.types.ts",
+    "ultimateDestination": "packages/ng/src/cascade-select/cascade-select.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: UCascadeSelectChangeEvent (originalEvent, value) follows CascadeSelectChangeEvent. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/cascadeselect/style/cascadeselectstyle.ts",
+    "ultimateDestination": "packages/ng/src/cascade-select/cascade-select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains classes keys (root, label, dropdown, overlay, list, option, optionContent, groupIcon) and root modifiers, renamed to u-cascade-select*. Omits PrimeNG ng-invalid rules. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 cascadeselect",
+    "ultimateDestination": "packages/ng/src/cascade-select/cascade-select-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 42/72 declarations are identical in selector and value after the class rename, including dt('cascadeselect.*') tokens; adds sublist positioning. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/cascadeselect/public_api.ts",
+    "ultimateDestination": "packages/ng/src/cascade-select/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UCascadeSelect and its change-event type; upstream uses wildcard re-exports. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
   }
 ]
