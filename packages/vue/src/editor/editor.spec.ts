@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
 import { defineComponent, h } from "vue";
-import { Editor } from "@tiptap/core";
+import { Editor, Extension, type AnyExtension } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
 import { TextStyleKit } from "@tiptap/extension-text-style";
 import TextAlign from "@tiptap/extension-text-align";
@@ -87,6 +87,23 @@ describe("UEditor (Vue, Tiptap 3)", () => {
     expect(errSpy).toHaveBeenCalled();
     expect(String(errSpy.mock.calls[0]?.[0])).toContain("@tiptap/core");
     errSpy.mockRestore();
+    wrapper.unmount();
+  });
+
+  it("keeps every control disabled until the editor has loaded", async () => {
+    const wrapper = mount(UEditor, {
+      props: { extensions: [StarterKit.configure({ link: false })] },
+    });
+    const disabled = (label: string) =>
+      wrapper.get(`[aria-label="${label}"]`).attributes("disabled") !== undefined;
+    const controls = wrapper.findAll(
+      '[role="toolbar"] button, [role="toolbar"] select, [role="toolbar"] input'
+    );
+    expect(controls.every((control) => control.attributes("disabled") !== undefined)).toBe(true);
+    await flushPromises();
+    expect(disabled("Link")).toBe(true);
+    expect(disabled("Image")).toBe(false);
+    expect(disabled("Clear formatting")).toBe(false);
     wrapper.unmount();
   });
 
@@ -372,5 +389,112 @@ describe("UEditor (Vue) second review regressions", () => {
     await wrapper.find('[aria-label="Apply URL"]').trigger("click");
     expect(wrapper.find('[role="alert"]').text()).toBe("Select the text to link.");
     wrapper.unmount();
+  });
+});
+
+describe("UEditor (Vue) disabled features", () => {
+  const TOOLBAR = [
+    "Heading level",
+    "Font family",
+    "Bold",
+    "Italic",
+    "Underline",
+    "Text color",
+    "Background color",
+    "Ordered list",
+    "Bullet list",
+    "Align left",
+    "Align center",
+    "Align right",
+    "Justify",
+    "Link",
+    "Image",
+    "Code block",
+    "Clear formatting",
+  ];
+  const disabledLabels = (wrapper: Awaited<ReturnType<typeof mountEditor>>) =>
+    TOOLBAR.filter(
+      (label) => wrapper.find(`[aria-label="${label}"]`).attributes("disabled") !== undefined
+    );
+  const FEATURES: [string, () => AnyExtension, string[]][] = [
+    ["heading", () => StarterKit.configure({ heading: false }), ["Heading level"]],
+    [
+      "paragraph",
+      () =>
+        StarterKit.configure({
+          paragraph: false,
+          orderedList: false,
+          bulletList: false,
+          listItem: false,
+        }),
+      ["Heading level", "Ordered list", "Bullet list"],
+    ],
+    ["fontFamily", () => TextStyleKit.configure({ fontFamily: false }), ["Font family"]],
+    ["bold", () => StarterKit.configure({ bold: false }), ["Bold"]],
+    ["italic", () => StarterKit.configure({ italic: false }), ["Italic"]],
+    ["underline", () => StarterKit.configure({ underline: false }), ["Underline"]],
+    ["color", () => TextStyleKit.configure({ color: false }), ["Text color"]],
+    [
+      "backgroundColor",
+      () => TextStyleKit.configure({ backgroundColor: false }),
+      ["Background color"],
+    ],
+    [
+      "textStyle",
+      () => TextStyleKit.configure({ textStyle: false }),
+      ["Font family", "Text color", "Background color"],
+    ],
+    ["orderedList", () => StarterKit.configure({ orderedList: false }), ["Ordered list"]],
+    ["bulletList", () => StarterKit.configure({ bulletList: false }), ["Bullet list"]],
+    [
+      "textAlign",
+      () => Extension.create({ name: "textAlign" }),
+      ["Align left", "Align center", "Align right", "Justify"],
+    ],
+    ["link", () => StarterKit.configure({ link: false }), ["Link"]],
+    ["image", () => Extension.create({ name: "image" }), ["Image"]],
+    ["codeBlock", () => StarterKit.configure({ codeBlock: false }), ["Code block"]],
+  ];
+
+  it.each(FEATURES)("disables only the controls of %s", async (_name, extension, labels) => {
+    const wrapper = await mountEditor({ extensions: [extension()] });
+    expect(disabledLabels(wrapper)).toEqual(labels);
+    wrapper.unmount();
+  });
+
+  it("keeps every control disabled when the peers cannot load", async () => {
+    vi.spyOn(console, "error").mockImplementationOnce(() => {});
+    loadEditorMock.mockRejectedValueOnce(new Error("Missing peer"));
+    const wrapper = await mountEditor();
+    expect(disabledLabels(wrapper)).toEqual(TOOLBAR);
+    wrapper.unmount();
+  });
+});
+
+describe("UEditor (Vue) consumer StarterKit", () => {
+  const linkOptions = (editor: Editor) =>
+    editor.extensionManager.extensions.find((extension) => extension.name === "link")!.options;
+  const mountKit = async (kit: ReturnType<typeof StarterKit.configure>) => {
+    const wrapper = await mountEditor({
+      extensions: [kit],
+      modelValue: '<p><a href="ftp://files.example">a</a></p>',
+    });
+    return { wrapper, editor: editorOf(wrapper)! };
+  };
+
+  it("keeps the link policy when the consumer configures StarterKit", async () => {
+    const mounted = await mountKit(StarterKit.configure({ heading: false }));
+    const { editor } = mounted;
+    expect(editor.getHTML()).toBe("<p>a</p>");
+    expect(linkOptions(editor)["openOnClick"]).toBe(false);
+    mounted.wrapper.unmount();
+  });
+
+  it("lets the consumer's own link options win", async () => {
+    const mounted = await mountKit(StarterKit.configure({ link: { openOnClick: true } }));
+    const { editor } = mounted;
+    expect(linkOptions(editor)["openOnClick"]).toBe(true);
+    expect(editor.getHTML()).toBe("<p>a</p>");
+    mounted.wrapper.unmount();
   });
 });

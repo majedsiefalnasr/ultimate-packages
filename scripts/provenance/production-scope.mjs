@@ -81,8 +81,12 @@ export function parseBuildScript(script) {
       result.tsup = true;
     } else if (tool === "ng-packagr" && args.length === 2 && args[0] === "-p") {
       result.ngPackagr = args[1];
-    } else if (tool === "node" && args.length === 1 && args[0] === "scripts/rename-dts.mjs") {
-      // Post-processor: renames and rewrites emitted .d.ts files only.
+    } else if (
+      tool === "node" &&
+      args.length === 1 &&
+      ["scripts/rename-dts.mjs", "scripts/guard-optional-peer-types.mjs"].includes(args[0])
+    ) {
+      // Post-processors: rename or rewrite emitted .d.ts files only.
     } else if (tool === "tsc" || tool === "vue-tsc") {
       const program = parseTscArgs(tool, args);
       if (!program) return null;

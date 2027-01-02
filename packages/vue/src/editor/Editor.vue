@@ -11,7 +11,7 @@
         <span :class="cx('formats')" v-bind="ptm('formats')">
           <select
             :class="cx('select')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('heading')"
             aria-label="Heading level"
             :value="activeHeading"
             v-bind="ptm('header')"
@@ -23,7 +23,7 @@
           </select>
           <select
             :class="cx('select')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('fontFamily')"
             aria-label="Font family"
             :value="activeFont"
             v-bind="ptm('font')"
@@ -39,7 +39,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('bold')"
             aria-label="Bold"
             :aria-pressed="isFormatActive('bold')"
             v-bind="ptm('bold')"
@@ -50,7 +50,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('italic')"
             aria-label="Italic"
             :aria-pressed="isFormatActive('italic')"
             v-bind="ptm('italic')"
@@ -61,7 +61,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('underline')"
             aria-label="Underline"
             :aria-pressed="isFormatActive('underline')"
             v-bind="ptm('underline')"
@@ -75,7 +75,7 @@
           <input
             type="color"
             :class="cx('colorInput')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('color')"
             aria-label="Text color"
             v-bind="ptm('color')"
             @input="onColorChange($event)"
@@ -83,7 +83,7 @@
           <input
             type="color"
             :class="cx('colorInput')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('backgroundColor')"
             aria-label="Background color"
             v-bind="ptm('background')"
             @input="onBackgroundChange($event)"
@@ -94,7 +94,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('orderedList')"
             aria-label="Ordered list"
             :aria-pressed="isFormatActive('orderedList')"
             v-bind="ptm('list')"
@@ -105,7 +105,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('bulletList')"
             aria-label="Bullet list"
             :aria-pressed="isFormatActive('bulletList')"
             v-bind="ptm('list')"
@@ -118,7 +118,7 @@
             :key="option.value"
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('align')"
             :aria-label="option.label"
             :aria-pressed="activeAlign === option.value"
             v-bind="ptm('align')"
@@ -132,7 +132,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('link')"
             aria-label="Link"
             :aria-pressed="isFormatActive('link')"
             v-bind="ptm('link')"
@@ -143,7 +143,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('image')"
             aria-label="Image"
             v-bind="ptm('image')"
             @click="openInputBar('image')"
@@ -153,7 +153,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('codeBlock')"
             aria-label="Code block"
             :aria-pressed="isFormatActive('codeBlock')"
             v-bind="ptm('codeBlock')"
@@ -167,7 +167,7 @@
           <button
             type="button"
             :class="cx('button')"
-            :disabled="readonly"
+            :disabled="readonly || !supports('clean')"
             aria-label="Clear formatting"
             v-bind="ptm('clean')"
             @click="runCommand('clean')"
@@ -235,6 +235,8 @@ import {
   buildEditorExtensions,
   loadEditor,
   sanitizeEditorUrl,
+  supportsControl,
+  TOOLBAR_COMMANDS,
 } from "./load-editor";
 
 const ALIGNMENTS = [
@@ -428,6 +430,10 @@ export default {
         }
       );
     },
+    supports(control) {
+      void this.toolbarTick;
+      return supportsControl(this.editorInstance, control);
+    },
     isFormatActive(name, attrs) {
       void this.toolbarTick;
       return this.editorInstance?.isActive(name, attrs) ?? false;
@@ -436,28 +442,10 @@ export default {
       const editor = this.editorInstance;
       if (!editor?.isEditable) return;
       const chain = editor.chain().focus();
-      switch (name) {
-        case "bold":
-          chain.toggleBold().run();
-          break;
-        case "italic":
-          chain.toggleItalic().run();
-          break;
-        case "underline":
-          chain.toggleUnderline().run();
-          break;
-        case "orderedList":
-          chain.toggleOrderedList().run();
-          break;
-        case "bulletList":
-          chain.toggleBulletList().run();
-          break;
-        case "codeBlock":
-          chain.toggleCodeBlock().run();
-          break;
-        case "clean":
-          chain.unsetAllMarks().clearNodes().run();
-          break;
+      if (name === "clean") {
+        chain.unsetAllMarks().clearNodes().run();
+      } else {
+        chain[TOOLBAR_COMMANDS[name]]().run();
       }
       this.toolbarTick += 1;
     },
