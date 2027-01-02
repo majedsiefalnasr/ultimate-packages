@@ -2326,5 +2326,77 @@
     "ultimateDestination": "packages/vue/src/password/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UPassword and its base createBasePassword. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/selectbutton/BaseSelectButton.vue",
+    "ultimateDestination": "packages/vue/src/select-button/BaseSelectButton.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains extends: createBaseEditableHolder(), prop names and defaults (optionLabel, optionValue, optionDisabled, multiple, allowEmpty: true, ariaLabelledby: null), adds options default () => [], omits dataKey/size/fluid/provide(). Converted to defineComponent() factory with local cx() and registerComponentStyle('selectbutton', ...). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/select-button/BaseSelectButton.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the inherited disabled (default false) prop declaration. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/selectbutton/SelectButton.vue",
+    "ultimateDestination": "packages/vue/src/select-button/SelectButton.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains role='group' div rendering UToggleButton per option, emits: ['change'], isSelected/onOptionSelect single and multiple allowEmpty branches, writeValue(newValue), and change emit shape. Key expression (label + '_' + index) follows PrimeReact SelectButton.js. Excludes dataKey/resolveFieldData/equals/slots.option/pt/isOptionReadonly/ripple. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/selectbutton/style/SelectButtonStyle.js",
+    "ultimateDestination": "packages/vue/src/select-button/select-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains classes.root structure (u-select-button u-component, u-select-button-invalid, u-select-button-fluid). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 selectbutton",
+    "ultimateDestination": "packages/vue/src/select-button/select-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains .u-select-button, .u-select-button-invalid, and .u-select-button-fluid .u-toggle-button rules and dt('selectbutton.*') tokens verbatim; adapts fluid root to display: flex and omits child border/radius/focus rules. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/selectbutton/package.json",
+    "ultimateDestination": "packages/vue/src/select-button/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only entry identity is shared. Exports USelectButton and createBaseSelectButton. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/togglebutton/BaseToggleButton.vue",
+    "ultimateDestination": "packages/vue/src/toggle-button/BaseToggleButton.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains extends: createBaseEditableHolder(), prop names and defaults (onIcon, offIcon, onLabel: 'Yes', offLabel: 'No', readonly: false, tabindex: null, ariaLabelledby: null, ariaLabel: null); changes fluid default from null to false; omits size/provide(). Converted to defineComponent() factory with local cx() and registerComponentStyle('togglebutton', ...). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/toggle-button/BaseToggleButton.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains inherited disabled (default false) and invalid (default false vs upstream undefined) prop declarations. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/togglebutton/ToggleButton.vue",
+    "ultimateDestination": "packages/vue/src/toggle-button/ToggleButton.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains native button with v-ripple, span.content > [span.icon?, span.label], directives: { ripple: rippleDirective }, active/hasLabel/label (NBSP fallback), onChange checking !disabled && !readonly, writeValue, and change emit. Adds blur emit; excludes slots/pt/data-p*. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/togglebutton/style/ToggleButtonStyle.js",
+    "ultimateDestination": "packages/vue/src/toggle-button/toggle-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains classes keys (root, content, icon, label) and root modifiers (u-toggle-button-checked, p-invalid, u-toggle-button-fluid, adds p-disabled); drops sm/lg and u-component. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 togglebutton",
+    "ultimateDestination": "packages/vue/src/toggle-button/toggle-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains CSS rules and dt('togglebutton.*') tokens verbatim for root, content, hover, checked, content-checked, focus-visible, .p-invalid, .p-disabled (adapted from :disabled), label/icon, and fluid. Omits icon color states and sm/lg rules. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/togglebutton/package.json",
+    "ultimateDestination": "packages/vue/src/toggle-button/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only entry identity is shared. Exports UToggleButton and createBaseToggleButton. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
   }
 ]

@@ -1726,5 +1726,59 @@
     "ultimateDestination": "packages/ng/src/password/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UPassword. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b06-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/selectbutton/selectbutton.ts",
+    "ultimateDestination": "packages/ng/src/select-button/select-button.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains BaseEditableHolder inheritance (UBaseEditableHolder), NG_VALUE_ACCESSOR provider, role='group' with aria-labelledby, @for of UToggleButton, optionLabel/optionValue/optionDisabled/multiple/allowEmpty/ariaLabelledBy/onChange API, isSelected/onOptionSelect single and multiple branches, and writeControlValue. Substitutes per-option FormControl + effect() for [ngModel] and omits dataKey/size/fluid/itemTemplate/pt/NgModule/unselectable/tabindex/autofocus/onOptionClick/changeTabIndexes. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/types/selectbutton/selectbutton.types.ts",
+    "ultimateDestination": "packages/ng/src/select-button/select-button.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the SelectButtonChangeEvent interface shape (originalEvent, value), renamed to USelectButtonChangeEvent with required Event and unknown fields. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/selectbutton/style/selectbuttonstyle.ts",
+    "ultimateDestination": "packages/ng/src/select-button/select-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains classes.root structure (renamed to u-select-button u-component and u-select-button-fluid, keeping p-invalid) and invalid outline declarations (applied to .p-invalid from @primeuix/styles rather than upstream's .ng-invalid.ng-dirty). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 selectbutton",
+    "ultimateDestination": "packages/ng/src/select-button/select-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains .u-select-button, .p-invalid, and .u-select-button-fluid .u-toggle-button rules and dt('selectbutton.*') tokens verbatim; adapts fluid root to display: flex and omits child border/radius/focus rules. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/selectbutton/public_api.ts",
+    "ultimateDestination": "packages/ng/src/select-button/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream uses wildcard re-exports, so only component and event identity is shared. Exports USelectButton and type USelectButtonChangeEvent. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/togglebutton/togglebutton.ts",
+    "ultimateDestination": "packages/ng/src/toggle-button/toggle-button.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains BaseEditableHolder inheritance (UBaseEditableHolder), NG_VALUE_ACCESSOR provider, host role='button'/aria-pressed/tabindex/click/Enter+Space preventDefault()/blur, span.content > span.label template, onLabel ('Yes')/offLabel ('No')/fluid inputs, handleToggle, and writeControlValue. Omits icons, templates, size, allowEmpty, inputId, autofocus, and onChange output. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/togglebutton/style/togglebuttonstyle.ts",
+    "ultimateDestination": "packages/ng/src/toggle-button/toggle-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains classes keys (root, content, icon, label) and root modifiers (u-toggle-button-checked, p-disabled, u-toggle-button-fluid). Omits iconLeft/iconRight/p-invalid/sm/lg and ng-invalid.ng-dirty. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 togglebutton",
+    "ultimateDestination": "packages/ng/src/toggle-button/toggle-button-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains CSS rules and dt('togglebutton.*') tokens verbatim for root, content, hover, checked, content-checked, focus-visible, .p-invalid, .p-disabled (adapted from :disabled), label/icon, and fluid. Omits icon color states and sm/lg rules. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/togglebutton/public_api.ts",
+    "ultimateDestination": "packages/ng/src/toggle-button/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream uses wildcard re-exports, so only component identity is shared. Exports UToggleButton. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b07-evidence.md."
   }
 ]
