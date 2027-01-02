@@ -1702,5 +1702,71 @@
     "ultimateDestination": "packages/react/src/cascade-select/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting UCascadeSelect and types; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/calendar/Calendar.js",
+    "ultimateDestination": "packages/react/src/date-picker/date-picker.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains formatDate, navBackward, navForward, onInputKeyDown, onKeyDown, minDate, maxDate, disabledDates, showIcon, role=\"grid\", and aria-haspopup/aria-expanded/aria-selected/aria-disabled. File header names Calendar.js. stripTime, isSameDay, moveFocus, role=\"dialog\" (in CalendarPanel.js), and role=\"gridcell\" are not in Calendar.js. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/calendar/CalendarBase.js",
+    "ultimateDestination": "packages/react/src/date-picker/date-picker.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop names (minDate, maxDate, disabledDates, showIcon, disabled, placeholder, inputId, value, onChange, onSelect). showClear, dayNames, and monthNames are not in CalendarBase.js (or calendar.d.ts). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/calendar/CalendarPanel.js",
+    "ultimateDestination": "packages/react/src/date-picker/date-picker.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains overlay calendar panel structure with role=\"dialog\" (upstream role: props.inline ? null : 'dialog', aria-modal). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/calendar/calendar.d.ts",
+    "ultimateDestination": "packages/react/src/date-picker/date-picker.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains CalendarProps prop overlap (minDate, maxDate, disabledDates, showIcon, disabled, placeholder, inputId, value, onChange, onSelect). Event shape differs: local UDatePickerProps.onSelect (line 20) is (value: Date) => void, while upstream CalendarSelectEvent (calendar.d.ts:394-403) is { originalEvent: React.SyntheticEvent; value: Nullable<Date | Date[] | string> }. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/calendar/package.json",
+    "ultimateDestination": "packages/react/src/date-picker/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UDatePicker and UDatePickerProps. Upstream defines entry points only; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/listbox/ListBox.js",
+    "ultimateDestination": "packages/react/src/listbox/listbox.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains getOptionLabel, getOptionValue, isOptionDisabled, isSelected, onOptionSelect (local handler is selectOption), onKeyDown (local handler is handleKeyDown), listbox role, and aria-multiselectable. moveFocus, role=\"option\", aria-selected, aria-disabled, and role=\"searchbox\" are not in ListBox.js. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/listbox/ListBoxBase.js",
+    "ultimateDestination": "packages/react/src/listbox/listbox.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop names (options, optionLabel, optionValue, optionDisabled, multiple, filter, filterPlaceholder, emptyMessage, disabled). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/listbox/ListBoxHeader.js",
+    "ultimateDestination": "packages/react/src/listbox/listbox.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains header filter input structure with filter and filterPlaceholder; upstream renders <InputText type=\"text\" ... /> with no role=\"searchbox\". Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/listbox/ListBoxItem.js",
+    "ultimateDestination": "packages/react/src/listbox/listbox.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains option item rendering with role=\"option\", aria-selected, aria-disabled, and selected/disabled state handling. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/listbox/listbox.d.ts",
+    "ultimateDestination": "packages/react/src/listbox/listbox.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: UListboxChangeEvent ({ originalEvent: React.SyntheticEvent; value: T | T[] }) follows upstream ListBoxChangeEvent (listbox.d.ts:147-168), which also declares stopPropagation(), preventDefault(), and target. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/listbox/package.json",
+    "ultimateDestination": "packages/react/src/listbox/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UListbox, UListboxProps, and UListboxChangeEvent. Upstream defines entry points only; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
   }
 ]

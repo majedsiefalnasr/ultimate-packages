@@ -1840,5 +1840,59 @@
     "ultimateDestination": "packages/ng/src/cascade-select/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting UCascadeSelect and its change-event type; upstream uses wildcard re-exports. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/datepicker/datepicker.ts",
+    "ultimateDestination": "packages/ng/src/date-picker/date-picker.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains minDate, maxDate, disabledDates, showIcon, showClear, dateFormat, placeholder, inputId, onInputClick, onInputKeydown, navBackward, navForward, onDateSelect, formatDate, writeControlValue, onSelect = output<Date>() (matching PrimeNG EventEmitter<Date>), aria-haspopup, aria-expanded, dialog ([attr.role]=\"inline ? null : 'dialog'\" upstream), and grid role. Rewritten on Angular signals; dayNames, stripTime, isSameDay, moveFocus, role=\"gridcell\", aria-selected, and aria-disabled are local-only (monthNames appears only as a translation key in config.getTranslation(...) upstream, not as an input). UDatePickerSelectEvent ({ originalEvent: Event; value: Date }) is defined at line 15 and re-exported in index.ts:2 but unused by onSelect. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/datepicker/style/datepickerstyle.ts",
+    "ultimateDestination": "packages/ng/src/date-picker/date-picker-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains classes keys (root, pcInputText, clearIcon, panel, header, title, dayView, dayCell, day; upstream uses weekDayCell with capital D while local uses weekdayCell) and the style/classes module shape, renamed to u-date-picker*. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 datepicker",
+    "ultimateDestination": "packages/ng/src/date-picker/date-picker-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 20/69 declarations are identical in selector and value after renaming .p-datepicker to .u-date-picker (48/69 declaration values appear in @primeuix/styles/datepicker), including 24 unique / 28 total dt('datepicker.*') tokens. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/datepicker/public_api.ts",
+    "ultimateDestination": "packages/ng/src/date-picker/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UDatePicker and UDatePickerSelectEvent; upstream uses wildcard re-exports, so only component identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/listbox/listbox.ts",
+    "ultimateDestination": "packages/ng/src/listbox/listbox.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains options, optionLabel, optionValue, optionDisabled, multiple, filter, emptyMessage, getOptionLabel, getOptionValue, isOptionDisabled, isSelected, onOptionSelect, writeControlValue, and listbox/option/searchbox roles with aria-multiselectable, aria-selected, and aria-disabled. Upstream uses filterPlaceHolder (capital H), onFilterChange (local uses onFilterInputChange), and onListKeyDown (local uses onKeyDown); moveFocus and selectFocused are local-only. Rewritten on signals; adds trackBy/trackOption in 6dcf69c3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/types/listbox/listbox.types.ts",
+    "ultimateDestination": "packages/ng/src/listbox/listbox.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: UListboxChangeEvent ({ originalEvent: Event; value: unknown }) follows upstream ListboxChangeEvent. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/listbox/style/listboxstyle.ts",
+    "ultimateDestination": "packages/ng/src/listbox/listbox-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains classes keys (root, header, pcFilter, listContainer, list, option, emptyMessage) and p-disabled/p-invalid/p-focus modifiers, renamed to u-listbox* (note classes.option emits p-listbox-option-selected/p-disabled/p-focus while CSS defines .u-listbox-option-selected/.u-listbox-option-focused/.u-listbox-option-disabled). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 listbox",
+    "ultimateDestination": "packages/ng/src/listbox/listbox-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 27/43 declarations are identical in selector and value after the class rename (34/43 declaration values appear in @primeuix/styles/listbox), including 21 unique / 25 total dt('listbox.*') tokens. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/listbox/public_api.ts",
+    "ultimateDestination": "packages/ng/src/listbox/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UListbox and UListboxChangeEvent; upstream uses wildcard re-exports, so only component identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
   }
 ]

@@ -2476,5 +2476,77 @@
     "ultimateDestination": "packages/vue/src/cascade-select/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting UCascadeSelect and createBaseCascadeSelect; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b08-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/datepicker/DatePicker.vue",
+    "ultimateDestination": "packages/vue/src/date-picker/DatePicker.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains onInputClick, navBackward, navForward, onDateSelect, formatDate, writeValue, dialog (:role=\"inline ? null : 'dialog'\" upstream) and grid roles, and aria-haspopup, aria-expanded, aria-selected, aria-disabled. onInputKeydown, stripTime, isSameDay, moveFocus, and role=\"gridcell\" are local-only. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/datepicker/BaseDatePicker.vue",
+    "ultimateDestination": "packages/vue/src/date-picker/BaseDatePicker.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends BaseInput chain and prop names (placeholder, inputId, minDate, maxDate, disabledDates, showIcon, showClear, appendTo: \"body\"). Adds dayNames/monthNames defaults; uses createBaseInput() and registers style under preset key \"datepicker\" (000c8942). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/date-picker/BaseDatePicker.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the inherited disabled (type: Boolean, default: false) prop declaration. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/datepicker/style/DatePickerStyle.js",
+    "ultimateDestination": "packages/vue/src/date-picker/date-picker-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains classes keys (root, clearIcon, panel, header, title, dayView, dayCell, day; upstream uses weekDayCell with capital D while local uses weekdayCell), renamed to u-date-picker*. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 datepicker",
+    "ultimateDestination": "packages/vue/src/date-picker/date-picker-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 20/62 declarations are identical in selector and value after the class rename (44/62 declaration values appear in @primeuix/styles/datepicker), including 24 unique / 26 total dt('datepicker.*') tokens. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/datepicker/package.json",
+    "ultimateDestination": "packages/vue/src/date-picker/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UDatePicker and createBaseDatePicker; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/listbox/Listbox.vue",
+    "ultimateDestination": "packages/vue/src/listbox/Listbox.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains getOptionLabel, getOptionValue, isOptionDisabled, isSelected, onOptionSelect, writeValue, and searchbox/listbox/option roles with aria-multiselectable, aria-selected, and aria-disabled. Upstream uses onFilterChange (local uses onFilterInputChange) and onListKeyDown (local uses onKeyDown); moveFocus is local-only. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/listbox/BaseListbox.vue",
+    "ultimateDestination": "packages/vue/src/listbox/BaseListbox.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends BaseEditableHolder chain and prop names (options, optionLabel, optionValue, optionDisabled, multiple, filter, filterPlaceholder, emptyMessage, ariaLabel). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/core/src/baseeditableholder/BaseEditableHolder.vue",
+    "ultimateDestination": "packages/vue/src/listbox/BaseListbox.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the inherited disabled (type: Boolean, default: false) prop declaration. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/listbox/style/ListboxStyle.js",
+    "ultimateDestination": "packages/vue/src/listbox/listbox-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains classes keys (root, header, pcFilter, listContainer, list, option, emptyMessage), renamed to u-listbox*. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 listbox",
+    "ultimateDestination": "packages/vue/src/listbox/listbox-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 24/40 declarations are identical in selector and value after the class rename (31/40 declaration values appear in @primeuix/styles/listbox), including 18 unique / 18 total dt('listbox.*') tokens. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/listbox/package.json",
+    "ultimateDestination": "packages/vue/src/listbox/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UListbox and createBaseListbox; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b09-evidence.md."
   }
 ]
