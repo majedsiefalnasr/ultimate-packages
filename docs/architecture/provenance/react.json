@@ -1168,5 +1168,71 @@
     "ultimateDestination": "packages/react/src/timeline/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064), ticket #275. Exports UTimeline and TypeScript types UTimelineHandle, UTimelineProps, and UTimelineSlot."
+  },
+  {
+    "originalPath": "components/lib/card/CardBase.js",
+    "ultimateDestination": "packages/react/src/card/card-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). seven renamed section classes, local root resolver, #250 header image width:100% rule; old literal CSS replaced. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 card",
+    "ultimateDestination": "packages/react/src/card/card-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). #250 retains four declaration blocks and dt tokens, renames selectors, omits caption, adds separately attributed header image rule. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/card/package.json",
+    "ultimateDestination": "packages/react/src/card/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064; GAP-094 Amendment A1). built Card entry and declarations, local UCard/UCardProps and #250 UCardRegion; only entry-point fact shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/image/ImageBase.js",
+    "ultimateDestination": "packages/react/src/image/image-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). retained adapted root/mask/indicator/hover/toolbar/action/preview rules, renamed selector structure, reduced transitions/download. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 image",
+    "ultimateDestination": "packages/react/src/image/image-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, ambiguity rule). corresponding seven declaration blocks including preview hover, flattened tokens, omitted focus/animation. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/image/style/imagestyle.ts",
+    "ultimateDestination": "packages/react/src/image/image-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, ambiguity rule). 11 ordered keys, per-action selectors, renamed and simplified. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/image/style/ImageStyle.js",
+    "ultimateDestination": "packages/react/src/image/image-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, ambiguity rule). same ordered map and per-action classes, removed preview/disabled branches; identical to Angular source on relevant structure. The two map sources are indistinguishable on retained expression; both are accepted under ADR-064 ambiguity. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/image/Image.js",
+    "ultimateDestination": "packages/react/src/image/image.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). retained state hooks, overlay/control order, visibility/reset and rotate/zoom, Ultimate TSX hooks/base/focus trap and Escape/display order; drops download, PT, imperative handle, body scroll and CSSTransition lifecycle. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/image/ImageBase.js",
+    "ultimateDestination": "packages/react/src/image/image.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, ambiguity rule). rotate/scale concatenation retained as template literal, expression also NG/Vue. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/image/image.ts",
+    "ultimateDestination": "packages/react/src/image/image.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064, ambiguity rule). predictive bound comparisons with numeric step/min/max, shared focus/close structure and onImageError; equivalent behavior is possible, but the same predictive step arithmetic is absent from the pinned React and Vue checks. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/image/package.json",
+    "ultimateDestination": "packages/react/src/image/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064; GAP-094 Amendment A1). only component entry identity shared; local UImage/UImageProps exports. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
   }
 ]

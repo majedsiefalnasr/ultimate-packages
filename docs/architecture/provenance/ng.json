@@ -1510,5 +1510,29 @@
     "ultimateDestination": "packages/ng/src/timeline/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064), ticket #275. Exports UTimeline standalone component without PrimeNG TimelineModule."
+  },
+  {
+    "originalPath": "packages/primeng/src/card/public_api.ts",
+    "ultimateDestination": "packages/ng/src/card/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064; GAP-094 Amendment A1). PrimeNG entry-point identity only; named UCard replaces wildcard types/component/style re-exports. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/image/image.ts",
+    "ultimateDestination": "packages/ng/src/image/image.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (ADR-064). retained template/toolbar, input/output comments, predictive zoom comparisons, rotation/scale/visibility/reset; uses signals, reduced surface, UOverlay/UFocusTrap, local Dialog/Escape patterns; GAP-092 formatting only. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/hooks/useGlobalOnEscapeKey.js",
+    "ultimateDestination": "packages/ng/src/image/image.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). PrimeReact IMAGE:400 interface constant explicitly documented and consumed through shared priorities; Image.js invokes the constant for visibility-scoped Escape behavior, while Ultimate uses shared registries and dynamic secondary ordering, retaining no hook implementation. No redundant Image.js entry. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/image/public_api.ts",
+    "ultimateDestination": "packages/ng/src/image/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064; GAP-094 Amendment A1). only entry-point identity shared; named UImage replaces wildcard types/component/style exports. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
   }
 ]
