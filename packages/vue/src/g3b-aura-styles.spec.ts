@@ -23,10 +23,6 @@ import { UToolbar } from "./toolbar";
  * registry is reset before every test, as in G3-A.
  */
 const KEY_ATTR = "data-u-style";
-/** Spec §5.6: the only unresolved references; every other list is empty. */
-const UNRESOLVED: Record<string, string[]> = {
-  scrollpanel: ["--u-scrollpanel-barfocus-ring-offset", "--u-scrollpanel-barfocus-ring-width"],
-};
 
 type Render = () => VNode;
 const PANELS: Array<[string, string, boolean]> = [
@@ -187,6 +183,8 @@ interface StateRow {
   all: string;
   selector: string;
   expected: number[];
+  /** The matched elements are teleported to `body`. */
+  onBody?: boolean;
 }
 const ACTIVE =
   '.u-accordionpanel:not([data-p-disabled="true"])[data-p-active="true"] > .u-accordionheader';
@@ -311,6 +309,7 @@ const ROWS: StateRow[] = [
   },
   {
     name: "blockui document mask PX-B4",
+    onBody: true,
     key: "blockui",
     node: () => h(UBlockUI, { blocked: true, fullScreen: true }, () => "C"),
     all: ".u-blockui-mask",
@@ -371,10 +370,10 @@ describe("GAP-064 G3-B — Vue", () => {
     });
 
     it.each(c.mounts.map((node, i) => ({ i, node })))(
-      "resolves every variable except the Spec §5.6 list (C2) mount $i",
+      "resolves every variable (C2) mount $i",
       async ({ node }) => {
         await render(node);
-        expect(unresolved(c.key)).toEqual(UNRESOLVED[c.key] ?? []);
+        expect(unresolved(c.key)).toEqual([]);
         expect(cssFor(c.key)).toContain(`var(--u-${c.key}-`);
       }
     );
@@ -382,9 +381,11 @@ describe("GAP-064 G3-B — Vue", () => {
 
   describe("state selectors match the rendered state (C3)", () => {
     it.each(ROWS)("$name", async (row) => {
+      if (row.onBody) document.body.innerHTML = "";
       const el = await render(row.node);
       expect(cssFor(row.key), "selector styled").toContain(row.selector);
-      expect(matching(el, row.all, row.selector)).toEqual(row.expected);
+      const root = row.onBody ? document.body : el;
+      expect(matching(root, row.all, row.selector)).toEqual(row.expected);
     });
   });
 

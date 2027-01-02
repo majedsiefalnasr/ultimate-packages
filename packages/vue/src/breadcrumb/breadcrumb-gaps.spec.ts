@@ -82,6 +82,32 @@ describe("UBreadcrumb Phase 4 gap rows (#249)", () => {
     expect(push).toHaveBeenCalledWith("/a");
   });
 
+  it("row 12: a named route resolves its href through the router and pushes the object (#346)", async () => {
+    const to = { name: "details", params: { id: "7" } };
+    const push = vi.fn();
+    const resolve = vi.fn(() => ({ href: "/app/details/7" }));
+    const wrapper = mount(UBreadcrumb, {
+      props: { model: [{ label: "D", to }] },
+      global: { mocks: { $router: { push, resolve } } },
+    });
+    const link = wrapper.find("a");
+    expect(link.attributes("href")).toBe("/app/details/7");
+    await link.trigger("click");
+    expect(resolve).toHaveBeenCalledWith(to);
+    expect(push).toHaveBeenCalledWith(to);
+  });
+
+  it("row 12: a route the router cannot resolve keeps the # fallback (#346)", () => {
+    const resolve = vi.fn(() => {
+      throw new Error('No match for {"name":"missing","params":{}}');
+    });
+    const wrapper = mount(UBreadcrumb, {
+      props: { model: [{ label: "D", to: { name: "missing" } }] },
+      global: { mocks: { $router: { push: vi.fn(), resolve } } },
+    });
+    expect(wrapper.find("a").attributes("href")).toBe("#");
+  });
+
   it("row 14: a hidden last item leaves no trailing separator and moves current", () => {
     const original = window.location.pathname;
     window.history.pushState({}, "", "/category");

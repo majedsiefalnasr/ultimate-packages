@@ -551,6 +551,7 @@
   },
   "scripts": {
     "build": "tsup && tsc -p tsconfig.dts.json --declaration --emitDeclarationOnly --outDir dist && node scripts/rename-dts.mjs",
+    "validate": "node ../../scripts/validate-optional-editor-types.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",

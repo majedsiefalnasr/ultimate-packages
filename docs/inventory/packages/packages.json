@@ -2849,6 +2849,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/ng/e2e/scroll-panel.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/ng/e2e/scroller.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -3122,6 +3126,10 @@
         },
         {
           "path": "packages/ng/ripple/ng-package.json",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/ng/scripts/guard-optional-peer-types.mjs",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -4381,7 +4389,7 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         }
       ],
-      "build": "ng-packagr -p ng-package.json",
+      "build": "ng-packagr -p ng-package.json && node scripts/guard-optional-peer-types.mjs",
       "coverage": {
         "id": "package.ultimate.ng",
         "tickets": [
@@ -4779,6 +4787,10 @@
         },
         {
           "path": "packages/react/e2e/ripple.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
+          "path": "packages/react/e2e/scroll-panel.spec.tsx",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
@@ -9275,6 +9287,10 @@
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
         {
+          "path": "packages/vue/e2e/scroll-panel.spec.ts",
+          "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
+        },
+        {
           "path": "packages/vue/e2e/scroller.spec.ts",
           "reason": "Package documentation, configuration, build/test support or evidence; not independently classified as product items"
         },
@@ -11563,7 +11579,8 @@
         "packages/ng/src/editor/editor-style.ts",
         "packages/ng/src/editor/editor.ts",
         "packages/ng/src/editor/index.ts",
-        "packages/ng/src/editor/load-editor.ts"
+        "packages/ng/src/editor/load-editor.ts",
+        "packages/ng/src/editor/tiptap-types.ts"
       ],
       "coverage": {
         "id": "package.ultimate.ng.editor",
@@ -13268,7 +13285,8 @@
         "packages/react/src/editor/editor-style.ts",
         "packages/react/src/editor/editor.tsx",
         "packages/react/src/editor/index.ts",
-        "packages/react/src/editor/load-editor.ts"
+        "packages/react/src/editor/load-editor.ts",
+        "packages/react/src/editor/tiptap-types.ts"
       ],
       "coverage": {
         "id": "package.ultimate.react.editor",

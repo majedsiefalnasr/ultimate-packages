@@ -177,6 +177,13 @@ describe("UBreadcrumb Phase 4 gap rows (#249)", () => {
     expect(tag("sep").length).toBe(2);
   });
 
+  it("row 19: pt.pcBadge reaches the item badge (#346)", () => {
+    const fixture = setup([{ label: "A", badge: 3 }], {
+      pt: { pcBadge: { root: { "data-t": "badge" } } },
+    });
+    expect(q(fixture, "u-badge")?.getAttribute("data-t")).toBe("badge");
+  });
+
   it("row 20: unstyled drops the component classes", () => {
     const fixture = setup(items, { unstyled: true });
     expect(q(fixture, "nav")?.className ?? "").not.toContain("u-breadcrumb");

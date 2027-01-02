@@ -10,7 +10,7 @@ Shared structural CSS for ScrollPanel.
 
 ## Framework surface
 
-See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/scrollpanel only; exports the named string constant style with no imports or runtime logic. Covers .u-scroll-panel, .u-scroll-panel-content-container, .u-scroll-panel-content, and .u-scroll-panel-bar (-x, -y, -hidden, -grabbed) using 9 scrollpanel.* dt('...') placeholders. Source defect observed: scrollpanel.barfocus.ring.width and scrollpanel.barfocus.ring.offset omit the dot between bar and focus (unlike the other three scrollpanel.bar.focus.ring.* placeholders).
+See [authored signatures and interpretation](README.md). Available at the subpath @ultimate/uix-styles/scrollpanel only; exports the named string constant style with no imports or runtime logic. Covers .u-scroll-panel, .u-scroll-panel-content-container, .u-scroll-panel-content, and .u-scroll-panel-bar (-x, -y, -hidden, -grabbed) using 9 scrollpanel.* dt('...') placeholders.
 
 ## Public exports
 

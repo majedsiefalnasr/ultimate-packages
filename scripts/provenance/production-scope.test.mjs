@@ -82,6 +82,10 @@ test("parseBuildScript recognises the repository's build forms", () => {
     ngPackagr: "ng-package.json",
     tscPrograms: [],
   });
+  assert.deepEqual(
+    parseBuildScript("ng-packagr -p ng-package.json && node scripts/guard-optional-peer-types.mjs"),
+    { tsup: false, ngPackagr: "ng-package.json", tscPrograms: [] }
+  );
   assert.deepEqual(parseBuildScript(VUE_BUILD), {
     tsup: true,
     ngPackagr: null,

@@ -36,3 +36,15 @@ export const MaxHeight: Story = {
     `,
   }),
 };
+
+export const PassThrough: Story = {
+  render: () => ({
+    components: { UScrollPanel },
+    setup: () => ({ pt: { barx: { "aria-label": "Horizontal", tabindex: "-1" } } }),
+    template: `
+      <UScrollPanel unstyled :pt="pt" style="width: 200px; height: 200px;">
+        <div style="width: 100px; height: 100px;">Fits</div>
+      </UScrollPanel>
+    `,
+  }),
+};

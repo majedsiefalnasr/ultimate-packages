@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Editor } from "@tiptap/core";
+import { Editor, Extension, type AnyExtension } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
 import { TextStyleKit } from "@tiptap/extension-text-style";
 import TextAlign from "@tiptap/extension-text-align";
@@ -81,6 +81,27 @@ describe("UEditor (Angular, Tiptap 3)", () => {
     expect(fixture.componentInstance.getEditor()).toBeNull();
     expect(errSpy).toHaveBeenCalled();
     expect(String(errSpy.mock.calls[0]?.[0])).toContain("@tiptap/core");
+    fixture.destroy();
+  });
+
+  it("keeps every control disabled until the editor has loaded", async () => {
+    const fixture = TestBed.createComponent(UEditor);
+    fixture.componentRef.setInput("extensions", [StarterKit.configure({ link: false })]);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const disabled = (label: string) =>
+      host.querySelector(`[aria-label="${label}"]`)!.hasAttribute("disabled");
+    const controls = Array.from(
+      host.querySelectorAll(
+        '[role="toolbar"] button, [role="toolbar"] select, [role="toolbar"] input'
+      )
+    );
+    expect(controls.every((control) => control.hasAttribute("disabled"))).toBe(true);
+    await flush();
+    fixture.detectChanges();
+    expect(disabled("Link")).toBe(true);
+    expect(disabled("Image")).toBe(false);
+    expect(disabled("Clear formatting")).toBe(false);
     fixture.destroy();
   });
 
@@ -371,5 +392,123 @@ describe("UEditor (Angular) second review regressions", () => {
       "Select the text to link."
     );
     fixture.destroy();
+  });
+});
+
+describe("UEditor (Angular) disabled features", () => {
+  const TOOLBAR = [
+    "Heading level",
+    "Font family",
+    "Bold",
+    "Italic",
+    "Underline",
+    "Text color",
+    "Background color",
+    "Ordered list",
+    "Bullet list",
+    "Align left",
+    "Align center",
+    "Align right",
+    "Justify",
+    "Link",
+    "Image",
+    "Code block",
+    "Clear formatting",
+  ];
+  const disabledLabels = (host: HTMLElement) =>
+    TOOLBAR.filter((label) =>
+      host.querySelector(`[aria-label="${label}"]`)!.hasAttribute("disabled")
+    );
+  const mountWith = async (extensions: AnyExtension[], loader = realMods) => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: U_EDITOR_LOADER, useValue: loader }],
+    });
+    const fixture = TestBed.createComponent(UEditor);
+    fixture.componentRef.setInput("extensions", extensions);
+    fixture.detectChanges();
+    await flush();
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  };
+  const FEATURES: [string, () => AnyExtension, string[]][] = [
+    ["heading", () => StarterKit.configure({ heading: false }), ["Heading level"]],
+    [
+      "paragraph",
+      () =>
+        StarterKit.configure({
+          paragraph: false,
+          orderedList: false,
+          bulletList: false,
+          listItem: false,
+        }),
+      ["Heading level", "Ordered list", "Bullet list"],
+    ],
+    ["fontFamily", () => TextStyleKit.configure({ fontFamily: false }), ["Font family"]],
+    ["bold", () => StarterKit.configure({ bold: false }), ["Bold"]],
+    ["italic", () => StarterKit.configure({ italic: false }), ["Italic"]],
+    ["underline", () => StarterKit.configure({ underline: false }), ["Underline"]],
+    ["color", () => TextStyleKit.configure({ color: false }), ["Text color"]],
+    [
+      "backgroundColor",
+      () => TextStyleKit.configure({ backgroundColor: false }),
+      ["Background color"],
+    ],
+    [
+      "textStyle",
+      () => TextStyleKit.configure({ textStyle: false }),
+      ["Font family", "Text color", "Background color"],
+    ],
+    ["orderedList", () => StarterKit.configure({ orderedList: false }), ["Ordered list"]],
+    ["bulletList", () => StarterKit.configure({ bulletList: false }), ["Bullet list"]],
+    [
+      "textAlign",
+      () => Extension.create({ name: "textAlign" }),
+      ["Align left", "Align center", "Align right", "Justify"],
+    ],
+    ["link", () => StarterKit.configure({ link: false }), ["Link"]],
+    ["image", () => Extension.create({ name: "image" }), ["Image"]],
+    ["codeBlock", () => StarterKit.configure({ codeBlock: false }), ["Code block"]],
+  ];
+
+  it.each(FEATURES)("disables only the controls of %s", async (_name, extension, labels) => {
+    expect(disabledLabels(await mountWith([extension()]))).toEqual(labels);
+  });
+
+  it("keeps every control disabled when the peers cannot load", async () => {
+    vi.spyOn(console, "error").mockImplementationOnce(() => {});
+    const host = await mountWith([], () => Promise.reject(new Error("Missing peer")));
+    expect(disabledLabels(host)).toEqual(TOOLBAR);
+  });
+});
+
+describe("UEditor (Angular) consumer StarterKit", () => {
+  const linkOptions = (editor: Editor) =>
+    editor.extensionManager.extensions.find((extension) => extension.name === "link")!.options;
+  const mountKit = async (kit: ReturnType<typeof StarterKit.configure>) => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: U_EDITOR_LOADER, useValue: realMods }],
+    });
+    const fixture = TestBed.createComponent(UEditor);
+    fixture.componentRef.setInput("extensions", [kit]);
+    fixture.componentInstance.writeValue('<p><a href="ftp://files.example">a</a></p>');
+    fixture.detectChanges();
+    await flush();
+    return { fixture, editor: fixture.componentInstance.getEditor()! };
+  };
+
+  it("keeps the link policy when the consumer configures StarterKit", async () => {
+    const mounted = await mountKit(StarterKit.configure({ heading: false }));
+    const { editor } = mounted;
+    expect(editor.getHTML()).toBe("<p>a</p>");
+    expect(linkOptions(editor)["openOnClick"]).toBe(false);
+    mounted.fixture.destroy();
+  });
+
+  it("lets the consumer's own link options win", async () => {
+    const mounted = await mountKit(StarterKit.configure({ link: { openOnClick: true } }));
+    const { editor } = mounted;
+    expect(linkOptions(editor)["openOnClick"]).toBe(true);
+    expect(editor.getHTML()).toBe("<p>a</p>");
+    mounted.fixture.destroy();
   });
 });

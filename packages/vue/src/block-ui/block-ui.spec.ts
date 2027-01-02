@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
-import { mount } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
+import { createSSRApp, defineComponent, h, KeepAlive, ref } from "vue";
+import { renderToString } from "vue/server-renderer";
 import { UBlockUI } from "./index";
 
 describe("UBlockUI", () => {
@@ -30,9 +32,28 @@ describe("UBlockUI", () => {
     expect(wrapper.attributes("aria-busy")).toBe("true");
   });
 
-  it("applies the fullScreen document mask class", () => {
+  it("applies the fullScreen document mask class", async () => {
     const wrapper = mount(UBlockUI, { props: { blocked: true, fullScreen: true } });
-    expect(wrapper.find(".u-blockui-mask-document").exists()).toBe(true);
+    await wrapper.vm.$nextTick();
+    expect(document.querySelector(".u-blockui-mask-document")?.parentElement).toBe(document.body);
+    wrapper.unmount();
+    expect(document.querySelector(".u-blockui-mask")).toBeNull();
+  });
+
+  it("moves the full-screen mask to body and back, and renders it in place on the server (#346)", async () => {
+    // Attached, so the in-place mask is still reachable through `document`.
+    const wrapper = mount(UBlockUI, {
+      props: { blocked: true, fullScreen: true },
+      attachTo: document.body,
+    });
+    await wrapper.vm.$nextTick();
+    const mask = () => document.querySelector(".u-blockui-mask");
+    expect(mask()?.parentElement).toBe(document.body);
+    await wrapper.setProps({ fullScreen: false });
+    expect(mask()?.parentElement).toBe(wrapper.element);
+    wrapper.unmount();
+    const html = await renderToString(createSSRApp(UBlockUI, { blocked: true, fullScreen: true }));
+    expect(html).toContain("u-blockui-mask-document");
   });
 
   it("emits blocked and unblocked as blocked toggles", async () => {
@@ -198,5 +219,76 @@ describe("UBlockUI unblocked timing (#248)", () => {
     await wrapper.setProps({ blocked: false });
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(seen).toEqual([false]);
+  });
+});
+
+describe("UBlockUI under KeepAlive (#346)", () => {
+  it("takes the full-screen mask off body while the view is deactivated", async () => {
+    const Host = defineComponent({
+      props: { show: Boolean },
+      render() {
+        return h(KeepAlive, null, {
+          default: () => (this.show ? h(UBlockUI, { blocked: true, fullScreen: true }) : null),
+        });
+      },
+    });
+    const wrapper = mount(Host, { props: { show: true }, attachTo: document.body });
+    await wrapper.vm.$nextTick();
+    const onBody = () => document.querySelector("body > .u-blockui-mask");
+    expect(onBody()).not.toBeNull();
+    await wrapper.setProps({ show: false });
+    expect(onBody()).toBeNull();
+    await wrapper.setProps({ show: true });
+    expect(onBody()).not.toBeNull();
+    wrapper.unmount();
+  });
+
+  // A cached view holding a full-screen UBlockUI that `blocked` mounts on demand.
+  function cachedView() {
+    const blocked = ref(false);
+    const View = defineComponent({
+      render: () =>
+        h("div", blocked.value ? [h(UBlockUI, { blocked: true, fullScreen: true })] : []),
+    });
+    const Host = defineComponent({
+      props: { show: Boolean },
+      render() {
+        return h(KeepAlive, null, { default: () => (this.show ? h(View) : null) });
+      },
+    });
+    const wrapper = mount(Host, { props: { show: true }, attachTo: document.body });
+    return { blocked, wrapper };
+  }
+  const onBody = () => document.querySelector("body > .u-blockui-mask");
+  const locked = () => document.body.classList.contains("u-overflow-hidden");
+
+  it("releases the scroll lock while deactivated and takes it again on activation", async () => {
+    const { blocked, wrapper } = cachedView();
+    blocked.value = true;
+    await flushPromises();
+    expect(locked()).toBe(true);
+    await wrapper.setProps({ show: false });
+    expect(locked()).toBe(false);
+    await wrapper.setProps({ show: true });
+    expect(locked()).toBe(true);
+    wrapper.unmount();
+    expect(locked()).toBe(false);
+  });
+
+  it("neither moves to body, locks nor blurs when first mounted in a deactivated view", async () => {
+    const input = document.body.appendChild(document.createElement("input"));
+    const { blocked, wrapper } = cachedView();
+    await wrapper.setProps({ show: false });
+    input.focus();
+    blocked.value = true;
+    await flushPromises();
+    expect(onBody()).toBeNull();
+    expect(locked()).toBe(false);
+    expect(document.activeElement).toBe(input);
+    await wrapper.setProps({ show: true });
+    expect(onBody()).not.toBeNull();
+    expect(locked()).toBe(true);
+    wrapper.unmount();
+    input.remove();
   });
 });

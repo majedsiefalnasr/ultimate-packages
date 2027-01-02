@@ -79,3 +79,9 @@ These are inherited Prime defects and are not parity requirements:
 
 - Angular and React leave the content element without the id that `aria-controls` references.
 - The `scrollpanel.barfocus.ring.*` tokens do not resolve, so the bar focus ring is the browser default or incomplete.
+
+Update: follow-up #344 fixed both.
+
+## Ruling on the focus reveal (#344)
+
+A scrollbar with keyboard focus is shown, while PrimeNG, PrimeReact and PrimeVue keep it hidden unless the pointer is over the panel. The user ruled on 2027-01-02 that this is an intentional Ultimate difference (class C in `PARITY_PLAYBOOK.md` §8.2), because the focus ring must be visible. The ruling was recorded after the code was written.
