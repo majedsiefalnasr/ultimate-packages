@@ -1234,5 +1234,11 @@
     "ultimateDestination": "packages/react/src/image/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064; GAP-094 Amendment A1). only component entry identity shared; local UImage/UImageProps exports. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/hooks/useGlobalOnEscapeKey.js",
+    "ultimateDestination": "packages/react/src/image/image.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE (ADR-064). PrimeReact defines IMAGE as 400 in useGlobalOnEscapeKey.js; Image.js consumes it with secondary priority 0. UImage consumes this documented priority through ESCAPE_PRIORITIES.IMAGE and pairs it with dynamic displayOrder. No upstream hook implementation is retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
   }
 ]
