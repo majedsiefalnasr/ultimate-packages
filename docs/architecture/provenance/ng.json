@@ -2032,5 +2032,23 @@
     "ultimateDestination": "packages/ng/src/tabs/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting UTabs, UTabList, UTab, UTabPanels, UTabPanel; upstream uses wildcard re-exports (./tabs, ./tabs.module, ./tablist, ./tab, ./tabpanel, ./tabpanels, ./style/tabsstyle), so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/contextmenu/public_api.ts",
+    "ultimateDestination": "packages/ng/src/context-menu/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Ultimate explicitly exports UContextMenu from ./context-menu; PrimeNG wildcard-exports primeng/types/contextmenu, ./contextmenu and ./style/contextmenustyle. Commonality is the public component entry point. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/megamenu/public_api.ts",
+    "ultimateDestination": "packages/ng/src/mega-menu/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Ultimate explicitly exports UMegaMenu, UMegaMenuColumnGroup and type UMegaMenuItem from three local sibling paths; PrimeNG wildcard-exports primeng/types/megamenu, ./megamenu and ./style/megamenustyle. Commonality is the public component entry point. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/api/megamenuitem.ts",
+    "ultimateDestination": "packages/ng/src/mega-menu/mega-menu-item.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: PrimeNG MegaMenuItem exposes items?: MenuItem[][]; megamenu.ts confirms columns of groups with leaf items. Ultimate defines its own UMegaMenuItem and UMegaMenuGroup interfaces over Omit<UMenuItem, 'items'>; only the public type shape (a root item's items as columns of groups) is in common, with no upstream declaration, member list or comment wording retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
   }
 ]

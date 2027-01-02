@@ -2746,5 +2746,41 @@
     "ultimateDestination": "packages/vue/src/tabs/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting UTabs, UTabList, UTab, UTabPanels, UTabPanel and createBaseTabs; upstream defines the package entry point only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b12-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/contextmenu/ContextMenu.vue",
+    "ultimateDestination": "packages/vue/src/context-menu/ContextMenu.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains Portal/visible container, show/hide lifecycle, document contextmenu listener, pageX/pageY + 1 and overflow-flipping position logic, and reduced keyboard dispatch structure; adapted to a flat model, Ultimate portal, dismissal and focus APIs. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/contextmenu/ContextMenuSub.vue",
+    "ultimateDestination": "packages/vue/src/context-menu/ContextMenu.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the menu-list/item/content/link/icon/label template hierarchy, cx section names, separator branch and command payload; flattened processed items and removed recursive submenus and passthrough. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/contextmenu/package.json",
+    "ultimateDestination": "packages/vue/src/context-menu/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Ultimate barrel exports UContextMenu; upstream metadata points main/module to ContextMenu.vue, sharing entry identity only. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/megamenu/MegaMenu.vue",
+    "ultimateDestination": "packages/vue/src/mega-menu/MegaMenu.vue",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Standalone menu component and activation/navigation behavior inform an Ultimate root implementation using raw model items, a single openItem and DOM roving focus; upstream processed-item state, mobile handling and search are absent. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/megamenu/MegaMenuSub.vue",
+    "ultimateDestination": "packages/vue/src/mega-menu/MegaMenu.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains item/content/link/icon/label/submenu icon hierarchy and inline overlay/grid/column nesting and cx section names; flattened to raw model columns and Ultimate column-group components. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/megamenu/package.json",
+    "ultimateDestination": "packages/vue/src/mega-menu/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Ultimate barrel exports UMegaMenu, UMegaMenuColumnGroup and createBaseMegaMenu; upstream metadata points main/module to MegaMenu.vue, sharing entry identity only. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b13-evidence.md."
   }
 ]
