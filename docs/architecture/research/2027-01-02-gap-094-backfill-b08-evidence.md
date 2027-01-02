@@ -111,3 +111,25 @@ One row per table row above: 33 rows (`ng` 10, `react` 10, `vue` 13) over 19 des
 ## Independent review (Gate 1)
 
 An independent read-only review checked all 21 destinations against the pinned archives, themes and history. Verdict: **CHANGES REQUIRED**. Must-fix: hold the two React stylesheets; correct the React `emptyMessage` default claim, the React style class-key attribution, the ng `isOptionGroup` claim and the ng `input` class key. Should-fix: map later commits to destinations, describe the proposed rows, and correct the React `onSelect`/`onChange`, Vue `emptyMessage`/`suggestions` and Vue sublist role wording. All were applied above. No row was added or reclassified; two rows were removed by the hold. The review confirmed the baseline, governing records, commits, style match counts, `originalPath` values and classifications of the 33 remaining rows.
+
+## Gate 2 result
+
+The 33 rows above were appended as pure insertions (`ng` 10, `react` 10, `vue` 13; 27 `COPY`/`adapted`, 6 `REFERENCE`/`reimplemented-with-reference`) for 6, 4, and 9 destinations (`+60`, `+60`, `+78` lines; `0` deleted lines in each manifest). Existing entries in `ng.json` (297), `react.json` (274), and `vue.json` (400) remain byte-identical prefixes; new totals are 307, 284, and 413. Exactly the 19 covered B08 paths were removed from `known-missing.json`: **261 → 242** (`ng` 66 → 60, `react` 97 → 93, `vue` 98 → 89).
+
+Five held React stylesheets remain listed in `known-missing.json`:
+
+- B05 (`#e24c4c`): `packages/react/src/input-chips/input-chips-style.ts`, `packages/react/src/input-number/input-number-style.ts`
+- B06 (`#e24c4c`): `packages/react/src/input-otp/input-otp-style.ts`
+- B08 (`lara-light-*` declaration combinations): `packages/react/src/autocomplete/autocomplete-style.ts`, `packages/react/src/cascade-select/cascade-select-style.ts`
+
+## Gate 3 — Local verification
+
+Under Node 24.15.0, after commit `f6d23cc1`:
+
+- Strict `pnpm run provenance:validate` exited 1 as expected, with exactly 242 missing-entry failures (`ng` 60, `react` 93, `vue` 89) and 3 per-package summary lines. Set difference of `known-missing.json` against `origin/docs/349-provenance-backfill`: `before=261`, `after=242`, `removed=19`, `added=0`; the removed set equals the 19 distinct appended `ultimateDestination` values, and every appended row uses the four-field schema.
+- Ratchet `pnpm run provenance:validate -- --base-ref origin/docs/349-provenance-backfill --known-missing docs/architecture/provenance/known-missing.json` exited 0 with 242 remaining and `new=0` across all 12 watched packages.
+- `git diff --numstat origin/docs/349-provenance-backfill..f6d23cc1` confirmed 0 deleted lines in `ng.json`, `react.json`, and `vue.json` and 19 deletions in `known-missing.json`.
+- `pnpm exec prettier --check` on all 5 batch files and `git diff --check origin/docs/349-provenance-backfill..f6d23cc1` passed.
+- `pnpm run build` and `pnpm run test:scripts` exited 0 (415 passed, 0 failed, 0 cancelled, 0 skipped, 0 todo).
+
+These are local checks. They do not establish CI results, PR approval, merge, or GAP-094 completion.
