@@ -1858,5 +1858,65 @@
     "ultimateDestination": "packages/vue/src/inline-message/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE (ADR-064; GAP-094 Amendment A1). public component entry only and locally authored factory export, no retained barrel expression. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b01-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/metergroup/BaseMeterGroup.vue",
+    "ultimateDestination": "packages/vue/src/meter-group/BaseMeterGroup.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the six props with types and defaults; value defaults to an empty array and is typed readonly. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/metergroup/MeterGroup.vue",
+    "ultimateDestination": "packages/vue/src/meter-group/MeterGroup.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains template, slots and percentage computations; percentValue split into unrounded geometry and rounded label values. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/metergroup/MeterGroupLabel.vue",
+    "ultimateDestination": "packages/vue/src/meter-group/MeterGroup.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the label list markup, folded into the same component. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/metergroup/metergroup.ts",
+    "ultimateDestination": "packages/vue/src/meter-group/MeterGroup.vue",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: the zero-range guard (max equals min yields 100) is equivalent behavior with PrimeNG percent(); the destination class comes from its other rows; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/metergroup/package.json",
+    "ultimateDestination": "packages/vue/src/meter-group/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/badge/BaseBadge.vue",
+    "ultimateDestination": "packages/vue/src/overlay-badge/BaseOverlayBadge.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: retains the value, severity and size prop declarations as a typed Ultimate base factory. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/overlaybadge/package.json",
+    "ultimateDestination": "packages/vue/src/overlay-badge/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/progressbar/package.json",
+    "ultimateDestination": "packages/vue/src/progress-bar/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/skeleton/package.json",
+    "ultimateDestination": "packages/vue/src/skeleton/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/toast/package.json",
+    "ultimateDestination": "packages/vue/src/toast/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b02-evidence.md."
   }
 ]
