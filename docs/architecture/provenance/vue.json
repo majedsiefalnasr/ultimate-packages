@@ -2620,5 +2620,71 @@
     "ultimateDestination": "packages/vue/src/select/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting USelect and createBaseSelect; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/breadcrumb/BaseBreadcrumb.vue",
+    "ultimateDestination": "packages/vue/src/breadcrumb/BaseBreadcrumb.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends: BaseComponent, model, home prop declarations. Adds homeAriaLabel; omits $pcBreadcrumb/$parentInstance provide. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/breadcrumb/Breadcrumb.vue",
+    "ultimateDestination": "packages/vue/src/breadcrumb/Breadcrumb.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains separator slot, aria-hidden on separator glyph, root <nav>/<ol> structure, and ptmi/ptm passthrough. Adds item/itemicon slots, item-select emit, role=\"separator\". Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/breadcrumb/BreadcrumbItem.vue",
+    "ultimateDestination": "packages/vue/src/breadcrumb/Breadcrumb.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains onClick, aria-current, isCurrentUrl current-page check, and function-valued label/visible/disabled resolution (inlined into Breadcrumb.vue). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/breadcrumb/package.json",
+    "ultimateDestination": "packages/vue/src/breadcrumb/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UBreadcrumb and createBaseBreadcrumb; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/dock/BaseDock.vue",
+    "ultimateDestination": "packages/vue/src/dock/BaseDock.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends: BaseComponent, model, position, ariaLabel prop declarations. Omits class, style, tooltipOptions, menuId, tabindex, breakpoint, ariaLabelledby, $pcDock/$parentInstance provide. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/dock/Dock.vue",
+    "ultimateDestination": "packages/vue/src/dock/Dock.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains root/container structure and aria-label. Omits aria-labelledby, bindMatchMediaListener/unbindMatchMediaListener. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/dock/DockSub.vue",
+    "ultimateDestination": "packages/vue/src/dock/Dock.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains role=\"menu\"/role=\"menuitem\", aria-disabled, aria-label, and onItemClick (inlined into Dock.vue). Adds item-select emit, role=\"none\", and roving keyboard navigation (getItemLinks, renderedItems, resolveOwnItem, moveFocus, focusEdge, onKeydown). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/dock/package.json",
+    "ultimateDestination": "packages/vue/src/dock/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UDock and createBaseDock; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/steps/BaseSteps.vue",
+    "ultimateDestination": "packages/vue/src/steps/BaseSteps.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains extends: BaseComponent, model, readonly, activeStep prop declarations. Omits id, $pcSteps/$parentInstance provide. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/steps/Steps.vue",
+    "ultimateDestination": "packages/vue/src/steps/Steps.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains activeStep, isActive, isItemDisabled, onItemClick, aria-current, update:activeStep emit, Space activation (case 'Space': at upstream line 122), and function-valued label/visible/disabled resolution. Adds select emit, item slot, aria-disabled, and roving tab stop (tabStop, focusedIndex, onFocusOut, onKeydown, syncSlotTabStops). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/steps/package.json",
+    "ultimateDestination": "packages/vue/src/steps/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting USteps and createBaseSteps; only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
   }
 ]

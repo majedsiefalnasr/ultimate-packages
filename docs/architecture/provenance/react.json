@@ -1846,5 +1846,125 @@
     "ultimateDestination": "packages/react/src/select/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: Barrel exporting USelect, USelectProps, and USelectChangeEvent; upstream defines entry points only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b10-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/breadcrumb/BreadCrumbBase.js",
+    "ultimateDestination": "packages/react/src/breadcrumb/breadcrumb-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains all 9/9 classes keys (root, menu, home, menuitem, action, icon, label, separator, separatorIcon), renamed to u-breadcrumb*. Theme screening negative under ADR-064 Clarification §2-§3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 breadcrumb",
+    "ultimateDestination": "packages/react/src/breadcrumb/breadcrumb-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 30/35 declarations match in selector, property, and value after class rename, including all 16/16 dt('breadcrumb.*') tokens. Theme screening negative under ADR-064 Clarification §2-§3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 base",
+    "ultimateDestination": "packages/react/src/breadcrumb/breadcrumb-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 4/35 disabled declarations (cursor: default, pointer-events: none, user-select: none, opacity: dt('disabled.opacity')) adapted to [data-u-disabled=\"true\"]. (cursor: pointer on .u-breadcrumb-action is local-only.) Theme screening negative under ADR-064 Clarification §2-§3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/breadcrumb/BreadCrumb.js",
+    "ultimateDestination": "packages/react/src/breadcrumb/breadcrumb.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains isCurrent, onClick, aria-current/aria-disabled/aria-hidden, item.template(item, options) callback shape (UBreadcrumbTemplateOptions: onClick, className, labelClassName, element), separatorIcon, class-icon strings, and { getElement } ref handle. Adds homeAriaLabel, onItemClick, role=\"separator\", pt/ptOptions/unstyled. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/breadcrumb/BreadCrumbBase.js",
+    "ultimateDestination": "packages/react/src/breadcrumb/breadcrumb.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop names model, home, separatorIcon, className. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/breadcrumb/breadcrumb.d.ts",
+    "ultimateDestination": "packages/react/src/breadcrumb/breadcrumb.tsx",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: UBreadcrumbProps shares public prop names (model, home, separatorIcon) with BreadCrumbProps. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/breadcrumb/package.json",
+    "ultimateDestination": "packages/react/src/breadcrumb/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UBreadcrumb and type UBreadcrumbProps; upstream defines package entry points only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/dock/DockBase.js",
+    "ultimateDestination": "packages/react/src/dock/dock-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains classes.root and 34/49 exact (property, value) declarations (positioning, flex layout); transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) is adapted from upstream transition: all .2s cubic-bezier(0.4, 0, 0.2, 1). Theme screening negative under ADR-064 Clarification §2-§3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "@primeuix/styles@2.0.3 dock",
+    "ultimateDestination": "packages/react/src/dock/dock-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: 35/49 (property, value) declarations match after class rename (root, top/bottom/left/right positioning, list-container/list/item/item-link layout). 14/49 declarations are not in DockBase.js or @primeuix/styles dock (4 in other @primeuix/styles modules, 10 outside all). Theme screening negative under ADR-064 Clarification §2-§3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/dock/style/dockstyle.ts",
+    "ultimateDestination": "packages/react/src/dock/dock-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the 6/6 classes key names (root, listContainer, list, item, itemLink, itemIcon), matching PrimeNG/PrimeVue naming rather than PrimeReact's container/menu/menuitem/action/icon. Theme screening negative under ADR-064 Clarification §2-§3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/dock/style/DockStyle.js",
+    "ultimateDestination": "packages/react/src/dock/dock-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains the 6/6 classes key names (root, listContainer, list, item, itemLink, itemIcon), matching the same 7-key PrimeVue DockStyle map (omits itemContent). Theme screening negative under ADR-064 Clarification §2-§3. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/dock/Dock.js",
+    "ultimateDestination": "packages/react/src/dock/dock.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains onItemClick, onKeyDown, aria-disabled, aria-label, and hover-index bookkeeping (magnification handled in CSS). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/dock/DockBase.js",
+    "ultimateDestination": "packages/react/src/dock/dock.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop names model, position, className. Adds ariaLabel, onItemSelect, role=\"menu\"/role=\"menuitem\"/role=\"none\", and roving keyboard navigation (getItemLinks, renderedItems, resolveOwnItem, moveFocus, focusEdge). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/dock/package.json",
+    "ultimateDestination": "packages/react/src/dock/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting UDock and type UDockProps; upstream defines package entry points only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/steps/StepsBase.js",
+    "ultimateDestination": "packages/react/src/steps/steps-style.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Imports shared CSS from @ultimate/uix-styles/steps (ADR-082, already attributed in uix-styles.json); only root key overlaps with StepsBase.js. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/steps/style/stepsstyle.ts",
+    "ultimateDestination": "packages/react/src/steps/steps-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains 6/6 upstream classes keys (root, list, item, itemLink, itemNumber, itemLabel), renamed to u-steps*, plus local itemIcon. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/steps/style/StepsStyle.js",
+    "ultimateDestination": "packages/react/src/steps/steps-style.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains 6/6 upstream classes keys (root, list, item, itemLink, itemNumber, itemLabel), renamed to u-steps*, plus local itemIcon. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/steps/Steps.js",
+    "ultimateDestination": "packages/react/src/steps/steps.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains onKeyDown, onBlur, onClick, aria-current, Space activation (case 'Space': at upstream line 113), item.template options shape (UStepsTemplateOptions), command({ originalEvent, item, index }) callback payload, and onSelect. Adds aria-disabled, roving tab stop (tabStop, focusedIndex), pt/ptOptions/unstyled. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/steps/StepsBase.js",
+    "ultimateDestination": "packages/react/src/steps/steps.tsx",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY: Retains prop names model, activeIndex, onSelect, className (renames readOnly to readonly). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
+  },
+  {
+    "originalPath": "components/lib/steps/package.json",
+    "ultimateDestination": "packages/react/src/steps/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: Barrel exporting USteps, type UStepsProps, type UStepsItem, and type UStepsTemplateOptions; upstream defines package entry points only, so only entry identity is shared. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b11-evidence.md."
   }
 ]
