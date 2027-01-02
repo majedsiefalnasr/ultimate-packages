@@ -1588,5 +1588,41 @@
     "ultimateDestination": "packages/ng/src/accordion/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeNG public API (upstream uses export * across types, accordion, and style); no upstream re-export statements retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/fieldset/fieldset.ts",
+    "ultimateDestination": "packages/ng/src/fieldset/fieldset.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the legend/toggle-button/content structure, header/content id suffixes, region ARIA wiring, Enter/Space key check and preventDefault in toggle. Rewritten with signals; excludes template overrides, motion, icons and pt. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/fieldset/public_api.ts",
+    "ultimateDestination": "packages/ng/src/fieldset/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names (UFieldset) are shared with the PrimeNG public API; no upstream re-export statements retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/inplace/inplace.ts",
+    "ultimateDestination": "packages/ng/src/inplace/inplace.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the activate/deactivate and click-guard control flow, Enter key handling, closeCallback context, content query, aria-live host binding and data-p-disabled. Uses linkedSignal and UBind; excludes the built-in close button (ADR-112). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/inplace/public_api.ts",
+    "ultimateDestination": "packages/ng/src/inplace/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names (UInplace, UInplaceContentContext) are shared with the PrimeNG public API; no upstream re-export statements retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/panel/panel.ts",
+    "ultimateDestination": "packages/ng/src/panel/panel.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the header/content structure, id suffixes, region ARIA wiring, showHeader, toggle button attributes, plus/minus icons and before/after toggle payloads. Rewritten with signals; excludes template overrides, header toggler and motion. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/panel/public_api.ts",
+    "ultimateDestination": "packages/ng/src/panel/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names (UPanel) are shared with the PrimeNG public API; no upstream re-export statements retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
   }
 ]

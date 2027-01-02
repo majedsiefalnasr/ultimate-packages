@@ -2002,5 +2002,95 @@
     "ultimateDestination": "packages/vue/src/accordion/index.ts",
     "modificationStatus": "reimplemented-with-reference",
     "modificationDescription": "REFERENCE: component barrel of local Ultimate modules; only the component entry identity and public names are shared with the PrimeVue package entry; no upstream syntax retained. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b03-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/deferredcontent/package.json",
+    "ultimateDestination": "packages/vue/src/deferred-content/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UDeferredContent. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/fieldset/BaseFieldset.vue",
+    "ultimateDestination": "packages/vue/src/fieldset/BaseFieldset.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the legend/toggleable/collapsed props and base-component configuration in a typed factory. Excludes toggleButtonProps and provide(). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/fieldset/Fieldset.vue",
+    "ultimateDestination": "packages/vue/src/fieldset/Fieldset.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains emits, d_collapsed state and watcher, toggle and keyboard methods and region ARIA template. Excludes transition, ripple, custom slots and SVG icons. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/fieldset/package.json",
+    "ultimateDestination": "packages/vue/src/fieldset/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UFieldset, createBaseFieldset. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inplace/BaseInplace.vue",
+    "ultimateDestination": "packages/vue/src/inplace/BaseInplace.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the active/disabled/displayProps props in a typed factory. Excludes provide(). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/inplace/inplace.ts",
+    "ultimateDestination": "packages/vue/src/inplace/BaseInplace.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares the preventClick boolean prop, absent from PrimeVue BaseInplace.vue. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inplace/Inplace.vue",
+    "ultimateDestination": "packages/vue/src/inplace/Inplace.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains emits, d_active state and watcher, open/close methods, template attributes and slots, and focus restoration (setTimeout adapted to $nextTick). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/inplace/inplace.ts",
+    "ultimateDestination": "packages/vue/src/inplace/Inplace.vue",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares the preventClick click-activation guard, absent from PrimeVue Inplace.vue. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/inplace/package.json",
+    "ultimateDestination": "packages/vue/src/inplace/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UInplace, createBaseInplace. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/panel/BasePanel.vue",
+    "ultimateDestination": "packages/vue/src/panel/BasePanel.ts",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains the header/toggleable/collapsed props in a typed factory. Excludes toggleButtonProps and provide(). Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/panel/panel.ts",
+    "ultimateDestination": "packages/vue/src/panel/BasePanel.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares the showHeader prop with default true, absent from PrimeVue BasePanel.vue. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/panel/Panel.vue",
+    "ultimateDestination": "packages/vue/src/panel/Panel.vue",
+    "modificationStatus": "adapted",
+    "modificationDescription": "COPY (adapted): retains d_collapsed state and watcher, UButton composition, region ARIA wiring and header/footer/default slots. Excludes transition, ripple and icon/header override slots. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/panel/BasePanel.vue",
+    "ultimateDestination": "packages/vue/src/panel/Panel.vue",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares the secondary/text/rounded toggle button values, which upstream declares as toggleButtonProps defaults. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primeng/src/panel/panel.ts",
+    "ultimateDestination": "packages/vue/src/panel/Panel.vue",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: shares showHeader visibility and the before-toggle/after-toggle names and payload shape. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
+  },
+  {
+    "originalPath": "packages/primevue/src/panel/package.json",
+    "ultimateDestination": "packages/vue/src/panel/index.ts",
+    "modificationStatus": "reimplemented-with-reference",
+    "modificationDescription": "REFERENCE: component barrel; upstream defines entry points only, so only the component entry identity is shared. Exports UPanel, createBasePanel. Evidence: docs/architecture/research/2027-01-02-gap-094-backfill-b04-evidence.md."
   }
 ]
