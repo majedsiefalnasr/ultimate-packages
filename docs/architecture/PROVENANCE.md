@@ -61,7 +61,7 @@ The file-level manifests in `docs/architecture/provenance/*.json` record each pr
 - **Source package:** `primevue`
 - **Source version:** `4.5.5`
 - **Source commit SHA:** `66dde6788220fc9e6822342919d1ceb0e3460ece`
-- **Source path:** `packages/primevue`, `packages/core` (dual-root monorepo subdirectories — verified during Phase 4's Real-Source Verification Gate; unlike PrimeReact's single `components/lib/` root, PrimeVue's own repo splits foundation-tier source from components/directives)
+- **Source path:** `packages/primevue`, `packages/core`, and, for copied icon SVG path data only, `packages/icons` (monorepo subdirectories; `packages/primevue` and `packages/core` verified during Phase 4's Real-Source Verification Gate; unlike PrimeReact's single `components/lib/` root, PrimeVue's own repo splits foundation-tier source from components/directives)
 - **Original license:** MIT
 - **Copyright holder:** PrimeTek, 2018-2025
 - **Third-party notices:** none found upstream
